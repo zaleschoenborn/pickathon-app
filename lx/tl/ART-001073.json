@@ -2,7 +2,7 @@
  "art_id": "ART-001073",
  "name": "Shinyribs",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2008,
@@ -18,14 +18,14 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 8
  },
  "story": {
-  "closed": "Shinyribs began in 2007 as a solo side project of Kevin Russell while he was still in Austin's The Gourds, and he has said he started it to pay for a family car. That same year they played their first Pickathon, in the Galaxy Barn.",
-  "p2": "They came back in 2008 to the Workshop Barn and Fir Meadows, and in 2013 to the Galaxy Barn and Mountain View Stage, when Pickathon described them as what happens when Stevie Wonder meets Jerry Reed. Their second album, Gulf Coast Museum, came out that year on Nine Mile Records, three years after Well After Awhile.",
-  "p3": "The Gourds went on hiatus in late 2013 and Shinyribs became Russell's main band. Okra Candy followed in 2015, and in 2017 they won Funk, Blues and Soul Band of the Year at the Austin Music Awards. They played the farm a fourth time in 2018, and in April 2025 the Gourds played a full reunion show in Austin, the first time the original lineup had played together since 2013.",
+  "closed": "Kevin Russell started Shinyribs in 2007 as a solo side project while he was still in Austin's The Gourds, and he has said he began it to pay for a family car. That same year the band played its first Pickathon, in the Galaxy Barn.",
+  "p2": "They came back in 2008 to the Workshop Barn and Fir Meadows, and in 2013 to the Galaxy Barn and Mountain View Stage. Their second album, Gulf Coast Museum, came out that year on Nine Mile Records, three years after Well After Awhile.",
+  "p3": "The Gourds went on hiatus in late 2013 and Shinyribs became Russell's main band. Okra Candy followed in 2015, and in 2017 they won Funk, Blues and Soul Band of the Year at the Austin Music Awards. They played the farm a fourth time in 2018. Leaving Time came out in 2025, and Real Alligator, their tenth full-length and first on Spaceflight Records, followed October 9, 2026.",
   "caption_2026": "Side project to main band",
   "subject": "Shinyribs",
   "title": "Gourds reunion in 2025",
@@ -55,7 +55,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A side project&#x27;s first summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -70,7 +75,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -86,7 +96,12 @@
    "dup_of": "",
    "copy_date": "2007",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Begun as a Gourds side project",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -101,7 +116,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Kevin Russell's alter ego outfit"
+   ],
+   "line": "",
+   "ital": [
+    "Kevin Russell's alter ego outfit"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -132,7 +156,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -148,7 +177,14 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Well After Awhile, the first album, on Nine Mile",
+   "ital": [
+    "Well After Awhile"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -191,7 +227,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Now his main band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -206,7 +247,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Okra Candy followed in 2015; the Gourds went on hiatus in late 2013.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -222,7 +268,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Gourds go on hiatus; Shinyribs takes over",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -237,7 +288,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Gulf Coast Museum"
+   ],
+   "line": "",
+   "ital": [
+    "Gulf Coast Museum"
+   ],
+   "show": false
   },
   {
    "date": "2017-02",
@@ -252,7 +312,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released I Got Your Medicine",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -295,7 +360,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A southern-soul band behind him",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-07",
@@ -311,7 +381,16 @@
    "dup_of": "",
    "copy_date": "Jul 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Transit Damage"
+   ],
+   "line": "Transit Damage, a new album",
+   "ital": [
+    "Transit Damage"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -319,126 +398,41 @@
    "date": "2008-05-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Continental Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Continental Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001073"
-  },
-  {
-   "date": "2008-05-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Continental Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001073"
+   "kind": "room_step",
+   "art_id": "ART-001073",
+   "baseline": true
   },
   {
    "date": "2008-07-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Gruene Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Gruene Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001073"
-  },
-  {
-   "date": "2009-04-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gruene Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001073"
   },
   {
    "date": "2010-11-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Floore's Country Store",
+   "label": "Now playing theaters",
+   "evidence_venue": "Floore's Country Store",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001073"
-  },
-  {
-   "date": "2011-12-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mean Eyed Cat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001073"
-  },
-  {
-   "date": "2013-08-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Granada Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001073"
-  },
-  {
-   "date": "2014-12-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "John T. Floore's Country Store",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001073"
-  },
-  {
-   "date": "2017-12-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gruene Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001073"
-  },
-  {
-   "date": "2018-08-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "John T. Floore's Country Store",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001073"
   },
   {
    "date": "2021-05-29",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Nutty Brown Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Nutty Brown Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001073"
-  },
-  {
-   "date": "2023-07-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paramount Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001073"
-  },
-  {
-   "date": "2024-06-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001073"
-  },
-  {
-   "date": "2025-04-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Ramkat",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001073"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001299",
  "name": "Valley Queen",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,17 +15,17 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Natalie Carol left Little Rock, Arkansas for Los Angeles nearly a decade before the 2018 festival to pursue music, with a voice Pickathon's bio compared to a southern-born Patti Smith or Stevie Nicks.",
-  "p2": "Valley Queen formed in Los Angeles in 2014 around Carol and her college friend, bassist Neil Wogensen. Their debut, Supergiant, produced by Lewis Pesacov, came out July 13, 2018 on Roll Call Records, three weeks before they played Slab on Thursday, the Mt Hood Stage on Friday, and Treeline and Edge on Saturday.",
-  "p3": "Carol's voice was heard as a mountain-vaulting dream-country yodel. In Pickathon's end of year favorites, one staffer called Valley Queen a siren song for 2018, and another said their 12 year old loved them.",
-  "caption_2026": "Little Rock to Los Angeles",
+  "closed": "Natalie Carol left Little Rock, Arkansas for Los Angeles nearly a decade before the 2018 festival to pursue music. In 2014 she formed Valley Queen there with her college friend, bassist Neil Wogensen.",
+  "p2": "Their debut, Supergiant, produced by Lewis Pesacov, came out in July 2018 on Roll Call Records, three weeks before they played Pickathon. They have opened for Laura Marling and Social Distortion and played an NPR Tiny Desk concert.",
+  "p3": "By 2020 Valley Queen was a trio with drummer Mike DeLuccia, and Carol was teaching writing circles at youth prisons in Los Angeles County. Their second album, Chord of Sympathy, written between the pandemic and a founding member's exit, was due April 21, 2023, its title borrowed from a Sufi mystic's writing on sound. In October 2024 Carol joined Joh Chase and Brittany Ann Tranbaugh on a single for Kill Rock Stars, and on January 30, 2026 the band put out Open Hand, begun at a Louisiana farm retreat as a song to a faraway friend, what she called telepathic mail.",
+  "caption_2026": "Second album after a lineup change",
   "subject": "Valley Queen",
-  "title": "Supergiant in 2018",
+  "title": "From Little Rock to Chord of Sympathy",
   "file": "shelf_story_live.csv"
  },
  "beats": [
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Form around Natalie Carol in Los Angeles",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -73,7 +83,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Destroyer made year-end lists at Digital Trends",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -110,7 +125,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Supergiant, three weeks old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-07",
@@ -126,7 +146,16 @@
    "dup_of": "",
    "copy_date": "Jul 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Supergiant"
+   ],
+   "line": "Supergiant, their debut, on Roll Call",
+   "ital": [
+    "Supergiant"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -142,7 +171,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Chord of Sympathy, made in-house",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -150,54 +184,31 @@
    "date": "2015-06-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Lyric Theatre",
+   "label": "Now playing clubs",
+   "evidence_venue": "Lyric Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001299"
-  },
-  {
-   "date": "2015-06-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lyric Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001299"
+   "kind": "room_step",
+   "art_id": "ART-001299",
+   "baseline": true
   },
   {
    "date": "2016-12-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "Echoplex",
+   "label": "Now playing halls",
+   "evidence_venue": "Echoplex",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001299"
-  },
-  {
-   "date": "2017-03-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Howlin' Wolf",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001299"
   },
   {
    "date": "2017-10-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Rustic",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Rustic",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001299"
-  },
-  {
-   "date": "2019-07-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Café du Nord",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001299"
   }
  ]

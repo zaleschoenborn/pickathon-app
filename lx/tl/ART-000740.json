@@ -2,7 +2,7 @@
  "art_id": "ART-000740",
  "name": "Little Sue & Lynn Conover",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   1999,
   2000,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 7
  },
@@ -36,7 +36,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Susannah Weaver"
+   ],
+   "line": "",
+   "ital": [
+    "Susannah Weaver"
+   ],
+   "show": false
   },
   {
    "date": "1997",
@@ -51,7 +60,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Susannah Jean Weaver"
+   ],
+   "line": "",
+   "ital": [
+    "Susannah Jean Weaver"
+   ],
+   "show": false
   },
   {
    "date": "1999",
@@ -69,7 +87,12 @@
    "play": "",
    "sets": [],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The very first Pickathon",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -85,7 +108,16 @@
    "dup_of": "",
    "copy_date": "1999",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Crow"
+   ],
+   "line": "Crow, one of the year's best country",
+   "ital": [
+    "Crow"
+   ],
+   "show": true
   },
   {
    "date": "2000",
@@ -110,7 +142,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -135,7 +172,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A fourth visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -151,7 +193,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Baby Knows Better comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -167,7 +214,12 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "New Light, crowdfunded for local groups",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -183,7 +235,16 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Gold"
+   ],
+   "line": "Gold, her seventh album of originals",
+   "ital": [
+    "Gold"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -191,36 +252,21 @@
    "date": "2008-11-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "McMenamins Mission Theater",
+   "label": "Now playing clubs",
+   "evidence_venue": "McMenamins Mission Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000740"
-  },
-  {
-   "date": "2008-11-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "McMenamins Mission Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000740"
+   "kind": "room_step",
+   "art_id": "ART-000740",
+   "baseline": true
   },
   {
    "date": "2019-01-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Laurelthirst Public House",
+   "label": "Now playing clubs",
+   "evidence_venue": "Laurelthirst Public House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000740"
-  },
-  {
-   "date": "2019-01-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Laurelthirst Public House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000740"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000848",
  "name": "Moon Duo",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 11,
   "repeats": 1,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Ripley Johnson and Sanae Yamada start the duo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-02",
@@ -50,7 +55,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Escape on Woodsist",
+   "ital": [
+    "Released Escape"
+   ],
+   "show": false
   },
   {
    "date": "2011-03",
@@ -65,7 +77,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Mazes on Sacred Bones"
+   ],
+   "line": "Released Mazes on Sacred Bones, Souterrain Transmissions",
+   "ital": [
+    "Released Mazes"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -80,7 +101,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Circles made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-02",
@@ -96,7 +122,16 @@
    "dup_of": "",
    "copy_date": "Feb 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Shadow of the Sun"
+   ],
+   "line": "Shadow of the Sun, on Sacred Bones",
+   "ital": [
+    "Shadow of the Sun"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -127,7 +162,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Motorik drones on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -142,7 +182,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -157,7 +202,14 @@
    "from": "career_points",
    "dup_of": "ALB-001443",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Occult Architecture, Vol. 1 made year-end lists at Piccadilly Records and musicOMH",
+   "ital": [
+    "Occult Architecture"
+   ],
+   "show": false
   },
   {
    "date": "2017-05",
@@ -173,7 +225,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Occult Architecture comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -188,7 +245,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Stars Are The Light made year-end lists at Drift and Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -204,7 +266,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Johnson's monthly NTS show, The Head Zone",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -212,99 +279,31 @@
    "date": "2010-06-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
+   "label": "Now playing halls",
+   "evidence_venue": "Music Hall of Williamsburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000848"
+   "kind": "room_step",
+   "art_id": "ART-000848",
+   "baseline": true
   },
   {
    "date": "2010-07-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Prince Albert",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Prince Albert",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2010-07-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Corsica Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2011-06-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Temps Machine",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000848"
   },
   {
    "date": "2012-10-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2013-07-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2014-11-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2016-06-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "An Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2017-06-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rockstore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2022-11-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2023-07-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Van Buren",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000848"
   }
  ]

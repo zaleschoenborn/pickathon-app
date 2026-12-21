@@ -2,7 +2,7 @@
  "art_id": "ART-001099",
  "name": "Son Little",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -34,7 +34,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Colossus on RJ's Electrical Connections",
+   "ital": [
+    "Released The Colossus"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -71,7 +78,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Months before The Things I Forgot",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -86,7 +98,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Aaron Livingston"
+   ],
+   "line": "",
+   "ital": [
+    "Aaron Livingston"
+   ],
+   "show": false
   },
   {
    "date": "2014-11",
@@ -101,7 +122,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Things I Forgot EP (Nov 10"
+   ],
+   "line": "",
+   "ital": [
+    "The Things I Forgot EP (Nov 10"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -116,7 +146,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -132,7 +167,14 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "His self-titled debut, nu-soul",
+   "ital": [
+    "His self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -147,7 +189,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-10",
@@ -162,7 +209,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Son Little on Anti-",
+   "ital": [
+    "Released Son Little"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -177,7 +231,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy for Best American Roots Performance (2016, credit belongs to Staples's record)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -193,7 +252,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "New Magic comes out on Anti-",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -208,7 +272,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "aloha made year-end lists at Double J",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -223,7 +292,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Like Neptune on Anti-",
+   "ital": [
+    "Released Like Neptune"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -239,7 +315,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "In Orbit, then a long tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -254,7 +335,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Cityfolk on Anti-",
+   "ital": [
+    "Released Cityfolk"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -262,108 +350,41 @@
    "date": "2013-12-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Soda Bar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Soda Bar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001099"
-  },
-  {
-   "date": "2013-12-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Soda Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001099"
+   "kind": "room_step",
+   "art_id": "ART-001099",
+   "baseline": true
   },
   {
    "date": "2015-06-10",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Merriweather Post Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Merriweather Post Pavilion",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001099"
   },
   {
    "date": "2015-09-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Ritz",
+   "label": "Now playing halls",
+   "evidence_venue": "The Ritz",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001099"
-  },
-  {
-   "date": "2015-09-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Ritz",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001099"
   },
   {
    "date": "2016-04-21",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001099"
-  },
-  {
-   "date": "2016-06-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bowery Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001099"
-  },
-  {
-   "date": "2017-10-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001099"
-  },
-  {
-   "date": "2018-04-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Charleston Pour House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001099"
-  },
-  {
-   "date": "2019-09-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Washington's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001099"
-  },
-  {
-   "date": "2021-07-25",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001099"
-  },
-  {
-   "date": "2022-02-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001099"
   }
  ]

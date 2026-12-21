@@ -2,7 +2,7 @@
  "art_id": "ART-000749",
  "name": "Lomelda",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 1,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Thx made year-end lists at Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -57,7 +62,12 @@
    "from": "career_points",
    "dup_of": "RET:01918",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "M for Empathy made year-end lists at Far Out Magazine",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-03",
@@ -73,7 +83,16 @@
    "dup_of": "",
    "copy_date": "Mar 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "M for Empathy comes"
+   ],
+   "line": "M for Empathy comes out on Double Double Whammy",
+   "ital": [
+    "M for Empathy comes"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -88,7 +107,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Hannah made year-end lists at Beats Per Minute, Esquire and No Ripcord",
+   "ital": [
+    "Hannah made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2020-09",
@@ -104,7 +130,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Hannah, Pitchfork's Best New Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-09",
@@ -119,7 +150,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Hannah came"
+   ],
+   "line": "Hannah came out on Double Double Whammy; Read recorded it three times first.",
+   "ital": [
+    "Hannah came"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -156,7 +196,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "An echo of the stars",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -172,7 +217,12 @@
    "dup_of": "",
    "copy_date": "Feb 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "US tour with Tomberlin and Greg Mendez",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -180,90 +230,31 @@
    "date": "2013-04-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "The Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000749"
-  },
-  {
-   "date": "2013-04-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000749"
+   "kind": "room_step",
+   "art_id": "ART-000749",
+   "baseline": true
   },
   {
    "date": "2014-10-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Dan's Silverleaf",
+   "label": "Now playing clubs",
+   "evidence_venue": "Dan's Silverleaf",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000749"
-  },
-  {
-   "date": "2015-11-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Live Oak Music Hall & Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000749"
   },
   {
    "date": "2016-02-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000749"
-  },
-  {
-   "date": "2016-10-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Radio Coffee & Beer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000749"
-  },
-  {
-   "date": "2017-03-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000749"
-  },
-  {
-   "date": "2018-12-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Mothlight",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000749"
-  },
-  {
-   "date": "2019-08-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Radio Coffee and Beer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000749"
-  },
-  {
-   "date": "2023-07-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Duck Room, Blueberry Hill",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000749"
   }
  ]

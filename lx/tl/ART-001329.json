@@ -2,7 +2,7 @@
  "art_id": "ART-001329",
  "name": "Wet Leg",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 19,
   "repeats": 1,
-  "rooms": 7,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
  "story": {
   "closed": "Rhian Teasdale and Hester Chambers each wear a small gold necklace made by Hester, one that says Wet and one that says Leg. Before the band took off, Rhian worked as a wardrobe assistant and Hester as a jewelry designer, friends since college on the Isle of Wight.",
-  "p2": "Teasdale has said they had basically quit doing music when Wet Leg began. In May 2022 Pickathon added them to the lineup, and they played the Paddock Stage on Friday.",
-  "p3": "Their debut made 47 best of 2022 lists, and at the 2023 Grammys the band won. Their second album, moisturizer, debuted at number one on the UK Official Albums Chart in July 2025, their second UK number one after the 2022 debut, and it was nominated for a 2026 Grammy.",
+  "p2": "Rhian Teasdale has said they had basically quit doing music when Wet Leg began. They played the Paddock Stage on Friday in 2022, the year their debut came out.",
+  "p3": "Their debut made 47 best of 2022 lists, and at the 2023 Grammys they won in the alternative categories, for Chaise Longue and for the album. Their second album, moisturizer, debuted at number one on the UK Official Albums Chart in July 2025, their second UK number one after the 2022 debut, and it was nominated for a 2026 Grammy.",
   "caption_2026": "Isle of Wight friends",
   "subject": "Wet Leg",
   "title": "moisturizer at number one, 2025",
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -57,7 +62,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-12",
@@ -72,7 +82,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -97,7 +112,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "One Friday night at the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -113,7 +133,16 @@
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "No. 1 on KCRW's year-end list",
+   "ital": [
+    "No. 1"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -128,7 +157,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-03",
@@ -143,7 +177,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-03",
@@ -158,7 +197,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-04",
@@ -174,7 +218,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Wet Leg, the debut, on Domino",
+   "ital": [
+    "Wet Leg"
+   ],
+   "show": true
   },
   {
    "date": "2022-05",
@@ -189,7 +240,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -204,7 +260,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Grammy Award for Best New Artist, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-02",
@@ -220,7 +281,12 @@
    "dup_of": "",
    "copy_date": "Feb 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Two Grammys",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-04",
@@ -235,7 +301,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "They played Coachella in April 2023 (Wikipedia)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -250,7 +321,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "moisturizer made year-end lists at Albumism, Business Insider and Clash",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -266,7 +342,14 @@
    "dup_of": "",
    "copy_date": "Jul 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "moisturizer debuts at No. 1 in the UK",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -281,7 +364,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nominations (Best Alternative Music Album and Performance) and BRIT nominations",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -297,7 +385,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated again, for two more Grammys",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -312,7 +405,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released HELP(2) on War Child",
+   "ital": [
+    "Released HELP(2)"
+   ],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -327,7 +427,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "First musical guest on Saturday Night Live UK Mar 21 2026",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -335,63 +440,41 @@
    "date": "2019-06-26",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Strings Bar & Venue",
+   "label": "Now playing clubs",
+   "evidence_venue": "Strings Bar & Venue",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001329"
-  },
-  {
-   "date": "2019-06-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Strings Bar & Venue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001329"
+   "kind": "room_step",
+   "art_id": "ART-001329",
+   "baseline": true
   },
   {
    "date": "2022-08-02",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Phoenix Concert Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Phoenix Concert Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001329"
   },
   {
    "date": "2022-08-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Lowlands",
+   "label": "Now playing theaters",
+   "evidence_venue": "Lowlands",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001329"
-  },
-  {
-   "date": "2022-11-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "SWG3",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001329"
   },
   {
    "date": "2026-08-05",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "The Ogden Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "The Ogden Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001329"
-  },
-  {
-   "date": "2026-08-05",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "The Ogden Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001329"
   }
  ]

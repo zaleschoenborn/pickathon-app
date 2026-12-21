@@ -2,7 +2,7 @@
  "art_id": "ART-000721",
  "name": "Leroy From The North",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,17 +15,17 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
  "story": {
-  "closed": "Leroy From The North is a country-rock power trio led by Michigan-born guitarist Eli Wulfmeier, with drummer Jason Ganberg and bassist Adam Arcos. It started as a loose project and put out an EP in 2019.",
-  "p2": "In California Wulfmeier played guitar in Dorothy and toured with Shelby Lynne and Sam Morrow, and he played for Nikki Lane. Their debut album, Toughen Up, came out on June 23, 2023, made with Grammy-winning producer Eric Corne. They played the farm in 2026.",
-  "p3": "",
-  "caption_2026": "Country-rock trio",
+  "closed": "By his high school years in Michigan, Eli Wulfmeier was gigging several nights a week in Detroit's underage clubs, a whiz kid with a Les Paul who cared more about melody than showing off. He grew up on Humble Pie and Free, and loved Joe Walsh for the humor as much as the fire.",
+  "p2": "In California he became the guy other artists called: co-writer, lead guitarist, a stretch in the hard rock band Dorothy, tours with Shelby Lynne and Sam Morrow, then Nikki Lane. All the while he kept writing his own songs for a loose project that tightened into a power trio with drummer Jason Ganberg and bassist Adam Arcos.",
+  "p3": "The trio put out an EP in 2019 and opened for country acts like Midland and rock bands like Our Lady Peace. Toughen Up, their debut, came out in June 2023, produced by Grammy winning Eric Corne with overdubs kept to a minimum. My Favorite Gun followed, and in 2026 they came to the farm.",
+  "caption_2026": "Country rock trio",
   "subject": "Leroy From The North",
-  "title": "Toughen Up",
+  "title": "A loose project becomes a trio",
   "file": "shelf_story_live.csv"
  },
  "beats": [
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-06",
@@ -58,7 +63,12 @@
    "dup_of": "",
    "copy_date": "Jun 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Toughen Up",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -73,7 +83,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [
+    "Debut album Toughen Up (June 23"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -110,7 +127,14 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A darker, spacier record on the way",
+   "ital": [
+    "A darker"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -126,7 +150,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Headline the Troubadour and the Bijou",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -143,7 +172,12 @@
    "dup_of": "",
    "url": "https://venunite.com/artists/leroy-from-the-north",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -151,45 +185,21 @@
    "date": "2016-07-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Pappy And Harriet's Pioneertown Palace",
+   "label": "Now playing clubs",
+   "evidence_venue": "Pappy And Harriet's Pioneertown Palace",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000721"
-  },
-  {
-   "date": "2016-07-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Pappy And Harriet's Pioneertown Palace",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000721"
+   "kind": "room_step",
+   "art_id": "ART-000721",
+   "baseline": true
   },
   {
    "date": "2022-10-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Lincoln Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Lincoln Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000721"
-  },
-  {
-   "date": "2022-10-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000721"
-  },
-  {
-   "date": "2023-02-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Troubadour",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000721"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000689",
  "name": "Kurt Vile",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 23,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Constant Hitmaker on Woodsist"
+   ],
+   "line": "Released Constant Hitmaker on Woodsist, Gulcher",
+   "ital": [
+    "Released Constant Hitmaker"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -49,7 +58,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Childish Prodigy made year-end lists at Tiny Mix Tapes and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-03",
@@ -64,7 +78,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released God Is Saying This to You on Mexican Summer",
+   "ital": [
+    "Released God Is Saying This to You"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -80,7 +101,12 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Smoke Ring for My Halo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -95,7 +121,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "So Outta Reach made year-end lists at One Thirty BPM",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -132,7 +163,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Wakin on a Pretty Daze year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -147,7 +183,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -162,7 +203,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -178,7 +224,12 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "b'lieve i'm goin down comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -193,7 +244,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "b'lieve i'm goin down... made year-end lists at A.V. Club, American Songwriter and Clash",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -208,7 +264,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -223,7 +284,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-12",
@@ -238,7 +304,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-03",
@@ -253,7 +324,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "'Pretty Pimpin' No. 1 Adult Alternative Mar 2016",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -268,7 +346,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-10",
@@ -283,7 +366,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Lotta Sea Lice on Matador"
+   ],
+   "line": "Released Lotta Sea Lice on Matador, Marathon Artists, Milk!",
+   "ital": [
+    "Released Lotta Sea Lice"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -298,7 +390,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Bottle It In made year-end lists at Digital Trends, Drift and Far Out Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -313,7 +410,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -328,7 +430,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Speed, Sound, Lonely KV made year-end lists at Northern Transmissions Best Albums of",
+   "ital": [
+    "Speed"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -343,7 +452,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "(watch my moves) made year-end lists at Les Inrocks, MOJO and Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -358,7 +472,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Smoke Ring for My Halo made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -374,7 +493,14 @@
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Philadelphia's been good to me, on Verve",
+   "ital": [
+    "Philadelphia's been good to me"
+   ],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -389,7 +515,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -397,108 +528,51 @@
    "date": "2004-05-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Fire",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Fire",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000689"
-  },
-  {
-   "date": "2004-05-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Fire",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000689"
+   "kind": "room_step",
+   "art_id": "ART-000689",
+   "baseline": true
   },
   {
    "date": "2009-11-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "Black Cat",
+   "label": "Now playing halls",
+   "evidence_venue": "Black Cat",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000689"
-  },
-  {
-   "date": "2010-11-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Black Cat",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000689"
   },
   {
    "date": "2010-12-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000689"
-  },
-  {
-   "date": "2011-08-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000689"
   },
   {
    "date": "2016-08-17",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000689"
-  },
-  {
-   "date": "2017-02-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Miami Beach Bandshell",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000689"
-  },
-  {
-   "date": "2018-10-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Huxleys Neue Welt",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000689"
-  },
-  {
-   "date": "2021-09-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jeanne Rimsky Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000689"
-  },
-  {
-   "date": "2022-09-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Huxleys Neue Welt",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000689"
   },
   {
    "date": "2022-10-16",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Andrew J. Brady Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Andrew J. Brady Music Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000689"
   }
  ]

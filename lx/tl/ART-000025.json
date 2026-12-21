@@ -2,7 +2,7 @@
  "art_id": "ART-000025",
  "name": "Alela Diane",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2009,
@@ -20,7 +20,7 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 9
  },
@@ -47,7 +47,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born April 20"
+   ],
+   "line": "",
+   "ital": [
+    "Born April 20"
+   ],
+   "show": false
   },
   {
    "date": "1983",
@@ -62,7 +71,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born Apr 20"
+   ],
+   "line": "",
+   "ital": [
+    "Born Apr 20"
+   ],
+   "show": false
   },
   {
    "date": "2004",
@@ -77,7 +95,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Pirate's Gospel was self-released in 2004"
+   ],
+   "line": "",
+   "ital": [
+    "The Pirate's Gospel was self-released in 2004"
+   ],
+   "show": false
   },
   {
    "date": "2004",
@@ -92,7 +119,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-10",
@@ -107,7 +139,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Pirate's Gospel",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -150,7 +187,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Four sets in one weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -181,7 +223,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "To Be Still that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -197,7 +244,12 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "To Be Still makes Uncut's year list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -212,7 +264,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -237,7 +294,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Sunday morning, Mountain View",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -252,7 +314,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 158"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -283,7 +352,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Workshop Barn set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-06",
@@ -298,7 +372,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released About Farewell on Rusted Blue",
+   "ital": [
+    "Released About Farewell"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -313,7 +394,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -350,7 +436,14 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Cusp, a record about motherhood",
+   "ital": [
+    "Cusp"
+   ],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -366,7 +459,14 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Cusp, her record about motherhood, comes out",
+   "ital": [
+    "Cusp"
+   ],
+   "show": true
   },
   {
    "date": "2022-10",
@@ -381,7 +481,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Looking Glass on naïve",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -418,7 +523,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Who&#x27;s Keeping Time? just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -434,7 +544,14 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Who's Keeping Time? on MOJO's year list",
+   "ital": [
+    "Who's Keeping Time?"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -442,117 +559,31 @@
    "date": "2007-05-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Mint",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Mint",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000025"
+   "kind": "room_step",
+   "art_id": "ART-000025",
+   "baseline": true
   },
   {
    "date": "2007-11-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Emo's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Emo's",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000025"
   },
   {
    "date": "2007-12-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Doornroosje",
+   "label": "Now playing halls",
+   "evidence_venue": "Doornroosje",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2007-12-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Doornroosje",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2009-04-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2010-12-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Town Hall Seattle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2011-10-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Le Bikini",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2012-07-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "OLT Rivierenhof",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2018-04-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Elbphilharmonie",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2020-02-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Old Church",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2022-10-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aladdin Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2026-10-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "De Roma",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2027-01-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "High Noon Saloon",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000025"
   }
  ]

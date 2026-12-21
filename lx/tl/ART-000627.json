@@ -2,7 +2,7 @@
  "art_id": "ART-000627",
  "name": "Joshua Hedley",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Trial by Fire on Shady"
+   ],
+   "line": "Released Trial by Fire on Shady, Interscope, Slumerican",
+   "ital": [
+    "Released Trial by Fire"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -79,7 +88,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Mr. Jukebox, months old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -94,7 +108,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Mr. Jukebox made year-end lists at American Songwriter and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-04",
@@ -110,7 +129,14 @@
    "dup_of": "",
    "copy_date": "Apr 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Mr. Jukebox on Third Man",
+   "ital": [
+    "Mr. Jukebox"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -125,7 +151,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Neon Blue made year-end lists at A.V. Club, Rolling Stone and Stereogum",
+   "ital": [
+    "Neon Blue made year-end lists at A.V. Club"
+   ],
+   "show": true
   },
   {
    "date": "2022-04",
@@ -141,7 +174,12 @@
    "dup_of": "",
    "copy_date": "Apr 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Neon Blue, on New West",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -157,7 +195,16 @@
    "dup_of": "",
    "copy_date": "Oct 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "All Hat"
+   ],
+   "line": "All Hat, his third album, comes out",
+   "ital": [
+    "All Hat"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -165,117 +212,51 @@
    "date": "2016-10-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rosemount Hotel",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rosemount Hotel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000627"
-  },
-  {
-   "date": "2016-10-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rosemount Hotel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000627"
+   "kind": "room_step",
+   "art_id": "ART-000627",
+   "baseline": true
   },
   {
    "date": "2017-09-29",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cumberland Caverns",
+   "label": "Now playing halls",
+   "evidence_venue": "Cumberland Caverns",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000627"
-  },
-  {
-   "date": "2017-10-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Factory Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000627"
   },
   {
    "date": "2017-12-31",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ryman Auditorium",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ryman Auditorium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000627"
-  },
-  {
-   "date": "2018-05-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grand Ole Opry House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000627"
   },
   {
    "date": "2018-08-04",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Avenue of the Saints Amphitheater and Event Center",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Avenue of the Saints Amphitheater and Event Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000627"
-  },
-  {
-   "date": "2019-02-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rumba Cafe",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000627"
   },
   {
    "date": "2022-02-26",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Nissan Stadium",
+   "label": "Now playing arenas",
+   "evidence_venue": "Nissan Stadium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000627"
-  },
-  {
-   "date": "2022-09-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Liberty Point",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000627"
-  },
-  {
-   "date": "2023-08-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Grant's Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000627"
-  },
-  {
-   "date": "2024-06-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pustervik",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000627"
-  },
-  {
-   "date": "2025-10-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Skinny Dennis - Nashville",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000627"
   }
  ]

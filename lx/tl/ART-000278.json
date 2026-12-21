@@ -2,7 +2,7 @@
  "art_id": "ART-000278",
  "name": "Dan Deacon",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 1,
-  "rooms": 20,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 0
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Baltimore electronic musician and composer"
+   ],
+   "line": "",
+   "ital": [
+    "Baltimore electronic musician and composer"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -57,7 +66,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Spiderman of the Rings made year-end lists at No Ripcord, Paste and Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -72,7 +86,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Bromst made year-end lists at Consequence of Sound, No Ripcord and Pitchfork",
+   "ital": [
+    "Bromst made year-end lists at Consequence of Sound"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -87,7 +108,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "America made year-end lists at AllMusic, Beats Per Minute and No Ripcord",
+   "ital": [
+    "America made year-end lists at AllMusic"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -102,7 +130,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -117,7 +150,12 @@
    "from": "career_points",
    "dup_of": "RET:01724",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Gliss Riffer made year-end lists at Consequence of Sound and Gigwise",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-02",
@@ -132,7 +170,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Gliss Riffer"
+   ],
+   "line": "",
+   "ital": [
+    "Gliss Riffer"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -175,7 +222,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-10",
@@ -190,7 +242,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Mystic Familiar was announced in October 2019 as his first album since Gliss Riffer.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -205,7 +262,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Mystic Familiar made year-end lists at Gaffa (Sweden)"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -213,180 +277,41 @@
    "date": "2004-01-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000278"
+   "kind": "room_step",
+   "art_id": "ART-000278",
+   "baseline": true
   },
   {
    "date": "2004-09-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Ottobar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Ottobar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2004-09-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ottobar",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000278"
   },
   {
    "date": "2007-09-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2007-09-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2008-02-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Oxford Art Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2009-10-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2011-12-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neptune Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2013-10-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Riviera Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000278"
   },
   {
    "date": "2014-08-08",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "The Gorge Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "The Gorge Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2016-01-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2017-08-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sala Corona",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2018-06-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Meow Wolf",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2019-11-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2020-05-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Brooklyn Steel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2021-10-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2022-12-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ottobar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2023-12-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paper Tiger",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2025-10-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wild Buffalo House Of Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000278"
-  },
-  {
-   "date": "2026-03-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fine Line",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000278"
   }
  ]

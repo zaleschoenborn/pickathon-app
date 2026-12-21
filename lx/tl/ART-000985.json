@@ -2,7 +2,7 @@
  "art_id": "ART-000985",
  "name": "Ratboys",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -34,7 +34,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released AOID on Topshelf",
+   "ital": [
+    "Released AOID"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -49,7 +56,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "GN made year-end lists at The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -64,7 +76,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Printer's Devil made year-end lists at No Ripcord and Slant Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -79,7 +96,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Happy Birthday"
+   ],
+   "line": "Released Happy Birthday, Ratboy on Topshelf",
+   "ital": [
+    "Released Happy Birthday"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -95,7 +121,16 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 5"
+   ],
+   "line": "The Window, Paste's No. 5 of the year",
+   "ital": [
+    "The Window"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -132,7 +167,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Woods and Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -148,7 +188,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for The Decemberists that summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -164,7 +209,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "An NPR Tiny Desk, and a deluxe edition",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -180,7 +230,14 @@
    "dup_of": "",
    "copy_date": "Feb 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Singin' to an Empty Chair, on New West",
+   "ital": [
+    "Singin' to an Empty Chair"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -188,90 +245,31 @@
    "date": "2015-05-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Icehouse",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Icehouse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000985"
+   "kind": "room_step",
+   "art_id": "ART-000985",
+   "baseline": true
   },
   {
    "date": "2015-05-31",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Masquerade",
+   "label": "Now playing halls",
+   "evidence_venue": "The Masquerade",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000985"
-  },
-  {
-   "date": "2015-05-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Masquerade",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000985"
   },
   {
    "date": "2015-11-26",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Brighton Centre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Brighton Centre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000985"
-  },
-  {
-   "date": "2016-11-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hungry Brain",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000985"
-  },
-  {
-   "date": "2020-08-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Riot Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000985"
-  },
-  {
-   "date": "2022-05-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Exchange",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000985"
-  },
-  {
-   "date": "2023-11-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000985"
-  },
-  {
-   "date": "2024-11-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Sinclair",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000985"
-  },
-  {
-   "date": "2026-05-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000985"
   }
  ]

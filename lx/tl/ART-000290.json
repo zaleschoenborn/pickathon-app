@@ -2,7 +2,7 @@
  "art_id": "ART-000290",
  "name": "Darol Anger",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2006
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 18,
+  "rooms": 6,
   "first_reach": 6,
   "with_copy_text": 3
  },
  "story": {
-  "closed": "Darol Anger was part of Fiddlers 4, with Bruce Molsky, Michael Doucet and Rushad Eggleston, nominated for the 2003 Grammy for Best Traditional Folk Album. He came to the farm in 2001, 2006 and 2008.",
-  "p2": "In 2020 the International Bluegrass Music Association gave him its Distinguished Achievement Award.",
-  "p3": "",
+  "closed": "Darol Anger introduces himself as a freestyle fiddle player who has been around, some might say, too long, and who got his start as a founding member of the David Grisman Quintet.",
+  "p2": "His groups since include the Montreux Band, a duet with Mike Marshall and the Turtle Island String Quartet, which he says made the world safe for jazz string quartets. Fiddlers 4, with Bruce Molsky, Michael Doucet and Rushad Eggleston, was nominated for a 2003 Grammy for Best Traditional Folk Album.",
+  "p3": "He came to the farm in 2001, 2006 and 2008. His band Mr. Sun, together 13 years with Grant Gordy, Joe K. Walsh and Aidan O'Donnell, took on Duke Ellington and Billy Strayhorn's 1960 big-band Nutcracker Suite, arranged for acoustic strings, and played it in Denver in December 2025. He is a professor emeritus at Berklee College of Music.",
   "caption_2026": "Back on the farm in 2008.",
   "subject": "Darol Anger",
   "title": "A fiddler on three summers.",
@@ -43,7 +43,14 @@
    "dup_of": "",
    "copy_date": "2003",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [
+    "Fiddlers 4"
+   ],
+   "line": "Fiddlers 4, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -74,7 +81,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -90,7 +102,12 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The IBMA Distinguished Achievement Award",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -105,7 +122,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Diary of a Fiddler #2: The Empty Nest",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -113,162 +135,61 @@
    "date": "1999-08-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Freight and Salvage",
+   "label": "Now playing clubs",
+   "evidence_venue": "Freight and Salvage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000290"
+   "kind": "room_step",
+   "art_id": "ART-000290",
+   "baseline": true
   },
   {
    "date": "1999-08-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Freight and Salvage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "1999-08-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight and Salvage",
+   "label": "Now playing clubs",
+   "evidence_venue": "Freight and Salvage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "1999-08-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight and Salvage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000290"
   },
   {
    "date": "2005-03-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Boulder Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Boulder Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000290"
   },
   {
    "date": "2005-03-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Boulder Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Boulder Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000290"
   },
   {
    "date": "2005-05-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Glasshouse International Centre for Music",
+   "label": "Now playing theaters",
+   "evidence_venue": "Glasshouse International Centre for Music",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000290"
   },
   {
    "date": "2005-05-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Glasshouse International Centre for Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "2005-05-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Glasshouse International Centre for Music",
+   "label": "Now playing theaters",
+   "evidence_venue": "Glasshouse International Centre for Music",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "2005-05-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Glasshouse International Centre for Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "2006-05-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "2006-05-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "2007-09-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Ark",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "2008-01-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kirkland Performance Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "2015-12-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sessions Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "2015-12-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sessions Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "2016-03-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Isis Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000290"
-  },
-  {
-   "date": "2016-03-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Isis Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000290"
   }
  ]

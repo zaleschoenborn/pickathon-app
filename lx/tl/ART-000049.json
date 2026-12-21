@@ -2,7 +2,7 @@
  "art_id": "ART-000049",
  "name": "Angela Autumn",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Frontiers Woman"
+   ],
+   "line": "Frontiers Woman, her debut",
+   "ital": [
+    "Frontiers Woman"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -51,7 +60,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Electric Lizard finds listeners past the hills",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -82,7 +96,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Banjo at noon in the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -98,7 +117,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Believer, on Gar Hole",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -106,54 +130,31 @@
    "date": "2023-07-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Basement",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Basement",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000049"
-  },
-  {
-   "date": "2023-07-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Basement",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000049"
+   "kind": "room_step",
+   "art_id": "ART-000049",
+   "baseline": true
   },
   {
    "date": "2024-10-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Far Out Lounge & Stage",
+   "label": "Now playing theaters",
+   "evidence_venue": "Far Out Lounge & Stage",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000049"
   },
   {
    "date": "2024-11-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Jefferson Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "The Jefferson Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000049"
-  },
-  {
-   "date": "2024-11-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Jefferson Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000049"
-  },
-  {
-   "date": "2025-03-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Blue Room @Third Man Records",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000049"
   }
  ]

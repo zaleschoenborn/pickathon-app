@@ -2,7 +2,7 @@
  "art_id": "ART-001133",
  "name": "Sweeping Promises",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "In a small town in Arkansas, Caufield and Lira began making music together, and after moving to Boston in 2012 they became serial band starters in the East Coast underground.",
-  "p2": "Hunger For A Way Out, in 2020, made Gorilla vs. Bear's albums of the year. In 2022 they played Slab and the Galaxy Barn on Friday and the Grove on Sunday.",
-  "p3": "Good Living Is Coming for You, in 2023, made eight best of 2023 lists, from BrooklynVegan and Exclaim! to Paste.",
+  "closed": "Caufield Schnug knocked on a music building door in college and asked to join a band, and Lira Mondal let him in. Years later, after Boston and a pandemic, the two settled into a Kansas ranch house whose studio the last owners had built for pottery and painting.",
+  "p2": "They played Pickathon in 2022, two years after their debut Hunger for a Way Out. In 2023 Good Living Is Coming for You came out on Feel It and Sub Pop and landed on eight year-end lists.",
+  "p3": "In 2026 they are still in Lawrence, where that studio is a working room for other bands. Schnug has produced dozens of their records and Mondal sits on the board of the all-ages group LAAND. Their third album, You Say I Romanticize, came out August 14, 2026 on Sub Pop after eighteen months of recording, with touring drummer Spenser Gralla, the first time the duo caught its live sound in the studio. Mondal shouts and roars more than before.",
   "caption_2026": "Arkansas to Boston",
   "subject": "Sweeping Promises",
   "title": "Good Living Is Coming for You, 2023",
@@ -43,7 +43,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The duo moves from Arkansas to Boston",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -59,7 +64,14 @@
    "dup_of": "",
    "copy_date": "Aug 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Hunger for a Way Out, on Feel It",
+   "ital": [
+    "Hunger for a Way Out"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -96,7 +108,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "My Eraser, filmed at the Slab",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -111,7 +128,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-06",
@@ -127,7 +149,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Good Living, on Feel It and Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -143,7 +170,16 @@
    "dup_of": "",
    "copy_date": "Aug 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "You Say I Romanticize comes"
+   ],
+   "line": "You Say I Romanticize comes out on Sub Pop",
+   "ital": [
+    "You Say I Romanticize comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -151,63 +187,31 @@
    "date": "2021-09-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "miniBar",
+   "label": "Now playing clubs",
+   "evidence_venue": "miniBar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001133"
-  },
-  {
-   "date": "2021-11-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Market Hotel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001133"
+   "kind": "room_step",
+   "art_id": "ART-001133",
+   "baseline": true
   },
   {
    "date": "2023-08-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
+   "label": "Now playing halls",
+   "evidence_venue": "Music Hall of Williamsburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001133"
-  },
-  {
-   "date": "2023-08-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001133"
   },
   {
    "date": "2024-05-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "L'Aéronef",
+   "label": "Now playing theaters",
+   "evidence_venue": "L'Aéronef",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001133"
-  },
-  {
-   "date": "2025-02-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Bottleneck",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001133"
-  },
-  {
-   "date": "2026-11-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "First Unitarian Church",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001133"
   }
  ]

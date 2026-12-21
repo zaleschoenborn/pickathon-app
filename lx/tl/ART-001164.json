@@ -2,7 +2,7 @@
  "art_id": "ART-001164",
  "name": "The Brothers Comatose",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -48,7 +53,16 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Songs from the Stoop"
+   ],
+   "line": "Songs from the Stoop, their debut",
+   "ital": [
+    "Songs from the Stoop"
+   ],
+   "show": true
   },
   {
    "date": "2012-05",
@@ -63,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Respect The Van",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -79,7 +98,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Play a night at Phil Lesh's Terrapin Crossroads",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-03",
@@ -94,7 +118,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Released City Painted Gold",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -110,7 +139,14 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Golden Grass, on Swamp Jam",
+   "ital": [
+    "Golden Grass"
+   ],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -126,7 +162,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Bush Hall in London, then Dublin's Soundhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -143,7 +184,12 @@
    "dup_of": "",
    "url": "https://www.ents24.com/london-events/bush-hall/the-brothers-comatose/7455831",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -151,144 +197,41 @@
    "date": "2009-04-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Great American Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Great American Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2009-04-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001164"
+   "kind": "room_step",
+   "art_id": "ART-001164",
+   "baseline": true
   },
   {
    "date": "2010-03-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Café du Nord",
+   "label": "Now playing clubs",
+   "evidence_venue": "Café du Nord",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2010-03-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Moe's Alley",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2012-05-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001164"
   },
   {
    "date": "2013-09-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Levitt Pavilion SteelStacks",
+   "label": "Now playing theaters",
+   "evidence_venue": "Levitt Pavilion SteelStacks",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2017-09-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2018-04-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001164"
   },
   {
    "date": "2019-08-18",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2020-12-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Felton Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2021-08-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2023-11-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2024-10-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rialto Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2025-08-31",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Howelsen Hill Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2026-11-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001164"
-  },
-  {
-   "date": "2027-01-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Independent",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001164"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000285",
  "name": "Danny Barnes",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2006,
   2007,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 18,
   "repeats": 0,
-  "rooms": 80,
+  "rooms": 20,
   "first_reach": 20,
   "with_copy_text": 8
  },
@@ -44,7 +44,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Banjo player born Dec 21"
+   ],
+   "line": "",
+   "ital": [
+    "Banjo player born Dec 21"
+   ],
+   "show": false
   },
   {
    "date": "1961-12",
@@ -59,7 +68,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Danny Barnes was born in Temple"
+   ],
+   "line": "",
+   "ital": [
+    "Danny Barnes was born in Temple"
+   ],
+   "show": false
   },
   {
    "date": "1990",
@@ -75,7 +93,12 @@
    "dup_of": "",
    "copy_date": "1990",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Forms the Bad Livers in Austin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1990",
@@ -90,7 +113,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Austin-born banjo virtuoso (Bad Livers"
+   ],
+   "line": "Austin-born banjo virtuoso (Bad Livers, 1990 to 2000) now based near Seattle.",
+   "ital": [
+    "Austin-born banjo virtuoso (Bad Livers"
+   ],
+   "show": true
   },
   {
    "date": "1992",
@@ -105,7 +137,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Founding member of the Bad Livers"
+   ],
+   "show": false
   },
   {
    "date": "1994",
@@ -120,7 +159,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999",
@@ -136,7 +180,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Leaves Austin for the Seattle area",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000",
@@ -151,7 +200,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2001",
@@ -167,7 +221,16 @@
    "dup_of": "",
    "copy_date": "2001",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Things I Done Wrong"
+   ],
+   "line": "Things I Done Wrong, produced by Wayne Horvitz",
+   "ital": [
+    "Things I Done Wrong"
+   ],
+   "show": true
   },
   {
    "date": "2003",
@@ -182,7 +245,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Get Myself Together came"
+   ],
+   "line": "",
+   "ital": [
+    "Get Myself Together came"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -213,7 +285,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The first year at Pendarvis",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -244,7 +321,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Five summers running",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-01",
@@ -260,7 +342,16 @@
    "dup_of": "",
    "copy_date": "Jan 2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Pizza Box"
+   ],
+   "line": "Pizza Box, a solo album, comes out",
+   "ital": [
+    "Pizza Box"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -291,7 +382,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back after four years",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-09",
@@ -306,7 +402,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -321,7 +422,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Man on Fire (ATO, 2020) executive produced by Dave Matthews (Glide headline)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-03",
@@ -337,7 +443,16 @@
    "dup_of": "",
    "copy_date": "Mar 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Man On Fire"
+   ],
+   "line": "Man On Fire, on ATO",
+   "ital": [
+    "Man On Fire"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -352,7 +467,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Bluegrass Album, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -360,720 +480,201 @@
    "date": "2002-05-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Poor David's Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Poor David's Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000285"
+   "kind": "room_step",
+   "art_id": "ART-000285",
+   "baseline": true
   },
   {
    "date": "2002-05-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Poor David's Pub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2002-05-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Poor David's Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Poor David's Pub",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2002-05-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Poor David's Pub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2002-05-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Poor David's Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Poor David's Pub",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2002-05-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Poor David's Pub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2002-05-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Poor David's Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Poor David's Pub",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2002-05-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Poor David's Pub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2002-05-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Poor David's Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Poor David's Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2002-05-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Poor David's Pub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2003-04-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neighborhood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Neighborhood Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2003-04-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neighborhood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Neighborhood Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2003-04-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neighborhood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Neighborhood Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2003-04-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neighborhood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Neighborhood Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2003-04-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neighborhood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Neighborhood Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2003-09-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2003-09-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2003-09-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2003-09-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2003-09-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2004-01-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Laurelthirst Public House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2004-01-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Laurelthirst Public House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2004-01-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Laurelthirst Public House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2004-01-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Laurelthirst Public House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2004-01-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Laurelthirst Public House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2008-12-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cain's Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cain's Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2008-12-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cain's Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cain's Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2008-12-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cain's Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cain's Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2008-12-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cain's Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cain's Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2008-12-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cain's Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cain's Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2009-10-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Chicago",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2009-10-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Chicago",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2009-10-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Chicago",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2009-10-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Chicago",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2009-10-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Chicago",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2010-11-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jazzbones Restaurant & Nightclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2010-11-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jazzbones Restaurant & Nightclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2010-11-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jazzbones Restaurant & Nightclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2010-11-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jazzbones Restaurant & Nightclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2010-11-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jazzbones Restaurant & Nightclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2011-04-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wonder Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2011-04-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wonder Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2011-04-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wonder Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2011-04-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wonder Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2011-04-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wonder Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2012-01-20",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2012-01-20",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2012-01-20",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2012-01-20",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2012-01-20",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2012-01-20",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2012-01-20",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000285"
   },
   {
    "date": "2012-01-20",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2012-01-20",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2012-01-20",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2013-06-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sam's Burger Joint Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2013-06-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sam's Burger Joint Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2013-06-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sam's Burger Joint Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2013-06-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sam's Burger Joint Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2013-06-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sam's Burger Joint Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2014-03-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Haw River Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2014-03-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Haw River Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2014-03-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Haw River Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2014-03-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Haw River Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2014-03-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Haw River Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2015-11-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Goodfoot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2015-11-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Goodfoot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2015-11-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Goodfoot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2015-11-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Goodfoot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2015-11-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Goodfoot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2016-03-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2016-03-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2016-03-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2016-03-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2016-03-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2018-10-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Bartlett",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2018-10-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Bartlett",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2018-10-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Bartlett",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2018-10-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Bartlett",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000285"
-  },
-  {
-   "date": "2018-10-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Bartlett",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000285"
   }
  ]

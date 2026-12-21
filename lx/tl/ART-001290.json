@@ -2,7 +2,7 @@
  "art_id": "ART-001290",
  "name": "Tyler Childers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 30,
   "repeats": 3,
-  "rooms": 14,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 3
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Bottles and Bibles",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -57,7 +62,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Purgatory made year-end lists at NPR Music, Noisey and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -73,7 +83,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Americana Emerging Artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -88,7 +103,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -125,7 +145,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Country Squire, out that Friday",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -140,7 +165,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -155,7 +185,14 @@
    "from": "career_points",
    "dup_of": "RET:02389",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Country Squire made year-end lists at Paste, Rolling Stone and Stereogum",
+   "ital": [
+    "Country Squire made year-end lists at Paste"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -170,7 +207,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -185,7 +227,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -201,7 +248,14 @@
    "dup_of": "",
    "copy_date": "Aug 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Country Squire, his RCA debut, comes out",
+   "ital": [
+    "Country Squire"
+   ],
+   "show": true
   },
   {
    "date": "2019-09",
@@ -216,7 +270,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First Red Rocks headline Sept 30 2019 (sold out)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-12",
@@ -231,7 +290,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -246,7 +310,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Country Solo Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -261,7 +330,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Long Violent History made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-02",
@@ -276,7 +350,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sold-out Rupp Arena (Feb 2020)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-02",
@@ -291,7 +370,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Four sold-out Ryman nights Feb 2020",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -306,7 +390,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -321,7 +410,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 8"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -336,7 +432,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -351,7 +452,14 @@
    "from": "career_points",
    "dup_of": "EV:RM0062172",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Can I Take My Hounds to Heaven? on Hickman Holler, RCA",
+   "ital": [
+    "Released Can I Take My Hounds to Heaven?"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -366,7 +474,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Rustin' in the Rain made year-end lists at PopMatters and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -381,7 +494,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -396,7 +514,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Bourbon & Beyond headliner 2024",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -411,7 +534,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Artist of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -426,7 +554,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best American Roots Performance, Best Country Song and more, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -441,7 +574,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Snipe Hunter made year-end lists at Billboard, BrooklynVegan and God Is In The TV",
+   "ital": [
+    "Snipe Hunter made year-end lists at Billboard"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -456,7 +596,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -471,7 +616,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Contemporary Country Album and Best Country Duo/Group Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -486,7 +636,12 @@
    "from": "career_points",
    "dup_of": "RET:D14e-0009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Snipe Hunter won Album of the Year at the Americana Honors at the Ryman.",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-09",
@@ -501,7 +656,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -509,126 +669,51 @@
    "date": "2013-10-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The 8x10",
+   "label": "Now playing clubs",
+   "evidence_venue": "The 8x10",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2013-11-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The V Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
+   "kind": "room_step",
+   "art_id": "ART-001290",
+   "baseline": true
   },
   {
    "date": "2016-03-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Peoples Bank Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Peoples Bank Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001290"
   },
   {
    "date": "2017-07-26",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2017-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2018-06-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "RiversEdge Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001290"
   },
   {
    "date": "2019-09-30",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001290"
   },
   {
    "date": "2020-05-24",
    "tier": 4,
    "word": "Arenas",
-   "venue": "KFC Yum! Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "KFC Yum! Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2021-09-29",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2023-12-30",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Rupp Arena at Central Bank Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2024-08-23",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "The Gorge Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2025-07-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Alpine Valley Music Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2026-08-13",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Darien Lake Amphitheater, Six Flags Darien Lake",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2027-01-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Evening Muse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001290"
   }
  ]

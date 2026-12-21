@@ -2,7 +2,7 @@
  "art_id": "ART-000720",
  "name": "Leon Bridges",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,17 +15,17 @@
  "counts": {
   "beats": 21,
   "repeats": 1,
-  "rooms": 16,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Leon Bridges was born in Atlanta on July 13, 1989, and raised in Fort Worth, Texas. He signed to Columbia in December 2014 and then played the farm in 2015.",
-  "p2": "Coming Home came out on June 23, 2015, on Columbia, made at Niles City Sound in Fort Worth with White Denim's Austin Jenkins and Josh Block. It peaked at number 6 on the Billboard 200, and in 2016 the Americana Music Association nominated him for Emerging Act of the Year.",
-  "p3": "",
-  "caption_2026": "Fort Worth to Columbia",
+  "closed": "In April 2015 Pickathon was pretty convinced Leon Bridges was the one to watch that year. Three songs he had put on Soundcloud had gone viral in a few short months, and people kept comparing his voice to Sam Cooke. That summer he played the farm.",
+  "p2": "Coming Home came out on June 23, 2015, on Columbia, made at Niles City Sound in Fort Worth, where he was raised. It reached number 6 on the Billboard 200. Pickathon filmed him the next year for its Galaxy Barn Series, and in 2019 his single Bet Ain't Worth the Hand won a Grammy.",
+  "p3": "His fifth album, Happiness Anytime, came out September 25, 2026, and KCRW put it in its top ten of the year. He made it with Jungle's J Lloyd-Watson and Lydia Kitto, whom he met at a festival in Copenhagen, and he wrote it to get moving again, the way he did at his early shows. The 2027 tour opens April 23 in Fort Worth, where he grew up, and includes his first headlining night at Madison Square Garden.",
+  "caption_2026": "Coming Home, then Grammys",
   "subject": "Leon Bridges",
-  "title": "Coming Home",
+  "title": "From Fort Worth to a Grammy",
   "file": "shelf_story_live.csv"
  },
  "beats": [
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "Dec 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Signed to Columbia",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -74,7 +79,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Coming Home summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -89,7 +99,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -104,7 +119,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "First album, Coming Home, released June 23, 2015 on Columbia.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -119,7 +141,14 @@
    "from": "career_points",
    "dup_of": "RET:01719",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Coming Home made year-end lists at American Songwriter, Blare and Clash",
+   "ital": [
+    "Coming Home made year-end lists at American Songwriter"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -134,7 +163,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -149,7 +183,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-06",
@@ -164,7 +203,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-06",
@@ -180,7 +224,16 @@
    "dup_of": "",
    "copy_date": "Jun 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Coming Home"
+   ],
+   "line": "Coming Home, made at Niles City Sound",
+   "ital": [
+    "Coming Home"
+   ],
+   "show": true
   },
   {
    "date": "2015-08",
@@ -195,7 +248,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-12",
@@ -210,7 +268,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -226,7 +289,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "A Grammy nomination for Coming Home",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -241,7 +309,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -256,7 +329,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Music Video, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -272,7 +350,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Good Thing, and a Grammy for one single",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-12",
@@ -287,7 +370,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -302,7 +390,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -317,7 +410,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Gold-Diggers Sound made year-end lists at Good Morning America and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -332,7 +430,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Leon made year-end lists at Clash and KCRW",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -347,7 +450,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Happiness Anytime on Columbia",
+   "ital": [
+    "Released Happiness Anytime"
+   ],
+   "show": false
   },
   {
    "date": "2027",
@@ -362,7 +472,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -370,144 +485,51 @@
    "date": "2014-07-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "Gas Monkey Bar N' Grill",
+   "label": "Now playing halls",
+   "evidence_venue": "Gas Monkey Bar N' Grill",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000720"
+   "kind": "room_step",
+   "art_id": "ART-000720",
+   "baseline": true
   },
   {
    "date": "2014-11-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "White Water Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "White Water Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2014-11-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Stone Fox",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000720"
   },
   {
    "date": "2015-03-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Wang Theatre, Boch Center",
+   "label": "Now playing theaters",
+   "evidence_venue": "Wang Theatre, Boch Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2015-09-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sala La Riviera",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000720"
   },
   {
    "date": "2016-05-30",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Memorial Stadium",
+   "label": "Now playing arenas",
+   "evidence_venue": "Memorial Stadium",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000720"
   },
   {
    "date": "2016-09-23",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2016-09-23",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2017-04-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Maple Leaf Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2018-09-07",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2019-09-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Symphony Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2021-10-05",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2022-08-29",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Theater of the Clouds, Moda Center, Rose Quarter",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2023-05-18",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "The Pavilion at Toyota Music Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2026-10-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000720"
-  },
-  {
-   "date": "2027-07-23",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Merriweather Post Pavilion",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000720"
   }
  ]

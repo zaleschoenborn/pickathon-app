@@ -2,7 +2,7 @@
  "art_id": "ART-001253",
  "name": "Those Darlins",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Those Darlins form in Murfreesboro"
+   ],
+   "line": "Those Darlins form in Murfreesboro, Tennessee",
+   "ital": [
+    "Those Darlins form in Murfreesboro"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -50,7 +59,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Debut Those Darlins"
+   ],
+   "line": "",
+   "ital": [
+    "Debut Those Darlins"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -65,7 +83,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -81,7 +104,14 @@
    "dup_of": "",
    "copy_date": "Mar 2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Screws Get Loose, on Oh Wow Dang",
+   "ital": [
+    "Screws Get Loose"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -97,7 +127,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Blur the Line, their third record, comes out",
+   "ital": [
+    "Blur the Line"
+   ],
+   "show": true
   },
   {
    "date": "2013-10",
@@ -112,7 +149,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Blur the Line on Oh Wow Dang Records",
+   "ital": [
+    "Released Blur the Line"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -155,7 +199,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Blur the Line",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-07",
@@ -170,7 +219,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -185,7 +239,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "Blur the Line,",
+    "Into the Wilderness",
+    "That Man."
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -201,7 +264,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Final shows, then the end",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -209,72 +277,31 @@
    "date": "2009-07-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "IOTA Club & Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "IOTA Club & Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001253"
-  },
-  {
-   "date": "2009-07-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001253"
+   "kind": "room_step",
+   "art_id": "ART-001253",
+   "baseline": true
   },
   {
    "date": "2009-09-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Orange Peel",
+   "label": "Now playing halls",
+   "evidence_venue": "The Orange Peel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001253"
-  },
-  {
-   "date": "2010-09-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001253"
   },
   {
    "date": "2012-07-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Terminal 5",
+   "label": "Now playing theaters",
+   "evidence_venue": "Terminal 5",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001253"
-  },
-  {
-   "date": "2012-07-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Terminal 5",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001253"
-  },
-  {
-   "date": "2013-10-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Black Cat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001253"
-  },
-  {
-   "date": "2015-03-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Exit/In",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001253"
   }
  ]

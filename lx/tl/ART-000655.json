@@ -2,7 +2,7 @@
  "art_id": "ART-000655",
  "name": "Karl Blau",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 11,
   "repeats": 1,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Multi-instrumentalist from Anacortes"
+   ],
+   "line": "",
+   "ital": [
+    "Multi-instrumentalist from Anacortes"
+   ],
+   "show": false
   },
   {
    "date": "1997-10",
@@ -57,7 +66,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Shell Collection",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -72,7 +86,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Beneath Waves",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-05",
@@ -87,7 +106,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Dance Positive",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-09",
@@ -102,7 +126,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Nature's Got Away on K",
+   "ital": [
+    "Released Nature's Got Away"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -117,7 +148,14 @@
    "from": "career_points",
    "dup_of": "RET:01105",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Introducing Karl Blau made year-end lists at Drift, Les Inrocks and Rough Trade",
+   "ital": [
+    "Introducing Karl Blau made year-end lists at Drift"
+   ],
+   "show": false
   },
   {
    "date": "2016-05",
@@ -133,7 +171,16 @@
    "dup_of": "",
    "copy_date": "May 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Introducing Karl Blau"
+   ],
+   "line": "Introducing Karl Blau, on Bella Union",
+   "ital": [
+    "Introducing Karl Blau"
+   ],
+   "show": true
   },
   {
    "date": "2017-11",
@@ -148,7 +195,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Out Her Space on Bella Union",
+   "ital": [
+    "Released Out Her Space"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -191,7 +245,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Forty records in",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -207,7 +266,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Opal Eskar, with War on Drugs members, releases an EP",
+   "ital": [
+    "Opal Eskar"
+   ],
+   "show": true
   },
   {
    "date": "2024-10",
@@ -223,7 +289,14 @@
    "dup_of": "",
    "copy_date": "Oct 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Vultures of Love, a solo album",
+   "ital": [
+    "Vultures of Love"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -231,81 +304,41 @@
    "date": "2005-09-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Paradiso Bovenzaal (Upstairs Hall)",
+   "label": "Now playing clubs",
+   "evidence_venue": "Paradiso Bovenzaal (Upstairs Hall)",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000655"
-  },
-  {
-   "date": "2005-09-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Paradiso Bovenzaal (Upstairs Hall)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000655"
+   "kind": "room_step",
+   "art_id": "ART-000655",
+   "baseline": true
   },
   {
    "date": "2006-10-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "First Unitarian Church",
+   "label": "Now playing halls",
+   "evidence_venue": "First Unitarian Church",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000655"
-  },
-  {
-   "date": "2006-10-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "First Unitarian Church",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000655"
-  },
-  {
-   "date": "2007-10-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hideout",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000655"
   },
   {
    "date": "2009-06-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Arena Wien",
+   "label": "Now playing theaters",
+   "evidence_venue": "Arena Wien",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000655"
-  },
-  {
-   "date": "2016-11-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000655"
-  },
-  {
-   "date": "2019-09-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mercury Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000655"
   },
   {
    "date": "2025-09-21",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "The Pavilion at Star Lake",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "The Pavilion at Star Lake",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000655"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000803",
  "name": "McKinley Dixon",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Who Taught You To Hate Yourself?",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -50,7 +55,12 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "For My Mama and Anyone Who Look Like Her",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -66,7 +76,14 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Beloved! Paradise! Jazz!?, a Libera nominee",
+   "ital": [
+    "Beloved! Paradise! Jazz!?"
+   ],
+   "show": true
   },
   {
    "date": "2023-11",
@@ -82,7 +99,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Playing Pitchfork's festival in London that November",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -119,7 +141,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Slab, Galaxy Barn, Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -134,7 +161,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Magic, Alive! made year-end lists at BrooklynVegan, Consequence and EARMILK",
+   "ital": [
+    "Magic"
+   ],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -150,7 +184,17 @@
    "dup_of": "",
    "copy_date": "Jun 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Magic",
+    "No. 2"
+   ],
+   "line": "Magic, Alive!, The Independent's No. 2",
+   "ital": [
+    "Magic"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -158,54 +202,21 @@
    "date": "2019-04-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Monkey House",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Monkey House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000803"
-  },
-  {
-   "date": "2019-07-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Aquarium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000803"
+   "kind": "room_step",
+   "art_id": "ART-000803",
+   "baseline": true
   },
   {
    "date": "2021-11-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000803"
-  },
-  {
-   "date": "2021-11-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hollywood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000803"
-  },
-  {
-   "date": "2023-05-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "One Church Brighton",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000803"
-  },
-  {
-   "date": "2025-10-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Debaser Strand",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000803"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000123",
  "name": "Boy Golden",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Boy Golden's album For Eden was nominated for Contemporary Roots Album of the Year in 2025. In 2026 he came to the farm. He was one of five nominees for Emerging Act of the Year at the 2026 Americana Honors and Awards.",
-  "p2": "Ken Pomeroy won that award, and in September 2026 Boy Golden took a Ryman stage.",
-  "p3": "",
+  "closed": "Liam Duncan, who performs as Boy Golden, started his first bands in Manitoba at about 12, and at the 2023 Winnipeg Folk Festival he got a prime Saturday night slot when Sierra Ferrell canceled at the last minute.",
+  "p2": "That set changed the band's trajectory, he says. His 2021 debut, Church of Better Daze, had already reached Canadian alternative radio, and his fourth album, Best of Our Possible Lives, came out February 13, 2026 on Six Shooter Records, made in Los Angeles with producer Robbie Lackritz.",
+  "p3": "He wrote it around big questions about suffering, love and friendship, drawing on Buddhism and meditation, and says the spiritual life and the day to day are not separate. He wanted songs that make a larger point without turning tell-all. He came to the farm in 2026, and was one of five nominees for Emerging Act of the Year at the 2026 Americana Honors and Awards.",
   "caption_2026": "His first Pickathon.",
   "subject": "Boy Golden",
   "title": "For Eden, a Ryman stage and the farm.",
@@ -43,7 +43,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A Juno nomination for contemporary roots album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -59,7 +64,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Canadian Folk Music Award, Contemporary Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -90,7 +100,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A 1 a.m. Galaxy Barn set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -105,7 +120,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "Billboard Canada Modern Rock No. 1",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -121,7 +143,12 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Best of Our Possible Lives makes the Polaris long list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -136,7 +163,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A Ryman stage, September 2026.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -152,7 +184,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Plays the Ryman as an Americana nominee",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -160,72 +197,31 @@
    "date": "2021-11-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Horseshoe Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Horseshoe Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000123"
-  },
-  {
-   "date": "2021-11-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Horseshoe Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000123"
+   "kind": "room_step",
+   "art_id": "ART-000123",
+   "baseline": true
   },
   {
    "date": "2022-09-22",
    "tier": 2,
    "word": "Theaters",
-   "venue": "MTELUS",
+   "label": "Now playing theaters",
+   "evidence_venue": "MTELUS",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000123"
   },
   {
    "date": "2023-10-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hollywood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Hollywood Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000123"
-  },
-  {
-   "date": "2023-10-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Louis'",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000123"
-  },
-  {
-   "date": "2025-10-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Neurolux",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000123"
-  },
-  {
-   "date": "2026-03-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Kelowna Community Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000123"
-  },
-  {
-   "date": "2027-01-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Aisle 5",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000123"
   }
  ]

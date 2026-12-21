@@ -2,7 +2,7 @@
  "art_id": "ART-001343",
  "name": "Will Paquin",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -35,7 +35,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "Chandelier,"
+   ],
+   "line": "\"Chandelier,\" his first single",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -72,7 +79,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Windmill Thursday, Galaxy Barn Sunday",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -88,7 +100,14 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Hahaha, his first album, comes out",
+   "ital": [
+    "Hahaha"
+   ],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -104,7 +123,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Playing London Calling at Paradiso in Amsterdam",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -120,7 +144,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Pitchfork's festival bills, Paris and London",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -128,27 +157,21 @@
    "date": "2023-08-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "PhilaMOCA",
+   "label": "Now playing clubs",
+   "evidence_venue": "PhilaMOCA",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001343"
-  },
-  {
-   "date": "2023-08-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "DC9 Nightclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001343"
+   "kind": "room_step",
+   "art_id": "ART-001343",
+   "baseline": true
   },
   {
    "date": "2025-10-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001343"
   }
  ]

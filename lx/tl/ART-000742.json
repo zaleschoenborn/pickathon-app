@@ -2,7 +2,7 @@
  "art_id": "ART-000742",
  "name": "Liz Vice",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-10",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -98,7 +108,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Weeks before There&#x27;s a Light",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -113,7 +128,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "First album, There's a Light, released nationally September 25, 2015 on Ramseur Records.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2015-09",
@@ -129,7 +151,16 @@
    "dup_of": "",
    "copy_date": "Sep 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "There's a Light"
+   ],
+   "line": "There's a Light, on the R&B chart",
+   "ital": [
+    "There's a Light"
+   ],
+   "show": true
   },
   {
    "date": "2017-09",
@@ -144,7 +175,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Mercury & Lightning on Capitol"
+   ],
+   "line": "Released Mercury & Lightning on Capitol, Lionhawk Records",
+   "ital": [
+    "Released Mercury & Lightning"
+   ],
+   "show": false
   },
   {
    "date": "2018-06",
@@ -160,7 +200,12 @@
    "dup_of": "",
    "copy_date": "Jun 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Save Me, on her own label",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -168,63 +213,31 @@
    "date": "2015-09-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "McMenamins White Eagle Saloon",
+   "label": "Now playing clubs",
+   "evidence_venue": "McMenamins White Eagle Saloon",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000742"
-  },
-  {
-   "date": "2015-09-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "McMenamins White Eagle Saloon",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000742"
+   "kind": "room_step",
+   "art_id": "ART-000742",
+   "baseline": true
   },
   {
    "date": "2015-12-31",
    "tier": 1,
    "word": "Halls",
-   "venue": "Wonder Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Wonder Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000742"
-  },
-  {
-   "date": "2016-09-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000742"
   },
   {
    "date": "2018-04-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "State Theatre of Ithaca",
+   "label": "Now playing theaters",
+   "evidence_venue": "State Theatre of Ithaca",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000742"
-  },
-  {
-   "date": "2018-12-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Apollo Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000742"
-  },
-  {
-   "date": "2019-11-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Star Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000742"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001151",
  "name": "The Altons",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 3
  },
@@ -32,7 +32,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released In The Meantime on Cosmica Records",
+   "ital": [
+    "Released In The Meantime"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -48,7 +55,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Over and Over goes viral as Otra Vez",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -64,7 +76,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A Penrose Records find",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -79,7 +96,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sold out Chicago's Thalia Hall",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -94,7 +116,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Heartache In Room 14 made year-end lists at Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -110,7 +137,12 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Heartache in Room 14, on Daptone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -125,7 +157,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -133,63 +170,41 @@
    "date": "2017-03-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Continental Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Continental Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001151"
-  },
-  {
-   "date": "2017-10-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Continental Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001151"
+   "kind": "room_step",
+   "art_id": "ART-001151",
+   "baseline": true
   },
   {
    "date": "2021-12-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Teragram Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Teragram Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001151"
-  },
-  {
-   "date": "2021-12-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Teragram Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001151"
   },
   {
    "date": "2022-07-03",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001151"
   },
   {
    "date": "2025-07-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Luther Burbank Center for the Arts",
+   "label": "Now playing theaters",
+   "evidence_venue": "Luther Burbank Center for the Arts",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001151"
-  },
-  {
-   "date": "2025-08-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Brooklyn Bowl, The LINQ Promenade",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001151"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000701",
  "name": "Lambchop",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 24,
   "repeats": 0,
-  "rooms": 22,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released I Hope You're Sitting Down on Merge",
+   "ital": [
+    "Released I Hope You're Sitting Down"
+   ],
+   "show": false
   },
   {
    "date": "1996-01",
@@ -57,7 +64,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released How I Quit Smoking on Merge",
+   "ital": [
+    "Released How I Quit Smoking"
+   ],
+   "show": false
   },
   {
    "date": "1997-09",
@@ -72,7 +86,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Thriller on Merge",
+   "ital": [
+    "Released Thriller"
+   ],
+   "show": false
   },
   {
    "date": "1998-09",
@@ -87,7 +108,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released What Another Man Spills on Merge",
+   "ital": [
+    "Released What Another Man Spills"
+   ],
+   "show": false
   },
   {
    "date": "1999",
@@ -102,7 +130,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000-02",
@@ -117,7 +150,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Nixon on Merge",
+   "ital": [
+    "Released Nixon"
+   ],
+   "show": false
   },
   {
    "date": "2002-02",
@@ -132,7 +172,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Is A Woman on Merge"
+   ],
+   "line": "Released Is A Woman on Merge, City Slang, Spunk",
+   "ital": [
+    "Released Is A Woman"
+   ],
+   "show": false
   },
   {
    "date": "2004-02",
@@ -147,7 +196,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Aw C'Mon on Merge",
+   "ital": [
+    "Released Aw C'Mon"
+   ],
+   "show": false
   },
   {
    "date": "2006-08",
@@ -162,7 +218,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Damaged on Merge",
+   "ital": [
+    "Released Damaged"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -177,7 +240,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-10",
@@ -192,7 +260,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released OH (Ohio) on Merge",
+   "ital": [
+    "Released OH (Ohio)"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -208,7 +283,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mr. M, on Pitchfork's list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -223,7 +303,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Mr. M made year-end lists at Beats Per Minute, Cokemachineglow and Consequence of Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-05",
@@ -238,7 +323,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -253,7 +343,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "FLOTUS made year-end lists at American Songwriter, BrooklynVegan and Consequence of Sound",
+   "ital": [
+    "FLOTUS made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -268,7 +365,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -284,7 +386,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "FLOTUS grows out of his HeCTA side project",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -315,7 +422,14 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their fourteenth album, new that year",
+   "ital": [
+    "Their fourteenth album"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -330,7 +444,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-11",
@@ -345,7 +464,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Trip on Merge",
+   "ital": [
+    "Released Trip"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -360,7 +486,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Showtunes made year-end lists at God Is In The TV and The FADER",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -375,7 +506,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "NPR called 2022's The Bible Wagner's best album in a decade.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -390,7 +526,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Bible made year-end lists at Les Inrocks, MAGNET and MOJO",
+   "ital": [
+    "The Bible made year-end lists at Les Inrocks"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -405,7 +548,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Punching the Clown made year-end lists at Rough Trade",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -413,198 +561,31 @@
    "date": "1995-05-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "1995-05-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
+   "kind": "room_step",
+   "art_id": "ART-000701",
+   "baseline": true
   },
   {
    "date": "1996-04-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Arge Nonntal",
+   "label": "Now playing clubs",
+   "evidence_venue": "Arge Nonntal",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "1996-04-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Arge Nonntal",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "1997-05-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Metro",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000701"
   },
   {
    "date": "1998-10-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "VEGA",
+   "label": "Now playing theaters",
+   "evidence_venue": "VEGA",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "1998-10-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "1999-04-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pearl Street",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2000-12-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Vicar Street",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2003-04-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Castro Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2004-08-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "De Montfort Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2005-03-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Corner Hotel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2006-10-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2007-07-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Kulturzentrum Tollhaus",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2008-10-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2009-11-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tripod",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2010-11-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cirque Royal",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2013-06-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Warsaw",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2014-07-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2015-07-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Barcelona Arts on Stage (BARTS)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2022-12-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "World Cafe Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2023-11-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "De Warande",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000701"
   }
  ]

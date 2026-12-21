@@ -2,7 +2,7 @@
  "art_id": "ART-000381",
  "name": "Dummy",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Dummy's album Free Energy made two year-end lists in 2024, including PopMatters' 10 best psychedelic albums. They came to the farm in 2025. In August 2026 they announced a signing to Polyvinyl, with the album do you love the color of the sky?",
-  "p2": "out October 16.",
-  "p3": "",
+  "closed": "Dummy's guitarist Joe Trainor and drummer Alex Ewell describe the band as a rock band making electronic music that is performed for real, with guitars run through pedals and mixers and drum hardware triggering effects.",
+  "p2": "Their album Free Energy made two year-end lists in 2024, including PopMatters' ten best psychedelic albums, and they came to the farm in 2025. In August 2026 they announced a signing to Polyvinyl.",
+  "p3": "do you love the color of the sky?, out October 16, 2026 on Polyvinyl, draws on the Bristol sound, trip-hop, Aphex Twin, My Bloody Valentine and Goldie's Timeless more than the Manchester bands listeners compare them to. Ewell says the response has been remarkable. Next they would like to score a film or a video game.",
   "caption_2026": "Their one visit to the farm.",
   "subject": "Dummy",
   "title": "From Free Energy to Polyvinyl.",
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Mandatory Enjoyment on Trouble in Mind",
+   "ital": [
+    "Released Mandatory Enjoyment"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -58,7 +65,14 @@
    "dup_of": "",
    "copy_date": "Sep 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Free Energy, on Trouble in Mind",
+   "ital": [
+    "Free Energy"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -95,7 +109,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A 1 a.m. Galaxy Barn set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -111,7 +130,12 @@
    "dup_of": "",
    "copy_date": "Aug 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Signed with Polyvinyl",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -127,7 +151,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "do you love the color of the sky? comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -135,54 +164,31 @@
    "date": "2021-11-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Zebulon",
+   "label": "Now playing clubs",
+   "evidence_venue": "Zebulon",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000381"
-  },
-  {
-   "date": "2021-12-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Soda Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000381"
+   "kind": "room_step",
+   "art_id": "ART-000381",
+   "baseline": true
   },
   {
    "date": "2022-04-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Masquerade",
+   "label": "Now playing halls",
+   "evidence_venue": "The Masquerade",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000381"
-  },
-  {
-   "date": "2022-04-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Masquerade",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000381"
   },
   {
    "date": "2022-09-22",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Brighton Dome",
+   "label": "Now playing theaters",
+   "evidence_venue": "Brighton Dome",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000381"
-  },
-  {
-   "date": "2024-11-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "I.BOAT",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000381"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001166",
  "name": "The Cactus Blossoms",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 11,
   "repeats": 1,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -48,7 +53,14 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A first album, self-released",
+   "ital": [
+    "A first album"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -63,7 +75,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Their self-released debut album"
+   ],
+   "line": "",
+   "ital": [
+    "Their self-released debut album"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -78,7 +99,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "They"
+   ],
+   "line": "",
+   "ital": [
+    "They"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -93,7 +123,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -108,7 +143,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First studio album You're Dreaming"
+   ],
+   "show": false
   },
   {
    "date": "2016-01",
@@ -124,7 +166,16 @@
    "dup_of": "RET:01660",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "You're Dreaming"
+   ],
+   "line": "You're Dreaming, produced by JD McPherson",
+   "ital": [
+    "You're Dreaming"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -139,7 +190,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "You're Dreaming made year-end lists at God Is In The TV",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-02",
@@ -154,7 +210,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released One Day on Walkie Talkie Records",
+   "ital": [
+    "Released One Day"
+   ],
+   "show": false
   },
   {
    "date": "2024-08",
@@ -169,7 +232,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Every Time I Think About You on Walkie Talkie Records",
+   "ital": [
+    "Released Every Time I Think About You"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -185,7 +255,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Town Hall, New York",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -193,90 +268,31 @@
    "date": "2011-11-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Aster Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "Aster Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001166"
-  },
-  {
-   "date": "2011-11-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Turf Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001166"
+   "kind": "room_step",
+   "art_id": "ART-001166",
+   "baseline": true
   },
   {
    "date": "2013-04-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Bell House",
+   "label": "Now playing halls",
+   "evidence_venue": "The Bell House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001166"
-  },
-  {
-   "date": "2016-07-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Hangar",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001166"
   },
   {
    "date": "2016-11-26",
    "tier": 2,
    "word": "Theaters",
-   "venue": "First Avenue",
+   "label": "Now playing theaters",
+   "evidence_venue": "First Avenue",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001166"
-  },
-  {
-   "date": "2019-08-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001166"
-  },
-  {
-   "date": "2020-04-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aggie Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001166"
-  },
-  {
-   "date": "2022-05-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001166"
-  },
-  {
-   "date": "2023-05-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Hangar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001166"
-  },
-  {
-   "date": "2027-01-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Turf Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001166"
   }
  ]

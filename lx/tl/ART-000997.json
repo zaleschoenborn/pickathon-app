@@ -2,7 +2,7 @@
  "art_id": "ART-000997",
  "name": "Reyna Tropical",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Fabi Reyna starts Reyna Tropical with Sumohair",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Malegría made year-end lists at PopMatters and TIME",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -65,7 +75,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-03",
@@ -81,7 +96,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Malegría, one of TIME's ten best",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -112,7 +132,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Late Thursday on Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -128,7 +153,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Helado Tropical, with Helado Negro",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -136,45 +166,21 @@
    "date": "2018-12-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Thalia Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Thalia Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000997"
-  },
-  {
-   "date": "2018-12-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Thalia Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000997"
+   "kind": "room_step",
+   "art_id": "ART-000997",
+   "baseline": true
   },
   {
    "date": "2022-12-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Teragram Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Teragram Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000997"
-  },
-  {
-   "date": "2024-09-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Empire Control Room & Garage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000997"
-  },
-  {
-   "date": "2025-07-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Jazz Cafe",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000997"
   }
  ]

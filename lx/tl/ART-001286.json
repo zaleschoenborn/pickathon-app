@@ -2,7 +2,7 @@
  "art_id": "ART-001286",
  "name": "TV Priest",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "TV Priest formed in London in 2019 around Charlie Drinkwater, Alex Sprogis, Nic Bueth and Ed Kelland, and signed to Sub Pop after playing a single gig, in an industrial freezer in November 2019.",
-  "p2": "Uppers came out February 5, 2021 and made two year-end lists. By the time they played the Galaxy Barn on Thursday and Cherry Hill on Friday in 2022, My Other People had followed on June 17, and Pickathon's bio said they might never have made it without a hard look at how they became who they were.",
-  "p3": "In 2026 they released Cartoons on AMK and Kartel.",
+  "closed": "In November 2019 TV Priest played a single gig, in an industrial freezer in London, and signed to Sub Pop. The band had formed that year around Charlie Drinkwater, Alex Sprogis, Nic Bueth and Ed Kelland.",
+  "p2": "Uppers came out February 5, 2021 and made two year end lists. By the time they played the Galaxy Barn on Thursday and Cherry Hill on Friday in 2022, My Other People had followed on June 17.",
+  "p3": "They returned in 2026 with their first new music in four years, the single The Mud Never Dries, then the album Cartoons on AMK and Kartel. It leads with a love song, which Drinkwater says they had never written, though love is what made them form the band. He is also an illustrator, and wrote for Clash about the cartoons of his childhood, from Wile E. Coyote to a film about a couple after a nuclear attack.",
   "caption_2026": "London post-punk",
   "subject": "TV Priest",
   "title": "Cartoons, released 2026",
@@ -43,7 +43,16 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Form in London"
+   ],
+   "line": "Form in London, sign to Sub Pop",
+   "ital": [
+    "Form in London"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -58,7 +67,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-02",
@@ -74,7 +88,16 @@
    "dup_of": "",
    "copy_date": "Feb 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Uppers"
+   ],
+   "line": "Uppers, their Sub Pop debut",
+   "ital": [
+    "Uppers"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -111,7 +134,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "One in the morning, the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-06",
@@ -127,7 +155,16 @@
    "dup_of": "",
    "copy_date": "Jun 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "My Other People comes"
+   ],
+   "line": "My Other People comes out on Sub Pop",
+   "ital": [
+    "My Other People comes"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -143,7 +180,16 @@
    "dup_of": "",
    "copy_date": "Nov 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Cartoons"
+   ],
+   "line": "Cartoons, on Kartel",
+   "ital": [
+    "Cartoons"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -151,45 +197,21 @@
    "date": "2020-10-28",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Shacklewell Arms",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Shacklewell Arms",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001286"
-  },
-  {
-   "date": "2020-10-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Prince Albert",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001286"
+   "kind": "room_step",
+   "art_id": "ART-001286",
+   "baseline": true
   },
   {
    "date": "2022-11-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "Scala",
+   "label": "Now playing halls",
+   "evidence_venue": "Scala",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001286"
-  },
-  {
-   "date": "2022-11-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Tetris",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001286"
-  },
-  {
-   "date": "2024-11-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Lexington",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001286"
   }
  ]

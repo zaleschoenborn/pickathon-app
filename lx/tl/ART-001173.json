@@ -2,7 +2,7 @@
  "art_id": "ART-001173",
  "name": "The Deep Dark Woods",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Roots & Traditional Album of the Year: Group (2003, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -47,7 +52,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -62,7 +72,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -77,7 +92,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -93,7 +113,12 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Winter Hours comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-10",
@@ -108,7 +133,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Place I Left Behind",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -123,7 +153,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Emerging Artist of the Year at the 2012 Americana Music Awards.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -138,7 +173,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Group, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -153,7 +193,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -168,7 +213,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-11",
@@ -184,7 +234,12 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Canadian Folk award, The Place I Left Behind",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-05",
@@ -199,7 +254,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Changing Faces",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-10",
@@ -215,7 +275,12 @@
    "dup_of": "",
    "copy_date": "Oct 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The Circle Remains comes out that October",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -223,135 +288,31 @@
    "date": "2006-10-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Amigos Cantina",
+   "label": "Now playing clubs",
+   "evidence_venue": "Amigos Cantina",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2006-10-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Amigos Cantina",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001173"
+   "kind": "room_step",
+   "art_id": "ART-001173",
+   "baseline": true
   },
   {
    "date": "2009-06-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "Louis'",
+   "label": "Now playing halls",
+   "evidence_venue": "Louis'",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2009-10-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Gateway at SAIT",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2010-09-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Louis' Pub, University of Saskatchewan",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2011-09-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Loft",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001173"
   },
   {
    "date": "2011-11-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ryman Auditorium",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ryman Auditorium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2012-09-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2017-11-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rum Runners",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2018-06-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Shaw Amphitheatre, Banff Centre for Arts and Creativity",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2019-05-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rum Runners",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2021-09-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "De Casino",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2022-08-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "John Dee",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2025-09-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Patronaat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001173"
-  },
-  {
-   "date": "2026-09-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bo's Bar & Grill",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001173"
   }
  ]

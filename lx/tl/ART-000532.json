@@ -2,7 +2,7 @@
  "art_id": "ART-000532",
  "name": "House and Land",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "House and Land made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -57,7 +62,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Asheville"
+   ],
+   "line": "",
+   "ital": [
+    "Asheville"
+   ],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -73,7 +87,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Self-titled debut on Thrill Jockey",
+   "ital": [
+    "Self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -89,7 +110,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Magnet ranks the debut 25th of the year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -126,7 +152,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Lucky Barn session, filmed",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -142,7 +173,14 @@
    "dup_of": "",
    "copy_date": "Jun 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Across the Field, their second album",
+   "ital": [
+    "Across the Field"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -150,19 +188,12 @@
    "date": "2017-03-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Mill",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Mill",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000532"
-  },
-  {
-   "date": "2017-07-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Constellation",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000532"
+   "kind": "room_step",
+   "art_id": "ART-000532",
+   "baseline": true
   }
  ]
 }

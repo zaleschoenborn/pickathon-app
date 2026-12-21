@@ -2,7 +2,7 @@
  "art_id": "ART-000806",
  "name": "Meatbodies",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2017,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 12,
   "repeats": 1,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -44,7 +44,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Chad Ubovich started as bassist"
+   ],
+   "line": "",
+   "ital": [
+    "Chad Ubovich started as bassist"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -60,7 +69,12 @@
    "dup_of": "RET:01340",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Starts Meatbodies in Los Angeles",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -75,7 +89,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Self-titled debut in 2014; Alice came out Feb 10, 2017.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -90,7 +109,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Self-titled debut"
+   ],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -105,7 +131,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The self-titled debut (Oct 13"
+   ],
+   "line": "The self-titled debut (Oct 13, 2014, In the Red) was mixed by Chris Woodhouse.",
+   "ital": [
+    "The self-titled debut (Oct 13"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -136,7 +171,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -167,7 +207,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back two years on",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -182,7 +227,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Alice (In the Red"
+   ],
+   "show": false
   },
   {
    "date": "2017-02",
@@ -197,7 +249,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Second album Alice on In the Red"
+   ],
+   "line": "",
+   "ital": [
+    "Second album Alice"
+   ],
+   "show": false
   },
   {
    "date": "2021-09",
@@ -212,7 +273,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Third album 333 followed.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -228,7 +294,12 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Flora Ocean Tiger Bloom",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -259,7 +330,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Three visits in eleven years",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -267,81 +343,31 @@
    "date": "2014-05-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Brick & Mortar Music Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Brick & Mortar Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000806"
-  },
-  {
-   "date": "2014-07-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000806"
+   "kind": "room_step",
+   "art_id": "ART-000806",
+   "baseline": true
   },
   {
    "date": "2015-01-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Regent Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "The Regent Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000806"
-  },
-  {
-   "date": "2015-01-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Regent Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000806"
   },
   {
    "date": "2016-04-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "La Coopérative de Mai",
+   "label": "Now playing theaters",
+   "evidence_venue": "La Coopérative de Mai",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000806"
-  },
-  {
-   "date": "2019-04-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "El Cid",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000806"
-  },
-  {
-   "date": "2022-10-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lola's Saloon",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000806"
-  },
-  {
-   "date": "2023-07-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Brudenell Social Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000806"
-  },
-  {
-   "date": "2024-05-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paper Tiger",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000806"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000771",
  "name": "Madison Cunningham",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 21,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Who Are You Now on Verve Forecast",
+   "ital": [
+    "Released Who Are You Now"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -49,7 +56,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Americana Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-02",
@@ -64,7 +76,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -79,7 +96,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -94,7 +116,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album and Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -109,7 +136,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Revealer made year-end lists at Northern Transmissions Best Albums of, Paste and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -146,7 +178,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Six months after the Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -162,7 +199,12 @@
    "dup_of": "",
    "copy_date": "Feb 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Revealer, Best Folk Album Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -177,7 +219,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -192,7 +239,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -207,7 +259,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-01",
@@ -222,7 +279,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-11",
@@ -237,7 +299,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -252,7 +319,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -267,7 +339,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [
+    "Inventing the Wheel"
+   ],
+   "line": "\"Inventing the Wheel\" took a Grammy nomination in 2024 (Wikipedia)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-10",
@@ -283,7 +362,16 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Cunningham Bird"
+   ],
+   "line": "Cunningham Bird, made with Andrew Bird",
+   "ital": [
+    "Cunningham Bird"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -298,7 +386,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Americana Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -313,7 +406,17 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Ace (Oct 10 2025)",
+    "No. 25"
+   ],
+   "line": "Ace (Oct 10 2025), 'Break the Jaw' No. 25 AAA airplay",
+   "ital": [
+    "Ace (Oct 10 2025)"
+   ],
+   "show": false
   },
   {
    "date": "2025-10",
@@ -328,7 +431,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Ace on Verve Forecast",
+   "ital": [
+    "Released Ace"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -344,7 +454,12 @@
    "dup_of": "",
    "copy_date": "Nov 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Ace, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027",
@@ -359,7 +474,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best American Roots Song, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -367,81 +487,31 @@
    "date": "2016-11-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Largo at the Coronet",
+   "label": "Now playing clubs",
+   "evidence_venue": "Largo at the Coronet",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2016-11-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Largo at the Coronet",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000771"
+   "kind": "room_step",
+   "art_id": "ART-000771",
+   "baseline": true
   },
   {
    "date": "2018-08-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Commonwealth Room",
+   "label": "Now playing halls",
+   "evidence_venue": "The Commonwealth Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2018-08-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Commonwealth Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000771"
   },
   {
    "date": "2019-03-07",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Rustic",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Rustic",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2019-03-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Rustic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2020-01-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2025-12-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Largo at the Coronet",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2026-02-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "De Roma",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000771"
   }
  ]

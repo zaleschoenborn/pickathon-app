@@ -2,7 +2,7 @@
  "art_id": "ART-000243",
  "name": "Clumsy Lovers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2001
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The band comes together in Vancouver",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -53,7 +58,12 @@
    "play": "",
    "sets": [],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A touring band by then",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -69,7 +79,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "More than 270 shows in one year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -84,7 +99,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-01",
@@ -99,7 +119,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-02",
@@ -114,7 +139,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "After the Flood came"
+   ],
+   "line": "",
+   "ital": [
+    "After the Flood came"
+   ],
+   "show": false
   },
   {
    "date": "2005-06",
@@ -130,7 +164,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Smart Kid comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -138,90 +177,31 @@
    "date": "2001-09-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "Aladdin Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Aladdin Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000243"
-  },
-  {
-   "date": "2001-09-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aladdin Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000243"
+   "kind": "room_step",
+   "art_id": "ART-000243",
+   "baseline": true
   },
   {
    "date": "2002-09-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Tractor Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Tractor Tavern",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000243"
   },
   {
    "date": "2004-12-09",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000243"
-  },
-  {
-   "date": "2005-06-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000243"
-  },
-  {
-   "date": "2007-06-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000243"
-  },
-  {
-   "date": "2008-02-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000243"
-  },
-  {
-   "date": "2009-05-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Knitting Factory Concert House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000243"
-  },
-  {
-   "date": "2012-01-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000243"
-  },
-  {
-   "date": "2013-11-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Knitting Factory Concert House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000243"
   }
  ]

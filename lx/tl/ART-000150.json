@@ -2,7 +2,7 @@
  "art_id": "ART-000150",
  "name": "Buffalo Killers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "First album, the self-titled Buffalo Killers, released October 10, 2006 on Alive Naturalsound Records.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2006",
@@ -58,7 +65,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Gabbard brothers start the band in Cincinnati",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -73,7 +85,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Second album Let It Ride"
+   ],
+   "show": false
   },
   {
    "date": "2008-07",
@@ -89,7 +108,16 @@
    "dup_of": "",
    "copy_date": "Jul 2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Let It Ride"
+   ],
+   "line": "Let It Ride, recorded by Dan Auerbach",
+   "ital": [
+    "Let It Ride"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -126,7 +154,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Seventies-style fuzz and harmony",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-08",
@@ -141,7 +174,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Dig. Sow. Love. Grow. on Alive",
+   "ital": [
+    "Released Dig. Sow. Love. Grow."
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -157,7 +197,12 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Ohio Grass, on Alive Naturalsound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-05",
@@ -172,7 +217,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Heavy Reverie on SunPedal Recordings",
+   "ital": [
+    "Released Heavy Reverie"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -180,72 +232,31 @@
    "date": "2006-11-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Musica",
+   "label": "Now playing clubs",
+   "evidence_venue": "Musica",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000150"
-  },
-  {
-   "date": "2006-11-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Musica",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000150"
+   "kind": "room_step",
+   "art_id": "ART-000150",
+   "baseline": true
   },
   {
    "date": "2007-10-03",
    "tier": 1,
    "word": "Halls",
-   "venue": "Knitting Factory Concert House",
+   "label": "Now playing halls",
+   "evidence_venue": "Knitting Factory Concert House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000150"
-  },
-  {
-   "date": "2007-10-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Knitting Factory Concert House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000150"
   },
   {
    "date": "2007-10-26",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Palladium Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "Palladium Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000150"
-  },
-  {
-   "date": "2008-07-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Sunset Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000150"
-  },
-  {
-   "date": "2009-01-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Agora",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000150"
-  },
-  {
-   "date": "2010-09-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Firebird",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000150"
   }
  ]

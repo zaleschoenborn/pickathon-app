@@ -2,7 +2,7 @@
  "art_id": "ART-000386",
  "name": "Dylan Earl",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born half Cajun in Lake Charles"
+   ],
+   "line": "",
+   "ital": [
+    "Born half Cajun in Lake Charles"
+   ],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -57,7 +66,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released New Country to Be",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-03",
@@ -73,7 +87,16 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "I Saw the Arkansas"
+   ],
+   "line": "I Saw the Arkansas, on Paste's list",
+   "ital": [
+    "I Saw the Arkansas"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -89,7 +112,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A record with Willi Carlisle and Jess Harp",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -104,7 +132,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -119,7 +152,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Level-Headed Even Smile (Gar Hole"
+   ],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -134,7 +174,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released album Level-Headed Even Smile via Gar Hole Records.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -165,7 +210,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Country from Fayetteville",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -181,7 +231,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Scotland, Norway and Stockholm",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -189,27 +244,21 @@
    "date": "2021-04-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hi-Dive",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hi-Dive",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000386"
-  },
-  {
-   "date": "2021-09-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kung Fu Necktie",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000386"
+   "kind": "room_step",
+   "art_id": "ART-000386",
+   "baseline": true
   },
   {
    "date": "2023-03-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "George's Majestic Lounge",
+   "label": "Now playing halls",
+   "evidence_venue": "George's Majestic Lounge",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000386"
   }
  ]

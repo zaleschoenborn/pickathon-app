@@ -2,7 +2,7 @@
  "art_id": "ART-000616",
  "name": "Johnny B. Connolly",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2003,
   2004,
@@ -45,7 +45,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A tour brings him to Portland to stay",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -61,7 +66,16 @@
    "dup_of": "",
    "copy_date": "2001",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Bridgetown"
+   ],
+   "line": "Bridgetown, on Green Linnet",
+   "ital": [
+    "Bridgetown"
+   ],
+   "show": true
   },
   {
    "date": "2003",
@@ -86,7 +100,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "On the Live at Pickathon CD",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -111,7 +130,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -142,7 +166,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -158,7 +187,12 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "On tour with Solas",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

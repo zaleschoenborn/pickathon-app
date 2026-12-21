@@ -15,7 +15,7 @@ Usage (from tools/lineup_2027_r1/build):  python3 -I tl_feed.py shakeygraves fru
 Rules kept: raw rows are never renamed; join on ART id; class words and room numbers are not written (rooms carry tier and
 venue only); a repeat is marked dup_of, never dropped; a future item is future=true only when dated and sourced.
 """
-import csv, glob, hashlib, json, os, re, sys, datetime
+import csv, re, glob, hashlib, json, os, re, sys, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -129,6 +129,39 @@ def visits_from_page(slug):
     return out
 
 
+GLY = {'origin': 'record', 'record': 'record', 'album': 'record', 'chart': 'chart', 'list': 'chart', 'tv': 'tv', 'radio': 'radio',
+       'award': 'award', 'award_nom': 'award', 'award_won': 'award', 'after': 'flag', 'before': 'flag', 'turn': 'flag', 'moment': 'flag',
+       'fest': 'flag', 'pickathon': 'pickathon'}
+def glyph_of(b):
+    t = (b.get('copy_text') or b.get('text') or '')
+    if re.search(r'\b(Billboard|No\. ?\d|#\d|RIAA|Gold|Platinum|chart)', t): return 'chart'
+    if re.search(r'\b(Tiny Desk|Conan|Fallon|Colbert|Seth Meyers|Kimmel|Letterman|Austin City Limits(?! Festival| Music Festival)|SNL|Saturday Night Live|Tonight Show)\b', t): return 'tv'
+    if re.search(r'\b(KEXP|KUTX|NPR|World Cafe|BBC Radio|radio)\b', t): return 'radio'
+    if re.search(r'\b(Grammy|Americana Music|Award|award|Nominated|nominated)\b', t): return 'award'
+    if re.search(r'\b(released?|album|EP|LP|debut|record)\b', t, re.I) and b['kind'] not in ('tv',): return 'record'
+    return GLY.get(b['kind'], 'flag')
+def bold_of(b):
+    t = (b.get('copy_text') or b.get('text') or ''); out = []
+    m = re.match(r"^([A-Z][^,]{1,60}?)(?:,| debuts| reached| reaches| is out| out on| released| RIAA| goes| went| certified)", t)
+    if m and b['kind'] in ('origin', 'record', 'album', 'chart') and len(m.group(1).split()) <= 8: out.append(m.group(1).strip())
+    for q in re.findall(r"[\u201c\"]([^\u201d\"]{2,60})[\u201d\"]", t): out.append(q)
+    for c in re.findall(r"(?:debuts|debuted|reached|reaches|peaked) at (No\. ?\d+)|\b(No\. ?\d+)\b", t):
+        c = c[0] or c[1]
+        if c and c not in out: out.append(c)
+    return out[:3]
+
+def line_of(b):
+    """the printable line: Copy's short wording, else the raw fact if it reads as one beat (14 words or fewer)"""
+    t = (b.get('copy_text') or '').strip()
+    if t: return t
+    t = (b.get('text') or '').strip()
+    return t if len(t.split()) <= 14 else ''
+def ital_of(b):
+    """record titles print in italics (the master: And the War Came, Movie of the Week); Copy wraps none, so the leading title of a record beat"""
+    if glyph_of(b) not in ('record', 'chart'): return []
+    m = re.match(r"^([A-Z][^,]{1,60}?)(?:,| debuts| reached| reaches| is out| out on| on [A-Z]| released| RIAA| goes| went| certified)", b.get('copy_text') or b.get('text') or '')
+    return [m.group(1).strip()] if m and len(m.group(1).split()) <= 8 else []
+
 def build(art, name, slug, pts, rooms, copy):
     beats = []
     for r in pts.get(art, []):
@@ -188,12 +221,24 @@ def build(art, name, slug, pts, rooms, copy):
         b['when'] = 'pickathon' if b['kind'] == 'pickathon' else ('future' if b['kind'] not in ('award_nom','award_won','award') and b['date'] > TODAY[:len(b['date'])] and b['date'] > TODAY[:4] else 'past')
         b['future'] = b['when'] == 'future'
     beats.sort(key=lambda b: (b['date'], b['kind'] != 'pickathon', b['rank']))
+    # v2 (Dec 20 22:30, Zale via ds-889, master shelf_master_shakey_dec16): a room step is one dot on the line with one label
+    # ("Now playing theaters") at the first time the act reaches that tier. Repeat rows and the venue are not display fields; the venue
+    # stays in the record as evidence_venue so nothing is lost.
     rm = []
     for r in sorted(rooms.get(art, []), key=lambda r: (r['date'], TIERS.index(r['tier']) if r['tier'] in TIERS else 9)):
-        if r['tier'] not in TIERS: continue
-        rm.append({'date': r['date'], 'tier': TIERS.index(r['tier']), 'word': r['tier'], 'venue': r['venue'],
-                   'first': r['kind'] == 'first_reach', 'kind': r['kind'], 'art_id': art})
-    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v1', 'pickathon': sorted(int(y) for y in visits),
+        if r['tier'] not in TIERS or r['kind'] != 'first_reach': continue
+        rm.append({'date': r['date'], 'tier': TIERS.index(r['tier']), 'word': r['tier'], 'label': 'Now playing ' + r['tier'].lower(),
+                   'evidence_venue': r['venue'], 'first': True, 'kind': 'room_step', 'art_id': art})
+    # v2: each beat says which glyph the master draws in its ring, and which words print bold (titles, chart places)
+    for b in beats:
+        b['glyph'] = glyph_of(b); b['bold'] = bold_of(b)
+        b['line'] = line_of(b); b['ital'] = ital_of(b)
+        # show: what the painter prints. The master prints Copy's short lines; a raw fact prints only when it is checked, dated,
+        # not a repeat and short enough to read as one beat. Future beats print only when a second source confirmed them.
+        b['show'] = bool(b['line']) and not b['dup_of'] and b.get('printable', True) is not False and (b['kind'] == 'pickathon' or bool(b['copy_text']) or b['checked'] == 'yes')
+    # the first room tier is where the line starts: no step is drawn for it (the master opens on the first color, then "Now playing theaters")
+    if rm: rm[0]['baseline'] = True
+    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)', 'pickathon': sorted(int(y) for y in visits),
             'sources': {'career_points': 'sha ' + sha(CP), 'room_steps': os.path.basename(RS) + ' sha ' + sha(RS),
                         'shelf_copy': os.path.basename(SC) + ' sha ' + sha(SC), 'shelf_page': 'lx/a/%s.html' % slug if slug else ''},
             'counts': {'beats': len(beats), 'repeats': sum(1 for b in beats if b['dup_of']), 'rooms': len(rm), 'first_reach': sum(1 for r in rm if r['first']),

@@ -2,7 +2,7 @@
  "art_id": "ART-000444",
  "name": "Foghorn Stringband",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2002,
   2003,
@@ -22,7 +22,7 @@
  "counts": {
   "beats": 24,
   "repeats": 1,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 12
  },
@@ -41,7 +41,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000",
@@ -57,7 +62,16 @@
    "dup_of": "",
    "copy_date": "2000",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Founders meet in Weiser"
+   ],
+   "line": "Founders meet in Weiser, Idaho",
+   "ital": [
+    "Founders meet in Weiser"
+   ],
+   "show": true
   },
   {
    "date": "2000",
@@ -72,7 +86,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000",
@@ -87,7 +106,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Old-time string band from Portland"
+   ],
+   "line": "",
+   "ital": [
+    "Old-time string band from Portland"
+   ],
+   "show": false
   },
   {
    "date": "2000",
@@ -102,7 +130,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -120,7 +153,12 @@
    "play": "",
    "sets": [],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -151,7 +189,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -176,7 +219,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -191,7 +239,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -222,7 +275,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back again",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -253,7 +311,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Another summer on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -268,7 +331,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Foghorn Trio (Lind"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -283,7 +353,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -320,7 +395,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Outshine the Sun year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -335,7 +415,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Outshine the Sun"
+   ],
+   "line": "",
+   "ital": [
+    "Outshine the Sun"
+   ],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -350,7 +439,16 @@
    "from": "career_points",
    "dup_of": "RET:01035",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Outshine the Sun"
+   ],
+   "line": "Outshine the Sun, recorded in a Portland living room, was out in fall 2012.",
+   "ital": [
+    "Outshine the Sun"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -381,7 +479,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -397,7 +500,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Devil in the Seat comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -434,7 +542,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their eighth visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -449,7 +562,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-03",
@@ -464,7 +582,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-11",
@@ -480,7 +603,16 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Gold in Your Pocket"
+   ],
+   "line": "Gold in Your Pocket, Klauder and Willms",
+   "ital": [
+    "Gold in Your Pocket"
+   ],
+   "show": true
   },
   {
    "date": "2024-12",
@@ -495,7 +627,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -511,7 +648,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Albino Skunk festival, as a duo",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -519,27 +661,21 @@
    "date": "2005-01-26",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Cedar Cultural Center",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Cedar Cultural Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000444"
-  },
-  {
-   "date": "2005-01-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000444"
+   "kind": "room_step",
+   "art_id": "ART-000444",
+   "baseline": true
   },
   {
    "date": "2013-05-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "Top Hat",
+   "label": "Now playing halls",
+   "evidence_venue": "Top Hat",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000444"
   }
  ]

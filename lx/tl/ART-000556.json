@@ -2,7 +2,7 @@
  "art_id": "ART-000556",
  "name": "Irreversible Entanglements",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Irreversible Entanglements made year-end lists at The Wire",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 2"
+   ],
+   "line": "Who Sent You?, Stereogum's No. 2 jazz album",
+   "ital": [
+    "Who Sent You?"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -73,7 +87,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Open the Gates made year-end lists at Treble",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -89,7 +108,14 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Protect Your Light, on Impulse! and International Anthem",
+   "ital": [
+    "Protect Your Light"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -126,7 +152,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Two long improvised sets",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -141,7 +172,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -157,7 +193,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "North Sea Jazz, then the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -173,7 +214,16 @@
    "dup_of": "",
    "copy_date": "Mar 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Future Present Past"
+   ],
+   "line": "Future Present Past, on Impulse!",
+   "ital": [
+    "Future Present Past"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -181,72 +231,31 @@
    "date": "2018-04-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Cafe OTO",
+   "label": "Now playing clubs",
+   "evidence_venue": "Cafe OTO",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000556"
-  },
-  {
-   "date": "2018-04-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Merleyn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000556"
+   "kind": "room_step",
+   "art_id": "ART-000556",
+   "baseline": true
   },
   {
    "date": "2019-02-02",
    "tier": 1,
    "word": "Halls",
-   "venue": "Milton Court Concert Hall, Guildhall School of Music & Drama",
+   "label": "Now playing halls",
+   "evidence_venue": "Milton Court Concert Hall, Guildhall School of Music & Drama",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000556"
-  },
-  {
-   "date": "2021-11-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Das Haus",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000556"
   },
   {
    "date": "2021-11-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ronda, TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ronda, TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000556"
-  },
-  {
-   "date": "2022-02-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Musik Loppen",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000556"
-  },
-  {
-   "date": "2023-11-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ronda, TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000556"
-  },
-  {
-   "date": "2024-06-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Central United Church",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000556"
   }
  ]

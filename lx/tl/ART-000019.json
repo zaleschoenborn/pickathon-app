@@ -2,7 +2,7 @@
  "art_id": "ART-000019",
  "name": "Adia Victoria",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -73,7 +78,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Arrived with her debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -88,7 +98,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -103,7 +118,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "First album, Beyond the Bloodhounds, released May 13, 2016 on Canvasback Music.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2016-05",
@@ -119,7 +141,16 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Beyond the Bloodhounds"
+   ],
+   "line": "Beyond the Bloodhounds, her debut",
+   "ital": [
+    "Beyond the Bloodhounds"
+   ],
+   "show": true
   },
   {
    "date": "2016-06",
@@ -134,7 +165,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -150,7 +186,12 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Silences, on Atlantic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -165,7 +206,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Silences made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -180,7 +226,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -196,7 +247,14 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "A Southern Gothic, made with T Bone Burnett",
+   "ital": [
+    "A Southern Gothic"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -211,7 +269,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -227,7 +290,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Playing the Ryman Auditorium in Nashville",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -235,81 +303,31 @@
    "date": "2013-12-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The End",
+   "label": "Now playing clubs",
+   "evidence_venue": "The End",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000019"
-  },
-  {
-   "date": "2013-12-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The End",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000019"
+   "kind": "room_step",
+   "art_id": "ART-000019",
+   "baseline": true
   },
   {
    "date": "2016-05-31",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000019"
   },
   {
    "date": "2016-07-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Riot Room",
+   "label": "Now playing halls",
+   "evidence_venue": "The Riot Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000019"
-  },
-  {
-   "date": "2016-09-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Meyer Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000019"
-  },
-  {
-   "date": "2018-07-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "White Water Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000019"
-  },
-  {
-   "date": "2019-03-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "De Roma",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000019"
-  },
-  {
-   "date": "2021-05-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Basement East",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000019"
-  },
-  {
-   "date": "2023-05-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Tennessee Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000019"
   }
  ]

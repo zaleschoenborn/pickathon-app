@@ -2,7 +2,7 @@
  "art_id": "ART-001354",
  "name": "X",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 18,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "dup_of": "",
    "copy_date": "1977",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Doe and Zoom meet through want ads",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1977",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1978",
@@ -65,7 +75,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1980",
@@ -81,7 +96,16 @@
    "dup_of": "",
    "copy_date": "1980",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Los Angeles"
+   ],
+   "line": "Los Angeles, produced by Ray Manzarek",
+   "ital": [
+    "Los Angeles"
+   ],
+   "show": true
   },
   {
    "date": "1981-05",
@@ -96,7 +120,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Wild Gift on Slash",
+   "ital": [
+    "Released Wild Gift"
+   ],
+   "show": false
   },
   {
    "date": "1982",
@@ -111,7 +142,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Under the Big Black Sun on Elektra",
+   "ital": [
+    "Released Under the Big Black Sun"
+   ],
+   "show": false
   },
   {
    "date": "1983",
@@ -126,7 +164,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released More Fun in the New World on Elektra",
+   "ital": [
+    "Released More Fun in the New World"
+   ],
+   "show": false
   },
   {
    "date": "1985",
@@ -141,7 +186,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Ain't Love Grand! on Elektra",
+   "ital": [
+    "Released Ain't Love Grand!"
+   ],
+   "show": false
   },
   {
    "date": "1987",
@@ -156,7 +208,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released See How We Are on Elektra",
+   "ital": [
+    "Released See How We Are"
+   ],
+   "show": false
   },
   {
    "date": "1993-06",
@@ -171,7 +230,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released hey Zeus! on Big Life",
+   "ital": [
+    "Released hey Zeus!"
+   ],
+   "show": false
   },
   {
    "date": "1995",
@@ -186,7 +252,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-10",
@@ -201,7 +272,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -238,7 +314,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Los Angeles punk on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-12",
@@ -253,7 +334,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -269,7 +355,12 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The Alternative Press Icon Award",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -284,7 +375,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Alphabetland made year-end lists at Fresh Air, Louder Than War and Rolling Stone",
+   "ital": [
+    "Alphabetland made year-end lists at Fresh Air"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -300,7 +398,12 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Smoke & Fiction, billed as their last",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -315,7 +418,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Smoke & Fiction made year-end lists at Kerrang!, Louder Than War and Sound Opinions",
+   "ital": [
+    "Smoke & Fiction made year-end lists at Kerrang!"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -323,126 +433,51 @@
    "date": "2008-03-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "Metro",
+   "label": "Now playing halls",
+   "evidence_venue": "Metro",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001354"
+   "kind": "room_step",
+   "art_id": "ART-001354",
+   "baseline": true
   },
   {
    "date": "2008-03-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Sokol Auditorium",
+   "label": "Now playing theaters",
+   "evidence_venue": "Sokol Auditorium",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001354"
   },
   {
    "date": "2008-03-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bluebird Theater",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bluebird Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001354"
-  },
-  {
-   "date": "2008-12-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Novo",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001354"
   },
   {
    "date": "2009-07-24",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "The Pacific Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "The Pacific Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001354"
-  },
-  {
-   "date": "2011-12-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fox Tucson Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001354"
   },
   {
    "date": "2012-06-26",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Ziggo Dome",
+   "label": "Now playing arenas",
+   "evidence_venue": "Ziggo Dome",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001354"
-  },
-  {
-   "date": "2017-11-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Novo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001354"
-  },
-  {
-   "date": "2019-12-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001354"
-  },
-  {
-   "date": "2020-06-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Waiting Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001354"
-  },
-  {
-   "date": "2021-08-01",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Pacific Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001354"
-  },
-  {
-   "date": "2022-12-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Orpheum Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001354"
-  },
-  {
-   "date": "2023-09-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Keswick Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001354"
-  },
-  {
-   "date": "2024-07-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Masonic Temple",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001354"
   }
  ]

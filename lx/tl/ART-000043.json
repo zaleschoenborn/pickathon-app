@@ -2,7 +2,7 @@
  "art_id": "ART-000043",
  "name": "Andrew Bird",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 33,
   "repeats": 0,
-  "rooms": 20,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Music of Hair",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1997",
@@ -58,7 +63,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "His first records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003-04",
@@ -73,7 +83,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Weather Systems on Righteous Babe",
+   "ital": [
+    "Released Weather Systems"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -88,7 +105,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Mysterious Production of Eggs made year-end lists at No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -103,7 +125,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -118,7 +145,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -133,7 +165,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Armchair Apocrypha made year-end lists at Cokemachineglow, Consequence of Sound and Drowned in Sound",
+   "ital": [
+    "Armchair Apocrypha made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -148,7 +187,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -163,7 +207,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-03",
@@ -178,7 +227,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-10",
@@ -193,7 +247,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -208,7 +267,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-10",
@@ -223,7 +287,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Useless Creatures on Wegawam Music Co.",
+   "ital": [
+    "Released Useless Creatures"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -238,7 +309,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Break It Yourself made year-end lists at American Songwriter, Paste and Pitchfork Readers",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-10",
@@ -253,7 +329,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Hands of Glory on Mom+Pop",
+   "ital": [
+    "Released Hands of Glory"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -290,7 +373,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Violin, whistle and loops",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-06",
@@ -305,7 +393,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Things Are Really Great Here"
+   ],
+   "line": "Released Things Are Really Great Here, Sort Of.. on Wegawam Music Co.",
+   "ital": [
+    "Released Things Are Really Great Here"
+   ],
+   "show": false
   },
   {
    "date": "2015-02",
@@ -320,7 +417,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Echolocations: Canyon on Wegawam Music Co.",
+   "ital": [
+    "Released Echolocations: Canyon"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -335,7 +439,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -350,7 +459,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Are You Serious made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -365,7 +479,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -380,7 +499,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -395,7 +519,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Echolocations: River made year-end lists at Time Out New York",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -410,7 +539,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "My Finest Work Yet made year-end lists at The Wild Honey Pie",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -425,7 +559,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-03",
@@ -440,7 +579,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released These 13 on Thirty Tigers",
+   "ital": [
+    "Released These 13"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -456,7 +602,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Inside Problems comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-07",
@@ -471,7 +622,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Outside Problems on Loma Vista",
+   "ital": [
+    "Released Outside Problems"
+   ],
+   "show": false
   },
   {
    "date": "2024-05",
@@ -486,7 +644,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Sunday Morning Put-On on Loma Vista",
+   "ital": [
+    "Released Sunday Morning Put-On"
+   ],
+   "show": false
   },
   {
    "date": "2024-07",
@@ -501,7 +666,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -517,7 +687,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "An Emmy with Gavin Brivik for The Pitt",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -532,7 +707,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Mysterious Production of Eggs made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027",
@@ -547,7 +727,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Visual media song, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -555,180 +740,51 @@
    "date": "1997-11-03",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Schubas Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Schubas Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "1997-11-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Schubas Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
+   "kind": "room_step",
+   "art_id": "ART-000043",
+   "baseline": true
   },
   {
    "date": "2003-06-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "First Avenue",
+   "label": "Now playing theaters",
+   "evidence_venue": "First Avenue",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000043"
   },
   {
    "date": "2004-03-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "Berklee Performance Center",
+   "label": "Now playing halls",
+   "evidence_venue": "Berklee Performance Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2005-05-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000043"
   },
   {
    "date": "2008-07-17",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Gallivan Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Gallivan Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000043"
   },
   {
    "date": "2009-06-19",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Leader Bank Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Leader Bank Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2009-06-19",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Leader Bank Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2010-01-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Esplanade Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2013-12-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Congregation Sherith Israel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2014-08-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Chicago Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2015-12-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Largo at the Coronet",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2016-05-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "SF Masonic Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2017-01-31",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "U.S. Bank Arena",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2018-03-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Capitol Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2021-04-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Beacham",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2022-08-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Beak & Skiff Apple Orchards",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2023-07-22",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Laurence Frost Amphitheater, Stanford University",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2025-09-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arlene Schnitzer Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2027-03-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Glee Club - Birmingham",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000043"
   }
  ]

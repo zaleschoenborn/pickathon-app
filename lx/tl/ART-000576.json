@@ -2,7 +2,7 @@
  "art_id": "ART-000576",
  "name": "Jamila Woods",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -58,7 +63,14 @@
    "dup_of": "",
    "copy_date": "Jul 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Heavn, on the year-end lists",
+   "ital": [
+    "Heavn"
+   ],
+   "show": true
   },
   {
    "date": "2016-07",
@@ -73,7 +85,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [
+    "Debut Heavn came out Jul 11"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -88,7 +107,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -103,7 +127,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -134,7 +163,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Between Heavn and LEGACY!",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -149,7 +183,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -165,7 +204,12 @@
    "dup_of": "",
    "copy_date": "May 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "LEGACY! LEGACY!, on Jagjaguwar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -180,7 +224,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "LEGACY! LEGACY! made year-end lists at Albumism, Billboard and BrooklynVegan",
+   "ital": [
+    "LEGACY! LEGACY! made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2021-01",
@@ -195,7 +246,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -211,7 +267,14 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Water Made Us, her third album, comes out",
+   "ital": [
+    "Water Made Us"
+   ],
+   "show": true
   },
   {
    "date": "2023-10",
@@ -226,7 +289,17 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Water Made Us (Oct 13 2023",
+    "No. 29"
+   ],
+   "line": "Water Made Us (Oct 13 2023, Jagjaguwar), 'Tiny Garden' No. 29 Adult Alternative Airplay",
+   "ital": [
+    "Water Made Us (Oct 13 2023"
+   ],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -242,7 +315,16 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "You Are Spring!"
+   ],
+   "line": "You Are Spring!, her next record, comes out",
+   "ital": [
+    "You Are Spring!"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -250,90 +332,31 @@
    "date": "2016-01-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "Metro",
+   "label": "Now playing halls",
+   "evidence_venue": "Metro",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000576"
+   "kind": "room_step",
+   "art_id": "ART-000576",
+   "baseline": true
   },
   {
    "date": "2016-12-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rough Trade NYC",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rough Trade NYC",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000576"
-  },
-  {
-   "date": "2016-12-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rickshaw Stop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000576"
-  },
-  {
-   "date": "2018-02-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Village Underground",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000576"
   },
   {
    "date": "2020-01-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Music Center at Strathmore",
+   "label": "Now playing theaters",
+   "evidence_venue": "Music Center at Strathmore",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000576"
-  },
-  {
-   "date": "2020-01-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Music Center at Strathmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000576"
-  },
-  {
-   "date": "2021-12-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Metro",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000576"
-  },
-  {
-   "date": "2023-03-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "SPACE",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000576"
-  },
-  {
-   "date": "2024-04-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000576"
-  },
-  {
-   "date": "2025-04-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fine Line",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000576"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000695",
  "name": "LA LOM",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released their self-titled debut EP and began posting performance videos online in 2021.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -49,7 +54,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Formed in Los Angeles"
+   ],
+   "line": "",
+   "ital": [
+    "Formed in Los Angeles"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -65,7 +79,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for Beck in Ogden, Utah",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -102,7 +121,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Edge, Cherry Hill, the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -117,7 +141,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-06",
@@ -133,7 +162,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Signed to Verve",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -148,7 +182,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Los Angeles League of Musicians on Verve",
+   "ital": [
+    "Released Los Angeles League of Musicians"
+   ],
+   "show": false
   },
   {
    "date": "2024-08",
@@ -164,7 +205,16 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 5"
+   ],
+   "line": "No. 5 on Billboard's Tropical Albums chart",
+   "ital": [
+    "No. 5"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -179,7 +229,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-06",
@@ -195,7 +250,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Headlining the Wiltern back home",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -203,63 +263,41 @@
    "date": "2023-08-26",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Lodge Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "Lodge Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000695"
+   "kind": "room_step",
+   "art_id": "ART-000695",
+   "baseline": true
   },
   {
    "date": "2023-10-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Regent Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "The Regent Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000695"
-  },
-  {
-   "date": "2023-10-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Regent Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000695"
   },
   {
    "date": "2024-04-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Fergusons Downtown",
+   "label": "Now playing theaters",
+   "evidence_venue": "Fergusons Downtown",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000695"
-  },
-  {
-   "date": "2024-04-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Fergusons Downtown",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000695"
   },
   {
    "date": "2024-12-10",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "The Pavilion at Star Lake",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "The Pavilion at Star Lake",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000695"
-  },
-  {
-   "date": "2026-04-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Casa Natura Musical",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000695"
   }
  ]

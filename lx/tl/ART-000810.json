@@ -2,7 +2,7 @@
  "art_id": "ART-000810",
  "name": "Melissa Ferrick",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Singer-songwriter from Ipswich"
+   ],
+   "line": "",
+   "ital": [
+    "Singer-songwriter from Ipswich"
+   ],
+   "show": false
   },
   {
    "date": "1992",
@@ -49,7 +58,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1993-07",
@@ -65,7 +79,16 @@
    "dup_of": "",
    "copy_date": "1993",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Massive Blur"
+   ],
+   "line": "Massive Blur, on Atlantic",
+   "ital": [
+    "Massive Blur"
+   ],
+   "show": true
   },
   {
    "date": "1998-02",
@@ -80,7 +103,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Everything I Need",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999",
@@ -95,7 +123,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -132,7 +165,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Long after going independent",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -147,7 +185,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -163,7 +206,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Signed to Kill Rock Stars",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -171,117 +219,31 @@
    "date": "1994-06-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Upstairs at The Garage",
+   "label": "Now playing halls",
+   "evidence_venue": "Upstairs at The Garage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000810"
-  },
-  {
-   "date": "1994-06-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Upstairs at The Garage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000810"
+   "kind": "room_step",
+   "art_id": "ART-000810",
+   "baseline": true
   },
   {
    "date": "1996-08-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Largo",
+   "label": "Now playing clubs",
+   "evidence_venue": "Largo",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000810"
-  },
-  {
-   "date": "1996-11-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Largo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000810"
-  },
-  {
-   "date": "1998-08-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paradise Rock Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000810"
   },
   {
    "date": "2000-12-12",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000810"
-  },
-  {
-   "date": "2003-02-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000810"
-  },
-  {
-   "date": "2004-10-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Orange Peel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000810"
-  },
-  {
-   "date": "2006-10-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000810"
-  },
-  {
-   "date": "2007-12-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Calvin Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000810"
-  },
-  {
-   "date": "2010-06-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lincoln Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000810"
-  },
-  {
-   "date": "2011-11-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Zoellner Arts Center, Lehigh University",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000810"
-  },
-  {
-   "date": "2016-01-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "the ballroom at the outer space",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000810"
   }
  ]

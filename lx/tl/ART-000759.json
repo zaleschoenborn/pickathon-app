@@ -2,7 +2,7 @@
  "art_id": "ART-000759",
  "name": "Low Cut Connie",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,12 +15,12 @@
  "counts": {
   "beats": 16,
   "repeats": 1,
-  "rooms": 13,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "In 2015 Barack Obama put Low Cut Connie's Boozophilia on his summer Spotify playlist, and in 2016 he met with Weiner at the White House. Elton John had Weiner on his radio show in 2017.",
+  "closed": "In 2015 Barack Obama put Low Cut Connie's Boozophilia on his summer Spotify playlist, and in 2016 he met with Adam Weiner at the White House. Elton John had Weiner on his radio show in 2017.",
   "p2": "Dirty Pictures (Part 1) came out in May 2017 and made best of 2017 lists at Rolling Stone and Classic Rock. Part 2 followed on May 18, 2018, on Contender Records, and that August they came to the farm, the Galaxy Barn on Friday and the Mt Hood Stage on Saturday.",
   "p3": "In 2020 they made Private Lives, a double album heard as a new ambition, and it made best of the year at Rolling Stone and Fresh Air. In 2021 Tough Cookies collected the best of their quarantine broadcasts, and in 2023 Art Dealers put them on year-end lists at Rolling Stone, WXPN and Sound Opinions.",
   "caption_2026": "Obama's playlist",
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Get Out the Lotion",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -57,7 +62,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Call Me Sylvia on Contender"
+   ],
+   "line": "Released Call Me Sylvia on Contender, SideOneDummy",
+   "ital": [
+    "Released Call Me Sylvia"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -73,7 +87,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Boozophilia on Obama's summer playlist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-04",
@@ -88,7 +107,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Hi Honey on Contender",
+   "ital": [
+    "Released Hi Honey"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -104,7 +130,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Adam Weiner on Elton John's radio show",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -119,7 +150,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -134,7 +170,12 @@
    "from": "career_points",
    "dup_of": "RET:01109",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Dirty Pictures (Part 1) made year-end lists at Classic Rock Magazine and Rolling Stone",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -165,7 +206,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A boogie-woogie dance party",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -180,7 +226,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Dirty Pictures (Part 2) made year-end lists at Classic Rock Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -195,7 +246,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-08",
@@ -210,7 +266,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -226,7 +287,12 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "PopMatters names Private Lives the best Americana album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -242,7 +308,14 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Private Lives, a double album",
+   "ital": [
+    "Private Lives"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -257,7 +330,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -272,7 +350,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Art Dealers made year-end lists at Rolling Stone, Sound Opinions and WXPN",
+   "ital": [
+    "Art Dealers made year-end lists at Rolling Stone"
+   ],
+   "show": true
   },
   {
    "date": "2026-07",
@@ -287,7 +372,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Livin In The USA on Contender",
+   "ital": [
+    "Released Livin In The USA"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -295,117 +387,51 @@
    "date": "2011-10-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Living Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "Living Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2011-10-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Living Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000759"
+   "kind": "room_step",
+   "art_id": "ART-000759",
+   "baseline": true
   },
   {
    "date": "2013-06-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Depot",
+   "label": "Now playing halls",
+   "evidence_venue": "The Depot",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2013-06-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Howlin' Wolf",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000759"
   },
   {
    "date": "2013-09-21",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2017-06-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Levitt Pavilion SteelStacks",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000759"
   },
   {
    "date": "2019-03-30",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Lakefront Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Lakefront Arena",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000759"
   },
   {
    "date": "2019-09-14",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2019-09-14",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2020-11-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Thalia Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2021-10-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "9:30 Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2025-10-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2026-07-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000759"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000881",
  "name": "New Constellations",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "Hot Blooded,"
+   ],
+   "line": "\"Hot Blooded,\" their first single",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -51,7 +58,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The Lean In EP comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -94,7 +106,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Four sets, Galaxy Barn twice",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -110,7 +127,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for The Midnight that spring",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -125,7 +147,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -141,7 +168,16 @@
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "It Comes in Waves"
+   ],
+   "line": "It Comes in Waves, on Nettwerk",
+   "ital": [
+    "It Comes in Waves"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -149,72 +185,31 @@
    "date": "2017-12-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Le Studio TD",
+   "label": "Now playing clubs",
+   "evidence_venue": "Le Studio TD",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000881"
-  },
-  {
-   "date": "2017-12-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Le Studio TD",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000881"
+   "kind": "room_step",
+   "art_id": "ART-000881",
+   "baseline": true
   },
   {
    "date": "2023-09-03",
    "tier": 1,
    "word": "Halls",
-   "venue": "Headliners",
+   "label": "Now playing halls",
+   "evidence_venue": "Headliners",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000881"
-  },
-  {
-   "date": "2023-09-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Headliners",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000881"
   },
   {
    "date": "2023-09-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Citizens House of Blues Boston",
+   "label": "Now playing theaters",
+   "evidence_venue": "Citizens House of Blues Boston",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000881"
-  },
-  {
-   "date": "2024-11-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Neurolux",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000881"
-  },
-  {
-   "date": "2025-11-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Empire",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000881"
-  },
-  {
-   "date": "2026-04-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "History",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000881"
   }
  ]

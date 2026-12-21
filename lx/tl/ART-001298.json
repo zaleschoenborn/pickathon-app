@@ -2,7 +2,7 @@
  "art_id": "ART-001298",
  "name": "Valerie June",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014,
   2022
@@ -16,12 +16,12 @@
  "counts": {
   "beats": 23,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 8
  },
  "story": {
-  "closed": "Valerie June, who grew up in Tennessee, moved to Memphis in 2000 and has said she simply followed her heart. In 2014 she played the Starlight Stage on Friday and the Woods Stage on Saturday.",
+  "closed": "Valerie June has said she simply followed her heart when she moved from Tennessee to Memphis in 2000. In 2014 she played the Starlight Stage on Friday and the Woods Stage on Saturday.",
   "p2": "Pushin' Against a Stone, produced with Dan Auerbach, was up for Best New Artist Debut at the Blues Music Awards that year. NPR Music and Oregon Public Broadcasting filmed her Woods Stage set, and that September she was nominated for Emerging Artist of the Year at the Americana Honors and Awards, which Sturgill Simpson won.",
   "p3": "The Moon and Stars: Prescriptions for Dreamers was finished before the pandemic, her label held it back, and she could not tour it when it came out in 2021. It made nine best of 2021 lists and earned a Grammy nomination for Best American Roots Song. She was back at the farm in 2022, on the Woods Stage, On The Farm and the Paddock. Owls, Omens and Oracles made WXPN's best of 2025.",
   "caption_2026": "Memphis by way of Tennessee",
@@ -43,7 +43,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-10",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Pour une ame souveraine - A dedication to Nina Simone on naïve",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -73,7 +83,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -89,7 +104,14 @@
    "dup_of": "",
    "copy_date": "Aug 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Pushin' Against a Stone, with Dan Auerbach",
+   "ital": [
+    "Pushin' Against a Stone"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -104,7 +126,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -147,7 +174,14 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Her first record, months old",
+   "ital": [
+    "Her first record"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -162,7 +196,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -177,7 +216,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Pushin' Against a Stone"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -192,7 +238,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -208,7 +259,12 @@
    "dup_of": "",
    "copy_date": "Sep 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Americana Emerging Artist of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -224,7 +280,16 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 3"
+   ],
+   "line": "The Order of Time, Rolling Stone's No. 3",
+   "ital": [
+    "The Order of Time"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -240,7 +305,12 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nomination for Call Me a Fool",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -255,7 +325,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -270,7 +345,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Album of the Year and Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -285,7 +365,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-03",
@@ -300,7 +385,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -343,7 +433,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Three sets, eight years on",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -358,7 +453,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best American Roots Song, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-08",
@@ -373,7 +473,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Under Cover on Fantasy",
+   "ital": [
+    "Released Under Cover"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -388,7 +495,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Guest on Tyler Childers tour and Red Rocks",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -403,7 +515,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -419,7 +536,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "PopMatters ranks Owls first among Americana albums",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -435,7 +557,14 @@
    "dup_of": "",
    "copy_date": "Apr 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Owls, Omens and Oracles",
+   "ital": [
+    "Owls"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -443,126 +572,41 @@
    "date": "2009-07-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Basement",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Basement",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001298"
-  },
-  {
-   "date": "2009-07-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Basement",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001298"
+   "kind": "room_step",
+   "art_id": "ART-001298",
+   "baseline": true
   },
   {
    "date": "2012-11-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "La Cigale",
+   "label": "Now playing halls",
+   "evidence_venue": "La Cigale",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001298"
-  },
-  {
-   "date": "2012-11-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "La Cigale",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001298"
   },
   {
    "date": "2014-04-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "La Coopérative de Mai",
+   "label": "Now playing theaters",
+   "evidence_venue": "La Coopérative de Mai",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001298"
-  },
-  {
-   "date": "2014-04-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001298"
-  },
-  {
-   "date": "2015-10-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Carnegie Lecture Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001298"
-  },
-  {
-   "date": "2017-05-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001298"
   },
   {
    "date": "2018-09-05",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001298"
-  },
-  {
-   "date": "2019-04-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pabst Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001298"
-  },
-  {
-   "date": "2022-07-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001298"
-  },
-  {
-   "date": "2023-11-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Charleston Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001298"
-  },
-  {
-   "date": "2025-04-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The National",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001298"
-  },
-  {
-   "date": "2026-06-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Debaser Hornstull Strand",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001298"
   }
  ]

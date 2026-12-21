@@ -2,7 +2,7 @@
  "art_id": "ART-000856",
  "name": "Mountain Grass Unit",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A single show before the booking",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -78,7 +83,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Booked after one show",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -93,7 +103,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "9:30 Club listing says band sold out 30+ headline shows in 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -108,7 +123,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opened for Kitchen Dwellers at the Ryman 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -123,7 +143,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -139,7 +164,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "An IBMA Momentum Award",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -155,7 +185,12 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening Telluride Bluegrass, then the Ryman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -170,7 +205,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Appalachian Smoke on Dualtone",
+   "ital": [
+    "Released Appalachian Smoke"
+   ],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -185,7 +227,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Headline 9:30 Club Washington Nov 8 2026",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -193,81 +240,51 @@
    "date": "2023-06-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Eddie's Attic",
+   "label": "Now playing clubs",
+   "evidence_venue": "Eddie's Attic",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000856"
+   "kind": "room_step",
+   "art_id": "ART-000856",
+   "baseline": true
   },
   {
    "date": "2023-08-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Aggie Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Aggie Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000856"
-  },
-  {
-   "date": "2023-10-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl Nashville",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000856"
   },
   {
    "date": "2023-11-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ogden Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ogden Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000856"
   },
   {
    "date": "2024-04-05",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Lakefront Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Lakefront Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000856"
-  },
-  {
-   "date": "2024-06-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Pine Creek Lodge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000856"
-  },
-  {
-   "date": "2025-08-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Georgia Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000856"
   },
   {
    "date": "2026-06-25",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "KettleHouse Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "KettleHouse Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000856"
-  },
-  {
-   "date": "2026-06-25",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "KettleHouse Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000856"
   }
  ]

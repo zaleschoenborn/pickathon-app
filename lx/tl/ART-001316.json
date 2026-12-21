@@ -2,7 +2,7 @@
  "art_id": "ART-001316",
  "name": "W.I.T.C.H.",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Now-Again reissues their records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -51,7 +56,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The band revives with European players",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -100,7 +110,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Zango summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -116,7 +131,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Zango, made with Sampa the Great",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -131,7 +151,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at Far Out Magazine, KCRW and Norman Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -147,7 +172,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sogolo comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -155,45 +185,21 @@
    "date": "2022-06-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Rickshaw Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Rickshaw Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001316"
+   "kind": "room_step",
+   "art_id": "ART-001316",
+   "baseline": true
   },
   {
    "date": "2022-06-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Star Theater",
+   "label": "Now playing clubs",
+   "evidence_venue": "Star Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001316"
-  },
-  {
-   "date": "2022-06-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001316"
-  },
-  {
-   "date": "2023-08-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Box",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001316"
-  },
-  {
-   "date": "2026-08-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "100 Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001316"
   }
  ]

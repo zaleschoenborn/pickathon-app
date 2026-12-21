@@ -2,7 +2,7 @@
  "art_id": "ART-000756",
  "name": "Los Cojolites",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "dup_of": "",
    "copy_date": "1997",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A workshop in dance and poetry begins in Veracruz",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -51,7 +56,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "El Conejo, their debut",
+   "ital": [
+    "El Conejo"
+   ],
+   "show": true
   },
   {
    "date": "2002",
@@ -67,7 +79,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A track from El Conejo in Frida",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -116,7 +133,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Son jarocho on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-12",
@@ -131,7 +153,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -146,7 +173,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -162,7 +194,12 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "A Grammy nomination for Sembrando Flores",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -177,7 +214,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -192,7 +234,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Latin Rock, Urban or Alternative Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-05",
@@ -207,7 +254,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Un Canto por México"
+   ],
+   "line": "Released Un Canto por México, Vol. 1 on Sony",
+   "ital": [
+    "Released Un Canto por México"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -215,54 +271,31 @@
    "date": "2009-10-28",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
+   "label": "Now playing clubs",
+   "evidence_venue": "Old Town School Of Folk Music",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000756"
-  },
-  {
-   "date": "2009-10-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000756"
+   "kind": "room_step",
+   "art_id": "ART-000756",
+   "baseline": true
   },
   {
    "date": "2019-10-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Foro cultural Hilvana",
+   "label": "Now playing halls",
+   "evidence_venue": "Foro cultural Hilvana",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000756"
-  },
-  {
-   "date": "2019-10-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Foro cultural Hilvana",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000756"
   },
   {
    "date": "2025-04-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Foro del Lago",
+   "label": "Now playing theaters",
+   "evidence_venue": "Foro del Lago",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000756"
-  },
-  {
-   "date": "2025-04-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Foro del Lago",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000756"
   }
  ]

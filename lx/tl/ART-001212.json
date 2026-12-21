@@ -2,7 +2,7 @@
  "art_id": "ART-001212",
  "name": "The Relatives",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -33,7 +33,12 @@
    "dup_of": "",
    "copy_date": "1970",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The brothers form the group in Dallas",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -49,7 +54,12 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A reunion show at the Continental Club",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -64,7 +74,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -79,7 +94,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Critics' Poll Artist Deserving More Attention, Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-02",
@@ -95,7 +115,12 @@
    "dup_of": "",
    "copy_date": "Feb 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Rev. Gean West dies",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-01",
@@ -111,7 +136,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Don't Let Me Fall, from the Numero Group",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -119,27 +149,21 @@
    "date": "2009-05-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mercy Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mercy Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001212"
-  },
-  {
-   "date": "2009-05-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mercy Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001212"
+   "kind": "room_step",
+   "art_id": "ART-001212",
+   "baseline": true
   },
   {
    "date": "2012-09-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "Moody Performance Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Moody Performance Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001212"
   }
  ]

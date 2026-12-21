@@ -2,7 +2,7 @@
  "art_id": "ART-001314",
  "name": "Vivian Leva & Riley Calcagno",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019,
   2022
@@ -36,7 +36,16 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Time Is Everything"
+   ],
+   "line": "Time Is Everything, Leva's debut",
+   "ital": [
+    "Time Is Everything"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -85,7 +94,14 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Her debut, a year out",
+   "ital": [
+    "Her debut"
+   ],
+   "show": true
   },
   {
    "date": "2021-03",
@@ -100,7 +116,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Portland duo's self-titled album"
+   ],
+   "line": "",
+   "ital": [
+    "The Portland duo's self-titled album"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -137,7 +162,14 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their duo album, a year out",
+   "ital": [
+    "Their duo album"
+   ],
+   "show": true
   },
   {
    "date": "2023-09",
@@ -153,7 +185,12 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Imaginary People, on Free Dirt",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -169,7 +206,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Artistic directors of Fiddle Tunes, with The Onlies",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

@@ -2,7 +2,7 @@
  "art_id": "ART-001158",
  "name": "The Beths",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 9,
   "repeats": 1,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -33,7 +33,16 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Stokes"
+   ],
+   "line": "Stokes, Pearce, Sinclair and Deck start the band",
+   "ital": [
+    "Stokes"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -48,7 +57,12 @@
    "from": "career_points",
    "dup_of": "RET:01059",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Future Me Hates Me made year-end lists at ABC News, BLARE and BrooklynVegan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-08",
@@ -64,7 +78,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Signed to Carpark",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -79,7 +98,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Jump Rope Gazers made year-end lists at Good Morning America, Magnet and No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -95,7 +119,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Expert in a Dying Field",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -110,7 +139,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -125,7 +159,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -140,7 +179,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -155,7 +199,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Co-headliner of a summer tour with Spoon (announced Jan 26 2026)",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -163,72 +212,31 @@
    "date": "2016-04-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Darkroom",
+   "label": "Now playing clubs",
+   "evidence_venue": "Darkroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001158"
-  },
-  {
-   "date": "2016-07-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kings Arms",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001158"
+   "kind": "room_step",
+   "art_id": "ART-001158",
+   "baseline": true
   },
   {
    "date": "2016-07-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "Powerstation",
+   "label": "Now playing halls",
+   "evidence_venue": "Powerstation",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001158"
   },
   {
    "date": "2019-08-26",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001158"
-  },
-  {
-   "date": "2021-06-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Factory Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001158"
-  },
-  {
-   "date": "2022-04-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Forum Kentish Town",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001158"
-  },
-  {
-   "date": "2023-10-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Warsaw",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001158"
-  },
-  {
-   "date": "2025-09-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Roundhouse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001158"
   }
  ]

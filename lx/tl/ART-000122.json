@@ -2,7 +2,7 @@
  "art_id": "ART-000122",
  "name": "Bowerbirds",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Formed in Raleigh"
+   ],
+   "line": "",
+   "ital": [
+    "Formed in Raleigh"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -58,7 +67,16 @@
    "dup_of": "",
    "copy_date": "2007",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Hymns for a Dark Horse"
+   ],
+   "line": "Hymns for a Dark Horse, reviewed by John Darnielle",
+   "ital": [
+    "Hymns for a Dark Horse"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -73,7 +91,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-07",
@@ -89,7 +112,16 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Upper Air"
+   ],
+   "line": "Upper Air, on Dead Oceans",
+   "ital": [
+    "Upper Air"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -126,7 +158,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Around The Clearing",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-03",
@@ -141,7 +178,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Clearing on Dead Oceans",
+   "ital": [
+    "Released The Clearing"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -157,7 +201,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "becalmyounglovers, Phil Moore's return",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -172,7 +221,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Becalmyounglovers on Psychic Hotline",
+   "ital": [
+    "Released Becalmyounglovers"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -180,63 +236,31 @@
    "date": "2007-05-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bowery Ballroom",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bowery Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000122"
-  },
-  {
-   "date": "2007-07-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Nightlight",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000122"
+   "kind": "room_step",
+   "art_id": "ART-000122",
+   "baseline": true
   },
   {
    "date": "2008-07-31",
    "tier": 1,
    "word": "Halls",
-   "venue": "First Unitarian Church",
+   "label": "Now playing halls",
+   "evidence_venue": "First Unitarian Church",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000122"
-  },
-  {
-   "date": "2008-09-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Grand Mix",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000122"
   },
   {
    "date": "2008-10-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Feierwerk",
+   "label": "Now playing theaters",
+   "evidence_venue": "Feierwerk",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000122"
-  },
-  {
-   "date": "2011-06-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Motorco Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000122"
-  },
-  {
-   "date": "2012-07-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arena Wien",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000122"
   }
  ]

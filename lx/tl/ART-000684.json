@@ -2,7 +2,7 @@
  "art_id": "ART-000684",
  "name": "Kitty, Daisy & Lewis",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Bestival main stage 2006-09, 2011, 2014-16 and Glastonbury 2007, 2008, 2011, 2015",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Their self-titled debut"
+   ],
+   "line": "Their self-titled debut, on Sunday Best",
+   "ital": [
+    "Their self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2008-07",
@@ -73,7 +87,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Kitty"
+   ],
+   "line": "Released Kitty, Daisy & Lewis",
+   "ital": [
+    "Released Kitty"
+   ],
+   "show": false
   },
   {
    "date": "2009-08",
@@ -88,7 +111,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-10",
@@ -104,7 +132,17 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Smoking in Heaven",
+    "No. 14"
+   ],
+   "line": "Smoking in Heaven reaches No. 14 in the UK",
+   "ital": [
+    "Smoking in Heaven"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -147,7 +185,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Smoking in Heaven",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -162,7 +205,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Third and Superscope (2017); sold over a quarter of a million records worldwide.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -178,7 +226,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Third comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-01",
@@ -193,7 +246,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Kitty"
+   ],
+   "line": "Released Kitty, Daisy & Lewis the Third",
+   "ital": [
+    "Released Kitty"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -209,7 +271,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Superscope, their fourth record, comes out",
+   "ital": [
+    "Superscope"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -217,135 +286,41 @@
    "date": "2007-08-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Spitz",
+   "label": "Now playing clubs",
+   "evidence_venue": "Spitz",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2007-08-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Spitz",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000684"
+   "kind": "room_step",
+   "art_id": "ART-000684",
+   "baseline": true
   },
   {
    "date": "2008-12-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Admiralspalast",
+   "label": "Now playing theaters",
+   "evidence_venue": "Admiralspalast",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000684"
   },
   {
    "date": "2009-11-26",
    "tier": 1,
    "word": "Halls",
-   "venue": "Joy Eslava",
+   "label": "Now playing halls",
+   "evidence_venue": "Joy Eslava",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2009-12-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Manning Bar, The University Of Sydney",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2011-09-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000684"
   },
   {
    "date": "2013-06-22",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Aberdeen Exhibition & Conference Centre (AECC)",
+   "label": "Now playing arenas",
+   "evidence_venue": "Aberdeen Exhibition & Conference Centre (AECC)",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2016-02-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "KOKO",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2017-11-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Columbiahalle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2018-05-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Im Wizemann",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2019-06-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Serenadenhof Nürnberg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2020-11-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Paper Dress Vintage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2023-04-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Der Anker",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2024-08-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mühle Hunziken",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000684"
-  },
-  {
-   "date": "2026-10-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fabrik",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000684"
   }
  ]

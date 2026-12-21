@@ -2,7 +2,7 @@
  "art_id": "ART-000770",
  "name": "Mac DeMarco",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014,
   2016
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 24,
   "repeats": 1,
-  "rooms": 11,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
@@ -35,7 +35,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Alternative Album of the Year (2003–present), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "2 made year-end lists at Beats Per Minute, Complex and Crack Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -65,7 +75,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Rock and Roll Night Club made year-end lists at Beats Per Minute",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -80,7 +95,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Canadian songwriter who recorded as Makeout Videotape before signing to Captured Tracks in 2012.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -95,7 +115,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Polaris Music Prize, Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -110,7 +135,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Breakthrough Artist of the Year (2013–2024), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -153,7 +183,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Salad Days summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -168,7 +203,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -184,7 +224,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Salad Days, Pitchfork's Best New Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -199,7 +244,14 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Salad Days made year-end lists at A.V. Club, Amazon and American Songwriter",
+   "ital": [
+    "Salad Days made year-end lists at A.V. Club"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -214,7 +266,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-04",
@@ -229,7 +286,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Salad Days (Apr 1"
+   ],
+   "line": "",
+   "ital": [
+    "Salad Days (Apr 1"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -244,7 +310,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Another One made year-end lists at Blare, Crack Magazine and NME",
+   "ital": [
+    "Another One made year-end lists at Blare"
+   ],
+   "show": true
   },
   {
    "date": "2015-03",
@@ -259,7 +332,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -290,7 +368,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -306,7 +389,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "This Old Dog comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -321,7 +409,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-12",
@@ -336,7 +429,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -351,7 +449,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "The album"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -367,7 +472,14 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Here Comes the Cowboy, on his own label",
+   "ital": [
+    "Here Comes the Cowboy"
+   ],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -382,7 +494,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Music on Stones Throw",
+   "ital": [
+    "Released Music"
+   ],
+   "show": false
   },
   {
    "date": "2023-01",
@@ -397,7 +516,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Five Easy Hot Dogs on Mac's Record Label",
+   "ital": [
+    "Released Five Easy Hot Dogs"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -412,7 +538,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Guitar made year-end lists at Hot Press",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -428,7 +559,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Touring Mexico, after Guitar in 2025",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -436,99 +572,41 @@
    "date": "2012-04-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Cameo Gallery",
+   "label": "Now playing clubs",
+   "evidence_venue": "Cameo Gallery",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000770"
+   "kind": "room_step",
+   "art_id": "ART-000770",
+   "baseline": true
   },
   {
    "date": "2012-05-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000770"
-  },
-  {
-   "date": "2012-09-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fitzgerald's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000770"
   },
   {
    "date": "2012-11-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "CIRQUE ROYAL-KONINKLIJK CIRCUS",
+   "label": "Now playing theaters",
+   "evidence_venue": "CIRQUE ROYAL-KONINKLIJK CIRCUS",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000770"
-  },
-  {
-   "date": "2013-05-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Corn Exchange",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000770"
   },
   {
    "date": "2017-09-07",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000770"
-  },
-  {
-   "date": "2019-10-07",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000770"
-  },
-  {
-   "date": "2020-01-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Red Hill Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000770"
-  },
-  {
-   "date": "2023-07-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000770"
-  },
-  {
-   "date": "2025-09-19",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000770"
-  },
-  {
-   "date": "2026-05-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "ExploreAsheville.com Arena, Harrah’s Cherokee Center Asheville",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000770"
   }
  ]

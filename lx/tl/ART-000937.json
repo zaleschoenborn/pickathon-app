@@ -2,7 +2,7 @@
  "art_id": "ART-000937",
  "name": "Phil Lesh & the Terrapin Family Band",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 3
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Jerry Garcia asks him to join the Warlocks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1965",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -81,7 +91,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Two nights of the Family Band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-10",
@@ -97,7 +112,12 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "MusiCares Persons of the Year",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -105,135 +125,51 @@
    "date": "1975-09-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Palace of Fine Arts Theatre",
+   "label": "Now playing clubs",
+   "evidence_venue": "Palace of Fine Arts Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000937"
-  },
-  {
-   "date": "1975-09-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Palace of Fine Arts Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000937"
+   "kind": "room_step",
+   "art_id": "ART-000937",
+   "baseline": true
   },
   {
    "date": "2001-04-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Electric Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Electric Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000937"
-  },
-  {
-   "date": "2001-04-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Electric Factory",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000937"
   },
   {
    "date": "2007-09-22",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Santa Barbara Bowl",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Santa Barbara Bowl",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000937"
-  },
-  {
-   "date": "2007-09-23",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000937"
   },
   {
    "date": "2008-01-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Fillmore",
+   "label": "Now playing halls",
+   "evidence_venue": "The Fillmore",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000937"
-  },
-  {
-   "date": "2009-03-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Beacon Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000937"
   },
   {
    "date": "2010-02-10",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Bojangles Coliseum",
+   "label": "Now playing arenas",
+   "evidence_venue": "Bojangles Coliseum",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000937"
-  },
-  {
-   "date": "2010-02-10",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Bojangles Coliseum",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000937"
-  },
-  {
-   "date": "2011-02-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "1stBANK Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000937"
-  },
-  {
-   "date": "2012-09-28",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000937"
-  },
-  {
-   "date": "2014-10-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Brooklyn Bowl, The LINQ Promenade",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000937"
-  },
-  {
-   "date": "2020-02-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Terrapin Crossroads",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000937"
-  },
-  {
-   "date": "2023-03-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Salt Shed",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000937"
   }
  ]

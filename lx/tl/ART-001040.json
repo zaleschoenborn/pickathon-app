@@ -2,7 +2,7 @@
  "art_id": "ART-001040",
  "name": "Sampa The Great",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,13 +15,13 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
  "story": {
   "closed": "Sampa Tembo, who records as Sampa the Great, moved from Australia back to Zambia in 2020 when the pandemic shut down touring, and said she had to prove herself again in her own country. She called it a very important journey back home.",
-  "p2": "She played the Paddock on Saturday and the Woods on Sunday in 2022, a month before her album As Above, So Below came out on September 9.",
+  "p2": "She played the Paddock on Saturday and the Woods on Sunday in 2022, a month before her album As Above, So Below came out in September.",
   "p3": "That month she opened Billie Eilish's Australian tour, and Nataal said the album ignores the traditional tropes of genre and style. In 2026 she announced Nu Zamrock, her first album in four years.",
   "caption_2026": "Back home in Zambia",
   "subject": "Sampa the Great",
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Moves from Australia back to Zambia",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -89,7 +99,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Closing the Woods on Sunday",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -105,7 +120,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "As Above, So Below, made after the move home",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-04",
@@ -120,7 +140,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-09",
@@ -136,7 +161,14 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Nu Zamrock, her first album in four years",
+   "ital": [
+    "Nu Zamrock"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -144,126 +176,41 @@
    "date": "2015-11-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Newtown Social Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "Newtown Social Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001040"
-  },
-  {
-   "date": "2015-11-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Newtown Social Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001040"
+   "kind": "room_step",
+   "art_id": "ART-001040",
+   "baseline": true
   },
   {
    "date": "2016-11-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Corner Hotel",
+   "label": "Now playing halls",
+   "evidence_venue": "Corner Hotel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001040"
-  },
-  {
-   "date": "2017-11-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sound Control",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001040"
-  },
-  {
-   "date": "2018-08-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lido",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001040"
-  },
-  {
-   "date": "2019-10-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Factory Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001040"
-  },
-  {
-   "date": "2020-08-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sinclair Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001040"
   },
   {
    "date": "2021-08-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Sydney Opera House",
+   "label": "Now playing theaters",
+   "evidence_venue": "Sydney Opera House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001040"
-  },
-  {
-   "date": "2021-08-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sydney Opera House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001040"
   },
   {
    "date": "2023-10-03",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Rod Laver Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Rod Laver Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001040"
-  },
-  {
-   "date": "2023-10-03",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Rod Laver Arena",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001040"
-  },
-  {
-   "date": "2025-01-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melbourne Cricket Ground (MCG)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001040"
-  },
-  {
-   "date": "2026-11-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blue Note Jazz Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001040"
-  },
-  {
-   "date": "2027-02-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Village Underground",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001040"
   }
  ]

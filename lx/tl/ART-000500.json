@@ -2,7 +2,7 @@
  "art_id": "ART-000500",
  "name": "Haley Heynderickx",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018,
   2023,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 15,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -44,7 +44,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born May 28"
+   ],
+   "line": "",
+   "ital": [
+    "Born May 28"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -59,7 +68,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Debut EP Fish Eyes released January 29, 2016.",
+   "ital": [
+    "Debut EP Fish Eyes"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -74,7 +90,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -90,7 +111,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Café stages across Europe",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -133,7 +159,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Untitled God Song, filmed",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -148,7 +179,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -164,7 +200,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "I Need to Start a Garden, and a Tiny Desk",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -179,7 +220,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -194,7 +240,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -209,7 +260,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -234,7 +290,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Stepping in for Watchhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -249,7 +310,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Seed of a Seed made year-end lists at Paste and Still Listening",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-11",
@@ -264,7 +330,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Second album Seed of a Seed came out Nov 2024 on Mama Bird.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -301,7 +372,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Seed of a Seed behind her",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -316,7 +392,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released What of Our Nature on Fat Possum",
+   "ital": [
+    "Released What of Our Nature"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -324,81 +407,31 @@
    "date": "2015-10-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bunk Bar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bunk Bar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000500"
-  },
-  {
-   "date": "2015-10-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bunk Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000500"
+   "kind": "room_step",
+   "art_id": "ART-000500",
+   "baseline": true
   },
   {
    "date": "2016-12-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hafen 2",
+   "label": "Now playing halls",
+   "evidence_venue": "Hafen 2",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000500"
-  },
-  {
-   "date": "2017-10-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hafen 2",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000500"
   },
   {
    "date": "2019-06-25",
    "tier": 2,
    "word": "Theaters",
-   "venue": "State Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "State Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000500"
-  },
-  {
-   "date": "2021-09-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mount Baker Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000500"
-  },
-  {
-   "date": "2022-09-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000500"
-  },
-  {
-   "date": "2023-05-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000500"
-  },
-  {
-   "date": "2024-09-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Shrine Ballroom, Shrine Social Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000500"
   }
  ]

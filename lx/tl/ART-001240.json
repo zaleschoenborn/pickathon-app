@@ -2,7 +2,7 @@
  "art_id": "ART-001240",
  "name": "The Wood Brothers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 14,
   "repeats": 1,
-  "rooms": 13,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -48,7 +53,12 @@
    "dup_of": "",
    "copy_date": "2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Ways Not to Lose, on Blue Note",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -63,7 +73,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -78,7 +93,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-08",
@@ -93,7 +113,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Smoke Ring Halo (Aug 2"
+   ],
+   "line": "",
+   "ital": [
+    "Smoke Ring Halo (Aug 2"
+   ],
+   "show": false
   },
   {
    "date": "2013-10",
@@ -108,7 +137,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Muse came out Oct 2013, produced by Buddy Miller.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -124,7 +158,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Paradise tops the Heatseekers chart",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -139,7 +178,12 @@
    "from": "career_points",
    "dup_of": "ALB-001775",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "One Drop of Truth nominated Best Americana Album at 61st Grammys",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -154,7 +198,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released One Drop Of Truth",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -170,7 +219,12 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "One Drop of Truth, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -185,7 +239,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Kingdom In My Mind",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-04",
@@ -200,7 +259,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Ryman Auditorium date Apr 9 2022 (title only)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -216,7 +280,16 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Heart Is the Hero"
+   ],
+   "line": "Heart Is the Hero, recorded without screens",
+   "ital": [
+    "Heart Is the Hero"
+   ],
+   "show": true
   },
   {
    "date": "2025-08",
@@ -231,7 +304,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Puff of Smoke",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -239,117 +317,51 @@
    "date": "2005-03-26",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Orange Peel",
+   "label": "Now playing halls",
+   "evidence_venue": "The Orange Peel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001240"
+   "kind": "room_step",
+   "art_id": "ART-001240",
+   "baseline": true
   },
   {
    "date": "2005-06-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Club Helsinki",
+   "label": "Now playing clubs",
+   "evidence_venue": "Club Helsinki",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001240"
-  },
-  {
-   "date": "2005-06-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bowery Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001240"
   },
   {
    "date": "2006-05-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001240"
-  },
-  {
-   "date": "2006-05-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001240"
   },
   {
    "date": "2006-07-04",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001240"
-  },
-  {
-   "date": "2007-06-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "World Cafe Live - Downstairs",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001240"
-  },
-  {
-   "date": "2010-06-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Memorial Union Terrace @ UW",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001240"
   },
   {
    "date": "2010-08-14",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Xfinity Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Xfinity Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001240"
-  },
-  {
-   "date": "2012-03-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Variety Playhouse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001240"
-  },
-  {
-   "date": "2015-10-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "State Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001240"
-  },
-  {
-   "date": "2021-06-12",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "The Caverns Above Ground Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001240"
-  },
-  {
-   "date": "2022-02-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Boston",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001240"
   }
  ]

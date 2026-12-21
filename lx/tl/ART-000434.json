@@ -2,7 +2,7 @@
  "art_id": "ART-000434",
  "name": "Flasher",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 1,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Flasher made year-end lists at Bandcamp Daily",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -58,7 +63,14 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A self-titled EP on Bandcamp Daily's list",
+   "ital": [
+    "A self-titled EP"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -73,7 +85,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -88,7 +105,14 @@
    "from": "career_points",
    "dup_of": "RET:00706",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Constant Image made year-end lists at Drift, Flavorwire and Gigwise",
+   "ital": [
+    "Constant Image made year-end lists at Drift"
+   ],
+   "show": false
   },
   {
    "date": "2018-06",
@@ -104,7 +128,16 @@
    "dup_of": "",
    "copy_date": "Jun 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Constant Image"
+   ],
+   "line": "Constant Image, Stereogum's Album of the Week",
+   "ital": [
+    "Constant Image"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -135,7 +168,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Constant Image, a year old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -151,7 +189,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Love Is Yours, on Domino",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -159,54 +202,31 @@
    "date": "2016-07-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Comet Ping Pong",
+   "label": "Now playing clubs",
+   "evidence_venue": "Comet Ping Pong",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000434"
-  },
-  {
-   "date": "2016-07-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Comet Ping Pong",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000434"
+   "kind": "room_step",
+   "art_id": "ART-000434",
+   "baseline": true
   },
   {
    "date": "2016-12-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "Black Cat",
+   "label": "Now playing halls",
+   "evidence_venue": "Black Cat",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000434"
-  },
-  {
-   "date": "2017-10-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000434"
-  },
-  {
-   "date": "2019-07-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Happy Dog",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000434"
   },
   {
    "date": "2019-07-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Memorial Union Terrace",
+   "label": "Now playing theaters",
+   "evidence_venue": "Memorial Union Terrace",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000434"
   }
  ]

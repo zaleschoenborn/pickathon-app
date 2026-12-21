@@ -2,7 +2,7 @@
  "art_id": "ART-001197",
  "name": "The Lone Bellow",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 19,
   "repeats": 1,
-  "rooms": 11,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 3
  },
@@ -32,7 +32,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Brooklyn trio of Zach Williams"
+   ],
+   "line": "",
+   "ital": [
+    "Brooklyn trio of Zach Williams"
+   ],
+   "show": false
   },
   {
    "date": "2012-12",
@@ -47,7 +56,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -62,7 +76,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -78,7 +97,14 @@
    "dup_of": "",
    "copy_date": "Jan 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their debut, produced by Charlie Peacock",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -93,7 +119,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Lone Bellow made year-end lists at Paste and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -108,7 +139,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-01",
@@ -123,7 +159,18 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Debut (Jan 2013) No. 64 Billboard 200",
+    "No. 64",
+    "No. 5"
+   ],
+   "line": "",
+   "ital": [
+    "Debut (Jan 2013) No. 64 Billboard 200"
+   ],
+   "show": false
   },
   {
    "date": "2013-01",
@@ -138,7 +185,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-01",
@@ -153,7 +205,17 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "The Lone Bellow (Jan 22",
+    "No. 64"
+   ],
+   "line": "",
+   "ital": [
+    "The Lone Bellow (Jan 22"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -169,7 +231,12 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Then Came the Morning, with Aaron Dessner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -184,7 +251,12 @@
    "from": "career_points",
    "dup_of": "RET:01587",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Then Came The Morning made year-end lists at Paste",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -199,7 +271,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-06",
@@ -214,7 +291,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -229,7 +311,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Walk Into A Storm",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-02",
@@ -244,7 +331,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Half Moon Light",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-11",
@@ -259,7 +351,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Love Songs for Losers on Dualtone",
+   "ital": [
+    "Released Love Songs for Losers"
+   ],
+   "show": false
   },
   {
    "date": "2025-11",
@@ -274,7 +373,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Ryman listing Nov 22 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -290,7 +394,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Still on the road, dates into early 2027",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -305,7 +414,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released What a Time to Be Alive on Soundly Music",
+   "ital": [
+    "Released What a Time to Be Alive"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -313,99 +429,41 @@
    "date": "2010-11-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rockwood Music Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rockwood Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001197"
-  },
-  {
-   "date": "2010-11-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rockwood Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001197"
+   "kind": "room_step",
+   "art_id": "ART-001197",
+   "baseline": true
   },
   {
    "date": "2013-07-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "CrossroadsKC",
+   "label": "Now playing theaters",
+   "evidence_venue": "CrossroadsKC",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001197"
-  },
-  {
-   "date": "2013-10-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stern Auditorium, Carnegie Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001197"
   },
   {
    "date": "2013-10-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Terminal West",
+   "label": "Now playing halls",
+   "evidence_venue": "Terminal West",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001197"
   },
   {
    "date": "2016-07-29",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001197"
-  },
-  {
-   "date": "2019-07-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Codfish Hollow Barnstormers",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001197"
-  },
-  {
-   "date": "2021-08-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ryman Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001197"
-  },
-  {
-   "date": "2024-01-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paramount Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001197"
-  },
-  {
-   "date": "2025-11-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Beacon Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001197"
-  },
-  {
-   "date": "2027-01-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Strings Music Pavilion",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001197"
   }
  ]

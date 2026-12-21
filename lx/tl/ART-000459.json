@@ -2,7 +2,7 @@
  "art_id": "ART-000459",
  "name": "Friendship",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Friendship's album Caveman Wakes Up came out on Merge on May 16, 2025 and was Stereogum's Album of the Week. They announced 2026 tour dates, including a May 2026 UK and European run, and in 2026 they came to the farm.",
-  "p2": "",
-  "p3": "",
+  "closed": "Paste compares Dan Wriggins, Friendship's songwriter, to the late David Berman: a low voice that sits between speaking and singing, set over twangy rock, telling small stories built from physical details.",
+  "p2": "The band is based in Philadelphia, with roots in North Carolina among peers like Wednesday, Sluice and Fust. Shock Out of Season in 2017 was their first full-length, and Love the Stranger on Merge, five years later, was the record that got people listening.",
+  "p3": "Caveman Wakes Up, out May 16, 2025, leans away from the plain Americana of their earlier records toward the sparser, more electronic feel of Dreamin'. Stereogum made it Album of the Week. They set a May 2026 UK and European run, and in 2026 they came to the farm.",
   "caption_2026": "Their first Pickathon, in 2026.",
   "subject": "Friendship",
   "title": "Caveman Wakes Up, on Merge.",
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at BrooklynVegan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -58,7 +63,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First demos at Lenderman and Hartzman's house",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -73,7 +83,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at BrooklynVegan, Rolling Stone and Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -89,7 +104,17 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Caveman Wakes Up",
+    "No. 5"
+   ],
+   "line": "Caveman Wakes Up, Stereogum's No. 5",
+   "ital": [
+    "Caveman Wakes Up"
+   ],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -104,7 +129,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-11",
@@ -119,7 +149,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -156,7 +191,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Caveman Wakes Up, a year on",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -172,7 +212,12 @@
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Headline the Dome in London, their own show",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -188,7 +233,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Osaka and Joyo, Japan",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -196,45 +246,31 @@
    "date": "2022-03-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "John Dee",
+   "label": "Now playing clubs",
+   "evidence_venue": "John Dee",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000459"
-  },
-  {
-   "date": "2022-03-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "John Dee",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000459"
+   "kind": "room_step",
+   "art_id": "ART-000459",
+   "baseline": true
   },
   {
    "date": "2022-08-03",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neighborhood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Neighborhood Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000459"
-  },
-  {
-   "date": "2026-01-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "George's Majestic Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000459"
   },
   {
    "date": "2026-05-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Grote ZaalParadiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Grote ZaalParadiso",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000459"
   }
  ]

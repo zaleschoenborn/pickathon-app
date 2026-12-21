@@ -2,7 +2,7 @@
  "art_id": "ART-000977",
  "name": "Quilt",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Boston trio of visual-arts students (Anna Fox Rochinski"
+   ],
+   "line": "",
+   "ital": [
+    "Boston trio of visual-arts students (Anna Fox Rochinski"
+   ],
+   "show": false
   },
   {
    "date": "2011-11",
@@ -49,7 +58,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Quilt on Mexican Summer",
+   "ital": [
+    "Released Quilt"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -86,7 +102,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Held in Splendor summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -101,7 +122,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-01",
@@ -117,7 +143,16 @@
    "dup_of": "",
    "copy_date": "Jan 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Held in Splendor"
+   ],
+   "line": "Held in Splendor, on Mexican Summer",
+   "ital": [
+    "Held in Splendor"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -133,7 +168,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Plaza, on Mexican Summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -148,7 +188,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Plaza made year-end lists at Earbuddy and Under the Radar",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -156,54 +201,31 @@
    "date": "2012-05-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Ace of Cups",
+   "label": "Now playing clubs",
+   "evidence_venue": "Ace of Cups",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000977"
-  },
-  {
-   "date": "2012-09-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mercury Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000977"
+   "kind": "room_step",
+   "art_id": "ART-000977",
+   "baseline": true
   },
   {
    "date": "2014-02-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000977"
-  },
-  {
-   "date": "2014-02-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000977"
   },
   {
    "date": "2016-05-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000977"
-  },
-  {
-   "date": "2025-11-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Midcity Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000977"
   }
  ]

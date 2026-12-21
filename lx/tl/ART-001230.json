@@ -2,7 +2,7 @@
  "art_id": "ART-001230",
  "name": "The Wailin' Jennys",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 17,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 3
  },
@@ -33,7 +33,12 @@
    "dup_of": "",
    "copy_date": "2002",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A Winnipeg music shop brings them together",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -48,7 +53,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Roots & Traditional Album of the Year: Group (2003, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -64,7 +74,12 @@
    "dup_of": "",
    "copy_date": "2005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "A Juno for 40 Days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -79,7 +94,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -94,7 +114,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-06",
@@ -109,7 +134,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Firecracker on Red House",
+   "ital": [
+    "Released Firecracker"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -124,7 +156,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-02",
@@ -139,7 +176,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Bright Morning Stars on Red House",
+   "ital": [
+    "Released Bright Morning Stars"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -155,7 +199,12 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "A Juno for Bright Morning Stars",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -163,153 +212,51 @@
    "date": "2003-02-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "West End Cultural Centre",
+   "label": "Now playing clubs",
+   "evidence_venue": "West End Cultural Centre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2003-02-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "West End Cultural Centre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001230"
+   "kind": "room_step",
+   "art_id": "ART-001230",
+   "baseline": true
   },
   {
    "date": "2004-09-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "Knitting Factory - Los Angeles",
+   "label": "Now playing halls",
+   "evidence_venue": "Knitting Factory - Los Angeles",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001230"
   },
   {
    "date": "2005-03-30",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Canada Life Centre",
+   "label": "Now playing arenas",
+   "evidence_venue": "Canada Life Centre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001230"
   },
   {
    "date": "2005-05-21",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Overture Center for the Arts",
+   "label": "Now playing theaters",
+   "evidence_venue": "Overture Center for the Arts",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2005-05-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Overture Center for the Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2007-05-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Somerville Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2010-10-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Burton Cummings Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2011-07-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ballroom, Higher Ground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2019-11-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Birchmere",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2020-04-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Music Hall-NH",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2022-03-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Benaroya Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2023-10-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pabst Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2025-05-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arlene Schnitzer Concert Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001230"
   },
   {
    "date": "2025-09-13",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "The Ogden Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "The Ogden Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2026-06-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pabst Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2027-05-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mount Baker Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001230"
   }
  ]

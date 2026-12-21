@@ -2,7 +2,7 @@
  "art_id": "ART-000273",
  "name": "Daisy May & Seth Bernard",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -57,7 +62,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Being This Being on Earthwork Music",
+   "ital": [
+    "Released Being This Being"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -73,7 +85,12 @@
    "dup_of": "",
    "copy_date": "2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their first joint album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -110,7 +127,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-02",
@@ -126,7 +148,12 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "An album inspired by Ethiopia",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-06",
@@ -141,7 +168,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "May's seventh solo album Where We Are came out on Earthwork.",
+   "ital": [
+    "May's seventh solo album Where We Are came"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -157,7 +191,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "May Erlewine releases another new album",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -165,54 +204,31 @@
    "date": "2009-07-30",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000273"
-  },
-  {
-   "date": "2009-07-30",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000273"
+   "kind": "room_step",
+   "art_id": "ART-000273",
+   "baseline": true
   },
   {
    "date": "2010-05-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Ark",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Ark",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000273"
-  },
-  {
-   "date": "2010-05-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Ark",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000273"
   },
   {
    "date": "2019-12-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Midtown",
+   "label": "Now playing halls",
+   "evidence_venue": "Midtown",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000273"
-  },
-  {
-   "date": "2020-06-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Midtown",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000273"
   }
  ]

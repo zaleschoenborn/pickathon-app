@@ -2,7 +2,7 @@
  "art_id": "ART-001205",
  "name": "The Oh Hellos",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -33,7 +33,12 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The siblings start the band in Texas",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -48,7 +53,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Through the Deep"
+   ],
+   "line": "",
+   "ital": [
+    "Through the Deep"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -63,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -78,7 +97,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-10",
@@ -94,7 +118,16 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Dear Wormwood"
+   ],
+   "line": "Dear Wormwood, built on The Screwtape Letters",
+   "ital": [
+    "Dear Wormwood"
+   ],
+   "show": true
   },
   {
    "date": "2016-06",
@@ -109,7 +142,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Touring Dear Wormwood (October 2015) in 2016"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -125,7 +165,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Yours Truly, a farewell-for-now tour",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -133,72 +178,31 @@
    "date": "2013-06-28",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bluebird Theater",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bluebird Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001205"
+   "kind": "room_step",
+   "art_id": "ART-001205",
+   "baseline": true
   },
   {
    "date": "2013-08-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001205"
-  },
-  {
-   "date": "2013-12-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ogden Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001205"
   },
   {
    "date": "2014-07-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "Ballroom, Higher Ground",
+   "label": "Now playing halls",
+   "evidence_venue": "Ballroom, Higher Ground",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001205"
-  },
-  {
-   "date": "2014-09-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Norva",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001205"
-  },
-  {
-   "date": "2015-11-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Waller Creek Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001205"
-  },
-  {
-   "date": "2016-10-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Iron City",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001205"
-  },
-  {
-   "date": "2018-03-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Chicago",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001205"
   }
  ]

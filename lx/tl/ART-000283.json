@@ -2,7 +2,7 @@
  "art_id": "ART-000283",
  "name": "Daniel Norgren",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016,
   2018
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 7
  },
@@ -43,7 +43,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Swedish singer-songwriter born Jul 18"
+   ],
+   "line": "",
+   "ital": [
+    "Swedish singer-songwriter born Jul 18"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -58,7 +67,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Swedish singer-songwriter born July 18 1983"
+   ],
+   "line": "",
+   "ital": [
+    "Swedish singer-songwriter born July 18 1983"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -74,7 +92,12 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Swedish Manifest nomination",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -89,7 +112,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -144,7 +172,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first U.S. summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -160,7 +193,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First U.S. shows, in the Pacific Northwest",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -191,7 +229,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back on a bigger run",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -207,7 +250,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Plays Newport Folk and the Bowery Ballroom",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -223,7 +271,14 @@
    "dup_of": "",
    "copy_date": "Apr 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Wooh Dang, his first wide release",
+   "ital": [
+    "Wooh Dang"
+   ],
+   "show": true
   },
   {
    "date": "2019-04",
@@ -238,7 +293,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -253,7 +313,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -269,7 +334,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Alabursy songs used in The Eight Mountains",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -277,108 +347,31 @@
    "date": "2010-01-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Musikens Hus",
+   "label": "Now playing clubs",
+   "evidence_venue": "Musikens Hus",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000283"
-  },
-  {
-   "date": "2010-05-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Paradiso Bovenzaal (Upstairs Hall)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000283"
+   "kind": "room_step",
+   "art_id": "ART-000283",
+   "baseline": true
   },
   {
    "date": "2011-03-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000283"
-  },
-  {
-   "date": "2011-03-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000283"
   },
   {
    "date": "2012-07-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "Pustervik",
+   "label": "Now playing halls",
+   "evidence_venue": "Pustervik",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000283"
-  },
-  {
-   "date": "2012-10-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hulen",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000283"
-  },
-  {
-   "date": "2013-10-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000283"
-  },
-  {
-   "date": "2014-11-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mejeriet",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000283"
-  },
-  {
-   "date": "2016-02-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "De Roma",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000283"
-  },
-  {
-   "date": "2021-11-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Göta Lejon",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000283"
-  },
-  {
-   "date": "2023-07-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Teatro Romano",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000283"
-  },
-  {
-   "date": "2027-04-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "De Vooruit",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000283"
   }
  ]

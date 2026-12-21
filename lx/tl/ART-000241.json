@@ -2,7 +2,7 @@
  "art_id": "ART-000241",
  "name": "Cloud Nothings",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 15,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Cloud Nothings made year-end lists at A.V. Club and Prefix",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -58,7 +63,14 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Attack on Memory comes out to respect",
+   "ital": [
+    "Attack"
+   ],
+   "show": true
   },
   {
    "date": "2012-07",
@@ -73,7 +85,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -89,7 +106,12 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Here and Nowhere Else",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -120,7 +142,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Raw, noisy rock on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-06",
@@ -135,7 +162,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released No Life For Me on Ghost Ramp",
+   "ital": [
+    "Released No Life For Me"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -150,7 +184,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Life Without Sound made year-end lists at ABC News, BLARE and Consequence of Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-01",
@@ -166,7 +205,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Life Without Sound comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-01",
@@ -181,7 +225,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -196,7 +245,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Last Building Burning made year-end lists at Earbuddy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-07",
@@ -211,7 +265,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Black Hole Understands",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -226,7 +285,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Shadow I Remember made year-end lists at No Ripcord and The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-03",
@@ -241,7 +305,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -256,7 +325,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Final Summer made year-end lists at No Ripcord, PopMatters and Treble",
+   "ital": [
+    "Final Summer made year-end lists at No Ripcord"
+   ],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -272,7 +348,14 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A 2027 tour announced, a new record",
+   "ital": [
+    "A 2027 tour announced"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -280,144 +363,31 @@
    "date": "2010-04-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Summit Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Summit Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2010-04-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Summit Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
+   "kind": "room_step",
+   "art_id": "ART-000241",
+   "baseline": true
   },
   {
    "date": "2010-09-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Glasslands Gallery",
+   "label": "Now playing clubs",
+   "evidence_venue": "Glasslands Gallery",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2011-05-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000241"
   },
   {
    "date": "2012-08-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "VEGA",
+   "label": "Now playing theaters",
+   "evidence_venue": "VEGA",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2012-11-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Postbahnhof Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2013-08-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Treibhaus",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2014-12-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Electric Ballroom Camden",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2015-05-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lee's Palace",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2017-11-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Jannus Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2018-12-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Warsaw",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2019-02-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Tvornica kulture",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2021-11-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2022-11-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Black Cat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2025-06-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alchemy",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000241"
-  },
-  {
-   "date": "2027-03-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Echoplex",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000241"
   }
  ]

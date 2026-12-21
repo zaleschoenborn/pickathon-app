@@ -2,7 +2,7 @@
  "art_id": "ART-000983",
  "name": "Rasheed Jamal",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Rasheed Jamal was born in Hot Springs, Arkansas, and moved to Portland in 2008, where he formed the Resistance crew with Mic Capes and Glenn Waco. By 2014 he was a rising figure in Portland hip hop, a teacher-philosopher among the city's rappers.",
-  "p2": "He had My Beautiful Ugly from 2012 and SANKOFA from 2015 behind him when Pickathon added him to the 2018 lineup, and he played the Pumphouse and the Galaxy Barn on Thursday and the Treeline Stage on Sunday.",
-  "p3": "In October 2018 Pickathon filmed his Pumphouse session, Chattanooga Park, for its video season. His next album, Messiah Complex, came out in 2019, led by the June 21 single Glory Glory, music he had first teased in his Pickathon set.",
+  "closed": "In 2008 Rasheed Jamal moved to Portland from Hot Springs, Arkansas, where he was born, and formed the Resistance crew with Mic Capes and Glenn Waco. By 2014 he was a rising figure in Portland hip hop, a teacher-philosopher among the city's rappers.",
+  "p2": "He had My Beautiful Ugly from 2012 and SANKOFA from 2015 behind him when he played the farm in 2018, the Pumphouse and the Galaxy Barn on Thursday and the Treeline Stage on Sunday.",
+  "p3": "In October 2018 his Pumphouse session, Chattanooga Park, was filmed for the festival's video season. His next album, Messiah Complex, came out in 2019, led by the June 21 single Glory Glory, music he had first teased in his set at the farm.",
   "caption_2026": "Portland rapper",
   "subject": "Rasheed Jamal",
   "title": "Messiah Complex in 2019",
@@ -43,7 +43,16 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Moves to Portland"
+   ],
+   "line": "Moves to Portland, forms the Resistance crew",
+   "ital": [
+    "Moves to Portland"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -59,7 +68,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Simulacra and Simulation",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -102,7 +116,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Pumphouse session, filmed",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -118,7 +137,14 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Messiah Complex, a new album",
+   "ital": [
+    "Messiah Complex"
+   ],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -134,7 +160,12 @@
    "dup_of": "",
    "copy_date": "Jun 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Glory Glory, the first single, comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -142,19 +173,12 @@
    "date": "2017-10-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Holocene",
+   "label": "Now playing clubs",
+   "evidence_venue": "Holocene",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000983"
-  },
-  {
-   "date": "2017-10-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Holocene",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000983"
+   "kind": "room_step",
+   "art_id": "ART-000983",
+   "baseline": true
   }
  ]
 }

@@ -2,7 +2,7 @@
  "art_id": "ART-000774",
  "name": "Makaya McCraven",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 1,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "In the Moment"
+   ],
+   "line": "In the Moment, cut from a year of shows",
+   "ital": [
+    "In the Moment"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -51,7 +60,14 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Universal Beings, on International Anthem",
+   "ital": [
+    "Universal Beings"
+   ],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -66,7 +82,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Universal Beings (Oct 26"
+   ],
+   "line": "",
+   "ital": [
+    "Universal Beings (Oct 26"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -103,7 +128,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Universal Beings",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -118,7 +148,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Universal Beings E&F Sides, an addendum tied to a documentary, followed in 2020.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -133,7 +168,12 @@
    "from": "career_points",
    "dup_of": "RET:01652",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Universal Beings E&F Sides made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-02",
@@ -148,7 +188,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released We're New Again - A Reimagining by Makaya McCraven on XL",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -163,7 +208,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Deciphering The Message made year-end lists at Sound Opinions and What",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -179,7 +229,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "In These Times comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -195,7 +250,14 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Four EPs, collected as Off the Record",
+   "ital": [
+    "Four EPs"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -203,63 +265,31 @@
    "date": "2013-06-28",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Drom",
+   "label": "Now playing clubs",
+   "evidence_venue": "Drom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000774"
-  },
-  {
-   "date": "2013-09-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blue Note Jazz Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000774"
+   "kind": "room_step",
+   "art_id": "ART-000774",
+   "baseline": true
   },
   {
    "date": "2015-09-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "Bottom Lounge",
+   "label": "Now playing halls",
+   "evidence_venue": "Bottom Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000774"
-  },
-  {
-   "date": "2018-09-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Harris Theater for Music & Dance",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000774"
   },
   {
    "date": "2018-11-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000774"
-  },
-  {
-   "date": "2022-08-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Salt Shed",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000774"
-  },
-  {
-   "date": "2026-05-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "National Concert Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000774"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000893",
  "name": "Nubya Garcia",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -57,7 +62,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Source made year-end lists at Albumism, BrooklynVegan and Clash",
+   "ital": [
+    "Source made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -73,7 +85,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mercury Prize shortlist for Source",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -88,7 +105,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "a record made year-end lists at BBC Radio 6 Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -125,7 +147,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "One in the morning at Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-01",
@@ -140,7 +167,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-03",
@@ -156,7 +188,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opens for Khruangbin at Radio City",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -172,7 +209,14 @@
    "dup_of": "",
    "copy_date": "Sep 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "ODYSSEY, on Concord",
+   "ital": [
+    "ODYSSEY"
+   ],
+   "show": true
   },
   {
    "date": "2026-01",
@@ -188,7 +232,12 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Jazz Act at the MOBOs",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -196,99 +245,31 @@
    "date": "2017-05-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Jazz Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "Jazz Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000893"
-  },
-  {
-   "date": "2017-08-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ronnie Scott's Jazz Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000893"
+   "kind": "room_step",
+   "art_id": "ART-000893",
+   "baseline": true
   },
   {
    "date": "2018-05-27",
    "tier": 1,
    "word": "Halls",
-   "venue": "Leeds Town Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Leeds Town Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000893"
-  },
-  {
-   "date": "2018-11-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "De Oosterpoort",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000893"
   },
   {
    "date": "2019-06-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Elbphilharmonie",
+   "label": "Now playing theaters",
+   "evidence_venue": "Elbphilharmonie",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000893"
-  },
-  {
-   "date": "2019-06-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Elbphilharmonie",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000893"
-  },
-  {
-   "date": "2020-05-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trinity Centre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000893"
-  },
-  {
-   "date": "2021-02-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "De Roma",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000893"
-  },
-  {
-   "date": "2023-05-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Niceto Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000893"
-  },
-  {
-   "date": "2024-11-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Monk Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000893"
-  },
-  {
-   "date": "2025-02-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Konzerthaus",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000893"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001231",
  "name": "The War and Treaty",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,13 +13,13 @@
  "counts": {
   "beats": 18,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 6
  },
  "story": {
   "closed": "Michael Trotter Jr. joined the Army in 2003 and served in Iraq, where he wrote songs on a piano in one of Saddam Hussein's palaces. He and Tanya Blount first billed themselves as Trotter and Blount, then in 2017 became The War and Treaty with the EP Down to the River.",
-  "p2": "They played the Woods Stage in 2018, just before their first album came out. Pickathon had flagged them in advance as a band to see live, promising a month's worth of chills, and its producer counted their set twice among his top five things of the year.",
+  "p2": "They played the Woods Stage in 2018, just before their first album came out, a year after the duo took its new name.",
   "p3": "That album, Healing Tide, came out August 10, 2018, produced by Buddy Miller, and Trotter wrote every song on it. The Americana Music Association named them Emerging Artist of the Year in 2019, then Duo or Group of the Year in 2022 and again in 2023. In 2024 the Academy of Country Music nominated them for Duo of the Year, a long way from a piano in a palace in Iraq.",
   "caption_2026": "Soul and gospel in the Woods",
   "subject": "The War and Treaty",
@@ -41,7 +41,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Release Love Affair, billed as Trotter & Blount",
+   "ital": [
+    "Release Love Affair"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -57,7 +64,14 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Down to the River, their first EP",
+   "ital": [
+    "Down to the River"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -72,7 +86,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Debut EP Down to the River, released July 21 2017.",
+   "ital": [
+    "Debut EP Down to the River"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -87,7 +108,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First album as The War and Treaty"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -102,7 +130,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Healing Tide made year-end lists at American Songwriter and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-06",
@@ -118,7 +151,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Billboard names them a band to know",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-08",
@@ -133,7 +171,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -148,7 +191,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -163,7 +211,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -178,7 +231,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Hearts Town made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -193,7 +251,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -209,7 +272,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Americana Duo or Group of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -225,7 +293,14 @@
    "dup_of": "",
    "copy_date": "Mar 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Release Lover's Game on Mercury Nashville",
+   "ital": [
+    "Release Lover's Game"
+   ],
+   "show": true
   },
   {
    "date": "2023-08",
@@ -240,7 +315,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Zach Bryan on Belting Bronco"
+   ],
+   "line": "Released Zach Bryan on Belting Bronco, Warner",
+   "ital": [
+    "Released Zach Bryan"
+   ],
+   "show": false
   },
   {
    "date": "2025-02",
@@ -256,7 +340,16 @@
    "dup_of": "",
    "copy_date": "Feb 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Release Plus One"
+   ],
+   "line": "Release Plus One, their next album",
+   "ital": [
+    "Release Plus One"
+   ],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -271,7 +364,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -286,7 +384,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -301,7 +404,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Story of Michael and Tanya on Atlantic Outpost",
+   "ital": [
+    "Released The Story of Michael and Tanya"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -309,108 +419,51 @@
    "date": "2014-11-28",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Ottobar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Ottobar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001231"
-  },
-  {
-   "date": "2014-11-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ottobar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001231"
+   "kind": "room_step",
+   "art_id": "ART-001231",
+   "baseline": true
   },
   {
    "date": "2017-12-31",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Louisville Palace",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Louisville Palace",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001231"
   },
   {
    "date": "2018-05-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Lyric Oxford",
+   "label": "Now playing halls",
+   "evidence_venue": "The Lyric Oxford",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001231"
-  },
-  {
-   "date": "2018-12-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ryman Auditorium",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001231"
   },
   {
    "date": "2019-07-24",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Freeman Arts Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Freeman Arts Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001231"
-  },
-  {
-   "date": "2020-04-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Kessler",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001231"
-  },
-  {
-   "date": "2022-10-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001231"
   },
   {
    "date": "2023-09-17",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Nissan Stadium",
+   "label": "Now playing arenas",
+   "evidence_venue": "Nissan Stadium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001231"
-  },
-  {
-   "date": "2024-08-24",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Dayton",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001231"
-  },
-  {
-   "date": "2025-07-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001231"
-  },
-  {
-   "date": "2027-06-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Jo Long Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001231"
   }
  ]

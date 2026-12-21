@@ -2,7 +2,7 @@
  "art_id": "ART-000917",
  "name": "Pachyman",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-08",
@@ -50,7 +55,14 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [
+    "The Return of Pachyman"
+   ],
+   "line": "The Return of Pachyman, on NPR's list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -66,7 +78,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "A Libera Award nomination for the debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -103,7 +120,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "One man, a whole dub band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -119,7 +141,16 @@
    "dup_of": "",
    "copy_date": "Sep 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 4"
+   ],
+   "line": "Switched-On, KCRW's No. 4 of the year",
+   "ital": [
+    "Switched-On"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -135,7 +166,14 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Another Place, reviewed by The Wire",
+   "ital": [
+    "Another Place"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -143,81 +181,41 @@
    "date": "2020-02-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Echoplex",
+   "label": "Now playing halls",
+   "evidence_venue": "Echoplex",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000917"
-  },
-  {
-   "date": "2020-02-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Echoplex",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000917"
+   "kind": "room_step",
+   "art_id": "ART-000917",
+   "baseline": true
   },
   {
    "date": "2021-08-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Zebulon",
+   "label": "Now playing clubs",
+   "evidence_venue": "Zebulon",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000917"
   },
   {
    "date": "2022-03-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Moon Palace Cancun",
+   "label": "Now playing theaters",
+   "evidence_venue": "Moon Palace Cancun",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000917"
-  },
-  {
-   "date": "2022-03-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Moon Palace Cancun",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000917"
   },
   {
    "date": "2022-08-28",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Brookside at the Rose Bowl",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Brookside at the Rose Bowl",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000917"
-  },
-  {
-   "date": "2023-12-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Oxford Art Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000917"
-  },
-  {
-   "date": "2024-02-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cactus Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000917"
-  },
-  {
-   "date": "2026-11-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ace Hotel Kyoto",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000917"
   }
  ]

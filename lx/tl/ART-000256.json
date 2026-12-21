@@ -2,7 +2,7 @@
  "art_id": "ART-000256",
  "name": "Cosmic Tones Research Trio",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -20,9 +20,9 @@
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Cosmic Tones Research Trio's self-titled second LP came out October 24, 2025, and Passion of the Weiss put it on its best albums of 2025. They came to the farm in 2026.",
-  "p2": "Live at Public Records was released on Mississippi Records.",
-  "p3": "",
+  "closed": "After an arson at Mississippi Records, the Portland shop wanted music that could heal the space, so Roman Norfleet, Harlan Silverman and Kennedy Verrett played a one-off night. It was the first time the three had played together, and it was recorded.",
+  "p2": "Norfleet and Silverman had both come up from Los Angeles around 2020. That night Eric Isaacson told them that if they made a record, he would put it out, and All Is Sound came first.",
+  "p3": "Their self-titled second LP came out October 24, 2025, and Passion of the Weiss put it on its best albums of 2025. The music draws on Alice Coltrane, Pharoah Sanders, Sun Ra and Laraaji, and on a book about the mysticism of sound by Hazrat Inayat Khan. In 2026 they came to the farm.",
   "caption_2026": "Their first Pickathon, in 2026.",
   "subject": "Cosmic Tones Research Trio",
   "title": "A second LP in 2025.",
@@ -43,7 +43,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Play Le Guess Who? twice, at Lonnie Holley's invitation",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Cosmic Tones Research Trio made year-end lists at Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -74,7 +84,12 @@
    "dup_of": "",
    "copy_date": "Oct 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their self-titled second LP",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -111,7 +126,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Spiritual jazz for healing",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -127,7 +147,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "On Willamette Week's best new bands list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -142,7 +167,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Live at Public Records released on Mississippi Records.",
+   "ital": [
+    "Live at Public Records"
+   ],
+   "show": true
   }
  ],
  "rooms": []

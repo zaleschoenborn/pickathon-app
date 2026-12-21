@@ -2,7 +2,7 @@
  "art_id": "ART-000480",
  "name": "Gold Star",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Dark Days",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-09",
@@ -57,7 +62,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Gold Star's third album"
+   ],
+   "line": "",
+   "ital": [
+    "Gold Star's third album"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -94,7 +108,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Uppers &amp; Downers, a year out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -110,7 +129,16 @@
    "dup_of": "",
    "copy_date": "Sep 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Headlights U.S.A."
+   ],
+   "line": "Headlights U.S.A., both parts, comes out",
+   "ital": [
+    "Headlights U.S.A."
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -126,7 +154,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "On tour with Orville Peck",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -134,36 +167,31 @@
    "date": "2013-03-27",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hotel Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hotel Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000480"
-  },
-  {
-   "date": "2013-03-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hotel Cafe",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000480"
+   "kind": "room_step",
+   "art_id": "ART-000480",
+   "baseline": true
   },
   {
    "date": "2018-08-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Scala",
+   "label": "Now playing halls",
+   "evidence_venue": "Scala",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000480"
   },
   {
    "date": "2019-01-25",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Brooklyn Steel",
+   "label": "Now playing theaters",
+   "evidence_venue": "Brooklyn Steel",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000480"
   }
  ]

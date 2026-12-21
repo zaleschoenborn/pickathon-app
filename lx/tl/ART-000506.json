@@ -2,7 +2,7 @@
  "art_id": "ART-000506",
  "name": "Happyness",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 1,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -57,7 +62,12 @@
    "from": "career_points",
    "dup_of": "RET:00651",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Weird Little Birthday made year-end lists at Rough Trade",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-06",
@@ -73,7 +83,12 @@
    "dup_of": "",
    "copy_date": "Jun 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Weird Little Birthday comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -116,7 +131,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The summer of the U.S. reissue",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -131,7 +151,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-03",
@@ -147,7 +172,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Moshi Moshi and Bar/None reissue",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -162,7 +192,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Write In followed in 2017 and Floatr in 2020.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -178,7 +213,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Write In comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -193,7 +233,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Write In made year-end lists at Digital Trends, Norman Records and Piccadilly Records",
+   "ital": [
+    "Write In made year-end lists at Digital Trends"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -208,7 +255,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Floatr made year-end lists at Recordstore",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -216,54 +268,31 @@
    "date": "2013-11-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Jericho",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Jericho",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000506"
-  },
-  {
-   "date": "2013-11-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Jericho",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000506"
+   "kind": "room_step",
+   "art_id": "ART-000506",
+   "baseline": true
   },
   {
    "date": "2014-10-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Rocking Chair",
+   "label": "Now playing halls",
+   "evidence_venue": "The Rocking Chair",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000506"
-  },
-  {
-   "date": "2014-10-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Rocking Chair",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000506"
   },
   {
    "date": "2015-06-25",
    "tier": 2,
    "word": "Theaters",
-   "venue": "De La Warr Pavilion",
+   "label": "Now playing theaters",
+   "evidence_venue": "De La Warr Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000506"
-  },
-  {
-   "date": "2019-08-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Windmill, Brixton",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000506"
   }
  ]

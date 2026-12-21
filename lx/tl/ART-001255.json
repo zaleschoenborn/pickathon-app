@@ -2,7 +2,7 @@
  "art_id": "ART-001255",
  "name": "Tift Merritt",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2014
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 18,
   "repeats": 0,
-  "rooms": 19,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002-01",
@@ -50,7 +55,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Bramble Rose on Lost Highway",
+   "ital": [
+    "Released Bramble Rose"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -65,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003",
@@ -80,7 +97,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -96,7 +118,12 @@
    "dup_of": "",
    "copy_date": "2004",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Tambourine, a Grammy nominee for Country Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -111,7 +138,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -126,7 +158,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-02",
@@ -141,7 +178,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Another Country",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-06",
@@ -156,7 +198,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released See You On The Moon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-10",
@@ -172,7 +219,16 @@
    "dup_of": "",
    "copy_date": "Oct 2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Traveling Alone"
+   ],
+   "line": "Traveling Alone, her first for Yep Roc",
+   "ital": [
+    "Traveling Alone"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -215,7 +271,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Soulful country-folk on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-03",
@@ -230,7 +291,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Night on Sony Classical",
+   "ital": [
+    "Released Night"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -255,7 +323,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -271,7 +344,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Stitch of the World comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -286,7 +364,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Tambourine 20th-anniversary reissue plus Time and Patience: Tambourine Kitchen Recordings, Glastonbury and AmericanaFest slot",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-08",
@@ -301,7 +384,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Time and Patience",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -317,7 +405,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Kitchen sessions and catalog reissues from her vaults",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -332,7 +425,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Sugar on One Riot Records",
+   "ital": [
+    "Released Sugar"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -340,171 +440,41 @@
    "date": "2001-03-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2001-03-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
+   "kind": "room_step",
+   "art_id": "ART-001255",
+   "baseline": true
   },
   {
    "date": "2001-11-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Evening Muse",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001255"
   },
   {
    "date": "2002-07-21",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Grote Zaal, Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2002-07-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2003-06-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Visulite Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2004-08-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2005-03-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Tabernacle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001255"
   },
   {
    "date": "2007-09-02",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Koka Booth Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Koka Booth Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2008-09-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Variety Playhouse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2009-04-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Birchmere",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2010-07-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Greenfield Lake Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2011-08-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Museum of Fine Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2012-12-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pusterviksbaren",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2014-03-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "McCabe's Guitar Shop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2017-10-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Symphony Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2018-11-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Isis Restaurant & Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2025-06-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2026-08-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Etown Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001255"
   }
  ]

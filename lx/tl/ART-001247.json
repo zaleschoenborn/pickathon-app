@@ -2,7 +2,7 @@
  "art_id": "ART-001247",
  "name": "Thee Sinseers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023,
   2026
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 11,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -44,7 +44,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First singles on Colemine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -59,7 +64,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-05",
@@ -74,7 +84,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -111,7 +126,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -127,7 +147,14 @@
    "dup_of": "",
    "copy_date": "Mar 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Sinseerly Yours, their debut, on Colemine",
+   "ital": [
+    "Sinseerly Yours"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -142,7 +169,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-03",
@@ -157,7 +189,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Debut album Sinseerly Yours (Colemine"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -188,7 +227,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back for Sunday on the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -204,7 +248,12 @@
    "dup_of": "",
    "copy_date": "Sep 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Love Stories, on Colemine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -219,7 +268,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12",
@@ -234,7 +288,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -242,54 +301,31 @@
    "date": "2019-03-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Reynolds Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Reynolds Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001247"
-  },
-  {
-   "date": "2019-03-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Reynolds Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001247"
+   "kind": "room_step",
+   "art_id": "ART-001247",
+   "baseline": true
   },
   {
    "date": "2022-04-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Ritz",
+   "label": "Now playing halls",
+   "evidence_venue": "The Ritz",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001247"
   },
   {
    "date": "2022-04-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Moe's Alley",
+   "label": "Now playing clubs",
+   "evidence_venue": "Moe's Alley",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001247"
-  },
-  {
-   "date": "2024-03-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Riverside Municipal Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001247"
-  },
-  {
-   "date": "2026-09-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001247"
   }
  ]

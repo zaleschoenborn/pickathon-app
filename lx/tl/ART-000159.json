@@ -2,7 +2,7 @@
  "art_id": "ART-000159",
  "name": "Cajun Country Revival",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -43,7 +43,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Jesse Lege enters the Cajun Music Hall of Fame",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -59,7 +64,12 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The band begins with a Portland meeting",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -75,7 +85,16 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Right Combination"
+   ],
+   "line": "The Right Combination, on Valcour",
+   "ital": [
+    "The Right Combination"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -124,7 +143,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Louisiana dancehall band on the farm",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -132,19 +156,12 @@
    "date": "2014-09-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
+   "label": "Now playing clubs",
+   "evidence_venue": "Old Town School Of Folk Music",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000159"
-  },
-  {
-   "date": "2014-09-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000159"
+   "kind": "room_step",
+   "art_id": "ART-000159",
+   "baseline": true
   }
  ]
 }

@@ -2,7 +2,7 @@
  "art_id": "ART-001167",
  "name": "The Cairo Gang",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -32,7 +32,17 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Emmett Kelly's project",
+    "Prince"
+   ],
+   "line": "",
+   "ital": [
+    "Emmett Kelly's project"
+   ],
+   "show": false
   },
   {
    "date": "2006-07",
@@ -47,7 +57,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Cairo Gang",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-06",
@@ -63,7 +78,16 @@
    "dup_of": "",
    "copy_date": "Jun 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Goes Missing"
+   ],
+   "line": "Goes Missing, written in his van",
+   "ital": [
+    "Goes Missing"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -79,7 +103,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Untouchable, on Drag City",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -94,7 +123,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Untouchable made year-end lists at Drift and Earbuddy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -110,7 +144,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Kelly joins the Hard Quartet with Stephen Malkmus",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,27 +157,21 @@
    "date": "2008-05-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hideout",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hideout",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001167"
-  },
-  {
-   "date": "2008-05-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hideout",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001167"
+   "kind": "room_step",
+   "art_id": "ART-001167",
+   "baseline": true
   },
   {
    "date": "2017-10-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Corner",
+   "label": "Now playing halls",
+   "evidence_venue": "The Corner",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001167"
   }
  ]

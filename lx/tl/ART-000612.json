@@ -2,7 +2,7 @@
  "art_id": "ART-000612",
  "name": "John Craigie",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -58,7 +63,12 @@
    "dup_of": "",
    "copy_date": "Dec 2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Montana Tale starts his official catalog",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -74,7 +84,16 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "No Rain"
+   ],
+   "line": "No Rain, No Rose, made at home",
+   "ital": [
+    "No Rain"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -123,7 +142,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Scarecrow just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -139,7 +163,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mermaid Salt, on Zabriskie Point",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -154,7 +183,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-01",
@@ -169,7 +203,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Pagan Church",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-02",
@@ -185,7 +224,16 @@
    "dup_of": "",
    "copy_date": "Feb 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "I Swam Here"
+   ],
+   "line": "I Swam Here, on his own label",
+   "ital": [
+    "I Swam Here"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -193,126 +241,51 @@
    "date": "2009-01-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hotel Utah Saloon",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hotel Utah Saloon",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000612"
-  },
-  {
-   "date": "2009-01-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hotel Utah Saloon",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000612"
+   "kind": "room_step",
+   "art_id": "ART-000612",
+   "baseline": true
   },
   {
    "date": "2010-10-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Empire",
+   "label": "Now playing halls",
+   "evidence_venue": "Empire",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000612"
   },
   {
    "date": "2017-07-22",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "The Gorge Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "The Gorge Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000612"
-  },
-  {
-   "date": "2017-12-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sessions Music Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000612"
   },
   {
    "date": "2018-06-13",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Riverbend Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Riverbend Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000612"
-  },
-  {
-   "date": "2019-12-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wild Buffalo House Of Music",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000612"
   },
   {
    "date": "2020-01-31",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000612"
-  },
-  {
-   "date": "2020-01-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000612"
-  },
-  {
-   "date": "2021-11-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000612"
-  },
-  {
-   "date": "2022-12-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ogden Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000612"
-  },
-  {
-   "date": "2023-09-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000612"
-  },
-  {
-   "date": "2025-07-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000612"
-  },
-  {
-   "date": "2026-06-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Chautauqua Auditorium",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000612"
   }
  ]

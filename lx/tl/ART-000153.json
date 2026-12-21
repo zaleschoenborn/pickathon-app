@@ -2,7 +2,7 @@
  "art_id": "ART-000153",
  "name": "C.W. Stoneking",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009,
   2016
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 10,
   "repeats": 1,
-  "rooms": 20,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -43,7 +43,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Australian blues singer-songwriter born March 15"
+   ],
+   "line": "",
+   "ital": [
+    "Australian blues singer-songwriter born March 15"
+   ],
+   "show": false
   },
   {
    "date": "2006-09",
@@ -58,7 +67,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released King hokum",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-09",
@@ -73,7 +87,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Jungle Blues on King Hokum Records",
+   "ital": [
+    "Released Jungle Blues"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -110,7 +131,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -126,7 +152,12 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Jungle Blues, an ARIA winner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -141,7 +172,12 @@
    "from": "career_points",
    "dup_of": "RET:00915",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Gon' Boogaloo made year-end lists at Double J",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -156,7 +192,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -172,7 +213,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Gon' Boogaloo wins the same ARIA category",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -215,7 +261,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back on his first American tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -231,7 +282,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A 23-date European tour",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -239,180 +295,51 @@
    "date": "2001-06-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Old Bar",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Old Bar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2001-08-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Old Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
+   "kind": "room_step",
+   "art_id": "ART-000153",
+   "baseline": true
   },
   {
    "date": "2004-06-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Corner Hotel",
+   "label": "Now playing halls",
+   "evidence_venue": "Corner Hotel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2004-06-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Corner Hotel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000153"
   },
   {
    "date": "2007-10-12",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Metro Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Metro Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2007-10-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Metro Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2008-12-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Governor Hindmarsh Hotel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2010-09-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Kulturzentrum Schlachthof Wiesbaden",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2012-07-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "OLT Rivierenhof",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2013-06-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sydney Opera House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2016-07-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "OLT Rivierenhof",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2018-08-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Newcastle Entertainment Centre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000153"
   },
   {
    "date": "2018-09-01",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Hordern Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Hordern Pavilion",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000153"
   },
   {
    "date": "2018-09-12",
    "tier": 4,
    "word": "Arenas",
-   "venue": "RAC Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "RAC Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2019-11-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Metropool",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2021-03-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Imperial Hotel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2022-07-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Princess Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2023-01-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Eltham Hotel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2025-09-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Tivoli",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2026-08-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Governor Hindmarsh Hotel (The Gov)",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000153"
   }
  ]

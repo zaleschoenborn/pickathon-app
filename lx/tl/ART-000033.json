@@ -2,7 +2,7 @@
  "art_id": "ART-000033",
  "name": "Allison de Groot & Tatiana Hargreaves",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Announced for the year COVID canceled",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-03",
@@ -51,7 +56,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Hurricane Clarice comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -88,7 +98,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Three years after the canceled year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-02",
@@ -104,7 +119,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Celtic Connections, Glasgow's Royal Concert Hall",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -112,45 +132,31 @@
    "date": "2024-02-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Glasgow Royal Concert Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Glasgow Royal Concert Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000033"
+   "kind": "room_step",
+   "art_id": "ART-000033",
+   "baseline": true
   },
   {
    "date": "2024-02-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Round Chapel",
+   "label": "Now playing clubs",
+   "evidence_venue": "Round Chapel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000033"
-  },
-  {
-   "date": "2024-02-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Round Chapel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000033"
   },
   {
    "date": "2025-07-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Englert Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Englert Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000033"
-  },
-  {
-   "date": "2025-07-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Englert Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000033"
   }
  ]

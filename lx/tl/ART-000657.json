@@ -2,7 +2,7 @@
  "art_id": "ART-000657",
  "name": "Karma Rivera",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 3
  },
@@ -43,7 +43,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "By now she is rapping for good",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -74,7 +84,12 @@
    "dup_of": "",
    "copy_date": "Mar 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "I Need to Start a Garden",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -111,7 +126,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A year after her debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -126,7 +146,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Debut full-length Priceless, with an Alberta Abbey release show on Oct 3, 2025.",
+   "ital": [
+    "Debut full-length Priceless"
+   ],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -141,7 +168,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Karma Rivera"
+   ],
+   "line": "",
+   "ital": [
+    "Karma Rivera"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -149,19 +185,12 @@
    "date": "2017-12-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Doug Fir Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Doug Fir Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000657"
-  },
-  {
-   "date": "2017-12-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Doug Fir Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000657"
+   "kind": "room_step",
+   "art_id": "ART-000657",
+   "baseline": true
   }
  ]
 }

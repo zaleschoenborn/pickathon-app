@@ -2,7 +2,7 @@
  "art_id": "ART-000176",
  "name": "Cat Clyde",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Ivory Castanets on Cinematic Music Group",
+   "ital": [
+    "Released Ivory Castanets"
+   ],
+   "show": false
   },
   {
    "date": "2019-06",
@@ -49,7 +56,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Hunters Trance on Cinematic Music Group",
+   "ital": [
+    "Released Hunters Trance"
+   ],
+   "show": false
   },
   {
    "date": "2020-06",
@@ -64,7 +78,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Good Bones",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-05",
@@ -79,7 +98,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Blue Blue Blue",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -116,7 +140,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Down Rounder on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-02",
@@ -132,7 +161,16 @@
    "dup_of": "",
    "copy_date": "Feb 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Down Rounder"
+   ],
+   "line": "Down Rounder, made at Sound City",
+   "ital": [
+    "Down Rounder"
+   ],
+   "show": true
   },
   {
    "date": "2023-10",
@@ -148,7 +186,12 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Headlining Mercury Lounge and Mississippi Studios that fall",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -164,7 +207,16 @@
    "dup_of": "",
    "copy_date": "Mar 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Mud Blood Bone"
+   ],
+   "line": "Mud Blood Bone, on Concord",
+   "ital": [
+    "Mud Blood Bone"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -172,90 +224,31 @@
    "date": "2016-06-28",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mercury Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mercury Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000176"
-  },
-  {
-   "date": "2016-10-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Pianos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000176"
+   "kind": "room_step",
+   "art_id": "ART-000176",
+   "baseline": true
   },
   {
    "date": "2017-08-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Carnegie of Homestead Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Carnegie of Homestead Music Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000176"
   },
   {
    "date": "2017-09-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "MTELUS",
+   "label": "Now playing theaters",
+   "evidence_venue": "MTELUS",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000176"
-  },
-  {
-   "date": "2017-09-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Rustic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000176"
-  },
-  {
-   "date": "2018-09-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mojo Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000176"
-  },
-  {
-   "date": "2020-07-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rockwood Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000176"
-  },
-  {
-   "date": "2024-09-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Botanique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000176"
-  },
-  {
-   "date": "2025-07-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wicket Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000176"
-  },
-  {
-   "date": "2026-06-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trädgårn",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000176"
   }
  ]

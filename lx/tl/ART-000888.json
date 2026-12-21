@@ -2,7 +2,7 @@
  "art_id": "ART-000888",
  "name": "Nikki Nair",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Renormalization Support Group",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -66,7 +71,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Closing the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -82,7 +92,12 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Set the Roof, with Hudson Mohawke",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-05",
@@ -97,7 +112,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released the Snake EP on LuckyMe.",
+   "ital": [
+    "Released the Snake EP"
+   ],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -112,7 +134,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released City of Careless Angels on Pizzaslime",
+   "ital": [
+    "Released City of Careless Angels"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -120,81 +149,31 @@
    "date": "2021-10-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Holocene",
+   "label": "Now playing clubs",
+   "evidence_venue": "Holocene",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000888"
-  },
-  {
-   "date": "2021-11-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Tunnels",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000888"
+   "kind": "room_step",
+   "art_id": "ART-000888",
+   "baseline": true
   },
   {
    "date": "2021-12-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Fabric",
+   "label": "Now playing theaters",
+   "evidence_venue": "Fabric",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000888"
   },
   {
    "date": "2022-07-30",
    "tier": 1,
    "word": "Halls",
-   "venue": "Public Works",
+   "label": "Now playing halls",
+   "evidence_venue": "Public Works",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000888"
-  },
-  {
-   "date": "2022-12-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "C12",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000888"
-  },
-  {
-   "date": "2023-05-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Fabric",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000888"
-  },
-  {
-   "date": "2024-12-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mississippi Underground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000888"
-  },
-  {
-   "date": "2025-06-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Club Vinyl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000888"
-  },
-  {
-   "date": "2026-01-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Phonox",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000888"
   }
  ]

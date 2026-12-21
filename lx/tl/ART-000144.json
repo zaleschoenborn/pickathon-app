@@ -2,7 +2,7 @@
  "art_id": "ART-000144",
  "name": "Brownout",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011,
   2014
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 22,
+  "rooms": 10,
   "first_reach": 10,
   "with_copy_text": 5
  },
@@ -44,7 +44,12 @@
    "dup_of": "",
    "copy_date": "2003",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Formed as a Grupo Fantasma side project",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -60,7 +65,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Homenaje comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -75,7 +85,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Their albums include Homenaje"
+   ],
+   "line": "",
+   "ital": [
+    "Their albums include Homenaje"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -112,7 +131,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Latin-funk on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -143,7 +167,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -159,7 +188,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Brown Sabbath, with Alex Maas",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-10",
@@ -174,7 +208,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -190,7 +229,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Fear of a Brown Planet comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -205,7 +249,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -213,198 +262,101 @@
    "date": "2006-02-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Flamingo Cantina",
+   "label": "Now playing clubs",
+   "evidence_venue": "Flamingo Cantina",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2006-02-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Flamingo Cantina",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000144"
+   "kind": "room_step",
+   "art_id": "ART-000144",
+   "baseline": true
   },
   {
    "date": "2011-07-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000144"
   },
   {
    "date": "2014-02-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Brooklyn Bowl",
+   "label": "Now playing halls",
+   "evidence_venue": "Brooklyn Bowl",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000144"
   },
   {
    "date": "2014-02-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Brooklyn Bowl",
+   "label": "Now playing halls",
+   "evidence_venue": "Brooklyn Bowl",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000144"
   },
   {
    "date": "2014-06-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Satellite",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Satellite",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000144"
   },
   {
    "date": "2014-06-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Satellite",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Satellite",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2014-10-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Georgia Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2014-10-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Georgia Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2014-10-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Georgia Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000144"
   },
   {
    "date": "2014-11-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Gas Monkey Live",
+   "label": "Now playing theaters",
+   "evidence_venue": "Gas Monkey Live",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000144"
   },
   {
    "date": "2014-11-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Gas Monkey Live",
+   "label": "Now playing theaters",
+   "evidence_venue": "Gas Monkey Live",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000144"
   },
   {
    "date": "2015-02-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Austin City Limits Live at The Moody Theater",
+   "label": "Now playing theaters",
+   "evidence_venue": "Austin City Limits Live at The Moody Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000144"
   },
   {
    "date": "2016-08-12",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Leader Bank Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Leader Bank Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2017-01-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Independent",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2017-01-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Independent",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2018-06-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Slim's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2018-06-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Slim's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2019-06-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Anaheim",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2020-03-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sam's Burger Joint Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2022-08-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000144"
-  },
-  {
-   "date": "2026-09-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Central Machine Works",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000144"
   }
  ]

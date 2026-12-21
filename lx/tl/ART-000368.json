@@ -2,7 +2,7 @@
  "art_id": "ART-000368",
  "name": "Dom Flemons",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Carolina Chocolate Drops' Genuine Negro Jig won the Best Traditional Folk Album Grammy",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-07",
@@ -57,7 +62,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Prospect Hill",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -100,7 +110,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Old-time torchbearer on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -115,7 +130,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "A Selection of Ever Popular Favourites"
+   ],
+   "line": "",
+   "ital": [
+    "A Selection of Ever Popular Favourites"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -131,7 +155,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Black Cowboys, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -146,7 +175,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Black Cowboys made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -161,7 +195,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album and Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-03",
@@ -177,7 +216,16 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Traveling Wildfire"
+   ],
+   "line": "Traveling Wildfire, his next record, comes out",
+   "ital": [
+    "Traveling Wildfire"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -193,7 +241,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "An album on Smithsonian instruments announced",
+   "ital": [
+    "An album"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -201,108 +256,41 @@
    "date": "2008-12-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Living Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "Living Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000368"
-  },
-  {
-   "date": "2008-12-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Living Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000368"
+   "kind": "room_step",
+   "art_id": "ART-000368",
+   "baseline": true
   },
   {
    "date": "2013-11-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "Highline Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Highline Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000368"
-  },
-  {
-   "date": "2014-10-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Higher Ground",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000368"
   },
   {
    "date": "2015-06-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Thalia Mara Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Thalia Mara Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000368"
-  },
-  {
-   "date": "2015-06-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Strand Theatre Of Shreveport",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000368"
   },
   {
    "date": "2016-09-08",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "American Tobacco - Lawn",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "American Tobacco - Lawn",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000368"
-  },
-  {
-   "date": "2016-09-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Brown-Forman Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000368"
-  },
-  {
-   "date": "2017-11-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Miller Center For The Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000368"
-  },
-  {
-   "date": "2018-12-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Cabot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000368"
-  },
-  {
-   "date": "2020-08-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grand Ole Opry House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000368"
-  },
-  {
-   "date": "2025-12-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Ark",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000368"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001214",
  "name": "The Richard Swift Hex Band",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -33,7 +33,16 @@
    "dup_of": "",
    "copy_date": "Sep 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Hex"
+   ],
+   "line": "The Hex, his last album",
+   "ital": [
+    "The Hex"
+   ],
+   "show": true
   },
   {
    "date": "2019-08",
@@ -48,7 +57,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "A one-time tribute set to Richard Swift"
+   ],
+   "line": "",
+   "ital": [
+    "A one-time tribute set to Richard Swift"
+   ],
+   "show": false
   },
   {
    "date": "2022-07",
@@ -64,7 +82,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Honored again at Red Rocks",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

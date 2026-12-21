@@ -2,7 +2,7 @@
  "art_id": "ART-000100",
  "name": "Black Pumas",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 22,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Eric Burton busked on the Santa Monica Pier, then delivered Amazon packages in Austin, before he and producer Adrian Quesada made a band. Quesada had already been to Pickathon with Grupo Fantasma and Brownout, so the farm knew his work.",
-  "p2": "The new band came in 2018 with one single, Black Moon Rising. Their first album, Black Pumas, came out June 21, 2019 on ATO Records, and KCRW called them the serious discovery of SXSW. In 2020 they won Emerging Act of the Year at the Americana awards and were nominated for the Grammy for Best New Artist.",
-  "p3": "In 2021 they won Duo/Group of the Year at the Americana awards, and the deluxe edition of the album was nominated for the Grammy for Album of the Year. They were nominated for Best Rock Album for 2022, and in 2024 for Best Rock Performance.",
+  "closed": "Eric Burton got his first guitar from his little brother at 17 or 18, then left college to help his mother in California and busked for about six months, which he says taught him to stay true to what moves him.",
+  "p2": "He grew up in Los Angeles in a family where everyone wrote, danced or sang, and later delivered Amazon packages in Austin before he and producer Adrian Quesada formed Black Pumas. Quesada had already played the farm with Grupo Fantasma and Brownout. Their first album came out June 21, 2019 on ATO Records.",
+  "p3": "Their second album, Chronicles of a Diamond, came out October 27, 2023, produced by Quesada and mixed by Shawn Everett. Quesada told Grammy.com that early nominations made a follow-up feel like pressure, and they had to remind themselves to make what they wanted to hear. They were back on tour in 2024.",
   "caption_2026": "Their first summer as a band.",
   "subject": "Black Pumas",
   "title": "From the Santa Monica Pier to a Grammy for Album of the Year nomination.",
@@ -43,7 +43,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Burton and Quesada meet",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -80,7 +85,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A year before the debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -95,7 +105,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-08",
@@ -110,7 +125,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -125,7 +145,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "First album, Black Pumas, released June 21, 2019 on ATO Records.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -141,7 +168,14 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their debut, on ATO",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -156,7 +190,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -171,7 +210,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -186,7 +230,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -202,7 +251,12 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nominees for Best New Artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -217,7 +271,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-01",
@@ -232,7 +291,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-06",
@@ -247,7 +311,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-06",
@@ -262,7 +331,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -277,7 +351,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -293,7 +372,12 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Album and Record of the Year nominations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-06",
@@ -308,7 +392,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -323,7 +412,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Rock Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -338,7 +432,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Boxed or Special Limited Edition Package, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -353,7 +452,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Chronicles of a Diamond made year-end lists at WXPN",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -368,7 +472,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Rock Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -383,7 +492,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -391,72 +505,41 @@
    "date": "2018-06-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Antone's",
+   "label": "Now playing clubs",
+   "evidence_venue": "Antone's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000100"
-  },
-  {
-   "date": "2018-11-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sam's Burger Joint Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000100"
+   "kind": "room_step",
+   "art_id": "ART-000100",
+   "baseline": true
   },
   {
    "date": "2018-12-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Parc Expo Rennes Aéroport",
+   "label": "Now playing theaters",
+   "evidence_venue": "Parc Expo Rennes Aéroport",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000100"
   },
   {
    "date": "2019-07-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "Headliners",
+   "label": "Now playing halls",
+   "evidence_venue": "Headliners",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000100"
-  },
-  {
-   "date": "2019-10-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Regent Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000100"
-  },
-  {
-   "date": "2020-11-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Roundhouse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000100"
   },
   {
    "date": "2024-08-02",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Leader Bank Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Leader Bank Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000100"
-  },
-  {
-   "date": "2024-09-21",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Hat Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000100"
   }
  ]

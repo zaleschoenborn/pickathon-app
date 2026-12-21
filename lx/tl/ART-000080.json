@@ -2,7 +2,7 @@
  "art_id": "ART-000080",
  "name": "Bella White",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022,
   2024
@@ -16,14 +16,14 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 6
  },
  "story": {
-  "closed": "Bella White's debut, Just Like Leaving, was self-released, recorded in Vermont and produced by Patrick M'Gonigle. She said she wants people her age to hear her music and think bluegrass is kind of cool.",
-  "p2": "In 2021 she signed to Rounder, which reissued the debut worldwide. She came to the farm in 2022.",
-  "p3": "Her second album, Among Other Things, came out on Rounder in 2023, and in 2024 she came back to the farm.",
+  "closed": "Bella White grew up in Calgary, and her father, who came from Lynchburg, Virginia, filled the house with bluegrass, old-time and country, which she says snuck into her music without her noticing.",
+  "p2": "Her debut, Just Like Leaving, was self-released, recorded in Vermont and produced by Patrick M'Gonigle, and in 2021 she signed to Rounder, which reissued it worldwide. Among Other Things followed in 2023. She came to the farm in 2022 and again in 2024.",
+  "p3": "Her third album, A Sign in the Weather, came out in 2026. It follows her from Vancouver Island to New Orleans, with a new co-producer, Ross Farbe, and mostly local players, and Americana Highways heard a hundred-year voice. She names Emmylou Harris, Joni Mitchell and Lucinda Williams as the writers she looks to.",
   "caption_2026": "Back on the farm in 2024.",
   "subject": "Bella White",
   "title": "A self-released debut to Rounder and back to the farm.",
@@ -44,7 +44,16 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Just Like Leaving"
+   ],
+   "line": "Just Like Leaving, self-released",
+   "ital": [
+    "Just Like Leaving"
+   ],
+   "show": true
   },
   {
    "date": "2021-05",
@@ -60,7 +69,12 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Rounder signs her and reissues the debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -103,7 +117,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Grove and the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -118,7 +137,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -133,7 +157,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Second album Among Other Things on Rounder.",
+   "ital": [
+    "Second album Among Other Things"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -170,7 +201,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Paddock, Woods and a Pumphouse session",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -186,7 +222,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The Five for Silver EP comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -202,7 +243,16 @@
    "dup_of": "",
    "copy_date": "Jun 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "A Sign in the Weather"
+   ],
+   "line": "A Sign in the Weather, on Rounder",
+   "ital": [
+    "A Sign in the Weather"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -210,54 +260,21 @@
    "date": "2019-11-26",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Cafe Nine",
+   "label": "Now playing clubs",
+   "evidence_venue": "Cafe Nine",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000080"
-  },
-  {
-   "date": "2019-11-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Cafe Nine",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000080"
+   "kind": "room_step",
+   "art_id": "ART-000080",
+   "baseline": true
   },
   {
    "date": "2022-08-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hill Country Barbecue Market",
+   "label": "Now playing halls",
+   "evidence_venue": "Hill Country Barbecue Market",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000080"
-  },
-  {
-   "date": "2022-09-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Terminal West",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000080"
-  },
-  {
-   "date": "2023-05-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Brooklyn Made",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000080"
-  },
-  {
-   "date": "2025-11-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Granada Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000080"
   }
  ]

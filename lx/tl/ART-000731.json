@@ -2,7 +2,7 @@
  "art_id": "ART-000731",
  "name": "Lindi Ortega",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-10",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Little Red Boots",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -65,7 +75,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A Juno nomination for New Artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -80,7 +95,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for 2012 Polaris Music Prize, Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-10",
@@ -95,7 +115,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Cigarettes & Truckstops",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -110,7 +135,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for 2013 Polaris Music Prize, Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -126,7 +156,12 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Faded Gloryville comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -163,7 +198,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Red boots, the year after Gloryville",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -179,7 +219,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Back on Western Canadian stages",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -187,81 +232,31 @@
    "date": "2009-09-26",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Black Sheep Inn / Auberge Le Mouton Noir",
+   "label": "Now playing clubs",
+   "evidence_venue": "Black Sheep Inn / Auberge Le Mouton Noir",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000731"
-  },
-  {
-   "date": "2009-09-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Black Sheep Inn / Auberge Le Mouton Noir",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000731"
+   "kind": "room_step",
+   "art_id": "ART-000731",
+   "baseline": true
   },
   {
    "date": "2011-10-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "City Varieties",
+   "label": "Now playing halls",
+   "evidence_venue": "City Varieties",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000731"
-  },
-  {
-   "date": "2011-10-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "City Varieties",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000731"
   },
   {
    "date": "2011-10-21",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000731"
-  },
-  {
-   "date": "2013-11-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "National Arts Centre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000731"
-  },
-  {
-   "date": "2016-02-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Konserthuset",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000731"
-  },
-  {
-   "date": "2017-09-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Motorco Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000731"
-  },
-  {
-   "date": "2018-05-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Centre in the Square",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000731"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000162",
  "name": "Califone",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 0
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Roomsound on Thrill Jockey",
+   "ital": [
+    "Released Roomsound"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -57,7 +64,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Quicksand / Cradlesnakes made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -72,7 +84,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Heron King Blues made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -87,7 +104,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Roots & Crowns made year-end lists at A.V. Club, Cokemachineglow and Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -102,7 +124,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "All My Friends Are Funeral Singers made year-end lists at Cokemachineglow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -139,7 +166,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -154,7 +186,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Stitches made year-end lists at Cokemachineglow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-02",
@@ -169,7 +206,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Echo Mine on Jealous Butcher",
+   "ital": [
+    "Released Echo Mine"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -184,7 +228,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "villagers made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -199,7 +248,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Villager's Companion on Jealous Butcher",
+   "ital": [
+    "Released The Villager's Companion"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -207,117 +263,31 @@
    "date": "1998-05-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Great American Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Great American Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000162"
-  },
-  {
-   "date": "1998-05-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000162"
+   "kind": "room_step",
+   "art_id": "ART-000162",
+   "baseline": true
   },
   {
    "date": "2000-04-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Schubas Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Schubas Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000162"
-  },
-  {
-   "date": "2000-04-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Schubas Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000162"
-  },
-  {
-   "date": "2005-04-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Circolo degli Artisti",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000162"
   },
   {
    "date": "2005-10-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Wiltern",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Wiltern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000162"
-  },
-  {
-   "date": "2008-08-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Walker Art Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000162"
-  },
-  {
-   "date": "2009-12-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rickshaw Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000162"
-  },
-  {
-   "date": "2011-08-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Biltmore Cabaret",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000162"
-  },
-  {
-   "date": "2013-11-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pustervik",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000162"
-  },
-  {
-   "date": "2015-10-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000162"
-  },
-  {
-   "date": "2018-04-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rialto Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000162"
-  },
-  {
-   "date": "2019-05-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Littlefield",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000162"
   }
  ]

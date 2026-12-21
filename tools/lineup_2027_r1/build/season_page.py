@@ -284,6 +284,12 @@ def lineup27_page(y):
         if lu == 'music' and _PROMO:
             _pp = _PROMO.get(_canon(a['n']), ('', ''))
             p = _pp[0] or p; u = _pp[1]   # promo video only (an archive song would not exist for an act that has not played yet)
+            # Dec 20 23:17 (ds-903, R032): every act the player can play gets the ring. With no promo, an act that has played Pickathon
+            # plays its most recent Pickathon song (the same clip its liner notes lead with); an act with nothing held stays a still.
+            if not u:
+                _kc = ''.join(ch for ch in _ud.normalize('NFD', _CLIPALIAS.get(a['n'], a['n']).lower()) if ch.isalnum())
+                _ys = sorted((int(yy) for (kk, yy) in CLIPY if kk == _kc), reverse=True)
+                u = CLIPY.get((_kc, str(_ys[0])), '') if _ys else ''
         _s7 = sty(a['n'], y) if lu == 'music' else []
         acts.append({'a': a, 'n': a['n'], 'lu': lu, 'm': a.get('m') or 0, 'g': (_s7[0] if _s7 else ''), 'ga': '|'.join(_s7), 'p': p, 'u': u, 's': _series(u),
                      'l': (_YRL.get((_k0(a['n']), str(y))) or _bio(a['n'], y, a.get('k')) or '') if lu == 'music' else (a.get('c') or '').replace('Deep cut', '').strip(' ·')})

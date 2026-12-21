@@ -2,7 +2,7 @@
  "art_id": "ART-000787",
  "name": "Margo Price",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 24,
   "repeats": 1,
-  "rooms": 12,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -73,7 +78,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Just as the debut broke",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -88,7 +98,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -103,7 +118,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First album"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -118,7 +140,12 @@
    "from": "career_points",
    "dup_of": "RET:02093",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Midwest Farmer's Daughter made year-end lists at American Songwriter, BrooklynVegan and Cosmopolitan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -133,7 +160,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -148,7 +180,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-01",
@@ -163,7 +200,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-03",
@@ -178,7 +220,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-03",
@@ -194,7 +241,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Midwest Farmer's Daughter, on Third Man",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-07",
@@ -209,7 +261,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -224,7 +281,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -240,7 +302,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "All American Made comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -255,7 +322,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Album of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -270,7 +342,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Bobbie Gentry's The Delta Sweete Revisited on Partisan, Bella Union",
+   "ital": [
+    "Released Bobbie Gentry's The Delta Sweete Revisited"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -285,7 +364,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-03",
@@ -300,7 +384,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Still Woman Enough on Legacy",
+   "ital": [
+    "Released Still Woman Enough"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -315,7 +406,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Strays made year-end lists at Double J, PopMatters and Rolling Stone",
+   "ital": [
+    "Strays made year-end lists at Double J"
+   ],
+   "show": true
   },
   {
    "date": "2023-02",
@@ -330,7 +428,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-10",
@@ -345,7 +448,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Strays II on Loma Vista",
+   "ital": [
+    "Released Strays II"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -361,7 +471,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Hard Headed Woman, two Grammy nominations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -376,7 +491,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "a record made year-end lists at Albumism, Billboard and BrooklynVegan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -391,7 +511,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Two 2026 Grammy nominations",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -406,7 +531,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Country Duo/Group Performance and Best Traditional Country Album, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -414,108 +544,51 @@
    "date": "2015-11-27",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Third Man Records Cass Corridor",
+   "label": "Now playing clubs",
+   "evidence_venue": "Third Man Records Cass Corridor",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000787"
-  },
-  {
-   "date": "2015-11-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Third Man Records Cass Corridor",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000787"
+   "kind": "room_step",
+   "art_id": "ART-000787",
+   "baseline": true
   },
   {
    "date": "2016-09-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "Scala",
+   "label": "Now playing halls",
+   "evidence_venue": "Scala",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000787"
-  },
-  {
-   "date": "2016-10-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fitzgerald Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000787"
   },
   {
    "date": "2017-03-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "John T. Floore's Country Store",
+   "label": "Now playing theaters",
+   "evidence_venue": "John T. Floore's Country Store",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000787"
   },
   {
    "date": "2017-07-04",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Austin360 Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Austin360 Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000787"
-  },
-  {
-   "date": "2017-07-04",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Austin360 Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000787"
-  },
-  {
-   "date": "2018-05-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ryman Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000787"
-  },
-  {
-   "date": "2019-08-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Shoals Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000787"
-  },
-  {
-   "date": "2023-09-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cain's Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000787"
   },
   {
    "date": "2024-11-03",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Nissan Stadium",
+   "label": "Now playing arenas",
+   "evidence_venue": "Nissan Stadium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000787"
-  },
-  {
-   "date": "2026-03-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000787"
   }
  ]

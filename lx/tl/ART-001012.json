@@ -2,7 +2,7 @@
  "art_id": "ART-001012",
  "name": "Robyn Hitchcock",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 20,
   "repeats": 0,
-  "rooms": 19,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Black Snake Diamond Role",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1982",
@@ -49,7 +54,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Groovy Decay on Albion Records",
+   "ital": [
+    "Released Groovy Decay"
+   ],
+   "show": false
   },
   {
    "date": "1984",
@@ -64,7 +76,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released I Often Dream of Trains on Midnight Music",
+   "ital": [
+    "Released I Often Dream of Trains"
+   ],
+   "show": false
   },
   {
    "date": "1995",
@@ -79,7 +98,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1996-08",
@@ -94,7 +118,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Moss Elixir on Warner Bros.",
+   "ital": [
+    "Released Moss Elixir"
+   ],
+   "show": false
   },
   {
    "date": "1999-07",
@@ -109,7 +140,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Jewels for Sophia on Warner Bros.",
+   "ital": [
+    "Released Jewels for Sophia"
+   ],
+   "show": false
   },
   {
    "date": "2004-10",
@@ -124,7 +162,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Spooked on Yep Roc",
+   "ital": [
+    "Released Spooked"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -139,7 +184,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -154,7 +204,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-03",
@@ -169,7 +224,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Love From London on Yep Roc",
+   "ital": [
+    "Released Love From London"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -184,7 +246,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Man Upstairs made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -199,7 +266,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -230,7 +302,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The year of the Nashville record",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -245,7 +322,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Robyn Hitchcock made year-end lists at Slant Magazine and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-04",
@@ -261,7 +343,16 @@
    "dup_of": "",
    "copy_date": "Apr 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "His 21st album"
+   ],
+   "line": "His 21st album, with Gillian Welch harmonies",
+   "ital": [
+    "His 21st album"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -277,7 +368,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Shufflemania!, on Tiny Ghost Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -292,7 +388,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Shufflemania! made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -307,7 +408,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released 1967: Vacations in the Past on Tiny Ghost Records",
+   "ital": [
+    "Released 1967: Vacations in the Past"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -323,7 +431,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Confuser, then a full electric band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -338,7 +451,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Confuser made year-end lists at MOJO",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -346,171 +464,41 @@
    "date": "1981-07-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Venue",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Venue",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "1981-07-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Venue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
+   "kind": "room_step",
+   "art_id": "ART-001012",
+   "baseline": true
   },
   {
    "date": "1985-07-01",
    "tier": 2,
    "word": "Theaters",
-   "venue": "First Avenue",
+   "label": "Now playing theaters",
+   "evidence_venue": "First Avenue",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001012"
   },
   {
    "date": "1985-12-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "Salle de la Cité",
+   "label": "Now playing halls",
+   "evidence_venue": "Salle de la Cité",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "1985-12-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Salle de la Cité",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "1991-10-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cambridge Corn Exchange",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "1992-02-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Ritz",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "1996-11-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Moore Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "1998-11-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Queen Elizabeth Hall - Southbank Centre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "1999-11-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "2000-01-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Auditorium Flog",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001012"
   },
   {
    "date": "2009-06-08",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Merriweather Post Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Merriweather Post Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "2009-06-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Radio City Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "2013-04-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "2016-10-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Liverpool Philharmonic Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "2017-11-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Carnegie of Homestead Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "2025-11-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bowery Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "2026-02-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cain's Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001012"
-  },
-  {
-   "date": "2027-02-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Heights Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001012"
   }
  ]

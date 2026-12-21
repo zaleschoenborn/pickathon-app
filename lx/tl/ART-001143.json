@@ -2,7 +2,7 @@
  "art_id": "ART-001143",
  "name": "Taylor Kingman",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 2,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 2
  },
@@ -33,7 +33,16 @@
    "dup_of": "",
    "copy_date": "May 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Arguably OK"
+   ],
+   "line": "Arguably OK, on Mama Bird",
+   "ital": [
+    "Arguably OK"
+   ],
+   "show": true
   },
   {
    "date": "2021-10",
@@ -49,7 +58,16 @@
    "dup_of": "",
    "copy_date": "Oct 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Incredible Heat Machine"
+   ],
+   "line": "The Incredible Heat Machine, cut live in Enterprise",
+   "ital": [
+    "The Incredible Heat Machine"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -57,19 +75,12 @@
    "date": "2017-11-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mississippi Studios",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mississippi Studios",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001143"
-  },
-  {
-   "date": "2017-11-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001143"
+   "kind": "room_step",
+   "art_id": "ART-001143",
+   "baseline": true
   }
  ]
 }

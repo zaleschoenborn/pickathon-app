@@ -2,7 +2,7 @@
  "art_id": "ART-001350",
  "name": "Woods",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 17,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released How to Survive In / In the Woods",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -50,7 +55,12 @@
    "dup_of": "",
    "copy_date": "2005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Jeremy Earl forms Woods in Brooklyn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007-01",
@@ -65,7 +75,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released At Rear House on Shrimper",
+   "ital": [
+    "Released At Rear House"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -80,7 +97,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Songs of Shame made year-end lists at Pitchfork and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -95,7 +117,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "At Echo Lake made year-end lists at Pitchfork and The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-06",
@@ -110,7 +137,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Sun & Shade on Woodsist",
+   "ital": [
+    "Released Sun & Shade"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -126,7 +160,16 @@
    "dup_of": "",
    "copy_date": "Sep 2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Bend Beyond"
+   ],
+   "line": "Bend Beyond, made upstate in Warwick",
+   "ital": [
+    "Bend Beyond"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -141,7 +184,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Bend Beyond made year-end lists at Paste and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -184,7 +232,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The With Light and With Love year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-04",
@@ -199,7 +252,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released With Light and With Love on Woodsist",
+   "ital": [
+    "Released With Light and With Love"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -214,7 +274,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -229,7 +294,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Their ninth album"
+   ],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -244,7 +316,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "secretly brilliant band."
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -259,7 +338,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Love Is Love made year-end lists at Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -274,7 +358,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Strange To Explain made year-end lists at Les Inrocks and Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -290,7 +379,14 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Perennial, their last studio album",
+   "ital": [
+    "Perennial"
+   ],
+   "show": true
   },
   {
    "date": "2023-09",
@@ -305,7 +401,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Perennial on Woodsist",
+   "ital": [
+    "Released Perennial"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -313,63 +416,31 @@
    "date": "2009-08-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Great Scott",
+   "label": "Now playing clubs",
+   "evidence_venue": "Great Scott",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001350"
+   "kind": "room_step",
+   "art_id": "ART-001350",
+   "baseline": true
   },
   {
    "date": "2009-08-27",
    "tier": 1,
    "word": "Halls",
-   "venue": "Echoplex",
+   "label": "Now playing halls",
+   "evidence_venue": "Echoplex",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001350"
-  },
-  {
-   "date": "2009-12-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Market Hotel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001350"
-  },
-  {
-   "date": "2010-05-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001350"
   },
   {
    "date": "2013-05-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001350"
-  },
-  {
-   "date": "2020-06-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001350"
-  },
-  {
-   "date": "2025-09-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "First Unitarian Church",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001350"
   }
  ]

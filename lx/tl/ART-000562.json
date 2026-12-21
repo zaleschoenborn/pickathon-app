@@ -2,7 +2,7 @@
  "art_id": "ART-000562",
  "name": "Jackie Venson",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -49,7 +54,15 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 7",
+    "No. 12"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-11",
@@ -65,7 +78,12 @@
    "dup_of": "",
    "copy_date": "Nov 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Austin City Limits, her TV debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-01",
@@ -81,7 +99,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Every Saturday of the month at Antone's",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-09",
@@ -96,7 +119,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Love Transcends",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -133,7 +161,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Austin guitar on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-01",
@@ -148,7 +181,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Annual residency at Antone's (sold out every Saturday of Jan 2023)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -164,7 +202,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Love Anthology comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -172,126 +215,41 @@
    "date": "2015-02-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Double Door Inn",
+   "label": "Now playing clubs",
+   "evidence_venue": "Double Door Inn",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000562"
-  },
-  {
-   "date": "2015-10-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "29th Street Ballroom At Spider House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000562"
+   "kind": "room_step",
+   "art_id": "ART-000562",
+   "baseline": true
   },
   {
    "date": "2015-12-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Palmer Events Center",
+   "label": "Now playing theaters",
+   "evidence_venue": "Palmer Events Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000562"
   },
   {
    "date": "2016-07-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "Empire Control Room & Garage",
+   "label": "Now playing halls",
+   "evidence_venue": "Empire Control Room & Garage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000562"
-  },
-  {
-   "date": "2016-07-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Empire Control Room & Garage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000562"
   },
   {
    "date": "2017-07-08",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Panther Island Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Panther Island Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000562"
-  },
-  {
-   "date": "2017-08-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palace Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000562"
-  },
-  {
-   "date": "2018-08-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gruene Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000562"
-  },
-  {
-   "date": "2019-10-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000562"
-  },
-  {
-   "date": "2020-04-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Midtown",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000562"
-  },
-  {
-   "date": "2021-12-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palmer Events Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000562"
-  },
-  {
-   "date": "2023-05-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scoot Inn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000562"
-  },
-  {
-   "date": "2024-12-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palmer Events Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000562"
-  },
-  {
-   "date": "2025-10-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Cut",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000562"
   }
  ]

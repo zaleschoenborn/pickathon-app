@@ -2,7 +2,7 @@
  "art_id": "ART-001209",
  "name": "The Po' Ramblin' Boys",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -48,7 +53,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The IBMA's New Artist of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -64,7 +74,12 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Toil, Tears & Trouble, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -79,7 +94,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -94,7 +114,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-09",
@@ -109,7 +134,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -125,7 +155,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening a season in Cooperstown",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -133,27 +168,21 @@
    "date": "2018-08-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Triple Door",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Triple Door",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001209"
-  },
-  {
-   "date": "2018-08-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Triple Door",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001209"
+   "kind": "room_step",
+   "art_id": "ART-001209",
+   "baseline": true
   },
   {
    "date": "2019-10-01",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Grand Ole Opry House",
+   "label": "Now playing theaters",
+   "evidence_venue": "Grand Ole Opry House",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001209"
   }
  ]

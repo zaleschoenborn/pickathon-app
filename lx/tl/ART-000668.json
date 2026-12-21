@@ -2,7 +2,7 @@
  "art_id": "ART-000668",
  "name": "Kelsey Waldon",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "I've Got a Way comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -80,7 +85,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after I&#x27;ve Got a Way",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-04",
@@ -95,7 +105,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -111,7 +126,12 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "White Noise / White Lines",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-05",
@@ -126,7 +146,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -142,7 +167,12 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The Americana Music Association names her an emerging act",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -157,7 +187,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "No Regular Dog made year-end lists at Albumism, Rolling Stone and The Washington Post",
+   "ital": [
+    "No Regular Dog made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -173,7 +210,14 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Every Ghost, on Oh Boy Records",
+   "ital": [
+    "Every Ghost"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -181,99 +225,41 @@
    "date": "2012-06-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The High Watt",
+   "label": "Now playing clubs",
+   "evidence_venue": "The High Watt",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000668"
-  },
-  {
-   "date": "2012-06-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The High Watt",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000668"
+   "kind": "room_step",
+   "art_id": "ART-000668",
+   "baseline": true
   },
   {
    "date": "2015-05-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hill Country Barbecue Market",
+   "label": "Now playing halls",
+   "evidence_venue": "Hill Country Barbecue Market",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000668"
-  },
-  {
-   "date": "2017-03-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000668"
   },
   {
    "date": "2019-06-29",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Blue Ridge Music Center",
+   "label": "Now playing theaters",
+   "evidence_venue": "Blue Ridge Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000668"
-  },
-  {
-   "date": "2019-11-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Rustic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000668"
-  },
-  {
-   "date": "2020-03-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "3rd and Lindsley",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000668"
-  },
-  {
-   "date": "2022-08-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000668"
   },
   {
    "date": "2022-08-20",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "The Cynthia Woods Mitchell Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "The Cynthia Woods Mitchell Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000668"
-  },
-  {
-   "date": "2023-09-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000668"
-  },
-  {
-   "date": "2026-10-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Brighton Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000668"
   }
  ]

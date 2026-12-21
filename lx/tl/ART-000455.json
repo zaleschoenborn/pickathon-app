@@ -2,7 +2,7 @@
  "art_id": "ART-000455",
  "name": "Frente Cumbiero",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Formed in Bogota"
+   ],
+   "line": "Formed in Bogota, Colombia in 2009 by songwriter and producer Mario Galeano Toro.",
+   "ital": [
+    "Formed in Bogota"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -50,7 +59,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A first album with Mad Professor",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-11",
@@ -65,7 +79,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Cera Perdida on Roma Records",
+   "ital": [
+    "Released Cera Perdida"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -102,7 +123,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "After 1 a.m. in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -118,7 +144,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Inconcreto & Asociados, made for the dance floor",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -134,7 +165,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Tromsø World, northern Norway",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -142,81 +178,31 @@
    "date": "2011-07-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Drom",
+   "label": "Now playing clubs",
+   "evidence_venue": "Drom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000455"
-  },
-  {
-   "date": "2011-07-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Drom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000455"
+   "kind": "room_step",
+   "art_id": "ART-000455",
+   "baseline": true
   },
   {
    "date": "2014-06-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "Echoplex",
+   "label": "Now playing halls",
+   "evidence_venue": "Echoplex",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000455"
-  },
-  {
-   "date": "2014-06-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Echoplex",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000455"
-  },
-  {
-   "date": "2019-07-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dabadaba",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000455"
   },
   {
    "date": "2019-10-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Centro de Eventos Multiparque",
+   "label": "Now playing theaters",
+   "evidence_venue": "Centro de Eventos Multiparque",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000455"
-  },
-  {
-   "date": "2021-11-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "L'Ouvre-Boîte",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000455"
-  },
-  {
-   "date": "2024-09-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "ZeyZey",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000455"
-  },
-  {
-   "date": "2025-06-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hootananny Brixton",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000455"
   }
  ]

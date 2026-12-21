@@ -2,7 +2,7 @@
  "art_id": "ART-000248",
  "name": "Color Green",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A full length on Aquarium Drunkard's label",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-07",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Color Green",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -87,7 +97,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A midnight set on the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -103,7 +118,16 @@
    "dup_of": "",
    "copy_date": "Jul 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Fool's Parade"
+   ],
+   "line": "Fool's Parade, mastered at Abbey Road",
+   "ital": [
+    "Fool's Parade"
+   ],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -119,7 +143,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Down the coast opening for Drugdealer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-04",
@@ -135,7 +164,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Austin Psych Fest, with Explosions in the Sky",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -143,45 +177,21 @@
    "date": "2022-06-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Gold-Diggers",
+   "label": "Now playing clubs",
+   "evidence_venue": "Gold-Diggers",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000248"
+   "kind": "room_step",
+   "art_id": "ART-000248",
+   "baseline": true
   },
   {
    "date": "2022-08-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Lincoln Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Lincoln Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000248"
-  },
-  {
-   "date": "2022-08-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Broadberry",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000248"
-  },
-  {
-   "date": "2023-10-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neumos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000248"
-  },
-  {
-   "date": "2024-08-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000248"
   }
  ]

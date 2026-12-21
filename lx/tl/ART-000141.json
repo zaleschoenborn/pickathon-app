@@ -2,7 +2,7 @@
  "art_id": "ART-000141",
  "name": "Brittany Davis",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -35,7 +35,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "An NPR Tiny Desk from home",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -72,7 +77,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Her first farm summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-12",
@@ -88,7 +98,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "TransMusicales, in Rennes",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -103,7 +118,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-03",
@@ -118,7 +138,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Image Issues",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -133,7 +158,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -141,72 +171,31 @@
    "date": "2012-06-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Genghis Cohen",
+   "label": "Now playing clubs",
+   "evidence_venue": "Genghis Cohen",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000141"
-  },
-  {
-   "date": "2012-06-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Genghis Cohen",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000141"
+   "kind": "room_step",
+   "art_id": "ART-000141",
+   "baseline": true
   },
   {
    "date": "2022-11-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Moore Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Moore Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000141"
-  },
-  {
-   "date": "2022-11-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Moore Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000141"
-  },
-  {
-   "date": "2023-11-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "High Dive",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000141"
-  },
-  {
-   "date": "2024-03-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paramount Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000141"
   },
   {
    "date": "2025-10-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Le 106",
+   "label": "Now playing halls",
+   "evidence_venue": "Le 106",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000141"
-  },
-  {
-   "date": "2025-12-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dimitriou's Jazz Alley",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000141"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000036",
  "name": "Alvin Youngblood Hart",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 11,
   "repeats": 0,
-  "rooms": 19,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -43,7 +43,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Big Mama's Door, on OKeh",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1997",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Won Critics' Poll Best Blues Album of 1996 (New Recording- All Types), Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -73,7 +83,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Won Readers' Poll Best Blues Album of 1998 (New Recording-All Types), Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -88,7 +103,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2001",
@@ -103,7 +123,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Readers' Poll Best Musicain/Guitar (tie), Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -119,7 +144,12 @@
    "dup_of": "",
    "copy_date": "2003",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Down in the Alley, a Grammy nominee for Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -134,7 +164,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Readers' Poll Best Musician—Guitar, Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -149,7 +184,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy for producing/contributing to Beautiful Dreamer compilation",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -164,7 +204,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nomination (Best Traditional Blues Album)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -201,7 +246,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Blues guitar on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -217,7 +267,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Dates in Finland, and Orkney booked",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -225,171 +280,51 @@
    "date": "1996-07-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Pine Knob Music Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Pine Knob Music Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "1996-09-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Warfield Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
+   "kind": "room_step",
+   "art_id": "ART-000036",
+   "baseline": true
   },
   {
    "date": "1999-02-28",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Magic Bag",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Magic Bag",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "1999-02-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Magic Bag",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000036"
   },
   {
    "date": "2000-02-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Lisner Auditorium",
+   "label": "Now playing halls",
+   "evidence_venue": "Lisner Auditorium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2001-04-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Roseland Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000036"
   },
   {
    "date": "2002-06-29",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Verizon Wireless Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Verizon Wireless Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2002-06-29",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Verizon Wireless Music Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2003-04-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Borderline",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2004-10-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2005-02-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hi-Tone Cafe",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2009-04-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Minglewood Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2010-09-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Capital Ale House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2011-08-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Gov",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2012-11-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Minglewood Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2013-03-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Old Rock House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2016-05-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Slippery Noodle Inn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000036"
-  },
-  {
-   "date": "2018-01-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Cluny",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000036"
   },
   {
    "date": "2020-06-07",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000036"
   }
  ]

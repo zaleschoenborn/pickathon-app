@@ -2,7 +2,7 @@
  "art_id": "ART-000788",
  "name": "Mariachi Tradición",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -20,9 +20,9 @@
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Mariachi Tradición is an audition based ensemble at Forest Grove High School in Oregon, started in 2016 by Lesslie Nuñez, head of the school's orchestra and mariachi department.",
-  "p2": "In 2022 they played the Windmill on Thursday and the Lucky Barn on Friday. They also opened for La Santa Cecilia and George Lopez in Portland and played with the Oregon Symphony.",
-  "p3": "In 2025 the group marked its tenth anniversary, with a concert alongside Las Cafeteras set for May 31 at the Reser.",
+  "closed": "Lesslie Núñez, who runs the orchestra and mariachi department at Forest Grove High School in Oregon, started Mariachi Tradición in 2016 as an audition ensemble.",
+  "p2": "In 2022 they played Pickathon, opened for La Santa Cecilia and George Lopez in Portland, and played with the Oregon Symphony. In 2025 they marked ten years with a May 31 concert at the Reser alongside Las Cafeteras.",
+  "p3": "In January 2026 they backed the singer-songwriter Edna Vázquez on the public radio show Live Wire, playing El Árbol from her album Te Esperaba. In July 2026 The Immigrant Story shared Canto Con Orgullo, a mariachi album sung by Gemanereida Barragán Cruz, a 20-year-old music student born and raised in Oregon, with the ensemble behind her on songs such as Canción Mixteca and Los Mandados.",
   "caption_2026": "Forest Grove students",
   "subject": "Mariachi Tradición",
   "title": "Ten years in 2025",
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "An audition ensemble at Forest Grove High",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -74,7 +79,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Opening the new Windmill stage",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -90,7 +100,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Open for La Santa Cecilia and George Lopez",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-04",
@@ -105,7 +120,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -121,7 +141,12 @@
    "dup_of": "",
    "copy_date": "May 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Tenth anniversary, with Las Cafeteras",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

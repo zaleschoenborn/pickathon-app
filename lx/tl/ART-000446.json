@@ -2,7 +2,7 @@
  "art_id": "ART-000446",
  "name": "Forty Feet Tall",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025,
   2026
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -65,7 +65,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-08",
@@ -81,7 +86,12 @@
    "dup_of": "",
    "copy_date": "Aug 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Clean the Cage, on Le Cepe",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -97,7 +107,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A first UK and Europe tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -128,7 +143,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back a year later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -144,7 +164,14 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 2"
+   ],
+   "line": "No. 2 in Willamette Week's Best New Bands",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -159,7 +186,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 2"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-04",
@@ -174,7 +208,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Willamette Week profiled the LA-born"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -182,27 +223,21 @@
    "date": "2018-05-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Holocene",
+   "label": "Now playing clubs",
+   "evidence_venue": "Holocene",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000446"
-  },
-  {
-   "date": "2018-05-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Holocene",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000446"
+   "kind": "room_step",
+   "art_id": "ART-000446",
+   "baseline": true
   },
   {
    "date": "2025-01-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hotel Crocodile",
+   "label": "Now playing halls",
+   "evidence_venue": "Hotel Crocodile",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000446"
   }
  ]

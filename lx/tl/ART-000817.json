@@ -2,7 +2,7 @@
  "art_id": "ART-000817",
  "name": "Mic Capes",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Rise and Grind"
+   ],
+   "line": "Rise and Grind, his first record",
+   "ital": [
+    "Rise and Grind"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -50,7 +59,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "St. Johns"
+   ],
+   "line": "",
+   "ital": [
+    "St. Johns"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -66,7 +84,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Willamette Week's rapper of the year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -81,7 +104,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mississippi Studios headline Feb 11 2016",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -118,7 +146,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The year of Sheesh",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-07",
@@ -133,7 +166,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released fourth studio project 'In Spite Of…'.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -149,7 +187,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "SHEESH II: With All Due Respect...",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -157,27 +200,21 @@
    "date": "2016-02-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mississippi Studios",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mississippi Studios",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000817"
-  },
-  {
-   "date": "2016-02-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000817"
+   "kind": "room_step",
+   "art_id": "ART-000817",
+   "baseline": true
   },
   {
    "date": "2017-11-03",
    "tier": 1,
    "word": "Halls",
-   "venue": "Roseland Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Roseland Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000817"
   }
  ]

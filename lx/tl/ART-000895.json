@@ -2,7 +2,7 @@
  "art_id": "ART-000895",
  "name": "Ocie Elliott",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023,
   2025
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 11,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -36,7 +36,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A quiet EP",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -52,7 +57,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Juno nominees for Breakthrough Group of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -95,7 +105,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -110,7 +125,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Down by the Water"
+   ],
+   "line": "Down by the Water went Platinum in Canada",
+   "ital": [
+    "Down by the Water"
+   ],
+   "show": false
   },
   {
    "date": "2023-12",
@@ -125,7 +149,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sold-out 2,700-seat Orpheum Vancouver Dec 2 2023, 'the biggest show we've ever done'",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -140,7 +169,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Platinum claim cites Music Canada per page]",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -155,7 +189,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Two sold-out Royal Theatre Victoria shows (about 2,800 tickets)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -170,7 +209,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opened for Zach Bryan at Red Rocks",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -185,7 +229,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -216,7 +265,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The hush, on the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -232,7 +286,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Bungalow",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -240,72 +299,41 @@
    "date": "2018-02-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Biltmore Cabaret",
+   "label": "Now playing clubs",
+   "evidence_venue": "Biltmore Cabaret",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000895"
-  },
-  {
-   "date": "2018-10-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Biltmore Cabaret",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000895"
+   "kind": "room_step",
+   "art_id": "ART-000895",
+   "baseline": true
   },
   {
    "date": "2018-11-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Capital Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Capital Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000895"
-  },
-  {
-   "date": "2021-11-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "McPherson Playhouse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000895"
   },
   {
    "date": "2022-11-09",
    "tier": 4,
    "word": "Arenas",
-   "venue": "London Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "London Arena",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000895"
   },
   {
    "date": "2023-11-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ogden Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ogden Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000895"
-  },
-  {
-   "date": "2023-11-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ogden Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000895"
-  },
-  {
-   "date": "2027-04-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "De Oosterpoort",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000895"
   }
  ]

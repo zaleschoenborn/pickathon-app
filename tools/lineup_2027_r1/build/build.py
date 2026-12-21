@@ -385,6 +385,19 @@ def archive_clip(n, y):
         if u: return u
     return ''
 
+def _bold_beat(t, kd=''):
+    """Dec 20 (ds-889, master shelf_master_shakey_dec16): key words print bold: a record's title, quoted song titles, chart places."""
+    import re as _r2, html as _h2
+    out = _h2.escape(t or '', quote=False); keys = []
+    m = _r2.match(r"^([A-Z][^,]{1,60}?)(?:,| debuts| reached| reaches| is out| out on| released| RIAA| goes| went| certified)", t or '')
+    if m and len(m.group(1).split()) <= 8 and kd in ('rec', 'rank', 'record', 'album', 'origin', 'chart'): keys.append(m.group(1).strip())
+    keys += _r2.findall(r"[\u201c\"]([^\u201d\"]{2,60})[\u201d\"]", t or '')
+    keys += [x for x in _r2.findall(r"\bNo\. ?\d+\b", t or '')]
+    for k in sorted(set(keys), key=len, reverse=True):
+        ek = _h2.escape(k, quote=False)
+        if ek and ek in out and '<b>' + ek not in out: out = out.replace(ek, '<b>' + ek + '</b>', 1)
+    return out
+
 def year_clip(n, y):
     """r57: that year's song for the act, or nothing (never another year's recording)."""
     n2 = _CLIPALIAS.get(n, n); k = ''.join(ch for ch in _ud.normalize('NFD', n2.lower()) if ch.isalnum())
@@ -2784,9 +2797,9 @@ if STREAM_HOME:
                 if C:
                     _m0 = _re.match(r'(?:([A-Za-z]{3})[a-z]*\.? )?(\d{4})', v_[0] or '')
                     _dd = (('<small>%s</small>' % E(_m0.group(1).title()) if _m0.group(1) else '') + '<b>%s</b>' % _m0.group(2)) if _m0 else E(v_[0])
-                    out += '<li class="ap2-m%s" style="%s"><i class="ap2-mk mk-%s" aria-hidden="true">%s</i><span class="ap2-md">%s</span><p>%s</p></li>' % (' big' if big else ' q', st, kd2, _MK_SVG.get(kd2, ''), _dd, E(v_[2]))
+                    out += '<li class="ap2-m%s" style="%s"><i class="ap2-mk mk-%s" aria-hidden="true">%s</i><span class="ap2-md">%s</span><p>%s</p></li>' % (' big' if big else ' q', st, kd2, _MK_SVG.get(kd2, ''), _dd, _bold_beat(v_[2], kd2))
                     continue
-                out += '<li class="ap2-m%s" style="%s"><i class="ap2-mk mk-%s" aria-hidden="true">%s</i><span class="ap2-md">%s</span><p>%s</p></li>' % (' big' if big else ' q', st, kd2, _MK_SVG.get(kd2, ''), _dfmt_md(v_[0]), E(v_[2]))
+                out += '<li class="ap2-m%s" style="%s"><i class="ap2-mk mk-%s" aria-hidden="true">%s</i><span class="ap2-md">%s</span><p>%s</p></li>' % (' big' if big else ' q', st, kd2, _MK_SVG.get(kd2, ''), _dfmt_md(v_[0]), _bold_beat(v_[2], kd2))
         return out
     def _ap2_hero(old, slug, name, yrs, n_vid):
         mo = _re.match(r'<main[^>]*>', old).group(0)

@@ -2,7 +2,7 @@
  "art_id": "ART-000651",
  "name": "Kamasi Washington",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Kamasi Washington played the farm in 2015, the year The Epic came out on Brainfeeder. It ran three CDs and 172 minutes, with a 32-piece orchestra and a 20-person choir behind him.",
-  "p2": "Harmony of Difference followed in 2017 and Heaven and Earth in 2018, which Rolling Stone reviewed.",
-  "p3": "",
+  "closed": "Kamasi Washington grew up going to his aunt Lulu Washington's dance studio in Los Angeles, watching dancers make surreal shapes to improvised music, and says the link between jazz and movement never left him.",
+  "p2": "He started on drums, then piano and clarinet, before finding the tenor saxophone, and had been around for a decade when The Epic came out in 2015 on Brainfeeder, three discs long. That year he played the farm. Stereogum later wrote that 21st century jazz divides into before and after it.",
+  "p3": "Harmony of Difference followed in 2017 and Heaven and Earth in 2018. He started Fearless Movement in 2022, a double album with Andre 3000, George Clinton and Thundercat that he calls his dance record, and it came out in 2024. In September 2026 he was on a West Coast tour.",
   "caption_2026": "The Epic year",
   "subject": "Kamasi Washington",
   "title": "172 minutes",
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Proclamation",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -79,7 +84,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The year of The Epic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -94,7 +104,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Epic made year-end lists at CraveOnline, MOJO and Mashable",
+   "ital": [
+    "The Epic made year-end lists at CraveOnline"
+   ],
+   "show": true
   },
   {
    "date": "2015-05",
@@ -110,7 +127,16 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Epic"
+   ],
+   "line": "The Epic, on Brainfeeder",
+   "ital": [
+    "The Epic"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -126,7 +152,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Harmony of Difference comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -141,7 +172,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Harmony of Difference made year-end lists at ABC News, Clash and Consequence of Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -156,7 +192,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -171,7 +212,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Everything Is Recorded by Richard Russell on XL",
+   "ital": [
+    "Released Everything Is Recorded by Richard Russell"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -187,7 +235,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "An Emmy nomination for the Becoming score",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-07",
@@ -202,7 +255,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Dinner Party on Sounds of Crenshaw"
+   ],
+   "line": "Released Dinner Party on Sounds of Crenshaw, EMPIRE",
+   "ital": [
+    "Released Dinner Party"
+   ],
+   "show": false
   },
   {
    "date": "2021-11",
@@ -217,7 +279,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released DRONES on BMG"
+   ],
+   "line": "Released DRONES on BMG, Sounds of Crenshaw",
+   "ital": [
+    "Released DRONES"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -232,7 +303,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Progressive R&B Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-02",
@@ -247,7 +323,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -262,7 +343,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -277,7 +363,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Fearless Movement made year-end lists at MOJO, Mondo Sonoro and Northern Transmissions",
+   "ital": [
+    "Fearless Movement made year-end lists at MOJO"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -292,7 +385,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Lazarus (Adult Swim Original Series Soundtrack) made year-end lists at Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -307,7 +405,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Stereogum marked The Epic's 10th anniversary.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-08",
@@ -322,7 +425,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Prophet and the Madman on Brainfeeder",
+   "ital": [
+    "Released The Prophet and the Madman"
+   ],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -337,7 +447,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Before the World Blows on Control Freaq"
+   ],
+   "line": "Released Before the World Blows on Control Freaq, Young",
+   "ital": [
+    "Released Before the World Blows"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -345,126 +464,51 @@
    "date": "2011-12-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Troubadour",
+   "label": "Now playing clubs",
+   "evidence_venue": "Troubadour",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000651"
-  },
-  {
-   "date": "2011-12-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Troubadour",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000651"
+   "kind": "room_step",
+   "art_id": "ART-000651",
+   "baseline": true
   },
   {
    "date": "2015-07-30",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000651"
   },
   {
    "date": "2015-09-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Reynolds Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Reynolds Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000651"
-  },
-  {
-   "date": "2015-09-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Reynolds Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000651"
   },
   {
    "date": "2016-07-16",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000651"
-  },
-  {
-   "date": "2016-07-16",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000651"
   },
   {
    "date": "2016-08-24",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000651"
-  },
-  {
-   "date": "2017-07-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Laghetto Di Villa Ada",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000651"
-  },
-  {
-   "date": "2018-06-15",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Forest Hills Stadium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000651"
-  },
-  {
-   "date": "2019-09-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "NHK Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000651"
-  },
-  {
-   "date": "2022-08-31",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Aretha Franklin Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000651"
-  },
-  {
-   "date": "2023-05-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Ludlow Garage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000651"
-  },
-  {
-   "date": "2024-10-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Alcatraz",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000651"
   }
  ]

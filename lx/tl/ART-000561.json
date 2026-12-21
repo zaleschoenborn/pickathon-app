@@ -2,7 +2,7 @@
  "art_id": "ART-000561",
  "name": "J.R.C.G.",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -43,7 +43,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Ajo Sunshine, on Castle Face",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -59,7 +64,16 @@
    "dup_of": "",
    "copy_date": "Aug 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Grim Iconic comes"
+   ],
+   "line": "Grim Iconic comes out on Sub Pop",
+   "ital": [
+    "Grim Iconic comes"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -96,7 +110,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Three ways in one weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -112,7 +131,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sled Island, Calgary",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -120,45 +144,21 @@
    "date": "2023-02-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Showbox",
+   "label": "Now playing halls",
+   "evidence_venue": "The Showbox",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000561"
+   "kind": "room_step",
+   "art_id": "ART-000561",
+   "baseline": true
   },
   {
    "date": "2023-10-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Black Lodge",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Black Lodge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000561"
-  },
-  {
-   "date": "2023-10-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Black Lodge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000561"
-  },
-  {
-   "date": "2025-03-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000561"
-  },
-  {
-   "date": "2026-01-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lodge Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000561"
   }
  ]

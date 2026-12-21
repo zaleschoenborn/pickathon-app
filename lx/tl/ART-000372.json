@@ -2,7 +2,7 @@
  "art_id": "ART-000372",
  "name": "Dori Freeman",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Dori Freeman",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Her debut"
+   ],
+   "line": "Her debut, on Free Dirt",
+   "ital": [
+    "Her debut"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -73,7 +87,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Dori Freeman made year-end lists at American Songwriter and Uproxx",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -116,7 +135,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Months before her second album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-10",
@@ -132,7 +156,16 @@
    "dup_of": "",
    "copy_date": "Oct 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Letters Never Read"
+   ],
+   "line": "Letters Never Read, with Richard Thompson",
+   "ital": [
+    "Letters Never Read"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -147,7 +180,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Every Single Star followed in 2019 on Blue Hens Music.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-09",
@@ -162,7 +200,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Ten Thousand Roses on Blue Hens",
+   "ital": [
+    "Released Ten Thousand Roses"
+   ],
+   "show": false
   },
   {
    "date": "2023-11",
@@ -177,7 +222,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Do You Recall",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-06",
@@ -192,7 +242,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Proxy Music on StorySound",
+   "ital": [
+    "Released Proxy Music"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -208,7 +265,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A sixteen-song retrospective of ten years",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -216,54 +278,31 @@
    "date": "2016-05-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rockwood Music Hall Stage 2",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rockwood Music Hall Stage 2",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000372"
-  },
-  {
-   "date": "2016-05-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rockwood Music Hall Stage 2",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000372"
+   "kind": "room_step",
+   "art_id": "ART-000372",
+   "baseline": true
   },
   {
    "date": "2016-11-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Jefferson Center",
+   "label": "Now playing halls",
+   "evidence_venue": "Jefferson Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000372"
   },
   {
    "date": "2022-06-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Blue Ridge Music Center",
+   "label": "Now playing theaters",
+   "evidence_venue": "Blue Ridge Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000372"
-  },
-  {
-   "date": "2024-01-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Midtown",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000372"
-  },
-  {
-   "date": "2026-05-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Swallow Hill Music Association",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000372"
   }
  ]

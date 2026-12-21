@@ -2,7 +2,7 @@
  "art_id": "ART-000605",
  "name": "Joan Shelley",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 12,
   "repeats": 1,
-  "rooms": 13,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "absolute arrival."
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -85,7 +92,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A treasured farm visitor",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -100,7 +112,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -115,7 +132,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Louisville"
+   ],
+   "line": "",
+   "ital": [
+    "Louisville"
+   ],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -131,7 +157,16 @@
    "dup_of": "",
    "copy_date": "Sep 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Over and Even"
+   ],
+   "line": "Over and Even, on No Quarter",
+   "ital": [
+    "Over and Even"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -146,7 +181,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Joan Shelley made year-end lists at NPR Music and Q Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-04",
@@ -162,7 +202,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Joan Shelley, cut at Wilco's Loft",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -177,7 +222,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -192,7 +242,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -207,7 +262,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Mood Ring made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -223,7 +283,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Real Warmth, recorded in Toronto, comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -238,7 +303,12 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Real Warmth made year-end lists at Uncut",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -246,117 +316,31 @@
    "date": "2013-02-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Zanzabar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Zanzabar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000605"
-  },
-  {
-   "date": "2013-02-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Zanzabar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000605"
+   "kind": "room_step",
+   "art_id": "ART-000605",
+   "baseline": true
   },
   {
    "date": "2015-03-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Rote Fabrik",
+   "label": "Now playing halls",
+   "evidence_venue": "Rote Fabrik",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000605"
-  },
-  {
-   "date": "2015-09-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Bomhard Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000605"
   },
   {
    "date": "2016-03-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000605"
-  },
-  {
-   "date": "2016-03-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000605"
-  },
-  {
-   "date": "2017-07-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Kessler Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000605"
-  },
-  {
-   "date": "2018-04-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "McCarter Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000605"
-  },
-  {
-   "date": "2019-12-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Stoughton Opera House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000605"
-  },
-  {
-   "date": "2020-06-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000605"
-  },
-  {
-   "date": "2021-05-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Deaf Institute",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000605"
-  },
-  {
-   "date": "2024-09-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000605"
-  },
-  {
-   "date": "2025-10-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Public Records",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000605"
   }
  ]

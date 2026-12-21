@@ -2,7 +2,7 @@
  "art_id": "ART-000757",
  "name": "Lost Bayou Ramblers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009,
   2012,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 24,
+  "rooms": 8,
   "first_reach": 8,
   "with_copy_text": 6
  },
@@ -36,7 +36,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -52,7 +57,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Live: Á la Blue Moon, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -67,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Zydeco or Cajun Music Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -104,7 +119,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -135,7 +155,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Beasts of the Southern Wild year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -151,7 +176,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Music for Beasts of the Southern Wild",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-09",
@@ -166,7 +196,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [
+    "Kalenda came out Sept 26"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -203,7 +240,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The year Kalenda won a Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-01",
@@ -218,7 +260,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -233,7 +280,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-02",
@@ -248,7 +300,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -264,7 +321,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Touring Louisiana and Texas that fall",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -272,216 +334,81 @@
    "date": "2005-02-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Dragon's Den",
+   "label": "Now playing clubs",
+   "evidence_venue": "Dragon's Den",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000757"
+   "kind": "room_step",
+   "art_id": "ART-000757",
+   "baseline": true
   },
   {
    "date": "2005-02-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Dragon's Den",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2005-02-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dragon's Den",
+   "label": "Now playing clubs",
+   "evidence_venue": "Dragon's Den",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2005-02-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dragon's Den",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000757"
   },
   {
    "date": "2011-07-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000757"
   },
   {
    "date": "2011-07-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2011-07-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2011-07-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000757"
   },
   {
    "date": "2013-10-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Julie Rogers Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Julie Rogers Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000757"
   },
   {
    "date": "2013-10-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Julie Rogers Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Julie Rogers Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2016-12-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "One Eyed Jacks",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2016-12-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "One Eyed Jacks",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2017-08-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2017-08-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000757"
   },
   {
    "date": "2019-03-30",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Lakefront Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Lakefront Arena",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000757"
   },
   {
    "date": "2019-03-30",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Lakefront Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Lakefront Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2020-03-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "World Cafe Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2020-03-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "World Cafe Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2021-05-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2021-05-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2022-10-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Independent",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2023-07-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2026-08-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "FitzGerald's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000757"
-  },
-  {
-   "date": "2026-08-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "FitzGerald's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000757"
   }
  ]

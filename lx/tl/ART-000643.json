@@ -2,7 +2,7 @@
  "art_id": "ART-000643",
  "name": "Jupiter & Okwess",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -58,7 +63,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The documentary Jupiter's Dance is released",
+   "ital": [
+    "The documentary Jupiter's Dance is"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -73,7 +85,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "WOMAD 2012, Glastonbury 2013",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -89,7 +106,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Hotel Univers, their first album, comes out",
+   "ital": [
+    "Hotel Univers"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -104,7 +128,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-07",
@@ -120,7 +149,16 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Kin Sonic"
+   ],
+   "line": "Kin Sonic, with Damon Albarn",
+   "ital": [
+    "Kin Sonic"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -135,7 +173,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Kin Sonic made year-end lists at PopMatters and The New York Times",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -172,7 +215,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Saturday night on the Treeline",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -187,7 +235,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Na Kozonga made year-end lists at MondoSonoro",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -203,7 +256,12 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Na Kozonga",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -218,7 +276,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -233,7 +296,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Performed at Coachella April 2023",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-01",
@@ -248,7 +316,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Ekoya on Airfono",
+   "ital": [
+    "Released Ekoya"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -256,90 +331,31 @@
    "date": "2017-03-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "ABClub, Ancienne Belgique",
+   "label": "Now playing clubs",
+   "evidence_venue": "ABClub, Ancienne Belgique",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000643"
-  },
-  {
-   "date": "2017-03-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "ABClub, Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000643"
+   "kind": "room_step",
+   "art_id": "ART-000643",
+   "baseline": true
   },
   {
    "date": "2017-03-31",
    "tier": 1,
    "word": "Halls",
-   "venue": "Le Tetris",
+   "label": "Now playing halls",
+   "evidence_venue": "Le Tetris",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000643"
   },
   {
    "date": "2018-06-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Théâtre antique de Fourvière",
+   "label": "Now playing theaters",
+   "evidence_venue": "Théâtre antique de Fourvière",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000643"
-  },
-  {
-   "date": "2018-10-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Boston University",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000643"
-  },
-  {
-   "date": "2019-07-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000643"
-  },
-  {
-   "date": "2020-06-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Cedar Cultural Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000643"
-  },
-  {
-   "date": "2022-12-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Espace 93 Victor Hugo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000643"
-  },
-  {
-   "date": "2024-07-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Rooftop, Elsewhere",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000643"
-  },
-  {
-   "date": "2026-10-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hiroshima Mon Amour",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000643"
   }
  ]

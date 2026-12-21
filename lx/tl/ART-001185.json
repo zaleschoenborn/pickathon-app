@@ -2,7 +2,7 @@
  "art_id": "ART-001185",
  "name": "The Freight Hoppers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 2
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1996",
@@ -48,7 +53,16 @@
    "dup_of": "",
    "copy_date": "1996",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Where'd You Come From"
+   ],
+   "line": "Where'd You Come From, on Rounder",
+   "ital": [
+    "Where'd You Come From"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -63,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -79,7 +98,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mile Marker comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -87,45 +111,21 @@
    "date": "2008-02-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bottom of the Hill",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bottom of the Hill",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001185"
-  },
-  {
-   "date": "2008-02-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bottom of the Hill",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001185"
+   "kind": "room_step",
+   "art_id": "ART-001185",
+   "baseline": true
   },
   {
    "date": "2011-02-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001185"
-  },
-  {
-   "date": "2011-02-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001185"
-  },
-  {
-   "date": "2013-01-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001185"
   }
  ]

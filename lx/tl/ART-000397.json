@@ -2,7 +2,7 @@
  "art_id": "ART-000397",
  "name": "Elephant Revival",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The band forms in Nederland, Colorado",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-05",
@@ -51,7 +56,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A goodbye night at Red Rocks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -67,7 +77,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "One show at Planet Bluegrass in Lyons",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -110,7 +125,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A whole weekend, Paddock to the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-04",
@@ -126,7 +146,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Headlining Denver's Mission Ballroom again",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -134,99 +159,41 @@
    "date": "2008-11-29",
    "tier": 1,
    "word": "Halls",
-   "venue": "Boulder Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Boulder Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000397"
-  },
-  {
-   "date": "2008-11-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boulder Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000397"
+   "kind": "room_step",
+   "art_id": "ART-000397",
+   "baseline": true
   },
   {
    "date": "2009-12-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Swallow Hill Music Association",
+   "label": "Now playing clubs",
+   "evidence_venue": "Swallow Hill Music Association",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000397"
-  },
-  {
-   "date": "2009-12-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Swallow Hill Music Association",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000397"
-  },
-  {
-   "date": "2010-10-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fox Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000397"
   },
   {
    "date": "2012-04-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ogden Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ogden Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000397"
-  },
-  {
-   "date": "2015-12-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ogden Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000397"
   },
   {
    "date": "2016-05-22",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000397"
-  },
-  {
-   "date": "2018-02-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Wilma",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000397"
-  },
-  {
-   "date": "2025-07-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Red Butte Garden",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000397"
-  },
-  {
-   "date": "2026-10-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The UC Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000397"
   }
  ]

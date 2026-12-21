@@ -2,7 +2,7 @@
  "art_id": "ART-001028",
  "name": "Sallie Ford",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010,
   2013
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 20,
+  "rooms": 8,
   "first_reach": 8,
   "with_copy_text": 5
  },
@@ -57,7 +57,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The best new band year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -73,7 +78,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Willamette Week's best new band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -89,7 +99,12 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Playing Letterman, the year of Dirty Radio",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -105,7 +120,12 @@
    "dup_of": "",
    "copy_date": "May 2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Dirty Radio, on Partisan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-08",
@@ -120,7 +140,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Signed to Partisan Records and played Late Show with David Letterman Aug 2011",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -157,7 +182,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -172,7 +202,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Slap Back on Vanguard",
+   "ital": [
+    "Released Slap Back"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -188,7 +225,14 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Soul Sick, a solo record on Vanguard",
+   "ital": [
+    "Soul Sick"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -196,180 +240,81 @@
    "date": "2009-12-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mississippi Studios",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mississippi Studios",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001028"
+   "kind": "room_step",
+   "art_id": "ART-001028",
+   "baseline": true
   },
   {
-   "date": "2009-12-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
+   "date": "2009-12-30",
+   "tier": 2,
+   "word": "Theaters",
+   "label": "Now playing theaters",
+   "evidence_venue": "Tennessee Theatre",
+   "first": true,
+   "kind": "room_step",
    "art_id": "ART-001028"
   },
   {
    "date": "2009-12-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Tennessee Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Tennessee Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2009-12-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Tennessee Theatre",
-   "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2009-12-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Tennessee Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001028"
   },
   {
    "date": "2010-05-20",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001028"
   },
   {
    "date": "2010-07-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Top Hat Lounge",
+   "label": "Now playing halls",
+   "evidence_venue": "Top Hat Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2010-12-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001028"
   },
   {
    "date": "2011-05-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Biltmore Cabaret",
+   "label": "Now playing clubs",
+   "evidence_venue": "Biltmore Cabaret",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2011-06-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001028"
   },
   {
    "date": "2012-02-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Stereolux",
+   "label": "Now playing halls",
+   "evidence_venue": "Stereolux",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2012-06-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "L'Aéronef",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2013-06-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Chabada",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2013-11-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cirque Royal / Koninklijk Circus",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2014-12-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wild Buffalo House Of Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2015-03-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "L'Aéronef",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001028"
   },
   {
    "date": "2015-10-31",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Bilbao Exhibition Centre",
+   "label": "Now playing arenas",
+   "evidence_venue": "Bilbao Exhibition Centre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2017-03-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Grand Mix",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2018-05-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sweetwater Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001028"
-  },
-  {
-   "date": "2019-03-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Sunset Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001028"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001333",
  "name": "White Fence",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 1,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "One-man Los Angeles psych-pop project of Tim Presley"
+   ],
+   "line": "",
+   "ital": [
+    "One-man Los Angeles psych-pop project of Tim Presley"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -49,7 +58,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Is Growing Faith made year-end lists at Amazon",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -65,7 +79,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Three albums in one year, two on Woodsist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -80,7 +99,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Family Perfume Vol. 2 made year-end lists at Beats Per Minute",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -95,7 +119,12 @@
    "from": "career_points",
    "dup_of": "YE:2013:ART-001333:ALB-000278:2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Family Perfume Vol. 1 made year-end lists at Beats Per Minute",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -126,7 +155,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Cyclops Reap year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-04",
@@ -142,7 +176,16 @@
    "dup_of": "",
    "copy_date": "Apr 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Cyclops Reap"
+   ],
+   "line": "Cyclops Reap, on Castle Face",
+   "ital": [
+    "Cyclops Reap"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -158,7 +201,12 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "For the Recently Found Innocent",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-01",
@@ -173,7 +221,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released I Have To Feed Larry's Hawk on Drag City, Flightless",
+   "ital": [
+    "Released I Have To Feed Larry's Hawk"
+   ],
+   "show": false
   },
   {
    "date": "2026-04",
@@ -189,7 +244,16 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Orange"
+   ],
+   "line": "Orange, on Drag City, seven years on",
+   "ital": [
+    "Orange"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -197,99 +261,31 @@
    "date": "2011-08-02",
    "tier": 1,
    "word": "Halls",
-   "venue": "Echoplex",
+   "label": "Now playing halls",
+   "evidence_venue": "Echoplex",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001333"
+   "kind": "room_step",
+   "art_id": "ART-001333",
+   "baseline": true
   },
   {
    "date": "2011-10-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Space Gallery",
+   "label": "Now playing clubs",
+   "evidence_venue": "Space Gallery",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001333"
-  },
-  {
-   "date": "2011-10-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Space Gallery",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001333"
   },
   {
    "date": "2013-05-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Poppodium 013",
+   "label": "Now playing theaters",
+   "evidence_venue": "Poppodium 013",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001333"
-  },
-  {
-   "date": "2013-07-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Le CENTQUATRE-PARIS",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001333"
-  },
-  {
-   "date": "2014-01-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001333"
-  },
-  {
-   "date": "2015-01-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "La Maroquinerie",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001333"
-  },
-  {
-   "date": "2016-12-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Croxton Bandroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001333"
-  },
-  {
-   "date": "2019-10-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Great Scott",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001333"
-  },
-  {
-   "date": "2020-04-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Orpheum Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001333"
-  },
-  {
-   "date": "2024-10-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001333"
   }
  ]

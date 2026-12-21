@@ -2,7 +2,7 @@
  "art_id": "ART-001077",
  "name": "Sierra Hull",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,13 +15,13 @@
  "counts": {
   "beats": 21,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Sierra Hull grew up in Byrdstown, Tennessee, and played the Opry with Alison Krauss at 11. She signed to Rounder at 13 and later became the first bluegrass musician to receive a Presidential Scholarship to Berklee College of Music.",
-  "p2": "She came to the farm in 2018, to the Woods Stage and the Lucky Barn, two years after Weighted Mind, a record of mostly mandolin and bass produced by Béla Fleck. It was heard as the coming of age of a former prodigy turned pensive singer-songwriter, and that year she won Mandolin Player of the Year for the third time in a row, the first woman to do it.",
+  "closed": "Sierra Hull was playing the Opry with Alison Krauss at 11. She grew up in Byrdstown, Tennessee, signed to Rounder at 13 and later became the first bluegrass musician to receive a Presidential Scholarship to Berklee College of Music.",
+  "p2": "She came to the farm in 2018, to the Woods Stage and the Lucky Barn, two years after Weighted Mind, a record of mostly mandolin and bass produced by Béla Fleck. That year she won Mandolin Player of the Year for the third time in a row, the first woman to do it.",
   "p3": "Her 2020 album 25 Trips and Weighted Mind both reached No. 1 on Billboard's Bluegrass chart, and she has toured with Béla Fleck since 2021. The IBMA kept naming her Mandolin Player of the Year, in 2021, 2022, 2023 and 2025. In 2026 A Tip Toe High Wire was nominated for the Grammy for Best Bluegrass Album.",
   "caption_2026": "Mandolin prodigy at 11",
   "subject": "Sierra Hull",
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Bluegrass mandolinist and singer"
+   ],
+   "line": "Bluegrass mandolinist and singer, born 27 Sept 1991; signed to Rounder at 13.",
+   "ital": [
+    "Bluegrass mandolinist and singer"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -57,7 +66,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-05",
@@ -72,7 +86,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Secrets on Rounder",
+   "ital": [
+    "Released Secrets"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -87,7 +108,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-03",
@@ -102,7 +128,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Daybreak on Rounder",
+   "ital": [
+    "Released Daybreak"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -118,7 +151,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "First woman IBMA Mandolin Player of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-01",
@@ -134,7 +172,16 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Weighted Mind"
+   ],
+   "line": "Weighted Mind, mostly mandolin and bass, comes out",
+   "ital": [
+    "Weighted Mind"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -149,7 +196,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album and Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -186,7 +238,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Saturday morning in the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -201,7 +258,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [
+    "Spitfire"
+   ],
+   "line": "Newest: a Grammy nomination for Best American Roots Song for \"Spitfire\" at the 68th",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -216,7 +280,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -232,7 +301,14 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "25 Trips, No. 1 bluegrass album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -247,7 +323,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won 2021 award winners, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -262,7 +343,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won IBMA Mandolin Player of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -278,7 +364,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Starts touring with Béla Fleck's band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -293,7 +384,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -308,7 +404,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -323,7 +424,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Arrangement, Instrumental or a Cappella, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -338,7 +444,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released A Tip Toe High Wire",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -353,7 +464,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "By 2026 she is playing the Grand Ole Opry House and the Ryman",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -368,7 +484,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Americana Performance, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -376,135 +497,41 @@
    "date": "2008-05-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Station Inn",
+   "label": "Now playing clubs",
+   "evidence_venue": "Station Inn",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2008-05-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Station Inn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001077"
+   "kind": "room_step",
+   "art_id": "ART-001077",
+   "baseline": true
   },
   {
    "date": "2009-08-29",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Longwood Gardens",
+   "label": "Now playing theaters",
+   "evidence_venue": "Longwood Gardens",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001077"
   },
   {
    "date": "2009-10-29",
    "tier": 1,
    "word": "Halls",
-   "venue": "Stewart Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Stewart Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2009-11-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Byham Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2010-11-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Stone Mountain Arts Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2011-10-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Quick Center For The Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2013-04-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Hamilton Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2015-05-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Harvester Performance Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2017-08-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ryman Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2018-02-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mill Town Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2020-02-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Glasgow Royal Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2021-07-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl Nashville",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2022-09-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mass MoCA",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001077"
   },
   {
    "date": "2022-10-01",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Hat Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Hat Amphitheater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001077"
   }
  ]

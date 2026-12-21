@@ -2,7 +2,7 @@
  "art_id": "ART-000161",
  "name": "Caleb & Reeb",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -41,7 +41,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Oh Do You Remember, their first duo album",
+   "ital": [
+    "Oh Do You Remember"
+   ],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -57,7 +64,12 @@
    "dup_of": "",
    "copy_date": "Sep 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Innocent Road follows three years' work and vocal surgery",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -72,7 +84,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Innocent Road (West Sound"
+   ],
+   "line": "",
+   "ital": [
+    "Innocent Road (West Sound"
+   ],
+   "show": false
   },
   {
    "date": "2016-10",
@@ -88,7 +109,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "NPR picks their take on There Goes My Love",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-08",
@@ -103,7 +129,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released America's Sweetheart 2",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-11",
@@ -119,7 +150,14 @@
    "dup_of": "",
    "copy_date": "Nov 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Gold in Your Pocket, on Free Dirt",
+   "ital": [
+    "Gold in Your Pocket"
+   ],
+   "show": true
   }
  ],
  "rooms": []

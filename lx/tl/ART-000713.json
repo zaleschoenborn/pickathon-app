@@ -2,7 +2,7 @@
  "art_id": "ART-000713",
  "name": "Lauren Morrow",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,17 +15,17 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
  "story": {
-  "closed": "Lauren Morrow grew up in Georgia and was the lead singer of the Whiskey Gentry for more than a decade before moving to Nashville around 2017 for a solo career. Her four-song solo debut, the Lauren Morrow EP, came out on October 12, 2018.",
-  "p2": "Rolling Stone Country put her on its October 2018 list of new country artists you need to know. She recorded the EP at Creative Workshop with Parker Cason, and she played the farm in 2019.",
-  "p3": "",
-  "caption_2026": "Leaving the Whiskey Gentry",
+  "closed": "For more than a decade Lauren Morrow sang lead for the Whiskey Gentry. The Georgia raised singer moved to Nashville around 2017 to go solo.",
+  "p2": "Her four song debut, the Lauren Morrow EP, came out in October 2018, recorded at Creative Workshop with Parker Cason, and Rolling Stone Country put her on its list of country artists you need to know that month. She played the Lucky Barn on Saturday and the Galaxy Barn on Sunday in 2019, and Saving Country Music praised her earnest songwriting steeped in country roots.",
+  "p3": "People Talk, another EP, followed in 2023.",
+  "caption_2026": "Georgia drawl, Nashville songs",
   "subject": "Lauren Morrow",
-  "title": "Solo EP in 2018",
+  "title": "From the Whiskey Gentry to a solo EP",
   "file": "shelf_story_live.csv"
  },
  "beats": [
@@ -43,7 +43,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "She moves from Atlanta to Nashville, around now",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -73,7 +83,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -88,7 +103,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Solo debut Lauren Morrow EP"
+   ],
+   "line": "",
+   "ital": [
+    "Solo debut Lauren Morrow EP"
+   ],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -103,7 +127,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Her four-song solo debut"
+   ],
+   "line": "Her four-song solo debut, the Lauren Morrow EP, came out on October 12, 2018.",
+   "ital": [
+    "Her four-song solo debut"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -140,7 +173,14 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Her solo EP, months old",
+   "ital": [
+    "Her solo EP"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -156,7 +196,14 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "People Talk, an EP",
+   "ital": [
+    "People Talk"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -164,27 +211,21 @@
    "date": "2018-10-28",
    "tier": 0,
    "word": "Clubs",
-   "venue": "3rd and Lindsley",
+   "label": "Now playing clubs",
+   "evidence_venue": "3rd and Lindsley",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000713"
-  },
-  {
-   "date": "2018-12-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Music Room, Smith's Olde Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000713"
+   "kind": "room_step",
+   "art_id": "ART-000713",
+   "baseline": true
   },
   {
    "date": "2019-05-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Caverns",
+   "label": "Now playing halls",
+   "evidence_venue": "The Caverns",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000713"
   }
  ]

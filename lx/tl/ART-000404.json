@@ -2,7 +2,7 @@
  "art_id": "ART-000404",
  "name": "Emma Jean Thackray",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "UM YANG comes out on Night Dreamer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -73,7 +83,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Yellow made year-end lists at Albumism, Gigwise and MOJO",
+   "ital": [
+    "Yellow made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2021-07",
@@ -89,7 +106,16 @@
    "dup_of": "",
    "copy_date": "Jul 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Yellow"
+   ],
+   "line": "Yellow, spiritual jazz for 2021",
+   "ital": [
+    "Yellow"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -126,7 +152,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "One in the morning at Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-01",
@@ -141,7 +172,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "In a 2025 Guardian interview"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -157,7 +195,12 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Mercury Prize shortlist for Weirdo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -172,7 +215,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Weirdo made year-end lists at Albumism and Spectrum Culture",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-04",
@@ -188,7 +236,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Weirdo comes out on Brownswood and Parlophone",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -196,63 +249,31 @@
    "date": "2017-09-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "La Petite Halle",
+   "label": "Now playing clubs",
+   "evidence_venue": "La Petite Halle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000404"
-  },
-  {
-   "date": "2017-09-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "La Petite Halle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000404"
+   "kind": "room_step",
+   "art_id": "ART-000404",
+   "baseline": true
   },
   {
    "date": "2019-11-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Queen Elizabeth Hall - Southbank Centre",
+   "label": "Now playing halls",
+   "evidence_venue": "Queen Elizabeth Hall - Southbank Centre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000404"
   },
   {
    "date": "2022-05-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Royal Albert Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Royal Albert Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000404"
-  },
-  {
-   "date": "2022-11-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Village Underground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000404"
-  },
-  {
-   "date": "2024-02-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hare & Hounds",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000404"
-  },
-  {
-   "date": "2025-10-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sala Razzmatazz",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000404"
   }
  ]

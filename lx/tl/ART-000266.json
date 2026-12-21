@@ -2,7 +2,7 @@
  "art_id": "ART-000266",
  "name": "Crooked Still",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 3
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-08",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Shaken By A Low Sound",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -86,7 +96,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The new lineup&#x27;s first year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-04",
@@ -101,7 +116,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Still Crooked",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-05",
@@ -117,7 +137,12 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Some Strange Country comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -133,7 +158,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Aoife O'Donovan's I'm With Her wins a Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -141,81 +171,41 @@
    "date": "2005-02-18",
    "tier": 0,
    "word": "Clubs",
-   "venue": "IOTA Club & Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "IOTA Club & Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000266"
+   "kind": "room_step",
+   "art_id": "ART-000266",
+   "baseline": true
   },
   {
    "date": "2005-11-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "Somerville Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Somerville Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000266"
-  },
-  {
-   "date": "2005-11-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Somerville Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000266"
   },
   {
    "date": "2007-01-21",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Sheffield City Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Sheffield City Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000266"
-  },
-  {
-   "date": "2007-02-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Jaqua Concert Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000266"
   },
   {
    "date": "2008-08-03",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Hayden Homes Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Hayden Homes Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000266"
-  },
-  {
-   "date": "2008-12-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mateel Community Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000266"
-  },
-  {
-   "date": "2014-11-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Sinclair",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000266"
-  },
-  {
-   "date": "2019-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000266"
   }
  ]

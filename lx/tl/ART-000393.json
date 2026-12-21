@@ -2,7 +2,7 @@
  "art_id": "ART-000393",
  "name": "Eilen Jewell",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 0
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Eilen Jewell was born April 6"
+   ],
+   "line": "",
+   "ital": [
+    "Eilen Jewell was born April 6"
+   ],
+   "show": false
   },
   {
    "date": "2006-01",
@@ -57,7 +66,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Boundary County",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-07",
@@ -72,7 +86,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Letters from Sinners & Strangers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-04",
@@ -87,7 +106,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Sea of Tears",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -124,7 +148,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-06",
@@ -139,7 +168,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Queen of the Minor Key",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -154,7 +188,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Sundown Over Ghost Town",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -169,7 +208,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Down Hearted Blues",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-05",
@@ -184,7 +228,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Get Behind The Wheel on Signature Sounds",
+   "ital": [
+    "Released Get Behind The Wheel"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -192,99 +243,41 @@
    "date": "2007-01-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Iron Horse Music Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Iron Horse Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2007-12-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rickshaw Stop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000393"
+   "kind": "room_step",
+   "art_id": "ART-000393",
+   "baseline": true
   },
   {
    "date": "2008-09-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2008-09-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2010-09-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ha Concerts",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000393"
   },
   {
    "date": "2011-07-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Levitt Pavilion SteelStacks",
+   "label": "Now playing theaters",
+   "evidence_venue": "Levitt Pavilion SteelStacks",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2011-11-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Muziekgebouw Frits Philips",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000393"
   },
   {
    "date": "2019-08-15",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2020-02-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2021-10-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2026-09-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Shrine Social Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000393"
   }
  ]

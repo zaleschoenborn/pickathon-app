@@ -2,7 +2,7 @@
  "art_id": "ART-000874",
  "name": "Nate Smith + KINFOLK",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -20,9 +20,9 @@
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Nate Smith is a drummer, composer and producer from Chesapeake, Virginia, who joined Dave Holland's quintet in 2003 and has toured with Pat Metheny, Brittany Howard and Norah Jones.",
-  "p2": "KINFOLK: Postcards from Everywhere, his first album as bandleader, came out February 3, 2017 on Ropeadope and earned two Grammy nominations. Kinfolk 2: See the Birds followed on September 17, 2021. In 2022 he played the Woods on Saturday and the Paddock on Sunday.",
-  "p3": "In February 2026 he won two Grammys for his 2025 album LIVE-ACTION, his first wins after three earlier nominations.",
+  "closed": "Drummer, composer and producer Nate Smith, from Chesapeake, Virginia, joined Dave Holland's quintet in 2003 and has toured with Pat Metheny, Brittany Howard and Norah Jones.",
+  "p2": "KINFOLK: Postcards from Everywhere, his first album as bandleader, came out in February 2017 on Ropeadope and earned two Grammy nominations. Kinfolk 2: See the Birds followed in September 2021. In 2022 he played the Woods on Saturday and the Paddock on Sunday.",
+  "p3": "In 2023 he followed his breakbeat album Pocket Change with Pocket Change 2: Mad Currency. In February 2026 he won two Grammys for his 2025 album LIVE-ACTION, his first wins after three earlier nominations, and in 2026 he was named Artistic Director of the Newport Jazz Festival.",
   "caption_2026": "Drummer from Chesapeake",
   "subject": "Nate Smith + KINFOLK",
   "title": "Two Grammys, February 2026",
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Drummer"
+   ],
+   "line": "Drummer, composer and producer Ira Nathaniel Smith, born 14 Dec 1974 in Chesapeake, Virginia.",
+   "ital": [
+    "Drummer"
+   ],
+   "show": true
   },
   {
    "date": "2003",
@@ -58,7 +67,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Joins Dave Holland's quintet on drums",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -73,7 +87,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -89,7 +108,14 @@
    "dup_of": "",
    "copy_date": "Feb 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "KINFOLK, his first album as a bandleader",
+   "ital": [
+    "KINFOLK"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -104,7 +130,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [
+    "KINFOLK: Postcards from Everywhere (2017"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-09",
@@ -120,7 +153,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "KINFOLK 2: See the Birds",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -157,7 +195,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Saturday night in the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -173,7 +216,12 @@
    "dup_of": "",
    "copy_date": "Feb 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Two Grammy wins",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

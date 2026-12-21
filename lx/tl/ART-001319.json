@@ -2,7 +2,7 @@
  "art_id": "ART-001319",
  "name": "Warpaint",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 16,
   "repeats": 2,
-  "rooms": 16,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "dup_of": "",
    "copy_date": "2004",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The band forms in Los Angeles",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -50,7 +55,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Fool made year-end lists at American Songwriter, Cokemachineglow and Consequence of Sound",
+   "ital": [
+    "The Fool made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -65,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-09",
@@ -80,7 +97,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -111,7 +133,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The self-titled summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -126,7 +153,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Warpaint made year-end lists at American Songwriter, Consequence of Sound and Crack Magazine",
+   "ital": [
+    "Warpaint made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2014-01",
@@ -142,7 +176,16 @@
    "dup_of": "",
    "copy_date": "Jan 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Their self-titled album"
+   ],
+   "line": "Their self-titled album, on Rough Trade",
+   "ital": [
+    "Their self-titled album"
+   ],
+   "show": true
   },
   {
    "date": "2014-03",
@@ -157,7 +200,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -173,7 +221,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Heads Up comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -188,7 +241,14 @@
    "from": "career_points",
    "dup_of": "RET:01135",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Heads Up made year-end lists at American Songwriter, BLARE and Crack Magazine",
+   "ital": [
+    "Heads Up made year-end lists at American Songwriter"
+   ],
+   "show": false
   },
   {
    "date": "2016-12",
@@ -203,7 +263,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -218,7 +283,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opened four Depeche Mode Hollywood Bowl shows in 2017 (support)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -234,7 +304,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Radiate Like This, their next record, comes out",
+   "ital": [
+    "Radiate Like This"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -249,7 +326,12 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Radiate Like This made year-end lists at Les Inrocks, NME and Rough Trade UK",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-04",
@@ -264,7 +346,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Heart Tax on Jennys"
+   ],
+   "line": "Released Heart Tax on Jennys, Caroline",
+   "ital": [
+    "Released Heart Tax"
+   ],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -279,7 +370,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -287,144 +383,51 @@
    "date": "2001-02-18",
    "tier": 0,
    "word": "Clubs",
-   "venue": "40 Watt Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "40 Watt Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2001-02-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "40 Watt Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001319"
+   "kind": "room_step",
+   "art_id": "ART-001319",
+   "baseline": true
   },
   {
    "date": "2007-05-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Regent Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "The Regent Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2007-05-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mezzanine",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2008-11-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Echo",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001319"
   },
   {
    "date": "2010-05-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Forum",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Forum",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2010-05-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2011-08-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trädgår'n",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2012-10-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Harlow's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2013-10-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Academy Brixton",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001319"
   },
   {
    "date": "2017-09-11",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Madison Square Garden",
+   "label": "Now playing arenas",
+   "evidence_venue": "Madison Square Garden",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001319"
   },
   {
    "date": "2017-09-27",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Ak-Chin Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Ak-Chin Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2018-11-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Niceto Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2019-02-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Echo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2022-05-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Huxleys Neue Welt",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001319"
-  },
-  {
-   "date": "2024-05-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Regency Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001319"
   }
  ]

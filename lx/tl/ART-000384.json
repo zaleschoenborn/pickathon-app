@@ -2,7 +2,7 @@
  "art_id": "ART-000384",
  "name": "Dungen",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 16,
   "repeats": 1,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Dungen on Subliminal Sounds",
+   "ital": [
+    "Released Dungen"
+   ],
+   "show": false
   },
   {
    "date": "2002-04",
@@ -57,7 +64,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Stadsvandringar on Subliminal Sounds",
+   "ital": [
+    "Released Stadsvandringar"
+   ],
+   "show": false
   },
   {
    "date": "2004",
@@ -73,7 +87,12 @@
    "dup_of": "",
    "copy_date": "2004",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Ta Det Lugnt carries them abroad",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -88,7 +107,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Ta Det Lugnt made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -103,7 +127,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Ta Det Lugnt made year-end lists at NME, Rolling Stone and SPIN",
+   "ital": [
+    "Ta Det Lugnt made year-end lists at NME"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -118,7 +149,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Tio Bitar made year-end lists at Stylus Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-09",
@@ -133,7 +169,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released 4 on Subliminal Sounds"
+   ],
+   "line": "Released 4 on Subliminal Sounds, Kemado",
+   "ital": [
+    "Released 4"
+   ],
+   "show": false
   },
   {
    "date": "2010-09",
@@ -148,7 +193,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Skit I Allt on Mexican Summer"
+   ],
+   "line": "Released Skit I Allt on Mexican Summer, Kemado",
+   "ital": [
+    "Released Skit I Allt"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -163,7 +217,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Allas Sak made year-end lists at MOJO, Passion of the Weiss and PopMatters",
+   "ital": [
+    "Allas Sak made year-end lists at MOJO"
+   ],
+   "show": true
   },
   {
    "date": "2016-11",
@@ -178,7 +239,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Häxan"
+   ],
+   "line": "",
+   "ital": [
+    "Häxan"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -215,7 +285,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Swedish psych, the Häxan year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -230,7 +305,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Häxan made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -245,7 +325,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Dungen Live made year-end lists at Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -261,7 +346,12 @@
    "dup_of": "RET:01892",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "En Är För Mycket och Tusen Aldrig Nog",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-10",
@@ -276,7 +366,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -292,7 +387,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Theater dates in Sweden and Norway",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -300,108 +400,41 @@
    "date": "2005-03-07",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cirkus",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cirkus",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2005-03-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cirkus",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
+   "kind": "room_step",
+   "art_id": "ART-000384",
+   "baseline": true
   },
   {
    "date": "2005-04-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mosebacke",
+   "label": "Now playing halls",
+   "evidence_venue": "Mosebacke",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000384"
   },
   {
    "date": "2005-06-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Living Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "Living Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2006-06-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Irving Plaza",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000384"
   },
   {
    "date": "2009-07-19",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2013-04-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hulen",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2014-08-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Draken",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2018-11-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Pioneer Works",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2019-06-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pustervik",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2022-10-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Riche Lilla Baren",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2023-01-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "USF Verftet",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000384"
   }
  ]

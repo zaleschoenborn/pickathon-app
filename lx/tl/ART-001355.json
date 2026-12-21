@@ -2,7 +2,7 @@
  "art_id": "ART-001355",
  "name": "Xenia Rubinos",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Magic Trix"
+   ],
+   "line": "Magic Trix, her debut, comes out",
+   "ital": [
+    "Magic Trix"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -50,7 +59,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -66,7 +80,16 @@
    "dup_of": "",
    "copy_date": "Jun 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Black Terry Cat"
+   ],
+   "line": "Black Terry Cat, on Anti-",
+   "ital": [
+    "Black Terry Cat"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -81,7 +104,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Black Terry Cat made year-end lists at FLOOD, NPR Music and The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -124,7 +152,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Black Terry Cat",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -139,7 +172,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Una Rosa made year-end lists at Our Culture, Pitchfork and SPIN",
+   "ital": [
+    "Una Rosa made year-end lists at Our Culture"
+   ],
+   "show": true
   },
   {
    "date": "2021-10",
@@ -155,7 +195,14 @@
    "dup_of": "",
    "copy_date": "Oct 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Una Rosa, Stereogum's Album of the Week",
+   "ital": [
+    "Una Rosa"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -163,90 +210,31 @@
    "date": "2011-03-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Zebulon",
+   "label": "Now playing clubs",
+   "evidence_venue": "Zebulon",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001355"
-  },
-  {
-   "date": "2011-03-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Waiting Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001355"
+   "kind": "room_step",
+   "art_id": "ART-001355",
+   "baseline": true
   },
   {
    "date": "2011-08-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cervantes' Masterpiece Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Cervantes' Masterpiece Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001355"
-  },
-  {
-   "date": "2013-12-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hafen 2",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001355"
   },
   {
    "date": "2013-12-09",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001355"
-  },
-  {
-   "date": "2014-03-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mercury Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001355"
-  },
-  {
-   "date": "2015-10-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Union Transfer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001355"
-  },
-  {
-   "date": "2017-04-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bowery Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001355"
-  },
-  {
-   "date": "2023-05-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "BOMBYX Center for Arts & Equity",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001355"
-  },
-  {
-   "date": "2026-06-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Sultan Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001355"
   }
  ]

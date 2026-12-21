@@ -2,7 +2,7 @@
  "art_id": "ART-000927",
  "name": "Patrick Watson",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 20,
   "repeats": 2,
-  "rooms": 14,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003-12",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Just Another Ordinary Day",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -64,7 +74,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Montreal band led by Patrick Watson"
+   ],
+   "line": "",
+   "ital": [
+    "Montreal band led by Patrick Watson"
+   ],
+   "show": false
   },
   {
    "date": "2006-09",
@@ -79,7 +98,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Close to Paradise on Secret City"
+   ],
+   "line": "Released Close to Paradise on Secret City, V2",
+   "ital": [
+    "Released Close to Paradise"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -94,7 +122,12 @@
    "from": "career_points",
    "dup_of": "RET:00885",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Close to Paradise made year-end lists at Q",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-09",
@@ -110,7 +143,12 @@
    "dup_of": "",
    "copy_date": "2007",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Close to Paradise wins the Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -125,7 +163,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Wooden Arms made year-end lists at NPR Listeners Pick The Best Music of",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -140,7 +183,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -155,7 +203,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-05",
@@ -170,7 +223,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Adventures in Your Own Backyard on Domino"
+   ],
+   "line": "Released Adventures in Your Own Backyard on Domino, Secret City",
+   "ital": [
+    "Released Adventures in Your Own Backyard"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -185,7 +247,12 @@
    "from": "career_points",
    "dup_of": "RET:00886",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Love Songs For Robots made year-end lists at Under the Radar",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -201,7 +268,16 @@
    "dup_of": "",
    "copy_date": "May 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Love Songs for Robots"
+   ],
+   "line": "Love Songs for Robots, on Domino",
+   "ital": [
+    "Love Songs for Robots"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -238,7 +314,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Robots",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -253,7 +334,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their sixth album, Wave, followed in October 2019 on Domino.",
+   "ital": [
+    "Their sixth album"
+   ],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -269,7 +357,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Wave comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-04",
@@ -284,7 +377,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Better in the Shade on Secret City",
+   "ital": [
+    "Released Better in the Shade"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -299,7 +399,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -314,7 +419,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Uh Oh on Secret City",
+   "ital": [
+    "Released Uh Oh"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -329,7 +441,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for SOCAN Polaris Song Prize, Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -345,7 +462,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Touring Australia, a year after Uh Oh",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -353,126 +475,51 @@
    "date": "2006-09-27",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Drake Hotel / Underground",
+   "label": "Now playing clubs",
+   "evidence_venue": "Drake Hotel / Underground",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000927"
-  },
-  {
-   "date": "2006-10-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Casbah",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000927"
+   "kind": "room_step",
+   "art_id": "ART-000927",
+   "baseline": true
   },
   {
    "date": "2007-06-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Commodore Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Commodore Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000927"
-  },
-  {
-   "date": "2007-06-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Commodore Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000927"
   },
   {
    "date": "2007-09-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000927"
-  },
-  {
-   "date": "2008-03-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Admiralspalast",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000927"
-  },
-  {
-   "date": "2016-04-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Stereolux",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000927"
   },
   {
    "date": "2016-05-07",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Amphitheatre Cogeco",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Amphitheatre Cogeco",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000927"
-  },
-  {
-   "date": "2017-07-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Théâtre Saint-Denis (Saint Denis Theatre)",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000927"
   },
   {
    "date": "2018-12-18",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Centre Vidéotron",
+   "label": "Now playing arenas",
+   "evidence_venue": "Centre Vidéotron",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000927"
-  },
-  {
-   "date": "2021-09-29",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Amphitheatre Cogeco",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000927"
-  },
-  {
-   "date": "2022-07-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Amsterdamse Bos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000927"
-  },
-  {
-   "date": "2023-12-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000927"
-  },
-  {
-   "date": "2024-07-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Agora du Port de Québec",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000927"
   }
  ]

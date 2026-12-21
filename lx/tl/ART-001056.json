@@ -2,7 +2,7 @@
  "art_id": "ART-001056",
  "name": "Sera Cahoone",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,12 +15,12 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Sera Cahoone was raised near Deer Creek Canyon in Littleton, Colorado, and moved to Seattle in 1998, where she played with Carissa's Wierd and Band of Horses. She signed to Sub Pop in 2007.",
+  "closed": "In 1998 Sera Cahoone moved to Seattle from Littleton, Colorado, where she was raised near Deer Creek Canyon, and played with Carissa's Wierd and Band of Horses. She signed to Sub Pop in 2007.",
   "p2": "Only as the Day Is Long came out in 2008 and Deer Creek Canyon in 2012, produced with Thom Monahan, and in 2013, with bandmate Jason Kardong, she was among the first to play on the roof of the Space Needle, for Sub Pop's Silver Jubilee. She made her Pickathon debut in 2018, on the Lucky Barn Friday and the Galaxy Barn Sunday.",
   "p3": "Months before the farm, in March 2018, she put out Baker Lake on her own label, Lady Muleskinner, after leaving Sub Pop. After years away she returned to Sub Pop with I've Missed You All These Years, out August 28, 2026.",
   "caption_2026": "Seattle by way of Colorado",
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Raised near Deer Creek Canyon in Littleton"
+   ],
+   "line": "",
+   "ital": [
+    "Raised near Deer Creek Canyon in Littleton"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -57,7 +66,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -72,7 +86,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -88,7 +107,16 @@
    "dup_of": "",
    "copy_date": "Sep 2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Deer Creek Canyon"
+   ],
+   "line": "Deer Creek Canyon, on Sub Pop",
+   "ital": [
+    "Deer Creek Canyon"
+   ],
+   "show": true
   },
   {
    "date": "2013-07",
@@ -104,7 +132,12 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First to play the Space Needle roof",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -119,7 +152,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-03",
@@ -134,7 +172,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released From Where I Started",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -171,7 +214,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Baker Lake, on her own label",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-03",
@@ -187,7 +235,12 @@
    "dup_of": "",
    "copy_date": "Mar 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Baker Lake, on her Lady Muleskinner label",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -203,7 +256,12 @@
    "dup_of": "",
    "copy_date": "Aug 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "I've Missed You All These Years, on Sub Pop",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -211,117 +269,41 @@
    "date": "2005-02-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Chop Suey",
+   "label": "Now playing clubs",
+   "evidence_venue": "Chop Suey",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001056"
-  },
-  {
-   "date": "2005-02-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Chop Suey",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001056"
+   "kind": "room_step",
+   "art_id": "ART-001056",
+   "baseline": true
   },
   {
    "date": "2007-03-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001056"
-  },
-  {
-   "date": "2007-03-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neumos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001056"
-  },
-  {
-   "date": "2008-07-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Knitting Factory Brooklyn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001056"
-  },
-  {
-   "date": "2009-09-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Irving Plaza",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001056"
-  },
-  {
-   "date": "2010-01-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001056"
-  },
-  {
-   "date": "2015-05-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neumos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001056"
-  },
-  {
-   "date": "2016-12-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001056"
   },
   {
    "date": "2018-04-21",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Capitol Theater",
+   "label": "Now playing theaters",
+   "evidence_venue": "Capitol Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001056"
-  },
-  {
-   "date": "2018-08-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neumos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001056"
-  },
-  {
-   "date": "2019-10-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001056"
   },
   {
    "date": "2023-06-29",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001056"
   }
  ]

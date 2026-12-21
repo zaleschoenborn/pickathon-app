@@ -2,7 +2,7 @@
  "art_id": "ART-000897",
  "name": "Okzat-Ozkat",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Montavilla Jazz Festival",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-12",
@@ -51,7 +56,14 @@
    "dup_of": "",
    "copy_date": "Dec 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A self-titled debut on Or Similar Records",
+   "ital": [
+    "A self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -76,7 +88,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Saturday afternoon at the Farmhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -93,7 +110,12 @@
    "dup_of": "",
    "url": "https://pickathon.com/2026/06/the-new-farmhouse-stage-a-love-letter-to-portland/",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "NOTHING FOUND after the visit; named in Pickathon's June 11 Farmhouse Stage announcement.",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": []

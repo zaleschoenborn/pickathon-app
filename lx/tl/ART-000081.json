@@ -2,7 +2,7 @@
  "art_id": "ART-000081",
  "name": "Ben Chapman",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Ben Chapman released Feet on Fire on Soundly Music on May 22, 2026, his second record with producer Anderson East. That summer he came to the farm. A Grateful Web feature recapped his 2026 Peach Jam performance with Marcus King and guests at The Basement East.",
-  "p2": "Chapman says he is ready for people to hear this version of himself, with a clear creative vision.",
-  "p3": "",
+  "closed": "Ben Chapman found out a few days into 2025 that he was going to be a father, then wrote \"Baby Blue\" on the porch with Meg McRee, now his wife, while the two of them worked out how to juggle it all.",
+  "p2": "That year became Feet on Fire, his fourth album, out May 22, 2026 on Soundly with producer Anderson East. Five or six songs predate the news and the rest were written while he waited. He and McRee write for other Nashville artists as their day job. He moved there at 21, after starting music at 13 or 14.",
+  "p3": "On the road he works weekends, Thursday to Sunday, and spends Monday to Wednesday at home with his son. He says the record is the first to match his live show, shaped by the Allman Brothers, the Grateful Dead and Pink Floyd. A Grateful Web feature recapped his 2026 Peach Jam show at The Basement East in Nashville. His first Pickathon was summer 2026.",
   "caption_2026": "His first Pickathon.",
   "subject": "Ben Chapman",
   "title": "Feet on Fire, and a summer on the farm.",
@@ -43,7 +43,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Moves to Nashville on New Year's Day",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -80,7 +85,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Feet on Fire out in May",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -96,7 +106,16 @@
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Feet on Fire"
+   ],
+   "line": "Feet on Fire, his new record, comes out",
+   "ital": [
+    "Feet"
+   ],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -112,7 +131,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for Paul Cauthen",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -129,7 +153,12 @@
    "dup_of": "",
    "url": "https://www.setlist.fm/setlists/ben-chapman-43f72f37.html",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -137,81 +166,31 @@
    "date": "2021-06-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Basement",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Basement",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000081"
-  },
-  {
-   "date": "2021-06-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Basement",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000081"
+   "kind": "room_step",
+   "art_id": "ART-000081",
+   "baseline": true
   },
   {
    "date": "2022-12-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Brooklyn Bowl Nashville",
+   "label": "Now playing halls",
+   "evidence_venue": "Brooklyn Bowl Nashville",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000081"
   },
   {
    "date": "2022-12-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Billy Bob's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Billy Bob's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000081"
-  },
-  {
-   "date": "2022-12-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Billy Bob's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000081"
-  },
-  {
-   "date": "2023-12-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bluebird Café",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000081"
-  },
-  {
-   "date": "2024-06-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Anderson Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000081"
-  },
-  {
-   "date": "2025-11-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wave - Indoor",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000081"
-  },
-  {
-   "date": "2026-05-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Rustic Dallas",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000081"
   }
  ]

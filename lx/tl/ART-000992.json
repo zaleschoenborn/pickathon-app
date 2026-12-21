@@ -2,7 +2,7 @@
  "art_id": "ART-000992",
  "name": "Reptaliens",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "FM 2030"
+   ],
+   "line": "FM 2030, on Captured Tracks",
+   "ital": [
+    "FM 2030"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -66,7 +75,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Opening night on the Treeline",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -82,7 +96,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Valis, recorded at Jackpot in Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-01",
@@ -98,7 +117,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Multiverse",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -106,45 +130,21 @@
    "date": "2017-06-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Metro Music Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Metro Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000992"
-  },
-  {
-   "date": "2017-10-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Chop Suey",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000992"
+   "kind": "room_step",
+   "art_id": "ART-000992",
+   "baseline": true
   },
   {
    "date": "2017-11-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Sessions Music Lounge",
+   "label": "Now playing halls",
+   "evidence_venue": "Sessions Music Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000992"
-  },
-  {
-   "date": "2022-02-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000992"
-  },
-  {
-   "date": "2023-09-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Get Down",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000992"
   }
  ]

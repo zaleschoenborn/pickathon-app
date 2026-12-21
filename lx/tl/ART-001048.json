@@ -2,7 +2,7 @@
  "art_id": "ART-001048",
  "name": "Say She She",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -49,7 +54,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Prism made year-end lists at Albumism, KCRW and Rough Trade UK",
+   "ital": [
+    "Prism made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -92,7 +104,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Two months before Silver",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -108,7 +125,14 @@
    "dup_of": "",
    "copy_date": "Sep 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Silver, KCRW's album of the year",
+   "ital": [
+    "Silver"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -123,7 +147,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Support slots at Hollywood Bowl",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -138,7 +167,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -154,7 +188,14 @@
    "dup_of": "",
    "copy_date": "Oct 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Cut & Rewind, then the Old Fruitmarket",
+   "ital": [
+    "Cut & Rewind"
+   ],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -169,7 +210,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -184,7 +230,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First major headline tour early 2026",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -200,7 +251,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "Pawa!"
+   ],
+   "line": "They make \"Pawa!\" with Asha Puthli",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -208,63 +266,31 @@
    "date": "2022-02-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Sultan Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "Sultan Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001048"
-  },
-  {
-   "date": "2022-11-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lodge Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001048"
+   "kind": "room_step",
+   "art_id": "ART-001048",
+   "baseline": true
   },
   {
    "date": "2023-07-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "Woodward Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Woodward Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001048"
   },
   {
    "date": "2023-08-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "VEGA",
+   "label": "Now playing theaters",
+   "evidence_venue": "VEGA",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001048"
-  },
-  {
-   "date": "2023-08-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Village Underground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001048"
-  },
-  {
-   "date": "2024-11-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Old Fruitmarket",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001048"
-  },
-  {
-   "date": "2026-02-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Goldfield Trading Post",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001048"
   }
  ]

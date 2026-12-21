@@ -2,7 +2,7 @@
  "art_id": "ART-000626",
  "name": "Josh Johnson",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Leon Bridges' musical director",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-11",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Freedom Exercise",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-11",
@@ -65,7 +75,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-10",
@@ -80,7 +95,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -95,7 +115,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -110,7 +135,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The Grammy belongs to the record",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -126,7 +156,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Joins the Los Angeles improvising five-piece SML",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -141,7 +176,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Unusual Object on Northern Sky Productions",
+   "ital": [
+    "Released Unusual Object"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -172,7 +214,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A sideman out front",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -187,7 +234,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Uhlmann Johnson Wilkes on International Anthem",
+   "ital": [
+    "Released Uhlmann Johnson Wilkes"
+   ],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -202,7 +256,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Animative on International Anthem",
+   "ital": [
+    "Released Animative"
+   ],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -218,7 +279,14 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Animative, Stereogum's Album of the Week",
+   "ital": [
+    "Animative"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -226,19 +294,12 @@
    "date": "2026-12-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Public Records",
+   "label": "Now playing clubs",
+   "evidence_venue": "Public Records",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000626"
-  },
-  {
-   "date": "2026-12-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Public Records",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000626"
+   "kind": "room_step",
+   "art_id": "ART-000626",
+   "baseline": true
   }
  ]
 }

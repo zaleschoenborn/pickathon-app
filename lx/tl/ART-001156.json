@@ -2,7 +2,7 @@
  "art_id": "ART-001156",
  "name": "The Barr Brothers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 3
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -48,7 +53,12 @@
    "dup_of": "",
    "copy_date": "2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The brothers found the band in Montreal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -63,7 +73,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Barr Brothers on Secret City",
+   "ital": [
+    "Released The Barr Brothers"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -78,7 +95,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-06",
@@ -94,7 +116,16 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Their debut"
+   ],
+   "line": "Their debut, on the Polaris long list",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -109,7 +140,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Montreal Jazz Festival main-stage headline 2013 and Grand Évènement headline 2015",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -125,7 +161,12 @@
    "dup_of": "",
    "copy_date": "Oct 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sleeping Operator comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -140,7 +181,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Queens of the Breakers made year-end lists at Exclaim! and Gigwise",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -155,7 +201,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Let it Hiss on Secret City",
+   "ital": [
+    "Released Let it Hiss"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -170,7 +223,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -178,135 +236,41 @@
    "date": "2010-04-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "La Tulipe",
+   "label": "Now playing halls",
+   "evidence_venue": "La Tulipe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2010-04-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "La Tulipe",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001156"
+   "kind": "room_step",
+   "art_id": "ART-001156",
+   "baseline": true
   },
   {
    "date": "2010-09-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "House of Blues Boston",
+   "label": "Now playing theaters",
+   "evidence_venue": "House of Blues Boston",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001156"
   },
   {
    "date": "2010-09-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bearsville Theater",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bearsville Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2011-11-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Moe's Alley",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2012-04-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2013-05-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Hamilton Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2014-07-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Maimarkthalle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001156"
   },
   {
    "date": "2014-10-31",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Bizkaia Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Bizkaia Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2015-01-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Royal & Derngate",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2017-11-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "AFAS Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2018-02-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Maison des Arts Desjardins Drummondville",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2024-12-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2025-11-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Impérial Bell",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2026-04-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Palace Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001156"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000555",
  "name": "Iris DeMent",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2006
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 25,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1992-09",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "1992",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Infamous Angel"
+   ],
+   "line": "Infamous Angel, on Philo",
+   "ital": [
+    "Infamous Angel"
+   ],
+   "show": true
   },
   {
    "date": "1994-04",
@@ -73,7 +87,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released My Life on Warner Bros.",
+   "ital": [
+    "Released My Life"
+   ],
+   "show": false
   },
   {
    "date": "1995",
@@ -88,7 +109,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1995",
@@ -103,7 +129,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1995",
@@ -118,7 +149,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1996-10",
@@ -133,7 +169,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Way I Should on Warner Bros.",
+   "ital": [
+    "Released The Way I Should"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -148,7 +191,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004-10",
@@ -163,7 +211,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Lifeline on FlariElla",
+   "ital": [
+    "Released Lifeline"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -188,7 +243,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "An Arkansas voice on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -203,7 +263,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Sing The Delta made year-end lists at American Songwriter, Pazz & Jop and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -218,7 +283,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Trackless Woods made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -233,7 +303,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released For Better"
+   ],
+   "line": "Released For Better, or Worse",
+   "ital": [
+    "Released For Better"
+   ],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -248,7 +327,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -264,7 +348,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Americana's Trailblazer Award, from John Prine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -280,7 +369,14 @@
    "dup_of": "",
    "copy_date": "Feb 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Workin' on a World, her seventh album",
+   "ital": [
+    "Workin' on a World"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -295,7 +391,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -310,7 +411,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "My Life made year-end lists at NPR Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -326,7 +432,12 @@
    "dup_of": "",
    "copy_date": "Oct 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for Big Thief at Red Rocks",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -334,225 +445,31 @@
    "date": "1992-07-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Freight & Salvage",
+   "label": "Now playing clubs",
+   "evidence_venue": "Freight & Salvage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "1992-10-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Turning Point",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
+   "kind": "room_step",
+   "art_id": "ART-000555",
+   "baseline": true
   },
   {
    "date": "1993-07-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Theatre Of Living Arts",
+   "label": "Now playing halls",
+   "evidence_venue": "Theatre Of Living Arts",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "1993-07-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Theatre Of Living Arts",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000555"
   },
   {
    "date": "1993-11-12",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Beacon Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Beacon Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "1994-10-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mystic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "1996-10-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "1997-03-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ovens Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "1998-04-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Keswick Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "1999-11-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ryman Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2001-10-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Birchmere",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2002-12-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Orpheum Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2007-08-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Thalia Mara Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2009-08-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Highline Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2011-10-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Winspear Centre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2012-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Plaza Live Orlando",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2017-11-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Kessler",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2018-03-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Detroit Institute Of Art",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2019-10-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Stoughton Opera House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2020-04-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Midtown",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2021-11-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Heights Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2023-10-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Dr Koncerthuset",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2024-12-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rialto Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2025-03-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Vicar Street",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000555"
-  },
-  {
-   "date": "2026-04-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aladdin Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000555"
   }
  ]

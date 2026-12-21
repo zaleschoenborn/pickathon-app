@@ -2,7 +2,7 @@
  "art_id": "ART-001349",
  "name": "Wolf People",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2017
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
@@ -36,7 +36,12 @@
    "dup_of": "",
    "copy_date": "2005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Jack Sharp forms the band in Bedford",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -52,7 +57,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Steeple, recorded at Joe Hollick's house",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-02",
@@ -67,7 +77,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Tidings on Jagjaguwar",
+   "ital": [
+    "Released Tidings"
+   ],
+   "show": false
   },
   {
    "date": "2013-04",
@@ -83,7 +100,16 @@
    "dup_of": "",
    "copy_date": "Apr 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Fain comes out"
+   ],
+   "line": "Fain comes out, after the debut Steeple",
+   "ital": [
+    "Fain comes out"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -132,7 +158,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-11",
@@ -147,7 +178,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Bedford"
+   ],
+   "line": "",
+   "ital": [
+    "The Bedford"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -184,7 +224,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back with Ruins, on Jagjaguwar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -200,7 +245,12 @@
    "dup_of": "",
    "copy_date": "Jan 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "An indefinite hiatus",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -208,117 +258,31 @@
    "date": "2010-04-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "O2 Academy Islington",
+   "label": "Now playing halls",
+   "evidence_venue": "O2 Academy Islington",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001349"
+   "kind": "room_step",
+   "art_id": "ART-001349",
+   "baseline": true
   },
   {
    "date": "2010-10-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Zanzibar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Zanzibar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001349"
-  },
-  {
-   "date": "2010-11-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bedford Esquires",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001349"
   },
   {
    "date": "2011-04-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Poppodium 013",
+   "label": "Now playing theaters",
+   "evidence_venue": "Poppodium 013",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001349"
-  },
-  {
-   "date": "2011-06-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Roundhouse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001349"
-  },
-  {
-   "date": "2012-01-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Brudenell Social Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001349"
-  },
-  {
-   "date": "2013-05-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sound Control",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001349"
-  },
-  {
-   "date": "2014-04-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lewes con club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001349"
-  },
-  {
-   "date": "2015-05-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "O2 ABC",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001349"
-  },
-  {
-   "date": "2016-11-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Oslo Hackney",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001349"
-  },
-  {
-   "date": "2018-01-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "229 The Venue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001349"
-  },
-  {
-   "date": "2022-04-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Oslo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001349"
-  },
-  {
-   "date": "2027-09-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Islington Assembly Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001349"
   }
  ]

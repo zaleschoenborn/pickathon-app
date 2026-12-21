@@ -2,7 +2,7 @@
  "art_id": "ART-000537",
  "name": "Hurray for the Riff Raff",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016,
   2022
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 16,
   "repeats": 1,
-  "rooms": 14,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 7
  },
@@ -43,7 +43,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -74,7 +84,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Americana Emerging Act nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -89,7 +104,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Small Town Heroes (2014"
+   ],
+   "line": "",
+   "ital": [
+    "Small Town Heroes (2014"
+   ],
+   "show": false
   },
   {
    "date": "2014-04",
@@ -104,7 +128,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -147,7 +176,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Recording The Navigator that summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-07",
@@ -162,7 +196,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -178,7 +217,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Americana Album of the Year nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -193,7 +237,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -236,7 +285,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back for late sets",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -251,7 +305,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Life on Earth followed in 2022.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-02",
@@ -267,7 +326,12 @@
    "dup_of": "RET:01189",
    "copy_date": "Feb 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Life on Earth, five years in the making, on Nonesuch",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-02",
@@ -283,7 +347,12 @@
    "dup_of": "",
    "copy_date": "Feb 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The Past Is Still Alive comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-05",
@@ -298,7 +367,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -314,7 +388,12 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Announce a live album called Live Forever",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -331,7 +410,14 @@
    "dup_of": "",
    "url": "https://www.thelineofbestfit.com/tags/release-news?page=17",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "record",
+   "bold": [],
+   "line": "Announced a live album, Live Forever.",
+   "ital": [
+    "Announced a live album"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -339,126 +425,41 @@
    "date": "2009-06-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mojo's",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mojo's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000537"
-  },
-  {
-   "date": "2009-06-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mojo's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000537"
+   "kind": "room_step",
+   "art_id": "ART-000537",
+   "baseline": true
   },
   {
    "date": "2011-05-26",
    "tier": 1,
    "word": "Halls",
-   "venue": "Civic Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Civic Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000537"
-  },
-  {
-   "date": "2013-09-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fitzgerald's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000537"
   },
   {
    "date": "2015-11-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Fillmore Detroit",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Fillmore Detroit",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000537"
-  },
-  {
-   "date": "2015-11-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Fillmore Detroit",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000537"
   },
   {
    "date": "2015-11-18",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Hollywood Palladium",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Hollywood Palladium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000537"
-  },
-  {
-   "date": "2016-10-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fox Tucson Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000537"
-  },
-  {
-   "date": "2017-09-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Rams Head Live!",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000537"
-  },
-  {
-   "date": "2018-04-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "9:30 Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000537"
-  },
-  {
-   "date": "2020-04-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "3rd and Lindsley",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000537"
-  },
-  {
-   "date": "2023-08-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Brighton Dome",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000537"
-  },
-  {
-   "date": "2024-04-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "August Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000537"
-  },
-  {
-   "date": "2026-09-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "SPACE",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000537"
   }
  ]

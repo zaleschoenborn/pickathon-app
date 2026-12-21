@@ -2,7 +2,7 @@
  "art_id": "ART-000745",
  "name": "Loch Lomond",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -50,7 +55,16 @@
    "dup_of": "",
    "copy_date": "2007",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Paper the Walls"
+   ],
+   "line": "Paper the Walls, on Hush",
+   "ital": [
+    "Paper the Walls"
+   ],
+   "show": true
   },
   {
    "date": "2008",
@@ -81,7 +95,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A rising local favorite",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -97,7 +116,12 @@
    "dup_of": "",
    "copy_date": "Feb 2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Little Me Will Start a Storm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-02",
@@ -113,7 +137,16 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Dresses comes"
+   ],
+   "line": "Dresses comes out on Chemikal Underground",
+   "ital": [
+    "Dresses comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -121,54 +154,31 @@
    "date": "2006-12-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Doug Fir Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Doug Fir Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000745"
-  },
-  {
-   "date": "2006-12-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Doug Fir Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000745"
+   "kind": "room_step",
+   "art_id": "ART-000745",
+   "baseline": true
   },
   {
    "date": "2010-01-30",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Crocodile",
+   "label": "Now playing halls",
+   "evidence_venue": "The Crocodile",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000745"
-  },
-  {
-   "date": "2010-01-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000745"
-  },
-  {
-   "date": "2011-02-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alberta Rose Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000745"
   },
   {
    "date": "2013-02-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Arena Wien",
+   "label": "Now playing theaters",
+   "evidence_venue": "Arena Wien",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000745"
   }
  ]

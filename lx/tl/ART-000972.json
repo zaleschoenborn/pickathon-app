@@ -2,7 +2,7 @@
  "art_id": "ART-000972",
  "name": "Pure Bathing Culture",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 2,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -49,7 +54,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Self-titled EP released in 2012; the band is a Portland duo formed in 2011.",
+   "ital": [
+    "Self-titled EP"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -64,7 +76,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Pure Bathing Culture made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -113,7 +130,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Weeks before Moon Tides",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -129,7 +151,12 @@
    "dup_of": "",
    "copy_date": "Aug 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Moon Tides, on Partisan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -144,7 +171,12 @@
    "from": "career_points",
    "dup_of": "RET:01123",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Moon Tides made year-end lists at Gorilla vs. Bear, Stereogum and musicOMH",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-06",
@@ -160,7 +192,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Stereogum's Band to Watch",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-08",
@@ -175,7 +212,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Debut Moon Tides came out Aug 20"
+   ],
+   "line": "",
+   "ital": [
+    "Debut Moon Tides came out Aug 20"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -190,7 +236,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sold-out UK headline shows in Manchester and London 2015",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -206,7 +257,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Pray for Rain, their second album, comes out",
+   "ital": [
+    "Pray for Rain"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -221,7 +279,12 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Pray For Rain made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -236,7 +299,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opened for Death Cab for Cutie and The Shins 2017 (support slots, not headline)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-04",
@@ -251,7 +319,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Night Pass",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-11",
@@ -267,7 +340,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "I Said What I Said, on Father/Daughter",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -275,81 +353,41 @@
    "date": "2012-05-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000972"
+   "kind": "room_step",
+   "art_id": "ART-000972",
+   "baseline": true
   },
   {
    "date": "2012-07-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mississippi Studios",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mississippi Studios",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000972"
-  },
-  {
-   "date": "2012-09-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Old Church",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000972"
-  },
-  {
-   "date": "2013-03-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Loft",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000972"
-  },
-  {
-   "date": "2014-11-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000972"
   },
   {
    "date": "2016-03-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "First Avenue",
+   "label": "Now playing theaters",
+   "evidence_venue": "First Avenue",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000972"
-  },
-  {
-   "date": "2016-03-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000972"
   },
   {
    "date": "2017-06-01",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Ogden Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Ogden Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000972"
-  },
-  {
-   "date": "2018-08-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000972"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000825",
  "name": "Mikal Cronin",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -34,7 +34,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Mikal Cronin made year-end lists at Amazon, Consequence of Sound and Uncut",
+   "ital": [
+    "Mikal Cronin made year-end lists at Amazon"
+   ],
+   "show": true
   },
   {
    "date": "2011-09",
@@ -50,7 +57,16 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "His self-titled debut"
+   ],
+   "line": "His self-titled debut, on Trouble in Mind",
+   "ital": [
+    "His self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -65,7 +81,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "MCII made year-end lists at Consequence of Sound, Exclaim! and No Ripcord",
+   "ital": [
+    "MCII made year-end lists at Consequence of Sound"
+   ],
+   "show": true
   },
   {
    "date": "2013-05",
@@ -81,7 +104,16 @@
    "dup_of": "",
    "copy_date": "May 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "MCII"
+   ],
+   "line": "MCII, his first for Merge",
+   "ital": [
+    "MCII"
+   ],
+   "show": true
   },
   {
    "date": "2013-07",
@@ -96,7 +128,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -127,7 +164,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after MCII",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-05",
@@ -142,7 +184,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "His third album"
+   ],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -157,7 +206,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "MCIII drew a Metascore of 72 from 22 critic reviews; Paste gave it 8.0.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -173,7 +227,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Seeker comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -188,7 +247,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Seeker made year-end lists at No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-06",
@@ -203,7 +267,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Switched-On Seeker on Merge",
+   "ital": [
+    "Released Switched-On Seeker"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -219,7 +290,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "East Coast club dates that spring",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -227,99 +303,31 @@
    "date": "2011-09-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Beachland Ballroom & Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Beachland Ballroom & Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000825"
-  },
-  {
-   "date": "2011-10-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The New Parish",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000825"
+   "kind": "room_step",
+   "art_id": "ART-000825",
+   "baseline": true
   },
   {
    "date": "2012-06-07",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000825"
-  },
-  {
-   "date": "2012-06-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Matadero Madrid",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000825"
   },
   {
    "date": "2012-07-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "White Trash Fast Food",
+   "label": "Now playing halls",
+   "evidence_venue": "White Trash Fast Food",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000825"
-  },
-  {
-   "date": "2013-12-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000825"
-  },
-  {
-   "date": "2014-11-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Södra Teatern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000825"
-  },
-  {
-   "date": "2015-09-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Royal Oak Music Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000825"
-  },
-  {
-   "date": "2016-08-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Thalia Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000825"
-  },
-  {
-   "date": "2018-10-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "City Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000825"
-  },
-  {
-   "date": "2020-02-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ingensteds",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000825"
   }
  ]

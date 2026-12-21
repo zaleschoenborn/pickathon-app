@@ -2,7 +2,7 @@
  "art_id": "ART-000385",
  "name": "Durand Jones",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -65,7 +75,14 @@
    "dup_of": "",
    "copy_date": "May 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Wait Til I Get Over, on Dead Oceans",
+   "ital": [
+    "Wait Til I Get Over"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -102,7 +119,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "On the Farm, the Paddock, the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -117,7 +139,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -133,7 +160,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for Orville Peck on the Stampede tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-10",
@@ -149,7 +181,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for Sturgill Simpson at Forest Hills",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -165,7 +202,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Bourbon and Beyond, and Corona Capital",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -173,72 +215,31 @@
    "date": "2017-03-03",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Empty Bottle",
+   "label": "Now playing clubs",
+   "evidence_venue": "Empty Bottle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000385"
-  },
-  {
-   "date": "2017-03-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Empty Bottle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000385"
+   "kind": "room_step",
+   "art_id": "ART-000385",
+   "baseline": true
   },
   {
    "date": "2017-10-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Catalyst",
+   "label": "Now playing halls",
+   "evidence_venue": "The Catalyst",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000385"
-  },
-  {
-   "date": "2022-09-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Santeria Toscana 31",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000385"
-  },
-  {
-   "date": "2024-09-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Atlantis",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000385"
-  },
-  {
-   "date": "2025-10-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Washington's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000385"
   },
   {
    "date": "2025-10-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Channel 24",
+   "label": "Now playing theaters",
+   "evidence_venue": "Channel 24",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000385"
-  },
-  {
-   "date": "2026-04-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Chickie Wah Wah",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000385"
   }
  ]

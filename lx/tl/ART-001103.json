@@ -2,7 +2,7 @@
  "art_id": "ART-001103",
  "name": "Southeast Engine",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 3
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Indie-folk band from Athens"
+   ],
+   "line": "",
+   "ital": [
+    "Indie-folk band from Athens"
+   ],
+   "show": false
   },
   {
    "date": "2005-06",
@@ -49,7 +58,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Coming to Terms with Gravity",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-10",
@@ -64,7 +78,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released A Wheel Within a Wheel",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-02",
@@ -79,7 +98,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released From the Forest to the Sea",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -95,7 +119,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Canary, an Appalachian concept record",
+   "ital": [
+    "Canary"
+   ],
+   "show": true
   },
   {
    "date": "2011-03",
@@ -110,7 +141,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Fourth album Canary won glowing reviews from Paste and The A.V. Club.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -153,7 +189,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Around the time the band split",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -168,7 +209,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The band split around 2012; Remnant released Big Doors in September 2024.",
+   "ital": [
+    "The band split around 2012; Remnant"
+   ],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -184,7 +232,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Big Doors with the Signs, Remnant solo",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -192,19 +245,12 @@
    "date": "2007-11-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Grog Shop",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Grog Shop",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001103"
-  },
-  {
-   "date": "2007-11-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Grog Shop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001103"
+   "kind": "room_step",
+   "art_id": "ART-001103",
+   "baseline": true
   }
  ]
 }

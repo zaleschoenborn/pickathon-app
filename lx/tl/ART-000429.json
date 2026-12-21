@@ -2,7 +2,7 @@
  "art_id": "ART-000429",
  "name": "Feist",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 36,
   "repeats": 0,
-  "rooms": 17,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Leslie Feist first came to notice as part of Broken Social Scene, then stepped out on her own. In 2005 she won two Junos in Canada, for Alternative Album of the Year with Let It Die and for Breakthrough Artist.",
-  "p2": "Two years later The Reminder landed on 10 year-end lists and drew three Grammy nominations, for Best Pop Vocal Album, Best Female Pop Vocal Performance and Best Music Video. Metals won the 2012 Polaris Music Prize, and she came to the farm in 2013.",
-  "p3": "Pleasure in 2017 made 11 year-end lists and was shortlisted for the Polaris. Multitudes in 2023 made 8 lists and was shortlisted again, and in 2024 it brought a Grammy nomination for its engineers.",
+  "closed": "Feist spent the early pandemic in the countryside outside Toronto with her young daughter and her father, Harold, an abstract expressionist painter, and in spring 2021 he died. The record that followed was written through that loss.",
+  "p2": "She came up through Calgary punk bands and Broken Social Scene, then a solo career that took in The Reminder in 2007. She adopted her daughter in 2019, and she came to the farm in 2013.",
+  "p3": "Multitudes came out in 2023 and was shortlisted for the Polaris Music Prize, after Pleasure in 2017. In the Guardian she said she was no longer willing to pull her punches, and explained why she pulled out of a tour with Arcade Fire.",
   "caption_2026": "A year after Metals won the Polaris Prize.",
   "subject": "Feist",
   "title": "From Broken Social Scene to two Junos, a Polaris and Grammy nominations.",
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Presidential Suite on Kitty-Yo",
+   "ital": [
+    "Released Presidential Suite"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -57,7 +64,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-05",
@@ -72,7 +84,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Let It Die on Arts & Crafts"
+   ],
+   "line": "Released Let It Die on Arts & Crafts, Polydor, Cherrytree, Interscope",
+   "ital": [
+    "Released Let It Die"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -88,7 +109,12 @@
    "dup_of": "",
    "copy_date": "2005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "She wins the Juno for Breakthrough Artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -103,7 +129,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Juno Award for Alternative Album of the Year (for Let It Die), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -118,7 +149,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -133,7 +169,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Juno Award for Video of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -148,7 +189,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Juno Award for Single of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -163,7 +209,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -178,7 +229,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Reminder made year-end lists at Cokemachineglow, Consequence of Sound and Drowned in Sound",
+   "ital": [
+    "The Reminder made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2008",
@@ -193,7 +251,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Juno Award for Album of the Year (for the Reminder), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -208,7 +271,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Juno Award for Artist of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -223,7 +291,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Juno Award for Pop Album of the Year (for the Reminder), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -238,7 +311,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Juno Award for Single of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -253,7 +331,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Juno Award for Songwriter of the Year (for 1234), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -268,7 +351,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Four Grammy nominations for The Reminder including Best New Artist",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -283,7 +371,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for BRIT Award for International Female Solo Artist, Brit Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -298,7 +391,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Juno Award for Video of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -313,7 +411,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Metals made year-end lists at Amazon, American Songwriter and Exclaim!",
+   "ital": [
+    "Metals made year-end lists at Amazon"
+   ],
+   "show": true
   },
   {
    "date": "2011-10",
@@ -328,7 +433,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Metals"
+   ],
+   "line": "",
+   "ital": [
+    "Metals"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -343,7 +457,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Juno Award for Music DVD of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -358,7 +477,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Juno Award for Adult Alternative Album of the Year (for Metals), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -373,7 +497,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -389,7 +518,12 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Metals wins the Polaris Music Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -426,7 +560,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after the Polaris",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -441,7 +580,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-06",
@@ -456,7 +600,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-09",
@@ -471,7 +620,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released And I'll Scratch Yours on Real World",
+   "ital": [
+    "Released And I'll Scratch Yours"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -487,7 +643,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Pleasure comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -502,7 +663,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Pleasure made year-end lists at BrooklynVegan, Exclaim! and Les Inrocks",
+   "ital": [
+    "Pleasure made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -517,7 +685,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -532,7 +705,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Multitudes made year-end lists at BrooklynVegan, Exclaim! and MondoSonoro",
+   "ital": [
+    "Multitudes made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2023-10",
@@ -547,7 +727,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -562,7 +747,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -578,7 +768,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Red Rocks and Brookside Park that summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -593,7 +788,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Hazel Eyes on Capitol UK"
+   ],
+   "line": "Released Hazel Eyes on Capitol UK, Polydor, Universal UK",
+   "ital": [
+    "Released Hazel Eyes"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -601,153 +805,51 @@
    "date": "2003-02-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rivoli",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rivoli",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2003-02-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rivoli",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000429"
+   "kind": "room_step",
+   "art_id": "ART-000429",
+   "baseline": true
   },
   {
    "date": "2004-05-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "La Laiterie",
+   "label": "Now playing halls",
+   "evidence_venue": "La Laiterie",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000429"
   },
   {
    "date": "2004-11-26",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Accor Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Accor Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2004-11-26",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Accor Arena",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000429"
   },
   {
    "date": "2005-06-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ancienne Belgique",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ancienne Belgique",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2005-11-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ryman Auditorium",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000429"
   },
   {
    "date": "2008-07-08",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Bank of America Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Bank of America Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2008-11-02",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Air Canada Centre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2009-07-29",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Hollywood Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2010-02-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Orpheum Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2013-08-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Shaw Amphitheatre, Banff Centre for Arts and Creativity",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2015-08-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Elmwood Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2017-05-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palace Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2018-05-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rebecca Cohn Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2019-05-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lodge Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000429"
-  },
-  {
-   "date": "2021-10-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Meridian Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000429"
   }
  ]

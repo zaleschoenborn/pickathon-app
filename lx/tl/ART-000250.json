@@ -2,7 +2,7 @@
  "art_id": "ART-000250",
  "name": "Colton Turner",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 3
  },
@@ -76,7 +76,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "An On the Farm session",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -92,7 +97,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Saving Country Music: one of the weekend's biggest impressions",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -107,7 +117,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Austin rockabilly and honky-tonk singer-songwriter; brother Zane plays guitar.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-03",
@@ -123,7 +138,12 @@
    "dup_of": "",
    "copy_date": "Mar 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sunday dance residency at the Sagebrush",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -131,19 +151,12 @@
    "date": "2019-09-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The White Horse",
+   "label": "Now playing clubs",
+   "evidence_venue": "The White Horse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000250"
-  },
-  {
-   "date": "2019-09-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The White Horse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000250"
+   "kind": "room_step",
+   "art_id": "ART-000250",
+   "baseline": true
   }
  ]
 }

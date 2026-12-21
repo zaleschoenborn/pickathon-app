@@ -2,7 +2,7 @@
  "art_id": "ART-000320",
  "name": "Divine Fits",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 1,
-  "rooms": 4,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Britt Daniel emails Dan Boeckner a demo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "RET:00828",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-08",
@@ -74,7 +84,16 @@
    "dup_of": "",
    "copy_date": "Aug 2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "A Thing Called Divine Fits"
+   ],
+   "line": "A Thing Called Divine Fits, on Merge",
+   "ital": [
+    "A Thing Called Divine Fits"
+   ],
+   "show": true
   },
   {
    "date": "2012-11",
@@ -89,7 +108,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Late Show with David Letterman TV debut Nov 16 2012",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -120,7 +144,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The summer after the album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -135,7 +164,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "After one album and a tour"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -150,7 +186,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-06",
@@ -165,7 +206,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -173,36 +219,31 @@
    "date": "2012-07-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Continental Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Continental Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000320"
+   "kind": "room_step",
+   "art_id": "ART-000320",
+   "baseline": true
   },
   {
    "date": "2012-08-30",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Crocodile",
+   "label": "Now playing halls",
+   "evidence_venue": "The Crocodile",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000320"
   },
   {
    "date": "2012-10-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Newport Music Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Newport Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000320"
-  },
-  {
-   "date": "2012-10-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Newport Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000320"
   }
  ]

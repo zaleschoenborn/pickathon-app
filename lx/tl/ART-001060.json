@@ -2,7 +2,7 @@
  "art_id": "ART-001060",
  "name": "Shabazz Palaces",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2015
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 18,
   "repeats": 1,
-  "rooms": 14,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
@@ -35,7 +35,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -65,7 +75,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Shabazz Palaces made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -80,7 +95,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Of Light made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-09",
@@ -96,7 +116,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sub Pop signs them, its first hip-hop act",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -111,7 +136,14 @@
    "from": "career_points",
    "dup_of": "RET:01176",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Black Up made year-end lists at Cokemachineglow, Complex and Consequence of Sound",
+   "ital": [
+    "Black Up made year-end lists at Cokemachineglow"
+   ],
+   "show": false
   },
   {
    "date": "2011-06",
@@ -127,7 +159,16 @@
    "dup_of": "",
    "copy_date": "Jun 2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Black Up"
+   ],
+   "line": "Black Up, on Sub Pop",
+   "ital": [
+    "Black Up"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -158,7 +199,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -174,7 +220,12 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Lese Majesty comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-07",
@@ -189,7 +240,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Lese Majesty (Jul 29"
+   ],
+   "line": "",
+   "ital": [
+    "Lese Majesty (Jul 29"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -232,7 +292,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -247,7 +312,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -262,7 +332,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Quazarz: Born on a Gangster Star made year-end lists at Bandcamp Daily and MOJO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -277,7 +352,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Quazarz vs. The Jealous Machines made year-end lists at MOJO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-08",
@@ -292,7 +372,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -307,7 +392,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -322,7 +412,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Robed in Rareness made year-end lists at BrooklynVegan and Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -338,7 +433,16 @@
    "dup_of": "",
    "copy_date": "Oct 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "It's A Style Sport"
+   ],
+   "line": "It's A Style Sport, their eighth",
+   "ital": [
+    "It's A Style Sport"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -346,126 +450,31 @@
    "date": "2010-01-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2010-01-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neumos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001060"
+   "kind": "room_step",
+   "art_id": "ART-001060",
+   "baseline": true
   },
   {
    "date": "2010-07-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "HopMonk Tavern - Sebastopol",
+   "label": "Now playing clubs",
+   "evidence_venue": "HopMonk Tavern - Sebastopol",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001060"
   },
   {
    "date": "2010-09-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Moore Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Moore Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2012-11-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "La Coopérative de Mai",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2013-04-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fine Line Music Cafe",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2014-09-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Vega",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2015-12-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neptune Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2016-09-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Baby's All Right",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2017-09-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Union Transfer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2022-04-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2023-02-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Babel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2025-03-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Broad",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001060"
-  },
-  {
-   "date": "2026-10-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Truman",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001060"
   }
  ]

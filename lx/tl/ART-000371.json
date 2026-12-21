@@ -2,7 +2,7 @@
  "art_id": "ART-000371",
  "name": "Dopey's Robe",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 5
  },
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "Jan 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A self-titled album follows a 2016 demo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-10",
@@ -59,7 +64,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Plays Desert Daze",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -102,7 +112,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Added to the bill in July",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-04",
@@ -118,7 +133,12 @@
    "dup_of": "",
    "copy_date": "Apr 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their album Fasting for the Ceiling comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-09",
@@ -134,7 +154,14 @@
    "dup_of": "",
    "copy_date": "Sep 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Velvet Skinner, a new album",
+   "ital": [
+    "Velvet Skinner"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -142,19 +169,12 @@
    "date": "2019-05-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Clubhouse",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Clubhouse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000371"
-  },
-  {
-   "date": "2019-05-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Clubhouse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000371"
+   "kind": "room_step",
+   "art_id": "ART-000371",
+   "baseline": true
   }
  ]
 }

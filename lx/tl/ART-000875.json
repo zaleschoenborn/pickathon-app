@@ -2,7 +2,7 @@
  "art_id": "ART-000875",
  "name": "Nathan Bowles",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2026
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 2
  },
@@ -43,7 +43,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -74,7 +79,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-02",
@@ -89,7 +99,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Nansemond (Paradise of Bachelors"
+   ],
+   "show": false
   },
   {
    "date": "2016-09",
@@ -104,7 +121,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Whole & Cloven (Sep 2"
+   ],
+   "line": "",
+   "ital": [
+    "Whole & Cloven (Sep 2"
+   ],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -119,7 +145,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Plainly Mistaken",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-04",
@@ -134,7 +165,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Keys on Drag City",
+   "ital": [
+    "Released Keys"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -159,7 +197,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back eleven years on",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -167,36 +210,21 @@
    "date": "2013-09-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fletcher Opera Theater, Duke Energy Center",
+   "label": "Now playing halls",
+   "evidence_venue": "Fletcher Opera Theater, Duke Energy Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000875"
-  },
-  {
-   "date": "2013-09-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fletcher Opera Theater, Duke Energy Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000875"
+   "kind": "room_step",
+   "art_id": "ART-000875",
+   "baseline": true
   },
   {
    "date": "2015-07-26",
    "tier": 0,
    "word": "Clubs",
-   "venue": "3S Artspace",
+   "label": "Now playing clubs",
+   "evidence_venue": "3S Artspace",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000875"
-  },
-  {
-   "date": "2015-07-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "3S Artspace",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000875"
   }
  ]

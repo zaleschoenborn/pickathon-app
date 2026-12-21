@@ -2,7 +2,7 @@
  "art_id": "ART-000476",
  "name": "Giant Sand",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 22,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -43,7 +43,16 @@
    "dup_of": "",
    "copy_date": "1985",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Valley of Rain"
+   ],
+   "line": "Valley of Rain, their first album",
+   "ital": [
+    "Valley of Rain"
+   ],
+   "show": true
   },
   {
    "date": "1986-04",
@@ -58,7 +67,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Ballad of a Thin Line Man",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1992-04",
@@ -73,7 +87,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Center of the Universe",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000-03",
@@ -88,7 +107,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Chore of Enchantment on Thrill Jockey",
+   "ital": [
+    "Released Chore of Enchantment"
+   ],
+   "show": false
   },
   {
    "date": "2002-03",
@@ -103,7 +129,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Cover Magazine on Thrill Jockey",
+   "ital": [
+    "Released Cover Magazine"
+   ],
+   "show": false
   },
   {
    "date": "2004-09",
@@ -118,7 +151,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Is All Over the Map on Thrill Jockey",
+   "ital": [
+    "Released Is All Over the Map"
+   ],
+   "show": false
   },
   {
    "date": "2008-09",
@@ -133,7 +173,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released proVISIONS on Yep Roc",
+   "ital": [
+    "Released proVISIONS"
+   ],
+   "show": false
   },
   {
    "date": "2010-11",
@@ -148,7 +195,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Blurry Blue Mountain on Fire",
+   "ital": [
+    "Released Blurry Blue Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2012-06",
@@ -163,7 +217,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Tucson on Fire",
+   "ital": [
+    "Released Tucson"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -194,7 +255,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Heartbreak Pass summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-05",
@@ -210,7 +276,16 @@
    "dup_of": "",
    "copy_date": "May 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Heartbreak Pass comes"
+   ],
+   "line": "Heartbreak Pass comes out on New West",
+   "ital": [
+    "Heartbreak Pass comes"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -225,7 +300,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -241,7 +321,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Returns to Valley of Rain",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -249,198 +334,31 @@
    "date": "1986-02-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Continental Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Continental Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000476"
+   "kind": "room_step",
+   "art_id": "ART-000476",
+   "baseline": true
   },
   {
    "date": "1986-04-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Melkweg",
+   "label": "Now playing theaters",
+   "evidence_venue": "Melkweg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "1986-04-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000476"
   },
   {
    "date": "1986-11-02",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mean Fiddler",
+   "label": "Now playing halls",
+   "evidence_venue": "Mean Fiddler",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "1988-05-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Music Works",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "1989-05-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "1998-05-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mercury Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "1999-02-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Kulturbolaget",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2000-10-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cirque Royal / Koninklijk Circus",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2006-05-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Teatro Masini",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2007-04-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Magdalenazaal",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2008-09-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sokol Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2009-02-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Doornroosje",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2012-08-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2016-04-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Village Underground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2017-12-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Club Congress",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2019-11-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Roxy",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2022-04-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hotel Congress",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2023-03-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "MSA Annex",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2024-11-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "De Helling",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2025-09-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Voxhall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000476"
-  },
-  {
-   "date": "2026-10-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Crescent Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000476"
   }
  ]

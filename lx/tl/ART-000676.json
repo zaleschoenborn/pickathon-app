@@ -2,7 +2,7 @@
  "art_id": "ART-000676",
  "name": "Khruangbin",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,17 +15,17 @@
  "counts": {
   "beats": 16,
   "repeats": 2,
-  "rooms": 11,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 3
  },
  "story": {
-  "closed": "Khruangbin is a Houston trio: Laura Lee on bass, Mark Speer on guitar and Donald Johnson on drums. For their second album, Con Todo El Mundo, they recorded in a tin-roofed, dirt-floored barn on the Speer family's land in Burton, Texas, a town of about 300 people.",
-  "p2": "The album came out in 2018 on Dead Oceans and made 18 year-end lists, and the Houston Chronicle said it took them from an exotic curiosity to a major festival draw. Laura Lee has said the title comes from a question her grandfather asked in Brownsville. In 2019 they came to the farm and played both Friday and Saturday.",
-  "p3": "Mordechai in 2020 made 16 lists, alongside the Texas Sun EP with Leon Bridges. A La Sala, their fourth album, came out in 2024 and made four lists. In 2025 they were nominated for the Grammy for Best New Artist.",
-  "caption_2026": "Headlining the farm in 2019.",
+  "closed": "The barn had a tin roof and a dirt floor, and it sat on the Speer family's land in Burton, Texas, a town of about 300 people. That is where Laura Lee on bass, Mark Speer on guitar and Donald \"DJ\" Johnson on drums made Con Todo El Mundo in 2018.",
+  "p2": "Con Todo El Mundo turned a curiosity into a festival draw. Its songs turned up on Barry and The Blacklist, and in 2019 they headlined Pickathon on both Friday and Saturday. Their Texas Sun EP with Leon Bridges, who had played the farm in 2015, landed on Barack Obama's 2020 summer playlist.",
+  "p3": "A La Sala arrived in April 2024, fourteen years into their career, and it made year-end lists at MOJO, PopMatters, Under the Radar and WXPN. That November the Recording Academy nominated them for Best New Artist, and they played the telecast. Early in 2025 they went home to the Central Texas barn where they have made almost all their music and recut their debut. It came out that November as The Universe Smiles Upon You ii.",
+  "caption_2026": "A Texas barn session",
   "subject": "Khruangbin",
-  "title": "A tin-roofed barn in Texas to a Grammy nomination.",
+  "title": "Con Todo El Mundo",
   "file": "shelf_story_live.csv"
  },
  "beats": [
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Universe Smiles Upon You on Night Time Stories",
+   "ital": [
+    "Released The Universe Smiles Upon You"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -57,7 +64,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -72,7 +84,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -88,7 +105,12 @@
    "dup_of": "RET:01894",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Con Todo El Mundo",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-01",
@@ -104,7 +126,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Record the second album in a barn in Burton",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -141,7 +168,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Friday morning session on the Slab",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -156,7 +188,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -171,7 +208,18 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Mordechai",
+    "No. 31",
+    "No. 7"
+   ],
+   "line": "Mordechai reached No. 31 US and No. 7 UK",
+   "ital": [
+    "Mordechai"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -186,7 +234,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Mordechai made year-end lists at Double J, Drift and Far Out Magazine",
+   "ital": [
+    "Mordechai made year-end lists at Double J"
+   ],
+   "show": true
   },
   {
    "date": "2020-06",
@@ -201,7 +256,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Mordechai"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -216,7 +278,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -231,7 +298,18 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "A La Sala No. 38 US",
+    "No. 38",
+    "No. 2"
+   ],
+   "line": "A La Sala No. 38 US, No. 2 Germany, No. 18 UK",
+   "ital": [
+    "A La Sala No. 38 US"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -246,7 +324,14 @@
    "from": "career_points",
    "dup_of": "RET:01898",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "A LA SALA made year-end lists at MOJO, PopMatters and Under the Radar",
+   "ital": [
+    "A LA SALA made year-end lists at MOJO"
+   ],
+   "show": false
   },
   {
    "date": "2024-04",
@@ -261,7 +346,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A La Sala, fourth album, due April 5 on Dead Oceans.",
+   "ital": [
+    "A La Sala"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -276,7 +368,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best New Artist, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -291,7 +388,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Universe Smiles Upon You ii on Dead Oceans, Night Time Stories",
+   "ital": [
+    "Released The Universe Smiles Upon You ii"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -299,99 +403,51 @@
    "date": "2011-07-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fitzgerald's",
+   "label": "Now playing halls",
+   "evidence_venue": "Fitzgerald's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000676"
-  },
-  {
-   "date": "2011-07-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fitzgerald's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000676"
+   "kind": "room_step",
+   "art_id": "ART-000676",
+   "baseline": true
   },
   {
    "date": "2016-05-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Roundhouse",
+   "label": "Now playing theaters",
+   "evidence_venue": "Roundhouse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000676"
-  },
-  {
-   "date": "2016-05-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Guildhall Southampton",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000676"
   },
   {
    "date": "2016-06-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Trades Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Trades Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000676"
-  },
-  {
-   "date": "2017-04-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lincoln Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000676"
-  },
-  {
-   "date": "2018-10-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Radio City Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000676"
   },
   {
    "date": "2021-09-20",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000676"
-  },
-  {
-   "date": "2021-09-20",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000676"
   },
   {
    "date": "2022-10-28",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Pepsi Center WTC",
+   "label": "Now playing arenas",
+   "evidence_venue": "Pepsi Center WTC",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000676"
-  },
-  {
-   "date": "2025-08-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cemil Topuzlu Open-Air Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000676"
   }
  ]

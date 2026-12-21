@@ -2,7 +2,7 @@
  "art_id": "ART-000979",
  "name": "Rachel Baiman",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Rachel Baiman is an Americana songwriter and multi-instrumentalist whose album Shame, produced by Andrew Marlin, came out June 2, 2017 on Free Dirt Records. NPR's Songs We Love featured the title song.",
+  "closed": "Rachel Baiman's album Shame, produced by Andrew Marlin, came out in June 2017 on Free Dirt Records, and NPR's Songs We Love featured the title song. She is an Americana songwriter and multi-instrumentalist.",
   "p2": "In 2018 she won the IBMA's Instrumental Recorded Performance of the Year for Squirrel Hunters. In 2022 she played the Grove on Friday and the Windmill on Saturday.",
-  "p3": "Common Nation of Sorrow, the first album she produced entirely herself, came out March 31, 2023 on Signature Sounds.",
+  "p3": "Common Nation of Sorrow, the first album she produced entirely herself, came out in March 2023 on Signature Sounds. In August 2025 she released Kissing Otherppl on Peacedale Records, a collaboration with the North Carolina duo Viv & Riley.",
   "caption_2026": "Americana songwriter",
   "subject": "Rachel Baiman",
   "title": "Common Nation of Sorrow, 2023",
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "Jun 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Shame, produced by Andrew Marlin, on Free Dirt",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -59,7 +64,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "An IBMA award for instrumental recording",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -102,7 +112,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Noon at the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -118,7 +133,12 @@
    "dup_of": "",
    "copy_date": "Mar 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Common Nation of Sorrow, self-produced",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -126,63 +146,31 @@
    "date": "2014-05-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "FitzGerald's",
+   "label": "Now playing clubs",
+   "evidence_venue": "FitzGerald's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000979"
-  },
-  {
-   "date": "2014-05-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "FitzGerald's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000979"
+   "kind": "room_step",
+   "art_id": "ART-000979",
+   "baseline": true
   },
   {
    "date": "2019-01-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Glasgow Royal Concert Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Glasgow Royal Concert Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000979"
   },
   {
    "date": "2021-10-29",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000979"
-  },
-  {
-   "date": "2023-09-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Amos Southend",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000979"
-  },
-  {
-   "date": "2025-10-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Pinhook",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000979"
-  },
-  {
-   "date": "2026-07-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "SLO Brew Rock",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000979"
   }
  ]

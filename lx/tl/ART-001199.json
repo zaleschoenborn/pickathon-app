@@ -2,7 +2,7 @@
  "art_id": "ART-001199",
  "name": "The Marías",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 15,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 3
  },
@@ -40,7 +40,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "First EP Superclean, Vol. I, released November 3 2017.",
+   "ital": [
+    "First EP Superclean"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -56,7 +63,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Superclean, Vol. II",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-05",
@@ -71,7 +83,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -87,7 +104,12 @@
    "dup_of": "",
    "copy_date": "Jun 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "CINEMA, their first full-length, on Atlantic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -102,7 +124,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "CINEMA made year-end lists at KCRW and RIFF",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -117,7 +144,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-05",
@@ -132,7 +164,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Un Verano Sin Ti on Rimas",
+   "ital": [
+    "Released Un Verano Sin Ti"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -147,7 +186,17 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No One Noticed",
+    "No. 22"
+   ],
+   "line": "No One Noticed reached No. 22 Hot 100, 6x Platinum",
+   "ital": [
+    "No One Noticed"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -162,7 +211,17 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Submarine debuted at No. 17 US and is",
+    "No. 17"
+   ],
+   "line": "Submarine debuted at No. 17 US and is RIAA Platinum",
+   "ital": [
+    "Submarine debuted at No. 17 US and is"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -177,7 +236,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -193,7 +257,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Submarine, their next album, comes out",
+   "ital": [
+    "Submarine"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -208,7 +279,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Submarine made year-end lists at Business Insider, Coup De Main and EARMILK",
+   "ital": [
+    "Submarine made year-end lists at Business Insider"
+   ],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -223,7 +301,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-01",
@@ -238,7 +321,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-02",
@@ -253,7 +341,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -261,90 +354,51 @@
    "date": "2017-08-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Echo",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Echo",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001199"
+   "kind": "room_step",
+   "art_id": "ART-001199",
+   "baseline": true
   },
   {
    "date": "2017-10-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Theatre at Ace Hotel",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Theatre at Ace Hotel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001199"
-  },
-  {
-   "date": "2017-12-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Echo",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001199"
   },
   {
    "date": "2018-08-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Glass House Concert Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Glass House Concert Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001199"
-  },
-  {
-   "date": "2018-10-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sala Puebla",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001199"
-  },
-  {
-   "date": "2021-10-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Black Sheep",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001199"
-  },
-  {
-   "date": "2022-10-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Waller Creek Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001199"
   },
   {
    "date": "2025-07-20",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001199"
   },
   {
    "date": "2025-07-23",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Moda Center, Rose Quarter",
+   "label": "Now playing arenas",
+   "evidence_venue": "Moda Center, Rose Quarter",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001199"
-  },
-  {
-   "date": "2025-07-30",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001199"
   }
  ]

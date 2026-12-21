@@ -2,7 +2,7 @@
  "art_id": "ART-001220",
  "name": "The South Hill Experiment",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "MOONSHOTS made year-end lists at KCRW",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-05",
@@ -48,7 +53,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "MOONSHOTS, their first album, comes out",
+   "ital": [
+    "MOONSHOTS"
+   ],
+   "show": true
   },
   {
    "date": "2023-12",
@@ -64,7 +76,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "SUNSTRIKES follows in the same year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-12",
@@ -79,7 +96,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The South Hill Experiment"
+   ],
+   "line": "",
+   "ital": [
+    "The South Hill Experiment"
+   ],
+   "show": false
   },
   {
    "date": "2025-03",
@@ -95,7 +121,16 @@
    "dup_of": "",
    "copy_date": "Mar 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "EARTHBREAKS"
+   ],
+   "line": "EARTHBREAKS, their third album",
+   "ital": [
+    "EARTHBREAKS"
+   ],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -111,7 +146,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A critic floored by the farm set",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -119,19 +159,12 @@
    "date": "2023-08-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Club Dada",
+   "label": "Now playing clubs",
+   "evidence_venue": "Club Dada",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001220"
-  },
-  {
-   "date": "2023-12-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "El Cid",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001220"
+   "kind": "room_step",
+   "art_id": "ART-001220",
+   "baseline": true
   }
  ]
 }

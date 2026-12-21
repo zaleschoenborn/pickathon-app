@@ -2,7 +2,7 @@
  "art_id": "ART-000982",
  "name": "Raina Rose",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Her first solo album"
+   ],
+   "line": "Her first solo album, made in Portland",
+   "ital": [
+    "Her first solo album"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -60,7 +69,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The year she moved to Austin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -75,7 +89,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -90,7 +109,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released End of Endless False Starts",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -106,7 +130,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "When May Came comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -122,7 +151,12 @@
    "dup_of": "",
    "copy_date": "Jan 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Vesta comes out on Folk Potions",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -138,7 +172,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Afterglow, a community-funded return, comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -146,90 +185,31 @@
    "date": "2008-04-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Tractor Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Tractor Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000982"
-  },
-  {
-   "date": "2008-04-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000982"
+   "kind": "room_step",
+   "art_id": "ART-000982",
+   "baseline": true
   },
   {
    "date": "2010-02-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000982"
-  },
-  {
-   "date": "2010-02-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000982"
   },
   {
    "date": "2010-08-29",
    "tier": 1,
    "word": "Halls",
-   "venue": "George's Majestic Lounge",
+   "label": "Now playing halls",
+   "evidence_venue": "George's Majestic Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000982"
-  },
-  {
-   "date": "2011-07-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Doug Fir Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000982"
-  },
-  {
-   "date": "2016-04-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000982"
-  },
-  {
-   "date": "2017-05-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000982"
-  },
-  {
-   "date": "2018-12-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Radio Coffee and Beer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000982"
-  },
-  {
-   "date": "2019-06-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Cactus Café, University of Texas",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000982"
   }
  ]

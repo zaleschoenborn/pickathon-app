@@ -2,7 +2,7 @@
  "art_id": "ART-001138",
  "name": "Taj Mahal",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 46,
   "repeats": 0,
-  "rooms": 34,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -34,7 +34,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Taj Mahal on Columbia",
+   "ital": [
+    "Released Taj Mahal"
+   ],
+   "show": false
   },
   {
    "date": "1968",
@@ -50,7 +57,12 @@
    "dup_of": "",
    "copy_date": "1968",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Taj Mahal plays the Newport Folk Festival",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1969-07",
@@ -65,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Giant Step / De Ole Folks at Home on Columbia",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1971",
@@ -80,7 +97,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Happy Just to Be Like I Am on Columbia",
+   "ital": [
+    "Released Happy Just to Be Like I Am"
+   ],
+   "show": false
   },
   {
    "date": "1972",
@@ -95,7 +119,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Recycling the Blues & Other Related Stuff on Columbia",
+   "ital": [
+    "Released Recycling the Blues & Other Related Stuff"
+   ],
+   "show": false
   },
   {
    "date": "1973",
@@ -110,7 +141,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Oooh So Good 'n Blues on Columbia",
+   "ital": [
+    "Released Oooh So Good 'n Blues"
+   ],
+   "show": false
   },
   {
    "date": "1974",
@@ -125,7 +163,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Mo' Roots on Columbia",
+   "ital": [
+    "Released Mo' Roots"
+   ],
+   "show": false
   },
   {
    "date": "1975",
@@ -140,7 +185,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Music Keeps Me Together on CBS",
+   "ital": [
+    "Released Music Keeps Me Together"
+   ],
+   "show": false
   },
   {
    "date": "1976",
@@ -155,7 +207,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Satisfied 'n Tickled Too on Columbia",
+   "ital": [
+    "Released Satisfied 'n Tickled Too"
+   ],
+   "show": false
   },
   {
    "date": "1977",
@@ -170,7 +229,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Music Fuh Ya' (Musica para tu) on Warner Bros.",
+   "ital": [
+    "Released Music Fuh Ya' (Musica para tu)"
+   ],
+   "show": false
   },
   {
    "date": "1978",
@@ -185,7 +251,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Evolution (The Most Recent) on Warner Bros.",
+   "ital": [
+    "Released Evolution (The Most Recent)"
+   ],
+   "show": false
   },
   {
    "date": "1979",
@@ -200,7 +273,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1988",
@@ -215,7 +293,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Shake Sugaree: Taj Mahal Sings and Plays for Children",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1991",
@@ -230,7 +313,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Like Never Before on Private",
+   "ital": [
+    "Released Like Never Before"
+   ],
+   "show": false
   },
   {
    "date": "1991-03",
@@ -245,7 +335,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Mule Bone",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1992",
@@ -260,7 +355,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Children's Music Album and Best Traditional Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1993-09",
@@ -275,7 +375,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Dancing the Blues on Private",
+   "ital": [
+    "Released Dancing the Blues"
+   ],
+   "show": false
   },
   {
    "date": "1994",
@@ -290,7 +397,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1995-06",
@@ -305,7 +417,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Mumtaz Mahal on Water Lily Acoustics",
+   "ital": [
+    "Released Mumtaz Mahal"
+   ],
+   "show": false
   },
   {
    "date": "1996",
@@ -320,7 +439,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Phantom Blues",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1997",
@@ -335,7 +459,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Shakin' a Tailfeather",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1997",
@@ -350,7 +479,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1997",
@@ -365,7 +499,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Contemporary Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1997-06",
@@ -380,7 +519,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Señor Blues on Private",
+   "ital": [
+    "Released Señor Blues"
+   ],
+   "show": false
   },
   {
    "date": "1998",
@@ -395,7 +541,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Best Contemporary Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1998",
@@ -410,7 +561,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Musical Album for Children, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1998-04",
@@ -425,7 +581,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Sacred Island",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003",
@@ -440,7 +601,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -455,7 +621,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Country Collaboration with Vocals, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-09",
@@ -470,7 +641,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Maestro on Heads Up",
+   "ital": [
+    "Released Maestro"
+   ],
+   "show": false
   },
   {
    "date": "2009-05",
@@ -485,7 +663,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Taj Mahal was inducted into the Blues Hall of Fame in 2009.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-08",
@@ -500,7 +683,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-05",
@@ -515,7 +703,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -530,7 +723,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Honors Lifetime Achievement Award for Performance, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -545,7 +743,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Americana Lifetime Achievement Award for Performance, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -560,7 +763,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best American Roots Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-04",
@@ -575,7 +783,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-05",
@@ -590,7 +803,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released TajMo on Concord",
+   "ital": [
+    "Released TajMo"
+   ],
+   "show": false
   },
   {
    "date": "2022-04",
@@ -605,7 +825,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Get on Board on Nonesuch",
+   "ital": [
+    "Released Get"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -620,7 +847,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Best Traditional Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -651,7 +883,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Saturday night in the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -667,7 +904,12 @@
    "dup_of": "",
    "copy_date": "Feb 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy Lifetime Achievement Award",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -683,7 +925,16 @@
    "dup_of": "",
    "copy_date": "May 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Room on the Porch"
+   ],
+   "line": "Room on the Porch, with Keb' Mo'",
+   "ital": [
+    "Room on the Porch"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -698,7 +949,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Readers' Poll Producer of the Year – Historical / Reissue, Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -714,7 +970,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nominee with Keb' Mo'",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -729,7 +990,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Time"
+   ],
+   "line": "",
+   "ital": [
+    "Time"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -737,306 +1007,41 @@
    "date": "1968-05-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Shrine Exposition Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Shrine Exposition Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001138"
+   "kind": "room_step",
+   "art_id": "ART-001138",
+   "baseline": true
   },
   {
    "date": "1968-07-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Whisky a Go Go",
+   "label": "Now playing clubs",
+   "evidence_venue": "Whisky a Go Go",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1968-10-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Shrine Exposition Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1970-02-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ludlow Garage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001138"
   },
   {
    "date": "1972-11-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "Guthrie Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Guthrie Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1972-11-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Guthrie Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1973-01-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Memorial Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1974-09-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Troubadour",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1975-10-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Beacon Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1980-01-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Guthrie Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001138"
   },
   {
    "date": "1982-06-06",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Rose Bowl",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Rose Bowl",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1987-01-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palace Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1989-11-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boulder Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1991-09-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1992-02-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boulder Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1993-11-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Warner Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1994-09-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mystic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1995-06-10",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Hollywood Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1996-04-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Fillmore Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1997-09-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1998-06-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Glasgow Royal Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1999-08-08",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Santa Barbara Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2000-08-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2007-11-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "UAB's Alys Stephens Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2008-05-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Jack Singer Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2012-05-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Greenfield Lake Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2013-11-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mainstage Theatre, University of Buffalo Center For The Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2015-07-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Roseland Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2016-07-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "L'Olympia",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2017-09-09",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Fraze Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2018-08-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Taft Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2019-06-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hoyt Sherman Place",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2021-10-02",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Hollywood Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2022-09-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mass MoCA",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001138"
   }
  ]

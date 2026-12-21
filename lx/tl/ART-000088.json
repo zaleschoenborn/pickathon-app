@@ -2,7 +2,7 @@
  "art_id": "ART-000088",
  "name": "Big Thief",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 24,
   "repeats": 1,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -58,7 +63,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Masterpiece, their first album on Saddle Creek",
+   "ital": [
+    "Masterpiece"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -73,7 +85,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Masterpiece made year-end lists at For The Win, NPR Music and Newsweek",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -110,7 +127,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The summer of Capacity",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -125,7 +147,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Capacity made year-end lists at BBC Radio 6 Music, BLARE and BrooklynVegan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -140,7 +167,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-03",
@@ -155,7 +187,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -171,7 +208,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Capacity, on Saddle Creek",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -186,7 +228,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -202,7 +249,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "U.F.O.F., a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -217,7 +269,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "U.F.O.F. made year-end lists at BrooklynVegan, Chorus.fm and Consequence of Sound",
+   "ital": [
+    "U.F.O.F. made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -232,7 +291,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Two Hands made year-end lists at BrooklynVegan, Chorus.fm and Exclaim!",
+   "ital": [
+    "Two Hands made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -247,7 +313,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -262,7 +333,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Alternative Music Album and Best Contemporary Instrumental Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -277,7 +353,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Rock Song and Song of the Year, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -292,7 +373,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-03",
@@ -307,7 +393,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -322,7 +413,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nominations (Best Alternative Music Album for Dragon New Warm Mountain, 2023)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-10",
@@ -337,7 +433,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Dance of Love on 4AD",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -352,7 +453,12 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Double Infinity made year-end lists at Beats Per Minute, BrooklynVegan and Clash",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -367,7 +473,18 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Double Infinity (Sept 2025",
+    "No.19",
+    "No.18"
+   ],
+   "line": "Double Infinity (Sept 2025, 4AD) charted No.19 AU, No.18 NL",
+   "ital": [
+    "Double Infinity (Sept 2025"
+   ],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -383,7 +500,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Double Infinity comes out that September",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -398,7 +520,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Capacity made year-end lists at Consequence",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -413,7 +540,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Debuted Horsepower triple album at the Ryman Auditorium Aug 22, 2026",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -421,81 +553,41 @@
    "date": "2015-02-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Met",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Met",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000088"
+   "kind": "room_step",
+   "art_id": "ART-000088",
+   "baseline": true
   },
   {
    "date": "2015-03-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000088"
-  },
-  {
-   "date": "2015-06-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Radio Coffee & Beer",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000088"
   },
   {
    "date": "2016-06-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Lena Horne Bandshell",
+   "label": "Now playing theaters",
+   "evidence_venue": "Lena Horne Bandshell",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000088"
-  },
-  {
-   "date": "2017-05-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Royal Oak Music Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000088"
   },
   {
    "date": "2023-07-31",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000088"
-  },
-  {
-   "date": "2023-08-08",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000088"
-  },
-  {
-   "date": "2024-08-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "OLT Rivierenhof",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000088"
-  },
-  {
-   "date": "2025-10-25",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Forest Hills Stadium",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000088"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001019",
  "name": "Rose City Band",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A nearly anonymous first record",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-05",
@@ -50,7 +55,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Rose City Band on Jean Sandwich",
+   "ital": [
+    "Released Rose City Band"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -65,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Summerlong made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -80,7 +97,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Earth Trip made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -95,7 +117,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Garden Party made year-end lists at Norman Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-10",
@@ -110,7 +137,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -147,7 +179,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Home from a spring in Europe",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-01",
@@ -163,7 +200,16 @@
    "dup_of": "",
    "copy_date": "Jan 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Sol y Sombra"
+   ],
+   "line": "Sol y Sombra, on Thrill Jockey",
+   "ital": [
+    "Sol y Sombra"
+   ],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -178,7 +224,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Fall tour, Connecticut to Boulder.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -194,7 +245,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "High Sierra Music Festival",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -202,72 +258,31 @@
    "date": "2021-10-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Tractor Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Tractor Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001019"
-  },
-  {
-   "date": "2021-10-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001019"
+   "kind": "room_step",
+   "art_id": "ART-001019",
+   "baseline": true
   },
   {
    "date": "2023-06-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "Scala",
+   "label": "Now playing halls",
+   "evidence_venue": "Scala",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001019"
-  },
-  {
-   "date": "2023-06-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scala",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001019"
   },
   {
    "date": "2023-11-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Depart",
+   "label": "Now playing theaters",
+   "evidence_venue": "Depart",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001019"
-  },
-  {
-   "date": "2024-06-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Eulogy",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001019"
-  },
-  {
-   "date": "2025-09-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fox Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001019"
-  },
-  {
-   "date": "2026-09-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001019"
   }
  ]

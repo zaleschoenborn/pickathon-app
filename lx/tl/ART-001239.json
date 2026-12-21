@@ -2,7 +2,7 @@
  "art_id": "ART-001239",
  "name": "The Womack Sisters",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -33,7 +33,14 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Legacy, a first EP",
+   "ital": [
+    "Legacy"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -48,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Hollywood Bowl show with Al Green on release day",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -64,7 +76,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their debut album comes out on Daptone",
+   "ital": [
+    "Their debut album comes"
+   ],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -80,7 +99,12 @@
    "dup_of": "",
    "copy_date": "Nov 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nominee, Best New Artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -95,7 +119,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best New Artist at the 2027 Grammys; nominations announced November 16, 2026.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027",
@@ -110,7 +139,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best New Artist and Best Traditional R&B Performance, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,45 +152,31 @@
    "date": "2026-05-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Jazz Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Jazz Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001239"
+   "kind": "room_step",
+   "art_id": "ART-001239",
+   "baseline": true
   },
   {
    "date": "2026-12-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "Music Box",
+   "label": "Now playing halls",
+   "evidence_venue": "Music Box",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001239"
-  },
-  {
-   "date": "2026-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Box",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001239"
   },
   {
    "date": "2027-01-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "First Avenue",
+   "label": "Now playing theaters",
+   "evidence_venue": "First Avenue",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001239"
-  },
-  {
-   "date": "2027-01-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001239"
   }
  ]

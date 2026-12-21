@@ -2,7 +2,7 @@
  "art_id": "ART-001320",
  "name": "Mandolin Orange",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014,
   2015,
@@ -18,7 +18,7 @@
  "counts": {
   "beats": 28,
   "repeats": 0,
-  "rooms": 20,
+  "rooms": 9,
   "first_reach": 9,
   "with_copy_text": 8
  },
@@ -37,7 +37,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -52,7 +57,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "North Carolina duo Andrew Marlin and Emily Frantz"
+   ],
+   "line": "",
+   "ital": [
+    "North Carolina duo Andrew Marlin and Emily Frantz"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -67,7 +81,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Formed in 2009 in Chapel Hill"
+   ],
+   "line": "",
+   "ital": [
+    "Formed in 2009 in Chapel Hill"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -83,7 +106,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their first album, devoted traditionalists",
+   "ital": [
+    "Their first album"
+   ],
+   "show": true
   },
   {
    "date": "2013-08",
@@ -98,7 +128,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [
+    "This Side of Jordan came out Aug 19"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -141,7 +178,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -156,7 +198,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -171,7 +218,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -208,7 +260,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -223,7 +280,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -238,7 +300,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Such Jubilee"
+   ],
+   "line": "",
+   "ital": [
+    "Such Jubilee"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -253,7 +324,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Blindfaller"
+   ],
+   "line": "Blindfaller, their fifth album, came out in 2016 on Yep Roc after Such Jubilee.",
+   "ital": [
+    "Blindfaller"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -268,7 +348,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Blindfaller made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -311,7 +396,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -342,7 +432,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their fourth visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -357,7 +452,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -372,7 +472,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -388,7 +493,16 @@
    "dup_of": "",
    "copy_date": "Feb 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 2"
+   ],
+   "line": "Tides of a Teardrop reaches No. 2 on Folk",
+   "ital": [
+    "Tides of a Teardrop"
+   ],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -403,7 +517,18 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Tides of a Teardrop came out Feb 1",
+    "No. 164",
+    "No. 2"
+   ],
+   "line": "",
+   "ital": [
+    "Tides of a Teardrop came out Feb 1"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -418,7 +543,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Watchhouse made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -433,7 +563,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-08",
@@ -449,7 +584,12 @@
    "dup_of": "",
    "copy_date": "Aug 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Watchhouse, under their new name",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -464,7 +604,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-08",
@@ -479,7 +624,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Watchhouse (Duo)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-01",
@@ -494,7 +644,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Austin City Limits Live at the Moody Theater (Jan 12 2024)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-02",
@@ -509,7 +664,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Andrew Marlin Grammy nomination (Best Bluegrass Album, Mighty Poplar, Feb 2024 ceremony)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -525,7 +685,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Rituals, their eighth album, comes out",
+   "ital": [
+    "Rituals"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -540,7 +707,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Rituals made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -548,180 +720,91 @@
    "date": "2011-09-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2011-09-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001320"
+   "kind": "room_step",
+   "art_id": "ART-001320",
+   "baseline": true
   },
   {
    "date": "2012-11-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Do317 Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Do317 Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2012-11-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Do317 Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001320"
   },
   {
    "date": "2013-09-22",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Mass MoCA",
+   "label": "Now playing theaters",
+   "evidence_venue": "Mass MoCA",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001320"
   },
   {
    "date": "2014-07-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Ardmore Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Ardmore Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2014-07-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ardmore Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2015-05-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001320"
   },
   {
    "date": "2015-05-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Schubas Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Schubas Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2015-05-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Schubas Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001320"
   },
   {
    "date": "2017-05-21",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001320"
   },
   {
    "date": "2017-07-22",
    "tier": 2,
    "word": "Theaters",
-   "venue": "North Carolina Museum of Art",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2017-07-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "North Carolina Museum of Art",
+   "label": "Now playing theaters",
+   "evidence_venue": "North Carolina Museum of Art",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2017-11-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ogden Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2018-04-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Greenfield Lake Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2018-08-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Chautauqua Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2019-04-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grand Ole Opry House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2019-08-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Red Butte Garden",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001320"
   },
   {
    "date": "2019-09-21",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Koka Booth Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Koka Booth Amphitheatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001320"
   },
   {
    "date": "2024-07-19",
    "tier": 4,
    "word": "Arenas",
-   "venue": "The Gallivan Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "The Gallivan Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001320"
   }
  ]

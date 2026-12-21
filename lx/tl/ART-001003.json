@@ -2,7 +2,7 @@
  "art_id": "ART-001003",
  "name": "Riddy Arman",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -34,7 +34,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Riddy Arman on La Honda Records",
+   "ital": [
+    "Released Riddy Arman"
+   ],
+   "show": false
   },
   {
    "date": "2021-09",
@@ -50,7 +57,16 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Her debut"
+   ],
+   "line": "Her debut, on La Honda",
+   "ital": [
+    "Her debut"
+   ],
+   "show": true
   },
   {
    "date": "2022-07",
@@ -65,7 +81,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "GRAMMY.com feature Jul 19 2022 called it a 'powerful debut album'",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -108,7 +129,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Ranch songs on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-10",
@@ -124,7 +150,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "On tour with Nick Shoulders that October",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -140,7 +171,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for Neko Case in Bozeman",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -148,27 +184,21 @@
    "date": "2021-11-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "7th St Entry",
+   "label": "Now playing clubs",
+   "evidence_venue": "7th St Entry",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001003"
+   "kind": "room_step",
+   "art_id": "ART-001003",
+   "baseline": true
   },
   {
    "date": "2021-12-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001003"
-  },
-  {
-   "date": "2021-12-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hi-Dive",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001003"
   }
  ]

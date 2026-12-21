@@ -2,7 +2,7 @@
  "art_id": "ART-000186",
  "name": "Channing Wilson",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-02",
@@ -58,7 +65,12 @@
    "dup_of": "",
    "copy_date": "Feb 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Dead Man, cut at Dave Cobb's studio",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -95,7 +107,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Feet on the farm at last",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -111,7 +128,12 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Top three on CBS's The Road",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -126,7 +148,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "best stuff"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2027-01",
@@ -142,7 +171,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "I Ain't No Outlaw, with Dave Cobb",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -150,54 +184,31 @@
    "date": "2016-01-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Eddie's Attic",
+   "label": "Now playing clubs",
+   "evidence_venue": "Eddie's Attic",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000186"
-  },
-  {
-   "date": "2016-01-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Eddie's Attic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000186"
+   "kind": "room_step",
+   "art_id": "ART-000186",
+   "baseline": true
   },
   {
    "date": "2022-10-01",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Factory",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000186"
   },
   {
    "date": "2022-12-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "Rialto Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Rialto Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000186"
-  },
-  {
-   "date": "2022-12-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rialto Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000186"
-  },
-  {
-   "date": "2024-08-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Center For The Arts",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000186"
   }
  ]

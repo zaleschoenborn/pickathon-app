@@ -2,7 +2,7 @@
  "art_id": "ART-000956",
  "name": "Shiloh Mae",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -33,7 +33,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A concert at Clay Street Studios, Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -50,7 +55,12 @@
    "dup_of": "",
    "url": "https://www.shazam.com/event/07c1e8c1-2168-472e-b69c-a884077aef6a",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played a concert at Clay Street Studios in Portland.",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": []
