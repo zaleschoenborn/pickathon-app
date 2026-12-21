@@ -303,6 +303,20 @@
           st9.textContent = '.gl-nm .gl-nk:not(#pkz){font-size:13px!important;margin-bottom:8px!important}.gl-nm b:not(#pkz){font-size:22px!important;line-height:1.16!important}' +
             '.gl-nm b:nth-of-type(n+5):not(#pkz){font-size:19px!important}.gl-nm b:nth-of-type(n+9):not(#pkz){font-size:16px!important}';
           R.appendChild(st9); }
+        /* Zale 11:20: a name on the 2027 poster opens that band the way its lineup tile does: the player on the band, cued (the
+           2027 Lineup never plays on its own; play is on the photo) */
+        R.querySelectorAll('.ss-op .gl-nm').forEach(function (nm) {
+          if (nm._dsTap) return; nm._dsTap = 1; nm.removeAttribute('aria-hidden');
+          nm.style.setProperty('pointer-events', 'auto', 'important');
+          nm.addEventListener('click', function (e) {
+            var bb = e.target.closest && e.target.closest('b'); if (!bb) return;
+            var cn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }, k = cn(bb.textContent);
+            var t = [].filter.call(R.querySelectorAll('.ss-lu27 .ss-c[data-an], .ss-lu .ss-c[data-an]'), function (c) { return cn(c.getAttribute('data-an')) === k; })[0];
+            if (t) { e.preventDefault(); e.stopPropagation(); t.click(); }
+          });
+          [].forEach.call(nm.querySelectorAll('b'), function (bb) { bb.setAttribute('role', 'button'); bb.tabIndex = 0; bb.style.cursor = 'pointer'; bb.style.pointerEvents = 'auto';
+            bb.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bb.click(); } }); });
+        });
         R.querySelectorAll('.ss-op img.ss-ph').forEach(function (im) {
           if (!im.naturalWidth) return;
           /* Zale 08:49: the face sits left of the names, never under them: detected faces (OpenCV, Dec 21) place the photo so the
