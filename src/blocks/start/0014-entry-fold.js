@@ -251,6 +251,14 @@
       'html.pkgl-on #pkgl .pkgl-card p:not(#pkz){text-overflow:clip!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}';
     (document.head || document.documentElement).appendChild(st);
   })();
+  /* Dec 21 night: on a laptop the mouse wheel over the Farm frame scrolls the frame (the map underneath was taking the wheel) */
+  try {
+    window.addEventListener('wheel', function (e) {
+      var g = e.target && e.target.closest && e.target.closest('#pkgl'); if (!g || !document.documentElement.classList.contains('pkgl-on')) return;
+      var sc = g.querySelector('.pkgl-sc'); if (!sc || sc.scrollHeight <= sc.clientHeight) return;
+      e.stopImmediatePropagation(); e.preventDefault(); sc.scrollTop += e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+    }, { capture: true, passive: false });
+  } catch (x) {}
   setInterval(function () {   /* Zale 00:57: any pinned title too long for its room scrolls like Spotify */
     try {
       var roots = [document]; var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) roots.push(lh.shadowRoot);
