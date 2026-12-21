@@ -5577,4 +5577,45 @@ window.pkClimbRank = function (C, dd) {
     remind: remindSheet,
   };
   syncAll();
+  /* Dec 21 (Zale 01:32): when a player or full-screen panel opens over Home (html.pk-ovl, or the player's pk-dcblur), Home's preview
+     clips pause, so nothing (Geese's loop) keeps moving behind what he is watching; they pick up again when it closes */
+  (function () {
+    var held = [];
+    function sync() {
+      var de = document.documentElement,
+        on = de.classList.contains('pk-ovl') || de.classList.contains('pk-dcblur');
+      if (!document.getElementById('pkh2')) return;
+      function inPanel(v) {
+        /* the clip the visitor opened lives inside the full-screen panel itself: leave that one playing */
+        for (var e = v.parentElement; e && e !== document.body; e = e.parentElement) {
+          var c = getComputedStyle(e);
+          if (c.position === 'fixed' && parseInt(c.zIndex, 10) >= 100) return true;
+        }
+        return false;
+      }
+      if (on) {
+        document.querySelectorAll('video').forEach(function (v) {
+          if (!v.paused && !inPanel(v)) {
+            try {
+              v.pause();
+              held.push(v);
+            } catch (x) {}
+          }
+        });
+      } else if (held.length) {
+        held.forEach(function (v) {
+          try {
+            if (v.isConnected) {
+              var pr = v.play();
+              if (pr && pr.catch) pr.catch(function () {});
+            }
+          } catch (x) {}
+        });
+        held = [];
+      }
+    }
+    try {
+      new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    } catch (x) {}
+  })();
 })();

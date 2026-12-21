@@ -3258,7 +3258,8 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
 #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-page {
   display: flex;
   flex-direction: column;
-  height: 100svh;
+  /* Dec 21: the scroller's own height (set by 1080 hm8Fit), so the frame matches the room above the app's tab bar */
+  height: var(--h2tk-h, 100svh);
 }
 #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-grid,
 #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-main {
@@ -3275,6 +3276,10 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
 #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-bar {
   position: static;
   margin-top: auto;
+}
+/* Dec 21: on Home the bar sits in the frame (not pinned over it), so the Questions line needs no room for it and the photo takes the slack */
+#pkh2 .h2-s6-t8 #tk7.t7-hm .t8-body + .t8-askl {
+  padding-bottom: 12px;
 }
 }
 /* Dec 20 (Zale): the hero line breaks by sentence, so "You just haven't met them yet." always starts its own line */

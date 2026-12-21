@@ -4052,8 +4052,19 @@
     if (!sec || !he) return;
     if (window.innerWidth < 1024) {
       he.style.removeProperty('height');
-      sec.style.removeProperty('min-height');
-      sec.style.removeProperty('height');
+      /* Dec 21 (Zale 01:10, his PWA): on phones Come this August is exactly the scroller's height, not 100svh, so it locks flush
+         with the photo's top on screen and nothing scrolls past it, with or without the app's tab bar */
+      var sc = sec.closest('#pk-scroll-phone') || document.scrollingElement,
+        hv = sc && sc !== document.scrollingElement ? sc.clientHeight : window.innerHeight;
+      if (hv > 300) {
+        sec.style.setProperty('min-height', hv + 'px', 'important');
+        sec.style.setProperty('height', hv + 'px', 'important');
+        sec.style.setProperty('--h2tk-h', hv + 'px');
+      } else {
+        sec.style.removeProperty('min-height');
+        sec.style.removeProperty('height');
+        sec.style.removeProperty('--h2tk-h');
+      }
       return;
     }
     var hdr = document.querySelector('header'),
@@ -4088,7 +4099,10 @@
   function tkFrameSync() {
     var onPage = /^#\/tickets\/./.test(location.hash || '') && !!(root && root.isConnected && !root.classList.contains('t7-hm'));
     TKF.page = onPage ? 1 : 0;
+    var was = document.documentElement.classList.contains('pk-tkframe');
     document.documentElement.classList.toggle('pk-tkframe', !!(TKF.home || TKF.page));
+    /* the tab bar may hide with the frame, which changes the room; refit once it has */
+    if (was !== document.documentElement.classList.contains('pk-tkframe')) setTimeout(hm8FitSoon, 80);
   }
   function tkFrameWatch() {
     var R = root;
@@ -4107,6 +4121,21 @@
     );
     TKIO.observe(sec);
     sec._tkio = 1;
+    /* Dec 21 (Zale 01:10): on phones Come this August is the end of the page. Scrolling stops with its top flush at the top of the
+       screen, so nothing that sits below it (the cookie choice, the app's spacing) can push the photo up off the screen */
+    var sc = sec.closest('#pk-scroll-phone');
+    if (sc && !sc._tkcap) {
+      sc._tkcap = 1;
+      sc.addEventListener(
+        'scroll',
+        function () {
+          if (window.innerWidth >= 1024 || !sec.isConnected) return;
+          var cap = sc.scrollTop + sec.getBoundingClientRect().top - sc.getBoundingClientRect().top;
+          if (sc.scrollTop > cap + 1) sc.scrollTop = cap;
+        },
+        { passive: true }
+      );
+    }
   }
   window.addEventListener('hashchange', function (e) {
     setTimeout(tkFrameSync, 0);
