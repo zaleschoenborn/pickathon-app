@@ -2960,7 +2960,7 @@
         P + ' .pk-vo-pcv>.cap{position:absolute;left:28px;bottom:22px;z-index:2;font:600 15px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3;text-shadow:0 1px 8px rgba(0,0,0,.5)}',
         P + ' .pk-vo-pcv>.pk-vo-cvr{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2.5px solid #F2CF62;background:rgba(21,17,15,.35);color:#F2CF62;display:grid;place-items:center;z-index:2;cursor:pointer;padding:0}',
         P + ' .pk-vo-pcv>.pk-vo-cvr svg{width:28px;height:28px;margin-left:3px}',
-        'html.pk-dcblur body>*:not(.pk-vo):not(script):not(style):not(link){filter:blur(14px) brightness(.55) saturate(.85)!important;transition:filter .3s ease}',
+        'html.pk-dcblur body>*:not(.pk-vo):not(script):not(style):not(link){filter:blur(14px) brightness(.4) saturate(.8)!important;transition:filter .3s ease}',
         'html.pk-dcblur .pk-vo.pk-vo-dc::before{background:transparent!important}',
         'html.pk-dcblur .pk-vo.pk-vo-dc{background:transparent!important}',
         'html.pk-dcblur .pk-vo:not(.pk-vo-dc){background:rgba(12,10,11,.35)!important}',

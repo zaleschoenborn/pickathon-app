@@ -91,6 +91,21 @@
       document.head.appendChild(c);
     }
   }, 700);
+  /* Zale 01:32 (design_home-310): when a player opens over a page, everything playing behind it stops (preview loops on Home,
+     Lineup, the Farm and Watch, in the page or inside a page's shadow root) and starts again when the player closes or docks */
+  function bgVids() {
+    var out = [].slice.call(document.querySelectorAll('video'));
+    [].forEach.call(document.querySelectorAll('.lx-host,[data-shadow]'), function (h) { if (h.shadowRoot) out = out.concat([].slice.call(h.shadowRoot.querySelectorAll('video'))); });
+    return out.filter(function (v) { return !(v.closest && v.closest('.pk-vo')); });
+  }
+  function bgSync() {
+    var vo = document.querySelector('.pk-vo:not(.pk-vo-dock):not([hidden])'), open = !!(vo && vo.getClientRects().length && getComputedStyle(vo).visibility !== 'hidden');
+    bgVids().forEach(function (v) {
+      if (open) { if (!v.paused) { v._dsBg = 1; try { v.pause(); } catch (x) {} } }
+      else if (v._dsBg) { v._dsBg = 0; try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {} }
+    });
+  }
+  setInterval(bgSync, 500);
   if (!isApp()) return;
   var SV = {
     s: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
