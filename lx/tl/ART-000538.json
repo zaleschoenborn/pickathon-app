@@ -2,7 +2,7 @@
  "art_id": "ART-000538",
  "name": "Huun-Huur-Tu",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Begins as Kunggurtug, in Tuva",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1992",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1993-11",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released 60 Horses in My Herd",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1994-11",
@@ -96,7 +105,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Orphan's Lament on Shanachie",
+   "ital": [
+    "Released The Orphan's Lament"
+   ],
+   "show": false
   },
   {
    "date": "1999",
@@ -115,7 +129,12 @@
    "glyph": "record",
    "bold": [
     "Their fourth album"
-   ]
+   ],
+   "line": "Their fourth album, Where Young Grass Grows, came out in early 1999.",
+   "ital": [
+    "Their fourth album"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -132,7 +151,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ancestors Call on World Village",
+   "ital": [
+    "Released Ancestors Call"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -171,7 +195,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Throat singing on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-11",
@@ -188,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-04",
@@ -205,7 +235,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dreamers In The Field on Dark Horse Records",
+   "ital": [
+    "Released Dreamers In The Field"
+   ],
+   "show": false
   },
   {
    "date": "2024-04",
@@ -223,7 +258,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "An album with Carmen Rizzo and Dhani Harrison",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -241,7 +279,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring Europe, still under the same name",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -253,7 +294,8 @@
    "evidence_venue": "Symphony Space",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000538"
+   "art_id": "ART-000538",
+   "baseline": true
   },
   {
    "date": "2017-01-13",

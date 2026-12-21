@@ -2,7 +2,7 @@
  "art_id": "ART-000015",
  "name": "Acid King",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Lori S. starts Acid King in San Francisco",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1995-08",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Zoroaster on Sympathy for the Record Industry",
+   "ital": [
+    "Released Zoroaster"
+   ],
+   "show": false
   },
   {
    "date": "1999-01",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Busse Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -97,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-04",
@@ -116,7 +130,12 @@
    "glyph": "record",
    "bold": [
     "Released Middle of Nowhere"
-   ]
+   ],
+   "line": "Released Middle of Nowhere, Center of Everywhere on Svart",
+   "ital": [
+    "Released Middle of Nowhere"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -134,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Beyond Vision brings in keyboards and synths",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -173,7 +195,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Busse Woods, played whole",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -185,7 +210,8 @@
    "evidence_venue": "Great American Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000015"
+   "art_id": "ART-000015",
+   "baseline": true
   },
   {
    "date": "1996-07-06",

@@ -2,7 +2,7 @@
  "art_id": "ART-001060",
  "name": "Shabazz Palaces",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2015
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Shabazz Palaces made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -88,7 +97,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Of Light made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-09",
@@ -106,7 +118,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sub Pop signs them, its first hip-hop act",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -123,7 +138,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Black Up made year-end lists at Cokemachineglow, Complex and Consequence of Sound",
+   "ital": [
+    "Black Up made year-end lists at Cokemachineglow"
+   ],
+   "show": false
   },
   {
    "date": "2011-06",
@@ -143,7 +163,12 @@
    "glyph": "record",
    "bold": [
     "Black Up"
-   ]
+   ],
+   "line": "Black Up, on Sub Pop",
+   "ital": [
+    "Black Up"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -176,7 +201,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -194,7 +222,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Lese Majesty comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-07",
@@ -213,7 +244,12 @@
    "glyph": "record",
    "bold": [
     "Lese Majesty (Jul 29"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Lese Majesty (Jul 29"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -258,7 +294,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -275,7 +314,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -292,7 +334,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Quazarz: Born on a Gangster Star made year-end lists at Bandcamp Daily and MOJO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -309,7 +354,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Quazarz vs. The Jealous Machines made year-end lists at MOJO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-08",
@@ -326,7 +374,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -343,7 +394,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -360,7 +414,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Robed in Rareness made year-end lists at BrooklynVegan and Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -380,7 +437,12 @@
    "glyph": "record",
    "bold": [
     "It's A Style Sport"
-   ]
+   ],
+   "line": "It's A Style Sport, their eighth",
+   "ital": [
+    "It's A Style Sport"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -392,7 +454,8 @@
    "evidence_venue": "Neumos",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001060"
+   "art_id": "ART-001060",
+   "baseline": true
   },
   {
    "date": "2010-07-15",

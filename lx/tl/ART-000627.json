@@ -2,7 +2,7 @@
  "art_id": "ART-000627",
  "name": "Joshua Hedley",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Released Trial by Fire on Shady"
-   ]
+   ],
+   "line": "Released Trial by Fire on Shady, Interscope, Slumerican",
+   "ital": [
+    "Released Trial by Fire"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -85,7 +90,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Mr. Jukebox, months old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -102,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mr. Jukebox made year-end lists at American Songwriter and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-04",
@@ -120,7 +131,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Mr. Jukebox on Third Man",
+   "ital": [
+    "Mr. Jukebox"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -137,7 +153,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Neon Blue made year-end lists at A.V. Club, Rolling Stone and Stereogum",
+   "ital": [
+    "Neon Blue made year-end lists at A.V. Club"
+   ],
+   "show": true
   },
   {
    "date": "2022-04",
@@ -155,7 +176,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Neon Blue, on New West",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -175,7 +199,12 @@
    "glyph": "record",
    "bold": [
     "All Hat"
-   ]
+   ],
+   "line": "All Hat, his third album, comes out",
+   "ital": [
+    "All Hat"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -187,7 +216,8 @@
    "evidence_venue": "Rosemount Hotel",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000627"
+   "art_id": "ART-000627",
+   "baseline": true
   },
   {
    "date": "2017-09-29",

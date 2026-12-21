@@ -2,7 +2,7 @@
  "art_id": "ART-001130",
  "name": "Surprise Chef",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Formed in Melbourne"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Formed in Melbourne"
+   ],
+   "show": false
   },
   {
    "date": "2019-11",
@@ -55,7 +60,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released All News Is Good News on College of Knowledge, Mr Bongo",
+   "ital": [
+    "Released All News Is Good News"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -72,7 +82,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Education & Recreation made year-end lists at Rough Trade UK",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-10",
@@ -90,7 +103,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Education & Recreation, on Big Crown",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -129,7 +145,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Music for a Curation dinner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -146,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Superb made year-end lists at Double J",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -164,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Superb comes out on Big Crown",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -182,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Frogs in a Pond, on Concord Jazz",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -194,7 +222,8 @@
    "evidence_venue": "Howler",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001130"
+   "art_id": "ART-001130",
+   "baseline": true
   },
   {
    "date": "2023-05-11",

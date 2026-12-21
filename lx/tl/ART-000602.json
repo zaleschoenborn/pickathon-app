@@ -2,7 +2,7 @@
  "art_id": "ART-000602",
  "name": "Jimetta Rose & The Voices of Creation",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "North Sea Jazz",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -82,7 +85,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Four times in one weekend",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -94,7 +100,8 @@
    "evidence_venue": "The Cluny",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000602"
+   "art_id": "ART-000602",
+   "baseline": true
   }
  ]
 }

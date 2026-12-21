@@ -2,7 +2,7 @@
  "art_id": "ART-001363",
  "name": "Young Jesus",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The band moves to Los Angeles",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-09",
@@ -55,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Signed to Saddle Creek",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -72,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Whole Thing Is Just There made year-end lists at Under the Radar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -91,7 +100,10 @@
    "glyph": "record",
    "bold": [
     "Gulf."
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -136,7 +148,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Both nights, twenty to midnight",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -153,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -170,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-08",
@@ -189,7 +210,12 @@
    "glyph": "record",
    "bold": [
     "Young Jesus"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Young Jesus"
+   ],
+   "show": false
   },
   {
    "date": "2022-09",
@@ -206,7 +232,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Shepherd Head on Saddle Creek",
+   "ital": [
+    "Released Shepherd Head"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -223,7 +254,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Fool made year-end lists at Paste",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -235,7 +269,8 @@
    "evidence_venue": "Elbo Room",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001363"
+   "art_id": "ART-001363",
+   "baseline": true
   },
   {
    "date": "2017-09-12",

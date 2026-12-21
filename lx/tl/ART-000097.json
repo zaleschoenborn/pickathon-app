@@ -2,7 +2,7 @@
  "art_id": "ART-000097",
  "name": "Black Milk & Nat Turner",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "The Rebellion Sessions"
-   ]
+   ],
+   "line": "The Rebellion Sessions, with Nat Turner",
+   "ital": [
+    "The Rebellion Sessions"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -78,7 +83,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Beats with a live band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -96,7 +104,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "FEVER, on Mass Appeal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -114,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The solo album Food From the Gods",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -126,7 +140,8 @@
    "evidence_venue": "Magdalenazaal",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000097"
+   "art_id": "ART-000097",
+   "baseline": true
   }
  ]
 }

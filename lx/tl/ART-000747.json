@@ -2,7 +2,7 @@
  "art_id": "ART-000747",
  "name": "Logan Ledger",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Signed by T Bone Burnett, and to Rounder",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-04",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Logan Ledger on Rounder",
+   "ital": [
+    "Released Logan Ledger"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -93,7 +101,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Dark country in daylight",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-09",
@@ -111,7 +122,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Golden State comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-12",
@@ -129,7 +143,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Jenny Lewis at the Warfield",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -141,7 +158,8 @@
    "evidence_venue": "The Basement",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000747"
+   "art_id": "ART-000747",
+   "baseline": true
   },
   {
    "date": "2018-10-01",

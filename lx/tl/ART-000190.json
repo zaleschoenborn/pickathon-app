@@ -2,7 +2,7 @@
  "art_id": "ART-000190",
  "name": "Charley Crockett",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Starts recording after ten years busking",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Texas country and blues singer"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Texas country and blues singer"
+   ],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Stolen Jewel",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -126,7 +137,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A new name to the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -144,7 +158,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Lonesome as a Shadow comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -161,7 +178,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-12",
@@ -178,7 +198,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Lil G.L.'s Blue Bonanza on Thirty Tigers",
+   "ital": [
+    "Released Lil G.L.'s Blue Bonanza"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -195,7 +220,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-01",
@@ -212,7 +240,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-09",
@@ -229,7 +260,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Valley on Thirty Tigers",
+   "ital": [
+    "Released The Valley"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -246,7 +282,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Welcome to Hard Times made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-07",
@@ -263,7 +302,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Welcome to Hard Times (Jul 31"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -281,7 +325,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Americana Emerging Act of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -298,7 +345,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Music City USA made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-02",
@@ -315,7 +365,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released 10 for Slim: Charley Crockett Sings James Hand on Thirty Tigers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -332,7 +385,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-11",
@@ -349,7 +405,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Sold-out headline debut at the Ryman Auditorium, Nov 2022",
+   "ital": [
+    "Sold-out headline debut at the Ryman Auditorium"
+   ],
+   "show": false
   },
   {
    "date": "2022-11",
@@ -367,7 +428,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The street singer headlines the Ryman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -384,7 +448,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -401,7 +468,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -418,7 +488,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "$10 Cowboy made year-end lists at A.V. Club and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -435,7 +508,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Visions of Dallas on Thirty Tigers",
+   "ital": [
+    "Released Visions of Dallas"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -452,7 +530,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Americana Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -469,7 +550,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dollar A Day made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -486,7 +570,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Lonesome Drifter on Island",
+   "ital": [
+    "Released Lonesome Drifter"
+   ],
+   "show": false
   },
   {
    "date": "2025-03",
@@ -503,7 +592,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -520,7 +612,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy win Best Regional Roots Music Album (Vocals) and Best Traditional Country nomination, 2026",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-04",
@@ -537,7 +632,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Age of the Ram on Island",
+   "ital": [
+    "Released Age of the Ram"
+   ],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -554,7 +654,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Clovis on $10 Cowboy",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -566,7 +669,8 @@
    "evidence_venue": "The Plough & the Stars",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000190"
+   "art_id": "ART-000190",
+   "baseline": true
   },
   {
    "date": "2015-12-24",

@@ -2,7 +2,7 @@
  "art_id": "ART-000267",
  "name": "Cross-Eyed Rosie",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2004,
   2008
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The band forms in Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -65,7 +68,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004-02",
@@ -84,7 +90,12 @@
    "glyph": "record",
    "bold": [
     "Albums Lookin' Up (Feb 3"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Albums Lookin' Up (Feb 3"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -102,7 +113,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Adjusted comes out on Uncle Ostrom Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -135,7 +149,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back four years later",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -147,7 +164,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000267"
+   "art_id": "ART-000267",
+   "baseline": true
   }
  ]
 }

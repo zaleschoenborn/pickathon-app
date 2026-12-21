@@ -2,7 +2,7 @@
  "art_id": "ART-000537",
  "name": "Hurray for the Riff Raff",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016,
   2022
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -80,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Americana Emerging Act nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -99,7 +108,12 @@
    "glyph": "record",
    "bold": [
     "Small Town Heroes (2014"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Small Town Heroes (2014"
+   ],
+   "show": false
   },
   {
    "date": "2014-04",
@@ -116,7 +130,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -161,7 +178,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Recording The Navigator that summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-07",
@@ -178,7 +198,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -196,7 +219,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Americana Album of the Year nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -213,7 +239,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -258,7 +287,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back for late sets",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -275,7 +307,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Life on Earth followed in 2022.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-02",
@@ -293,7 +328,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Life on Earth, five years in the making, on Nonesuch",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-02",
@@ -311,7 +349,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Past Is Still Alive comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-05",
@@ -328,7 +369,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -346,7 +390,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Announce a live album called Live Forever",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -365,7 +412,12 @@
    "when": "future",
    "future": true,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Announced a live album, Live Forever.",
+   "ital": [
+    "Announced a live album"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -377,7 +429,8 @@
    "evidence_venue": "Mojo's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000537"
+   "art_id": "ART-000537",
+   "baseline": true
   },
   {
    "date": "2011-05-26",

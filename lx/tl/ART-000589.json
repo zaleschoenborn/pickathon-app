@@ -2,7 +2,7 @@
  "art_id": "ART-000589",
  "name": "Jenny Don't And The Spurs",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Formed in Portland"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Formed in Portland"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -56,7 +61,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Ameripolitan Outlaw Band of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -73,7 +81,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -90,7 +101,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -108,7 +122,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Broken Hearted Blue, with Buddy Weeks on drums",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -147,7 +164,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Close to home, three sets",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -165,7 +185,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A European tour, Austria to the Balkans",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -177,7 +200,8 @@
    "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000589"
+   "art_id": "ART-000589",
+   "baseline": true
   },
   {
    "date": "2025-07-25",

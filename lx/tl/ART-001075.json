@@ -2,7 +2,7 @@
  "art_id": "ART-001075",
  "name": "Shovels & Rope",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012,
   2018
@@ -46,7 +46,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A first album together, as Hearst and Trent",
+   "ital": [
+    "A first album together"
+   ],
+   "show": true
   },
   {
    "date": "2008",
@@ -65,7 +70,12 @@
    "glyph": "record",
    "bold": [
     "Married Charleston"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Married Charleston"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -110,7 +120,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "O&#x27; Be Joyful, days old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -127,7 +140,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First album as Shovels & Rope"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -147,7 +165,12 @@
    "bold": [
     "O' Be Joyful (2012",
     "No. 123"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "O' Be Joyful (2012"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -165,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "American Songwriter ranks O' Be Joyful third",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -182,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -199,7 +228,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Album of the Year and Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -216,7 +248,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -233,7 +268,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-09",
@@ -251,7 +289,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Americana Emerging Act of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -268,7 +309,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Swimmin' Time made year-end lists at PopMatters and Rolling Stone",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-08",
@@ -285,7 +329,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Swimmin' Time debuted #20 on the Billboard 200 (Aug 2014)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -302,7 +349,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -319,7 +369,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Little Seeds made year-end lists at Gaffa (Norway), PopMatters and Rolling Stone",
+   "ital": [
+    "Little Seeds made year-end lists at Gaffa (Norway)"
+   ],
+   "show": true
   },
   {
    "date": "2017-12",
@@ -338,7 +393,12 @@
    "glyph": "record",
    "bold": [
     "Their second covers set"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Their second covers set"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -371,7 +431,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back six years on",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-08",
@@ -388,7 +451,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Manticore"
+   ],
+   "show": false
   },
   {
    "date": "2024-09",
@@ -406,7 +474,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Something Is Working Up Above My Head",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -418,7 +489,8 @@
    "evidence_venue": "Slim's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001075"
+   "art_id": "ART-001075",
+   "baseline": true
   },
   {
    "date": "2010-12-08",

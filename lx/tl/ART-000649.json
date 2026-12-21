@@ -2,7 +2,7 @@
  "art_id": "ART-000649",
  "name": "Kaia Kater",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Nine Pin"
-   ]
+   ],
+   "line": "Nine Pin, recorded in one day",
+   "ital": [
+    "Nine Pin"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -103,7 +111,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Banjo between two records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -121,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Grenades, a Juno nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -138,7 +152,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Grenades made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -155,7 +172,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -172,7 +192,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Strange Medicine made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -190,7 +213,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Strange Medicine, a Juno nominee for Roots Album",
+   "ital": [
+    "Strange Medicine"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -202,7 +230,8 @@
    "evidence_venue": "Rockwood Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000649"
+   "art_id": "ART-000649",
+   "baseline": true
   },
   {
    "date": "2017-11-18",

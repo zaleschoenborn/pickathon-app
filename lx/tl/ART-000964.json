@@ -2,7 +2,7 @@
  "art_id": "ART-000964",
  "name": "Prewn",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Through the Window, her debut",
+   "ital": [
+    "Through the Window"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -62,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "System made year-end lists at BrooklynVegan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -82,7 +90,12 @@
    "glyph": "record",
    "bold": [
     "System comes"
-   ]
+   ],
+   "line": "System comes out on Exploding in Sound",
+   "ital": [
+    "System comes"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -121,7 +134,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three sets, morning to late night",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -139,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "On Line of Best Fit's On the Rise list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -156,7 +175,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -168,7 +190,8 @@
    "evidence_venue": "529",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000964"
+   "art_id": "ART-000964",
+   "baseline": true
   },
   {
    "date": "2026-06-03",

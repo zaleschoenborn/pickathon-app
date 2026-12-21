@@ -2,7 +2,7 @@
  "art_id": "ART-001224",
  "name": "The Takes",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -52,7 +55,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Lay Hold, an EP",
+   "ital": [
+    "Lay Hold"
+   ],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -70,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Uprooting Roses, produced by David Baron",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "AmericanaFest, Nashville",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -100,7 +114,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001224"
+   "art_id": "ART-001224",
+   "baseline": true
   },
   {
    "date": "2024-12-20",

@@ -2,7 +2,7 @@
  "art_id": "ART-000675",
  "name": "Kevin Morby",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2016
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Leaves New York and Woods behind",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -80,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -97,7 +106,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Still Life on Woodsist",
+   "ital": [
+    "Released Still Life"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -136,7 +150,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -181,7 +198,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with Singing Saw",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -198,7 +218,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -215,7 +238,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Singing Saw made year-end lists at BrooklynVegan, Gigwise and MOJO",
+   "ital": [
+    "Singing Saw made year-end lists at BrooklynVegan"
+   ],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -235,7 +263,12 @@
    "glyph": "record",
    "bold": [
     "Singing Saw comes"
-   ]
+   ],
+   "line": "Singing Saw comes out on Dead Oceans",
+   "ital": [
+    "Singing Saw comes"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -253,7 +286,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "City Music comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -270,7 +306,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Oh My God made year-end lists at Paste"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -287,7 +328,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -304,7 +348,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sundowner made year-end lists at Les Inrocks, NBHAP and Our Culture",
+   "ital": [
+    "Sundowner made year-end lists at Les Inrocks"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -321,7 +370,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "This Is a Photograph made year-end lists at Far Out Magazine, MAGNET and MondoSonoro",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -338,7 +390,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-05",
@@ -355,7 +410,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released More Photographs (A Continuum) on Dead Oceans",
+   "ital": [
+    "Released More Photographs (A Continuum)"
+   ],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -375,7 +435,12 @@
    "glyph": "record",
    "bold": [
     "Little Wide Open"
-   ]
+   ],
+   "line": "Little Wide Open, produced by Aaron Dessner",
+   "ital": [
+    "Little Wide Open"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -387,7 +452,8 @@
    "evidence_venue": "The Chapel",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000675"
+   "art_id": "ART-000675",
+   "baseline": true
   },
   {
    "date": "2014-08-26",

@@ -2,7 +2,7 @@
  "art_id": "ART-000230",
  "name": "Chris Acker",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Hitchhikes from Seattle to New Orleans",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -63,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Famous Lunch, on Gar Hole",
+   "ital": [
+    "Famous Lunch"
+   ],
+   "show": true
   },
   {
    "date": "2024-11",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Worked shifts as a line cook alongside songwriting and recording.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -113,7 +124,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Famous Lunch",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -131,7 +145,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Great Escape, Brighton",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -143,7 +160,8 @@
    "evidence_venue": "Siberia",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000230"
+   "art_id": "ART-000230",
+   "baseline": true
   },
   {
    "date": "2021-11-24",

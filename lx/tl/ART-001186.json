@@ -2,7 +2,7 @@
  "art_id": "ART-001186",
  "name": "The Gourds",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1996",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Dem's Good Beeble",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1998-05",
@@ -71,7 +77,12 @@
    "glyph": "record",
    "bold": [
     "Released Stadium Blitzer on Munich Records"
-   ]
+   ],
+   "line": "Released Stadium Blitzer on Munich Records, Watermelon",
+   "ital": [
+    "Released Stadium Blitzer"
+   ],
+   "show": false
   },
   {
    "date": "1999-01",
@@ -90,7 +101,12 @@
    "glyph": "record",
    "bold": [
     "Released Ghosts of Hallelujah on Glitterhouse"
-   ]
+   ],
+   "line": "Released Ghosts of Hallelujah on Glitterhouse, Munich Records, Sugar Hill",
+   "ital": [
+    "Released Ghosts of Hallelujah"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -107,7 +123,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -124,7 +143,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -141,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -158,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-01",
@@ -178,7 +206,12 @@
    "glyph": "record",
    "bold": [
     "Haymaker!"
-   ]
+   ],
+   "line": "Haymaker!, on Yep Roc",
+   "ital": [
+    "Haymaker!"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -195,7 +228,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -213,7 +249,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A hiatus while Russell leads Shinyribs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -230,7 +269,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sold-out reunion shows at Sam's Town Point, Austin, Apr 12-13 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -248,7 +290,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two reunion shows at Austin's Paramount",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -260,7 +305,8 @@
    "evidence_venue": "Hole In The Wall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001186"
+   "art_id": "ART-001186",
+   "baseline": true
   },
   {
    "date": "1997-06-13",

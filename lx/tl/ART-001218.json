@@ -2,7 +2,7 @@
  "art_id": "ART-001218",
  "name": "The Shivas",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "High school best friends start the band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-04",
@@ -55,7 +58,12 @@
    "glyph": "record",
    "bold": [
     "Whiteout!"
-   ]
+   ],
+   "line": "Whiteout!, on K and Burger",
+   "ital": [
+    "Whiteout!"
+   ],
+   "show": true
   },
   {
    "date": "2016-05",
@@ -72,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Tribute to Pet Sounds",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-09",
@@ -89,7 +100,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Feels So Good // Feels So Bad on Tender Loving Empire",
+   "ital": [
+    "Released Feels So Good // Feels So Bad"
+   ],
+   "show": false
   },
   {
    "date": "2024-07",
@@ -107,7 +123,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Can't Stop Coming Around",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -125,7 +144,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Reeperbahn in Hamburg, then London's Moth Club",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -137,7 +159,8 @@
    "evidence_venue": "MusicBox",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001218"
+   "art_id": "ART-001218",
+   "baseline": true
   },
   {
    "date": "2017-08-15",

@@ -2,7 +2,7 @@
  "art_id": "ART-001083",
  "name": "Sinkane",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Color Voice",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -55,7 +58,12 @@
    "glyph": "record",
    "bold": [
     "Ahmed Gallab's project"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Ahmed Gallab's project"
+   ],
+   "show": false
   },
   {
    "date": "2012-10",
@@ -72,7 +80,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mars on DFA",
+   "ital": [
+    "Released Mars"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -90,7 +103,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Musical director of the William Onyeabor tribute shows",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -107,7 +123,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mean Love made year-end lists at Grantland and Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-09",
@@ -127,7 +146,12 @@
    "glyph": "record",
    "bold": [
     "Mean Love"
-   ]
+   ],
+   "line": "Mean Love, on DFA",
+   "ital": [
+    "Mean Love"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -160,7 +184,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Mean Love",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -177,7 +204,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Life & Livin’ It made year-end lists at Piccadilly Records and Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-02",
@@ -195,7 +225,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Life & Livin' It, on City Slang",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-05",
@@ -212,7 +245,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dépaysé on City Slang",
+   "ital": [
+    "Released Dépaysé"
+   ],
+   "show": false
   },
   {
    "date": "2024-04",
@@ -229,7 +267,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released We Belong on City Slang",
+   "ital": [
+    "Released We Belong"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -247,7 +290,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "He's Gone announced, with Mdou Moctar",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -259,7 +305,8 @@
    "evidence_venue": "Cameo Gallery",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001083"
+   "art_id": "ART-001083",
+   "baseline": true
   },
   {
    "date": "2012-10-23",

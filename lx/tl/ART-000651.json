@@ -2,7 +2,7 @@
  "art_id": "ART-000651",
  "name": "Kamasi Washington",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Proclamation",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -83,7 +86,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The year of The Epic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -100,7 +106,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Epic made year-end lists at CraveOnline, MOJO and Mashable",
+   "ital": [
+    "The Epic made year-end lists at CraveOnline"
+   ],
+   "show": true
   },
   {
    "date": "2015-05",
@@ -120,7 +131,12 @@
    "glyph": "record",
    "bold": [
     "The Epic"
-   ]
+   ],
+   "line": "The Epic, on Brainfeeder",
+   "ital": [
+    "The Epic"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -138,7 +154,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Harmony of Difference comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -155,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Harmony of Difference made year-end lists at ABC News, Clash and Consequence of Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -172,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -189,7 +214,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Everything Is Recorded by Richard Russell on XL",
+   "ital": [
+    "Released Everything Is Recorded by Richard Russell"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -207,7 +237,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "An Emmy nomination for the Becoming score",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-07",
@@ -226,7 +259,12 @@
    "glyph": "record",
    "bold": [
     "Released Dinner Party on Sounds of Crenshaw"
-   ]
+   ],
+   "line": "Released Dinner Party on Sounds of Crenshaw, EMPIRE",
+   "ital": [
+    "Released Dinner Party"
+   ],
+   "show": false
   },
   {
    "date": "2021-11",
@@ -245,7 +283,12 @@
    "glyph": "record",
    "bold": [
     "Released DRONES on BMG"
-   ]
+   ],
+   "line": "Released DRONES on BMG, Sounds of Crenshaw",
+   "ital": [
+    "Released DRONES"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -262,7 +305,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Progressive R&B Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-02",
@@ -279,7 +325,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -296,7 +345,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -313,7 +365,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Fearless Movement made year-end lists at MOJO, Mondo Sonoro and Northern Transmissions",
+   "ital": [
+    "Fearless Movement made year-end lists at MOJO"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -330,7 +387,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Lazarus (Adult Swim Original Series Soundtrack) made year-end lists at Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -347,7 +407,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Stereogum marked The Epic's 10th anniversary.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-08",
@@ -364,7 +427,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Prophet and the Madman on Brainfeeder",
+   "ital": [
+    "Released The Prophet and the Madman"
+   ],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -383,7 +451,12 @@
    "glyph": "record",
    "bold": [
     "Released Before the World Blows on Control Freaq"
-   ]
+   ],
+   "line": "Released Before the World Blows on Control Freaq, Young",
+   "ital": [
+    "Released Before the World Blows"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -395,7 +468,8 @@
    "evidence_venue": "Troubadour",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000651"
+   "art_id": "ART-000651",
+   "baseline": true
   },
   {
    "date": "2015-07-30",

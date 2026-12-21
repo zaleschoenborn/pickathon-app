@@ -2,7 +2,7 @@
  "art_id": "ART-000612",
  "name": "John Craigie",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Montana Tale starts his official catalog",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -82,7 +88,12 @@
    "glyph": "record",
    "bold": [
     "No Rain"
-   ]
+   ],
+   "line": "No Rain, No Rose, made at home",
+   "ital": [
+    "No Rain"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -133,7 +144,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Scarecrow just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -151,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Mermaid Salt, on Zabriskie Point",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -168,7 +185,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-01",
@@ -185,7 +205,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Pagan Church",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-02",
@@ -205,7 +228,12 @@
    "glyph": "record",
    "bold": [
     "I Swam Here"
-   ]
+   ],
+   "line": "I Swam Here, on his own label",
+   "ital": [
+    "I Swam Here"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -217,7 +245,8 @@
    "evidence_venue": "Hotel Utah Saloon",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000612"
+   "art_id": "ART-000612",
+   "baseline": true
   },
   {
    "date": "2010-10-21",

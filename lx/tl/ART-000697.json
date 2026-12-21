@@ -2,7 +2,7 @@
  "art_id": "ART-000697",
  "name": "Lady",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Duo of R&B singers Nicole Wray"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Duo of R&B singers Nicole Wray"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Backing vocals on tour for Lee Fields",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -97,7 +105,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The debut year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -114,7 +125,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Self-titled first album"
+   ],
+   "show": false
   },
   {
    "date": "2013-03",
@@ -134,7 +150,12 @@
    "glyph": "record",
    "bold": [
     "Their debut"
-   ]
+   ],
+   "line": "Their debut, on Truth & Soul",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -152,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Queen Alone, as Lady Wray",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -170,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Cover Girl comes out, from Lady Wray",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -182,7 +209,8 @@
    "evidence_venue": "Milkboy Philly",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000697"
+   "art_id": "ART-000697",
+   "baseline": true
   },
   {
    "date": "2013-11-06",

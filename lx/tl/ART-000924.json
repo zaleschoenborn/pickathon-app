@@ -2,7 +2,7 @@
  "art_id": "ART-000924",
  "name": "Parquet Courts",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2014
@@ -37,7 +37,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released American Specialties on Cut the Cord That...",
+   "ital": [
+    "Released American Specialties"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -54,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Brooklyn band built around Texas-born Austin Brown and Andrew Savage.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Light Up Gold made year-end lists at Stereogum",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-08",
@@ -105,7 +119,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Light Up Gold first came"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -144,7 +163,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "As the acclaim was building",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -161,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Light Up Gold was their highly acclaimed 2013 album.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -178,7 +203,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Light Up Gold made year-end lists at NME, Paste and Pitchfork Readers",
+   "ital": [
+    "Light Up Gold made year-end lists at NME"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -195,7 +225,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -222,7 +255,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -239,7 +275,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Successor Sunbathing Animal arrived in 2014.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -256,7 +295,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sunbathing Animal made year-end lists at Diffuser, Double J and FasterLouder",
+   "ital": [
+    "Sunbathing Animal made year-end lists at Diffuser"
+   ],
+   "show": true
   },
   {
    "date": "2014-01",
@@ -273,7 +317,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-06",
@@ -290,7 +337,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sunbathing Animal on What's Your Rupture?/Mom + Pop.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -308,7 +358,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Human Performance comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -325,7 +378,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Human Performance made year-end lists at BLARE, Beardfood and BrooklynVegan",
+   "ital": [
+    "Human Performance made year-end lists at BLARE"
+   ],
+   "show": false
   },
   {
    "date": "2016-03",
@@ -342,7 +400,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-07",
@@ -359,7 +420,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -376,7 +440,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Recording Package, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-01",
@@ -393,7 +460,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-10",
@@ -412,7 +482,12 @@
    "glyph": "record",
    "bold": [
     "Released MILANO on 30th Century"
-   ]
+   ],
+   "line": "Released MILANO on 30th Century, Columbia",
+   "ital": [
+    "Released MILANO on 30th Century"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -433,7 +508,12 @@
     "No. 27 UK",
     "No. 27",
     "No. 122"
-   ]
+   ],
+   "line": "No. 27 UK, No. 122 US",
+   "ital": [
+    "No. 27 UK"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -451,7 +531,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Wide Awake!, their next record, comes out",
+   "ital": [
+    "Wide Awake!"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -468,7 +553,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Wide Awake! made year-end lists at BLARE, Digital Trends and Double J",
+   "ital": [
+    "Wide Awake! made year-end lists at BLARE"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -486,7 +576,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sympathy for Life comes out three years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-08",
@@ -503,7 +596,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -515,7 +611,8 @@
    "evidence_venue": "Brooklyn Bowl",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000924"
+   "art_id": "ART-000924",
+   "baseline": true
   },
   {
    "date": "2012-08-18",

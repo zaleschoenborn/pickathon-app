@@ -2,7 +2,7 @@
  "art_id": "ART-000090",
  "name": "Billie Marten",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A first album, on Chess Club",
+   "ital": [
+    "A first album"
+   ],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -64,7 +69,12 @@
    "glyph": "record",
    "bold": [
     "Released Writing of Blues and Yellows on Sony"
-   ]
+   ],
+   "line": "Released Writing of Blues and Yellows on Sony, Sony UK",
+   "ital": [
+    "Released Writing of Blues and Yellows"
+   ],
+   "show": false
   },
   {
    "date": "2019-04",
@@ -83,7 +93,12 @@
    "glyph": "record",
    "bold": [
     "Released Feeding Seahorses By Hand on Sony"
-   ]
+   ],
+   "line": "Released Feeding Seahorses By Hand on Sony, Chess Club",
+   "ital": [
+    "Released Feeding Seahorses By Hand"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -100,7 +115,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Flora Fauna made year-end lists at God Is In The TV and The Independent",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -118,7 +136,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Drop Cherries, a love record, on Fiction",
+   "ital": [
+    "Drop Cherries"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -163,7 +186,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Curation brunch, Cherry Hill, the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -180,7 +206,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-10",
@@ -198,7 +227,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Ben Howard at the Eventim Apollo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -218,7 +250,12 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "Dog Eared, No. 1 on the UK folk chart",
+   "ital": [
+    "Dog Eared"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -235,7 +272,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dog Eared made year-end lists at Business Insider and The Independent",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -247,7 +287,8 @@
    "evidence_venue": "The Waterfront",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000090"
+   "art_id": "ART-000090",
+   "baseline": true
   },
   {
    "date": "2016-02-04",

@@ -2,7 +2,7 @@
  "art_id": "ART-001143",
  "name": "Taylor Kingman",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -37,7 +37,12 @@
    "glyph": "record",
    "bold": [
     "Arguably OK"
-   ]
+   ],
+   "line": "Arguably OK, on Mama Bird",
+   "ital": [
+    "Arguably OK"
+   ],
+   "show": true
   },
   {
    "date": "2021-10",
@@ -57,7 +62,12 @@
    "glyph": "record",
    "bold": [
     "The Incredible Heat Machine"
-   ]
+   ],
+   "line": "The Incredible Heat Machine, cut live in Enterprise",
+   "ital": [
+    "The Incredible Heat Machine"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -69,7 +79,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001143"
+   "art_id": "ART-001143",
+   "baseline": true
   }
  ]
 }

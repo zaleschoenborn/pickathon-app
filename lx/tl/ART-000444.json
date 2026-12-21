@@ -2,7 +2,7 @@
  "art_id": "ART-000444",
  "name": "Foghorn Stringband",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2002,
   2003,
@@ -43,7 +43,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000",
@@ -63,7 +66,12 @@
    "glyph": "record",
    "bold": [
     "Founders meet in Weiser"
-   ]
+   ],
+   "line": "Founders meet in Weiser, Idaho",
+   "ital": [
+    "Founders meet in Weiser"
+   ],
+   "show": true
   },
   {
    "date": "2000",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000",
@@ -99,7 +110,12 @@
    "glyph": "record",
    "bold": [
     "Old-time string band from Portland"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Old-time string band from Portland"
+   ],
+   "show": false
   },
   {
    "date": "2000",
@@ -116,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -136,7 +155,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -169,7 +191,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -196,7 +221,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -213,7 +241,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -246,7 +277,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back again",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -279,7 +313,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Another summer on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -296,7 +333,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Foghorn Trio (Lind"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -313,7 +355,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -352,7 +397,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Outshine the Sun year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -371,7 +419,12 @@
    "glyph": "record",
    "bold": [
     "Outshine the Sun"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Outshine the Sun"
+   ],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -390,7 +443,12 @@
    "glyph": "record",
    "bold": [
     "Outshine the Sun"
-   ]
+   ],
+   "line": "Outshine the Sun, recorded in a Portland living room, was out in fall 2012.",
+   "ital": [
+    "Outshine the Sun"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -423,7 +481,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -441,7 +502,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Devil in the Seat comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -480,7 +544,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their eighth visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -497,7 +564,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-03",
@@ -514,7 +584,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-11",
@@ -534,7 +607,12 @@
    "glyph": "chart",
    "bold": [
     "Gold in Your Pocket"
-   ]
+   ],
+   "line": "Gold in Your Pocket, Klauder and Willms",
+   "ital": [
+    "Gold in Your Pocket"
+   ],
+   "show": true
   },
   {
    "date": "2024-12",
@@ -551,7 +629,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -569,7 +650,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Albino Skunk festival, as a duo",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -581,7 +665,8 @@
    "evidence_venue": "The Cedar Cultural Center",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000444"
+   "art_id": "ART-000444",
+   "baseline": true
   },
   {
    "date": "2013-05-24",

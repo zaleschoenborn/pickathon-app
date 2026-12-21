@@ -2,7 +2,7 @@
  "art_id": "ART-000703",
  "name": "Laney Jones",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Laney Jones",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Moves from Florida to Nashville with Brian Dowd",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -72,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Stories Up High, with Andrija Tokic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -105,7 +114,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "In the middle of the tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -122,7 +134,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "First national headline tour with the Spirits summer 2025 (Spokane, Seattle",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-11",
@@ -140,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Laney Jones and the Spirits",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -152,7 +170,8 @@
    "evidence_venue": "Double Door Inn",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000703"
+   "art_id": "ART-000703",
+   "baseline": true
   },
   {
    "date": "2021-11-13",

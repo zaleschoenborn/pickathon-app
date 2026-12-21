@@ -2,7 +2,7 @@
  "art_id": "ART-000105",
  "name": "Blossom",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016,
   2018
@@ -73,7 +73,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Opening the Mt. Hood Stage Friday",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -90,7 +93,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Portland R&B singer who opened the Mt..",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-01",
@@ -107,7 +113,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-03",
@@ -126,7 +135,10 @@
    "glyph": "chart",
    "bold": [
     "No. 3"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -159,7 +171,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -177,7 +192,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "On the Mercury's local bands to hear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -195,7 +213,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Singing in the Mercury Music Series",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -207,7 +228,8 @@
    "evidence_venue": "Doug Fir Lounge",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000105"
+   "art_id": "ART-000105",
+   "baseline": true
   },
   {
    "date": "2021-08-31",

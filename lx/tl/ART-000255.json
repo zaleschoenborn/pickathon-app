@@ -2,7 +2,7 @@
  "art_id": "ART-000255",
  "name": "Cory Henry",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First solo album of original compositions"
+   ],
+   "show": false
   },
   {
    "date": "2015-02",
@@ -61,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -106,7 +114,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Gospel funk, just out on his own",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-03",
@@ -123,7 +134,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -140,7 +154,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-10",
@@ -159,7 +176,12 @@
    "glyph": "record",
    "bold": [
     "Released Something To Say on Henry House Entertainment"
-   ]
+   ],
+   "line": "Released Something To Say on Henry House Entertainment, Culture Collective",
+   "ital": [
+    "Released Something To Say"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -177,7 +199,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Something to Say, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -194,7 +219,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Progressive R&B Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -211,7 +239,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-07",
@@ -230,7 +261,12 @@
    "glyph": "record",
    "bold": [
     "Released Operation Funk on Henry House Entertainment"
-   ]
+   ],
+   "line": "Released Operation Funk on Henry House Entertainment, Culture Collective",
+   "ital": [
+    "Released Operation Funk"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -247,7 +283,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Alternative Jazz Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -265,7 +304,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Church wins Best Roots Gospel Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -283,7 +325,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A session with Eric Gales and MonoNeon",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -295,7 +340,8 @@
    "evidence_venue": "Rockwood Music Hall Stage 2",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000255"
+   "art_id": "ART-000255",
+   "baseline": true
   },
   {
    "date": "2014-10-11",

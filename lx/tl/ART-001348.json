@@ -2,7 +2,7 @@
  "art_id": "ART-001348",
  "name": "Wolf Parade",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Krug and Boeckner start the band in Montreal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Apologies to the Queen Mary made year-end lists at No Ripcord, Pitchfork and SPIN",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -88,7 +97,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "At Mount Zoomer made year-end lists at A.V. Club, Beats Per Minute and Cokemachineglow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -105,7 +117,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Expo 86 made year-end lists at Cokemachineglow, Consequence of Sound and One Thirty BPM",
+   "ital": [
+    "Expo 86 made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -138,7 +155,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Newly reunited",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-05",
@@ -155,7 +175,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-05",
@@ -175,7 +198,12 @@
    "glyph": "record",
    "bold": [
     "EP 4"
-   ]
+   ],
+   "line": "EP 4, their first since 2010",
+   "ital": [
+    "EP 4"
+   ],
+   "show": true
   },
   {
    "date": "2016-08",
@@ -192,7 +220,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -209,7 +240,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Cry Cry Cry made year-end lists at Louder Than War, State and Uproxx",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-10",
@@ -227,7 +261,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Cry Cry Cry comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -244,7 +281,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Thin Mind on Sub Pop",
+   "ital": [
+    "Released Thin Mind"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -261,7 +303,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Billboard Alternative Digital Song Sales #4)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -279,7 +324,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring North America again that year",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -291,7 +339,8 @@
    "evidence_venue": "Rivoli",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001348"
+   "art_id": "ART-001348",
+   "baseline": true
   },
   {
    "date": "2005-09-18",

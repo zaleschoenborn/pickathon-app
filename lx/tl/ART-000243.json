@@ -2,7 +2,7 @@
  "art_id": "ART-000243",
  "name": "Clumsy Lovers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2001
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The band comes together in Vancouver",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -57,7 +60,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A touring band by then",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -75,7 +81,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "More than 270 shows in one year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -92,7 +101,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-01",
@@ -109,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-02",
@@ -128,7 +143,12 @@
    "glyph": "record",
    "bold": [
     "After the Flood came"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "After the Flood came"
+   ],
+   "show": false
   },
   {
    "date": "2005-06",
@@ -146,7 +166,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Smart Kid comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -158,7 +181,8 @@
    "evidence_venue": "Aladdin Theater",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000243"
+   "art_id": "ART-000243",
+   "baseline": true
   },
   {
    "date": "2002-09-20",

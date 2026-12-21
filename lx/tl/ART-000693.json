@@ -2,7 +2,7 @@
  "art_id": "ART-000693",
  "name": "L'Rain",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled debut on Astro Nautico",
+   "ital": [
+    "A self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "L'Rain made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -89,7 +100,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Fatigue, The Wire's album of the year",
+   "ital": [
+    "Fatigue"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -128,7 +144,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Experimental loops at the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -148,7 +167,12 @@
    "glyph": "chart",
    "bold": [
     "No. 7"
-   ]
+   ],
+   "line": "I Killed Your Dog, Paste's No. 7",
+   "ital": [
+    "I Killed Your Dog"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -165,7 +189,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "fata morgana made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -183,7 +210,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "fata morgana comes out on Mexican Summer",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -195,7 +225,8 @@
    "evidence_venue": "Sage Gateshead",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000693"
+   "art_id": "ART-000693",
+   "baseline": true
   },
   {
    "date": "2023-10-25",

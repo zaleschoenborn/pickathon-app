@@ -2,7 +2,7 @@
  "art_id": "ART-001289",
  "name": "Tye North Trio",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2000
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Joins Leftover Salmon on bass",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000",
@@ -57,7 +60,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The year he left Leftover Salmon",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000-09",
@@ -77,7 +83,12 @@
    "glyph": "record",
    "bold": [
     "Theory of Everything"
-   ]
+   ],
+   "line": "Theory of Everything debuts in Boulder",
+   "ital": [
+    "Theory of Everything"
+   ],
+   "show": true
   },
   {
    "date": "2000-09",
@@ -94,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2001",
@@ -112,7 +126,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring with the Portland funk band Porterhouse",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -124,7 +141,8 @@
    "evidence_venue": "The Roxy Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001289"
+   "art_id": "ART-001289",
+   "baseline": true
   },
   {
    "date": "2002-10-27",

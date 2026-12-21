@@ -2,7 +2,7 @@
  "art_id": "ART-000856",
  "name": "Mountain Grass Unit",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A single show before the booking",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -82,7 +85,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Booked after one show",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -99,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "9:30 Club listing says band sold out 30+ headline shows in 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -116,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opened for Kitchen Dwellers at the Ryman 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -133,7 +145,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -151,7 +166,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "An IBMA Momentum Award",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -169,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening Telluride Bluegrass, then the Ryman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -186,7 +207,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Appalachian Smoke on Dualtone",
+   "ital": [
+    "Released Appalachian Smoke"
+   ],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -203,7 +229,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headline 9:30 Club Washington Nov 8 2026",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -215,7 +244,8 @@
    "evidence_venue": "Eddie's Attic",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000856"
+   "art_id": "ART-000856",
+   "baseline": true
   },
   {
    "date": "2023-08-12",

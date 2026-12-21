@@ -2,7 +2,7 @@
  "art_id": "ART-000714",
  "name": "Laurie Lewis",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2001
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Female Vocalist of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1992",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won IBMA Female Vocalist of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1994",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "The IBMA's song of the year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1994",
@@ -96,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won IBMA Song of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1995",
@@ -113,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nomination 1995 for Lewis and Rozum",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1996",
@@ -130,7 +145,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Traditional Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1997",
@@ -147,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1997",
@@ -164,7 +185,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Won IBMA Album of the Year, IBMA",
+   "ital": [
+    "Won IBMA Album of the Year"
+   ],
+   "show": true
   },
   {
    "date": "1997",
@@ -181,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy win, Best Bluegrass Album 1997 (True Life Blues, as contributor)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999",
@@ -200,7 +229,12 @@
    "glyph": "record",
    "bold": [
     "Laurie Lewis and Her Bluegrass Pals came"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Laurie Lewis and Her Bluegrass Pals came"
+   ],
+   "show": false
   },
   {
    "date": "2001",
@@ -227,7 +261,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Her first farm visit, with Tom Rozum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -244,7 +281,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -262,7 +302,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Grammy nod for the Hazel and Alice Sessions",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -279,7 +322,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Bluegrass Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -296,7 +342,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won IBMA Collaborative Recording of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -313,7 +362,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Distinguished Achievement Award, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -330,7 +382,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won IBMA Distinguished Achievement Award, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -348,7 +403,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "O California!, her 25th album, comes out",
+   "ital": [
+    "O California!"
+   ],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -367,7 +427,12 @@
    "when": "future",
    "future": true,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "A new album"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -379,7 +444,8 @@
    "evidence_venue": "Great American Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000714"
+   "art_id": "ART-000714",
+   "baseline": true
   },
   {
    "date": "1995-10-11",

@@ -2,7 +2,7 @@
  "art_id": "ART-000417",
  "name": "Ethnic Heritage Ensemble",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Kahil El'Zabar founds the ensemble",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999-10",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Freedom Jazz Dance",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -72,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "France knights Kahil El'Zabar for his work",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-04",
@@ -89,7 +98,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Spirit Gatherer: Tribute to Don Cherry",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -106,7 +118,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Open Me"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -145,7 +162,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "52 years in",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -163,7 +183,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Skydancer, a new album",
+   "ital": [
+    "Skydancer"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -175,7 +200,8 @@
    "evidence_venue": "Thunderbird Café and Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000417"
+   "art_id": "ART-000417",
+   "baseline": true
   },
   {
    "date": "2024-02-01",

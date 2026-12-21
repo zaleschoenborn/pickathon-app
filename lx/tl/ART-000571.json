@@ -2,7 +2,7 @@
  "art_id": "ART-000571",
  "name": "Jalen Ngonda",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -95,7 +98,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Six years before his debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -112,7 +118,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -130,7 +139,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Come Around and Love Me, on Daptone",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -147,7 +159,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "First album, Come Around and Love Me, released September 8, 2023 on Daptone Records.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -164,7 +181,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Come Around And Love Me made year-end lists at Passion of the Weiss",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -183,7 +203,12 @@
    "glyph": "record",
    "bold": [
     "Born near Washington"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born near Washington"
+   ],
+   "show": false
   },
   {
    "date": "2023-09",
@@ -202,7 +227,12 @@
    "glyph": "chart",
    "bold": [
     "Come Around and Love Me"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Come Around and Love Me"
+   ],
+   "show": false
   },
   {
    "date": "2024-08",
@@ -219,7 +249,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Glastonbury West Holts Aug 2024 then The Park Jun 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-01",
@@ -236,7 +269,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -253,7 +289,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Doctrine of Love made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -271,7 +310,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Doctrine of Love, his second album",
+   "ital": [
+    "Doctrine of Love"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -283,7 +327,8 @@
    "evidence_venue": "Servant Jazz Quarters (SJQ)",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000571"
+   "art_id": "ART-000571",
+   "baseline": true
   },
   {
    "date": "2019-05-05",

@@ -2,7 +2,7 @@
  "art_id": "ART-000603",
  "name": "JJUUJJUU",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019,
   2024
@@ -46,7 +46,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Phil Pirrone borrows an SG and a delay pedal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -66,7 +69,12 @@
    "glyph": "record",
    "bold": [
     "FRST"
-   ]
+   ],
+   "line": "FRST, the first EP, comes out",
+   "ital": [
+    "FRST"
+   ],
+   "show": true
   },
   {
    "date": "2018-04",
@@ -86,7 +94,12 @@
    "glyph": "record",
    "bold": [
     "Zionic Mud"
-   ]
+   ],
+   "line": "Zionic Mud, their debut album",
+   "ital": [
+    "Zionic Mud"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -119,7 +132,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Past one in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -158,7 +174,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back for three sets",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -176,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Coachella and Primavera Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -193,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Live on KEXP in August 2024, covered by JamBase Oct 2024.",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -205,7 +230,8 @@
    "evidence_venue": "Lowbrow Palace",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000603"
+   "art_id": "ART-000603",
+   "baseline": true
   },
   {
    "date": "2016-06-04",

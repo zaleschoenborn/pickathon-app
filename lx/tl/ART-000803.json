@@ -2,7 +2,7 @@
  "art_id": "ART-000803",
  "name": "McKinley Dixon",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Who Taught You To Hate Yourself?",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "For My Mama and Anyone Who Look Like Her",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -72,7 +78,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Beloved! Paradise! Jazz!?, a Libera nominee",
+   "ital": [
+    "Beloved! Paradise! Jazz!?"
+   ],
+   "show": true
   },
   {
    "date": "2023-11",
@@ -90,7 +101,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Playing Pitchfork's festival in London that November",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -129,7 +143,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Slab, Galaxy Barn, Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -146,7 +163,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Magic, Alive! made year-end lists at BrooklynVegan, Consequence and EARMILK",
+   "ital": [
+    "Magic"
+   ],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -167,7 +189,12 @@
    "bold": [
     "Magic",
     "No. 2"
-   ]
+   ],
+   "line": "Magic, Alive!, The Independent's No. 2",
+   "ital": [
+    "Magic"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -179,7 +206,8 @@
    "evidence_venue": "The Monkey House",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000803"
+   "art_id": "ART-000803",
+   "baseline": true
   },
   {
    "date": "2021-11-04",

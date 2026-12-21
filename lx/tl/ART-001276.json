@@ -2,7 +2,7 @@
  "art_id": "ART-001276",
  "name": "Trampled by Turtles",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2008
@@ -37,7 +37,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Songs from a Ghost Town on Banjodad Records",
+   "ital": [
+    "Released Songs from a Ghost Town"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -76,7 +81,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -115,7 +123,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-10",
@@ -132,7 +143,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Duluth on Banjodad Records",
+   "ital": [
+    "Released Duluth"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -149,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Palomino #1 Bluegrass and #11 Alt",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -167,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Palomino comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-04",
@@ -184,7 +206,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Palomino on Banjodad Records",
+   "ital": [
+    "Released Palomino"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -201,7 +228,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -218,7 +248,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Coachella, Bonnaroo, Outside Lands, Lollapalooza, Newport Folk",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -235,7 +268,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-04",
@@ -252,7 +288,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Stars and Satellites on Banjodad Records",
+   "ital": [
+    "Released Stars and Satellites"
+   ],
+   "show": false
   },
   {
    "date": "2012-04",
@@ -269,7 +310,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Letterman debut Apr 24 2012",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-07",
@@ -286,7 +330,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-01",
@@ -303,7 +350,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -320,7 +370,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-07",
@@ -337,7 +390,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Wild Animals on Banjodad Records",
+   "ital": [
+    "Released Wild Animals"
+   ],
+   "show": false
   },
   {
    "date": "2018-05",
@@ -354,7 +412,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Life is Good on the Open Road on Banjodad Records",
+   "ital": [
+    "Released Life is Good on the Open Road"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -371,7 +434,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "500-cap Red Rocks, eighth appearance",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-10",
@@ -390,7 +456,12 @@
    "glyph": "record",
    "bold": [
     "Released Alpenglow on Banjodad Records"
-   ]
+   ],
+   "line": "Released Alpenglow on Banjodad Records, Thirty Tigers",
+   "ital": [
+    "Released Alpenglow"
+   ],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -408,7 +479,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Backing Alan Sparhawk on a Sub Pop album",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -420,7 +494,8 @@
    "evidence_venue": "Cabooze",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001276"
+   "art_id": "ART-001276",
+   "baseline": true
   },
   {
    "date": "2005-11-23",

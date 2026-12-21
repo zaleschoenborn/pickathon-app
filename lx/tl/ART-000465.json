@@ -2,7 +2,7 @@
  "art_id": "ART-000465",
  "name": "Futurebirds",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The band forms among University of Georgia students",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-07",
@@ -65,7 +68,12 @@
    "glyph": "record",
    "bold": [
     "Hampton's Lullaby"
-   ]
+   ],
+   "line": "Hampton's Lullaby, their first album, comes out",
+   "ital": [
+    "Hampton's Lullaby"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -84,7 +92,12 @@
    "glyph": "record",
    "bold": [
     "Baba Yaga (2013"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Baba Yaga (2013"
+   ],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -104,7 +117,12 @@
    "glyph": "record",
    "bold": [
     "Hotel Parties"
-   ]
+   ],
+   "line": "Hotel Parties, on Easy Sound",
+   "ital": [
+    "Hotel Parties"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -161,7 +179,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Hotel Parties",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-11",
@@ -178,7 +199,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -196,7 +220,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Teamwork comes out on VL4L Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -213,7 +240,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Easy Company on Dualtone",
+   "ital": [
+    "Released Easy Company"
+   ],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -231,7 +263,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Far Out Country, a double album",
+   "ital": [
+    "Far Out Country"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -243,7 +280,8 @@
    "evidence_venue": "The Earl",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000465"
+   "art_id": "ART-000465",
+   "baseline": true
   },
   {
    "date": "2010-07-31",

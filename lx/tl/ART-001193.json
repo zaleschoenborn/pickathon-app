@@ -2,7 +2,7 @@
  "art_id": "ART-001193",
  "name": "The James Hunter Six",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -37,7 +37,12 @@
    "glyph": "record",
    "bold": [
     "His solo debut"
-   ]
+   ],
+   "line": "His solo debut, on Ace",
+   "ital": [
+    "His solo debut"
+   ],
+   "show": true
   },
   {
    "date": "2006",
@@ -54,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "People Gonna Talk (Rounder, 2006) nominated for Grammy Best Traditional Blues Album (49th Grammys)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -89,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Hold On!, his first for Daptone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -106,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -124,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Whatever It Takes comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -141,7 +161,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Whatever It Takes made year-end lists at ABC News",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-03",
@@ -158,7 +181,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Nick of Time",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-02",
@@ -175,7 +201,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released With Love on Daptone",
+   "ital": [
+    "Released With Love"
+   ],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -193,7 +224,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A debut for Dan Auerbach's Easy Eye Sound",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -205,7 +239,8 @@
    "evidence_venue": "Sinclair Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001193"
+   "art_id": "ART-001193",
+   "baseline": true
   },
   {
    "date": "2013-03-28",

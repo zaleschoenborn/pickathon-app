@@ -2,7 +2,7 @@
  "art_id": "ART-000569",
  "name": "Jake Vaadeland",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "His debut EP",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -76,7 +79,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Juno in hand",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -94,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Juno for Traditional Roots Album of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -112,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A UK tour, Leeds to Brighton",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -124,7 +136,8 @@
    "evidence_venue": "Casino Regina",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000569"
+   "art_id": "ART-000569",
+   "baseline": true
   },
   {
    "date": "2023-07-06",

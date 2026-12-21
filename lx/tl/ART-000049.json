@@ -2,7 +2,7 @@
  "art_id": "ART-000049",
  "name": "Angela Autumn",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Frontiers Woman"
-   ]
+   ],
+   "line": "Frontiers Woman, her debut",
+   "ital": [
+    "Frontiers Woman"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -57,7 +62,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Electric Lizard finds listeners past the hills",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -90,7 +98,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Banjo at noon in the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -108,7 +119,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Believer, on Gar Hole",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -120,7 +134,8 @@
    "evidence_venue": "The Basement",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000049"
+   "art_id": "ART-000049",
+   "baseline": true
   },
   {
    "date": "2024-10-13",

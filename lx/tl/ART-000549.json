@@ -2,7 +2,7 @@
  "art_id": "ART-000549",
  "name": "Imarhan",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A loose group of friends starts playing together",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Imarhan made year-end lists at Bandcamp Daily and Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Temet made year-end lists at MOJO and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -97,7 +106,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Aboogi, on Hot Press's best of the year",
+   "ital": [
+    "Aboogi"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -136,7 +150,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "An afternoon set ArtsWatch enjoyed",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-01",
@@ -156,7 +173,12 @@
    "glyph": "record",
    "bold": [
     "Essam"
-   ]
+   ],
+   "line": "Essam, their fourth album",
+   "ital": [
+    "Essam"
+   ],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -173,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -185,7 +210,8 @@
    "evidence_venue": "Théâtre des Bouffes du Nord",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000549"
+   "art_id": "ART-000549",
+   "baseline": true
   },
   {
    "date": "2016-04-21",

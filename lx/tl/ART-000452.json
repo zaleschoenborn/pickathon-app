@@ -2,7 +2,7 @@
  "art_id": "ART-000452",
  "name": "Freak Mountain Ramblers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2000,
   2004
@@ -40,7 +40,10 @@
    "glyph": "flag",
    "bold": [
     "Buckets of Rain,"
-   ]
+   ],
+   "line": "\"Buckets of Rain,\" live on video",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000",
@@ -67,7 +70,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -94,7 +100,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back four years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-01",
@@ -112,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The band comes to an end",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -130,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "The Oregon Music Hall of Fame inducts them",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -142,7 +157,8 @@
    "evidence_venue": "McMenamins Crystal Ballroom",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000452"
+   "art_id": "ART-000452",
+   "baseline": true
   },
   {
    "date": "2009-07-08",

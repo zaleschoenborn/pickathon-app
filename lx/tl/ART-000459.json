@@ -2,7 +2,7 @@
  "art_id": "ART-000459",
  "name": "Friendship",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at BrooklynVegan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "First demos at Lenderman and Hartzman's house",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at BrooklynVegan, Rolling Stone and Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -100,7 +109,12 @@
    "bold": [
     "Caveman Wakes Up",
     "No. 5"
-   ]
+   ],
+   "line": "Caveman Wakes Up, Stereogum's No. 5",
+   "ital": [
+    "Caveman Wakes Up"
+   ],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -117,7 +131,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-11",
@@ -134,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -173,7 +193,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Caveman Wakes Up, a year on",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -191,7 +214,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headline the Dome in London, their own show",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -209,7 +235,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Osaka and Joyo, Japan",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -221,7 +250,8 @@
    "evidence_venue": "John Dee",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000459"
+   "art_id": "ART-000459",
+   "baseline": true
   },
   {
    "date": "2022-08-03",

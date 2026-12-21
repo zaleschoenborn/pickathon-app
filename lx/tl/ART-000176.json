@@ -2,7 +2,7 @@
  "art_id": "ART-000176",
  "name": "Cat Clyde",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ivory Castanets on Cinematic Music Group",
+   "ital": [
+    "Released Ivory Castanets"
+   ],
+   "show": false
   },
   {
    "date": "2019-06",
@@ -53,7 +58,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hunters Trance on Cinematic Music Group",
+   "ital": [
+    "Released Hunters Trance"
+   ],
+   "show": false
   },
   {
    "date": "2020-06",
@@ -70,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Good Bones",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-05",
@@ -87,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Blue Blue Blue",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -126,7 +142,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Down Rounder on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-02",
@@ -146,7 +165,12 @@
    "glyph": "record",
    "bold": [
     "Down Rounder"
-   ]
+   ],
+   "line": "Down Rounder, made at Sound City",
+   "ital": [
+    "Down Rounder"
+   ],
+   "show": true
   },
   {
    "date": "2023-10",
@@ -164,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlining Mercury Lounge and Mississippi Studios that fall",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -184,7 +211,12 @@
    "glyph": "record",
    "bold": [
     "Mud Blood Bone"
-   ]
+   ],
+   "line": "Mud Blood Bone, on Concord",
+   "ital": [
+    "Mud Blood Bone"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -196,7 +228,8 @@
    "evidence_venue": "Mercury Lounge",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000176"
+   "art_id": "ART-000176",
+   "baseline": true
   },
   {
    "date": "2017-08-17",

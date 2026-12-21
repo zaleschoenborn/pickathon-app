@@ -2,7 +2,7 @@
  "art_id": "ART-001126",
  "name": "Sunflower Bean",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017,
   2018
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The trio forms in Brooklyn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -57,7 +60,12 @@
    "glyph": "record",
    "bold": [
     "Brooklyn trio of Nick Kivlen"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Brooklyn trio of Nick Kivlen"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -74,7 +82,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Human Ceremony made year-end lists at Dork, Entertainment Weekly and Esquire",
+   "ital": [
+    "Human Ceremony made year-end lists at Dork"
+   ],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -93,7 +106,12 @@
    "glyph": "record",
    "bold": [
     "Human Ceremony (Feb 5"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Human Ceremony (Feb 5"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -138,7 +156,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -171,7 +192,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with Twentytwo in Blue",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -188,7 +212,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Twentytwo in Blue made year-end lists at BLARE"
+   ],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -206,7 +235,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Twentytwo in Blue, all three aged 22",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-03",
@@ -225,7 +257,12 @@
    "glyph": "record",
    "bold": [
     "Twentytwo in Blue came out March 23"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Twentytwo in Blue came out March 23"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -242,7 +279,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Headful of Sugar made year-end lists at Rough Trade UK and Under the Radar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-05",
@@ -260,7 +300,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headful of Sugar comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -278,7 +321,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Mortal Primetime comes out, produced by the band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -295,7 +341,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mortal Primetime made year-end lists at Dork, No Ripcord and Rolling Stone",
+   "ital": [
+    "Mortal Primetime made year-end lists at Dork"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -307,7 +358,8 @@
    "evidence_venue": "Glasslands Gallery",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001126"
+   "art_id": "ART-001126",
+   "baseline": true
   },
   {
    "date": "2015-05-23",

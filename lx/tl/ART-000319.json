@@ -2,7 +2,7 @@
  "art_id": "ART-000319",
  "name": "Dirty Martini",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2005
  ],
@@ -46,7 +46,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The debut year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005-02",
@@ -64,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their self-titled debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -82,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The three form Swan Sovereign",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-02",
@@ -100,7 +109,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening a Swan Sovereign show at Mendelssohns",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -112,7 +124,8 @@
    "evidence_venue": "Tractor Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000319"
+   "art_id": "ART-000319",
+   "baseline": true
   },
   {
    "date": "2008-09-20",

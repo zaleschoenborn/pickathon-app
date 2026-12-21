@@ -2,7 +2,7 @@
  "art_id": "ART-000593",
  "name": "Jess Williamson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Native State on Brutal Honest",
+   "ital": [
+    "Released Native State"
+   ],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -61,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Heart Song on Brutal Honest",
+   "ital": [
+    "Released Heart Song"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -78,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Cosmic Wink made year-end lists at Uncut and Under the Radar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -95,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sorceress made year-end lists at Gorilla vs. Bear and Hot Press",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -113,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "I Walked With You a Ways, as Plains",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -131,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Time Ain't Accidental, a Libera nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -148,7 +170,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -187,7 +212,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Woods, a Pumphouse session, Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -205,7 +233,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Green Man in Wales, then End of the Road",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -225,7 +256,12 @@
    "glyph": "record",
    "bold": [
     "A Mile South of Heaven"
-   ]
+   ],
+   "line": "A Mile South of Heaven, on New West",
+   "ital": [
+    "A Mile South of Heaven"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -237,7 +273,8 @@
    "evidence_venue": "Pete's Candy Store",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000593"
+   "art_id": "ART-000593",
+   "baseline": true
   },
   {
    "date": "2011-01-27",

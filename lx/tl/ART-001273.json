@@ -2,7 +2,7 @@
  "art_id": "ART-001273",
  "name": "Town Mountain",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009,
   2010,
@@ -40,7 +40,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Town Mountain starts in Asheville",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -59,7 +62,12 @@
    "glyph": "record",
    "bold": [
     "Asheville"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Asheville"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -76,7 +84,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -93,7 +104,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -110,7 +124,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -129,7 +146,12 @@
    "glyph": "record",
    "bold": [
     "Asheville"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Asheville"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -162,7 +184,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -195,7 +220,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Friday night in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-05",
@@ -214,7 +242,12 @@
    "glyph": "record",
    "bold": [
     "Town Mountain's first label album"
-   ]
+   ],
+   "line": "Town Mountain's first label album, Steady Operator, came out on Pinecastle Records.",
+   "ital": [
+    "Town Mountain's first label album"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -231,7 +264,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -248,7 +284,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -265,7 +304,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -282,7 +324,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Two IBMA Emerging Artist of the Year nominations (2014, 2017).",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -321,7 +366,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Southern Crescent that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -338,7 +386,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "2016 album Southern Crescent charted in the top ten; later signed to New West.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -357,7 +408,12 @@
    "glyph": "record",
    "bold": [
     "Southern Crescent"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Southern Crescent"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -374,7 +430,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Southern Crescent charted in the top ten; the band later signed with New West.",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-06",
@@ -391,7 +450,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -430,7 +492,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Made with Caleb Klauder",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -447,7 +512,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -465,7 +533,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Lines in the Levee comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-08",
@@ -483,7 +554,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Announce they will stop touring",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -495,7 +569,8 @@
    "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001273"
+   "art_id": "ART-001273",
+   "baseline": true
   },
   {
    "date": "2007-02-04",

@@ -2,7 +2,7 @@
  "art_id": "ART-001014",
  "name": "Rogê",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Na Veia, a Latin Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Night Dreamer Direct​-​To​-​Disc Sessions on Night Dreamer",
+   "ital": [
+    "Released Night Dreamer Direct​-​To​-​Disc Sessions"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -72,7 +80,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Curyman, on MOJO's best of the year",
+   "ital": [
+    "Curyman"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -111,7 +124,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Paddock at midnight, a dance party",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-10",
@@ -129,7 +145,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlining the Metro in Chicago that October",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-11",
@@ -149,7 +168,12 @@
    "glyph": "record",
    "bold": [
     "Curyman II"
-   ]
+   ],
+   "line": "Curyman II, with Arthur Verocai",
+   "ital": [
+    "Curyman II"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -166,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Newest good news: the Curyman II tour, 2025-2026 (dates to confirm)",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -178,7 +205,8 @@
    "evidence_venue": "Thunderbird Café and Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001014"
+   "art_id": "ART-001014",
+   "baseline": true
   },
   {
    "date": "2023-07-17",

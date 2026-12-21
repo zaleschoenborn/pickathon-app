@@ -2,7 +2,7 @@
  "art_id": "ART-000643",
  "name": "Jupiter & Okwess",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The documentary Jupiter's Dance is released",
+   "ital": [
+    "The documentary Jupiter's Dance is"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -79,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "WOMAD 2012, Glastonbury 2013",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -97,7 +108,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Hotel Univers, their first album, comes out",
+   "ital": [
+    "Hotel Univers"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -114,7 +130,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-07",
@@ -134,7 +153,12 @@
    "glyph": "record",
    "bold": [
     "Kin Sonic"
-   ]
+   ],
+   "line": "Kin Sonic, with Damon Albarn",
+   "ital": [
+    "Kin Sonic"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -151,7 +175,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Kin Sonic made year-end lists at PopMatters and The New York Times",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -190,7 +217,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Saturday night on the Treeline",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -207,7 +237,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Na Kozonga made year-end lists at MondoSonoro",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -225,7 +258,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Na Kozonga",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -242,7 +278,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -259,7 +298,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Performed at Coachella April 2023",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-01",
@@ -276,7 +318,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ekoya on Airfono",
+   "ital": [
+    "Released Ekoya"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -288,7 +335,8 @@
    "evidence_venue": "ABClub, Ancienne Belgique",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000643"
+   "art_id": "ART-000643",
+   "baseline": true
   },
   {
    "date": "2017-03-31",

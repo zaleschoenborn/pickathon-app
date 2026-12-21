@@ -2,7 +2,7 @@
  "art_id": "ART-000111",
  "name": "Bodega",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Endless Scroll made year-end lists at Earbuddy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-07",
@@ -78,7 +84,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-07",
@@ -98,7 +107,12 @@
    "glyph": "record",
    "bold": [
     "Endless Scroll"
-   ]
+   ],
+   "line": "Endless Scroll, their debut",
+   "ital": [
+    "Endless Scroll"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -149,7 +163,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Endless Scroll",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -167,7 +184,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Shiny New Model makes year-end lists",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -184,7 +204,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Broken Equipment made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-03",
@@ -202,7 +225,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Broken Equipment",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -219,7 +245,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Our Brand Could Be Yr Life on Chrysalis",
+   "ital": [
+    "Released Our Brand Could Be Yr Life"
+   ],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -236,7 +267,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released All Inside Aquarium on Chrysalis",
+   "ital": [
+    "Released All Inside Aquarium"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -248,7 +284,8 @@
    "evidence_venue": "Amos' Southend",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000111"
+   "art_id": "ART-000111",
+   "baseline": true
   },
   {
    "date": "2016-11-16",

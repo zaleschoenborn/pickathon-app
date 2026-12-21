@@ -2,7 +2,7 @@
  "art_id": "ART-001051",
  "name": "Seamus Eagan",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   1999,
   2000
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Born in Hatboro"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born in Hatboro"
+   ],
+   "show": false
   },
   {
    "date": "1995",
@@ -57,7 +62,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Solas plays its first show",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1997",
@@ -75,7 +83,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sunny Spells and Scattered Showers, rave reviews",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -95,7 +106,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "On the first Pickathon bill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000",
@@ -115,7 +129,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -133,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "On tour as the Seamus Egan Project",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -152,7 +172,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Solas reunited for a 30th anniversary tour after an eight-year hiatus.",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": []

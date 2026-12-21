@@ -2,7 +2,7 @@
  "art_id": "ART-000467",
  "name": "GA-20",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Formed while Matthew Stubbs had a break",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-08",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released GA-20 Does Hound Dog Taylor: Try It...You Might Like It! on Colemine",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-09",
@@ -79,7 +85,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Crackdown on Karma Chief",
+   "ital": [
+    "Released Crackdown"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -118,7 +129,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Chicago blues the old way",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-07",
@@ -138,7 +152,12 @@
    "glyph": "record",
    "bold": [
     "Blues Now"
-   ]
+   ],
+   "line": "Blues Now, on New West, Musselwhite leading",
+   "ital": [
+    "Blues Now"
+   ],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -156,7 +175,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Grammy nomination, with Musselwhite",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027",
@@ -173,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Traditional Blues Album, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -185,7 +210,8 @@
    "evidence_venue": "Cafe Nine",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000467"
+   "art_id": "ART-000467",
+   "baseline": true
   },
   {
    "date": "2022-03-17",

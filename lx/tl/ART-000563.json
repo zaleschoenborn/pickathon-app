@@ -2,7 +2,7 @@
  "art_id": "ART-000563",
  "name": "Jackson Boone",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Starlit"
-   ]
+   ],
+   "line": "Starlit, produced by Riley Geare",
+   "ital": [
+    "Starlit"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -109,7 +117,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A breakout set, says Vortex",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-09",
@@ -127,7 +138,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Natural Changes, cut on the coast",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -139,7 +153,8 @@
    "evidence_venue": "Alhambra Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000563"
+   "art_id": "ART-000563",
+   "baseline": true
   },
   {
    "date": "2014-09-27",

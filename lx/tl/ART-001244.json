@@ -2,7 +2,7 @@
  "art_id": "ART-001244",
  "name": "Thee Oh Sees",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released OCS on tUMULt",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -51,7 +54,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-04",
@@ -68,7 +74,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Master's Bedroom Is Worth Spending a Night In on Castle Face, Tomlab",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-04",
@@ -85,7 +94,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Help on In The Red",
+   "ital": [
+    "Released Help"
+   ],
+   "show": false
   },
   {
    "date": "2009-10",
@@ -102,7 +116,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dog Poison on Castle Face",
+   "ital": [
+    "Released Dog Poison"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -119,7 +138,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Warm Slime made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -136,7 +158,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Castlemania made year-end lists at Tiny Mix Tapes",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -153,7 +178,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Carrion Crawler / The Dream made year-end lists at Amazon and Tiny Mix Tapes",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-11",
@@ -173,7 +201,12 @@
    "glyph": "record",
    "bold": [
     "Carrion Crawler/The Dream"
-   ]
+   ],
+   "line": "Carrion Crawler/The Dream, two drum sets",
+   "ital": [
+    "Carrion Crawler/The Dream"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -190,7 +223,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Carrion Crawler / The Dream made year-end lists at Time Out London",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -207,7 +243,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Putrifiers II made year-end lists at Crack Magazine, Piccadilly Records and SPIN",
+   "ital": [
+    "Putrifiers II made year-end lists at Crack Magazine"
+   ],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -227,7 +268,12 @@
    "glyph": "record",
    "bold": [
     "Putrifiers II comes"
-   ]
+   ],
+   "line": "Putrifiers II comes out on In the Red",
+   "ital": [
+    "Putrifiers II comes"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -244,7 +290,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Floating Coffin made year-end lists at No Ripcord, PopMatters and Time Out London",
+   "ital": [
+    "Floating Coffin made year-end lists at No Ripcord"
+   ],
+   "show": true
   },
   {
    "date": "2014-04",
@@ -261,7 +312,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Drop on Castle Face",
+   "ital": [
+    "Released Drop"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -278,7 +334,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mutilator Defeated at Last made year-end lists at FLOOD, Pretty Much Amazing and Reverb",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-05",
@@ -297,7 +356,12 @@
    "glyph": "record",
    "bold": [
     "Mutilator Defeated At Last (May 18"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Mutilator Defeated At Last (May 18"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -314,7 +378,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-08",
@@ -331,7 +398,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Weird Exits followed in 2016 with two drummers, and Flood rated it 8/10.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-11",
@@ -348,7 +418,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released An Odd Entrances on Castle Face",
+   "ital": [
+    "Released An Odd Entrances"
+   ],
+   "show": false
   },
   {
    "date": "2017-08",
@@ -367,7 +442,10 @@
    "glyph": "flag",
    "bold": [
     "Thee"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-11",
@@ -384,7 +462,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Memory of a Cut off Head on Castle Face",
+   "ital": [
+    "Released Memory of a Cut off Head"
+   ],
+   "show": false
   },
   {
    "date": "2018-08",
@@ -401,7 +484,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Smote Reverser on Castle Face",
+   "ital": [
+    "Released Smote Reverser"
+   ],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -418,7 +506,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Face Stabber on Castle Face",
+   "ital": [
+    "Released Face Stabber"
+   ],
+   "show": false
   },
   {
    "date": "2020-09",
@@ -435,7 +528,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Protean Threat on Castle Face",
+   "ital": [
+    "Released Protean Threat"
+   ],
+   "show": false
   },
   {
    "date": "2020-10",
@@ -452,7 +550,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Metamorphosed on Rock Is Hell",
+   "ital": [
+    "Released Metamorphosed"
+   ],
+   "show": false
   },
   {
    "date": "2022-08",
@@ -469,7 +572,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Foul Form on Castle Face",
+   "ital": [
+    "Released A Foul Form"
+   ],
+   "show": false
   },
   {
    "date": "2023-08",
@@ -486,7 +594,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Intercepted Message on In The Red",
+   "ital": [
+    "Released Intercepted Message"
+   ],
+   "show": false
   },
   {
    "date": "2024-08",
@@ -503,7 +616,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released SORCS 80 on Castle Face",
+   "ital": [
+    "Released SORCS 80"
+   ],
+   "show": false
   },
   {
    "date": "2025-08",
@@ -520,7 +638,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released ABOMINATION REVEALED AT LAST on Deathgod Corp",
+   "ital": [
+    "Released ABOMINATION REVEALED AT LAST"
+   ],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -537,7 +660,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released OFF COURSE on Deathgod Corp",
+   "ital": [
+    "Released OFF COURSE"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -549,7 +677,8 @@
    "evidence_venue": "Hemlock Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001244"
+   "art_id": "ART-001244",
+   "baseline": true
   },
   {
    "date": "2008-06-02",

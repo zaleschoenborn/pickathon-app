@@ -2,7 +2,7 @@
  "art_id": "ART-000153",
  "name": "C.W. Stoneking",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009,
   2016
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Australian blues singer-songwriter born March 15"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Australian blues singer-songwriter born March 15"
+   ],
+   "show": false
   },
   {
    "date": "2006-09",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released King hokum",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-09",
@@ -81,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Jungle Blues on King Hokum Records",
+   "ital": [
+    "Released Jungle Blues"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -120,7 +133,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -138,7 +154,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Jungle Blues, an ARIA winner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -155,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Gon' Boogaloo made year-end lists at Double J",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -172,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -190,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Gon' Boogaloo wins the same ARIA category",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -235,7 +263,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back on his first American tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -253,7 +284,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A 23-date European tour",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -265,7 +299,8 @@
    "evidence_venue": "The Old Bar",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000153"
+   "art_id": "ART-000153",
+   "baseline": true
   },
   {
    "date": "2004-06-20",

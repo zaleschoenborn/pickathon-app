@@ -2,7 +2,7 @@
  "art_id": "ART-001114",
  "name": "Steve Gunn",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014,
   2017
@@ -37,7 +37,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Boerum Palace on Three Lobed Recordings",
+   "ital": [
+    "Released Boerum Palace"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -54,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Time Off made year-end lists at Urban Outfitters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -116,7 +127,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Just as his solo career took off",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -134,7 +148,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Way Out Weather, on Paradise of Bachelors",
+   "ital": [
+    "Way Out Weather"
+   ],
+   "show": true
   },
   {
    "date": "2014-06",
@@ -151,7 +170,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released FRKWYS Vol. 11: Cantos de Lisboa on RVNG",
+   "ital": [
+    "Released FRKWYS Vol. 11: Cantos de Lisboa"
+   ],
+   "show": false
   },
   {
    "date": "2015-02",
@@ -168,7 +192,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Seasonal Hire on Thrill Jockey",
+   "ital": [
+    "Released Seasonal Hire"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -185,7 +214,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Eyes on the Lines made year-end lists at BrooklynVegan, Drift and MOJO",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-06",
@@ -205,7 +237,12 @@
    "glyph": "record",
    "bold": [
     "Eyes on the Lines"
-   ]
+   ],
+   "line": "Eyes on the Lines, on Matador",
+   "ital": [
+    "Eyes on the Lines"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -250,7 +287,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back three years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -267,7 +307,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Unseen In Between made year-end lists at Drift, MOJO and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -284,7 +327,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Other You made year-end lists at MOJO, Uncut and Under the Radar",
+   "ital": [
+    "Other You made year-end lists at MOJO"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -301,7 +349,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-03",
@@ -318,7 +369,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Reflections Vol. 1: Let the Moon Be a Planet on RVNG",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -336,7 +390,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Daylight Daylight comes out on No Quarter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -353,7 +410,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Daylight Daylight made year-end lists at Uncut and Under the Radar",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-08",
@@ -370,7 +430,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Music for Writers on Three Lobed Recordings",
+   "ital": [
+    "Released Music for Writers"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -382,7 +447,8 @@
    "evidence_venue": "Nightlight",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001114"
+   "art_id": "ART-001114",
+   "baseline": true
   },
   {
    "date": "2013-09-09",

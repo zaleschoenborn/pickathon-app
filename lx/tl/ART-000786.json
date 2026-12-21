@@ -2,7 +2,7 @@
  "art_id": "ART-000786",
  "name": "Margo Cilker",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Pohorylle made year-end lists at Stereogum and The Observer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-11",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Pohorylle"
-   ]
+   ],
+   "line": "Pohorylle, produced by Sera Cahoone",
+   "ital": [
+    "Pohorylle"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -115,7 +123,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Four sets in one weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -135,7 +146,12 @@
    "glyph": "chart",
    "bold": [
     "No. 5"
-   ]
+   ],
+   "line": "No. 5 on Rolling Stone's country list",
+   "ital": [
+    "No. 5"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -153,7 +169,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Valley of Heart's Delight",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -171,7 +190,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Little White Cross comes out on Fossil",
+   "ital": [
+    "Little White Cross comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -183,7 +207,8 @@
    "evidence_venue": "Hotel Utah Saloon",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000786"
+   "art_id": "ART-000786",
+   "baseline": true
   },
   {
    "date": "2019-12-12",

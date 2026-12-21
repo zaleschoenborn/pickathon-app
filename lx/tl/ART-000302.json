@@ -2,7 +2,7 @@
  "art_id": "ART-000302",
  "name": "Dehd",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Water on Fire Talk",
+   "ital": [
+    "Released Water"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -62,7 +67,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Flower of Devotion, Best New Music",
+   "ital": [
+    "Flower of Devotion"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -80,7 +90,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Blue Skies comes out on Fat Possum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -97,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -136,7 +152,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Kempf&#x27;s voice won the weekend over",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -154,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Poetry, on the A.V. Club's midyear list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -171,7 +193,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Poetry made year-end lists at PopMatters, Rough Trade UK and Sound Opinions",
+   "ital": [
+    "Poetry made year-end lists at PopMatters"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -183,7 +210,8 @@
    "evidence_venue": "The Comet",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000302"
+   "art_id": "ART-000302",
+   "baseline": true
   },
   {
    "date": "2019-03-16",

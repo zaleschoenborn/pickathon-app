@@ -2,7 +2,7 @@
  "art_id": "ART-000758",
  "name": "Love As Laughter",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999-09",
@@ -53,7 +56,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Destination 2000 on Sub Pop",
+   "ital": [
+    "Released Destination 2000"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Laughter's Fifth comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Laughter's Fifth made year-end lists at No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-06",
@@ -108,7 +122,12 @@
    "glyph": "record",
    "bold": [
     "Holy"
-   ]
+   ],
+   "line": "Holy, on Isaac Brock's Glacial Pace label",
+   "ital": [
+    "Holy"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -141,7 +160,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Sam Jayne on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-12",
@@ -159,7 +181,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sam Jayne dies, at 46",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -171,7 +196,8 @@
    "evidence_venue": "Bottom of the Hill",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000758"
+   "art_id": "ART-000758",
+   "baseline": true
   },
   {
    "date": "2005-02-07",

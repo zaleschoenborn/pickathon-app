@@ -2,7 +2,7 @@
  "art_id": "ART-000973",
  "name": "Quantic",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The 5th Exotic on Tru Thoughts",
+   "ital": [
+    "Released The 5th Exotic"
+   ],
+   "show": false
   },
   {
    "date": "2004-06",
@@ -56,7 +61,12 @@
    "glyph": "record",
    "bold": [
     "Mishaps Happening comes"
-   ]
+   ],
+   "line": "Mishaps Happening comes out on [PIAS]",
+   "ital": [
+    "Mishaps Happening comes"
+   ],
+   "show": true
   },
   {
    "date": "2006-07",
@@ -73,7 +83,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released An Announcement to Answer",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-05",
@@ -93,7 +106,12 @@
    "glyph": "record",
    "bold": [
     "Magnetica"
-   ]
+   ],
+   "line": "Magnetica, his next solo album, comes out",
+   "ital": [
+    "Magnetica"
+   ],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -111,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Atlantic Oscillations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -144,7 +165,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "One in the morning at the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-11",
@@ -164,7 +188,12 @@
    "glyph": "record",
    "bold": [
     "Dancing While Falling"
-   ]
+   ],
+   "line": "Dancing While Falling, on [PIAS]",
+   "ital": [
+    "Dancing While Falling"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -176,7 +205,8 @@
    "evidence_venue": "Jazz Cafe",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000973"
+   "art_id": "ART-000973",
+   "baseline": true
   },
   {
    "date": "2003-05-16",

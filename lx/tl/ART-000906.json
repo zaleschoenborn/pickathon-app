@@ -2,7 +2,7 @@
  "art_id": "ART-000906",
  "name": "Ora Cogan",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019,
   2026
@@ -48,7 +48,12 @@
    "glyph": "record",
    "bold": [
     "Shadowland"
-   ]
+   ],
+   "line": "Shadowland, co-produced by Trish Klein",
+   "ital": [
+    "Shadowland"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -81,7 +86,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Crickets, on tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-07",
@@ -98,7 +106,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Bells in the Ruins on Prism Tongue",
+   "ital": [
+    "Released Bells in the Ruins"
+   ],
+   "show": false
   },
   {
    "date": "2023-08",
@@ -115,7 +128,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Formless on Prism Tongue",
+   "ital": [
+    "Released Formless"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -154,7 +172,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back seven years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -172,7 +193,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Hard Hearted Woman, her Sacred Bones debut",
+   "ital": [
+    "Hard Hearted Woman"
+   ],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -189,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Tyee profiled her as a musician and environmental activist, April 2026.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -207,7 +236,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Polaris long list",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -219,7 +251,8 @@
    "evidence_venue": "The Slaughtered Lamb",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000906"
+   "art_id": "ART-000906",
+   "baseline": true
   },
   {
    "date": "2024-06-06",

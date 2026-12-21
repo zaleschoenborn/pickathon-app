@@ -2,7 +2,7 @@
  "art_id": "ART-000193",
  "name": "Chatham County Line",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2008,
@@ -38,7 +38,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Chatham County Line on BonFire Records",
+   "ital": [
+    "Released Chatham County Line"
+   ],
+   "show": false
   },
   {
    "date": "2005-02",
@@ -55,7 +60,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Route 23 on Yep Roc",
+   "ital": [
+    "Released Route 23"
+   ],
+   "show": false
   },
   {
    "date": "2006-05",
@@ -72,7 +82,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Speed of the Whippoorwill on Yep Roc",
+   "ital": [
+    "Released Speed of the Whippoorwill"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -111,7 +126,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -150,7 +168,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-03",
@@ -167,7 +188,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released IV on Yep Roc",
+   "ital": [
+    "Released IV"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -206,7 +232,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Bringing Wildwood",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -223,7 +252,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Wildwood Heatseekers #33",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -241,7 +273,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Wildwood, their fifth record, comes out",
+   "ital": [
+    "Wildwood"
+   ],
+   "show": true
   },
   {
    "date": "2010-07",
@@ -258,7 +295,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Wildwood on Yep Roc",
+   "ital": [
+    "Released Wildwood"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -276,7 +318,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Tightrope splits the critics",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-05",
@@ -293,7 +338,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Tightrope on Yep Roc",
+   "ital": [
+    "Released Tightrope"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -312,7 +362,12 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Five No. 1 albums"
+   ],
+   "show": false
   },
   {
    "date": "2016-09",
@@ -329,7 +384,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Autumn on Yep Roc",
+   "ital": [
+    "Released Autumn"
+   ],
+   "show": false
   },
   {
    "date": "2020-04",
@@ -346,7 +406,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Strange Fascination on Yep Roc",
+   "ital": [
+    "Released Strange Fascination"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -364,7 +429,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Hiyo comes out, reaching for something cinematic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-01",
@@ -384,7 +452,12 @@
    "bold": [
     "Hiyo",
     "No. 1"
-   ]
+   ],
+   "line": "Hiyo, Jan 26 2024, No. 1 bluegrass",
+   "ital": [
+    "Hiyo"
+   ],
+   "show": false
   },
   {
    "date": "2024-01",
@@ -403,7 +476,12 @@
    "glyph": "chart",
    "bold": [
     "Four No. 1s on Top Bluegrass Albums (Autumn"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Four No. 1s"
+   ],
+   "show": false
   },
   {
    "date": "2024-01",
@@ -420,7 +498,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hiyo on Yep Roc",
+   "ital": [
+    "Released Hiyo"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -432,7 +515,8 @@
    "evidence_venue": "Visulite Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000193"
+   "art_id": "ART-000193",
+   "baseline": true
   },
   {
    "date": "2005-02-26",

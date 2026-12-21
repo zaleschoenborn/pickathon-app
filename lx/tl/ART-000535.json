@@ -2,7 +2,7 @@
  "art_id": "ART-000535",
  "name": "Humbird",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Where Else",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-08",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Pharmakon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-10",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Still Life",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-04",
@@ -96,7 +105,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Right On on Nettwerk",
+   "ital": [
+    "Released Right On"
+   ],
+   "show": false
   },
   {
    "date": "2024-04",
@@ -114,7 +128,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Right On, cut live to tape",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -147,7 +164,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Right On, a year out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -165,7 +185,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Morning When It Comes, on Nettwerk",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -177,7 +200,8 @@
    "evidence_venue": "Hook & Ladder Theater",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000535"
+   "art_id": "ART-000535",
+   "baseline": true
   },
   {
    "date": "2023-04-27",

@@ -2,7 +2,7 @@
  "art_id": "ART-001067",
  "name": "Sharon Van Etten",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sharon Van Etten",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-05",
@@ -53,7 +56,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Because I Was in Love on Language of Stone",
+   "ital": [
+    "Released Because I Was in Love"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -70,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -87,7 +98,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Epic made year-end lists at Cokemachineglow, One Thirty BPM and Stereogum",
+   "ital": [
+    "Epic made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -105,7 +121,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Tramp, on Jagjaguwar",
+   "ital": [
+    "Tramp"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -122,7 +143,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-01",
@@ -139,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-03",
@@ -156,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -201,7 +231,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Tramp",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -219,7 +252,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Are We There comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -236,7 +272,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -253,7 +292,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Remind Me Tomorrow made year-end lists at Albumism, Billboard and BrooklynVegan",
+   "ital": [
+    "Remind Me Tomorrow made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2019-03",
@@ -270,7 +314,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-06",
@@ -287,7 +334,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Glastonbury June 2019 and Newport Folk 2021",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-12",
@@ -304,7 +354,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-03",
@@ -321,7 +374,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released OH NO on Polyvinyl",
+   "ital": [
+    "Released OH NO"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -338,7 +396,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -355,7 +416,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at Good Morning America",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-01",
@@ -372,7 +436,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Strays on Loma Vista",
+   "ital": [
+    "Released Strays"
+   ],
+   "show": false
   },
   {
    "date": "2023-02",
@@ -389,7 +458,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-02",
@@ -409,7 +481,12 @@
    "glyph": "record",
    "bold": [
     "With the Attachment Theory"
-   ]
+   ],
+   "line": "With the Attachment Theory, then a world tour",
+   "ital": [
+    "With the Attachment Theory"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -426,7 +503,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Remind Me Tomorrow made year-end lists at Consequence",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -443,7 +523,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Swet Deth on Merge",
+   "ital": [
+    "Released Swet Deth"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -455,7 +540,8 @@
    "evidence_venue": "The End",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001067"
+   "art_id": "ART-001067",
+   "baseline": true
   },
   {
    "date": "2007-06-09",

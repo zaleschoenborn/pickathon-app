@@ -2,7 +2,7 @@
  "art_id": "ART-001155",
  "name": "The Barbaras",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Sallie Ford and the Sound Outside on Letterman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -55,7 +58,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Oh My God Barbara, their first record",
+   "ital": [
+    "Oh My God Barbara"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -94,7 +102,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Grove, On the Farm, Lucky Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -112,7 +123,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Rollercoasters jumps across eras and styles",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-07",
@@ -130,7 +144,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Charley Crockett at Edgefield",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -142,7 +159,8 @@
    "evidence_venue": "Hi-Tone",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001155"
+   "art_id": "ART-001155",
+   "baseline": true
   }
  ]
 }

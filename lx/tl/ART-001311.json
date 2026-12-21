@@ -2,7 +2,7 @@
  "art_id": "ART-001311",
  "name": "Virginia Wing",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Started as a pair in Manchester",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Measures of Joy made year-end lists at The Skinny",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Forward Constant Motion made year-end lists at Loud and Quiet and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -88,7 +97,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-06",
@@ -105,7 +117,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-06",
@@ -125,7 +140,12 @@
    "glyph": "record",
    "bold": [
     "Ecstatic Arrow"
-   ]
+   ],
+   "line": "Ecstatic Arrow, on Fire Records",
+   "ital": [
+    "Ecstatic Arrow"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -158,7 +178,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Past 1 a.m. on Starlight",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -175,7 +198,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "private LIFE made year-end lists at Loud and Quiet",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-02",
@@ -193,7 +219,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "private LIFE",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -205,7 +234,8 @@
    "evidence_venue": "The Waiting Room",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001311"
+   "art_id": "ART-001311",
+   "baseline": true
   },
   {
    "date": "2015-04-02",

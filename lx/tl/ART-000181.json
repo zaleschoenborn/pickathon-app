@@ -2,7 +2,7 @@
  "art_id": "ART-000181",
  "name": "Cedric Burnside",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019,
   2022
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Born in Memphis Aug 26"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born in Memphis Aug 26"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Blues Music Awards Drummer of the Year four years in a row.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -101,7 +112,10 @@
    "glyph": "award",
    "bold": [
     "Benton County Relic"
-   ]
+   ],
+   "line": "Benton County Relic, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -118,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Benton County Relic made year-end lists at MOJO and The Bitter Southerner",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -157,7 +174,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -175,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Blues Music Awards Drummer of the Year, four times before",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -192,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Traditional Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -209,7 +235,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -226,7 +255,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I Be Trying made year-end lists at MOJO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -271,7 +303,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back three years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -288,7 +323,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Best Traditional Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -305,7 +343,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -322,7 +363,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A fourth nomination followed at the 67th for Hill Country Love (grammy.com)",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -334,7 +378,8 @@
    "evidence_venue": "Studenterhuset",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000181"
+   "art_id": "ART-000181",
+   "baseline": true
   },
   {
    "date": "2008-12-12",

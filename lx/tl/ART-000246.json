@@ -2,7 +2,7 @@
  "art_id": "ART-000246",
  "name": "Colby T. Helms",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Tales of Misfortune"
-   ]
+   ],
+   "line": "Tales of Misfortune, no drums",
+   "ital": [
+    "Tales of Misfortune"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -72,7 +77,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Fronting the Virginia Creepers",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -90,7 +98,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "One for the Losers",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -102,7 +113,8 @@
    "evidence_venue": "5 Points Music Sanctuary",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000246"
+   "art_id": "ART-000246",
+   "baseline": true
   },
   {
    "date": "2026-10-17",

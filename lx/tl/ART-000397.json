@@ -2,7 +2,7 @@
  "art_id": "ART-000397",
  "name": "Elephant Revival",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The band forms in Nederland, Colorado",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-05",
@@ -55,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A goodbye night at Red Rocks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -73,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "One show at Planet Bluegrass in Lyons",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -118,7 +127,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A whole weekend, Paddock to the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-04",
@@ -136,7 +148,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlining Denver's Mission Ballroom again",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -148,7 +163,8 @@
    "evidence_venue": "Boulder Theater",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000397"
+   "art_id": "ART-000397",
+   "baseline": true
   },
   {
    "date": "2009-12-13",

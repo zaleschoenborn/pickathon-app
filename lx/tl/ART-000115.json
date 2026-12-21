@@ -2,7 +2,7 @@
  "art_id": "ART-000115",
  "name": "Bombino",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Agadez"
-   ]
+   ],
+   "line": "Agadez, on Cumbancha",
+   "ital": [
+    "Agadez"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -92,7 +97,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His farm introduction",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -109,7 +117,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -126,7 +137,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Nomad made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -143,7 +157,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-04",
@@ -161,7 +178,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Nomad, produced by Dan Auerbach",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -178,7 +198,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Azel made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -195,7 +218,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -214,7 +240,12 @@
    "glyph": "record",
    "bold": [
     "Azel"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Azel"
+   ],
+   "show": false
   },
   {
    "date": "2018-05",
@@ -231,7 +262,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Deran on Partisan",
+   "ital": [
+    "Released Deran"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -249,7 +285,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Deran draws a Grammy nomination for Bombino",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -266,7 +305,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -284,7 +326,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Sahel, his next record, comes out",
+   "ital": [
+    "Sahel"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -301,7 +348,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sahel made year-end lists at Passion of the Weiss and PopMatters",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -313,7 +363,8 @@
    "evidence_venue": "The Cedar Cultural Center",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000115"
+   "art_id": "ART-000115",
+   "baseline": true
   },
   {
    "date": "2011-07-15",

@@ -2,7 +2,7 @@
  "art_id": "ART-000416",
  "name": "Esther Rose",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released This Time Last Night",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -61,7 +64,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released You Made It This Far on Father/Daughter",
+   "ital": [
+    "Released You Made It This Far"
+   ],
+   "show": false
   },
   {
    "date": "2021-03",
@@ -78,7 +86,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released How Many Times on Father/Daughter",
+   "ital": [
+    "Released How Many Times"
+   ],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -96,7 +109,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Safe to Run makes Paste's year list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -116,7 +132,12 @@
    "glyph": "record",
    "bold": [
     "Want"
-   ]
+   ],
+   "line": "Want, her fifth album, on New West",
+   "ital": [
+    "Want"
+   ],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -134,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "London and the Latitude festival in Suffolk",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-12",
@@ -153,7 +177,12 @@
    "glyph": "record",
    "bold": [
     "Want"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Want"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -186,7 +215,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Want, a year out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -205,7 +237,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-31",
@@ -224,7 +259,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -236,7 +274,8 @@
    "evidence_venue": "Schubas Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000416"
+   "art_id": "ART-000416",
+   "baseline": true
   },
   {
    "date": "2017-09-22",

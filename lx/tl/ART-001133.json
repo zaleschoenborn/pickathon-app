@@ -2,7 +2,7 @@
  "art_id": "ART-001133",
  "name": "Sweeping Promises",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The duo moves from Arkansas to Boston",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -63,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Hunger for a Way Out, on Feel It",
+   "ital": [
+    "Hunger for a Way Out"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -102,7 +110,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "My Eraser, filmed at the Slab",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -119,7 +130,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-06",
@@ -137,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Good Living, on Feel It and Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -157,7 +174,12 @@
    "glyph": "record",
    "bold": [
     "You Say I Romanticize comes"
-   ]
+   ],
+   "line": "You Say I Romanticize comes out on Sub Pop",
+   "ital": [
+    "You Say I Romanticize comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -169,7 +191,8 @@
    "evidence_venue": "miniBar",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001133"
+   "art_id": "ART-001133",
+   "baseline": true
   },
   {
    "date": "2023-08-10",

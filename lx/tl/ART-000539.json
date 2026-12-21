@@ -2,7 +2,7 @@
  "art_id": "ART-000539",
  "name": "I Draw Slow",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2016
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Redhills was their second album; White Wave Chapel"
-   ]
+   ],
+   "line": "Redhills was their second album; White Wave Chapel, the third, came in early 2014.",
+   "ital": [
+    "Redhills was their second album; White Wave Chapel"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -92,7 +97,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -109,7 +117,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "White Wave Chapel released early 2014 (reviewed by Hot Press February 27, 2014).",
+   "ital": [
+    "White Wave Chapel"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -154,7 +167,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back three years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -171,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -188,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-04",
@@ -206,7 +228,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Turn Your Face to the Sun, on Compass",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -218,7 +243,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000539"
+   "art_id": "ART-000539",
+   "baseline": true
   },
   {
    "date": "2018-07-13",

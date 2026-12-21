@@ -2,7 +2,7 @@
  "art_id": "ART-001120",
  "name": "Sudan Archives",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Two EPs"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Two EPs"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -55,7 +60,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sudan Archives made year-end lists at FACT",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -74,7 +82,12 @@
    "glyph": "record",
    "bold": [
     "Brittney Parks"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Brittney Parks"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -91,7 +104,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sink made year-end lists at Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -130,7 +146,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Months before her first album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -147,7 +166,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -164,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-11",
@@ -182,7 +207,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Athena, Stereogum's Album of the Week",
+   "ital": [
+    "Athena"
+   ],
+   "show": true
   },
   {
    "date": "2019-11",
@@ -199,7 +229,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -216,7 +249,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -234,7 +270,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Natural Brown Prom Queen",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -251,7 +290,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -268,7 +310,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-01",
@@ -285,7 +330,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -302,7 +350,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "THE BPM made year-end lists at Beats Per Minute, Billboard and Clash",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -319,7 +370,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Jan-Feb 2026 North American headline tour incl",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -331,7 +385,8 @@
    "evidence_venue": "Zebulon",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001120"
+   "art_id": "ART-001120",
+   "baseline": true
   },
   {
    "date": "2018-06-09",

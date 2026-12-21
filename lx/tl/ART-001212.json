@@ -2,7 +2,7 @@
  "art_id": "ART-001212",
  "name": "The Relatives",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The brothers form the group in Dallas",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A reunion show at the Continental Club",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -70,7 +76,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -87,7 +96,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Critics' Poll Artist Deserving More Attention, Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-02",
@@ -105,7 +117,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Rev. Gean West dies",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-01",
@@ -123,7 +138,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Don't Let Me Fall, from the Numero Group",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -135,7 +153,8 @@
    "evidence_venue": "Mercy Lounge",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001212"
+   "art_id": "ART-001212",
+   "baseline": true
   },
   {
    "date": "2012-09-14",

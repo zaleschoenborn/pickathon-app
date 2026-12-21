@@ -2,7 +2,7 @@
  "art_id": "ART-000477",
  "name": "Ginny Hawker",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "She meets Tracy Schwarz at a fiddle camp",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -80,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Draw Closer, with Tracy Schwarz, on Rounder",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -125,7 +134,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Ballads in harmony on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -143,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Tracy Schwarz dies, at 86",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

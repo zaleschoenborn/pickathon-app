@@ -2,7 +2,7 @@
  "art_id": "ART-000005",
  "name": "1939 Ensemble",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -60,7 +60,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Drums and vibes on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-01",
@@ -77,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-01",
@@ -97,7 +103,12 @@
    "glyph": "record",
    "bold": [
     "Beats & Saints"
-   ]
+   ],
+   "line": "Beats & Saints, on Jealous Butcher",
+   "ital": [
+    "Beats & Saints"
+   ],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -115,7 +126,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "José Medeles in the stage production The Foggy Dew",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -127,7 +141,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000005"
+   "art_id": "ART-000005",
+   "baseline": true
   },
   {
    "date": "2017-04-19",

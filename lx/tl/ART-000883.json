@@ -2,7 +2,7 @@
  "art_id": "ART-000883",
  "name": "Nick Shoulders",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Lonely Like Me on Tape Dad",
+   "ital": [
+    "Released Lonely Like Me"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -54,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Helps start Gar Hole Records that fall",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -72,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Western AF videos go viral",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -111,7 +122,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Croon and whistle on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-09",
@@ -128,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "First Billboard chart entry Sep 2023: No",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-09",
@@ -148,7 +165,12 @@
    "glyph": "chart",
    "bold": [
     "All Bad"
-   ]
+   ],
+   "line": "All Bad, his first Billboard chart entry",
+   "ital": [
+    "All Bad"
+   ],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -165,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-10",
@@ -183,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Refugia Blues comes out that October",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -195,7 +223,8 @@
    "evidence_venue": "Hi-Dive",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000883"
+   "art_id": "ART-000883",
+   "baseline": true
   },
   {
    "date": "2021-07-01",

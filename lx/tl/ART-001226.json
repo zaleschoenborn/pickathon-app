@@ -2,7 +2,7 @@
  "art_id": "ART-001226",
  "name": "The Tender Things",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Moves from Cincinnati to Austin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -69,7 +75,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Self-titled debut in 2018; third LP That Texas Touch in 2023.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -87,7 +96,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "How You Make a Fool, on Spaceflight",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -106,7 +118,12 @@
    "glyph": "record",
    "bold": [
     "Jesse Ebaugh's Austin band The Tender Things"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Jesse Ebaugh's Austin band The Tender Things"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -123,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -141,7 +161,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "That Texas Touch",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -153,7 +176,8 @@
    "evidence_venue": "Gruene Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001226"
+   "art_id": "ART-001226",
+   "baseline": true
   }
  ]
 }

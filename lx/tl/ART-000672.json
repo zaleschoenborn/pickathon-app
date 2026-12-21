@@ -2,7 +2,7 @@
  "art_id": "ART-000672",
  "name": "Kevin Burke & Casey Neill",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Portland, with Mícheál Ó Domhnaill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002-09",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A National Heritage Fellowship",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Ireland's Gradam Ceoil award for Burke",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -83,7 +92,8 @@
    "evidence_venue": "Poor David's Pub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000672"
+   "art_id": "ART-000672",
+   "baseline": true
   },
   {
    "date": "1984-09-21",

@@ -2,7 +2,7 @@
  "art_id": "ART-001340",
  "name": "Wild Pink",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Wild Pink made year-end lists at The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Yolk in the Fur on Stereogum's best",
+   "ital": [
+    "Yolk in the Fur"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "A Billion Little Lights made year-end lists at Chorus.fm, Our Culture and The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -105,7 +119,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "ILYSM made year-end lists at Consequence of Sound"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -122,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Strawberry Eraser made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -140,7 +162,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dulling the Horns",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -173,7 +198,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Sunday evening in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -193,7 +221,12 @@
    "glyph": "record",
    "bold": [
     "Still Coming Down"
-   ]
+   ],
+   "line": "Still Coming Down, on Fire Talk",
+   "ital": [
+    "Still Coming Down"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -205,7 +238,8 @@
    "evidence_venue": "Pianos",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001340"
+   "art_id": "ART-001340",
+   "baseline": true
   },
   {
    "date": "2022-11-17",

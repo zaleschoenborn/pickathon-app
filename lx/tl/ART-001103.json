@@ -2,7 +2,7 @@
  "art_id": "ART-001103",
  "name": "Southeast Engine",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Indie-folk band from Athens"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Indie-folk band from Athens"
+   ],
+   "show": false
   },
   {
    "date": "2005-06",
@@ -55,7 +60,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Coming to Terms with Gravity",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-10",
@@ -72,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Wheel Within a Wheel",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-02",
@@ -89,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released From the Forest to the Sea",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -107,7 +121,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Canary, an Appalachian concept record",
+   "ital": [
+    "Canary"
+   ],
+   "show": true
   },
   {
    "date": "2011-03",
@@ -124,7 +143,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Fourth album Canary won glowing reviews from Paste and The A.V. Club.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -169,7 +191,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Around the time the band split",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -186,7 +211,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The band split around 2012; Remnant released Big Doors in September 2024.",
+   "ital": [
+    "The band split around 2012; Remnant"
+   ],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -204,7 +234,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Big Doors with the Signs, Remnant solo",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -216,7 +249,8 @@
    "evidence_venue": "The Grog Shop",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001103"
+   "art_id": "ART-001103",
+   "baseline": true
   }
  ]
 }

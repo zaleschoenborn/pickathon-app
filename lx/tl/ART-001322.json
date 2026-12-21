@@ -2,7 +2,7 @@
  "art_id": "ART-001322",
  "name": "Wayne Graham",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -58,7 +58,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Between two Tyler Childers runs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -76,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Tyler Childers that spring",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-09",
@@ -94,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Childers again at Red Rocks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -114,7 +123,12 @@
    "glyph": "record",
    "bold": [
     "Bastion"
-   ]
+   ],
+   "line": "Bastion, on Hickman Holler",
+   "ital": [
+    "Bastion"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -126,7 +140,8 @@
    "evidence_venue": "The Pour House Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001322"
+   "art_id": "ART-001322",
+   "baseline": true
   },
   {
    "date": "2019-06-20",

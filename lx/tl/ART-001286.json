@@ -2,7 +2,7 @@
  "art_id": "ART-001286",
  "name": "TV Priest",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Form in London"
-   ]
+   ],
+   "line": "Form in London, sign to Sub Pop",
+   "ital": [
+    "Form in London"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-02",
@@ -84,7 +92,12 @@
    "glyph": "record",
    "bold": [
     "Uppers"
-   ]
+   ],
+   "line": "Uppers, their Sub Pop debut",
+   "ital": [
+    "Uppers"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -123,7 +136,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "One in the morning, the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-06",
@@ -143,7 +159,12 @@
    "glyph": "record",
    "bold": [
     "My Other People comes"
-   ]
+   ],
+   "line": "My Other People comes out on Sub Pop",
+   "ital": [
+    "My Other People comes"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -163,7 +184,12 @@
    "glyph": "record",
    "bold": [
     "Cartoons"
-   ]
+   ],
+   "line": "Cartoons, on Kartel",
+   "ital": [
+    "Cartoons"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -175,7 +201,8 @@
    "evidence_venue": "The Shacklewell Arms",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001286"
+   "art_id": "ART-001286",
+   "baseline": true
   },
   {
    "date": "2022-11-10",

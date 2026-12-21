@@ -2,7 +2,7 @@
  "art_id": "ART-000568",
  "name": "Jake Kohn",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "An Opry debut and an Atlantic deal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -76,7 +79,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Lucky Barn, a Pumphouse session, the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -94,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Sierra Ferrell, the Ritz to the 9:30 Club",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -112,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Where Do We Go From Here?, on Atlantic",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -124,7 +136,8 @@
    "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000568"
+   "art_id": "ART-000568",
+   "baseline": true
   },
   {
    "date": "2023-09-23",

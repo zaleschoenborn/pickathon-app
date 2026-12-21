@@ -2,7 +2,7 @@
  "art_id": "ART-000961",
  "name": "Preservation Hall Jazz Band",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1966",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -70,7 +76,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -87,7 +96,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at American Songwriter and Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-04",
@@ -104,7 +116,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released American Legacies",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -121,7 +136,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released St Peter & 57th St on Rounder",
+   "ital": [
+    "Released St Peter & 57th St"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -138,7 +158,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -155,7 +178,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "That's It! made year-end lists at Obscure Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-07",
@@ -172,7 +198,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -190,7 +219,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A tuba trip to Cuba",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-04",
@@ -209,7 +241,12 @@
    "glyph": "record",
    "bold": [
     "Released So It Is on Sony"
-   ]
+   ],
+   "line": "Released So It Is on Sony, Sub Pop",
+   "ital": [
+    "Released So It Is"
+   ],
+   "show": false
   },
   {
    "date": "2017-04",
@@ -226,7 +263,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -259,7 +299,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A Tuba to Cuba, just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -277,7 +320,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Tuba to Cuba comes out on Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -294,7 +340,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Saturday Night Live",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -311,7 +360,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "In 2025 the band released For Fat Man with Preservation Brass.",
+   "ital": [
+    "In 2025 the band"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -328,7 +382,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "For Fat Man (Sub Pop, 2025) Grammy nominee, Best Regional Roots Music Album",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -346,7 +403,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nominee, Regional Roots",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -358,7 +418,8 @@
    "evidence_venue": "Guthrie Theater",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000961"
+   "art_id": "ART-000961",
+   "baseline": true
   },
   {
    "date": "1969-03-09",

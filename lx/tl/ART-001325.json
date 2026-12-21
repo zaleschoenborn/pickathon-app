@@ -2,7 +2,7 @@
  "art_id": "ART-001325",
  "name": "Wednesday",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released yep definitely",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I Was Trying to Describe You to Someone made year-end lists at The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -71,7 +77,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Twin Plagues, on Stereogum's list",
+   "ital": [
+    "Twin Plagues"
+   ],
+   "show": true
   },
   {
    "date": "2022-03",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mowing the Leaves Instead of Piling 'em Up on Orindal",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -127,7 +141,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Still playing clubs that summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -147,7 +164,12 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "Rat Saw God, Paste's No. 1",
+   "ital": [
+    "Rat Saw God"
+   ],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -165,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Primavera Sound in June, after the clubs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -182,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -199,7 +227,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-01",
@@ -216,7 +247,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -233,7 +267,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Bleeds made year-end lists at Beats Per Minute, Chorus.fm and Clash",
+   "ital": [
+    "Bleeds made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -250,7 +289,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -267,7 +309,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Colbert performance May 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -284,7 +329,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Newest: they played Colbert in May 2025 (Wikipedia)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -301,7 +349,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Co-headline tour with Mannequin Pussy Oct 30-Nov 18 2026",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -313,7 +364,8 @@
    "evidence_venue": "The Mothlight",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001325"
+   "art_id": "ART-001325",
+   "baseline": true
   },
   {
    "date": "2021-08-28",

@@ -2,7 +2,7 @@
  "art_id": "ART-000504",
  "name": "Hannah Juanita",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-08",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Tennessee Songbird"
-   ]
+   ],
+   "line": "Tennessee Songbird, Alt Country top three",
+   "ital": [
+    "Tennessee Songbird"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy.com one of five female artists shaping country's future",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -99,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Her first tour of Europe and the UK",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -138,7 +152,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back to Nashville, Loretta along",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -156,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy.com names her among country's future",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-07",
@@ -173,7 +193,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Magnolia Sessions on Anti-Corp",
+   "ital": [
+    "Released The Magnolia Sessions"
+   ],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -190,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-31",
@@ -209,7 +237,12 @@
    "when": "future",
    "future": true,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released a Magnolia Sessions recording with Anti-Corp Music, then toured Europe in August.",
+   "ital": [
+    "Released a Magnolia Sessions recording with Anti-Corp Music"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -221,7 +254,8 @@
    "evidence_venue": "The 5 Spot",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000504"
+   "art_id": "ART-000504",
+   "baseline": true
   },
   {
    "date": "2023-02-17",

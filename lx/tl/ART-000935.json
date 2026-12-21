@@ -2,7 +2,7 @@
  "art_id": "ART-000935",
  "name": "Pharis & Jason Romero",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Husband-and-wife duo from Horsefly"
-   ]
+   ],
+   "line": "Husband-and-wife duo from Horsefly, British Columbia; Jason builds banjos as J. Romero Banjos.",
+   "ital": [
+    "Husband-and-wife duo from Horsefly"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -55,7 +60,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First album as a duo"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -75,7 +85,10 @@
    "glyph": "award",
    "bold": [
     "A Passing Glimpse"
-   ]
+   ],
+   "line": "A Passing Glimpse, a Canadian Folk award",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -120,7 +133,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Songs and handmade banjos",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-03",
@@ -137,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Wanderer I'll Stay",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -155,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Juno for A Wanderer I'll Stay",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -172,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -189,7 +214,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -206,7 +234,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -223,7 +254,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -240,7 +274,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Bet on Love made year-end lists at PopMatters",
+   "ital": [
+    "Bet"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -257,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -276,7 +318,12 @@
    "glyph": "chart",
    "bold": [
     "Tell 'Em You Were Gold (Smithsonian Folkways"
-   ]
+   ],
+   "line": "Tell 'Em You Were Gold (Smithsonian Folkways, 2022) won the 2023 Juno",
+   "ital": [
+    "Tell 'Em You Were Gold (Smithsonian Folkways"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -293,7 +340,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -310,7 +360,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -327,7 +380,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Yahoo Canada headline says 3rd Juno win, claimed]",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -345,7 +401,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "These Are the Days That Turn into Years",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -357,7 +416,8 @@
    "evidence_venue": "Green Note",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000935"
+   "art_id": "ART-000935",
+   "baseline": true
   },
   {
    "date": "2015-10-07",

@@ -2,7 +2,7 @@
  "art_id": "ART-000974",
  "name": "Quasi",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Coomes and Weiss start Quasi in Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1997-03",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released R&B Transmogrification on Up",
+   "ital": [
+    "Released R&B Transmogrification"
+   ],
+   "show": false
   },
   {
    "date": "1998",
@@ -72,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Backing Elliott Smith on tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1998-04",
@@ -92,7 +103,12 @@
    "bold": [
     "Released Featuring \"Birds\" on Domino",
     "Birds"
-   ]
+   ],
+   "line": "Released Featuring \"Birds\" on Domino, Up",
+   "ital": [
+    "Released Featuring \"Birds\""
+   ],
+   "show": false
   },
   {
    "date": "1999-09",
@@ -109,7 +125,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Field Studies on Up",
+   "ital": [
+    "Released Field Studies"
+   ],
+   "show": false
   },
   {
    "date": "2001-08",
@@ -126,7 +147,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Sword of God on Touch and Go",
+   "ital": [
+    "Released The Sword of God"
+   ],
+   "show": false
   },
   {
    "date": "2003-09",
@@ -143,7 +169,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hot Shit! on Touch and Go",
+   "ital": [
+    "Released Hot Shit!"
+   ],
+   "show": false
   },
   {
    "date": "2006-03",
@@ -160,7 +191,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released When the Going Gets Dark on Touch and Go, Domino",
+   "ital": [
+    "Released When the Going Gets Dark"
+   ],
+   "show": false
   },
   {
    "date": "2010-02",
@@ -177,7 +213,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released American Gong on Kill Rock Stars",
+   "ital": [
+    "Released American Gong"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -195,7 +236,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "TIME puts Mole City among the year's ten best",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-02",
@@ -215,7 +259,12 @@
    "glyph": "record",
    "bold": [
     "Breaking the Balls of History"
-   ]
+   ],
+   "line": "Breaking the Balls of History, their tenth record",
+   "ital": [
+    "Breaking the Balls of History"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -254,7 +303,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three sets in two days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -271,7 +323,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -283,7 +338,8 @@
    "evidence_venue": "La Luna",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000974"
+   "art_id": "ART-000974",
+   "baseline": true
   },
   {
    "date": "1997-08-24",

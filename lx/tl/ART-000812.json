@@ -2,7 +2,7 @@
  "art_id": "ART-000812",
  "name": "mercury",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -75,7 +78,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three sets over the weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -92,7 +98,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -110,7 +119,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The single Mess, and a run with holywatr",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027-02",
@@ -127,7 +139,10 @@
    "when": "future",
    "future": true,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -139,7 +154,8 @@
    "evidence_venue": "Playhouse, Whitley Bay",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000812"
+   "art_id": "ART-000812",
+   "baseline": true
   },
   {
    "date": "2020-10-03",

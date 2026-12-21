@@ -2,7 +2,7 @@
  "art_id": "ART-000613",
  "name": "John Doe",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Meet John Doe on DGC",
+   "ital": [
+    "Released Meet John Doe"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -51,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005-03",
@@ -68,7 +76,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Forever Hasn't Happened Yet on Yep Roc",
+   "ital": [
+    "Released Forever Hasn't Happened Yet"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -86,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Country Club, with The Sadies",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -104,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Keeper comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-04",
@@ -121,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Westerner",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-05",
@@ -141,7 +163,12 @@
    "glyph": "record",
    "bold": [
     "Fables in a Foreign Land"
-   ]
+   ],
+   "line": "Fables in a Foreign Land, on Fat Possum",
+   "ital": [
+    "Fables in a Foreign Land"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -159,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Bob Dylan and Lucinda Williams",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -171,7 +201,8 @@
    "evidence_venue": "Whisky a Go Go",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000613"
+   "art_id": "ART-000613",
+   "baseline": true
   },
   {
    "date": "1985-03-10",

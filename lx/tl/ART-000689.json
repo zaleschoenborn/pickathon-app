@@ -2,7 +2,7 @@
  "art_id": "ART-000689",
  "name": "Kurt Vile",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Released Constant Hitmaker on Woodsist"
-   ]
+   ],
+   "line": "Released Constant Hitmaker on Woodsist, Gulcher",
+   "ital": [
+    "Released Constant Hitmaker"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -55,7 +60,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Childish Prodigy made year-end lists at Tiny Mix Tapes and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-03",
@@ -72,7 +80,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released God Is Saying This to You on Mexican Summer",
+   "ital": [
+    "Released God Is Saying This to You"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -90,7 +103,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Smoke Ring for My Halo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -107,7 +123,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "So Outta Reach made year-end lists at One Thirty BPM",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -146,7 +165,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Wakin on a Pretty Daze year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -163,7 +185,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -180,7 +205,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -198,7 +226,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "b'lieve i'm goin down comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -215,7 +246,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "b'lieve i'm goin down... made year-end lists at A.V. Club, American Songwriter and Clash",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -232,7 +266,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -249,7 +286,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-12",
@@ -266,7 +306,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-03",
@@ -285,7 +328,10 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "'Pretty Pimpin' No. 1 Adult Alternative Mar 2016",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -302,7 +348,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-10",
@@ -321,7 +370,12 @@
    "glyph": "record",
    "bold": [
     "Released Lotta Sea Lice on Matador"
-   ]
+   ],
+   "line": "Released Lotta Sea Lice on Matador, Marathon Artists, Milk!",
+   "ital": [
+    "Released Lotta Sea Lice"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -338,7 +392,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Bottle It In made year-end lists at Digital Trends, Drift and Far Out Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -355,7 +412,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -372,7 +432,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Speed, Sound, Lonely KV made year-end lists at Northern Transmissions Best Albums of",
+   "ital": [
+    "Speed"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -389,7 +454,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "(watch my moves) made year-end lists at Les Inrocks, MOJO and Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -406,7 +474,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Smoke Ring for My Halo made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -424,7 +495,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Philadelphia's been good to me, on Verve",
+   "ital": [
+    "Philadelphia's been good to me"
+   ],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -441,7 +517,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -453,7 +532,8 @@
    "evidence_venue": "The Fire",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000689"
+   "art_id": "ART-000689",
+   "baseline": true
   },
   {
    "date": "2009-11-05",

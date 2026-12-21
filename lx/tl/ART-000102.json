@@ -2,7 +2,7 @@
  "art_id": "ART-000102",
  "name": "Blind Pilot",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Portland indie-folk band from Astoria"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Portland indie-folk band from Astoria"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -97,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -116,7 +130,12 @@
    "glyph": "chart",
    "bold": [
     "No. 56"
-   ]
+   ],
+   "line": "We Are the Tide peaked No. 56 on Billboard 200, about 65,000 US copies",
+   "ital": [
+    "We Are the Tide peaked No. 56"
+   ],
+   "show": false
   },
   {
    "date": "2011-09",
@@ -135,7 +154,12 @@
    "glyph": "record",
    "bold": [
     "We Are the Tide (Sep 13"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "We Are the Tide (Sep 13"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -152,7 +176,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -185,7 +212,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -202,7 +232,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -219,7 +252,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "And Then Like Lions followed in 2016 on ATO.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -236,7 +272,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released In The Shadow Of The Holy Mountain on ATO",
+   "ital": [
+    "Released In The Shadow Of The Holy Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2024-12",
@@ -253,7 +294,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -265,7 +309,8 @@
    "evidence_venue": "Dante's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000102"
+   "art_id": "ART-000102",
+   "baseline": true
   },
   {
    "date": "2008-12-17",

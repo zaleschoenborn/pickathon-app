@@ -2,7 +2,7 @@
  "art_id": "ART-000658",
  "name": "Kassa Overall",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Go Get Ice Cream and Listen to Jazz made year-end lists at Bandcamp Daily",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -71,7 +77,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I Think I'm Good, on The Guardian's list",
+   "ital": [
+    "I Think I'm Good"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -106,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Digable Planets across the East",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -123,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at MOJO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-05",
@@ -141,7 +161,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Animals, on Warp, a MOJO career high",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -180,7 +203,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Paddock, the Slab, Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -200,7 +226,12 @@
    "glyph": "record",
    "bold": [
     "CREAM"
-   ]
+   ],
+   "line": "CREAM, hip hop covers on Warp",
+   "ital": [
+    "CREAM"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -212,7 +243,8 @@
    "evidence_venue": "The Paper Box",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000658"
+   "art_id": "ART-000658",
+   "baseline": true
   },
   {
    "date": "2018-07-25",

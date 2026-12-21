@@ -2,7 +2,7 @@
  "art_id": "ART-000787",
  "name": "Margo Price",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -77,7 +80,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Just as the debut broke",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -94,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -111,7 +120,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First album"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -128,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Midwest Farmer's Daughter made year-end lists at American Songwriter, BrooklynVegan and Cosmopolitan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -145,7 +162,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -162,7 +182,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-01",
@@ -179,7 +202,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-03",
@@ -196,7 +222,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-03",
@@ -214,7 +243,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Midwest Farmer's Daughter, on Third Man",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-07",
@@ -231,7 +263,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -248,7 +283,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -266,7 +304,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "All American Made comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -283,7 +324,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Album of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -300,7 +344,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Bobbie Gentry's The Delta Sweete Revisited on Partisan, Bella Union",
+   "ital": [
+    "Released Bobbie Gentry's The Delta Sweete Revisited"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -317,7 +366,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-03",
@@ -334,7 +386,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Still Woman Enough on Legacy",
+   "ital": [
+    "Released Still Woman Enough"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -351,7 +408,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Strays made year-end lists at Double J, PopMatters and Rolling Stone",
+   "ital": [
+    "Strays made year-end lists at Double J"
+   ],
+   "show": true
   },
   {
    "date": "2023-02",
@@ -368,7 +430,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-10",
@@ -385,7 +450,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Strays II on Loma Vista",
+   "ital": [
+    "Released Strays II"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -403,7 +473,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Hard Headed Woman, two Grammy nominations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -420,7 +493,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at Albumism, Billboard and BrooklynVegan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -437,7 +513,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Two 2026 Grammy nominations",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -454,7 +533,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Country Duo/Group Performance and Best Traditional Country Album, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -466,7 +548,8 @@
    "evidence_venue": "Third Man Records Cass Corridor",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000787"
+   "art_id": "ART-000787",
+   "baseline": true
   },
   {
    "date": "2016-09-01",

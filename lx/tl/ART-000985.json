@@ -2,7 +2,7 @@
  "art_id": "ART-000985",
  "name": "Ratboys",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released AOID on Topshelf",
+   "ital": [
+    "Released AOID"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -53,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "GN made year-end lists at The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -70,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Printer's Devil made year-end lists at No Ripcord and Slant Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -89,7 +100,12 @@
    "glyph": "record",
    "bold": [
     "Released Happy Birthday"
-   ]
+   ],
+   "line": "Released Happy Birthday, Ratboy on Topshelf",
+   "ital": [
+    "Released Happy Birthday"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -109,7 +125,12 @@
    "glyph": "chart",
    "bold": [
     "No. 5"
-   ]
+   ],
+   "line": "The Window, Paste's No. 5 of the year",
+   "ital": [
+    "The Window"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -148,7 +169,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Woods and Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -166,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for The Decemberists that summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -184,7 +211,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "An NPR Tiny Desk, and a deluxe edition",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -202,7 +232,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Singin' to an Empty Chair, on New West",
+   "ital": [
+    "Singin' to an Empty Chair"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -214,7 +249,8 @@
    "evidence_venue": "The Icehouse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000985"
+   "art_id": "ART-000985",
+   "baseline": true
   },
   {
    "date": "2015-05-31",

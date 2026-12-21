@@ -2,7 +2,7 @@
  "art_id": "ART-000077",
  "name": "Bedouine",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Guardian hears elegant, honeyed country-soul",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Bedouine made year-end lists at Bandcamp Daily, Earbuddy and Passion of the Weiss",
+   "ital": [
+    "Bedouine made year-end lists at Bandcamp Daily"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -81,7 +89,12 @@
    "glyph": "record",
    "bold": [
     "Azniv Korkejian"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Azniv Korkejian"
+   ],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -98,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -116,7 +132,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Debut album on Spacebomb",
+   "ital": [
+    "Debut album"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -155,7 +176,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Late Sunday on the Starlight Stage",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -173,7 +197,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bird Songs of a Killjoy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -190,7 +217,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -207,7 +237,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Neon Summer Skin on Thirty Tigers",
+   "ital": [
+    "Released Neon Summer Skin"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -219,7 +254,8 @@
    "evidence_venue": "Bootleg Theater",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000077"
+   "art_id": "ART-000077",
+   "baseline": true
   },
   {
    "date": "2017-10-16",

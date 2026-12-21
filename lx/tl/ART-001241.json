@@ -2,7 +2,7 @@
  "art_id": "ART-001241",
  "name": "The Woolen Men",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -36,7 +36,12 @@
    "glyph": "record",
    "bold": [
     "Portland trio of Lawton Browning"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Portland trio of Lawton Browning"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -56,7 +61,12 @@
    "glyph": "record",
    "bold": [
     "Their self-titled debut comes"
-   ]
+   ],
+   "line": "Their self-titled debut comes out on Woodsist",
+   "ital": [
+    "Their self-titled debut comes"
+   ],
+   "show": true
   },
   {
    "date": "2013-03",
@@ -73,7 +83,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Woolen Men",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -93,7 +106,12 @@
    "glyph": "record",
    "bold": [
     "Temporary Monument"
-   ]
+   ],
+   "line": "Temporary Monument, on Woodsist",
+   "ital": [
+    "Temporary Monument"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -111,7 +129,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Post, a less angry record",
+   "ital": [
+    "Post"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -123,7 +146,8 @@
    "evidence_venue": "Rontoms",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001241"
+   "art_id": "ART-001241",
+   "baseline": true
   },
   {
    "date": "2014-05-07",

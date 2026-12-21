@@ -2,7 +2,7 @@
  "art_id": "ART-000320",
  "name": "Divine Fits",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Britt Daniel emails Dan Boeckner a demo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-08",
@@ -82,7 +88,12 @@
    "glyph": "record",
    "bold": [
     "A Thing Called Divine Fits"
-   ]
+   ],
+   "line": "A Thing Called Divine Fits, on Merge",
+   "ital": [
+    "A Thing Called Divine Fits"
+   ],
+   "show": true
   },
   {
    "date": "2012-11",
@@ -99,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Late Show with David Letterman TV debut Nov 16 2012",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -132,7 +146,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The summer after the album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -149,7 +166,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "After one album and a tour"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -166,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-06",
@@ -183,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -195,7 +223,8 @@
    "evidence_venue": "The Continental Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000320"
+   "art_id": "ART-000320",
+   "baseline": true
   },
   {
    "date": "2012-08-30",

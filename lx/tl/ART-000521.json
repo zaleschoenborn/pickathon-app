@@ -2,7 +2,7 @@
  "art_id": "ART-000521",
  "name": "Hiss Golden Messenger",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014,
   2015,
@@ -47,7 +47,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Hiss Golden Messenger starts in Durham",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -66,7 +69,12 @@
    "glyph": "record",
    "bold": [
     "M.C. Taylor and Scott Hirsch's project"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "M.C. Taylor and Scott Hirsch's project"
+   ],
+   "show": false
   },
   {
    "date": "2009-05",
@@ -83,7 +91,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Country Hai East Cotton",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -100,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-11",
@@ -117,7 +131,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Poor Moon on Tompkins Square",
+   "ital": [
+    "Released Poor Moon"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -134,7 +153,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Haw made year-end lists at Uncut, Urban Outfitters and eMusic",
+   "ital": [
+    "Haw made year-end lists at Uncut"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -179,7 +203,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "First visit to the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -196,7 +223,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Lateness of Dancers made year-end lists at American Songwriter, Consequence of Sound and Grantland",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -215,7 +245,12 @@
    "glyph": "record",
    "bold": [
     "Lateness of Dancers"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Lateness of Dancers"
+   ],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -234,7 +269,12 @@
    "glyph": "record",
    "bold": [
     "Lateness of Dancers (Sep 9"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Lateness of Dancers (Sep 9"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -267,7 +307,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -284,7 +327,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -302,7 +348,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Heart Like a Levee, the pull of family",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -319,7 +368,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -336,7 +388,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -369,7 +424,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Hallelujah Anyhow year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -386,7 +444,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Hallelujah Anyhow made year-end lists at Classic Rock Magazine, Drift and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-12",
@@ -403,7 +464,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -420,7 +484,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nomination Best Americana Album for Terms of Surrender",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -437,7 +504,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Terms of Surrender made year-end lists at MOJO and Magnet",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-09",
@@ -454,7 +524,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-11",
@@ -471,7 +544,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -488,7 +564,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Quietly Blowing It came out in 2021.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -505,7 +584,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Terms of Surrender: Grammy nomination, Best Americana Album (2021 cycle)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -522,7 +604,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Quietly Blowing It made year-end lists at MOJO",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -540,7 +625,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Jump for Joy, his most autobiographical record",
+   "ital": [
+    "Jump for Joy"
+   ],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -560,7 +650,12 @@
    "glyph": "record",
    "bold": [
     "I'm People"
-   ]
+   ],
+   "line": "I'm People, on Chrysalis",
+   "ital": [
+    "I'm People"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -572,7 +667,8 @@
    "evidence_venue": "Tractor Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000521"
+   "art_id": "ART-000521",
+   "baseline": true
   },
   {
    "date": "2013-09-14",

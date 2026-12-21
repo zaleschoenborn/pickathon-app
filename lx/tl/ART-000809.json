@@ -2,7 +2,7 @@
  "art_id": "ART-000809",
  "name": "Melissa Carper",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Brand New Old-Time Songs",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-03",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Released Daddy's Country Gold",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -71,7 +77,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Ramblin' Soul, on Rolling Stone's list",
+   "ital": [
+    "Ramblin' Soul"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -89,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Smithsonian Folklife Festival on the National Mall",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -128,7 +142,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Woods, On the Farm, Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -146,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "AmericanaFest and the Ryman that fall",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -163,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Borned in Ya",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-02",
@@ -183,7 +206,12 @@
    "glyph": "record",
    "bold": [
     "Havin' a Talk"
-   ]
+   ],
+   "line": "Havin' a Talk, duets with Theo Lawrence",
+   "ital": [
+    "Havin' a Talk"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -195,7 +223,8 @@
    "evidence_venue": "Sagebrush",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000809"
+   "art_id": "ART-000809",
+   "baseline": true
   },
   {
    "date": "2022-12-07",

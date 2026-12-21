@@ -2,7 +2,7 @@
  "art_id": "ART-000841",
  "name": "Miya Folick",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Raised in Santa Ana"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Raised in Santa Ana"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -55,7 +60,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Premonitions made year-end lists at Louder Than War"
+   ],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -75,7 +85,12 @@
    "glyph": "record",
    "bold": [
     "Premonitions"
-   ]
+   ],
+   "line": "Premonitions, her Interscope debut",
+   "ital": [
+    "Premonitions"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -108,7 +123,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Premonitions, months old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -125,7 +143,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -142,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "ROACH (Nettwerk, 2023) and Erotica Veronica (DIY, 4 stars, Feb 2025).",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -160,7 +184,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "ROACH comes out on Nettwerk that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -177,7 +204,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Roach made year-end lists at God Is In The TV and The Forty-Five",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -194,7 +224,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-02",
@@ -212,7 +245,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Erotica Veronica",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -224,7 +260,8 @@
    "evidence_venue": "The Echo",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000841"
+   "art_id": "ART-000841",
+   "baseline": true
   },
   {
    "date": "2016-06-01",

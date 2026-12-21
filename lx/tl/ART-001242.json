@@ -2,7 +2,7 @@
  "art_id": "ART-001242",
  "name": "Thee Heart Tones",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Forever & Ever on Big Crown",
+   "ital": [
+    "Released Forever & Ever"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -75,7 +80,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three times in two days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -92,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Same sold-out Lodge Room co-bill",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -110,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Share the Lodge Room bill with Thee Marloes",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -122,7 +136,8 @@
    "evidence_venue": "Soda Bar",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001242"
+   "art_id": "ART-001242",
+   "baseline": true
   },
   {
    "date": "2024-11-14",

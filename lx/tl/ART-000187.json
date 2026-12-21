@@ -2,7 +2,7 @@
  "art_id": "ART-000187",
  "name": "Chanti Darling",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Chanticleer Tru starts the project after Magic Mouth",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -78,7 +81,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Months after the poll win",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-03",
@@ -96,7 +102,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Willamette Week's Best New Band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-08",
@@ -116,7 +125,12 @@
    "glyph": "record",
    "bold": [
     "RNB Vol. 1"
-   ]
+   ],
+   "line": "RNB Vol. 1, on Tender Loving Empire",
+   "ital": [
+    "RNB Vol. 1"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -128,7 +142,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000187"
+   "art_id": "ART-000187",
+   "baseline": true
   }
  ]
 }

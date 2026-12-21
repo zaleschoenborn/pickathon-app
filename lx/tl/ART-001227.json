@@ -2,7 +2,7 @@
  "art_id": "ART-001227",
  "name": "The Travelin' McCourys",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Ronnie and Rob set out as The Travelin' McCourys",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Instrumental Group of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -70,7 +76,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy, Best Bluegrass Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -87,7 +96,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -104,7 +116,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won IBMA Instrumental Group of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -122,7 +137,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Three generations at the Ryman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -140,7 +158,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "She Did Break, a new record",
+   "ital": [
+    "She Did Break"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -152,7 +175,8 @@
    "evidence_venue": "Old Town School Of Folk Music",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001227"
+   "art_id": "ART-001227",
+   "baseline": true
   },
   {
    "date": "2009-11-13",

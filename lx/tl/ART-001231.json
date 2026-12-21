@@ -2,7 +2,7 @@
  "art_id": "ART-001231",
  "name": "The War and Treaty",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -43,7 +43,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Release Love Affair, billed as Trotter & Blount",
+   "ital": [
+    "Release Love Affair"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -61,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Down to the River, their first EP",
+   "ital": [
+    "Down to the River"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -78,7 +88,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Debut EP Down to the River, released July 21 2017.",
+   "ital": [
+    "Debut EP Down to the River"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -95,7 +110,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First album as The War and Treaty"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -112,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Healing Tide made year-end lists at American Songwriter and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-06",
@@ -130,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Billboard names them a band to know",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-08",
@@ -147,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -164,7 +193,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -181,7 +213,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -198,7 +233,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Hearts Town made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -215,7 +253,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -233,7 +274,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Americana Duo or Group of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -251,7 +295,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Release Lover's Game on Mercury Nashville",
+   "ital": [
+    "Release Lover's Game"
+   ],
+   "show": true
   },
   {
    "date": "2023-08",
@@ -270,7 +319,12 @@
    "glyph": "record",
    "bold": [
     "Released Zach Bryan on Belting Bronco"
-   ]
+   ],
+   "line": "Released Zach Bryan on Belting Bronco, Warner",
+   "ital": [
+    "Released Zach Bryan"
+   ],
+   "show": false
   },
   {
    "date": "2025-02",
@@ -290,7 +344,12 @@
    "glyph": "record",
    "bold": [
     "Release Plus One"
-   ]
+   ],
+   "line": "Release Plus One, their next album",
+   "ital": [
+    "Release Plus One"
+   ],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -307,7 +366,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -324,7 +386,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -341,7 +406,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Story of Michael and Tanya on Atlantic Outpost",
+   "ital": [
+    "Released The Story of Michael and Tanya"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -353,7 +423,8 @@
    "evidence_venue": "Ottobar",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001231"
+   "art_id": "ART-001231",
+   "baseline": true
   },
   {
    "date": "2017-12-31",

@@ -2,7 +2,7 @@
  "art_id": "ART-000380",
  "name": "DUG",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "DUG forms in Ireland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy shortlist for Jubilee",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -79,7 +85,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "DUG"
+   ],
+   "show": false
   },
   {
    "date": "2025-10",
@@ -96,7 +107,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sold-out Ambassador Theatre and Academy Dublin headline (Oct 29 2025)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -129,7 +143,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Before Edmonton Folk Festival",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -147,7 +164,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A fall tour opening for Iron & Wine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -165,7 +185,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two nights at Dublin's Button Factory",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -177,7 +200,8 @@
    "evidence_venue": "Saturn",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000380"
+   "art_id": "ART-000380",
+   "baseline": true
   },
   {
    "date": "2025-11-15",

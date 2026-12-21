@@ -2,7 +2,7 @@
  "art_id": "ART-001258",
  "name": "Tinariwen",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2018
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Kel Tinariwen on Wedge",
+   "ital": [
+    "Released Kel Tinariwen"
+   ],
+   "show": false
   },
   {
    "date": "2001-08",
@@ -62,7 +67,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Radio Tisdas Sessions on Wayward",
+   "ital": [
+    "Released The Radio Tisdas Sessions"
+   ],
+   "show": false
   },
   {
    "date": "2004-10",
@@ -79,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Amassakoul on Wrasse",
+   "ital": [
+    "Released Amassakoul"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -96,7 +111,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Aman Iman made year-end lists at MOJO, Pitchfork and Stylus Magazine",
+   "ital": [
+    "Aman Iman made year-end lists at MOJO"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -113,7 +133,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Imidiwan: Companions made year-end lists at MOJO, Q and Uncut",
+   "ital": [
+    "Imidiwan: Companions made year-end lists at MOJO"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -130,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Tassili made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -148,7 +176,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Tassili wins a Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -165,7 +196,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -182,7 +216,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Emmaar made year-end lists at Grantland, Rolling Stone and The Quietus",
+   "ital": [
+    "Emmaar made year-end lists at Grantland"
+   ],
+   "show": true
   },
   {
    "date": "2014-02",
@@ -202,7 +241,12 @@
    "glyph": "record",
    "bold": [
     "Emmaar"
-   ]
+   ],
+   "line": "Emmaar, made in the California desert, comes out",
+   "ital": [
+    "Emmaar"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -235,7 +279,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "After midnight, then Sunday in the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -252,7 +299,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Live in Paris followed on Anti- in 2015, and Elwan came in 2017.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -269,7 +319,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Elwan made year-end lists at Digital Trends and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-02",
@@ -288,7 +341,12 @@
    "glyph": "record",
    "bold": [
     "Elwan"
-   ]
+   ],
+   "line": "Elwan, their seventh album, came out in Feb 2017 with Andrew Scheps engineering.",
+   "ital": [
+    "Elwan"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -321,7 +379,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back to headline two nights",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -338,7 +399,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Amadjar made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -355,7 +419,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A further Grammy nomination for Amadjar and a Libera Award",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -372,7 +439,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Amatssou made year-end lists at Far Out Magazine, PopMatters and Uncut",
+   "ital": [
+    "Amatssou made year-end lists at Far Out Magazine"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -389,7 +461,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Hoggar made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -407,7 +482,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Hoggar, tenth album, on their own Wedge label",
+   "ital": [
+    "Hoggar"
+   ],
+   "show": true
   },
   {
    "date": "2027-02",
@@ -424,7 +504,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A 2027 Australian tour was announced, including two shows at WOMADelaide.",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -436,7 +519,8 @@
    "evidence_venue": "Band on the Wall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001258"
+   "art_id": "ART-001258",
+   "baseline": true
   },
   {
    "date": "2004-11-14",

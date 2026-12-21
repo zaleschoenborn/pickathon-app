@@ -2,7 +2,7 @@
  "art_id": "ART-001350",
  "name": "Woods",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released How to Survive In / In the Woods",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Jeremy Earl forms Woods in Brooklyn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007-01",
@@ -71,7 +77,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released At Rear House on Shrimper",
+   "ital": [
+    "Released At Rear House"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Songs of Shame made year-end lists at Pitchfork and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -105,7 +119,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "At Echo Lake made year-end lists at Pitchfork and The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-06",
@@ -122,7 +139,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sun & Shade on Woodsist",
+   "ital": [
+    "Released Sun & Shade"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -142,7 +164,12 @@
    "glyph": "record",
    "bold": [
     "Bend Beyond"
-   ]
+   ],
+   "line": "Bend Beyond, made upstate in Warwick",
+   "ital": [
+    "Bend Beyond"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -159,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Bend Beyond made year-end lists at Paste and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -204,7 +234,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The With Light and With Love year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-04",
@@ -221,7 +254,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released With Light and With Love on Woodsist",
+   "ital": [
+    "Released With Light and With Love"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -238,7 +276,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -255,7 +296,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Their ninth album"
+   ],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -274,7 +320,10 @@
    "glyph": "flag",
    "bold": [
     "secretly brilliant band."
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -291,7 +340,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Love Is Love made year-end lists at Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -308,7 +360,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Strange To Explain made year-end lists at Les Inrocks and Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -326,7 +381,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Perennial, their last studio album",
+   "ital": [
+    "Perennial"
+   ],
+   "show": true
   },
   {
    "date": "2023-09",
@@ -343,7 +403,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Perennial on Woodsist",
+   "ital": [
+    "Released Perennial"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -355,7 +420,8 @@
    "evidence_venue": "Great Scott",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001350"
+   "art_id": "ART-001350",
+   "baseline": true
   },
   {
    "date": "2009-08-27",

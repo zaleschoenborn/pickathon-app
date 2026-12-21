@@ -2,7 +2,7 @@
  "art_id": "ART-000559",
  "name": "J.D. Simo",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Rise & Shine, with the trio SIMO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-08",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released One of Those Days",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -72,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Songs From the House of Grease",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -92,7 +101,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Cherry Hill, the Paddock, the Edge",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -110,7 +122,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Do the Rump!, with Luther Dickinson",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -128,7 +143,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Blues Alive festival in the Czech Republic",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -140,7 +158,8 @@
    "evidence_venue": "The Saxon Pub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000559"
+   "art_id": "ART-000559",
+   "baseline": true
   },
   {
    "date": "2016-08-27",

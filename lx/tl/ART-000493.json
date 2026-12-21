@@ -2,7 +2,7 @@
  "art_id": "ART-000493",
  "name": "Guerilla Toss",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Jeffrey Johnson on Feeding Tube",
+   "ital": [
+    "Released Jeffrey Johnson"
+   ],
+   "show": false
   },
   {
    "date": "2013-05",
@@ -61,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Guerilla Toss on Tzadik",
+   "ital": [
+    "Released Guerilla Toss"
+   ],
+   "show": false
   },
   {
    "date": "2013-05",
@@ -79,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled album comes out on Tzadik",
+   "ital": [
+    "A self-titled album comes"
+   ],
+   "show": true
   },
   {
    "date": "2013-12",
@@ -96,7 +111,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Gay Disco on NNA Tapes",
+   "ital": [
+    "Released Gay Disco"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -113,7 +133,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Eraser Stargazer made year-end lists at Crack Magazine and Earbuddy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -130,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "GT ULTRA made year-end lists at Stereogum and The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -147,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Twisted Crystal made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -164,7 +193,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "What Would the Odd Do? made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -203,7 +235,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Late in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -220,7 +255,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Famously Alive made year-end lists at PopMatters and SPIN",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-03",
@@ -238,7 +276,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Famously Alive, their first for Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -255,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opened Primus/Coheed and Cambria co-headline summer 2024",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -275,7 +319,12 @@
    "glyph": "chart",
    "bold": [
     "You're Weird Now"
-   ]
+   ],
+   "line": "You're Weird Now, on Sub Pop",
+   "ital": [
+    "You're Weird Now"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -293,7 +342,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Needle Drop ranks You're Weird Now fourth",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -305,7 +357,8 @@
    "evidence_venue": "Death By Audio",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000493"
+   "art_id": "ART-000493",
+   "baseline": true
   },
   {
    "date": "2015-04-24",

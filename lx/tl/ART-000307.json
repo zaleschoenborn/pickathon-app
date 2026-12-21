@@ -2,7 +2,7 @@
  "art_id": "ART-000307",
  "name": "Derya Yıldırım",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Forms Grup Şimşek",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -76,7 +79,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Midnight on the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -93,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at Far Out Magazine and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -111,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Yarın Yoksa comes out on Big Crown",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-12",
@@ -129,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Far Out's 50 best albums of 2025",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -141,7 +156,8 @@
    "evidence_venue": "Galiläakirche",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000307"
+   "art_id": "ART-000307",
+   "baseline": true
   }
  ]
 }

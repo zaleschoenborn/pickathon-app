@@ -2,7 +2,7 @@
  "art_id": "ART-001259",
  "name": "Tobacco City",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released the single 'Blue Raspberry' on October 3, 2019.",
+   "ital": [
+    "Released the single 'Blue Raspberry'"
+   ],
+   "show": true
   },
   {
    "date": "2021-07",
@@ -64,7 +69,12 @@
    "glyph": "record",
    "bold": [
     "Tobacco City"
-   ]
+   ],
+   "line": "Tobacco City, USA, their debut",
+   "ital": [
+    "Tobacco City"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -109,7 +119,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "One in the morning at Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -127,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Rhythm section also plays in Drag City's Glyders",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -144,7 +160,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released the album 'Horses' in 2025.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -162,7 +181,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Horses, on Paste's best of the year",
+   "ital": [
+    "Horses"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -174,7 +198,8 @@
    "evidence_venue": "The Hideout",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001259"
+   "art_id": "ART-001259",
+   "baseline": true
   }
  ]
 }

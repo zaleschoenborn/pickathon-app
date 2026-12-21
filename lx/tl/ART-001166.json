@@ -2,7 +2,7 @@
  "art_id": "ART-001166",
  "name": "The Cactus Blossoms",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -52,7 +55,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A first album, self-released",
+   "ital": [
+    "A first album"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -71,7 +79,12 @@
    "glyph": "record",
    "bold": [
     "Their self-released debut album"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Their self-released debut album"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -90,7 +103,12 @@
    "glyph": "record",
    "bold": [
     "They"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "They"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -107,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -124,7 +145,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First studio album You're Dreaming"
+   ],
+   "show": false
   },
   {
    "date": "2016-01",
@@ -144,7 +170,12 @@
    "glyph": "record",
    "bold": [
     "You're Dreaming"
-   ]
+   ],
+   "line": "You're Dreaming, produced by JD McPherson",
+   "ital": [
+    "You're Dreaming"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -161,7 +192,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "You're Dreaming made year-end lists at God Is In The TV",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-02",
@@ -178,7 +212,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released One Day on Walkie Talkie Records",
+   "ital": [
+    "Released One Day"
+   ],
+   "show": false
   },
   {
    "date": "2024-08",
@@ -195,7 +234,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Every Time I Think About You on Walkie Talkie Records",
+   "ital": [
+    "Released Every Time I Think About You"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -213,7 +257,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Town Hall, New York",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -225,7 +272,8 @@
    "evidence_venue": "Aster Cafe",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001166"
+   "art_id": "ART-001166",
+   "baseline": true
   },
   {
    "date": "2013-04-21",

@@ -2,7 +2,7 @@
  "art_id": "ART-001203",
  "name": "The Mynabirds",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Laura Burhenn starts the Mynabirds after Georgie James",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -69,7 +75,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-04",
@@ -86,7 +95,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-06",
@@ -105,7 +117,12 @@
    "glyph": "chart",
    "bold": [
     "Generals (Saddle Creek"
-   ]
+   ],
+   "line": "Generals (Saddle Creek, Jun 5 2012) US Heatseekers #18, described as near-universally acclaimed",
+   "ital": [
+    "Generals (Saddle Creek"
+   ],
+   "show": false
   },
   {
    "date": "2012-06",
@@ -125,7 +142,12 @@
    "glyph": "record",
    "bold": [
     "Generals"
-   ]
+   ],
+   "line": "Generals, made with Richard Swift",
+   "ital": [
+    "Generals"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -143,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Lovers Know comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -161,7 +186,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Be Here Now, her third record, comes out",
+   "ital": [
+    "Be Here Now"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -173,7 +203,8 @@
    "evidence_venue": "Vaudeville Mews",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001203"
+   "art_id": "ART-001203",
+   "baseline": true
   },
   {
    "date": "2010-06-02",

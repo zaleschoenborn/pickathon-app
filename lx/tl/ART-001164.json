@@ -2,7 +2,7 @@
  "art_id": "ART-001164",
  "name": "The Brothers Comatose",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -54,7 +57,12 @@
    "glyph": "record",
    "bold": [
     "Songs from the Stoop"
-   ]
+   ],
+   "line": "Songs from the Stoop, their debut",
+   "ital": [
+    "Songs from the Stoop"
+   ],
+   "show": true
   },
   {
    "date": "2012-05",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Respect The Van",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -89,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Play a night at Phil Lesh's Terrapin Crossroads",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-03",
@@ -106,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Released City Painted Gold",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -124,7 +141,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Golden Grass, on Swamp Jam",
+   "ital": [
+    "Golden Grass"
+   ],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -142,7 +164,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bush Hall in London, then Dublin's Soundhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -161,7 +186,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -173,7 +201,8 @@
    "evidence_venue": "Great American Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001164"
+   "art_id": "ART-001164",
+   "baseline": true
   },
   {
    "date": "2010-03-12",

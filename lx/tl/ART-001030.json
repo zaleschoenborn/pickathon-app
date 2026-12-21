@@ -2,7 +2,7 @@
  "art_id": "ART-001030",
  "name": "Sam Amidon",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2018
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Born June 3"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born June 3"
+   ],
+   "show": false
   },
   {
    "date": "2007-01",
@@ -64,7 +69,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released All Is Well on Bedroom Community",
+   "ital": [
+    "Released All Is Well"
+   ],
+   "show": false
   },
   {
    "date": "2007-02",
@@ -81,7 +91,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released But This Chicken Proved False Hearted on Plug Research",
+   "ital": [
+    "Released But This Chicken Proved False Hearted"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -98,7 +113,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I See the Sign made year-end lists at MOJO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -117,7 +135,12 @@
    "glyph": "record",
    "bold": [
     "His Nonesuch run started with Bright Sunny South"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "His Nonesuch run started with Bright Sunny South"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -134,7 +157,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Bright Sunny South made year-end lists at eMusic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -154,7 +180,12 @@
    "glyph": "record",
    "bold": [
     "Bright Sunny South"
-   ]
+   ],
+   "line": "Bright Sunny South, his Nonesuch debut",
+   "ital": [
+    "Bright Sunny South"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -171,7 +202,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -191,7 +225,12 @@
    "glyph": "record",
    "bold": [
     "Lily-O"
-   ]
+   ],
+   "line": "Lily-O, made with Bill Frisell, comes out",
+   "ital": [
+    "Lily-O"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -230,7 +269,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first weekend here",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-05",
@@ -250,7 +292,12 @@
    "glyph": "record",
    "bold": [
     "The Following Mountain"
-   ]
+   ],
+   "line": "The Following Mountain, all his own songs",
+   "ital": [
+    "The Following Mountain"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -295,7 +342,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Touring his own songs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -312,7 +362,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "In 2018 he toured The Following Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2020-10",
@@ -329,7 +384,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sam Amidon on Nonesuch",
+   "ital": [
+    "Released Sam Amidon"
+   ],
+   "show": false
   },
   {
    "date": "2020-10",
@@ -347,7 +407,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled Nonesuch album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -364,7 +427,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Salt River made year-end lists at Loud And Quiet Albums of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -381,7 +447,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Willows on PLATOON LTD",
+   "ital": [
+    "Released Willows"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -393,7 +464,8 @@
    "evidence_venue": "The Stone",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001030"
+   "art_id": "ART-001030",
+   "baseline": true
   },
   {
    "date": "2008-05-22",

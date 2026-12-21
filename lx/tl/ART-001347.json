@@ -2,7 +2,7 @@
  "art_id": "ART-001347",
  "name": "Wine Lips",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Wine Lips play their first show",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-10",
@@ -57,7 +60,12 @@
    "glyph": "record",
    "bold": [
     "Mushroom Death Sex Bummer Party"
-   ]
+   ],
+   "line": "Mushroom Death Sex Bummer Party, on Stomp",
+   "ital": [
+    "Mushroom Death Sex Bummer Party"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -96,7 +104,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "An increasingly strange Grove set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -114,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlining Meetfactory in Prague that June",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -131,7 +145,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Super Mega Ultra on Stomp",
+   "ital": [
+    "Released Super Mega Ultra"
+   ],
+   "show": false
   },
   {
    "date": "2024-05",
@@ -148,7 +167,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -166,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "TV Dinner comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -178,7 +203,8 @@
    "evidence_venue": "Quai des Brumes",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001347"
+   "art_id": "ART-001347",
+   "baseline": true
   },
   {
    "date": "2022-10-07",

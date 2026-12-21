@@ -2,7 +2,7 @@
  "art_id": "ART-000620",
  "name": "Jolie Holland",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2005,
   2008,
@@ -49,7 +49,12 @@
    "glyph": "record",
    "bold": [
     "Catalpa"
-   ]
+   ],
+   "line": "Catalpa, her debut",
+   "ital": [
+    "Catalpa"
+   ],
+   "show": true
   },
   {
    "date": "2004-04",
@@ -66,7 +71,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Escondida on Anti-",
+   "ital": [
+    "Released Escondida"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -93,7 +103,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Her first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006-05",
@@ -112,7 +125,12 @@
    "glyph": "record",
    "bold": [
     "Released Springtime Can Kill You on Anti-"
-   ]
+   ],
+   "line": "Released Springtime Can Kill You on Anti-, Epitaph",
+   "ital": [
+    "Released Springtime Can Kill You"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -145,7 +163,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back three years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-10",
@@ -162,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Living and The Dead",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-06",
@@ -179,7 +203,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Pint of Blood",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -196,7 +223,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -241,7 +271,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Wine Dark Sea year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-05",
@@ -260,7 +293,12 @@
    "glyph": "record",
    "bold": [
     "Wine Dark Sea (May 20"
-   ]
+   ],
+   "line": "Wine Dark Sea (May 20, 2014, Anti-) is her sixth solo album, self-produced, with.",
+   "ital": [
+    "Wine Dark Sea (May 20"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -278,7 +316,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Wildflower Blues comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-10",
@@ -295,7 +336,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Haunted Mountain on Cinquefoil Records",
+   "ital": [
+    "Released Haunted Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -313,7 +359,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring California, Arizona and New Mexico that autumn",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -325,7 +374,8 @@
    "evidence_venue": "Largo",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000620"
+   "art_id": "ART-000620",
+   "baseline": true
   },
   {
    "date": "2004-05-05",

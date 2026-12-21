@@ -2,7 +2,7 @@
  "art_id": "ART-000497",
  "name": "Hacienda Brothers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2005,
   2007
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The band forms at a birthday party",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -90,7 +96,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The year of the Dan Penn debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -107,7 +116,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005-02",
@@ -124,7 +136,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hacienda Brothers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-06",
@@ -144,7 +159,12 @@
    "glyph": "record",
    "bold": [
     "What's Wrong With Right"
-   ]
+   ],
+   "line": "What's Wrong With Right, on Proper",
+   "ital": [
+    "What's Wrong With Right"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -177,7 +197,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -194,7 +217,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-04",
@@ -211,7 +237,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-06",
@@ -231,7 +260,12 @@
    "glyph": "record",
    "bold": [
     "Arizona Motel"
-   ]
+   ],
+   "line": "Arizona Motel, then Gaffney dies that April",
+   "ital": [
+    "Arizona Motel"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -243,7 +277,8 @@
    "evidence_venue": "Rialto Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000497"
+   "art_id": "ART-000497",
+   "baseline": true
   },
   {
    "date": "2005-03-21",

@@ -2,7 +2,7 @@
  "art_id": "ART-000885",
  "name": "Nico Avery",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -46,7 +46,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A Thursday at the Farmhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -65,7 +68,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Kelly's Olympian in Portland.",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": []

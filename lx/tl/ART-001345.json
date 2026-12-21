@@ -2,7 +2,7 @@
  "art_id": "ART-001345",
  "name": "Willie Watson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Born September 23 1979 in Watkins Glen"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born September 23 1979 in Watkins Glen"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -71,7 +76,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Folk Singer summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -88,7 +96,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Debut solo album Folk Singer Vol. 1 on Acony Records, produced by David Rawlings.",
+   "ital": [
+    "Debut solo album Folk Singer Vol. 1"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -105,7 +118,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Folk Singer, Vol. 1 made year-end lists at Uncut",
+   "ital": [
+    "Folk Singer"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -122,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-05",
@@ -142,7 +163,12 @@
    "glyph": "record",
    "bold": [
     "Folk Singer Vol. 1"
-   ]
+   ],
+   "line": "Folk Singer Vol. 1, produced by David Rawlings",
+   "ital": [
+    "Folk Singer Vol. 1"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -160,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Folk Singer Vol. 2",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -178,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled album of original songs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -197,7 +229,12 @@
    "glyph": "record",
    "bold": [
     "Released Willie Watson on Little Operation Records"
-   ]
+   ],
+   "line": "Released Willie Watson on Little Operation Records, Thirty Tigers",
+   "ital": [
+    "Released Willie Watson"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -209,7 +246,8 @@
    "evidence_venue": "Bootleg Bar",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001345"
+   "art_id": "ART-001345",
+   "baseline": true
   },
   {
    "date": "2014-07-16",

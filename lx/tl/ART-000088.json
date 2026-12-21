@@ -2,7 +2,7 @@
  "art_id": "ART-000088",
  "name": "Big Thief",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Masterpiece, their first album on Saddle Creek",
+   "ital": [
+    "Masterpiece"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -79,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Masterpiece made year-end lists at For The Win, NPR Music and Newsweek",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -118,7 +129,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The summer of Capacity",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -135,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Capacity made year-end lists at BBC Radio 6 Music, BLARE and BrooklynVegan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -152,7 +169,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-03",
@@ -169,7 +189,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -187,7 +210,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Capacity, on Saddle Creek",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -204,7 +230,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -222,7 +251,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "U.F.O.F., a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -239,7 +271,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "U.F.O.F. made year-end lists at BrooklynVegan, Chorus.fm and Consequence of Sound",
+   "ital": [
+    "U.F.O.F. made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -256,7 +293,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Two Hands made year-end lists at BrooklynVegan, Chorus.fm and Exclaim!",
+   "ital": [
+    "Two Hands made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -273,7 +315,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -290,7 +335,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Alternative Music Album and Best Contemporary Instrumental Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -307,7 +355,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Rock Song and Song of the Year, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -324,7 +375,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-03",
@@ -341,7 +395,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -358,7 +415,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nominations (Best Alternative Music Album for Dragon New Warm Mountain, 2023)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-10",
@@ -375,7 +435,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dance of Love on 4AD",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -392,7 +455,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Double Infinity made year-end lists at Beats Per Minute, BrooklynVegan and Clash",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -413,7 +479,12 @@
     "Double Infinity (Sept 2025",
     "No.19",
     "No.18"
-   ]
+   ],
+   "line": "Double Infinity (Sept 2025, 4AD) charted No.19 AU, No.18 NL",
+   "ital": [
+    "Double Infinity (Sept 2025"
+   ],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -431,7 +502,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Double Infinity comes out that September",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -448,7 +522,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Capacity made year-end lists at Consequence",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -465,7 +542,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Debuted Horsepower triple album at the Ryman Auditorium Aug 22, 2026",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -477,7 +557,8 @@
    "evidence_venue": "The Met",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000088"
+   "art_id": "ART-000088",
+   "baseline": true
   },
   {
    "date": "2015-03-07",

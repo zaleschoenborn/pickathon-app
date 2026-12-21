@@ -2,7 +2,7 @@
  "art_id": "ART-000681",
  "name": "King Tuff",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2015
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Vermont musician Kyle Thomas"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Vermont musician Kyle Thomas"
+   ],
+   "show": false
   },
   {
    "date": "2008-10",
@@ -64,7 +69,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Was Dead on Colonel Records",
+   "ital": [
+    "Released Was Dead"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -81,7 +91,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "King Tuff made year-end lists at Paste, SPIN and The Fly",
+   "ital": [
+    "King Tuff made year-end lists at Paste"
+   ],
+   "show": true
   },
   {
    "date": "2012-05",
@@ -98,7 +113,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The self-titled Sub Pop album came out 29 May 2012, produced by Bobby Harlow.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -137,7 +155,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -154,7 +175,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Black Moon Spell made year-end lists at Paste",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -172,7 +196,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Black Moon Spell comes out on Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-09",
@@ -191,7 +218,12 @@
    "glyph": "record",
    "bold": [
     "Black Moon Spell (Sep 23"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Black Moon Spell (Sep 23"
+   ],
+   "show": false
   },
   {
    "date": "2014-12",
@@ -208,7 +240,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -241,7 +276,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back after Black Moon Spell",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -258,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Other followed in 2018.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -276,7 +317,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Other comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -293,7 +337,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Other made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-01",
@@ -313,7 +360,12 @@
    "glyph": "record",
    "bold": [
     "Smalltown Stardust"
-   ]
+   ],
+   "line": "Smalltown Stardust, in gentler psych-folk textures",
+   "ital": [
+    "Smalltown Stardust"
+   ],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -330,7 +382,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released MOO on Thirty Tigers",
+   "ital": [
+    "Released MOO"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -342,7 +399,8 @@
    "evidence_venue": "Knitting Factory",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000681"
+   "art_id": "ART-000681",
+   "baseline": true
   },
   {
    "date": "2011-04-23",

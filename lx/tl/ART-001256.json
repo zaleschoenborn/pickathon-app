@@ -2,7 +2,7 @@
  "art_id": "ART-001256",
  "name": "Tim Darcy",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -52,7 +52,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Saturday Night year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -69,7 +72,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -86,7 +92,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Saturday Night made year-end lists at Crack Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -105,7 +114,12 @@
    "glyph": "record",
    "bold": [
     "Born in Arizona"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born in Arizona"
+   ],
+   "show": false
   },
   {
    "date": "2017-02",
@@ -123,7 +137,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Saturday Night, on Jagjaguwar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-02",
@@ -142,7 +159,12 @@
    "glyph": "record",
    "bold": [
     "Solo debut Saturday Night came out Feb 17"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Solo debut Saturday Night came out Feb 17"
+   ],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -159,7 +181,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -177,7 +202,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Cola, a Montreal post-punk band, with Ben Stidworthy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -195,7 +223,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Ought splits quietly",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -207,7 +238,8 @@
    "evidence_venue": "Roundhouse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001256"
+   "art_id": "ART-001256",
+   "baseline": true
   },
   {
    "date": "2017-06-11",

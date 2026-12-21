@@ -2,7 +2,7 @@
  "art_id": "ART-000372",
  "name": "Dori Freeman",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dori Freeman",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Her debut"
-   ]
+   ],
+   "line": "Her debut, on Free Dirt",
+   "ital": [
+    "Her debut"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dori Freeman made year-end lists at American Songwriter and Uproxx",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -126,7 +137,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Months before her second album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-10",
@@ -146,7 +160,12 @@
    "glyph": "record",
    "bold": [
     "Letters Never Read"
-   ]
+   ],
+   "line": "Letters Never Read, with Richard Thompson",
+   "ital": [
+    "Letters Never Read"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -163,7 +182,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Every Single Star followed in 2019 on Blue Hens Music.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-09",
@@ -180,7 +202,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ten Thousand Roses on Blue Hens",
+   "ital": [
+    "Released Ten Thousand Roses"
+   ],
+   "show": false
   },
   {
    "date": "2023-11",
@@ -197,7 +224,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Do You Recall",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-06",
@@ -214,7 +244,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Proxy Music on StorySound",
+   "ital": [
+    "Released Proxy Music"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -232,7 +267,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A sixteen-song retrospective of ten years",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -244,7 +282,8 @@
    "evidence_venue": "Rockwood Music Hall Stage 2",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000372"
+   "art_id": "ART-000372",
+   "baseline": true
   },
   {
    "date": "2016-11-18",

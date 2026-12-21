@@ -2,7 +2,7 @@
  "art_id": "ART-000239",
  "name": "CJ Chenier & the Red Hot Louisiana Band",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2006
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Born in Port Arthur"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born in Port Arthur"
+   ],
+   "show": false
   },
   {
    "date": "1992",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -90,7 +98,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -107,7 +118,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -119,7 +133,8 @@
    "evidence_venue": "FitzGerald's Nightclub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000239"
+   "art_id": "ART-000239",
+   "baseline": true
   },
   {
    "date": "1989-05-04",

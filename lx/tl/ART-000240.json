@@ -2,7 +2,7 @@
  "art_id": "ART-000240",
  "name": "Clinton Fearon",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Settles in Seattle and starts over as a bandleader",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1987",
@@ -64,7 +67,10 @@
    "glyph": "flag",
    "bold": [
     "Chatty Chatty Mouth"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1993",
@@ -81,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-06",
@@ -101,7 +110,12 @@
    "glyph": "record",
    "bold": [
     "Jah Is Love"
-   ]
+   ],
+   "line": "Jah Is Love, Daily Reggae's album of the year",
+   "ital": [
+    "Jah Is Love"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -140,7 +154,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Gladiators songs, on the farm",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -152,7 +169,8 @@
    "evidence_venue": "The Showbox",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000240"
+   "art_id": "ART-000240",
+   "baseline": true
   },
   {
    "date": "2005-08-15",

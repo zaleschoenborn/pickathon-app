@@ -2,7 +2,7 @@
  "art_id": "ART-000159",
  "name": "Cajun Country Revival",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Jesse Lege enters the Cajun Music Hall of Fame",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The band begins with a Portland meeting",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -83,7 +89,12 @@
    "glyph": "record",
    "bold": [
     "The Right Combination"
-   ]
+   ],
+   "line": "The Right Combination, on Valcour",
+   "ital": [
+    "The Right Combination"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -134,7 +145,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A Louisiana dancehall band on the farm",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -146,7 +160,8 @@
    "evidence_venue": "Old Town School Of Folk Music",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000159"
+   "art_id": "ART-000159",
+   "baseline": true
   }
  ]
 }

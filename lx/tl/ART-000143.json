@@ -2,7 +2,7 @@
  "art_id": "ART-000143",
  "name": "BRONCHO",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Ryan Lindsey starts the band in Norman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -65,7 +68,12 @@
    "bold": [
     "Albums: Can't Get Past the Lips (2011",
     "It's On"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Albums: Can't Get Past the Lips (2011"
+   ],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -83,7 +91,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Just Enough Hip to Be Woman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -116,7 +127,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The year he recorded Double Vanity",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -133,7 +147,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Double Vanity made year-end lists at Variance",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-06",
@@ -151,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Double Vanity, on Dine Alone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -168,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Bad Behavior",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-04",
@@ -188,7 +211,12 @@
    "glyph": "record",
    "bold": [
     "Natural Pleasure"
-   ]
+   ],
+   "line": "Natural Pleasure, on Kung Fu Records",
+   "ital": [
+    "Natural Pleasure"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -200,7 +228,8 @@
    "evidence_venue": "Double Wide",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000143"
+   "art_id": "ART-000143",
+   "baseline": true
   },
   {
    "date": "2012-06-15",

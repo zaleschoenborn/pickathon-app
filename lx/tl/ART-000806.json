@@ -2,7 +2,7 @@
  "art_id": "ART-000806",
  "name": "Meatbodies",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2017,
@@ -48,7 +48,12 @@
    "glyph": "record",
    "bold": [
     "Chad Ubovich started as bassist"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Chad Ubovich started as bassist"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -66,7 +71,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Starts Meatbodies in Los Angeles",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -83,7 +91,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Self-titled debut in 2014; Alice came out Feb 10, 2017.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -100,7 +111,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Self-titled debut"
+   ],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -119,7 +135,12 @@
    "glyph": "record",
    "bold": [
     "The self-titled debut (Oct 13"
-   ]
+   ],
+   "line": "The self-titled debut (Oct 13, 2014, In the Red) was mixed by Chris Woodhouse.",
+   "ital": [
+    "The self-titled debut (Oct 13"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -152,7 +173,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -185,7 +209,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back two years on",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -202,7 +229,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Alice (In the Red"
+   ],
+   "show": false
   },
   {
    "date": "2017-02",
@@ -221,7 +253,12 @@
    "glyph": "record",
    "bold": [
     "Second album Alice on In the Red"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Second album Alice"
+   ],
+   "show": false
   },
   {
    "date": "2021-09",
@@ -238,7 +275,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Third album 333 followed.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -256,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Flora Ocean Tiger Bloom",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -289,7 +332,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three visits in eleven years",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -301,7 +347,8 @@
    "evidence_venue": "Brick & Mortar Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000806"
+   "art_id": "ART-000806",
+   "baseline": true
   },
   {
    "date": "2015-01-23",

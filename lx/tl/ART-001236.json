@@ -2,7 +2,7 @@
  "art_id": "ART-001236",
  "name": "The Wild Reeds",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Los Angeles band formed in 2010 by Sharon Silva, Kinsey Lee and Mackenzie Howe.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -52,7 +55,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Blind and Brave, their first album, comes out",
+   "ital": [
+    "Blind and Brave"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -69,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Debut Blind and Brave; Best Wishes EP (May 2016).",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -86,7 +97,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-05",
@@ -104,7 +118,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Best Wishes EP",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -122,7 +139,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The World We Built, on Dualtone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-03",
@@ -139,7 +159,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Cheers on Dualtone",
+   "ital": [
+    "Released Cheers"
+   ],
+   "show": false
   },
   {
    "date": "2025-10",
@@ -157,7 +182,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Underachiever, Sharon Silva's solo debut, comes out",
+   "ital": [
+    "Underachiever"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -169,7 +199,8 @@
    "evidence_venue": "Alberta Street Pub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001236"
+   "art_id": "ART-001236",
+   "baseline": true
   },
   {
    "date": "2014-05-30",

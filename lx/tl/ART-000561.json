@@ -2,7 +2,7 @@
  "art_id": "ART-000561",
  "name": "J.R.C.G.",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Ajo Sunshine, on Castle Face",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -65,7 +68,12 @@
    "glyph": "record",
    "bold": [
     "Grim Iconic comes"
-   ]
+   ],
+   "line": "Grim Iconic comes out on Sub Pop",
+   "ital": [
+    "Grim Iconic comes"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -104,7 +112,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three ways in one weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -122,7 +133,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sled Island, Calgary",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -134,7 +148,8 @@
    "evidence_venue": "The Showbox",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000561"
+   "art_id": "ART-000561",
+   "baseline": true
   },
   {
    "date": "2023-10-08",

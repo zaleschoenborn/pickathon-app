@@ -2,7 +2,7 @@
  "art_id": "ART-000186",
  "name": "Channing Wilson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -46,7 +46,10 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-02",
@@ -64,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Dead Man, cut at Dave Cobb's studio",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -103,7 +109,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Feet on the farm at last",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -121,7 +130,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Top three on CBS's The Road",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -140,7 +152,10 @@
    "glyph": "record",
    "bold": [
     "best stuff"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2027-01",
@@ -158,7 +173,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "I Ain't No Outlaw, with Dave Cobb",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -170,7 +188,8 @@
    "evidence_venue": "Eddie's Attic",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000186"
+   "art_id": "ART-000186",
+   "baseline": true
   },
   {
    "date": "2022-10-01",

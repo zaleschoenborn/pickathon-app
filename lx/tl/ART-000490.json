@@ -2,7 +2,7 @@
  "art_id": "ART-000490",
  "name": "Gregory Alan Isakov",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Rust Colored Stones",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-11",
@@ -61,7 +64,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released This Empty Northern Hemisphere on Suitcase Town",
+   "ital": [
+    "Released This Empty Northern Hemisphere"
+   ],
+   "show": false
   },
   {
    "date": "2013-07",
@@ -80,7 +88,12 @@
    "glyph": "record",
    "bold": [
     "The Weatherman"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "The Weatherman"
+   ],
+   "show": false
   },
   {
    "date": "2013-07",
@@ -98,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Weatherman comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -143,7 +159,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after The Weatherman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -160,7 +179,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -178,7 +200,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Evening Machines, a Grammy nominee",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -195,7 +220,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Evening Machines drew an 8.6 from Paste.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -212,7 +240,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -230,7 +261,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Appaloosa Bones comes out after Evening Machines",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -247,7 +281,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two sold-out nights at Red Rocks Amphitheatre, Sep 1-2 2024 (Passenger special guest)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -264,7 +301,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -281,7 +321,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -293,7 +336,8 @@
    "evidence_venue": "World Cafe Live - Upstairs",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000490"
+   "art_id": "ART-000490",
+   "baseline": true
   },
   {
    "date": "2008-04-17",

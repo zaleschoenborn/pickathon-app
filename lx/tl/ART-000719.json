@@ -2,7 +2,7 @@
  "art_id": "ART-000719",
  "name": "Leo Rondeau",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Down at the End of the Bar"
-   ]
+   ],
+   "line": "Down at the End of the Bar, a nominee",
+   "ital": [
+    "Down at the End of the Bar"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -90,7 +95,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Months after Take It and Break It",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-03",
@@ -108,7 +116,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Take It and Break It comes out",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-06",
@@ -125,7 +136,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Take It And Break It",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-03",
@@ -142,7 +156,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Right On Time",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -160,7 +177,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Back at the White Horse",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -172,7 +192,8 @@
    "evidence_venue": "Sam's Burger Joint Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000719"
+   "art_id": "ART-000719",
+   "baseline": true
   },
   {
    "date": "2015-06-12",

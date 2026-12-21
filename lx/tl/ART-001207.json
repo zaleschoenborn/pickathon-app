@@ -2,7 +2,7 @@
  "art_id": "ART-001207",
  "name": "The Onlies",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -43,7 +43,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Vivian Leva joins",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -60,7 +63,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -77,7 +83,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Fourth album You Climb the Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -97,7 +108,12 @@
    "glyph": "record",
    "bold": [
     "You Climb the Mountain"
-   ]
+   ],
+   "line": "You Climb the Mountain, with Alice Gerrard",
+   "ital": [
+    "You Climb the Mountain"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -115,7 +131,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Artistic directors of the 50th Centrum Fiddle Tunes",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -132,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -149,7 +171,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -166,7 +191,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-31",
@@ -185,7 +213,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -197,7 +228,8 @@
    "evidence_venue": "Town Hall Seattle",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001207"
+   "art_id": "ART-001207",
+   "baseline": true
   },
   {
    "date": "2023-07-01",

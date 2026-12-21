@@ -2,7 +2,7 @@
  "art_id": "ART-000928",
  "name": "Paul Cauthen",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Born 1985 or 1986 in Tyler"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born 1985 or 1986 in Tyler"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -66,7 +71,12 @@
    "glyph": "record",
    "bold": [
     "My Gospel"
-   ]
+   ],
+   "line": "My Gospel, Rolling Stone's top 40",
+   "ital": [
+    "My Gospel"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -83,7 +93,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "My Gospel made year-end lists at Noisey, Rolling Stone and Stereogum",
+   "ital": [
+    "My Gospel made year-end lists at Noisey"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -100,7 +115,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -139,7 +157,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Six weeks after the Opry",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-06",
@@ -157,7 +178,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Opry debut the day Have Mercy comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -174,7 +198,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Room 41 made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-09",
@@ -192,7 +219,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Room 41, on Lightning Rod",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -210,7 +240,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Country Coming Down, on Thirty Tigers",
+   "ital": [
+    "Country Coming Down"
+   ],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -227,7 +262,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Book of Paul",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -239,7 +277,8 @@
    "evidence_venue": "Cheatham Street Warehouse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000928"
+   "art_id": "ART-000928",
+   "baseline": true
   },
   {
    "date": "2014-12-27",

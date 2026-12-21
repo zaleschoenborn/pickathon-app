@@ -2,7 +2,7 @@
  "art_id": "ART-000160",
  "name": "Caleb Klauder Band",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -42,7 +42,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -59,7 +62,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -77,7 +83,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Oh Do You Remember, with Reeb Willms",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -95,7 +104,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Innocent Road, fourteen originals with Reeb Willms",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-11",
@@ -112,7 +124,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "The Caleb Klauder & Reeb Willms Country Band"
+   ],
+   "show": false
   }
  ],
  "rooms": []

@@ -2,7 +2,7 @@
  "art_id": "ART-001037",
  "name": "Samantha Crain",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008,
   2009
@@ -65,7 +65,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Her first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -104,7 +107,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -121,7 +127,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Native American Music Award, Folk Album of the Year, American Music Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -138,7 +147,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Native American Music Award, Songwriter of the Year, American Music Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-06",
@@ -156,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "You (Understood) comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -173,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Kid Face made year-end lists at eMusic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-07",
@@ -190,7 +208,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Under Branch & Thorn & Tree on Ramseur",
+   "ital": [
+    "Released Under Branch & Thorn & Tree"
+   ],
+   "show": false
   },
   {
    "date": "2017-03",
@@ -207,7 +230,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released You Had Me at Goodbye on Ramseur",
+   "ital": [
+    "Released You Had Me at Goodbye"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -224,7 +252,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "A Small Death made year-end lists at NPR Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -242,7 +273,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Native American Music Award for a single",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -260,7 +294,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Gumshoe, her seventh album, comes out",
+   "ital": [
+    "Gumshoe"
+   ],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -277,7 +316,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Gumshoe on Real Kind",
+   "ital": [
+    "Released Gumshoe"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -289,7 +333,8 @@
    "evidence_venue": "Evening Muse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001037"
+   "art_id": "ART-001037",
+   "baseline": true
   },
   {
    "date": "2009-06-19",

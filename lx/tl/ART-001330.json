@@ -2,7 +2,7 @@
  "art_id": "ART-001330",
  "name": "WHIMZ",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-10",
@@ -56,7 +59,12 @@
    "glyph": "chart",
    "bold": [
     "PM226"
-   ]
+   ],
+   "line": "PM226, on Literal Gold Records",
+   "ital": [
+    "PM226"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -101,7 +109,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Four sets, Windmill to the Pumphouse",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

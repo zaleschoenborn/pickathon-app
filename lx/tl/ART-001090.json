@@ -2,7 +2,7 @@
  "art_id": "ART-001090",
  "name": "Small Paul",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Formed in a COVID basement",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -76,7 +79,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Pumphouse, Galaxy Barn, the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -94,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Zephyr Folk Festival in Liberty Lake",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -114,7 +123,12 @@
    "glyph": "record",
    "bold": [
     "I Was Love"
-   ]
+   ],
+   "line": "I Was Love, I Was Light",
+   "ital": [
+    "I Was Love"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -126,7 +140,8 @@
    "evidence_venue": "The Sunset Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001090"
+   "art_id": "ART-001090",
+   "baseline": true
   }
  ]
 }

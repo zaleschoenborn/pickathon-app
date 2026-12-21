@@ -2,7 +2,7 @@
  "art_id": "ART-001295",
  "name": "Unknown Mortal Orchestra",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Unknown Mortal Orchestra made year-end lists at Consequence of Sound, Gigwise and NME",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -55,7 +58,12 @@
    "glyph": "record",
    "bold": [
     "Ruban Nielson"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Ruban Nielson"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -73,7 +81,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Taite Music Prize for the debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -90,7 +101,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "II made year-end lists at BBC Radio 6 Music, FasterLouder and Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-02",
@@ -107,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-02",
@@ -127,7 +144,12 @@
    "glyph": "record",
    "bold": [
     "II"
-   ]
+   ],
+   "line": "II, on Jagjaguwar",
+   "ital": [
+    "II"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -166,7 +188,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after II",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -184,7 +209,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Multi-Love comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -201,7 +229,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-08",
@@ -218,7 +249,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-08",
@@ -235,7 +269,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -252,7 +289,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sex & Food made year-end lists at Double J, Drift and KCRW",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -269,7 +309,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released IC-01 Hanoi on Jagjaguwar",
+   "ital": [
+    "Released IC-01 Hanoi"
+   ],
+   "show": false
   },
   {
    "date": "2019-12",
@@ -288,7 +333,12 @@
    "glyph": "record",
    "bold": [
     "Released Free Nationals on OBE"
-   ]
+   ],
+   "line": "Released Free Nationals on OBE, EMPIRE",
+   "ital": [
+    "Released Free Nationals"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -305,7 +355,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -322,7 +375,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "V made year-end lists at Double J, Northern Transmissions Best Albums of and Uncut",
+   "ital": [
+    "V made year-end lists at Double J"
+   ],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -339,7 +397,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released IC-02 Bogotá on Jagjaguwar",
+   "ital": [
+    "Released IC-02 Bogotá"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -357,7 +420,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Curse, a heavier EP, comes out",
+   "ital": [
+    "Curse"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -369,7 +437,8 @@
    "evidence_venue": "Glasslands Gallery",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001295"
+   "art_id": "ART-001295",
+   "baseline": true
   },
   {
    "date": "2011-06-08",

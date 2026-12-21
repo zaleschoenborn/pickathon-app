@@ -2,7 +2,7 @@
  "art_id": "ART-000742",
  "name": "Liz Vice",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-10",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -104,7 +110,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Weeks before There&#x27;s a Light",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -121,7 +130,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "First album, There's a Light, released nationally September 25, 2015 on Ramseur Records.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2015-09",
@@ -141,7 +155,12 @@
    "glyph": "chart",
    "bold": [
     "There's a Light"
-   ]
+   ],
+   "line": "There's a Light, on the R&B chart",
+   "ital": [
+    "There's a Light"
+   ],
+   "show": true
   },
   {
    "date": "2017-09",
@@ -160,7 +179,12 @@
    "glyph": "record",
    "bold": [
     "Released Mercury & Lightning on Capitol"
-   ]
+   ],
+   "line": "Released Mercury & Lightning on Capitol, Lionhawk Records",
+   "ital": [
+    "Released Mercury & Lightning"
+   ],
+   "show": false
   },
   {
    "date": "2018-06",
@@ -178,7 +202,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Save Me, on her own label",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -190,7 +217,8 @@
    "evidence_venue": "McMenamins White Eagle Saloon",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000742"
+   "art_id": "ART-000742",
+   "baseline": true
   },
   {
    "date": "2015-12-31",

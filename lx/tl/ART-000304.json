@@ -2,7 +2,7 @@
  "art_id": "ART-000304",
  "name": "Della Mae",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -63,7 +66,12 @@
    "glyph": "record",
    "bold": [
     "This World Oft Can Be (2013"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "This World Oft Can Be (2013"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "IBMA named them Emerging Artist of the Year in 2013.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -97,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "2013) nominated for Best Bluegrass Album at the 56th Grammy Awards",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -114,7 +128,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for 2013 award winners, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-05",
@@ -131,7 +148,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released This World Oft Can Be",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -170,7 +190,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -187,7 +210,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Bluegrass Album at the 2014 Grammys; no win.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-01",
@@ -204,7 +230,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -221,7 +250,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The self-titled third album followed in 2015, produced by Jacquire King.",
+   "ital": [
+    "The self-titled third album followed in 2015"
+   ],
+   "show": true
   },
   {
    "date": "2015-04",
@@ -238,7 +272,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Della Mae",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-01",
@@ -255,7 +292,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Headlight on Rounder",
+   "ital": [
+    "Released Headlight"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -267,7 +309,8 @@
    "evidence_venue": "Berkeley Cafe",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000304"
+   "art_id": "ART-000304",
+   "baseline": true
   },
   {
    "date": "2012-07-15",

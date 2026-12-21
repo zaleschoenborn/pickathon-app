@@ -2,7 +2,7 @@
  "art_id": "ART-000671",
  "name": "Kendall Lujan",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Fourth in Willamette Week's best new bands poll",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Lucky Penny",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -102,7 +108,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Folk, rock and a little bossa nova",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -120,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "I Wonder, on ROLA Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027-12-31",
@@ -139,7 +151,12 @@
    "when": "future",
    "future": true,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A second album, My Heart Needs Love, is set for February 2027.",
+   "ital": [
+    "A second album"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -151,7 +168,8 @@
    "evidence_venue": "Al's Den, McMenamin's Crystal Hotel",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000671"
+   "art_id": "ART-000671",
+   "baseline": true
   },
   {
    "date": "2025-03-18",

@@ -2,7 +2,7 @@
  "art_id": "ART-000150",
  "name": "Buffalo Killers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "First album, the self-titled Buffalo Killers, released October 10, 2006 on Alive Naturalsound Records.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2006",
@@ -62,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Gabbard brothers start the band in Cincinnati",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -79,7 +87,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Second album Let It Ride"
+   ],
+   "show": false
   },
   {
    "date": "2008-07",
@@ -99,7 +112,12 @@
    "glyph": "record",
    "bold": [
     "Let It Ride"
-   ]
+   ],
+   "line": "Let It Ride, recorded by Dan Auerbach",
+   "ital": [
+    "Let It Ride"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -138,7 +156,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Seventies-style fuzz and harmony",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-08",
@@ -155,7 +176,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dig. Sow. Love. Grow. on Alive",
+   "ital": [
+    "Released Dig. Sow. Love. Grow."
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -173,7 +199,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Ohio Grass, on Alive Naturalsound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-05",
@@ -190,7 +219,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Heavy Reverie on SunPedal Recordings",
+   "ital": [
+    "Released Heavy Reverie"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -202,7 +236,8 @@
    "evidence_venue": "Musica",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000150"
+   "art_id": "ART-000150",
+   "baseline": true
   },
   {
    "date": "2007-10-03",

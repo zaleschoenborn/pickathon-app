@@ -2,7 +2,7 @@
  "art_id": "ART-000070",
  "name": "Baby Gramps",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2002
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Baby Gramps starts performing on stage",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000",
@@ -55,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Same Ol' Timeously comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -75,7 +81,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Already decades on stage",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -93,7 +102,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Hossradish, a trio CD",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006-08",
@@ -110,7 +122,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Letterman performance Aug 2006",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -122,7 +137,8 @@
    "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000070"
+   "art_id": "ART-000070",
+   "baseline": true
   },
   {
    "date": "2005-06-30",

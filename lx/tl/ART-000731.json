@@ -2,7 +2,7 @@
  "art_id": "ART-000731",
  "name": "Lindi Ortega",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-10",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Little Red Boots",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Juno nomination for New Artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -88,7 +97,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for 2012 Polaris Music Prize, Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-10",
@@ -105,7 +117,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Cigarettes & Truckstops",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -122,7 +137,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for 2013 Polaris Music Prize, Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -140,7 +158,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Faded Gloryville comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -179,7 +200,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Red boots, the year after Gloryville",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -197,7 +221,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Back on Western Canadian stages",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -209,7 +236,8 @@
    "evidence_venue": "Black Sheep Inn / Auberge Le Mouton Noir",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000731"
+   "art_id": "ART-000731",
+   "baseline": true
   },
   {
    "date": "2011-10-11",

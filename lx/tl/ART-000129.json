@@ -2,7 +2,7 @@
  "art_id": "ART-000129",
  "name": "Breathe Owl Breathe",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009,
   2010,
@@ -47,7 +47,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "First album, The Fall Album, released 2004 on Earthwork Music.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2004",
@@ -65,7 +70,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Their first records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -84,7 +92,12 @@
    "glyph": "record",
    "bold": [
     "Trio of Micah Middaugh"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Trio of Micah Middaugh"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -135,7 +148,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -168,7 +184,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-09",
@@ -185,7 +204,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Magic Central",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -224,7 +246,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A third summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -275,7 +300,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Magic Central year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-01",
@@ -293,7 +321,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Daytrotter records a session with them that January",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-10",
@@ -311,7 +342,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Passage of Pegasus comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-22",
@@ -330,7 +364,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -342,7 +379,8 @@
    "evidence_venue": "The Ark",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000129"
+   "art_id": "ART-000129",
+   "baseline": true
   },
   {
    "date": "2013-08-17",

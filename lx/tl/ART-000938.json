@@ -2,7 +2,7 @@
  "art_id": "ART-000938",
  "name": "Phosphorescent",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012,
   2018
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Stage name of Matthew Houck"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Stage name of Matthew Houck"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -66,7 +71,12 @@
    "glyph": "record",
    "bold": [
     "Houck has"
-   ]
+   ],
+   "line": "Houck has released albums as Phosphorescent since 2003's A Hundred Times or More.",
+   "ital": [
+    "Houck has"
+   ],
+   "show": true
   },
   {
    "date": "2005-06",
@@ -83,7 +93,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Aw Come Aw Wry on Misra Records",
+   "ital": [
+    "Released Aw Come Aw Wry"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -100,7 +115,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Pride made year-end lists at Stylus Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-02",
@@ -117,7 +135,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released To Willie on Dead Oceans",
+   "ital": [
+    "Released To Willie"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -135,7 +158,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Here's to Taking It Easy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -152,7 +178,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -197,7 +226,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first weekend on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -214,7 +246,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Paste 9.3 and a Paste Top 50 of 2013 headline naming it #1",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -231,7 +266,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -250,7 +288,12 @@
    "glyph": "record",
    "bold": [
     "Muchacho (Dead Oceans"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Muchacho (Dead Oceans"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -267,7 +310,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Muchacho made year-end lists at American Songwriter, Consequence of Sound and MAGNET",
+   "ital": [
+    "Muchacho made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -284,7 +332,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-03",
@@ -302,7 +353,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Paste names Muchacho the album of the year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-04",
@@ -319,7 +373,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -352,7 +409,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back to headline",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -369,7 +429,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "C'est La Vie made year-end lists at Digital Trends, Double J and Gaffa (Sweden)",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-07",
@@ -387,7 +450,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "C'est La Vie, his first album in five years",
+   "ital": [
+    "C'est La Vie"
+   ],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -404,7 +472,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -422,7 +493,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Revelator, his first album for Verve",
+   "ital": [
+    "Revelator"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -439,7 +515,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Revelator made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -451,7 +530,8 @@
    "evidence_venue": "DC9 Nightclub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000938"
+   "art_id": "ART-000938",
+   "baseline": true
   },
   {
    "date": "2007-11-07",

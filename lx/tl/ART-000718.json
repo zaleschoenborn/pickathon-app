@@ -2,7 +2,7 @@
  "art_id": "ART-000718",
  "name": "Lee Fields",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011,
   2023
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bewildered, his first single",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1979",
@@ -55,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Let's Talk It Over",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -94,7 +100,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first visit to the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -111,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Faithful Man made year-end lists at MOJO and Spinner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -128,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-10",
@@ -145,7 +160,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sentimental Fool on Daptone",
+   "ital": [
+    "Released Sentimental Fool"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -184,7 +204,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back twelve years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -201,7 +224,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-02",
@@ -221,7 +247,10 @@
    "glyph": "flag",
    "bold": [
     "Forever"
-   ]
+   ],
+   "line": "\"Forever\" runs in a Super Bowl ad",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -239,7 +268,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Lee Fields: Faithful Man, the film",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -257,7 +289,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Special guest on Alabama Shakes' reunion tour",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -269,7 +304,8 @@
    "evidence_venue": "Lincoln Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000718"
+   "art_id": "ART-000718",
+   "baseline": true
   },
   {
    "date": "2009-01-17",

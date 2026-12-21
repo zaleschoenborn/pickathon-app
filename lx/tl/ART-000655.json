@@ -2,7 +2,7 @@
  "art_id": "ART-000655",
  "name": "Karl Blau",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Multi-instrumentalist from Anacortes"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Multi-instrumentalist from Anacortes"
+   ],
+   "show": false
   },
   {
    "date": "1997-10",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Shell Collection",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Beneath Waves",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-05",
@@ -97,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dance Positive",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-09",
@@ -114,7 +128,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Nature's Got Away on K",
+   "ital": [
+    "Released Nature's Got Away"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -131,7 +150,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Introducing Karl Blau made year-end lists at Drift, Les Inrocks and Rough Trade",
+   "ital": [
+    "Introducing Karl Blau made year-end lists at Drift"
+   ],
+   "show": false
   },
   {
    "date": "2016-05",
@@ -151,7 +175,12 @@
    "glyph": "record",
    "bold": [
     "Introducing Karl Blau"
-   ]
+   ],
+   "line": "Introducing Karl Blau, on Bella Union",
+   "ital": [
+    "Introducing Karl Blau"
+   ],
+   "show": true
   },
   {
    "date": "2017-11",
@@ -168,7 +197,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Out Her Space on Bella Union",
+   "ital": [
+    "Released Out Her Space"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -213,7 +247,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Forty records in",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -231,7 +268,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Opal Eskar, with War on Drugs members, releases an EP",
+   "ital": [
+    "Opal Eskar"
+   ],
+   "show": true
   },
   {
    "date": "2024-10",
@@ -249,7 +291,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Vultures of Love, a solo album",
+   "ital": [
+    "Vultures of Love"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -261,7 +308,8 @@
    "evidence_venue": "Paradiso Bovenzaal (Upstairs Hall)",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000655"
+   "art_id": "ART-000655",
+   "baseline": true
   },
   {
    "date": "2006-10-18",

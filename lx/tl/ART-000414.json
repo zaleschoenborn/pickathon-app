@@ -2,7 +2,7 @@
  "art_id": "ART-000414",
  "name": "Ernest Ranglin",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Born June 19"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born June 19"
+   ],
+   "show": false
   },
   {
    "date": "1958",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Staff guitarist at the JBC, Jamaica",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1973",
@@ -82,7 +90,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Jamaica gives him its Order of Distinction",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1996",
@@ -99,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Below the Bassline",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1998",
@@ -116,7 +130,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released In Search of The Lost Riddim",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -133,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -166,7 +186,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A ska founder on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-10",
@@ -184,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Order of Jamaica",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -196,7 +222,8 @@
    "evidence_venue": "Jazz Cafe",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000414"
+   "art_id": "ART-000414",
+   "baseline": true
   },
   {
    "date": "1999-02-26",

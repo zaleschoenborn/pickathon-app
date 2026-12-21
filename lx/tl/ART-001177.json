@@ -2,7 +2,7 @@
  "art_id": "ART-001177",
  "name": "The Devil Makes Three",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Devil Makes Three on Milan",
+   "ital": [
+    "Released The Devil Makes Three"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -51,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -68,7 +76,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -86,7 +97,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I'm a Stranger Here, on New West",
+   "ital": [
+    "I'm a Stranger Here"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -103,7 +119,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -121,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Redemption & Ruin comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -140,7 +162,10 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "Chains Are Broken No. 1 on one Billboard chart",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-08",
@@ -157,7 +182,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Chains Are Broken on New West",
+   "ital": [
+    "Released Chains Are Broken"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -176,7 +206,10 @@
    "glyph": "chart",
    "bold": [
     "No. 3"
-   ]
+   ],
+   "line": "Live at Red Rocks charted No. 3 (category not clear)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-05",
@@ -193,7 +226,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -211,7 +247,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Spirits comes out, nine years after Redemption",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -228,7 +267,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Spirits made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -246,7 +288,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bourbon & Beyond and the Holland Blues Festival",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -258,7 +303,8 @@
    "evidence_venue": "Great American Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001177"
+   "art_id": "ART-001177",
+   "baseline": true
   },
   {
    "date": "2005-05-22",

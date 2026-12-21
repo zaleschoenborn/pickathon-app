@@ -2,7 +2,7 @@
  "art_id": "ART-001205",
  "name": "The Oh Hellos",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The siblings start the band in Texas",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -54,7 +57,12 @@
    "glyph": "record",
    "bold": [
     "Through the Deep"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Through the Deep"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-10",
@@ -108,7 +122,12 @@
    "glyph": "record",
    "bold": [
     "Dear Wormwood"
-   ]
+   ],
+   "line": "Dear Wormwood, built on The Screwtape Letters",
+   "ital": [
+    "Dear Wormwood"
+   ],
+   "show": true
   },
   {
    "date": "2016-06",
@@ -125,7 +144,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Touring Dear Wormwood (October 2015) in 2016"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -143,7 +167,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Yours Truly, a farewell-for-now tour",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -155,7 +182,8 @@
    "evidence_venue": "Bluebird Theater",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001205"
+   "art_id": "ART-001205",
+   "baseline": true
   },
   {
    "date": "2013-08-24",

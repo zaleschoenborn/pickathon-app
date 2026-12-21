@@ -2,7 +2,7 @@
  "art_id": "ART-000526",
  "name": "Hooveriii",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Water for the Frogs, on Louder Than War's list",
+   "ital": [
+    "Water for the Frogs"
+   ],
+   "show": true
   },
   {
    "date": "2022-07",
@@ -62,7 +67,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Round of Applause on The Reverberation Appreciation Society",
+   "ital": [
+    "Released A Round of Applause"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -101,7 +111,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A psych set about time",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -119,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening Mudhoney's tour, Le Poisson Rouge to the Crocodile",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-10",
@@ -136,7 +152,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Pointe on The Reverberation Appreciation Society",
+   "ital": [
+    "Released Pointe"
+   ],
+   "show": false
   },
   {
    "date": "2023-10",
@@ -154,7 +175,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Pointe comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -171,7 +195,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Manhunter on The Reverberation Appreciation Society",
+   "ital": [
+    "Released Manhunter"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -183,7 +212,8 @@
    "evidence_venue": "The Hi-Hat",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000526"
+   "art_id": "ART-000526",
+   "baseline": true
   },
   {
    "date": "2018-08-18",

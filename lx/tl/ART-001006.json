@@ -2,7 +2,7 @@
  "art_id": "ART-001006",
  "name": "Rising Appalachia",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Sisters Leah Song and Chloe Smith"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Sisters Leah Song and Chloe Smith"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -64,7 +69,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Leah and Chloe, their first album",
+   "ital": [
+    "Leah and Chloe"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -82,7 +92,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Start the Slow Music Movement after Scotland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -101,7 +114,12 @@
    "glyph": "record",
    "bold": [
     "Alive (live album)"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Alive (live album)"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -140,7 +158,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Touring slow, rooted in place",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -159,7 +180,12 @@
    "glyph": "chart",
    "bold": [
     "No. 22"
-   ]
+   ],
+   "line": "Leylines peaked at No. 22 on Billboard Top Heatseekers",
+   "ital": [
+    "Leylines peaked at No. 22"
+   ],
+   "show": false
   },
   {
    "date": "2019-05",
@@ -177,7 +203,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Leylines, produced by Joe Henry",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -194,7 +223,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -211,7 +243,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Folk & Anchor made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-05",
@@ -229,7 +264,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Folk & Anchor, their next album, comes out",
+   "ital": [
+    "Folk & Anchor"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -241,7 +281,8 @@
    "evidence_venue": "Evening Muse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001006"
+   "art_id": "ART-001006",
+   "baseline": true
   },
   {
    "date": "2013-12-20",

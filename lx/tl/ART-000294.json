@@ -2,7 +2,7 @@
  "art_id": "ART-000294",
  "name": "David Nance",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022,
   2025
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released More Than Enough",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Negative Boogie made year-end lists at Noisey",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -80,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Stereogum's Band to Watch",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -97,7 +106,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Peaced and Slightly Pulverized on Trouble in Mind",
+   "ital": [
+    "Released Peaced and Slightly Pulverized"
+   ],
+   "show": false
   },
   {
    "date": "2020-11",
@@ -116,7 +130,12 @@
    "glyph": "record",
    "bold": [
     "His home-recorded album Staunch Honey came"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "His home-recorded album Staunch Honey came"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -149,7 +168,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Staunch Honey, two years on",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-02",
@@ -169,7 +191,12 @@
    "glyph": "record",
    "bold": [
     "David Nance & Mowed Sound"
-   ]
+   ],
+   "line": "David Nance & Mowed Sound, on Third Man",
+   "ital": [
+    "David Nance & Mowed Sound"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -208,7 +235,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with the Mowed Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -226,7 +256,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for MJ Lenderman, the Ryman",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -238,7 +271,8 @@
    "evidence_venue": "Mercury Lounge",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000294"
+   "art_id": "ART-000294",
+   "baseline": true
   },
   {
    "date": "2019-03-14",

@@ -2,7 +2,7 @@
  "art_id": "ART-000254",
  "name": "Cory Hanson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Unborn Capitalist From Limbo on Drag City",
+   "ital": [
+    "Released The Unborn Capitalist From Limbo"
+   ],
+   "show": false
   },
   {
    "date": "2021-04",
@@ -56,7 +61,12 @@
    "glyph": "record",
    "bold": [
     "Pale Horse Rider"
-   ]
+   ],
+   "line": "Pale Horse Rider, cosmic country",
+   "ital": [
+    "Pale Horse Rider"
+   ],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -76,7 +86,12 @@
    "glyph": "record",
    "bold": [
     "Western Cum"
-   ]
+   ],
+   "line": "Western Cum, on Paste's best rock albums",
+   "ital": [
+    "Western Cum"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -115,7 +130,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A week after I Love People",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -132,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I Love People made year-end lists at Uproxx",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-07",
@@ -150,7 +171,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "I Love People comes out on Drag City",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -168,7 +192,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Reeperbahn Festival, Hamburg",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -180,7 +207,8 @@
    "evidence_venue": "Chop Suey",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000254"
+   "art_id": "ART-000254",
+   "baseline": true
   },
   {
    "date": "2023-09-06",

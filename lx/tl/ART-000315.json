@@ -2,7 +2,7 @@
  "art_id": "ART-000315",
  "name": "DIIV",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Oshin"
-   ]
+   ],
+   "line": "Oshin, on Captured Tracks",
+   "ital": [
+    "Oshin"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -64,7 +69,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Oshin made year-end lists at Beats Per Minute, DIY and FILTER",
+   "ital": [
+    "Oshin made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -97,7 +107,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "One record in",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -114,7 +127,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Is the Is Are made year-end lists at BLARE, Exclaim and Les Inrocks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -134,7 +150,12 @@
    "glyph": "record",
    "bold": [
     "Is the Is Are"
-   ]
+   ],
+   "line": "Is the Is Are, a double album",
+   "ital": [
+    "Is the Is Are"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -151,7 +172,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Deceiver made year-end lists at Far Out Magazine, Gaffa (Sweden) and Les Inrocks",
+   "ital": [
+    "Deceiver made year-end lists at Far Out Magazine"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -169,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Frog in Boiling Water comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -187,7 +216,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "ZIRP!, then a tour with Interpol",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -204,7 +236,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Oshin made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -221,7 +256,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "ZIRP! made year-end lists at Rough Trade",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -233,7 +271,8 @@
    "evidence_venue": "The Glasslands Gallery",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000315"
+   "art_id": "ART-000315",
+   "baseline": true
   },
   {
    "date": "2012-10-09",

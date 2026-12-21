@@ -2,7 +2,7 @@
  "art_id": "ART-001362",
  "name": "Yot Club",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "YKWIM?, a TikTok hit, then platinum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-06",
@@ -57,7 +60,12 @@
    "glyph": "record",
    "bold": [
     "His first album"
-   ]
+   ],
+   "line": "His first album, off the grid",
+   "ital": [
+    "His first album"
+   ],
+   "show": true
   },
   {
    "date": "2022-11",
@@ -76,7 +84,12 @@
    "glyph": "chart",
    "bold": [
     "YKWIM?"
-   ]
+   ],
+   "line": "YKWIM? certified RIAA platinum (cited Nov 2 2022) and BPI silver (2023)",
+   "ital": [
+    "YKWIM?"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -115,7 +128,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Still playing small clubs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -133,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Rufus, then Rule of Thirds",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -150,7 +169,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Rufus on amuse",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-04",
@@ -167,7 +189,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Simpleton on amuse",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-09",
@@ -184,7 +209,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sept 2026 co-headline Europe run with Vundabar (Munich Ampere, Berlin Frannz)",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -196,7 +224,8 @@
    "evidence_venue": "Constellation Room, The Observatory",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001362"
+   "art_id": "ART-001362",
+   "baseline": true
   },
   {
    "date": "2023-05-25",

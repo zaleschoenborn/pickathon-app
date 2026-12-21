@@ -2,7 +2,7 @@
  "art_id": "ART-001246",
  "name": "THEESatisfaction",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -51,7 +54,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "AwE NaturalE made year-end lists at AllMusic, Crack Magazine and Gorilla vs. Bear",
+   "ital": [
+    "AwE NaturalE made year-end lists at AllMusic"
+   ],
+   "show": true
   },
   {
    "date": "2012-03",
@@ -69,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "awE naturalE, on Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -87,7 +98,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "EarthEE comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -104,7 +118,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Earthee made year-end lists at Exclaim!, Piccadilly Records and The Vinyl Factory",
+   "ital": [
+    "Earthee made year-end lists at Exclaim!"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -122,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Separate ways, as Stas THEE Boss and SassyBlack",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -134,7 +156,8 @@
    "evidence_venue": "Neumos",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001246"
+   "art_id": "ART-001246",
+   "baseline": true
   },
   {
    "date": "2012-04-23",

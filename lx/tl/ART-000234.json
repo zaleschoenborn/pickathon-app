@@ -2,7 +2,7 @@
  "art_id": "ART-000234",
  "name": "Circuit des Yeux",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Starts the project at eighteen",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Haley Fohr's project"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Haley Fohr's project"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "In Plain Speech made year-end lists at Consequence of Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -98,7 +109,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Reaching for Indigo made year-end lists at Drowned in Sound, No Ripcord and PopMatters",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-10",
@@ -118,7 +132,12 @@
    "glyph": "record",
    "bold": [
     "Reaching for Indigo"
-   ]
+   ],
+   "line": "Reaching for Indigo, her first for Drag City",
+   "ital": [
+    "Reaching for Indigo"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -151,7 +170,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Both sets filmed",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -168,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -186,7 +211,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "-io, her first for Matador",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -203,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "-io made year-end lists at Beats Per Minute, Crack Magazine and MAGNET",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -221,7 +252,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Halo on the Inside, her next album, comes out",
+   "ital": [
+    "Halo on the Inside"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -238,7 +274,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Halo On The Inside made year-end lists at Beats Per Minute and Treble",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -250,7 +289,8 @@
    "evidence_venue": "Death By Audio",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000234"
+   "art_id": "ART-000234",
+   "baseline": true
   },
   {
    "date": "2014-02-17",

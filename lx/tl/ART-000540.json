@@ -2,7 +2,7 @@
  "art_id": "ART-000540",
  "name": "I'm With Her",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Sara Watkins"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Sara Watkins"
+   ],
+   "show": false
   },
   {
    "date": "2015-01",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "First trio show, Celtic Connections",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -114,7 +125,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "See You Around, months old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -131,7 +145,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -148,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "See You Around made year-end lists at Paste and PopMatters",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -168,7 +188,12 @@
    "glyph": "record",
    "bold": [
     "See You Around"
-   ]
+   ],
+   "line": "See You Around, made at Real World Studios",
+   "ital": [
+    "See You Around"
+   ],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -185,7 +210,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -203,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Americana Duo/Group of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -220,7 +251,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy win Best American Roots Song for 'Call My Name' (Jan 26 2020)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -238,7 +272,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Wild and Clear and Blue, on Rounder",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -255,7 +292,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Wild and Clear and Blue made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -272,7 +312,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -289,7 +332,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -306,7 +352,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hen's Teeth on Sub Pop",
+   "ital": [
+    "Released Hen's Teeth"
+   ],
+   "show": false
   },
   {
    "date": "2026-02",
@@ -323,7 +374,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -335,7 +389,8 @@
    "evidence_venue": "Atlanta Botanical Garden",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000540"
+   "art_id": "ART-000540",
+   "baseline": true
   },
   {
    "date": "2018-01-30",

@@ -2,7 +2,7 @@
  "art_id": "ART-001349",
  "name": "Wolf People",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2017
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Jack Sharp forms the band in Bedford",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -56,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Steeple, recorded at Joe Hollick's house",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-02",
@@ -73,7 +79,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Tidings on Jagjaguwar",
+   "ital": [
+    "Released Tidings"
+   ],
+   "show": false
   },
   {
    "date": "2013-04",
@@ -93,7 +104,12 @@
    "glyph": "record",
    "bold": [
     "Fain comes out"
-   ]
+   ],
+   "line": "Fain comes out, after the debut Steeple",
+   "ital": [
+    "Fain comes out"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -144,7 +160,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-11",
@@ -163,7 +182,12 @@
    "glyph": "record",
    "bold": [
     "The Bedford"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "The Bedford"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -202,7 +226,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with Ruins, on Jagjaguwar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -220,7 +247,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "An indefinite hiatus",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -232,7 +262,8 @@
    "evidence_venue": "O2 Academy Islington",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001349"
+   "art_id": "ART-001349",
+   "baseline": true
   },
   {
    "date": "2010-10-15",

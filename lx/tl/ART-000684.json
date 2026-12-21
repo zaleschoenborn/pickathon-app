@@ -2,7 +2,7 @@
  "art_id": "ART-000684",
  "name": "Kitty, Daisy & Lewis",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Bestival main stage 2006-09, 2011, 2014-16 and Glastonbury 2007, 2008, 2011, 2015",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Their self-titled debut"
-   ]
+   ],
+   "line": "Their self-titled debut, on Sunday Best",
+   "ital": [
+    "Their self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2008-07",
@@ -83,7 +91,12 @@
    "glyph": "record",
    "bold": [
     "Released Kitty"
-   ]
+   ],
+   "line": "Released Kitty, Daisy & Lewis",
+   "ital": [
+    "Released Kitty"
+   ],
+   "show": false
   },
   {
    "date": "2009-08",
@@ -100,7 +113,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-10",
@@ -121,7 +137,12 @@
    "bold": [
     "Smoking in Heaven",
     "No. 14"
-   ]
+   ],
+   "line": "Smoking in Heaven reaches No. 14 in the UK",
+   "ital": [
+    "Smoking in Heaven"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -166,7 +187,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Smoking in Heaven",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -183,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Third and Superscope (2017); sold over a quarter of a million records worldwide.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -201,7 +228,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Third comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-01",
@@ -220,7 +250,12 @@
    "glyph": "record",
    "bold": [
     "Released Kitty"
-   ]
+   ],
+   "line": "Released Kitty, Daisy & Lewis the Third",
+   "ital": [
+    "Released Kitty"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -238,7 +273,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Superscope, their fourth record, comes out",
+   "ital": [
+    "Superscope"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -250,7 +290,8 @@
    "evidence_venue": "Spitz",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000684"
+   "art_id": "ART-000684",
+   "baseline": true
   },
   {
    "date": "2008-12-13",

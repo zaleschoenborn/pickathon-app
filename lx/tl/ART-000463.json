@@ -2,7 +2,7 @@
  "art_id": "ART-000463",
  "name": "Fust",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Evil Joy on Dear Life",
+   "ital": [
+    "Released Evil Joy"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -61,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Genevieve made year-end lists at The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -79,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Genevieve, on Dear Life",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -118,7 +129,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Windmill, the Slab, the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -136,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlining Avondale Brewing, then Nelsonville that spring",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -153,7 +170,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Big Ugly made year-end lists at Paste, Slant Magazine and TIME",
+   "ital": [
+    "Big Ugly made year-end lists at Paste"
+   ],
+   "show": false
   },
   {
    "date": "2025-03",
@@ -173,7 +195,12 @@
    "glyph": "chart",
    "bold": [
     "No. 9"
-   ]
+   ],
+   "line": "Big Ugly, No. 9 on TIME's best of 2025",
+   "ital": [
+    "Big Ugly"
+   ],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -190,7 +217,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Spangled on Paste's best songs of 2025 so far.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-12",
@@ -207,7 +237,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Spangled named on NPR Music's best songs of 2025.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -225,7 +258,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Treefort, Red Wing and the Green River Festival",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -237,7 +273,8 @@
    "evidence_venue": "The Camel",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000463"
+   "art_id": "ART-000463",
+   "baseline": true
   }
  ]
 }

@@ -2,7 +2,7 @@
  "art_id": "ART-000106",
  "name": "Blu & Exile",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Below the Heavens",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-04",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Days Chasing Days on Soulspazm",
+   "ital": [
+    "Released Days Chasing Days"
+   ],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -79,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Give Me My Flowers While I Can Still Smell Them on Fat Beats",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -97,7 +108,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Miles, a sprawling double album, comes out",
+   "ital": [
+    "Miles"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -114,7 +130,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Miles: From An Interlude Called Life made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -131,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Love (the) Ominous World made year-end lists at EARMILK",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -170,7 +192,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three sets in two days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -190,7 +215,12 @@
    "glyph": "record",
    "bold": [
     "Time Heals Everything"
-   ]
+   ],
+   "line": "Time Heals Everything, on Dirty Science",
+   "ital": [
+    "Time Heals Everything"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -202,7 +232,8 @@
    "evidence_venue": "Subterranean",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000106"
+   "art_id": "ART-000106",
+   "baseline": true
   },
   {
    "date": "2014-04-18",

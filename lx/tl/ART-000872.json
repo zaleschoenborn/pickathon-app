@@ -2,7 +2,7 @@
  "art_id": "ART-000872",
  "name": "Nap Eyes",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Halifax"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Halifax"
+   ],
+   "show": false
   },
   {
    "date": "2015-07",
@@ -55,7 +60,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Whine of the Mystics",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-02",
@@ -75,7 +83,12 @@
    "glyph": "record",
    "bold": [
     "Thought Rock Fish Scale"
-   ]
+   ],
+   "line": "Thought Rock Fish Scale, on Paradise of Bachelors",
+   "ital": [
+    "Thought Rock Fish Scale"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -92,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I'm Bad Now made year-end lists at musicOMH",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -110,7 +126,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "I'm Bad Now",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -149,7 +168,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "An early Pumphouse session",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -166,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Snapshot of a Beginner made year-end lists at Drift and Far Out Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -183,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Neon Gate made year-end lists at Exclaim! and The FADER",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -195,7 +223,8 @@
    "evidence_venue": "The Handsome Daughter",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000872"
+   "art_id": "ART-000872",
+   "baseline": true
   },
   {
    "date": "2015-07-10",

@@ -2,7 +2,7 @@
  "art_id": "ART-000918",
  "name": "PACKS",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Signed to Fire Talk and"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -54,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Slow Pulp in Europe",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-03",
@@ -74,7 +82,12 @@
    "glyph": "record",
    "bold": [
     "Crispy Crunchy Nothing"
-   ]
+   ],
+   "line": "Crispy Crunchy Nothing, on Fire Talk",
+   "ital": [
+    "Crispy Crunchy Nothing"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -113,7 +126,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Slab, Cherry Hill, Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-01",
@@ -133,7 +149,12 @@
    "glyph": "record",
    "bold": [
     "Melt the Honey"
-   ]
+   ],
+   "line": "Melt the Honey, her happiest songs yet",
+   "ital": [
+    "Melt the Honey"
+   ],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -151,7 +172,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A one-off single, Bandcamp only",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -163,7 +187,8 @@
    "evidence_venue": "Sebright Arms",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000918"
+   "art_id": "ART-000918",
+   "baseline": true
   }
  ]
 }

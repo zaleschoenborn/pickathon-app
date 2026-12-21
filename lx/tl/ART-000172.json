@@ -2,7 +2,7 @@
  "art_id": "ART-000172",
  "name": "Casey MacGill's Blue 4 Trio",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2003,
   2010
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Born July 2"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born July 2"
+   ],
+   "show": false
   },
   {
    "date": "1980",
@@ -65,7 +70,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Settles into swing full time",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -92,7 +100,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-01",
@@ -109,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -142,7 +156,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back seven years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -159,7 +176,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": []

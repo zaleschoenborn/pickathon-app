@@ -2,7 +2,7 @@
  "art_id": "ART-000767",
  "name": "Lyrics Born",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Released Blazing Arrow on MCA"
-   ]
+   ],
+   "line": "Released Blazing Arrow on MCA, Universal, Quannum Projects, Geffen",
+   "ital": [
+    "Released Blazing Arrow"
+   ],
+   "show": false
   },
   {
    "date": "2003-10",
@@ -55,7 +60,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Later That Day on Quannum Projects",
+   "ital": [
+    "Released Later That Day"
+   ],
+   "show": false
   },
   {
    "date": "2005-04",
@@ -72,7 +82,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Same !@#$ Different Day on Quannum Projects",
+   "ital": [
+    "Released Same !@#$ Different Day"
+   ],
+   "show": false
   },
   {
    "date": "2008-03",
@@ -89,7 +104,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Everywhere at Once on Anti-",
+   "ital": [
+    "Released Everywhere at Once"
+   ],
+   "show": false
   },
   {
    "date": "2010-10",
@@ -106,7 +126,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released As U Were on Decon",
+   "ital": [
+    "Released As U Were"
+   ],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -123,7 +148,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Real People",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-09",
@@ -140,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Quite a Life",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -157,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Vision Board made year-end lists at Albumism",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-04",
@@ -174,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mobile Homies Season 1",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-10",
@@ -194,7 +231,12 @@
    "glyph": "record",
    "bold": [
     "Goodbye"
-   ]
+   ],
+   "line": "Goodbye, Sticky Rice; Snoop Dogg cheers a single",
+   "ital": [
+    "Goodbye"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -233,7 +275,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A full band and horns",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -245,7 +290,8 @@
    "evidence_venue": "Slim's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000767"
+   "art_id": "ART-000767",
+   "baseline": true
   },
   {
    "date": "2003-10-29",

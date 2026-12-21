@@ -2,7 +2,7 @@
  "art_id": "ART-000257",
  "name": "Cotton Jones",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010,
   2018
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-09",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The River Strumming",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-01",
@@ -97,7 +106,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Paranoid Cocoon on Suicide Squeeze",
+   "ital": [
+    "Paranoid Cocoon"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -130,7 +144,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Tall Hours just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-08",
@@ -147,7 +164,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Tall Hours In the Glowstream",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -167,7 +187,12 @@
    "glyph": "record",
    "bold": [
     "Mowing"
-   ]
+   ],
+   "line": "Mowing, Nau's solo debut, comes out",
+   "ital": [
+    "Mowing"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -184,7 +209,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mowing made year-end lists at FLOOD",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -201,7 +229,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Some Twist",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -240,7 +271,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back, now a solo act",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -258,7 +292,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Michael Nau & The Mighty Thread comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -276,7 +313,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Accompany, his fifth solo album",
+   "ital": [
+    "Accompany"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -293,7 +335,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Accompany made year-end lists at Far Out Magazine",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -305,7 +350,8 @@
    "evidence_venue": "The Pike Room, The Crofoot",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000257"
+   "art_id": "ART-000257",
+   "baseline": true
   },
   {
    "date": "2010-09-25",

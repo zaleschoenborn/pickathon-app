@@ -2,7 +2,7 @@
  "art_id": "ART-000266",
  "name": "Crooked Still",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-08",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Shaken By A Low Sound",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -92,7 +98,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The new lineup&#x27;s first year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-04",
@@ -109,7 +118,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Still Crooked",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-05",
@@ -127,7 +139,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Some Strange Country comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -145,7 +160,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Aoife O'Donovan's I'm With Her wins a Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -157,7 +175,8 @@
    "evidence_venue": "IOTA Club & Cafe",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000266"
+   "art_id": "ART-000266",
+   "baseline": true
   },
   {
    "date": "2005-11-05",

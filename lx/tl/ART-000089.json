@@ -2,7 +2,7 @@
  "art_id": "ART-000089",
  "name": "Bill Callahan",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Woke on a Whaleheart made year-end lists at Prefix",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -78,7 +84,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -117,7 +126,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -134,7 +146,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Apocalypse made year-end lists at Cokemachineglow, Consequence of Sound and Exclaim!",
+   "ital": [
+    "Apocalypse made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -151,7 +168,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dream River made year-end lists at American Songwriter, Drowned in Sound and MAGNET",
+   "ital": [
+    "Dream River made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -168,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -185,7 +210,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Gold Record made year-end lists at Gothamist, Les Inrocks and Magnet",
+   "ital": [
+    "Gold Record made year-end lists at Gothamist"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -202,7 +232,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "YTI⅃AƎЯ made year-end lists at Beats Per Minute, KCRW and OOR",
+   "ital": [
+    "YTI⅃AƎЯ made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2023-01",
@@ -219,7 +254,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Deep Is the Way on Dot Dash",
+   "ital": [
+    "Released Deep Is the Way"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -236,7 +276,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Resuscitate! made year-end lists at Uproxx",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -253,7 +296,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released My Days of 58 on Drag City",
+   "ital": [
+    "Released My Days of 58"
+   ],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -272,7 +320,12 @@
    "glyph": "record",
    "bold": [
     "Released Synonym on Universal USA"
-   ]
+   ],
+   "line": "Released Synonym on Universal USA, Blue Note",
+   "ital": [
+    "Released Synonym"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -284,7 +337,8 @@
    "evidence_venue": "Union Chapel",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000089"
+   "art_id": "ART-000089",
+   "baseline": true
   },
   {
    "date": "2005-08-07",

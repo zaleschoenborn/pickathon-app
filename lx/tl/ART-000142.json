@@ -2,7 +2,7 @@
  "art_id": "ART-000142",
  "name": "Broken Social Scene",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Released Feel Good Lost on Noise Factory"
-   ]
+   ],
+   "line": "Released Feel Good Lost on Noise Factory, Arts & Crafts",
+   "ital": [
+    "Released Feel Good Lost"
+   ],
+   "show": false
   },
   {
    "date": "2002-10",
@@ -63,7 +68,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released You Forgot It in People on Arts & Crafts, Paper Bag",
+   "ital": [
+    "Released You Forgot It in People"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -80,7 +90,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003",
@@ -97,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Group of the Year (2003–present), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -114,7 +130,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "You Forgot It in People made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -131,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005-10",
@@ -150,7 +172,12 @@
    "glyph": "record",
    "bold": [
     "Released Broken Social Scene on Arts & Crafts"
-   ]
+   ],
+   "line": "Released Broken Social Scene on Arts & Crafts, City Slang",
+   "ital": [
+    "Released Broken Social Scene"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -168,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Second Juno for Alternative Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -185,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-03",
@@ -202,7 +235,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released See You on the Moon!: Songs for Kids of All Ages",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -219,7 +255,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Forgiveness Rock Record made year-end lists at Consequence of Sound, NME and No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-06",
@@ -236,7 +275,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -254,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The collective declares an open-ended hiatus",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -271,7 +316,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Recording Package of the Year (2010–2017), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -289,7 +337,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "All fifteen members return for Hug of Thunder",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -306,7 +357,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Hug of Thunder made year-end lists at BrooklynVegan, Diffuser and Double J",
+   "ital": [
+    "Hug of Thunder made year-end lists at BrooklynVegan"
+   ],
+   "show": false
   },
   {
    "date": "2017-03",
@@ -323,7 +379,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-07",
@@ -342,7 +401,12 @@
    "glyph": "record",
    "bold": [
     "Hug of Thunder"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Hug of Thunder"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -381,7 +445,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Headlining the twentieth",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -399,7 +466,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two new EPs follow the farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -416,7 +486,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -436,7 +509,12 @@
    "glyph": "record",
    "bold": [
     "Remember the Humans"
-   ]
+   ],
+   "line": "Remember the Humans, a new album",
+   "ital": [
+    "Remember the Humans"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -448,7 +526,8 @@
    "evidence_venue": "Lee's Palace",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000142"
+   "art_id": "ART-000142",
+   "baseline": true
   },
   {
    "date": "2003-02-03",

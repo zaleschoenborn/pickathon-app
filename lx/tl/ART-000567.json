@@ -2,7 +2,7 @@
  "art_id": "ART-000567",
  "name": "Jake Blount",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -47,7 +47,12 @@
    "glyph": "chart",
    "bold": [
     "No. 2"
-   ]
+   ],
+   "line": "Spider Tales, No. 2 on the bluegrass chart",
+   "ital": [
+    "Spider Tales"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -65,7 +70,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The New Faith, on Smithsonian Folkways",
+   "ital": [
+    "The New Faith"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -82,7 +92,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -121,7 +134,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back to the source",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -139,7 +155,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Single-Footing Horse, a thank-you record",
+   "ital": [
+    "Single-Footing Horse"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -151,7 +172,8 @@
    "evidence_venue": "Jammin' Java",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000567"
+   "art_id": "ART-000567",
+   "baseline": true
   },
   {
    "date": "2022-07-13",

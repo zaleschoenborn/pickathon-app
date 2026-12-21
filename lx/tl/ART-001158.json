@@ -2,7 +2,7 @@
  "art_id": "ART-001158",
  "name": "The Beths",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -37,7 +37,12 @@
    "glyph": "record",
    "bold": [
     "Stokes"
-   ]
+   ],
+   "line": "Stokes, Pearce, Sinclair and Deck start the band",
+   "ital": [
+    "Stokes"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -54,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Future Me Hates Me made year-end lists at ABC News, BLARE and BrooklynVegan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-08",
@@ -72,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Signed to Carpark",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -89,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Jump Rope Gazers made year-end lists at Good Morning America, Magnet and No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -107,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Expert in a Dying Field",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -124,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -141,7 +161,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -158,7 +181,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -175,7 +201,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Co-headliner of a summer tour with Spoon (announced Jan 26 2026)",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -187,7 +216,8 @@
    "evidence_venue": "Darkroom",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001158"
+   "art_id": "ART-001158",
+   "baseline": true
   },
   {
    "date": "2016-07-28",

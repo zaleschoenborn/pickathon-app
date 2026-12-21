@@ -2,7 +2,7 @@
  "art_id": "ART-000374",
  "name": "Dougie Poole",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Wideass Highway",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at Noisey",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-06",
@@ -69,7 +75,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Freelancer's Blues on Wharf Cat",
+   "ital": [
+    "Released The Freelancer's Blues"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -87,7 +98,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Rainbow Wheel of Death comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -104,7 +118,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-07",
@@ -122,7 +139,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "At Tubby's, a live record, comes out",
+   "ital": [
+    "At Tubby's"
+   ],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -140,7 +162,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Woodsist Festival",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -152,7 +177,8 @@
    "evidence_venue": "Black Cat",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000374"
+   "art_id": "ART-000374",
+   "baseline": true
   },
   {
    "date": "2016-10-14",

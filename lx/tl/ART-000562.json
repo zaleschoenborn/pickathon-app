@@ -2,7 +2,7 @@
  "art_id": "ART-000562",
  "name": "Jackie Venson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -56,7 +59,10 @@
    "bold": [
     "No. 7",
     "No. 12"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-11",
@@ -74,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Austin City Limits, her TV debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-01",
@@ -92,7 +101,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Every Saturday of the month at Antone's",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-09",
@@ -109,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Love Transcends",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -148,7 +163,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Austin guitar on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-01",
@@ -165,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Annual residency at Antone's (sold out every Saturday of Jan 2023)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -183,7 +204,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Love Anthology comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -195,7 +219,8 @@
    "evidence_venue": "Double Door Inn",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000562"
+   "art_id": "ART-000562",
+   "baseline": true
   },
   {
    "date": "2015-12-17",

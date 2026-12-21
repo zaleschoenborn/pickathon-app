@@ -2,7 +2,7 @@
  "art_id": "ART-000527",
  "name": "Horse Feathers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2009
@@ -48,7 +48,12 @@
    "glyph": "record",
    "bold": [
     "Words Are Dead"
-   ]
+   ],
+   "line": "Words Are Dead, their debut",
+   "ital": [
+    "Words Are Dead"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -81,7 +86,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-09",
@@ -101,7 +109,12 @@
    "glyph": "record",
    "bold": [
     "House with No Home"
-   ]
+   ],
+   "line": "House with No Home, on Kill Rock Stars",
+   "ital": [
+    "House with No Home"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -140,7 +153,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -157,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -174,7 +193,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-04",
@@ -191,7 +213,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Thistled Spring on Kill Rock Stars",
+   "ital": [
+    "Released Thistled Spring"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -208,7 +235,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Cynic's New Year charted on Billboard",
+   "ital": [
+    "Cynic's New Year charted"
+   ],
+   "show": false
   },
   {
    "date": "2012-04",
@@ -225,7 +257,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Cynic's New Year on Kill Rock Stars",
+   "ital": [
+    "Released Cynic's New Year"
+   ],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -242,7 +279,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released So It Is With Us on Kill Rock Stars",
+   "ital": [
+    "Released So It Is With Us"
+   ],
+   "show": false
   },
   {
    "date": "2018-05",
@@ -262,7 +304,12 @@
    "glyph": "record",
    "bold": [
     "Appreciation comes"
-   ]
+   ],
+   "line": "Appreciation comes out on Kill Rock Stars",
+   "ital": [
+    "Appreciation comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -274,7 +321,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000527"
+   "art_id": "ART-000527",
+   "baseline": true
   },
   {
    "date": "2008-10-27",

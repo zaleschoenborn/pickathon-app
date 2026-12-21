@@ -2,7 +2,7 @@
  "art_id": "ART-001153",
  "name": "The Avett Brothers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002-03",
@@ -51,7 +54,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Country Was on Ramseur",
+   "ital": [
+    "Released Country Was"
+   ],
+   "show": false
   },
   {
    "date": "2003-08",
@@ -68,7 +76,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Carolina Jubilee on Ramseur",
+   "ital": [
+    "Released A Carolina Jubilee"
+   ],
+   "show": false
   },
   {
    "date": "2006-02",
@@ -87,7 +100,12 @@
    "glyph": "record",
    "bold": [
     "Four Thieves Gone: The Robbinsville Sessions came"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Four Thieves Gone: The Robbinsville Sessions came"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -104,7 +122,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -121,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Emotionalism made year-end lists at PopMatters and Stylus Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007-05",
@@ -139,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Emotionalism comes out on Ramseur that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007-11",
@@ -157,7 +184,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Americana's Duo/Group of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -174,7 +204,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -191,7 +224,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -211,7 +247,12 @@
    "glyph": "chart",
    "bold": [
     "I and Love and You"
-   ]
+   ],
+   "line": "I and Love and You, signed by Rick Rubin",
+   "ital": [
+    "I and Love and You"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -228,7 +269,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -245,7 +289,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -262,7 +309,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-10",
@@ -279,7 +329,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-11",
@@ -296,7 +349,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -313,7 +369,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -330,7 +389,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -347,7 +409,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Carpenter made year-end lists at American Songwriter, Paste and Rolling Stone",
+   "ital": [
+    "The Carpenter made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2012-06",
@@ -364,7 +431,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -381,7 +451,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nominations 2013, 2017 (x2)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -398,7 +471,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Americana Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -415,7 +491,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Magpie and the Dandelion made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-03",
@@ -432,7 +511,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -449,7 +531,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "True Sadness made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-01",
@@ -466,7 +551,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -483,7 +571,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-10",
@@ -500,7 +591,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Closer Than Together on Republic",
+   "ital": [
+    "Released Closer Than Together"
+   ],
+   "show": false
   },
   {
    "date": "2024-05",
@@ -517,7 +613,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Avett Brothers on American",
+   "ital": [
+    "Released The Avett Brothers"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -534,7 +635,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Recording Package, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -554,7 +658,12 @@
    "glyph": "record",
    "bold": [
     "AVTT/PTTN with Mike Patton"
-   ]
+   ],
+   "line": "AVTT/PTTN with Mike Patton, on Ipecac",
+   "ital": [
+    "AVTT/PTTN with Mike Patton"
+   ],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -571,7 +680,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Fallon debut Nov 26 2025",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -583,7 +695,8 @@
    "evidence_venue": "The Double Door Inn",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001153"
+   "art_id": "ART-001153",
+   "baseline": true
   },
   {
    "date": "2003-03-29",

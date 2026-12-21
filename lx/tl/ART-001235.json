@@ -2,7 +2,7 @@
  "art_id": "ART-001235",
  "name": "The Weather Station",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -42,7 +42,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Toronto project of singer-songwriter and former child actor Tamara Lindeman, active since 2006.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-08",
@@ -59,7 +62,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released All of It Was Mine on You've Changed",
+   "ital": [
+    "Released All of It Was Mine"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -77,7 +85,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Loyalty, a quiet folk record",
+   "ital": [
+    "Loyalty"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -94,7 +107,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Loyalty made year-end lists at Exclaim!",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -112,7 +128,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Juno nomination and tours with The War On Drugs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -129,7 +148,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Weather Station made year-end lists at Drift, Earbuddy and Exclaim!",
+   "ital": [
+    "The Weather Station made year-end lists at Drift"
+   ],
+   "show": true
   },
   {
    "date": "2017-10",
@@ -148,7 +172,12 @@
    "glyph": "record",
    "bold": [
     "The self-titled fourth album came out Oct 6"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "The self-titled fourth album came out Oct 6"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -165,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -182,7 +214,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -199,7 +234,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -217,7 +255,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Ignorance, Pitchfork's 9.0",
+   "ital": [
+    "Ignorance"
+   ],
+   "show": true
   },
   {
    "date": "2021-09",
@@ -234,7 +277,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Ignorance (Fat Possum, Feb 5, 2021) was shortlisted for the 2021 Polaris Music Prize.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -251,7 +297,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -268,7 +317,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Humanhood made year-end lists at MOJO, Rolling Stone and Rough Trade",
+   "ital": [
+    "Humanhood made year-end lists at MOJO"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -280,7 +334,8 @@
    "evidence_venue": "Gordon Best Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001235"
+   "art_id": "ART-001235",
+   "baseline": true
   },
   {
    "date": "2015-10-02",

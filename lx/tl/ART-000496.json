@@ -2,7 +2,7 @@
  "art_id": "ART-000496",
  "name": "H.C. McEntire",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Lionheart"
-   ]
+   ],
+   "line": "Lionheart, her Merge debut",
+   "ital": [
+    "Lionheart"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Lionheart made year-end lists at God Is In The TV and Thrillist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -83,7 +91,12 @@
    "glyph": "record",
    "bold": [
     "Durham"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Durham"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -122,7 +135,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Friday lunchtime in the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -139,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Eno Axis made year-end lists at PopMatters and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-08",
@@ -159,7 +178,12 @@
    "glyph": "record",
    "bold": [
     "Eno Axis comes"
-   ]
+   ],
+   "line": "Eno Axis comes out on Merge",
+   "ital": [
+    "Eno Axis comes"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -177,7 +201,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Every Acre",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -194,7 +221,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at MondoSonoro",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -206,7 +236,8 @@
    "evidence_venue": "The Theatre at Ace Hotel",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000496"
+   "art_id": "ART-000496",
+   "baseline": true
   },
   {
    "date": "2018-05-02",

@@ -2,7 +2,7 @@
  "art_id": "ART-000037",
  "name": "Alvvays",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Breakthrough Group of the Year (2013–2024), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -79,7 +85,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their debut, on Polyvinyl",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -96,7 +107,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Alvvays made year-end lists at CMJ, Drowned in Sound and Exclaim!",
+   "ital": [
+    "Alvvays made year-end lists at CMJ"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -129,7 +145,12 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "One record in, a Polaris shortlist",
+   "ital": [
+    "One record in"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -147,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Antisocialites, on the Polaris shortlist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -164,7 +188,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Antisocialites made year-end lists at ABC News, BLARE and Crack Magazine",
+   "ital": [
+    "Antisocialites made year-end lists at ABC News"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -181,7 +210,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won the 2018 Juno Award for Alternative Album of the Year (Antisocialites).",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -198,7 +230,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Alvvays made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -216,7 +251,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Blue Rev, shortlisted for the Polaris again",
+   "ital": [
+    "Blue Rev"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -233,7 +273,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won the 2023 Juno Award for Alternative Album of the Year (Blue Rev).",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -250,7 +293,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -268,7 +314,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Festival dates in China that October",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -280,7 +329,8 @@
    "evidence_venue": "The Silver Dollar Room",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000037"
+   "art_id": "ART-000037",
+   "baseline": true
   },
   {
    "date": "2013-04-27",

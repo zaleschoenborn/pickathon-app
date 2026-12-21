@@ -2,7 +2,7 @@
  "art_id": "ART-001101",
  "name": "Sons of Kemet",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Burn made year-end lists at The Quietus",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-09",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Lest We Forget What We Came Here To Do on Naim",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Mercury Prize shortlist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -97,7 +106,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Your Queen Is a Reptile, on Impulse!",
+   "ital": [
+    "Your Queen Is a Reptile"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -114,7 +128,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Black To The Future made year-end lists at BrooklynVegan, Far Out Magazine and Gigwise",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-05",
@@ -132,7 +149,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Black to the Future, Stereogum's top jazz album",
+   "ital": [
+    "Black to the Future"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -171,7 +193,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Esperanza Spalding sang with them",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-06",
@@ -188,7 +213,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-06",
@@ -206,7 +234,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Announce they are closing this chapter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-06",
@@ -223,7 +254,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-08",
@@ -241,7 +275,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Final show, at Pukkelpop",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -253,7 +290,8 @@
    "evidence_venue": "Vortex Jazz Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001101"
+   "art_id": "ART-001101",
+   "baseline": true
   },
   {
    "date": "2014-10-29",

@@ -2,7 +2,7 @@
  "art_id": "ART-000271",
  "name": "Cut Worms",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Max Clarke's project"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Max Clarke's project"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -64,7 +69,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Alien Sunset EP on Jagjaguwar",
+   "ital": [
+    "Alien Sunset EP"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -103,7 +113,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Hollow Ground just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -120,7 +133,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "First album, Hollow Ground, released May 4, 2018 on Jagjaguwar.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -140,7 +158,12 @@
    "glyph": "record",
    "bold": [
     "Hollow Ground"
-   ]
+   ],
+   "line": "Hollow Ground, made with Foxygen's Jonathan Rado",
+   "ital": [
+    "Hollow Ground"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -157,7 +180,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Nobody Lives Here Anymore; the self-titled album came out July 21, 2023.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -174,7 +200,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Nobody Lives Here Anymore made year-end lists at Magnet",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -191,7 +220,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Cut Worms made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-07",
@@ -209,7 +241,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled album, his third full-length",
+   "ital": [
+    "A self-titled album"
+   ],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -226,7 +263,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Transmitter on Jagjaguwar",
+   "ital": [
+    "Released Transmitter"
+   ],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -244,7 +286,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Transmitter, his fourth album",
+   "ital": [
+    "Transmitter"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -256,7 +303,8 @@
    "evidence_venue": "Berlin Under A",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000271"
+   "art_id": "ART-000271",
+   "baseline": true
   },
   {
    "date": "2017-08-02",

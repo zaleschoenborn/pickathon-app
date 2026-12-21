@@ -2,7 +2,7 @@
  "art_id": "ART-001356",
  "name": "Y La Bamba",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012,
   2017
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Y La Bamba forms in Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -57,7 +60,12 @@
    "glyph": "record",
    "bold": [
     "Luz Elena Mendoza"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Luz Elena Mendoza"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -74,7 +82,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -119,7 +130,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -136,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Court the Storm, produced by Steve Berlin, came out in February.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -155,7 +172,12 @@
    "glyph": "record",
    "bold": [
     "Court the Storm"
-   ]
+   ],
+   "line": "Court the Storm, produced by Steve Berlin of Los Lobos;.",
+   "ital": [
+    "Court the Storm"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -172,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -189,7 +214,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Ojos Del Sol named one of NPR's Top 50 Albums of 2016",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -206,7 +234,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Ojos Del Sol made year-end lists at NPR Music",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -245,7 +276,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back five years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -264,7 +298,12 @@
    "glyph": "record",
    "bold": [
     "Mujeres (Tender Loving Empire"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Mujeres (Tender Loving Empire"
+   ],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -281,7 +320,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mujeres debuted #7 on Billboard Latin Pop Albums (Feb 2019)",
+   "ital": [
+    "Mujeres debuted #7"
+   ],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -299,7 +343,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Mujeres, her own production",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-09",
@@ -316,7 +363,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Tiny Desk concert (Sep 20 2019)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -334,7 +384,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Lucha comes out, after the bilingual EP",
+   "ital": [
+    "Lucha comes out"
+   ],
+   "show": true
   },
   {
    "date": "2023-04",
@@ -351,7 +406,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Lucha on Tender Loving Empire",
+   "ital": [
+    "Released Lucha"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -363,7 +423,8 @@
    "evidence_venue": "Doug Fir Lounge",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001356"
+   "art_id": "ART-001356",
+   "baseline": true
   },
   {
    "date": "2010-06-05",

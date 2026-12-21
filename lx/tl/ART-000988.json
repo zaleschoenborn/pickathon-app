@@ -2,7 +2,7 @@
  "art_id": "ART-000988",
  "name": "Reb & the Good News",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Wings"
-   ]
+   ],
+   "line": "Wings, their debut",
+   "ital": [
+    "Wings"
+   ],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -58,7 +63,12 @@
    "glyph": "record",
    "bold": [
     "Reb & the Good News"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Reb & the Good News"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -85,7 +95,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Stripped down at the Farmhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -103,7 +116,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlining Mississippi Studios",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -115,7 +131,8 @@
    "evidence_venue": "Shrine Basement, Shrine Social Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000988"
+   "art_id": "ART-000988",
+   "baseline": true
   }
  ]
 }

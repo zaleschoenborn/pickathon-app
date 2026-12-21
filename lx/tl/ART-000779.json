@@ -2,7 +2,7 @@
  "art_id": "ART-000779",
  "name": "Mama Sam & the Jam",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -37,7 +37,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Hearing Is Hard, an EP",
+   "ital": [
+    "Hearing Is Hard"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -64,7 +69,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Mazzy Star at a Fleetwood Mac rehearsal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -82,7 +90,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sign with Portland's VLVT Heart Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -100,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Songs About Boys",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -119,7 +133,10 @@
    "when": "future",
    "future": true,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": []

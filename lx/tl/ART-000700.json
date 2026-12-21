@@ -2,7 +2,7 @@
  "art_id": "ART-000700",
  "name": "Lake Street Dive",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012,
   2013
@@ -37,7 +37,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Lake Street Dive on Signature Sounds",
+   "ital": [
+    "Released Lake Street Dive"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -88,7 +93,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Winning the farm one set at a time",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -139,7 +147,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -157,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "An Americana Duo/Group of the Year nomination",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -174,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -191,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-02",
@@ -210,7 +230,12 @@
    "glyph": "record",
    "bold": [
     "Bad Self Portraits came"
-   ]
+   ],
+   "line": "Bad Self Portraits came out on Signature Sounds.",
+   "ital": [
+    "Bad Self Portraits came"
+   ],
+   "show": true
   },
   {
    "date": "2014-08",
@@ -227,7 +252,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -244,7 +272,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -262,7 +293,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Side Pony, on Nonesuch",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -279,7 +313,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Side Pony made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-01",
@@ -296,7 +333,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -313,7 +353,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Free Yourself Up made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-09",
@@ -332,7 +375,12 @@
    "glyph": "chart",
    "bold": [
     "Headline debut at Red Rocks Amphitheatre"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Headline debut at Red Rocks Amphitheatre"
+   ],
+   "show": false
   },
   {
    "date": "2021-03",
@@ -349,7 +397,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Obviously on Nonesuch",
+   "ital": [
+    "Released Obviously"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -367,7 +420,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Good Together comes out, then another due",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -384,7 +440,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Good Together made year-end lists at EARMILK",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-06",
@@ -401,7 +460,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -418,7 +480,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Traditional Pop Vocal Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -437,7 +502,10 @@
    "glyph": "chart",
    "bold": [
     "No. 16"
-   ]
+   ],
+   "line": "Single 'You're Never Around' No. 16 AAA",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2027-02",
@@ -454,7 +522,12 @@
    "when": "future",
    "future": true,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Ninth album What About Flamingos?"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -466,7 +539,8 @@
    "evidence_venue": "Club Passim",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000700"
+   "art_id": "ART-000700",
+   "baseline": true
   },
   {
    "date": "2012-06-12",

@@ -2,7 +2,7 @@
  "art_id": "ART-000178",
  "name": "Cat Hoch",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Look What You Found"
-   ]
+   ],
+   "line": "Look What You Found, an EP",
+   "ital": [
+    "Look What You Found"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -65,7 +70,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Willamette Week's Best New Bands of the year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -110,7 +118,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Dream pop on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-09",
@@ -128,7 +139,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Temptations, on Amplus Records",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

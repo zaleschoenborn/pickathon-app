@@ -2,7 +2,7 @@
  "art_id": "ART-000992",
  "name": "Reptaliens",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "FM 2030"
-   ]
+   ],
+   "line": "FM 2030, on Captured Tracks",
+   "ital": [
+    "FM 2030"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -72,7 +77,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Opening night on the Treeline",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -90,7 +98,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Valis, recorded at Jackpot in Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-01",
@@ -108,7 +119,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Multiverse",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -120,7 +134,8 @@
    "evidence_venue": "Metro Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000992"
+   "art_id": "ART-000992",
+   "baseline": true
   },
   {
    "date": "2017-11-04",

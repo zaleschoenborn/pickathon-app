@@ -2,7 +2,7 @@
  "art_id": "ART-000696",
  "name": "La Luz",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -63,7 +66,12 @@
    "glyph": "record",
    "bold": [
     "Weirdo Shrine (Aug 7"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Weirdo Shrine (Aug 7"
+   ],
+   "show": false
   },
   {
    "date": "2014-03",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -98,7 +109,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Weirdo Shrine, produced by Ty Segall",
+   "ital": [
+    "Weirdo Shrine"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -137,7 +153,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Weirdo Shrine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -155,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Floating Features comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -172,7 +194,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Floating Features made year-end lists at Flavorwire"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -189,7 +216,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -206,7 +236,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -224,7 +257,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "News of the Universe, on Sub Pop",
+   "ital": [
+    "News of the Universe"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -236,7 +274,8 @@
    "evidence_venue": "Hemlock Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000696"
+   "art_id": "ART-000696",
+   "baseline": true
   },
   {
    "date": "2013-10-12",

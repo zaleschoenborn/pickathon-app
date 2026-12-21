@@ -2,7 +2,7 @@
  "art_id": "ART-000720",
  "name": "Leon Bridges",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Signed to Columbia",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -78,7 +81,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Coming Home summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -95,7 +101,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -112,7 +121,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "First album, Coming Home, released June 23, 2015 on Columbia.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -129,7 +143,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Coming Home made year-end lists at American Songwriter, Blare and Clash",
+   "ital": [
+    "Coming Home made year-end lists at American Songwriter"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -146,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -163,7 +185,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-06",
@@ -180,7 +205,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-06",
@@ -200,7 +228,12 @@
    "glyph": "record",
    "bold": [
     "Coming Home"
-   ]
+   ],
+   "line": "Coming Home, made at Niles City Sound",
+   "ital": [
+    "Coming Home"
+   ],
+   "show": true
   },
   {
    "date": "2015-08",
@@ -217,7 +250,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-12",
@@ -234,7 +270,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -252,7 +291,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Grammy nomination for Coming Home",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -269,7 +311,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -286,7 +331,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Music Video, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -304,7 +352,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Good Thing, and a Grammy for one single",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-12",
@@ -321,7 +372,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -338,7 +392,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -355,7 +412,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Gold-Diggers Sound made year-end lists at Good Morning America and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -372,7 +432,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Leon made year-end lists at Clash and KCRW",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -389,7 +452,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Happiness Anytime on Columbia",
+   "ital": [
+    "Released Happiness Anytime"
+   ],
+   "show": false
   },
   {
    "date": "2027",
@@ -406,7 +474,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -418,7 +489,8 @@
    "evidence_venue": "Gas Monkey Bar N' Grill",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000720"
+   "art_id": "ART-000720",
+   "baseline": true
   },
   {
    "date": "2014-11-10",

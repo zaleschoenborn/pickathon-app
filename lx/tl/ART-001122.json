@@ -2,7 +2,7 @@
  "art_id": "ART-001122",
  "name": "Summer Cannibals",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Portland band led by Jessica Boudreaux"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Portland band led by Jessica Boudreaux"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -55,7 +60,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Debut album No Makeup on their own New Moss Records, released August 6 2013.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -72,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -123,7 +134,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Show Us Your Mind summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -141,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Show Us Your Mind, on New Moss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -158,7 +175,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -176,7 +196,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring the country with the Thermals",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-05",
@@ -196,7 +219,12 @@
    "glyph": "record",
    "bold": [
     "Full of It"
-   ]
+   ],
+   "line": "Full of It, on Kill Rock Stars",
+   "ital": [
+    "Full of It"
+   ],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -213,7 +241,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Can't Tell Me No on Tiny Engines",
+   "ital": [
+    "Released Can't Tell Me No"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -225,7 +258,8 @@
    "evidence_venue": "The Firebird",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001122"
+   "art_id": "ART-001122",
+   "baseline": true
   },
   {
    "date": "2015-03-26",

@@ -2,7 +2,7 @@
  "art_id": "ART-001054",
  "name": "Searows",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Guard Dog"
-   ]
+   ],
+   "line": "Guard Dog, put out on his own",
+   "ital": [
+    "Guard Dog"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -57,7 +62,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Gracie Abrams across Europe",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -96,7 +104,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Pumphouse, Cherry Hill, the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -114,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two nights at Village Underground, London",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-01",
@@ -132,7 +146,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Death in the Business of Whaling",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -144,7 +161,8 @@
    "evidence_venue": "The Old Church Concert Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001054"
+   "art_id": "ART-001054",
+   "baseline": true
   },
   {
    "date": "2024-06-12",

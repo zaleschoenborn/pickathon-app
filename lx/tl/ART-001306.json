@@ -2,7 +2,7 @@
  "art_id": "ART-001306",
  "name": "VHÖL",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released VHÖL on Profound Lore",
+   "ital": [
+    "Released VHÖL"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -52,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Deeper Than Sky, on Profound Lore",
+   "ital": [
+    "Deeper Than Sky"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -69,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "played the Treeline Stage and the Galaxy Barn.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -88,7 +101,12 @@
    "glyph": "record",
    "bold": [
     "Metal band of Mike Scheidt (YOB)"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Metal band of Mike Scheidt (YOB)"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -106,7 +124,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Scheidt's YOB plays the farm",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,7 +139,8 @@
    "evidence_venue": "Elbo Room",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001306"
+   "art_id": "ART-001306",
+   "baseline": true
   }
  ]
 }

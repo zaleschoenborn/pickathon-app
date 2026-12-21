@@ -2,7 +2,7 @@
  "art_id": "ART-000801",
  "name": "Mavis Staples",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mavis Staples on Stax",
+   "ital": [
+    "Released Mavis Staples"
+   ],
+   "show": false
   },
   {
    "date": "1970-10",
@@ -61,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Only For the Lonely on Volt",
+   "ital": [
+    "Released Only For the Lonely"
+   ],
+   "show": false
   },
   {
    "date": "1989-05",
@@ -78,7 +88,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Time Waits for No One on Paisley Park",
+   "ital": [
+    "Released Time Waits for No One"
+   ],
+   "show": false
   },
   {
    "date": "1992",
@@ -95,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best R&B Song, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1993-08",
@@ -112,7 +130,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Voice on Paisley Park",
+   "ital": [
+    "Released The Voice"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -129,7 +152,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -146,7 +172,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -163,7 +192,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Pop Collaboration with Vocals, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004-08",
@@ -180,7 +212,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Have A Little Faith on Alligator",
+   "ital": [
+    "Released Have A Little Faith"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -197,7 +234,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Readers' Poll Blues Artist of the Year (Female), Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -214,7 +254,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy Lifetime Achievement 2005",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -231,7 +274,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Gospel/Contemporary Christian Music Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -248,7 +294,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Honors Spirit of Americana Free Speech Award, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -267,7 +316,10 @@
    "glyph": "award",
    "bold": [
     "Spirit of Americana"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -284,7 +336,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "We'll Never Turn Back made year-end lists at PopMatters and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -301,7 +356,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -318,7 +376,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Best Americana Album, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -335,7 +396,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -352,7 +416,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Contemporary Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -369,7 +436,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "You Are Not Alone made year-end lists at Clash, Consequence of Sound and MOJO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -408,7 +478,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Months after her first Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -425,7 +498,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Critics' Poll Blues Artist of the Year (Female), Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-02",
@@ -443,7 +519,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Grammy for You Are Not Alone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-03",
@@ -460,7 +539,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -478,7 +560,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "One True Vine, another nominee",
+   "ital": [
+    "One True Vine"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -495,7 +582,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Americana Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-09",
@@ -512,7 +602,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -530,7 +623,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Grammy for American Roots Performance",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -547,7 +643,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Livin' on a High Note made year-end lists at Sound Opinions",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -564,7 +663,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -581,7 +683,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -598,7 +703,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best American Roots Song, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -615,7 +723,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "We Get By made year-end lists at Albumism, Double J and MOJO",
+   "ital": [
+    "We Get By made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -632,7 +745,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Libera Award for Best Blues Record (for We Get By), Libera",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -649,7 +765,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best American Roots Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -666,7 +785,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for AMA Lifetime Achievement Award, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -684,7 +806,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sad and Beautiful World comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -701,7 +826,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Best Americana Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -718,7 +846,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Won two Grammys in 2026 (Beautiful Strangers, Godspeed)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2027",
@@ -735,7 +866,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Americana Performance, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -747,7 +881,8 @@
    "evidence_venue": "Great American Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000801"
+   "art_id": "ART-000801",
+   "baseline": true
   },
   {
    "date": "1995-02-02",

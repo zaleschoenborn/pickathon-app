@@ -2,7 +2,7 @@
  "art_id": "ART-000500",
  "name": "Haley Heynderickx",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018,
   2023,
@@ -48,7 +48,12 @@
    "glyph": "record",
    "bold": [
     "Born May 28"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born May 28"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -65,7 +70,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Debut EP Fish Eyes released January 29, 2016.",
+   "ital": [
+    "Debut EP Fish Eyes"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -82,7 +92,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -100,7 +113,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Café stages across Europe",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -145,7 +161,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Untitled God Song, filmed",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -162,7 +181,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -180,7 +202,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "I Need to Start a Garden, and a Tiny Desk",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -197,7 +222,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -214,7 +242,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -231,7 +262,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -258,7 +292,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Stepping in for Watchhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -275,7 +312,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Seed of a Seed made year-end lists at Paste and Still Listening",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-11",
@@ -292,7 +332,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Second album Seed of a Seed came out Nov 2024 on Mama Bird.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -331,7 +374,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Seed of a Seed behind her",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -348,7 +394,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released What of Our Nature on Fat Possum",
+   "ital": [
+    "Released What of Our Nature"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -360,7 +411,8 @@
    "evidence_venue": "Bunk Bar",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000500"
+   "art_id": "ART-000500",
+   "baseline": true
   },
   {
    "date": "2016-12-04",

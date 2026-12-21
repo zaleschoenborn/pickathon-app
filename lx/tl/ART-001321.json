@@ -2,7 +2,7 @@
  "art_id": "ART-001321",
  "name": "Water From Your Eyes",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Released Long Days"
-   ]
+   ],
+   "line": "Released Long Days, No Dreams",
+   "ital": [
+    "Released Long Days"
+   ],
+   "show": false
   },
   {
    "date": "2019-10",
@@ -55,7 +60,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Somebody Else's Song on Exploding In Sound",
+   "ital": [
+    "Released Somebody Else's Song"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -72,7 +82,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Structure made year-end lists at Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-01",
@@ -89,7 +102,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Somebody Else's Songs",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -106,7 +122,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Everyone's Crushed made year-end lists at Beats Per Minute, Consequence and Crack Magazine",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-05",
@@ -124,7 +143,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Everyone's Crushed, Pitchfork Best New Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -163,7 +185,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Slab, Cherry Hill, the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -181,7 +206,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Nate Amos plays twice, also as This Is Lorelei",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -199,7 +227,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "It's a Beautiful Place, on Matador",
+   "ital": [
+    "It's a Beautiful Place"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -211,7 +244,8 @@
    "evidence_venue": "Mercury Lounge",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001321"
+   "art_id": "ART-001321",
+   "baseline": true
   },
   {
    "date": "2022-05-01",

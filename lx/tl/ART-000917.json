@@ -2,7 +2,7 @@
  "art_id": "ART-000917",
  "name": "Pachyman",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-08",
@@ -56,7 +59,10 @@
    "glyph": "radio",
    "bold": [
     "The Return of Pachyman"
-   ]
+   ],
+   "line": "The Return of Pachyman, on NPR's list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -74,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Libera Award nomination for the debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -113,7 +122,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "One man, a whole dub band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -133,7 +145,12 @@
    "glyph": "chart",
    "bold": [
     "No. 4"
-   ]
+   ],
+   "line": "Switched-On, KCRW's No. 4 of the year",
+   "ital": [
+    "Switched-On"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -151,7 +168,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Another Place, reviewed by The Wire",
+   "ital": [
+    "Another Place"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -163,7 +185,8 @@
    "evidence_venue": "Echoplex",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000917"
+   "art_id": "ART-000917",
+   "baseline": true
   },
   {
    "date": "2021-08-13",

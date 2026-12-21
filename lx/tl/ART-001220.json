@@ -2,7 +2,7 @@
  "art_id": "ART-001220",
  "name": "The South Hill Experiment",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "MOONSHOTS made year-end lists at KCRW",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-05",
@@ -52,7 +55,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "MOONSHOTS, their first album, comes out",
+   "ital": [
+    "MOONSHOTS"
+   ],
+   "show": true
   },
   {
    "date": "2023-12",
@@ -70,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "SUNSTRIKES follows in the same year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-12",
@@ -89,7 +100,12 @@
    "glyph": "record",
    "bold": [
     "The South Hill Experiment"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "The South Hill Experiment"
+   ],
+   "show": false
   },
   {
    "date": "2025-03",
@@ -109,7 +125,12 @@
    "glyph": "record",
    "bold": [
     "EARTHBREAKS"
-   ]
+   ],
+   "line": "EARTHBREAKS, their third album",
+   "ital": [
+    "EARTHBREAKS"
+   ],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -127,7 +148,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A critic floored by the farm set",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -139,7 +163,8 @@
    "evidence_venue": "Club Dada",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001220"
+   "art_id": "ART-001220",
+   "baseline": true
   }
  ]
 }

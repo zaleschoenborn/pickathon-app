@@ -2,7 +2,7 @@
  "art_id": "ART-000039",
  "name": "Amos Heart",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The House on the Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -70,7 +73,12 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A new record, weeks old",
+   "ital": [
+    "A new record"
+   ],
+   "show": true
   },
   {
    "date": "2025-01",
@@ -88,7 +96,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Releases his second album at the Showdown",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -106,7 +117,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Searows across Europe",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,7 +132,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000039"
+   "art_id": "ART-000039",
+   "baseline": true
   }
  ]
 }

@@ -2,7 +2,7 @@
  "art_id": "ART-001215",
  "name": "The Rumble",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Ain't No Dying, on GroundUP Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -70,7 +76,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A third Grammy nomination",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -82,7 +91,8 @@
    "evidence_venue": "Tipitina's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001215"
+   "art_id": "ART-001215",
+   "baseline": true
   },
   {
    "date": "2023-06-14",

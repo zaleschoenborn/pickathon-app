@@ -2,7 +2,7 @@
  "art_id": "ART-000274",
  "name": "DakhaBrakha",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Music for a Kyiv theater",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-04",
@@ -80,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Play a Tiny Desk concert for NPR",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -98,7 +107,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Filling concert halls across North America",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -131,7 +143,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Four sets, and a staff favorite",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-07",
@@ -148,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -166,7 +184,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Shevchenko National Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-04",
@@ -183,7 +204,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -195,7 +219,8 @@
    "evidence_venue": "4AD Muziekclub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000274"
+   "art_id": "ART-000274",
+   "baseline": true
   },
   {
    "date": "2013-04-13",

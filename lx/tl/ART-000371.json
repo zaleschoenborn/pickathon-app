@@ -2,7 +2,7 @@
  "art_id": "ART-000371",
  "name": "Dopey's Robe",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled album follows a 2016 demo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-10",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Plays Desert Daze",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -108,7 +114,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Added to the bill in July",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-04",
@@ -126,7 +135,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their album Fasting for the Ceiling comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-09",
@@ -144,7 +156,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Velvet Skinner, a new album",
+   "ital": [
+    "Velvet Skinner"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -156,7 +173,8 @@
    "evidence_venue": "The Clubhouse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000371"
+   "art_id": "ART-000371",
+   "baseline": true
   }
  ]
 }

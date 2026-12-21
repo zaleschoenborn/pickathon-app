@@ -2,7 +2,7 @@
  "art_id": "ART-000399",
  "name": "Elliott Brood",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010,
   2011
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Roots & Traditional Album of the Year: Group (2003, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005-10",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ambassador",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-06",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mountain Meadows",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -118,7 +127,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -151,7 +163,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-09",
@@ -168,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Days into Years",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -185,7 +203,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -202,7 +223,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Work and Love on Paper Bag",
+   "ital": [
+    "Released Work and Love"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -214,7 +240,8 @@
    "evidence_venue": "The Horseshoe Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000399"
+   "art_id": "ART-000399",
+   "baseline": true
   },
   {
    "date": "2006-07-01",

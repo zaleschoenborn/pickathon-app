@@ -2,7 +2,7 @@
  "art_id": "ART-000677",
  "name": "Kikagaku Moyo",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Busking on Tokyo streets",
+   "ital": [
+    "Busking"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -62,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "GRAMMY snippet claimed]",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-05",
@@ -79,7 +87,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Forest of Lost Children on Beyond Beyond Is Beyond",
+   "ital": [
+    "Released Forest of Lost Children"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -97,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Start their own label, Guruguru Brain",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-05",
@@ -114,7 +130,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released House in the Tall Grass on Guruguru Brain",
+   "ital": [
+    "Released House in the Tall Grass"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -153,7 +174,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Still playing rooms of a few hundred",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -170,7 +194,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Masana Temples made year-end lists at Gaffa (Sweden), Gigwise and The Vinyl Factory",
+   "ital": [
+    "Masana Temples made year-end lists at Gaffa (Sweden)"
+   ],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -190,7 +219,12 @@
    "glyph": "record",
    "bold": [
     "Masana Temples"
-   ]
+   ],
+   "line": "Masana Temples, recorded in Lisbon, comes out",
+   "ital": [
+    "Masana Temples"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -207,7 +241,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "GRAMMY.com ran a story on the final album and tour (2022 snippet)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -224,7 +261,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Kumoyo Island made year-end lists at KCRW"
+   ],
+   "show": false
   },
   {
    "date": "2022-01",
@@ -242,7 +284,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The band announces an open-ended pause",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-12",
@@ -260,7 +305,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Last show, Meguro Persimmon Hall, Tokyo",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -272,7 +320,8 @@
    "evidence_venue": "The Pinhook",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000677"
+   "art_id": "ART-000677",
+   "baseline": true
   },
   {
    "date": "2018-12-08",

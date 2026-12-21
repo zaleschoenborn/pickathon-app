@@ -2,7 +2,7 @@
  "art_id": "ART-001056",
  "name": "Sera Cahoone",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Raised near Deer Creek Canyon in Littleton"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Raised near Deer Creek Canyon in Littleton"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -100,7 +111,12 @@
    "glyph": "record",
    "bold": [
     "Deer Creek Canyon"
-   ]
+   ],
+   "line": "Deer Creek Canyon, on Sub Pop",
+   "ital": [
+    "Deer Creek Canyon"
+   ],
+   "show": true
   },
   {
    "date": "2013-07",
@@ -118,7 +134,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "First to play the Space Needle roof",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -135,7 +154,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-03",
@@ -152,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released From Where I Started",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -191,7 +216,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Baker Lake, on her own label",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-03",
@@ -209,7 +237,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Baker Lake, on her Lady Muleskinner label",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -227,7 +258,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "I've Missed You All These Years, on Sub Pop",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -239,7 +273,8 @@
    "evidence_venue": "Chop Suey",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001056"
+   "art_id": "ART-001056",
+   "baseline": true
   },
   {
    "date": "2007-03-21",

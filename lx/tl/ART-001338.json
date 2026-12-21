@@ -2,7 +2,7 @@
  "art_id": "ART-001338",
  "name": "Wild Child",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Form in Austin around Wilson and Beggins",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Pillow Talk"
-   ]
+   ],
+   "line": "Pillow Talk, The Runaround (2013) and Fools (2015, Dualtone).",
+   "ital": [
+    "Pillow Talk"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-05",
@@ -98,7 +109,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-10",
@@ -115,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Runaround",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-04",
@@ -132,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-10",
@@ -152,7 +172,12 @@
    "glyph": "record",
    "bold": [
     "Fools"
-   ]
+   ],
+   "line": "Fools, on Dualtone",
+   "ital": [
+    "Fools"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -191,7 +216,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "On the Expectations tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -210,7 +238,12 @@
    "glyph": "chart",
    "bold": [
     "Hype Machine #1 singles ('Crazy Bird'"
-   ]
+   ],
+   "line": "Hype Machine #1 singles ('Crazy Bird', Pillow Talk single) and Expectations Heatseekers #6",
+   "ital": [
+    "Hype Machine #1 singles ('Crazy Bird'"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -227,7 +260,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -247,7 +283,12 @@
    "glyph": "record",
    "bold": [
     "Expectations"
-   ]
+   ],
+   "line": "Expectations, their fourth album, comes out on Dualtone",
+   "ital": [
+    "Expectations"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -264,7 +305,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Rock Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-03",
@@ -282,7 +326,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "End of the World, after a break",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -294,7 +341,8 @@
    "evidence_venue": "Whisky a Go Go",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001338"
+   "art_id": "ART-001338",
+   "baseline": true
   },
   {
    "date": "2012-02-03",

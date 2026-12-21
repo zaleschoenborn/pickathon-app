@@ -2,7 +2,7 @@
  "art_id": "ART-000967",
  "name": "Promised Land Sound",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Nashville garage-psych band; members came from PUJOL"
-   ]
+   ],
+   "line": "Nashville garage-psych band; members came from PUJOL, JEFF the Brotherhood and Those Darlins circles.",
+   "ital": [
+    "Nashville garage-psych band; members came from PUJOL"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -56,7 +61,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A live 7-inch on Third Man Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-09",
@@ -73,7 +81,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Promised Land Sound",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-09",
@@ -92,7 +103,12 @@
    "glyph": "record",
    "bold": [
     "Self-titled debut on Paradise of Bachelors"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Self-titled debut"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -110,7 +126,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "For Use and Delight comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -155,7 +174,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The summer after For Use",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-02",
@@ -172,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -184,7 +209,8 @@
    "evidence_venue": "Proud Larry's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000967"
+   "art_id": "ART-000967",
+   "baseline": true
   },
   {
    "date": "2014-05-13",

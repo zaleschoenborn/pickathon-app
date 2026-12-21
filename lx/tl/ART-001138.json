@@ -2,7 +2,7 @@
  "art_id": "ART-001138",
  "name": "Taj Mahal",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Taj Mahal on Columbia",
+   "ital": [
+    "Released Taj Mahal"
+   ],
+   "show": false
   },
   {
    "date": "1968",
@@ -54,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Taj Mahal plays the Newport Folk Festival",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1969-07",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Giant Step / De Ole Folks at Home on Columbia",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1971",
@@ -88,7 +99,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Happy Just to Be Like I Am on Columbia",
+   "ital": [
+    "Released Happy Just to Be Like I Am"
+   ],
+   "show": false
   },
   {
    "date": "1972",
@@ -105,7 +121,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Recycling the Blues & Other Related Stuff on Columbia",
+   "ital": [
+    "Released Recycling the Blues & Other Related Stuff"
+   ],
+   "show": false
   },
   {
    "date": "1973",
@@ -122,7 +143,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Oooh So Good 'n Blues on Columbia",
+   "ital": [
+    "Released Oooh So Good 'n Blues"
+   ],
+   "show": false
   },
   {
    "date": "1974",
@@ -139,7 +165,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mo' Roots on Columbia",
+   "ital": [
+    "Released Mo' Roots"
+   ],
+   "show": false
   },
   {
    "date": "1975",
@@ -156,7 +187,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Music Keeps Me Together on CBS",
+   "ital": [
+    "Released Music Keeps Me Together"
+   ],
+   "show": false
   },
   {
    "date": "1976",
@@ -173,7 +209,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Satisfied 'n Tickled Too on Columbia",
+   "ital": [
+    "Released Satisfied 'n Tickled Too"
+   ],
+   "show": false
   },
   {
    "date": "1977",
@@ -190,7 +231,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Music Fuh Ya' (Musica para tu) on Warner Bros.",
+   "ital": [
+    "Released Music Fuh Ya' (Musica para tu)"
+   ],
+   "show": false
   },
   {
    "date": "1978",
@@ -207,7 +253,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Evolution (The Most Recent) on Warner Bros.",
+   "ital": [
+    "Released Evolution (The Most Recent)"
+   ],
+   "show": false
   },
   {
    "date": "1979",
@@ -224,7 +275,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1988",
@@ -241,7 +295,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Shake Sugaree: Taj Mahal Sings and Plays for Children",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1991",
@@ -258,7 +315,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Like Never Before on Private",
+   "ital": [
+    "Released Like Never Before"
+   ],
+   "show": false
   },
   {
    "date": "1991-03",
@@ -275,7 +337,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mule Bone",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1992",
@@ -292,7 +357,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Children's Music Album and Best Traditional Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1993-09",
@@ -309,7 +377,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dancing the Blues on Private",
+   "ital": [
+    "Released Dancing the Blues"
+   ],
+   "show": false
   },
   {
    "date": "1994",
@@ -326,7 +399,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1995-06",
@@ -343,7 +419,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mumtaz Mahal on Water Lily Acoustics",
+   "ital": [
+    "Released Mumtaz Mahal"
+   ],
+   "show": false
   },
   {
    "date": "1996",
@@ -360,7 +441,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Phantom Blues",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1997",
@@ -377,7 +461,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Shakin' a Tailfeather",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1997",
@@ -394,7 +481,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1997",
@@ -411,7 +501,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Contemporary Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1997-06",
@@ -428,7 +521,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Señor Blues on Private",
+   "ital": [
+    "Released Señor Blues"
+   ],
+   "show": false
   },
   {
    "date": "1998",
@@ -445,7 +543,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Best Contemporary Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1998",
@@ -462,7 +563,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Musical Album for Children, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1998-04",
@@ -479,7 +583,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sacred Island",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003",
@@ -496,7 +603,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -513,7 +623,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Country Collaboration with Vocals, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-09",
@@ -530,7 +643,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Maestro on Heads Up",
+   "ital": [
+    "Released Maestro"
+   ],
+   "show": false
   },
   {
    "date": "2009-05",
@@ -547,7 +665,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Taj Mahal was inducted into the Blues Hall of Fame in 2009.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-08",
@@ -564,7 +685,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-05",
@@ -581,7 +705,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -598,7 +725,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Honors Lifetime Achievement Award for Performance, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -615,7 +745,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Americana Lifetime Achievement Award for Performance, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -632,7 +765,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best American Roots Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-04",
@@ -649,7 +785,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-05",
@@ -666,7 +805,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released TajMo on Concord",
+   "ital": [
+    "Released TajMo"
+   ],
+   "show": false
   },
   {
    "date": "2022-04",
@@ -683,7 +827,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Get on Board on Nonesuch",
+   "ital": [
+    "Released Get"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -700,7 +849,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Best Traditional Blues Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -733,7 +885,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Saturday night in the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -751,7 +906,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy Lifetime Achievement Award",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -771,7 +929,12 @@
    "glyph": "record",
    "bold": [
     "Room on the Porch"
-   ]
+   ],
+   "line": "Room on the Porch, with Keb' Mo'",
+   "ital": [
+    "Room on the Porch"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -788,7 +951,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Readers' Poll Producer of the Year – Historical / Reissue, Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -806,7 +972,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nominee with Keb' Mo'",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -825,7 +994,12 @@
    "glyph": "record",
    "bold": [
     "Time"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Time"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -837,7 +1011,8 @@
    "evidence_venue": "Shrine Exposition Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001138"
+   "art_id": "ART-001138",
+   "baseline": true
   },
   {
    "date": "1968-07-08",

@@ -2,7 +2,7 @@
  "art_id": "ART-001316",
  "name": "W.I.T.C.H.",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Now-Again reissues their records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -55,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The band revives with European players",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -106,7 +112,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Zango summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -124,7 +133,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Zango, made with Sampa the Great",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -141,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at Far Out Magazine, KCRW and Norman Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -159,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sogolo comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -171,7 +189,8 @@
    "evidence_venue": "Rickshaw Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001316"
+   "art_id": "ART-001316",
+   "baseline": true
   },
   {
    "date": "2022-06-19",

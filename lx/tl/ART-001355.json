@@ -2,7 +2,7 @@
  "art_id": "ART-001355",
  "name": "Xenia Rubinos",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Magic Trix"
-   ]
+   ],
+   "line": "Magic Trix, her debut, comes out",
+   "ital": [
+    "Magic Trix"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -56,7 +61,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -76,7 +84,12 @@
    "glyph": "record",
    "bold": [
     "Black Terry Cat"
-   ]
+   ],
+   "line": "Black Terry Cat, on Anti-",
+   "ital": [
+    "Black Terry Cat"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -93,7 +106,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Black Terry Cat made year-end lists at FLOOD, NPR Music and The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -138,7 +154,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Black Terry Cat",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -155,7 +174,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Una Rosa made year-end lists at Our Culture, Pitchfork and SPIN",
+   "ital": [
+    "Una Rosa made year-end lists at Our Culture"
+   ],
+   "show": true
   },
   {
    "date": "2021-10",
@@ -173,7 +197,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Una Rosa, Stereogum's Album of the Week",
+   "ital": [
+    "Una Rosa"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -185,7 +214,8 @@
    "evidence_venue": "Zebulon",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001355"
+   "art_id": "ART-001355",
+   "baseline": true
   },
   {
    "date": "2011-08-15",

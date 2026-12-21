@@ -2,7 +2,7 @@
  "art_id": "ART-000874",
  "name": "Nate Smith + KINFOLK",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Drummer"
-   ]
+   ],
+   "line": "Drummer, composer and producer Ira Nathaniel Smith, born 14 Dec 1974 in Chesapeake, Virginia.",
+   "ital": [
+    "Drummer"
+   ],
+   "show": true
   },
   {
    "date": "2003",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Joins Dave Holland's quintet on drums",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -99,7 +110,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "KINFOLK, his first album as a bandleader",
+   "ital": [
+    "KINFOLK"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -118,7 +134,10 @@
    "glyph": "award",
    "bold": [
     "KINFOLK: Postcards from Everywhere (2017"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-09",
@@ -136,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "KINFOLK 2: See the Birds",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -175,7 +197,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Saturday night in the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -193,7 +218,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Two Grammy wins",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

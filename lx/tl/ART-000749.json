@@ -2,7 +2,7 @@
  "art_id": "ART-000749",
  "name": "Lomelda",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Thx made year-end lists at Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "M for Empathy made year-end lists at Far Out Magazine",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-03",
@@ -81,7 +87,12 @@
    "glyph": "record",
    "bold": [
     "M for Empathy comes"
-   ]
+   ],
+   "line": "M for Empathy comes out on Double Double Whammy",
+   "ital": [
+    "M for Empathy comes"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -98,7 +109,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Hannah made year-end lists at Beats Per Minute, Esquire and No Ripcord",
+   "ital": [
+    "Hannah made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2020-09",
@@ -116,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Hannah, Pitchfork's Best New Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-09",
@@ -135,7 +154,12 @@
    "glyph": "record",
    "bold": [
     "Hannah came"
-   ]
+   ],
+   "line": "Hannah came out on Double Double Whammy; Read recorded it three times first.",
+   "ital": [
+    "Hannah came"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -174,7 +198,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "An echo of the stars",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -192,7 +219,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "US tour with Tomberlin and Greg Mendez",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -204,7 +234,8 @@
    "evidence_venue": "The Ballroom",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000749"
+   "art_id": "ART-000749",
+   "baseline": true
   },
   {
    "date": "2014-10-17",

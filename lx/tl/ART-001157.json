@@ -2,7 +2,7 @@
  "art_id": "ART-001157",
  "name": "The Be Good Tanyas",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Blue Horse comes out in Canada",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Roots & Traditional Album of the Year: Group (2003, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003-03",
@@ -69,7 +75,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Chinatown on Nettwerk",
+   "ital": [
+    "Released Chinatown"
+   ],
+   "show": false
   },
   {
    "date": "2006-10",
@@ -87,7 +98,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Hello Love comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -105,7 +119,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The band goes on hiatus after Hello Love",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -123,7 +140,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Obadiah, Frazey Ford's solo debut, comes out",
+   "ital": [
+    "Obadiah"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -135,7 +157,8 @@
    "evidence_venue": "The Cedar Cultural Center",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001157"
+   "art_id": "ART-001157",
+   "baseline": true
   },
   {
    "date": "2002-04-05",

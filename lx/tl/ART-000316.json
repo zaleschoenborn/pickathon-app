@@ -2,7 +2,7 @@
  "art_id": "ART-000316",
  "name": "Dinosaur Jr.",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Amherst"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Amherst"
+   ],
+   "show": false
   },
   {
    "date": "1985-07",
@@ -63,7 +68,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dinosaur on Homestead Records",
+   "ital": [
+    "Released Dinosaur"
+   ],
+   "show": false
   },
   {
    "date": "1987-12",
@@ -80,7 +90,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released You're Living All Over Me on SST",
+   "ital": [
+    "Released You're Living All Over Me"
+   ],
+   "show": false
   },
   {
    "date": "1991-02",
@@ -97,7 +112,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Green Mind on Cherry Red",
+   "ital": [
+    "Released Green Mind"
+   ],
+   "show": false
   },
   {
    "date": "1993-02",
@@ -116,7 +136,12 @@
    "glyph": "record",
    "bold": [
     "Released Where You Been on Sire"
-   ]
+   ],
+   "line": "Released Where You Been on Sire, Blanco y Negro",
+   "ital": [
+    "Released Where You Been"
+   ],
+   "show": false
   },
   {
    "date": "1994-08",
@@ -135,7 +160,12 @@
    "glyph": "record",
    "bold": [
     "Released Without a Sound on Sire"
-   ]
+   ],
+   "line": "Released Without a Sound on Sire, Blanco y Negro",
+   "ital": [
+    "Released Without a Sound"
+   ],
+   "show": false
   },
   {
    "date": "1997-03",
@@ -154,7 +184,12 @@
    "glyph": "record",
    "bold": [
     "Released Hand It Over on Blanco y Negro"
-   ]
+   ],
+   "line": "Released Hand It Over on Blanco y Negro, Reprise",
+   "ital": [
+    "Released Hand It Over"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -172,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The original trio reunites in Amherst",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005-04",
@@ -189,7 +227,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -206,7 +247,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -223,7 +267,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Beyond made year-end lists at No Ripcord, Paste and Pitchfork",
+   "ital": [
+    "Beyond made year-end lists at No Ripcord"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -240,7 +289,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Farm made year-end lists at Beats Per Minute, No Ripcord and Pitchfork",
+   "ital": [
+    "Farm made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2009-06",
@@ -257,7 +311,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -274,7 +331,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I Bet on Sky made year-end lists at SPIN",
+   "ital": [
+    "I Bet"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -292,7 +354,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Give a Glimpse of What Yer Not",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-08",
@@ -309,7 +374,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-12",
@@ -326,7 +394,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -365,7 +436,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The reunited trio on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -382,7 +456,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -400,7 +477,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sweep It Into Space comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -417,7 +497,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -434,7 +517,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "There Near made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -452,7 +538,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "There Near comes out on Jagjaguwar",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -464,7 +553,8 @@
    "evidence_venue": "Metro",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000316"
+   "art_id": "ART-000316",
+   "baseline": true
   },
   {
    "date": "1987-09-15",

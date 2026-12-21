@@ -2,7 +2,7 @@
  "art_id": "ART-001084",
  "name": "Sir Richard Bishop",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1998",
@@ -56,7 +59,12 @@
    "glyph": "record",
    "bold": [
     "Salvador Kali"
-   ]
+   ],
+   "line": "Salvador Kali, on John Fahey's Revenant",
+   "ital": [
+    "Salvador Kali"
+   ],
+   "show": true
   },
   {
    "date": "2005",
@@ -73,7 +81,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -91,7 +102,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sun City Girls come to an end",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -108,7 +122,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Polytheistic Fragments made year-end lists at No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-05",
@@ -125,7 +142,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Freak of Araby on Drag City",
+   "ital": [
+    "Released The Freak of Araby"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -142,7 +164,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Intermezzo made year-end lists at The Quietus",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -160,7 +185,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Tangier Sessions, on Drag City",
+   "ital": [
+    "Tangier Sessions"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -193,7 +223,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Solo guitar on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-04",
@@ -211,7 +244,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Oneiric Formulary, on Drag City",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -228,7 +264,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hillbilly Ragas on Drag City",
+   "ital": [
+    "Released Hillbilly Ragas"
+   ],
+   "show": false
   },
   {
    "date": "2026-07",
@@ -245,7 +286,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hillbilly Erotica on Drag City",
+   "ital": [
+    "Released Hillbilly Erotica"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -257,7 +303,8 @@
    "evidence_venue": "Forum Melbourne",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001084"
+   "art_id": "ART-001084",
+   "baseline": true
   },
   {
    "date": "2005-03-12",

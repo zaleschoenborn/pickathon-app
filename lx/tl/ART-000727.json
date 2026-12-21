@@ -2,7 +2,7 @@
  "art_id": "ART-000727",
  "name": "Lightning Dust",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011,
   2013
@@ -46,7 +46,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The side project begins in Vancouver",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007-06",
@@ -63,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Lightning Dust on Jagjaguwar",
+   "ital": [
+    "Released Lightning Dust"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-08",
@@ -97,7 +108,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Infinite Light on Jagjaguwar",
+   "ital": [
+    "Released Infinite Light"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -124,7 +140,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -169,7 +188,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with Fantasy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -186,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Fantasy made year-end lists at Slant Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-06",
@@ -206,7 +231,12 @@
    "glyph": "record",
    "bold": [
     "Fantasy"
-   ]
+   ],
+   "line": "Fantasy, on Jagjaguwar, synths and drum machine",
+   "ital": [
+    "Fantasy"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -224,7 +254,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Webber and Wells leave Black Mountain",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -242,7 +275,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Spectre comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -259,7 +295,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Spectre on Western Vinyl",
+   "ital": [
+    "Released Spectre"
+   ],
+   "show": false
   },
   {
    "date": "2023-06",
@@ -276,7 +317,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Nostalgia Killer on Western Vinyl",
+   "ital": [
+    "Released Nostalgia Killer"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -288,7 +334,8 @@
    "evidence_venue": "TivoliVredenburg",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000727"
+   "art_id": "ART-000727",
+   "baseline": true
   },
   {
    "date": "2009-05-07",

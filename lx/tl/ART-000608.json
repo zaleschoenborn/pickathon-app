@@ -2,7 +2,7 @@
  "art_id": "ART-000608",
  "name": "Joanna Sternberg",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Then I Try Some More"
-   ]
+   ],
+   "line": "Then I Try Some More, on Team Love",
+   "ital": [
+    "Then I Try Some More"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -65,7 +70,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I've Got Me, on Fat Possum",
+   "ital": [
+    "I've Got Me"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -104,7 +114,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Woods, On the Farm, the Windmill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -122,7 +135,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "End of the Road, in England",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-04",
@@ -140,7 +156,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for MJ Lenderman at Brooklyn Steel",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -152,7 +171,8 @@
    "evidence_venue": "Rockwood Music Hall Stage 3",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000608"
+   "art_id": "ART-000608",
+   "baseline": true
   },
   {
    "date": "2022-03-11",

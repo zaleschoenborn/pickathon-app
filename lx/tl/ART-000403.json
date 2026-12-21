@@ -2,7 +2,7 @@
  "art_id": "ART-000403",
  "name": "Emily Nenni",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023,
   2025
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "On the Ranch",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -77,7 +80,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "On the Ranch behind her",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -97,7 +103,10 @@
    "glyph": "chart",
    "bold": [
     "No. 19"
-   ]
+   ],
+   "line": "Rolling Stone puts Drive & Cry at No. 19",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -114,7 +123,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -153,7 +165,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Drive &amp; Cry, still new",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -171,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Movin' Shoes, on New West",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -188,7 +206,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlined Levitt AMP Springfield Jun 12 2026 and listed 2026 dates (Oct 2 2026)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-18",
@@ -207,7 +228,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -219,7 +243,8 @@
    "evidence_venue": "The Lift",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000403"
+   "art_id": "ART-000403",
+   "baseline": true
   },
   {
    "date": "2023-04-17",

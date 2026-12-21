@@ -2,7 +2,7 @@
  "art_id": "ART-001260",
  "name": "TOBi",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Songwriter of the Year (2003, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A song placed in HBO's Insecure",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-09",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Good Girl",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -88,7 +97,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-05",
@@ -107,7 +119,12 @@
    "glyph": "record",
    "bold": [
     "Released STILL on Same Plate Entertainment"
-   ]
+   ],
+   "line": "Released STILL on Same Plate Entertainment, Sony",
+   "ital": [
+    "Released STILL"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -124,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "ELEMENTS Vol. 1 made year-end lists at Exclaim!",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -142,7 +162,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Elements Vol. 1, a Juno winner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -181,7 +204,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Weeks before PANIC came out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -198,7 +224,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "PANIC made year-end lists at Exclaim!",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -216,7 +245,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two more Junos for PANIC",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -233,7 +265,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Perfect Blue on Real Bad Man",
+   "ital": [
+    "Released The Perfect Blue"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -245,7 +282,8 @@
    "evidence_venue": "Rough Trade NYC",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001260"
+   "art_id": "ART-001260",
+   "baseline": true
   },
   {
    "date": "2021-12-08",

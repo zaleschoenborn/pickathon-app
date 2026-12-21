@@ -2,7 +2,7 @@
  "art_id": "ART-000035",
  "name": "Altin Gün",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -43,7 +43,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Jasper Verhulst finds Turkish rock in Istanbul",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -60,7 +63,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -77,7 +83,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released On on Bongo Joe",
+   "ital": [
+    "Released On"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -94,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Gece made year-end lists at Passion of the Weiss and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-04",
@@ -113,7 +127,10 @@
    "glyph": "award",
    "bold": [
     "Gece"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-11",
@@ -131,7 +148,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nominee, Best World Music Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -148,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Global Music Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -165,7 +188,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Yol and Alem came in 2021"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -183,7 +211,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Yol and Alem, two albums in one year",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -200,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Yol made year-end lists at Passion of the Weiss, Piccadilly Records and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -217,7 +251,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -234,7 +271,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Aşk made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -253,7 +293,12 @@
    "glyph": "record",
    "bold": [
     "Released Garip on Glitterbeat"
-   ]
+   ],
+   "line": "Released Garip on Glitterbeat, ATO",
+   "ital": [
+    "Released Garip"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -265,7 +310,8 @@
    "evidence_venue": "Simplon",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000035"
+   "art_id": "ART-000035",
+   "baseline": true
   },
   {
    "date": "2017-01-20",

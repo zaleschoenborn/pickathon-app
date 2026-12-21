@@ -2,7 +2,7 @@
  "art_id": "ART-001238",
  "name": "The Wiyos",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A 28-day tour on the Bob Dylan show",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -69,7 +75,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Since 2010 the trio released three albums and toured the US and UK.",
+   "ital": [
+    "Since 2010 the trio"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -87,7 +98,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Twist, their next record, comes out",
+   "ital": [
+    "Twist"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -99,7 +115,8 @@
    "evidence_venue": "Evening Muse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001238"
+   "art_id": "ART-001238",
+   "baseline": true
   },
   {
    "date": "2007-06-22",

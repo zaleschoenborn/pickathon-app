@@ -2,7 +2,7 @@
  "art_id": "ART-001368",
  "name": "Zephaniah OHora",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Books Skinny Dennis"
-   ]
+   ],
+   "line": "Books Skinny Dennis, Brooklyn's country bar",
+   "ital": [
+    "Books Skinny Dennis"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -67,7 +72,12 @@
    "glyph": "record",
    "bold": [
     "This Highway"
-   ]
+   ],
+   "line": "This Highway, Saving Country Music's 9.5",
+   "ital": [
+    "This Highway"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -112,7 +122,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Classic country, a year in",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-08",
@@ -132,7 +145,12 @@
    "glyph": "record",
    "bold": [
     "Listening to the Music"
-   ]
+   ],
+   "line": "Listening to the Music, on Last Roundup",
+   "ital": [
+    "Listening to the Music"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -144,7 +162,8 @@
    "evidence_venue": "The Living Room",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001368"
+   "art_id": "ART-001368",
+   "baseline": true
   },
   {
    "date": "2019-04-10",

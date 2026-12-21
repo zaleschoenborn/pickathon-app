@@ -2,7 +2,7 @@
  "art_id": "ART-000951",
  "name": "Pokey LaFarge",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008,
   2011
@@ -37,7 +37,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "First album, Marmalade, self-released in November 2006.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2008",
@@ -82,7 +87,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -99,7 +107,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -150,7 +161,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back three years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -167,7 +181,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-06",
@@ -187,7 +204,12 @@
    "glyph": "record",
    "bold": [
     "Pokey LaFarge"
-   ]
+   ],
+   "line": "Pokey LaFarge, on Third Man",
+   "ital": [
+    "Pokey LaFarge"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -204,7 +226,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Something in the Water made year-end lists at CraveOnline",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-05",
@@ -221,7 +246,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Manic Revelations on Rounder",
+   "ital": [
+    "Released Manic Revelations"
+   ],
+   "show": false
   },
   {
    "date": "2017-08",
@@ -238,7 +268,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -255,7 +288,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Rock Bottom Rhapsody made year-end lists at Fresh Air",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-10",
@@ -272,7 +308,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released In the Blossom of Their Shade on New West",
+   "ital": [
+    "Released In the Blossom of Their Shade"
+   ],
+   "show": false
   },
   {
    "date": "2024-05",
@@ -289,7 +330,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Rhumba Country on New West",
+   "ital": [
+    "Released Rhumba Country"
+   ],
+   "show": false
   },
   {
    "date": "2026-09",
@@ -309,7 +355,12 @@
    "glyph": "record",
    "bold": [
     "Rent Money"
-   ]
+   ],
+   "line": "Rent Money, on Boxer Boy Records",
+   "ital": [
+    "Rent Money"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -321,7 +372,8 @@
    "evidence_venue": "Amnesia",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000951"
+   "art_id": "ART-000951",
+   "baseline": true
   },
   {
    "date": "2011-04-20",

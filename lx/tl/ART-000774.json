@@ -2,7 +2,7 @@
  "art_id": "ART-000774",
  "name": "Makaya McCraven",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "In the Moment"
-   ]
+   ],
+   "line": "In the Moment, cut from a year of shows",
+   "ital": [
+    "In the Moment"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -57,7 +62,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Universal Beings, on International Anthem",
+   "ital": [
+    "Universal Beings"
+   ],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -76,7 +86,12 @@
    "glyph": "record",
    "bold": [
     "Universal Beings (Oct 26"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Universal Beings (Oct 26"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -115,7 +130,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Universal Beings",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -132,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Universal Beings E&F Sides, an addendum tied to a documentary, followed in 2020.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -149,7 +170,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Universal Beings E&F Sides made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-02",
@@ -166,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released We're New Again - A Reimagining by Makaya McCraven on XL",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -183,7 +210,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Deciphering The Message made year-end lists at Sound Opinions and What",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -201,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "In These Times comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -219,7 +252,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Four EPs, collected as Off the Record",
+   "ital": [
+    "Four EPs"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -231,7 +269,8 @@
    "evidence_venue": "Drom",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000774"
+   "art_id": "ART-000774",
+   "baseline": true
   },
   {
    "date": "2015-09-09",

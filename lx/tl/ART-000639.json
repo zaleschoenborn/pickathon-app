@@ -2,7 +2,7 @@
  "art_id": "ART-000639",
  "name": "Julia Jacklin",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017,
   2019
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Born August 30 1990 in the Blue Mountains"
-   ]
+   ],
+   "line": "Born August 30 1990 in the Blue Mountains, New South Wales, Australia.",
+   "ital": [
+    "Born August 30 1990 in the Blue Mountains"
+   ],
+   "show": true
   },
   {
    "date": "1990-08",
@@ -66,7 +71,12 @@
    "glyph": "record",
    "bold": [
     "Australian singer-songwriter born Aug 30"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Australian singer-songwriter born Aug 30"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -83,7 +93,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Don't Let the Kids Win made year-end lists at Double J, Drift and FasterLouder",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-10",
@@ -103,7 +116,12 @@
    "glyph": "record",
    "bold": [
     "Her debut"
-   ]
+   ],
+   "line": "Her debut, produced by Ben Edwards",
+   "ital": [
+    "Her debut"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -142,7 +160,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Her debut on the 2016 lists",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -159,7 +180,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -176,7 +200,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -209,7 +236,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Crushing, out that February",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -226,7 +256,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -243,7 +276,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Crushing made year-end lists at Consequence of Sound, Crack Magazine and Double J",
+   "ital": [
+    "Crushing made year-end lists at Consequence of Sound"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -260,7 +298,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -279,7 +320,12 @@
    "glyph": "record",
    "bold": [
     "Crushing"
-   ]
+   ],
+   "line": "Crushing, February 22 2019 (Polyvinyl, Transgressive, Liberation), her second album.",
+   "ital": [
+    "Crushing"
+   ],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -299,7 +345,12 @@
    "glyph": "record",
    "bold": [
     "Crushing"
-   ]
+   ],
+   "line": "Crushing, called her breakthrough, comes out",
+   "ital": [
+    "Crushing"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -316,7 +367,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "PRE PLEASURE made year-end lists at A.V. Club, Albumism and Consequence of Sound",
+   "ital": [
+    "PRE PLEASURE made year-end lists at A.V. Club"
+   ],
+   "show": true
   },
   {
    "date": "2022-08",
@@ -336,7 +392,12 @@
    "glyph": "record",
    "bold": [
     "Pre Pleasure"
-   ]
+   ],
+   "line": "Pre Pleasure, her third album, comes out",
+   "ital": [
+    "Pre Pleasure"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -354,7 +415,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Gem, on MOJO's best of the year",
+   "ital": [
+    "The Gem"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -366,7 +432,8 @@
    "evidence_venue": "Northcote Social Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000639"
+   "art_id": "ART-000639",
+   "baseline": true
   },
   {
    "date": "2017-05-24",

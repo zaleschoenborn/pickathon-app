@@ -2,7 +2,7 @@
  "art_id": "ART-000680",
  "name": "King Sunny Adé",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -42,7 +42,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1970",
@@ -59,7 +62,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Master Guitarist Vol. 1",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1977",
@@ -77,7 +83,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The press crowns him King of Juju",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1982",
@@ -97,7 +106,12 @@
    "glyph": "record",
    "bold": [
     "Signs to Island Records"
-   ]
+   ],
+   "line": "Signs to Island Records, juju goes international",
+   "ital": [
+    "Signs to Island Records"
+   ],
+   "show": true
   },
   {
    "date": "1983",
@@ -115,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Synchro System, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -132,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Global Music Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-08",
@@ -149,7 +169,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -167,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Eighty, chairing Nigeria's copyright society",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -179,7 +205,8 @@
    "evidence_venue": "First Avenue",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000680"
+   "art_id": "ART-000680",
+   "baseline": true
   },
   {
    "date": "1983-02-27",

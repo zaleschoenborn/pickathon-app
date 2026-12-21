@@ -2,7 +2,7 @@
  "art_id": "ART-000955",
  "name": "Ronnie Carrier",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Idle Hands wins Best Acoustic/Singer-Songwriter, Local Roots",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -47,7 +50,8 @@
    "evidence_venue": "Laurelthirst Public House",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000955"
+   "art_id": "ART-000955",
+   "baseline": true
   }
  ]
 }

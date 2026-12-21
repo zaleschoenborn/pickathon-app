@@ -2,7 +2,7 @@
  "art_id": "ART-000404",
  "name": "Emma Jean Thackray",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "UM YANG comes out on Night Dreamer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -79,7 +85,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Yellow made year-end lists at Albumism, Gigwise and MOJO",
+   "ital": [
+    "Yellow made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2021-07",
@@ -99,7 +110,12 @@
    "glyph": "chart",
    "bold": [
     "Yellow"
-   ]
+   ],
+   "line": "Yellow, spiritual jazz for 2021",
+   "ital": [
+    "Yellow"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -138,7 +154,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "One in the morning at Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-01",
@@ -155,7 +174,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "In a 2025 Guardian interview"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -173,7 +197,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Mercury Prize shortlist for Weirdo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -190,7 +217,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Weirdo made year-end lists at Albumism and Spectrum Culture",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-04",
@@ -208,7 +238,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Weirdo comes out on Brownswood and Parlophone",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -220,7 +253,8 @@
    "evidence_venue": "La Petite Halle",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000404"
+   "art_id": "ART-000404",
+   "baseline": true
   },
   {
    "date": "2019-11-15",

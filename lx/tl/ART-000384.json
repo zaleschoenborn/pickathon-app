@@ -2,7 +2,7 @@
  "art_id": "ART-000384",
  "name": "Dungen",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dungen on Subliminal Sounds",
+   "ital": [
+    "Released Dungen"
+   ],
+   "show": false
   },
   {
    "date": "2002-04",
@@ -61,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Stadsvandringar on Subliminal Sounds",
+   "ital": [
+    "Released Stadsvandringar"
+   ],
+   "show": false
   },
   {
    "date": "2004",
@@ -79,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Ta Det Lugnt carries them abroad",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -96,7 +109,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Ta Det Lugnt made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -113,7 +129,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Ta Det Lugnt made year-end lists at NME, Rolling Stone and SPIN",
+   "ital": [
+    "Ta Det Lugnt made year-end lists at NME"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -130,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Tio Bitar made year-end lists at Stylus Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-09",
@@ -149,7 +173,12 @@
    "glyph": "record",
    "bold": [
     "Released 4 on Subliminal Sounds"
-   ]
+   ],
+   "line": "Released 4 on Subliminal Sounds, Kemado",
+   "ital": [
+    "Released 4"
+   ],
+   "show": false
   },
   {
    "date": "2010-09",
@@ -168,7 +197,12 @@
    "glyph": "record",
    "bold": [
     "Released Skit I Allt on Mexican Summer"
-   ]
+   ],
+   "line": "Released Skit I Allt on Mexican Summer, Kemado",
+   "ital": [
+    "Released Skit I Allt"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -185,7 +219,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Allas Sak made year-end lists at MOJO, Passion of the Weiss and PopMatters",
+   "ital": [
+    "Allas Sak made year-end lists at MOJO"
+   ],
+   "show": true
   },
   {
    "date": "2016-11",
@@ -204,7 +243,12 @@
    "glyph": "record",
    "bold": [
     "Häxan"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Häxan"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -243,7 +287,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Swedish psych, the Häxan year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -260,7 +307,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Häxan made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -277,7 +327,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dungen Live made year-end lists at Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -295,7 +348,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "En Är För Mycket och Tusen Aldrig Nog",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-10",
@@ -312,7 +368,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -330,7 +389,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Theater dates in Sweden and Norway",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -342,7 +404,8 @@
    "evidence_venue": "Cirkus",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000384"
+   "art_id": "ART-000384",
+   "baseline": true
   },
   {
    "date": "2005-04-18",

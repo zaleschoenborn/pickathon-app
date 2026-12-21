@@ -2,7 +2,7 @@
  "art_id": "ART-000617",
  "name": "Johnny Franco",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -70,7 +70,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Five stages in four days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -88,7 +91,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Last Waltz night at the Tomorrow Theater",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -106,7 +112,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "An EP night at The Old Church",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,7 +127,8 @@
    "evidence_venue": "Laurelthirst Public House",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000617"
+   "art_id": "ART-000617",
+   "baseline": true
   },
   {
    "date": "2021-09-24",

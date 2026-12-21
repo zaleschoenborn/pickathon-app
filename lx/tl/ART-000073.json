@@ -2,7 +2,7 @@
  "art_id": "ART-000073",
  "name": "Barna Howard",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Moves to Portland, records for Mama Bird",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Barna Howard on Mama Bird",
+   "ital": [
+    "Released Barna Howard"
+   ],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -82,7 +90,12 @@
    "glyph": "record",
    "bold": [
     "Quite a Feelin'"
-   ]
+   ],
+   "line": "Quite a Feelin', his second record, comes out",
+   "ital": [
+    "Quite a Feelin'"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -109,7 +122,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "One Saturday set at the Farmhouse",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -121,7 +137,8 @@
    "evidence_venue": "The Firebird",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000073"
+   "art_id": "ART-000073",
+   "baseline": true
   }
  ]
 }

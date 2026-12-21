@@ -2,7 +2,7 @@
  "art_id": "ART-000080",
  "name": "Bella White",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022,
   2024
@@ -48,7 +48,12 @@
    "glyph": "record",
    "bold": [
     "Just Like Leaving"
-   ]
+   ],
+   "line": "Just Like Leaving, self-released",
+   "ital": [
+    "Just Like Leaving"
+   ],
+   "show": true
   },
   {
    "date": "2021-05",
@@ -66,7 +71,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Rounder signs her and reissues the debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -111,7 +119,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Grove and the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -128,7 +139,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -145,7 +159,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Second album Among Other Things on Rounder.",
+   "ital": [
+    "Second album Among Other Things"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -184,7 +203,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Paddock, Woods and a Pumphouse session",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -202,7 +224,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Five for Silver EP comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -222,7 +247,12 @@
    "glyph": "record",
    "bold": [
     "A Sign in the Weather"
-   ]
+   ],
+   "line": "A Sign in the Weather, on Rounder",
+   "ital": [
+    "A Sign in the Weather"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -234,7 +264,8 @@
    "evidence_venue": "Cafe Nine",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000080"
+   "art_id": "ART-000080",
+   "baseline": true
   },
   {
    "date": "2022-08-18",

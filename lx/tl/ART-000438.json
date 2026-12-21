@@ -2,7 +2,7 @@
  "art_id": "ART-000438",
  "name": "Florist",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-01",
@@ -61,7 +64,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Birds Outside Sang on Double Double Whammy",
+   "ital": [
+    "Released The Birds Outside Sang"
+   ],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -78,7 +86,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released If Blue Could Be Happiness on Double Double Whammy",
+   "ital": [
+    "Released If Blue Could Be Happiness"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -96,7 +109,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Emily Alone, Pitchfork's Best New Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -113,7 +129,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Emily Alone made year-end lists at Exclaim!, Pitchfork and Stereogum",
+   "ital": [
+    "Emily Alone made year-end lists at Exclaim!"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -133,7 +154,12 @@
    "glyph": "chart",
    "bold": [
     "No. 27"
-   ]
+   ],
+   "line": "A self titled record, No. 27 at Pitchfork",
+   "ital": [
+    "A self titled record"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -150,7 +176,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Florist made year-end lists at Beats Per Minute, Crack Magazine and No Ripcord",
+   "ital": [
+    "Florist made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -189,7 +220,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Between two Pitchfork year lists",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -207,7 +241,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Jellywish, a Consequence midyear pick",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -224,7 +261,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Jellywish made year-end lists at Beats Per Minute, Rolling Stone and The Alternative",
+   "ital": [
+    "Jellywish made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -236,7 +278,8 @@
    "evidence_venue": "Baby's All Right",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000438"
+   "art_id": "ART-000438",
+   "baseline": true
   },
   {
    "date": "2018-02-24",

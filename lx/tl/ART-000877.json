@@ -2,7 +2,7 @@
  "art_id": "ART-000877",
  "name": "Nathan Earle",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -46,7 +46,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A Thursday at the Farmhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -64,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A set at Artichoke Music",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -76,7 +82,8 @@
    "evidence_venue": "Alberta Street Pub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000877"
+   "art_id": "ART-000877",
+   "baseline": true
   }
  ]
 }

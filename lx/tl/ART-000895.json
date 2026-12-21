@@ -2,7 +2,7 @@
  "art_id": "ART-000895",
  "name": "Ocie Elliott",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023,
   2025
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A quiet EP",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -56,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Juno nominees for Breakthrough Group of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -101,7 +107,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -120,7 +129,12 @@
    "glyph": "chart",
    "bold": [
     "Down by the Water"
-   ]
+   ],
+   "line": "Down by the Water went Platinum in Canada",
+   "ital": [
+    "Down by the Water"
+   ],
+   "show": false
   },
   {
    "date": "2023-12",
@@ -137,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sold-out 2,700-seat Orpheum Vancouver Dec 2 2023, 'the biggest show we've ever done'",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -154,7 +171,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Platinum claim cites Music Canada per page]",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -171,7 +191,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two sold-out Royal Theatre Victoria shows (about 2,800 tickets)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -188,7 +211,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opened for Zach Bryan at Red Rocks",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -205,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -238,7 +267,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The hush, on the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -256,7 +288,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bungalow",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -268,7 +303,8 @@
    "evidence_venue": "Biltmore Cabaret",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000895"
+   "art_id": "ART-000895",
+   "baseline": true
   },
   {
    "date": "2018-11-06",

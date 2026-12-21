@@ -2,7 +2,7 @@
  "art_id": "ART-000476",
  "name": "Giant Sand",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Valley of Rain"
-   ]
+   ],
+   "line": "Valley of Rain, their first album",
+   "ital": [
+    "Valley of Rain"
+   ],
+   "show": true
   },
   {
    "date": "1986-04",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ballad of a Thin Line Man",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1992-04",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Center of the Universe",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000-03",
@@ -98,7 +109,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Chore of Enchantment on Thrill Jockey",
+   "ital": [
+    "Released Chore of Enchantment"
+   ],
+   "show": false
   },
   {
    "date": "2002-03",
@@ -115,7 +131,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Cover Magazine on Thrill Jockey",
+   "ital": [
+    "Released Cover Magazine"
+   ],
+   "show": false
   },
   {
    "date": "2004-09",
@@ -132,7 +153,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Is All Over the Map on Thrill Jockey",
+   "ital": [
+    "Released Is All Over the Map"
+   ],
+   "show": false
   },
   {
    "date": "2008-09",
@@ -149,7 +175,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released proVISIONS on Yep Roc",
+   "ital": [
+    "Released proVISIONS"
+   ],
+   "show": false
   },
   {
    "date": "2010-11",
@@ -166,7 +197,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Blurry Blue Mountain on Fire",
+   "ital": [
+    "Released Blurry Blue Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2012-06",
@@ -183,7 +219,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Tucson on Fire",
+   "ital": [
+    "Released Tucson"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -216,7 +257,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Heartbreak Pass summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-05",
@@ -236,7 +280,12 @@
    "glyph": "record",
    "bold": [
     "Heartbreak Pass comes"
-   ]
+   ],
+   "line": "Heartbreak Pass comes out on New West",
+   "ital": [
+    "Heartbreak Pass comes"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -253,7 +302,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -271,7 +323,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Returns to Valley of Rain",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -283,7 +338,8 @@
    "evidence_venue": "The Continental Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000476"
+   "art_id": "ART-000476",
+   "baseline": true
   },
   {
    "date": "1986-04-24",

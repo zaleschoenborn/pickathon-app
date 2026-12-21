@@ -2,7 +2,7 @@
  "art_id": "ART-000936",
  "name": "Phil Cook",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Southland Mission made year-end lists at Uncut",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Southland Mission"
-   ]
+   ],
+   "line": "Southland Mission, his solo debut",
+   "ital": [
+    "Southland Mission"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -97,7 +105,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "People Are My Drug just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -114,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -131,7 +145,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-06",
@@ -149,7 +166,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "People Are My Drug, produced by Brad Cook",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-11",
@@ -167,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "All These Years, solo piano",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -184,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-03",
@@ -204,7 +230,12 @@
    "glyph": "record",
    "bold": [
     "Appalachia Borealis comes"
-   ]
+   ],
+   "line": "Appalachia Borealis comes out on Psychic Hotline",
+   "ital": [
+    "Appalachia Borealis comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -216,7 +247,8 @@
    "evidence_venue": "Kings Barcade",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000936"
+   "art_id": "ART-000936",
+   "baseline": true
   },
   {
    "date": "2012-11-12",

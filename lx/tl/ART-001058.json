@@ -2,7 +2,7 @@
  "art_id": "ART-001058",
  "name": "Setting",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "First jam under a carport",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Shone a Rainbow Light On made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -93,7 +99,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three sets, one at 1 a.m.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -110,7 +119,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Setting made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -128,7 +140,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled album of five instrumentals, on Thrill Jockey",
+   "ital": [
+    "A self-titled album of five instrumentals"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -140,7 +157,8 @@
    "evidence_venue": "Rhizome DC",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001058"
+   "art_id": "ART-001058",
+   "baseline": true
   }
  ]
 }

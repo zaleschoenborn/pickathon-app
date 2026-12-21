@@ -2,7 +2,7 @@
  "art_id": "ART-000401",
  "name": "ELUCID",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Bible and the Gun",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Save Yourself made year-end lists at Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-03",
@@ -78,7 +84,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released SEERSHIP!",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -105,7 +114,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -122,7 +134,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "I Told Bessie made year-end lists at BrooklynVegan"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -139,7 +156,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "REVELATOR made year-end lists at BrooklynVegan, Crack Magazine and No Ripcord",
+   "ital": [
+    "REVELATOR made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2024-12",
@@ -156,7 +178,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released INTERFERENCE PATTERN",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -173,7 +198,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released I Guess U Had To Be There on Backwoodz, Rhymesayers",
+   "ital": [
+    "Released I Guess U Had To Be There"
+   ],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -190,7 +220,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -202,7 +235,8 @@
    "evidence_venue": "The Haunt",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000401"
+   "art_id": "ART-000401",
+   "baseline": true
   },
   {
    "date": "2025-02-08",

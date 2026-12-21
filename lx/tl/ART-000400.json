@@ -2,7 +2,7 @@
  "art_id": "ART-000400",
  "name": "Ellis Bullard",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024,
   2025
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Joe Rogan films him at the White Horse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-04",
@@ -55,7 +58,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Piss-Hot Freightlining Country Music on Mostly Sober Music Group",
+   "ital": [
+    "Released Piss-Hot Freightlining Country Music"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -72,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -111,7 +122,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Honky Tonk Ain&#x27;t Noise Pollution",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-02",
@@ -129,7 +143,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Honky Tonk Ain't Noise Pollution comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -168,7 +185,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -186,7 +206,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Treefort, Boise",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -198,7 +221,8 @@
    "evidence_venue": "Neurolux",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000400"
+   "art_id": "ART-000400",
+   "baseline": true
   },
   {
    "date": "2024-05-18",

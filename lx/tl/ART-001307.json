@@ -2,7 +2,7 @@
  "art_id": "ART-001307",
  "name": "Viagra Boys",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Stockholm post-punk band formed in 2015"
-   ]
+   ],
+   "line": "Stockholm post-punk band formed in 2015, fronted by American-born Sebastian Murphy.",
+   "ital": [
+    "Stockholm post-punk band formed in 2015"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -56,7 +61,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Street Worms, their debut",
+   "ital": [
+    "Street Worms"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -73,7 +83,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Street Worms made year-end lists at Gaffa (Sweden), Loud and Quiet and NME",
+   "ital": [
+    "Street Worms made year-end lists at Gaffa (Sweden)"
+   ],
+   "show": false
   },
   {
    "date": "2018-09",
@@ -92,7 +107,12 @@
    "glyph": "record",
    "bold": [
     "Debut Street Worms came out Sept 28"
-   ]
+   ],
+   "line": "Debut Street Worms came out Sept 28, 2018 on YEAR0001.",
+   "ital": [
+    "Debut Street Worms came out Sept 28"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -131,7 +151,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Past 1 a.m. in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -148,7 +171,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Street Worms made year-end lists at Norman Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -165,7 +191,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -182,7 +211,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Coachella and Primavera 2022",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -199,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -216,7 +251,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Cave World made year-end lists at Dazed, Gigwise and MondoSonoro",
+   "ital": [
+    "Cave World made year-end lists at Dazed"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -233,7 +273,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -251,7 +294,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "viagr aboys, their fourth album, comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -268,7 +314,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -285,7 +334,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sebastian Murphy spoke publicly about past struggles with amphetamines, pills, and Valium.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -302,7 +354,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released the studio album viagr aboys in 2025 and toured behind it.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -320,7 +375,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Their own label, Shrimptech",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -337,7 +395,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "viagr aboys made year-end lists at Clash, Consequence and DIY",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -349,7 +410,8 @@
    "evidence_venue": "Nefertiti",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001307"
+   "art_id": "ART-001307",
+   "baseline": true
   },
   {
    "date": "2015-12-02",

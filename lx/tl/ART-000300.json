@@ -2,7 +2,7 @@
  "art_id": "ART-000300",
  "name": "Deer Tick",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Providence"
-   ]
+   ],
+   "line": "Providence, Rhode Island band led by John McCauley, together since 2004.",
+   "ital": [
+    "Providence"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "War Elephant made year-end lists at Cokemachineglow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -97,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-06",
@@ -114,7 +128,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Born on Flag Day on Partisan",
+   "ital": [
+    "Released Born"
+   ],
+   "show": false
   },
   {
    "date": "2010-06",
@@ -131,7 +150,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Black Dirt Sessions on Partisan",
+   "ital": [
+    "Released The Black Dirt Sessions"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -148,7 +172,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Divine Providence made year-end lists at Amazon, American Songwriter and Paste",
+   "ital": [
+    "Divine Providence made year-end lists at Amazon"
+   ],
+   "show": true
   },
   {
    "date": "2011-12",
@@ -165,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -182,7 +214,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Negativity made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-09",
@@ -201,7 +236,12 @@
    "glyph": "record",
    "bold": [
     "Negativity (Sep 24"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Negativity (Sep 24"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -240,7 +280,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -257,7 +300,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Christgau gave Deer Tick's 2017 Vol. 2 an A-.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-09",
@@ -276,7 +322,12 @@
    "glyph": "record",
    "bold": [
     "Released Deer Tick Vol. 1 on Partisan"
-   ]
+   ],
+   "line": "Released Deer Tick Vol. 1 on Partisan, Knitting Factory",
+   "ital": [
+    "Released Deer Tick Vol. 1"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -293,7 +344,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Emotional Contracts made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -310,7 +364,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Coin-O-Matic on ATO",
+   "ital": [
+    "Released Coin-O-Matic"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -322,7 +381,8 @@
    "evidence_venue": "Alex's Bar",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000300"
+   "art_id": "ART-000300",
+   "baseline": true
   },
   {
    "date": "2008-07-01",

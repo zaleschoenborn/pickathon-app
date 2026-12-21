@@ -2,7 +2,7 @@
  "art_id": "ART-000045",
  "name": "Andrew Marlin",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Buried in a Cape, an instrumental record",
+   "ital": [
+    "Buried in a Cape"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -78,7 +83,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Solo, the Watchhouse weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-11",
@@ -96,7 +104,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Grammy nomination for Mighty Poplar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -114,7 +125,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Watchhouse releases Rituals, their eighth album",
+   "ital": [
+    "Watchhouse releases Rituals"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -126,7 +142,8 @@
    "evidence_venue": "The Evening Muse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000045"
+   "art_id": "ART-000045",
+   "baseline": true
   },
   {
    "date": "2023-06-20",

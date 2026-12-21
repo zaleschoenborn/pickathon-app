@@ -2,7 +2,7 @@
  "art_id": "ART-000707",
  "name": "Larry & Joe",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Larry Bellorín and Joe Troop meet",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -93,7 +99,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A best set of the weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-03",
@@ -111,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Nuevo South Train comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-08",
@@ -129,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlining the Blue Ridge Music Center",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -141,7 +156,8 @@
    "evidence_venue": "The Evening Muse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000707"
+   "art_id": "ART-000707",
+   "baseline": true
   },
   {
    "date": "2023-08-26",

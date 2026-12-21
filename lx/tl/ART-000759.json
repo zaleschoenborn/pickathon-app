@@ -2,7 +2,7 @@
  "art_id": "ART-000759",
  "name": "Low Cut Connie",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Get Out the Lotion",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -63,7 +66,12 @@
    "glyph": "record",
    "bold": [
     "Released Call Me Sylvia on Contender"
-   ]
+   ],
+   "line": "Released Call Me Sylvia on Contender, SideOneDummy",
+   "ital": [
+    "Released Call Me Sylvia"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Boozophilia on Obama's summer playlist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-04",
@@ -98,7 +109,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hi Honey on Contender",
+   "ital": [
+    "Released Hi Honey"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -116,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Adam Weiner on Elton John's radio show",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -133,7 +152,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -150,7 +172,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dirty Pictures (Part 1) made year-end lists at Classic Rock Magazine and Rolling Stone",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -183,7 +208,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A boogie-woogie dance party",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -200,7 +228,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dirty Pictures (Part 2) made year-end lists at Classic Rock Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -217,7 +248,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-08",
@@ -234,7 +268,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -252,7 +289,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "PopMatters names Private Lives the best Americana album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -270,7 +310,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Private Lives, a double album",
+   "ital": [
+    "Private Lives"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -287,7 +332,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -304,7 +352,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Art Dealers made year-end lists at Rolling Stone, Sound Opinions and WXPN",
+   "ital": [
+    "Art Dealers made year-end lists at Rolling Stone"
+   ],
+   "show": true
   },
   {
    "date": "2026-07",
@@ -321,7 +374,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Livin In The USA on Contender",
+   "ital": [
+    "Released Livin In The USA"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -333,7 +391,8 @@
    "evidence_venue": "Living Room",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000759"
+   "art_id": "ART-000759",
+   "baseline": true
   },
   {
    "date": "2013-06-05",

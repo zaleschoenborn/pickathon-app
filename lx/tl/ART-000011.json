@@ -2,7 +2,7 @@
  "art_id": "ART-000011",
  "name": "A-WA",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -63,7 +66,12 @@
    "glyph": "record",
    "bold": [
     "Israeli trio of sisters Tair"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Israeli trio of sisters Tair"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -81,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Habib Galbi, their debut on S-Curve",
+   "ital": [
+    "Habib Galbi"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -120,7 +133,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Yemenite folk over hip-hop beats",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-09",
@@ -138,7 +154,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bayti Fi Rasi comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-12",
@@ -156,7 +175,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Tair Haim releases her solo record, Maktub",
+   "ital": [
+    "Tair Haim releases her solo record"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -168,7 +192,8 @@
    "evidence_venue": "Lincoln Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000011"
+   "art_id": "ART-000011",
+   "baseline": true
   },
   {
    "date": "2017-06-17",

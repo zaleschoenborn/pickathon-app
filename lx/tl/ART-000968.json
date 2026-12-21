@@ -2,7 +2,7 @@
  "art_id": "ART-000968",
  "name": "Protomartyr",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released No Passion All Technique on Urinal Cake",
+   "ital": [
+    "Released No Passion All Technique"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -53,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Under Color of Official Right made year-end lists at A.V. Club, Grantland and NME",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -70,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -90,7 +101,12 @@
    "glyph": "record",
    "bold": [
     "The Agent Intellect"
-   ]
+   ],
+   "line": "The Agent Intellect, on Hardly Art",
+   "ital": [
+    "The Agent Intellect"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -107,7 +123,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -140,7 +159,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "An ascending force that summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -157,7 +179,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Relatives in Descent made year-end lists at BrooklynVegan"
+   ],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -175,7 +202,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Relatives in Descent, on Domino",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -192,7 +222,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Consolation made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -209,7 +242,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -226,7 +262,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -243,7 +282,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Announced Formal Growth in the Desert.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -261,7 +303,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Hotel Usona, then tours on two continents",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -278,7 +323,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Hotel Usona made year-end lists at Uncut",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -290,7 +338,8 @@
    "evidence_venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000968"
+   "art_id": "ART-000968",
+   "baseline": true
   },
   {
    "date": "2014-08-18",

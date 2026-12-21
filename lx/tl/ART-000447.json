@@ -2,7 +2,7 @@
  "art_id": "ART-000447",
  "name": "Foxygen",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2014
@@ -46,7 +46,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "France and Rado start the band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007-03",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Jurrassic Exxplosion Philippic",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-10",
@@ -82,7 +88,12 @@
    "glyph": "record",
    "bold": [
     "Released Take the Kids Off Broadway on Jagjaguwar"
-   ]
+   ],
+   "line": "Released Take the Kids Off Broadway on Jagjaguwar, Breakfast Horse",
+   "ital": [
+    "Released Take the Kids Off Broadway"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -121,7 +132,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -138,7 +152,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-01",
@@ -156,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "21st Century Ambassadors, with Richard Swift",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -189,7 +209,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with ...And Star Power",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -206,7 +229,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "...And Star Power made year-end lists at Paste, Rough Trade and Under the Radar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-10",
@@ -223,7 +249,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released With A Little Help From My Fwends on Warner Bros.",
+   "ital": [
+    "Released With A Little Help From My Fwends"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -241,7 +272,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Hang comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -258,7 +292,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Hang made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-04",
@@ -278,7 +315,12 @@
    "glyph": "record",
    "bold": [
     "Seeing Other People"
-   ]
+   ],
+   "line": "Seeing Other People, then a step back",
+   "ital": [
+    "Seeing Other People"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -290,7 +332,8 @@
    "evidence_venue": "Silverlake Lounge",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000447"
+   "art_id": "ART-000447",
+   "baseline": true
   },
   {
    "date": "2012-12-01",

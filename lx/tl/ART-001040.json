@@ -2,7 +2,7 @@
  "art_id": "ART-001040",
  "name": "Sampa The Great",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Moves from Australia back to Zambia",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -95,7 +101,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Closing the Woods on Sunday",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -113,7 +122,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "As Above, So Below, made after the move home",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-04",
@@ -130,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-09",
@@ -148,7 +163,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Nu Zamrock, her first album in four years",
+   "ital": [
+    "Nu Zamrock"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -160,7 +180,8 @@
    "evidence_venue": "Newtown Social Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001040"
+   "art_id": "ART-001040",
+   "baseline": true
   },
   {
    "date": "2016-11-04",

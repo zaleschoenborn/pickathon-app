@@ -2,7 +2,7 @@
  "art_id": "ART-001358",
  "name": "Yellowbirds",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -76,7 +76,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The punchiest set of the weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -93,7 +96,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -112,7 +118,12 @@
    "glyph": "record",
    "bold": [
     "Project of Brooklyn guitarist-songwriter Sam Cohen"
-   ]
+   ],
+   "line": "Project of Brooklyn guitarist-songwriter Sam Cohen, formerly of the Boston psychedelic group Apollo Sunshine.",
+   "ital": [
+    "Project of Brooklyn guitarist-songwriter Sam Cohen"
+   ],
+   "show": true
   },
   {
    "date": "2013-05",
@@ -130,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Songs from the Vanished Frontier",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -148,7 +162,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The band wraps up",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -166,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sam Cohen comes back to the farm alone",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -178,7 +198,8 @@
    "evidence_venue": "The Stone",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001358"
+   "art_id": "ART-001358",
+   "baseline": true
   },
   {
    "date": "2011-07-27",

@@ -2,7 +2,7 @@
  "art_id": "ART-001028",
  "name": "Sallie Ford",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010,
   2013
@@ -59,7 +59,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The best new band year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -77,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Willamette Week's best new band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -95,7 +101,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Playing Letterman, the year of Dirty Radio",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -113,7 +122,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Dirty Radio, on Partisan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-08",
@@ -130,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Signed to Partisan Records and played Late Show with David Letterman Aug 2011",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -169,7 +184,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -186,7 +204,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Slap Back on Vanguard",
+   "ital": [
+    "Released Slap Back"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -204,7 +227,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Soul Sick, a solo record on Vanguard",
+   "ital": [
+    "Soul Sick"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -216,7 +244,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001028"
+   "art_id": "ART-001028",
+   "baseline": true
   },
   {
    "date": "2009-12-30",

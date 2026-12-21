@@ -2,7 +2,7 @@
  "art_id": "ART-000279",
  "name": "Dan Mangan",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Postcards and Daydreaming",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-08",
@@ -63,7 +66,12 @@
    "glyph": "record",
    "bold": [
     "Released Nice"
-   ]
+   ],
+   "line": "Released Nice, Nice, Very Nice on Arts & Crafts",
+   "ital": [
+    "Released Nice"
+   ],
+   "show": false
   },
   {
    "date": "2011-09",
@@ -80,7 +88,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Oh Fortune on Arts & Crafts",
+   "ital": [
+    "Released Oh Fortune"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -97,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won New Artist of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -114,7 +130,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Won Alternative Album of the Year, Juno",
+   "ital": [
+    "Won Alternative Album of the Year"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -132,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two Junos in one weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -149,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Songwriter of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-01",
@@ -166,7 +193,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Club Meds on Arts & Crafts",
+   "ital": [
+    "Released Club Meds"
+   ],
+   "show": false
   },
   {
    "date": "2018-11",
@@ -186,7 +218,12 @@
    "glyph": "record",
    "bold": [
     "More or Less"
-   ]
+   ],
+   "line": "More or Less, his fifth album, comes out",
+   "ital": [
+    "More or Less"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -219,7 +256,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Two barns in one weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-10",
@@ -236,7 +276,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Being Somewhere on Arts & Crafts",
+   "ital": [
+    "Released Being Somewhere"
+   ],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -253,7 +298,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Natural Light on Arts & Crafts",
+   "ital": [
+    "Released Natural Light"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -265,7 +315,8 @@
    "evidence_venue": "The Media Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000279"
+   "art_id": "ART-000279",
+   "baseline": true
   },
   {
    "date": "2007-07-05",

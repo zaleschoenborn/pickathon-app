@@ -2,7 +2,7 @@
  "art_id": "ART-001216",
  "name": "The Sadies",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Precious Moments",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003",
@@ -51,7 +54,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Roots & Traditional Album of the Year: Group (2003, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004-08",
@@ -68,7 +74,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Favourite Colours on Yep Roc",
+   "ital": [
+    "Released Favourite Colours"
+   ],
+   "show": false
   },
   {
    "date": "2007-10",
@@ -85,7 +96,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released New Seasons",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-05",
@@ -102,7 +116,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Darker Circles on Yep Roc",
+   "ital": [
+    "Released Darker Circles"
+   ],
+   "show": false
   },
   {
    "date": "2013-09",
@@ -119,7 +138,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Internal Sounds on Yep Roc",
+   "ital": [
+    "Released Internal Sounds"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -137,7 +161,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "And the Conquering Sun, with Gord Downie",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -154,7 +181,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Northern Passages made year-end lists at Exclaim!",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -172,7 +202,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Colder Streams, a Juno winner",
+   "ital": [
+    "Colder Streams"
+   ],
+   "show": true
   },
   {
    "date": "2024-06",
@@ -189,7 +224,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Rick White and The Sadies",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -207,7 +245,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Live at 6 O'Clock, with Downie",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -219,7 +260,8 @@
    "evidence_venue": "Lounge Ax",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001216"
+   "art_id": "ART-001216",
+   "baseline": true
   },
   {
    "date": "1999-03-05",

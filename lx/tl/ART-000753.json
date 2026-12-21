@@ -2,7 +2,7 @@
  "art_id": "ART-000753",
  "name": "Lonnie Holley",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014,
   2018
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1950",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Born 1950 in Birmingham"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born 1950 in Birmingham"
+   ],
+   "show": false
   },
   {
    "date": "2012-11",
@@ -84,7 +92,12 @@
    "glyph": "record",
    "bold": [
     "Just Before Music"
-   ]
+   ],
+   "line": "Just Before Music, his first album",
+   "ital": [
+    "Just Before Music"
+   ],
+   "show": true
   },
   {
    "date": "2013-09",
@@ -101,7 +114,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Keeping a Record of It",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -140,7 +156,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "The Woods, filmed for NPR",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-01",
@@ -158,7 +177,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Finishes a month at the Rauschenberg Foundation",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -197,7 +219,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Weeks before MITH",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -214,7 +239,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "MITH made year-end lists at Loud and Quiet, Norman Records and Paste",
+   "ital": [
+    "MITH made year-end lists at Loud and Quiet"
+   ],
+   "show": true
   },
   {
    "date": "2018-09",
@@ -234,7 +264,12 @@
    "glyph": "record",
    "bold": [
     "MITH"
-   ]
+   ],
+   "line": "MITH, his first Jagjaguwar album, comes out",
+   "ital": [
+    "MITH"
+   ],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -253,7 +288,12 @@
    "glyph": "record",
    "bold": [
     "Released Broken Mirror: A Selfie Reflection on Spacebomb"
-   ]
+   ],
+   "line": "Released Broken Mirror: A Selfie Reflection on Spacebomb, Jagjaguwar",
+   "ital": [
+    "Released Broken Mirror: A Selfie Reflection"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -271,7 +311,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Named a USA Artist Fellow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -289,7 +332,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Oh Me Oh My comes out on Jagjaguwar",
+   "ital": [
+    "Oh Me Oh My comes"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -306,7 +354,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Tonky made year-end lists at Nialler9",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -318,7 +369,8 @@
    "evidence_venue": "Stone Fox",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000753"
+   "art_id": "ART-000753",
+   "baseline": true
   },
   {
    "date": "2014-09-02",

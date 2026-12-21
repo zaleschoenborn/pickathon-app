@@ -2,7 +2,7 @@
  "art_id": "ART-000927",
  "name": "Patrick Watson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003-12",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Just Another Ordinary Day",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -72,7 +78,12 @@
    "glyph": "record",
    "bold": [
     "Montreal band led by Patrick Watson"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Montreal band led by Patrick Watson"
+   ],
+   "show": false
   },
   {
    "date": "2006-09",
@@ -91,7 +102,12 @@
    "glyph": "record",
    "bold": [
     "Released Close to Paradise on Secret City"
-   ]
+   ],
+   "line": "Released Close to Paradise on Secret City, V2",
+   "ital": [
+    "Released Close to Paradise"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -108,7 +124,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Close to Paradise made year-end lists at Q",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-09",
@@ -126,7 +145,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Close to Paradise wins the Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -143,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Wooden Arms made year-end lists at NPR Listeners Pick The Best Music of",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -160,7 +185,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -177,7 +205,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-05",
@@ -196,7 +227,12 @@
    "glyph": "record",
    "bold": [
     "Released Adventures in Your Own Backyard on Domino"
-   ]
+   ],
+   "line": "Released Adventures in Your Own Backyard on Domino, Secret City",
+   "ital": [
+    "Released Adventures in Your Own Backyard"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -213,7 +249,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Love Songs For Robots made year-end lists at Under the Radar",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -233,7 +272,12 @@
    "glyph": "record",
    "bold": [
     "Love Songs for Robots"
-   ]
+   ],
+   "line": "Love Songs for Robots, on Domino",
+   "ital": [
+    "Love Songs for Robots"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -272,7 +316,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Robots",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -289,7 +336,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their sixth album, Wave, followed in October 2019 on Domino.",
+   "ital": [
+    "Their sixth album"
+   ],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -307,7 +359,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Wave comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-04",
@@ -324,7 +379,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Better in the Shade on Secret City",
+   "ital": [
+    "Released Better in the Shade"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -341,7 +401,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -358,7 +421,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Uh Oh on Secret City",
+   "ital": [
+    "Released Uh Oh"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -375,7 +443,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for SOCAN Polaris Song Prize, Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -393,7 +464,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring Australia, a year after Uh Oh",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -405,7 +479,8 @@
    "evidence_venue": "Drake Hotel / Underground",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000927"
+   "art_id": "ART-000927",
+   "baseline": true
   },
   {
    "date": "2007-06-22",

@@ -2,7 +2,7 @@
  "art_id": "ART-000297",
  "name": "Dean Johnson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Nothing For Me"
-   ]
+   ],
+   "line": "Nothing For Me, Please, on Mama Bird",
+   "ital": [
+    "Nothing For Me"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -84,7 +89,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A Curation dinner, the Woods, the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -102,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Jenny Lewis across the South",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -120,7 +131,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "I Hope We Can Still Be Friends comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -138,7 +152,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Signed to Saddle Creek",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -150,7 +167,8 @@
    "evidence_venue": "Tractor Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000297"
+   "art_id": "ART-000297",
+   "baseline": true
   },
   {
    "date": "2024-12-15",

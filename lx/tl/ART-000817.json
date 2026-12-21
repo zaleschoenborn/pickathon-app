@@ -2,7 +2,7 @@
  "art_id": "ART-000817",
  "name": "Mic Capes",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Rise and Grind"
-   ]
+   ],
+   "line": "Rise and Grind, his first record",
+   "ital": [
+    "Rise and Grind"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -58,7 +63,12 @@
    "glyph": "record",
    "bold": [
     "St. Johns"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "St. Johns"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -76,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Willamette Week's rapper of the year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -93,7 +106,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Mississippi Studios headline Feb 11 2016",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -132,7 +148,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The year of Sheesh",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-07",
@@ -149,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released fourth studio project 'In Spite Of…'.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -167,7 +189,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "SHEESH II: With All Due Respect...",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -179,7 +204,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000817"
+   "art_id": "ART-000817",
+   "baseline": true
   },
   {
    "date": "2017-11-03",

@@ -2,7 +2,7 @@
  "art_id": "ART-000921",
  "name": "Palehound",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Boston band fronted by Ellen Kempner"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Boston band fronted by Ellen Kempner"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -58,7 +63,12 @@
    "glyph": "record",
    "bold": [
     "Dry Food"
-   ]
+   ],
+   "line": "Dry Food, the debut",
+   "ital": [
+    "Dry Food"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -75,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dry Food made year-end lists at Paste",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -120,7 +133,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Dry Food",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -137,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dry Food made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -155,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Place I'll Always Go, on Polyvinyl",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -172,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "A Place I'll Always Go made year-end lists at Digital Trends",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-06",
@@ -189,7 +214,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Black Friday on Polyvinyl",
+   "ital": [
+    "Released Black Friday"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -207,7 +237,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Eye on the Bat comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -225,7 +258,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Kempner plays Brooklyn alongside Julia Jacklin",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -237,7 +273,8 @@
    "evidence_venue": "Death By Audio",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000921"
+   "art_id": "ART-000921",
+   "baseline": true
   },
   {
    "date": "2016-02-19",

@@ -2,7 +2,7 @@
  "art_id": "ART-001299",
  "name": "Valley Queen",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Form around Natalie Carol in Los Angeles",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Destroyer made year-end lists at Digital Trends",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -118,7 +127,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Supergiant, three weeks old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-07",
@@ -138,7 +150,12 @@
    "glyph": "record",
    "bold": [
     "Supergiant"
-   ]
+   ],
+   "line": "Supergiant, their debut, on Roll Call",
+   "ital": [
+    "Supergiant"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -156,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Chord of Sympathy, made in-house",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -168,7 +188,8 @@
    "evidence_venue": "Lyric Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001299"
+   "art_id": "ART-001299",
+   "baseline": true
   },
   {
    "date": "2016-12-08",

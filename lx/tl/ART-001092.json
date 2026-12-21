@@ -2,7 +2,7 @@
  "art_id": "ART-001092",
  "name": "SML",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their International Anthem debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -82,7 +85,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A 1 a.m. set on Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -100,7 +106,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "How You Been, on Paste's 50 best",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -117,7 +126,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at Paste and Treble",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -135,7 +147,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Newport Jazz and North Sea Jazz",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -152,7 +167,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -164,7 +182,8 @@
    "evidence_venue": "Empty Bottle",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001092"
+   "art_id": "ART-001092",
+   "baseline": true
   },
   {
    "date": "2026-06-26",

@@ -2,7 +2,7 @@
  "art_id": "ART-000258",
  "name": "Countrypolitans",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2000
  ],
@@ -46,7 +46,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Roots country on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -64,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Pickathon Two-Step Tuesday at the Showdown",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

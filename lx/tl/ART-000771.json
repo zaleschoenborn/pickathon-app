@@ -2,7 +2,7 @@
  "art_id": "ART-000771",
  "name": "Madison Cunningham",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Who Are You Now on Verve Forecast",
+   "ital": [
+    "Released Who Are You Now"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -53,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Americana Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-02",
@@ -70,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -87,7 +98,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -104,7 +118,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album and Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -121,7 +138,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Revealer made year-end lists at Northern Transmissions Best Albums of, Paste and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -160,7 +180,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Six months after the Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -178,7 +201,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Revealer, Best Folk Album Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -195,7 +221,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -212,7 +241,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -229,7 +261,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-01",
@@ -246,7 +281,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-11",
@@ -263,7 +301,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -280,7 +321,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -299,7 +343,10 @@
    "glyph": "award",
    "bold": [
     "Inventing the Wheel"
-   ]
+   ],
+   "line": "\"Inventing the Wheel\" took a Grammy nomination in 2024 (Wikipedia)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-10",
@@ -319,7 +366,12 @@
    "glyph": "record",
    "bold": [
     "Cunningham Bird"
-   ]
+   ],
+   "line": "Cunningham Bird, made with Andrew Bird",
+   "ital": [
+    "Cunningham Bird"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -336,7 +388,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Americana Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -356,7 +411,12 @@
    "bold": [
     "Ace (Oct 10 2025)",
     "No. 25"
-   ]
+   ],
+   "line": "Ace (Oct 10 2025), 'Break the Jaw' No. 25 AAA airplay",
+   "ital": [
+    "Ace (Oct 10 2025)"
+   ],
+   "show": false
   },
   {
    "date": "2025-10",
@@ -373,7 +433,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ace on Verve Forecast",
+   "ital": [
+    "Released Ace"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -391,7 +456,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Ace, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027",
@@ -408,7 +476,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best American Roots Song, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -420,7 +491,8 @@
    "evidence_venue": "Largo at the Coronet",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000771"
+   "art_id": "ART-000771",
+   "baseline": true
   },
   {
    "date": "2018-08-13",

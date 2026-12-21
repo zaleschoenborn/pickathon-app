@@ -2,7 +2,7 @@
  "art_id": "ART-000043",
  "name": "Andrew Bird",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Music of Hair",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1997",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "His first records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003-04",
@@ -79,7 +85,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Weather Systems on Righteous Babe",
+   "ital": [
+    "Released Weather Systems"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -96,7 +107,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Mysterious Production of Eggs made year-end lists at No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -113,7 +127,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -130,7 +147,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -147,7 +167,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Armchair Apocrypha made year-end lists at Cokemachineglow, Consequence of Sound and Drowned in Sound",
+   "ital": [
+    "Armchair Apocrypha made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -164,7 +189,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -181,7 +209,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-03",
@@ -198,7 +229,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-10",
@@ -215,7 +249,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -232,7 +269,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-10",
@@ -249,7 +289,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Useless Creatures on Wegawam Music Co.",
+   "ital": [
+    "Released Useless Creatures"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -266,7 +311,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Break It Yourself made year-end lists at American Songwriter, Paste and Pitchfork Readers",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-10",
@@ -283,7 +331,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hands of Glory on Mom+Pop",
+   "ital": [
+    "Released Hands of Glory"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -322,7 +375,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Violin, whistle and loops",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-06",
@@ -341,7 +397,12 @@
    "glyph": "record",
    "bold": [
     "Released Things Are Really Great Here"
-   ]
+   ],
+   "line": "Released Things Are Really Great Here, Sort Of.. on Wegawam Music Co.",
+   "ital": [
+    "Released Things Are Really Great Here"
+   ],
+   "show": false
   },
   {
    "date": "2015-02",
@@ -358,7 +419,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Echolocations: Canyon on Wegawam Music Co.",
+   "ital": [
+    "Released Echolocations: Canyon"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -375,7 +441,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -392,7 +461,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Are You Serious made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -409,7 +481,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -426,7 +501,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -443,7 +521,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Echolocations: River made year-end lists at Time Out New York",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -460,7 +541,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "My Finest Work Yet made year-end lists at The Wild Honey Pie",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -477,7 +561,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-03",
@@ -494,7 +581,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released These 13 on Thirty Tigers",
+   "ital": [
+    "Released These 13"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -512,7 +604,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Inside Problems comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-07",
@@ -529,7 +624,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Outside Problems on Loma Vista",
+   "ital": [
+    "Released Outside Problems"
+   ],
+   "show": false
   },
   {
    "date": "2024-05",
@@ -546,7 +646,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sunday Morning Put-On on Loma Vista",
+   "ital": [
+    "Released Sunday Morning Put-On"
+   ],
+   "show": false
   },
   {
    "date": "2024-07",
@@ -563,7 +668,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -581,7 +689,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "An Emmy with Gavin Brivik for The Pitt",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -598,7 +709,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Mysterious Production of Eggs made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027",
@@ -615,7 +729,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Visual media song, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -627,7 +744,8 @@
    "evidence_venue": "Schubas Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000043"
+   "art_id": "ART-000043",
+   "baseline": true
   },
   {
    "date": "2003-06-27",

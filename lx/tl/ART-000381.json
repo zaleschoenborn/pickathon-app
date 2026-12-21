@@ -2,7 +2,7 @@
  "art_id": "ART-000381",
  "name": "Dummy",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mandatory Enjoyment on Trouble in Mind",
+   "ital": [
+    "Released Mandatory Enjoyment"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -62,7 +67,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Free Energy, on Trouble in Mind",
+   "ital": [
+    "Free Energy"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -101,7 +111,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A 1 a.m. Galaxy Barn set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -119,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Signed with Polyvinyl",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -137,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "do you love the color of the sky? comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -149,7 +168,8 @@
    "evidence_venue": "Zebulon",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000381"
+   "art_id": "ART-000381",
+   "baseline": true
   },
   {
    "date": "2022-04-15",

@@ -2,7 +2,7 @@
  "art_id": "ART-000751",
  "name": "Lonesome Shack",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "First Lonesome Shack cassette was recorded in the shack near New Mexico's Gila Wilderness.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bound to Die",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -104,7 +113,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Cherry Hill on Thursday",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -122,7 +134,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "In Montargis, recorded live in a French hotel room",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -140,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Raut Oak Festival, Germany",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -152,7 +170,8 @@
    "evidence_venue": "The Sunset Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000751"
+   "art_id": "ART-000751",
+   "baseline": true
   }
  ]
 }

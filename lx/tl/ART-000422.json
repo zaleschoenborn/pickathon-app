@@ -2,7 +2,7 @@
  "art_id": "ART-000422",
  "name": "Family Company",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -64,7 +64,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Four sets, midnight at the Paddock",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -76,7 +79,8 @@
    "evidence_venue": "Tipitina's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000422"
+   "art_id": "ART-000422",
+   "baseline": true
   }
  ]
 }

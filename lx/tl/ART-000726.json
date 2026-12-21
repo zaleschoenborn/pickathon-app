@@ -2,7 +2,7 @@
  "art_id": "ART-000726",
  "name": "Lido Pimienta",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Born in Barranquilla"
-   ]
+   ],
+   "line": "Born in Barranquilla, Colombia, based in Toronto since 2005.",
+   "ital": [
+    "Born in Barranquilla"
+   ],
+   "show": true
   },
   {
    "date": "2016-10",
@@ -63,7 +68,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released La Papessa on Anti-",
+   "ital": [
+    "Released La Papessa"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -81,7 +91,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "La Papessa wins the Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -126,7 +139,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Two years after the Polaris",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -143,7 +159,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -160,7 +179,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Miss Colombia earned Grammy and Latin Grammy nominations and a 2020 Polaris nomination",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -177,7 +199,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Miss Colombia made year-end lists at BrooklynVegan, Crack Magazine and Exclaim!",
+   "ital": [
+    "Miss Colombia made year-end lists at BrooklynVegan"
+   ],
+   "show": false
   },
   {
    "date": "2020-04",
@@ -197,7 +224,12 @@
    "glyph": "record",
    "bold": [
     "Miss Colombia"
-   ]
+   ],
+   "line": "Miss Colombia, on Anti-",
+   "ital": [
+    "Miss Colombia"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -214,7 +246,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "She performed at the 2021 Grammys (Rolling Stone)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -232,7 +267,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy and Latin Grammy nominations for Miss Colombia",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -249,7 +287,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -266,7 +307,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released La Belleza on Anti-",
+   "ital": [
+    "Released La Belleza"
+   ],
+   "show": false
   },
   {
    "date": "2026-07",
@@ -283,7 +329,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Caribenya on Anti-",
+   "ital": [
+    "Released Caribenya"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -295,7 +346,8 @@
    "evidence_venue": "The Garrison",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000726"
+   "art_id": "ART-000726",
+   "baseline": true
   },
   {
    "date": "2014-05-03",

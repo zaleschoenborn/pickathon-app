@@ -2,7 +2,7 @@
  "art_id": "ART-000737",
  "name": "Little Freddie King",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "New Orleans blues guitarist born Fread Eugene Martin"
+   ],
+   "show": false
   },
   {
    "date": "1969",
@@ -54,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The first electric blues album in New Orleans",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -99,7 +107,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Gutbucket blues on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -117,7 +128,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Jaw Jackin' Blues, on Made Wright",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -135,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Blues Medicine comes out on Made Wright",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -147,7 +164,8 @@
    "evidence_venue": "The Parish",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000737"
+   "art_id": "ART-000737",
+   "baseline": true
   }
  ]
 }

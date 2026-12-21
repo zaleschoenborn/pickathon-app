@@ -2,7 +2,7 @@
  "art_id": "ART-000303",
  "name": "Dehlia Low",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Formed out of the Asheville jam scene",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -78,7 +81,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Harmonies, and no banjo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -98,7 +104,12 @@
    "glyph": "record",
    "bold": [
     "Tellico"
-   ]
+   ],
+   "line": "Tellico, in WNCW's top 20",
+   "ital": [
+    "Tellico"
+   ],
+   "show": true
   },
   {
    "date": "2011-08",
@@ -116,7 +127,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Ravens & Crows, on Rebel Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -133,7 +147,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Announced a hiatus from the road in 2012.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -151,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The band steps back from the road",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -163,7 +183,8 @@
    "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000303"
+   "art_id": "ART-000303",
+   "baseline": true
   },
   {
    "date": "2010-11-13",

@@ -2,7 +2,7 @@
  "art_id": "ART-000605",
  "name": "Joan Shelley",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -46,7 +46,10 @@
    "glyph": "flag",
    "bold": [
     "absolute arrival."
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -91,7 +94,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A treasured farm visitor",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -108,7 +114,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -127,7 +136,12 @@
    "glyph": "record",
    "bold": [
     "Louisville"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Louisville"
+   ],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -147,7 +161,12 @@
    "glyph": "record",
    "bold": [
     "Over and Even"
-   ]
+   ],
+   "line": "Over and Even, on No Quarter",
+   "ital": [
+    "Over and Even"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -164,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Joan Shelley made year-end lists at NPR Music and Q Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-04",
@@ -182,7 +204,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Joan Shelley, cut at Wilco's Loft",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -199,7 +224,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -216,7 +244,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -233,7 +264,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mood Ring made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -251,7 +285,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Real Warmth, recorded in Toronto, comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -268,7 +305,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Real Warmth made year-end lists at Uncut",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -280,7 +320,8 @@
    "evidence_venue": "Zanzabar",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000605"
+   "art_id": "ART-000605",
+   "baseline": true
   },
   {
    "date": "2015-03-12",

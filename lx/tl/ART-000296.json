@@ -2,7 +2,7 @@
  "art_id": "ART-000296",
  "name": "Dawn Landes",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Fireproof",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-09",
@@ -61,7 +64,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sweet Heart Rodeo on Cooking Vinyl",
+   "ital": [
+    "Released Sweet Heart Rodeo"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -100,7 +108,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-02",
@@ -117,7 +128,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Bluebird on Western Vinyl",
+   "ital": [
+    "Released Bluebird"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -134,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Meet Me at the River made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -151,7 +170,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -168,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Liberated Woman's Songbook made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -180,7 +205,8 @@
    "evidence_venue": "Knitting Factory",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000296"
+   "art_id": "ART-000296",
+   "baseline": true
   },
   {
    "date": "2005-07-16",

@@ -2,7 +2,7 @@
  "art_id": "ART-000173",
  "name": "Casey Neill Trio",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2000
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Skree"
-   ]
+   ],
+   "line": "Skree, produced by Johnny Cunningham",
+   "ital": [
+    "Skree"
+   ],
+   "show": true
   },
   {
    "date": "2000",
@@ -66,7 +71,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The trio&#x27;s year on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001-05",
@@ -85,7 +93,12 @@
    "glyph": "record",
    "bold": [
     "Portland West came out May 8"
-   ]
+   ],
+   "line": "Portland West came out May 8, 2001, credited to the Casey Neill Band.",
+   "ital": [
+    "Portland West came out May 8"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -103,7 +116,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Brooklyn Bridge, career-defining",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -120,7 +136,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Little Sue album Gold 2019",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -138,7 +157,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Subterrene comes out, with the Norway Rats",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -156,7 +178,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "time zero land, a solo record",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -168,7 +193,8 @@
    "evidence_venue": "Great American Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000173"
+   "art_id": "ART-000173",
+   "baseline": true
   },
   {
    "date": "1998-07-16",

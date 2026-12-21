@@ -2,7 +2,7 @@
  "art_id": "ART-001071",
  "name": "Sheer Mag",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "II made year-end lists at Exclaim!",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -78,7 +84,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Coachella 2016 lineup",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -95,7 +104,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "III made year-end lists at Exclaim! and Time Out New York",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-05",
@@ -112,7 +124,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -129,7 +144,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Need to Feel Your Love made year-end lists at BLARE, Baeble Music and Exclaim!",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-07",
@@ -149,7 +167,12 @@
    "glyph": "record",
    "bold": [
     "Need to Feel Your Love"
-   ]
+   ],
+   "line": "Need to Feel Your Love, five stars thrice",
+   "ital": [
+    "Need to Feel Your Love"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -182,7 +205,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Waking the hammock crowd",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -199,7 +225,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "A Distant Call made year-end lists at Noisey and Rolling Stone",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-06",
@@ -217,7 +246,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A Distant Call, their second album, comes out",
+   "ital": [
+    "A Distant Call"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -234,7 +268,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -252,7 +289,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Playing Favorites on Third Man",
+   "ital": [
+    "Playing Favorites"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -264,7 +306,8 @@
    "evidence_venue": "UFO Factory",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001071"
+   "art_id": "ART-001071",
+   "baseline": true
   },
   {
    "date": "2016-03-26",

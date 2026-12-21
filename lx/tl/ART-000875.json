@@ -2,7 +2,7 @@
  "art_id": "ART-000875",
  "name": "Nathan Bowles",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2026
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -78,7 +81,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-02",
@@ -95,7 +101,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Nansemond (Paradise of Bachelors"
+   ],
+   "show": false
   },
   {
    "date": "2016-09",
@@ -114,7 +125,12 @@
    "glyph": "record",
    "bold": [
     "Whole & Cloven (Sep 2"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Whole & Cloven (Sep 2"
+   ],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -131,7 +147,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Plainly Mistaken",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-04",
@@ -148,7 +167,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Keys on Drag City",
+   "ital": [
+    "Released Keys"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -175,7 +199,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back eleven years on",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -187,7 +214,8 @@
    "evidence_venue": "Fletcher Opera Theater, Duke Energy Center",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000875"
+   "art_id": "ART-000875",
+   "baseline": true
   },
   {
    "date": "2015-07-26",

@@ -2,7 +2,7 @@
  "art_id": "ART-000273",
  "name": "Daisy May & Seth Bernard",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -61,7 +64,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Being This Being on Earthwork Music",
+   "ital": [
+    "Released Being This Being"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -79,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their first joint album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -118,7 +129,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-02",
@@ -136,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "An album inspired by Ethiopia",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-06",
@@ -153,7 +170,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "May's seventh solo album Where We Are came out on Earthwork.",
+   "ital": [
+    "May's seventh solo album Where We Are came"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -171,7 +193,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "May Erlewine releases another new album",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -183,7 +208,8 @@
    "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000273"
+   "art_id": "ART-000273",
+   "baseline": true
   },
   {
    "date": "2010-05-20",

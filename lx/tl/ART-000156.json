@@ -2,7 +2,7 @@
  "art_id": "ART-000156",
  "name": "Cahalen Morrison & Eli West",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011,
   2013,
@@ -74,7 +74,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -107,7 +110,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -134,7 +140,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Swing My Hammer year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -152,7 +161,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "I'll Swing My Hammer comes out, self-released",
+   "ital": [
+    "I'll Swing My Hammer comes out"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -169,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -181,7 +198,8 @@
    "evidence_venue": "Tractor Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000156"
+   "art_id": "ART-000156",
+   "baseline": true
   },
   {
    "date": "2011-11-04",

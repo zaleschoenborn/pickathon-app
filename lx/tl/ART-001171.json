@@ -2,7 +2,7 @@
  "art_id": "ART-001171",
  "name": "The Crow Quill Night Owls",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -37,7 +37,12 @@
    "glyph": "record",
    "bold": [
     "Formed in Port Townsend"
-   ]
+   ],
+   "line": "Formed in Port Townsend, Washington",
+   "ital": [
+    "Formed in Port Townsend"
+   ],
+   "show": true
   },
   {
    "date": "2013-06",
@@ -55,7 +60,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "A new record noted on KEXP's Roadhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-05",
@@ -72,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -84,7 +95,8 @@
    "evidence_venue": "Sam Bond's Garage",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001171"
+   "art_id": "ART-001171",
+   "baseline": true
   }
  ]
 }

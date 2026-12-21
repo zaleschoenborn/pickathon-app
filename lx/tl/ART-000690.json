@@ -2,7 +2,7 @@
  "art_id": "ART-000690",
  "name": "Kyle Glenn",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Starts writing and playing his own songs in Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -55,7 +58,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "As You Write This the Whistle Blows, an EP",
+   "ital": [
+    "As You Write This the Whistle Blows"
+   ],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -73,7 +81,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Everywhere Is Close to Somewhere Else, his first LP",
+   "ital": [
+    "Everywhere Is Close to Somewhere Else"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -100,7 +113,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A Thursday at the Farmhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -118,7 +134,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Mississippi Studios",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -130,7 +149,8 @@
    "evidence_venue": "The Showdown",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000690"
+   "art_id": "ART-000690",
+   "baseline": true
   }
  ]
 }

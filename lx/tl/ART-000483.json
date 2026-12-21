@@ -2,7 +2,7 @@
  "art_id": "ART-000483",
  "name": "Goth Babe",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Solo project of Griff Washburn"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Solo project of Griff Washburn"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Sometimes passes nine million streams by 2019",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -99,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Mt. Hood EP",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -132,7 +146,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Beach balls at Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -149,7 +166,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -167,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlines Red Rocks Amphitheatre",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -185,7 +208,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Lola, his first album, comes out on Mom + Pop",
+   "ital": [
+    "Lola"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -203,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Back at Red Rocks on the Lola Tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -220,7 +251,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First album"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -232,7 +268,8 @@
    "evidence_venue": "The End",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000483"
+   "art_id": "ART-000483",
+   "baseline": true
   },
   {
    "date": "2019-08-18",

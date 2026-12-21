@@ -2,7 +2,7 @@
  "art_id": "ART-000487",
  "name": "Greensky Bluegrass",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Five friends start the band in Kalamazoo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Formed in Kalamazoo"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Formed in Kalamazoo"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -98,7 +109,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released If Sorrows Swim",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-09",
@@ -117,7 +131,12 @@
    "glyph": "record",
    "bold": [
     "Released Shouted"
-   ]
+   ],
+   "line": "Released Shouted, Written Down & Quoted",
+   "ital": [
+    "Released Shouted"
+   ],
+   "show": false
   },
   {
    "date": "2019-01",
@@ -134,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released All for Money",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -173,7 +195,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Two sets back to back on the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -191,7 +216,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headline Red Rocks with Margo Price",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -212,7 +240,12 @@
    "bold": [
     "XXV",
     "No. 1"
-   ]
+   ],
+   "line": "XXV, No. 1 on the bluegrass chart",
+   "ital": [
+    "XXV"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -224,7 +257,8 @@
    "evidence_venue": "Purple Fiddle",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000487"
+   "art_id": "ART-000487",
+   "baseline": true
   },
   {
    "date": "2006-09-21",

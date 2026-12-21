@@ -2,7 +2,7 @@
  "art_id": "ART-000041",
  "name": "Anaïs Mitchell",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hymns for the Exiled on Righteous Babe",
+   "ital": [
+    "Released Hymns for the Exiled"
+   ],
+   "show": false
   },
   {
    "date": "2007-02",
@@ -61,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Brightness on Righteous Babe",
+   "ital": [
+    "Released The Brightness"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -100,7 +110,12 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Hadestown, newly released",
+   "ital": [
+    "Hadestown"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -118,7 +133,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Hadestown, a folk opera on record",
+   "ital": [
+    "Hadestown"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -135,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Grammy Award, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -152,7 +175,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -169,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Recording Package, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -186,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -203,7 +235,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Young Man in America made year-end lists at Uncut and musicOMH",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-02",
@@ -220,7 +255,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Child Ballads on Wilderland Records",
+   "ital": [
+    "Released Child Ballads"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -237,7 +277,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Won BBC Radio 2 Folk Award, BBC Folk Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -254,7 +297,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -272,7 +318,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Tony for Best Musical",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -289,7 +338,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -307,7 +359,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "The cast album wins a Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-08",
@@ -324,7 +379,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -341,7 +399,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Anaïs Mitchell made year-end lists at MOJO and musicOMH",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -358,7 +419,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-07",
@@ -376,7 +440,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A film of the stage show reaches theaters",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -388,7 +455,8 @@
    "evidence_venue": "Evening Muse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000041"
+   "art_id": "ART-000041",
+   "baseline": true
   },
   {
    "date": "2005-10-19",

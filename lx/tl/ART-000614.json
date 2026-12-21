@@ -2,7 +2,7 @@
  "art_id": "ART-000614",
  "name": "John Haywood",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opens the Parlor Room in Whitesburg, Kentucky",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Banjo on Tyler Childers' Long Violent History",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -108,7 +114,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Edge at one in the morning",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -126,7 +135,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Teaching at the Cowan Creek Music Gathering",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -138,7 +150,8 @@
    "evidence_venue": "Cafe Wha?",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000614"
+   "art_id": "ART-000614",
+   "baseline": true
   }
  ]
 }

@@ -2,7 +2,7 @@
  "art_id": "ART-000439",
  "name": "Florry",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024,
   2026
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Brown Bunny on Sister Polygon",
+   "ital": [
+    "Released Brown Bunny"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bedroom singles while a student at Temple",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-08",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Big Fall on 12XU",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-08",
@@ -100,7 +111,12 @@
    "glyph": "record",
    "bold": [
     "The Holey Bible"
-   ]
+   ],
+   "line": "The Holey Bible, on Dear Life",
+   "ital": [
+    "The Holey Bible"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -139,7 +155,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -156,7 +175,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sounds Like... made year-end lists at BrooklynVegan, Paste and Slant Magazine",
+   "ital": [
+    "Sounds Like... made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -177,7 +201,12 @@
    "bold": [
     "Sounds Like...",
     "No. 3"
-   ]
+   ],
+   "line": "Sounds Like..., Steven Hyden's No. 3",
+   "ital": [
+    "Sounds Like..."
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -216,7 +245,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with Sounds Like...",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -235,7 +267,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Booked a December tour run, starting in Lancaster, Pennsylvania on December 15.",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -247,7 +282,8 @@
    "evidence_venue": "Kung Fu Necktie",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000439"
+   "art_id": "ART-000439",
+   "baseline": true
   },
   {
    "date": "2022-12-29",

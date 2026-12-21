@@ -2,7 +2,7 @@
  "art_id": "ART-001201",
  "name": "The Men",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The band forms in Brooklyn as punks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -52,7 +55,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Leave Home made year-end lists at Cokemachineglow, Consequence of Sound and SPIN",
+   "ital": [
+    "Leave Home made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -69,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Open Your Heart made year-end lists at A.V. Club, Beats Per Minute and Cokemachineglow",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-03",
@@ -89,7 +100,12 @@
    "glyph": "record",
    "bold": [
     "Open Your Heart"
-   ]
+   ],
+   "line": "Open Your Heart, Best New Music",
+   "ital": [
+    "Open Your Heart"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -106,7 +122,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "New Moon made year-end lists at Consequence of Sound, Rough Trade and The Fly",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -123,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Tomorrow's Hits made year-end lists at Consequence of Sound and Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-11",
@@ -140,7 +162,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "After Tomorrow's Hits (March 2014)"
+   ],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -157,7 +184,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-02",
@@ -174,7 +204,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mercy on Sacred Bones",
+   "ital": [
+    "Released Mercy"
+   ],
+   "show": false
   },
   {
    "date": "2023-02",
@@ -194,7 +229,12 @@
    "glyph": "record",
    "bold": [
     "New York City"
-   ]
+   ],
+   "line": "New York City, on Fuzz Club",
+   "ital": [
+    "New York City"
+   ],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -214,7 +254,12 @@
    "glyph": "record",
    "bold": [
     "Buyer Beware comes"
-   ]
+   ],
+   "line": "Buyer Beware comes out on Fuzz Club",
+   "ital": [
+    "Buyer Beware comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -226,7 +271,8 @@
    "evidence_venue": "Neurolux",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001201"
+   "art_id": "ART-001201",
+   "baseline": true
   },
   {
    "date": "2008-03-07",

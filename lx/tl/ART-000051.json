@@ -2,7 +2,7 @@
  "art_id": "ART-000051",
  "name": "Anna Butterss",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Activities on Colorfield",
+   "ital": [
+    "Released Activities"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -53,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-10",
@@ -73,7 +81,12 @@
    "glyph": "record",
    "bold": [
     "Mighty Vertebrate"
-   ]
+   ],
+   "line": "Mighty Vertebrate, on International Anthem",
+   "ital": [
+    "Mighty Vertebrate"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -106,7 +119,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their own songs at last",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -124,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring in Flea's band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -142,7 +161,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A new EP with the group SML",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -159,7 +181,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Beginningless on Northern Spy",
+   "ital": [
+    "Released Beginningless"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -171,7 +198,8 @@
    "evidence_venue": "2220 Arts + Archives",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000051"
+   "art_id": "ART-000051",
+   "baseline": true
   }
  ]
 }

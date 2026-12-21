@@ -2,7 +2,7 @@
  "art_id": "ART-000789",
  "name": "Marisa Anderson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-06",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Into the Light",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -118,7 +127,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Cloud Corner just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-06",
@@ -138,7 +150,12 @@
    "glyph": "record",
    "bold": [
     "Cloud Corner"
-   ]
+   ],
+   "line": "Cloud Corner, her first for Thrill Jockey",
+   "ital": [
+    "Cloud Corner"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -155,7 +172,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-08",
@@ -175,7 +195,12 @@
    "glyph": "record",
    "bold": [
     "Lost Futures"
-   ]
+   ],
+   "line": "Lost Futures, made with William Tyler",
+   "ital": [
+    "Lost Futures"
+   ],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -195,7 +220,12 @@
    "glyph": "record",
    "bold": [
     "Still"
-   ]
+   ],
+   "line": "Still, Here, on Thrill Jockey",
+   "ital": [
+    "Still"
+   ],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -212,7 +242,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Anthology of UnAmerican Folk Music on Thrill Jockey",
+   "ital": [
+    "Released The Anthology of UnAmerican Folk Music"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -224,7 +259,8 @@
    "evidence_venue": "Sam Bond's Garage",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000789"
+   "art_id": "ART-000789",
+   "baseline": true
   },
   {
    "date": "2014-12-07",

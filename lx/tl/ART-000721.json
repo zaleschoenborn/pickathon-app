@@ -2,7 +2,7 @@
  "art_id": "ART-000721",
  "name": "Leroy From The North",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-06",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Toughen Up",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -81,7 +87,10 @@
    "glyph": "award",
    "bold": [
     "Debut album Toughen Up (June 23"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -120,7 +129,12 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A darker, spacier record on the way",
+   "ital": [
+    "A darker"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -138,7 +152,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headline the Troubadour and the Bijou",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -157,7 +174,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -169,7 +189,8 @@
    "evidence_venue": "Pappy And Harriet's Pioneertown Palace",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000721"
+   "art_id": "ART-000721",
+   "baseline": true
   },
   {
    "date": "2022-10-06",

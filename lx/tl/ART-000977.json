@@ -2,7 +2,7 @@
  "art_id": "ART-000977",
  "name": "Quilt",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Boston trio of visual-arts students (Anna Fox Rochinski"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Boston trio of visual-arts students (Anna Fox Rochinski"
+   ],
+   "show": false
   },
   {
    "date": "2011-11",
@@ -55,7 +60,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Quilt on Mexican Summer",
+   "ital": [
+    "Released Quilt"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -94,7 +104,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Held in Splendor summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -111,7 +124,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-01",
@@ -131,7 +147,12 @@
    "glyph": "record",
    "bold": [
     "Held in Splendor"
-   ]
+   ],
+   "line": "Held in Splendor, on Mexican Summer",
+   "ital": [
+    "Held in Splendor"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -149,7 +170,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Plaza, on Mexican Summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -166,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Plaza made year-end lists at Earbuddy and Under the Radar",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -178,7 +205,8 @@
    "evidence_venue": "Ace of Cups",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000977"
+   "art_id": "ART-000977",
+   "baseline": true
   },
   {
    "date": "2014-02-20",

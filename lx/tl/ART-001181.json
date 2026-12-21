@@ -2,7 +2,7 @@
  "art_id": "ART-001181",
  "name": "The Earnest Lovers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Krebs joins the Oregon Music Hall of Fame",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -64,7 +67,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first gig, a surprise",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -83,7 +89,12 @@
    "glyph": "record",
    "bold": [
     "Honky-tonk duo of Pete Krebs (Hazel"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Honky-tonk duo of Pete Krebs (Hazel"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -101,7 +112,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Saturdays at Podnah's Pit",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

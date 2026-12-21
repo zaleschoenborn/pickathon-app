@@ -2,7 +2,7 @@
  "art_id": "ART-000189",
  "name": "Charles Bradley & His Extraordinaires",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Homeless by 14"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -63,7 +68,12 @@
    "glyph": "record",
    "bold": [
     "Soul singer nicknamed the Screaming Eagle of Soul"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Soul singer nicknamed the Screaming Eagle of Soul"
+   ],
+   "show": false
   },
   {
    "date": "2011-01",
@@ -80,7 +90,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released No Time for Dreaming on Daptone",
+   "ital": [
+    "Released No Time for Dreaming"
+   ],
+   "show": false
   },
   {
    "date": "2013-04",
@@ -97,7 +112,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Victim of Love on Daptone",
+   "ital": [
+    "Released Victim of Love"
+   ],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -116,7 +136,12 @@
    "glyph": "record",
    "bold": [
     "Changes (Apr 1"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Changes (Apr 1"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -149,7 +174,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -166,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-11",
@@ -183,7 +214,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Black Velvet"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -195,7 +231,8 @@
    "evidence_venue": "Grand Opera House",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000189"
+   "art_id": "ART-000189",
+   "baseline": true
   },
   {
    "date": "2011-11-06",

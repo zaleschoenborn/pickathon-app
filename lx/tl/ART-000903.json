@@ -2,7 +2,7 @@
  "art_id": "ART-000903",
  "name": "Open Mike Eagle",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Unapologetic Art Rap on Mush",
+   "ital": [
+    "Released Unapologetic Art Rap"
+   ],
+   "show": false
   },
   {
    "date": "2012-06",
@@ -53,7 +58,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released 4NML HSPTL on Auto Reverse",
+   "ital": [
+    "Released 4NML HSPTL"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -70,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -87,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at Passion of the Weiss, PopMatters and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -132,7 +148,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Months after Hella Personal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-03",
@@ -152,7 +171,12 @@
    "glyph": "record",
    "bold": [
     "Hella Personal Film Festival"
-   ]
+   ],
+   "line": "Hella Personal Film Festival, with Paul White",
+   "ital": [
+    "Hella Personal Film Festival"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -170,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Brick Body Kids Still Daydream",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -187,7 +214,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Brick Body Kids Still Daydream followed in Sept 2017.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -204,7 +234,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -221,7 +254,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "What Happens When I Try To Relax made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -238,7 +274,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Anime, Trauma and Divorce made year-end lists at Albumism, Beats Per Minute and Clash",
+   "ital": [
+    "Anime"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -255,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -272,7 +316,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -290,7 +337,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Neighborhood Gods Unlimited wins year-end acclaim",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -302,7 +352,8 @@
    "evidence_venue": "Triple Rock Social Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000903"
+   "art_id": "ART-000903",
+   "baseline": true
   },
   {
    "date": "2013-06-07",

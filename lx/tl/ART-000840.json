@@ -2,7 +2,7 @@
  "art_id": "ART-000840",
  "name": "Mitchum Yacoub",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -39,7 +39,10 @@
    "glyph": "flag",
    "bold": [
     "Cumbia Divina,"
-   ]
+   ],
+   "line": "\"Cumbia Divina,\" a Flea Market Funk favorite",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -57,7 +60,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Living High in the Brass Empire",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -102,7 +108,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Galaxy Barn, the Slab, the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -120,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "High Sierra Music Festival in Quincy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -138,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Way In, on Colemine",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -150,7 +165,8 @@
    "evidence_venue": "Quartyard",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000840"
+   "art_id": "ART-000840",
+   "baseline": true
   },
   {
    "date": "2024-08-14",

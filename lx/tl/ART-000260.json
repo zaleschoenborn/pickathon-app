@@ -2,7 +2,7 @@
  "art_id": "ART-000260",
  "name": "Courtney Barnett",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014,
   2024
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Double EP: A Sea of Split Peas",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -80,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Double EP: The Sea of Split Peas made year-end lists at NME",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -113,7 +122,12 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Two sets, no full album yet",
+   "ital": [
+    "Two sets"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -130,7 +144,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -147,7 +164,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-04",
@@ -164,7 +184,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -182,7 +205,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sometimes I Sit and Think, four ARIA Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -199,7 +225,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Sometimes I Sit and Think"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -216,7 +247,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-06",
@@ -233,7 +267,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-12",
@@ -250,7 +287,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Four ARIA wins and the Dec 7 2015 Grammy Best New Artist nomination",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-02",
@@ -267,7 +307,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-02",
@@ -284,7 +327,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -301,7 +347,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -318,7 +367,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -335,7 +387,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Things Take Time"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -362,7 +419,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Closing the Paddock on Sunday night",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -379,7 +439,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Creature of Habit made year-end lists at Rough Trade and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -397,7 +460,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Creature of Habit, with Waxahatchee on one song",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -415,7 +481,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Sydney Opera House",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -427,7 +496,8 @@
    "evidence_venue": "Holy Trinity Church",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000260"
+   "art_id": "ART-000260",
+   "baseline": true
   },
   {
    "date": "2013-03-21",

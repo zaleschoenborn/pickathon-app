@@ -2,7 +2,7 @@
  "art_id": "ART-000701",
  "name": "Lambchop",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released I Hope You're Sitting Down on Merge",
+   "ital": [
+    "Released I Hope You're Sitting Down"
+   ],
+   "show": false
   },
   {
    "date": "1996-01",
@@ -61,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released How I Quit Smoking on Merge",
+   "ital": [
+    "Released How I Quit Smoking"
+   ],
+   "show": false
   },
   {
    "date": "1997-09",
@@ -78,7 +88,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Thriller on Merge",
+   "ital": [
+    "Released Thriller"
+   ],
+   "show": false
   },
   {
    "date": "1998-09",
@@ -95,7 +110,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released What Another Man Spills on Merge",
+   "ital": [
+    "Released What Another Man Spills"
+   ],
+   "show": false
   },
   {
    "date": "1999",
@@ -112,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000-02",
@@ -129,7 +152,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Nixon on Merge",
+   "ital": [
+    "Released Nixon"
+   ],
+   "show": false
   },
   {
    "date": "2002-02",
@@ -148,7 +176,12 @@
    "glyph": "record",
    "bold": [
     "Released Is A Woman on Merge"
-   ]
+   ],
+   "line": "Released Is A Woman on Merge, City Slang, Spunk",
+   "ital": [
+    "Released Is A Woman"
+   ],
+   "show": false
   },
   {
    "date": "2004-02",
@@ -165,7 +198,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Aw C'Mon on Merge",
+   "ital": [
+    "Released Aw C'Mon"
+   ],
+   "show": false
   },
   {
    "date": "2006-08",
@@ -182,7 +220,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Damaged on Merge",
+   "ital": [
+    "Released Damaged"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -199,7 +242,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-10",
@@ -216,7 +262,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released OH (Ohio) on Merge",
+   "ital": [
+    "Released OH (Ohio)"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -234,7 +285,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Mr. M, on Pitchfork's list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -251,7 +305,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mr. M made year-end lists at Beats Per Minute, Cokemachineglow and Consequence of Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-05",
@@ -268,7 +325,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -285,7 +345,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "FLOTUS made year-end lists at American Songwriter, BrooklynVegan and Consequence of Sound",
+   "ital": [
+    "FLOTUS made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -302,7 +367,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -320,7 +388,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "FLOTUS grows out of his HeCTA side project",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -353,7 +424,12 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their fourteenth album, new that year",
+   "ital": [
+    "Their fourteenth album"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -370,7 +446,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-11",
@@ -387,7 +466,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Trip on Merge",
+   "ital": [
+    "Released Trip"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -404,7 +488,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Showtunes made year-end lists at God Is In The TV and The FADER",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -421,7 +508,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "NPR called 2022's The Bible Wagner's best album in a decade.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -438,7 +528,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Bible made year-end lists at Les Inrocks, MAGNET and MOJO",
+   "ital": [
+    "The Bible made year-end lists at Les Inrocks"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -455,7 +550,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Punching the Clown made year-end lists at Rough Trade",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -467,7 +565,8 @@
    "evidence_venue": "Cat's Cradle",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000701"
+   "art_id": "ART-000701",
+   "baseline": true
   },
   {
    "date": "1996-04-10",

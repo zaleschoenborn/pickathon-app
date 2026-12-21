@@ -2,7 +2,7 @@
  "art_id": "ART-001156",
  "name": "The Barr Brothers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The brothers found the band in Montreal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -69,7 +75,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Barr Brothers on Secret City",
+   "ital": [
+    "Released The Barr Brothers"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -86,7 +97,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-06",
@@ -106,7 +120,12 @@
    "glyph": "record",
    "bold": [
     "Their debut"
-   ]
+   ],
+   "line": "Their debut, on the Polaris long list",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -123,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Montreal Jazz Festival main-stage headline 2013 and Grand Évènement headline 2015",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -141,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sleeping Operator comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -158,7 +183,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Queens of the Breakers made year-end lists at Exclaim! and Gigwise",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -175,7 +203,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Let it Hiss on Secret City",
+   "ital": [
+    "Released Let it Hiss"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -192,7 +225,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -204,7 +240,8 @@
    "evidence_venue": "La Tulipe",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001156"
+   "art_id": "ART-001156",
+   "baseline": true
   },
   {
    "date": "2010-09-08",

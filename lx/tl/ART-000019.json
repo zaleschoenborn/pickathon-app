@@ -2,7 +2,7 @@
  "art_id": "ART-000019",
  "name": "Adia Victoria",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -77,7 +80,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Arrived with her debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -94,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -111,7 +120,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "First album, Beyond the Bloodhounds, released May 13, 2016 on Canvasback Music.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2016-05",
@@ -131,7 +145,12 @@
    "glyph": "record",
    "bold": [
     "Beyond the Bloodhounds"
-   ]
+   ],
+   "line": "Beyond the Bloodhounds, her debut",
+   "ital": [
+    "Beyond the Bloodhounds"
+   ],
+   "show": true
   },
   {
    "date": "2016-06",
@@ -148,7 +167,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -166,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Silences, on Atlantic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -183,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Silences made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -200,7 +228,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -218,7 +249,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "A Southern Gothic, made with T Bone Burnett",
+   "ital": [
+    "A Southern Gothic"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -235,7 +271,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -253,7 +292,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Playing the Ryman Auditorium in Nashville",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -265,7 +307,8 @@
    "evidence_venue": "The End",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000019"
+   "art_id": "ART-000019",
+   "baseline": true
   },
   {
    "date": "2016-05-31",

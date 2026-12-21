@@ -2,7 +2,7 @@
  "art_id": "ART-000272",
  "name": "D.K. Harrell",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Born D'Kieran Harrell in Ruston"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born D'Kieran Harrell in Ruston"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Right Man wins best emerging artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -83,7 +91,10 @@
    "glyph": "radio",
    "bold": [
     "His debut"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-03",
@@ -101,7 +112,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Alligator Records signs him to a deal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -119,7 +133,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Talkin' Heavy, on Alligator",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -158,7 +175,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Carrying the blues forward",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -175,7 +195,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released B.B. King's Blues Summit 100 on Keeping the Blues Alive",
+   "ital": [
+    "Released B.B. King's Blues Summit 100"
+   ],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -193,7 +218,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Blues Music Award, Album of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -212,7 +240,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -224,7 +255,8 @@
    "evidence_venue": "Jammin Java",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000272"
+   "art_id": "ART-000272",
+   "baseline": true
   },
   {
    "date": "2025-08-31",

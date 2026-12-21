@@ -2,7 +2,7 @@
  "art_id": "ART-001178",
  "name": "The Donkeys",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-09",
@@ -51,7 +54,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Living On The Other Side on Dead Oceans",
+   "ital": [
+    "Released Living On The Other Side"
+   ],
+   "show": false
   },
   {
    "date": "2011-04",
@@ -68,7 +76,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Born with Stripes on Dead Oceans",
+   "ital": [
+    "Released Born with Stripes"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -86,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Best Rock Band at the San Diego Music Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-06",
@@ -106,7 +122,12 @@
    "glyph": "record",
    "bold": [
     "Ride the Black Wave"
-   ]
+   ],
+   "line": "Ride the Black Wave, on Easy Sound",
+   "ital": [
+    "Ride the Black Wave"
+   ],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -124,7 +145,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "La danza dei Serpenti",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -136,7 +160,8 @@
    "evidence_venue": "The Echo",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001178"
+   "art_id": "ART-001178",
+   "baseline": true
   },
   {
    "date": "2008-09-16",

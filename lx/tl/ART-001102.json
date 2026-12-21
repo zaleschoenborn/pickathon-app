@@ -2,7 +2,7 @@
  "art_id": "ART-001102",
  "name": "Soul Glo",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Nigga In Me Is Me on SRA",
+   "ital": [
+    "Released The Nigga In Me Is Me"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -61,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -94,7 +102,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Hardcore in the afternoon sun",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -112,7 +123,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Tops BrooklynVegan's and Revolver's year-end lists",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-03",
@@ -130,7 +144,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Diaspora Problems, on Epitaph",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -147,7 +164,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -164,7 +184,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "They played Coachella in 2023 (Wikipedia)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-03",
@@ -181,7 +204,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "An NPR Tiny Desk session followed on Mar 22 2024 (Wikipedia)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-03",
@@ -198,7 +224,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Performed an NPR Tiny Desk concert that sparked a mosh pit at NPR's offices.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -218,7 +247,10 @@
    "glyph": "chart",
    "bold": [
     "No. 71"
-   ]
+   ],
+   "line": "No. 71 of Rolling Stone's greatest punk albums",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -236,7 +268,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "New songs on Epitaph that fall",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -248,7 +283,8 @@
    "evidence_venue": "Mojo's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001102"
+   "art_id": "ART-001102",
+   "baseline": true
   },
   {
    "date": "2015-03-20",

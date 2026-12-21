@@ -2,7 +2,7 @@
  "art_id": "ART-000695",
  "name": "LA LOM",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released their self-titled debut EP and began posting performance videos online in 2021.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -55,7 +58,12 @@
    "glyph": "record",
    "bold": [
     "Formed in Los Angeles"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Formed in Los Angeles"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -73,7 +81,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Beck in Ogden, Utah",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -112,7 +123,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Edge, Cherry Hill, the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -129,7 +143,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-06",
@@ -147,7 +164,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Signed to Verve",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -164,7 +184,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Los Angeles League of Musicians on Verve",
+   "ital": [
+    "Released Los Angeles League of Musicians"
+   ],
+   "show": false
   },
   {
    "date": "2024-08",
@@ -184,7 +209,12 @@
    "glyph": "chart",
    "bold": [
     "No. 5"
-   ]
+   ],
+   "line": "No. 5 on Billboard's Tropical Albums chart",
+   "ital": [
+    "No. 5"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -201,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-06",
@@ -219,7 +252,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlining the Wiltern back home",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -231,7 +267,8 @@
    "evidence_venue": "Lodge Room",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000695"
+   "art_id": "ART-000695",
+   "baseline": true
   },
   {
    "date": "2023-10-01",

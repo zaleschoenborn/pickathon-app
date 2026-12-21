@@ -2,7 +2,7 @@
  "art_id": "ART-001305",
  "name": "Vetiver",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009,
   2011,
@@ -39,7 +39,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Andy Cabic forms Vetiver",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -58,7 +61,12 @@
    "glyph": "record",
    "bold": [
     "Vetiver formed in San Francisco"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Vetiver formed in San Francisco"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -77,7 +85,12 @@
    "glyph": "record",
    "bold": [
     "Andy Cabic's San Francisco project"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Andy Cabic's San Francisco project"
+   ],
+   "show": false
   },
   {
    "date": "2004",
@@ -96,7 +109,12 @@
    "glyph": "record",
    "bold": [
     "Albums before the visit: Vetiver"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Albums before the visit: Vetiver"
+   ],
+   "show": false
   },
   {
    "date": "2006-05",
@@ -113,7 +131,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released To Find Me Gone on FatCat",
+   "ital": [
+    "Released To Find Me Gone"
+   ],
+   "show": false
   },
   {
    "date": "2008-05",
@@ -130,7 +153,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Thing of the Past on FatCat",
+   "ital": [
+    "Released Thing of the Past"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -169,7 +197,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Tight Knit year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -186,7 +217,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Tight Knit made year-end lists at MOJO",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-02",
@@ -205,7 +239,12 @@
    "glyph": "record",
    "bold": [
     "Tight Knit"
-   ]
+   ],
+   "line": "Tight Knit, fourth album and Sub Pop debut, released Feb 17, 2009.",
+   "ital": [
+    "Tight Knit"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -250,7 +289,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Errant Charm year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -267,7 +309,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Errant Charm made year-end lists at Prefix",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -306,7 +351,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Complete Strangers year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -323,7 +371,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Complete Strangers and Up on High (2019).",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-03",
@@ -343,7 +394,12 @@
    "glyph": "record",
    "bold": [
     "Complete Strangers"
-   ]
+   ],
+   "line": "Complete Strangers, their first on Easy Sound",
+   "ital": [
+    "Complete Strangers"
+   ],
+   "show": true
   },
   {
    "date": "2019-11",
@@ -362,7 +418,12 @@
    "glyph": "record",
    "bold": [
     "Released Up On High on Mama Bird"
-   ]
+   ],
+   "line": "Released Up On High on Mama Bird, Loose",
+   "ital": [
+    "Released Up On High"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -374,7 +435,8 @@
    "evidence_venue": "ABClub, Ancienne Belgique",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001305"
+   "art_id": "ART-001305",
+   "baseline": true
   },
   {
    "date": "2005-06-07",

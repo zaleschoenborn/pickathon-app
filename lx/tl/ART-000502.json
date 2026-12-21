@@ -2,7 +2,7 @@
  "art_id": "ART-000502",
  "name": "Hannah Frances",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released White Buffalo",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Keeper of the Shepherd",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Nested In Tangles made year-end lists at No Ripcord, Paste and Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -96,7 +105,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Hannah Frances"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -129,7 +143,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Fingerpicking that leaps and twists",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -147,7 +164,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Daniel Rossen produces two songs on Nested in Tangles",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -164,7 +184,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "New album Nested in Tangles"
+   ],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -182,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A European tour with Circadian Heart",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -199,7 +227,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released new single 'Circadian Heart' following her 2025 album Nested in Tangles.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -218,7 +249,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Has UK tour dates listed through late October.",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -230,7 +264,8 @@
    "evidence_venue": "Gasa Gasa",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000502"
+   "art_id": "ART-000502",
+   "baseline": true
   },
   {
    "date": "2025-09-17",

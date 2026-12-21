@@ -2,7 +2,7 @@
  "art_id": "ART-000804",
  "name": "McTuff",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Joe Doria forms the organ trio",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -55,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "OG McTuff Vol. 1",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -94,7 +100,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Billed with Skerik on saxophone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-10",
@@ -111,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-02",
@@ -129,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A KNKX studio session",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -147,7 +162,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A reunion with Crack Sabbath at Nectar Lounge",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -159,7 +177,8 @@
    "evidence_venue": "Tractor Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000804"
+   "art_id": "ART-000804",
+   "baseline": true
   },
   {
    "date": "2014-11-26",

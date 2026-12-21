@@ -2,7 +2,7 @@
  "art_id": "ART-000065",
  "name": "Automatic",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022,
   2026
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Los Angeles trio formed in 2017: Izzy Glaudini"
-   ]
+   ],
+   "line": "Los Angeles trio formed in 2017: Izzy Glaudini, Lola Dompé and Halle Saxon.",
+   "ital": [
+    "Los Angeles trio formed in 2017: Izzy Glaudini"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -64,7 +69,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Signal made year-end lists at Bandcamp Daily, Gaffa (Sweden) and KCRW",
+   "ital": [
+    "Signal made year-end lists at Bandcamp Daily"
+   ],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -82,7 +92,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Signal, their Stones Throw debut",
+   "ital": [
+    "Signal"
+   ],
+   "show": true
   },
   {
    "date": "2019-09",
@@ -101,7 +116,12 @@
    "glyph": "record",
    "bold": [
     "Debut Signal came"
-   ]
+   ],
+   "line": "Debut Signal came out on Stones Throw.",
+   "ital": [
+    "Debut Signal came"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -152,7 +172,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Excess out that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -169,7 +192,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Excess made year-end lists at KCRW and Les Inrocks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-06",
@@ -188,7 +214,12 @@
    "glyph": "record",
    "bold": [
     "Second album Excess came"
-   ]
+   ],
+   "line": "Second album Excess came out on Stones Throw.",
+   "ital": [
+    "Second album Excess came"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -205,7 +236,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Third album Is It Now? on Stones Throw.",
+   "ital": [
+    "Third album Is It Now?"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -223,7 +259,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Is It Now? and an LCD Soundsystem opening slot",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -240,7 +279,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Is It Now? made year-end lists at KCRW, Nialler9 and Under the Radar",
+   "ital": [
+    "Is It Now? made year-end lists at KCRW"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -279,7 +323,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A midnight Paddock set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -296,7 +343,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -308,7 +358,8 @@
    "evidence_venue": "The Echo",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000065"
+   "art_id": "ART-000065",
+   "baseline": true
   },
   {
    "date": "2020-02-05",

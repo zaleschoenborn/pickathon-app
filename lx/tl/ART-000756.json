@@ -2,7 +2,7 @@
  "art_id": "ART-000756",
  "name": "Los Cojolites",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A workshop in dance and poetry begins in Veracruz",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -55,7 +58,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "El Conejo, their debut",
+   "ital": [
+    "El Conejo"
+   ],
+   "show": true
   },
   {
    "date": "2002",
@@ -73,7 +81,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A track from El Conejo in Frida",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -124,7 +135,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Son jarocho on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-12",
@@ -141,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -158,7 +175,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -176,7 +196,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Grammy nomination for Sembrando Flores",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -193,7 +216,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -210,7 +236,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Latin Rock, Urban or Alternative Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-05",
@@ -229,7 +258,12 @@
    "glyph": "record",
    "bold": [
     "Released Un Canto por México"
-   ]
+   ],
+   "line": "Released Un Canto por México, Vol. 1 on Sony",
+   "ital": [
+    "Released Un Canto por México"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -241,7 +275,8 @@
    "evidence_venue": "Old Town School Of Folk Music",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000756"
+   "art_id": "ART-000756",
+   "baseline": true
   },
   {
    "date": "2019-10-06",

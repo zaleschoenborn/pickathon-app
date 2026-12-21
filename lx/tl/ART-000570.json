@@ -2,7 +2,7 @@
  "art_id": "ART-000570",
  "name": "Jake Xerxes Fussell",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled debut on Paradise of Bachelors",
+   "ital": [
+    "A self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -62,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "What In The Natural World made year-end lists at Rough Trade and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -79,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Out of Sight made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -112,7 +123,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Noon at the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -129,7 +143,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -147,7 +164,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Good and Green Again",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -165,7 +185,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "When I'm Called, on Fat Possum",
+   "ital": [
+    "When I'm Called"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -183,7 +208,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Old Beloved Path comes out on Fat Possum",
+   "ital": [
+    "The Old Beloved Path comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -195,7 +225,8 @@
    "evidence_venue": "Union Pool",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000570"
+   "art_id": "ART-000570",
+   "baseline": true
   },
   {
    "date": "2017-06-04",

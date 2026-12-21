@@ -2,7 +2,7 @@
  "art_id": "ART-001148",
  "name": "Terry Robb",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2001,
   2002
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Popular Songs of Christmas & New Year's",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000-06",
@@ -57,7 +60,12 @@
    "glyph": "record",
    "bold": [
     "Heart Made of Steel"
-   ]
+   ],
+   "line": "Heart Made of Steel, recorded in Portland",
+   "ital": [
+    "Heart Made of Steel"
+   ],
+   "show": true
   },
   {
    "date": "2001",
@@ -84,7 +92,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -104,7 +115,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -122,7 +136,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "When I Play My Blues Guitar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -140,7 +157,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "CrissCross, a duo album with David Vest",
+   "ital": [
+    "CrissCross"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -152,7 +174,8 @@
    "evidence_venue": "McMenamins White Eagle Saloon",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001148"
+   "art_id": "ART-001148",
+   "baseline": true
   },
   {
    "date": "2019-11-24",

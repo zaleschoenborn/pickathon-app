@@ -2,7 +2,7 @@
  "art_id": "ART-000431",
  "name": "Feufollet",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nomination for En Couleurs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-03",
@@ -65,7 +68,12 @@
    "glyph": "record",
    "bold": [
     "Two Universes"
-   ]
+   ],
+   "line": "Two Universes, their first in five years",
+   "ital": [
+    "Two Universes"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -83,7 +91,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Prends Courage gathers their unreleased recordings",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -122,7 +133,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A Cajun dance party at 1 a.m.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -140,7 +154,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "World Cafe's Acadiana showcase",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -152,7 +169,8 @@
    "evidence_venue": "The Ark",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000431"
+   "art_id": "ART-000431",
+   "baseline": true
   },
   {
    "date": "2009-02-20",

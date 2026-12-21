@@ -2,7 +2,7 @@
  "art_id": "ART-001197",
  "name": "The Lone Bellow",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -36,7 +36,12 @@
    "glyph": "record",
    "bold": [
     "Brooklyn trio of Zach Williams"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Brooklyn trio of Zach Williams"
+   ],
+   "show": false
   },
   {
    "date": "2012-12",
@@ -53,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -70,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -88,7 +99,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their debut, produced by Charlie Peacock",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -105,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Lone Bellow made year-end lists at Paste and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -122,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-01",
@@ -143,7 +165,12 @@
     "Debut (Jan 2013) No. 64 Billboard 200",
     "No. 64",
     "No. 5"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Debut (Jan 2013) No. 64 Billboard 200"
+   ],
+   "show": false
   },
   {
    "date": "2013-01",
@@ -160,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-01",
@@ -180,7 +210,12 @@
    "bold": [
     "The Lone Bellow (Jan 22",
     "No. 64"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "The Lone Bellow (Jan 22"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -198,7 +233,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Then Came the Morning, with Aaron Dessner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -215,7 +253,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Then Came The Morning made year-end lists at Paste",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -232,7 +273,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-06",
@@ -249,7 +293,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -266,7 +313,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Walk Into A Storm",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-02",
@@ -283,7 +333,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Half Moon Light",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-11",
@@ -300,7 +353,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Love Songs for Losers on Dualtone",
+   "ital": [
+    "Released Love Songs for Losers"
+   ],
+   "show": false
   },
   {
    "date": "2025-11",
@@ -317,7 +375,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Ryman listing Nov 22 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -335,7 +396,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Still on the road, dates into early 2027",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -352,7 +416,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released What a Time to Be Alive on Soundly Music",
+   "ital": [
+    "Released What a Time to Be Alive"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -364,7 +433,8 @@
    "evidence_venue": "Rockwood Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001197"
+   "art_id": "ART-001197",
+   "baseline": true
   },
   {
    "date": "2013-07-11",

@@ -2,7 +2,7 @@
  "art_id": "ART-000909",
  "name": "Orkesta Mendoza",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Tucson band founded in 2009 by Sergio Mendoza"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Tucson band founded in 2009 by Sergio Mendoza"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -57,7 +62,12 @@
    "glyph": "record",
    "bold": [
     "Albums: Mambo Mexicano"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Albums: Mambo Mexicano"
+   ],
+   "show": false
   },
   {
    "date": "2016-10",
@@ -75,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "¡Vamos A Guarachar!",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -114,7 +127,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The La Caminadora year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -131,7 +147,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -149,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Curandero, on Glitterbeat",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -167,7 +189,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Curandero earns a Songlines Best Group nomination",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -179,7 +204,8 @@
    "evidence_venue": "Alte Feuerwache",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000909"
+   "art_id": "ART-000909",
+   "baseline": true
   },
   {
    "date": "2015-11-30",

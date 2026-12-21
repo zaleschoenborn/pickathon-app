@@ -2,7 +2,7 @@
  "art_id": "ART-000314",
  "name": "Dickel Brothers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   1999,
   2001,
@@ -39,7 +39,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two friends start busking",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -59,7 +62,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "On the first Pickathon bill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -86,7 +92,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "On the Live at Pickathon CD",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -113,7 +122,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

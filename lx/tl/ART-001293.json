@@ -2,7 +2,7 @@
  "art_id": "ART-001293",
  "name": "Ultimate Painting",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Formed after their bands tour together",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-10",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ultimate Painting on Trouble in Mind",
+   "ital": [
+    "Released Ultimate Painting"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Green Lanes made year-end lists at Gigwise",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -110,7 +121,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Dusk year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -130,7 +144,12 @@
    "glyph": "record",
    "bold": [
     "Dusk"
-   ]
+   ],
+   "line": "Dusk, on Trouble in Mind",
+   "ital": [
+    "Dusk"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -147,7 +166,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dusk made year-end lists at Bandcamp Daily and Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -165,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Cooper announces the band is over",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -182,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -194,7 +222,8 @@
    "evidence_venue": "The Castle Hotel",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001293"
+   "art_id": "ART-001293",
+   "baseline": true
   },
   {
    "date": "2015-01-15",

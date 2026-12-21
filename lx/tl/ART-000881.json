@@ -2,7 +2,7 @@
  "art_id": "ART-000881",
  "name": "New Constellations",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -39,7 +39,10 @@
    "glyph": "flag",
    "bold": [
     "Hot Blooded,"
-   ]
+   ],
+   "line": "\"Hot Blooded,\" their first single",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -57,7 +60,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Lean In EP comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -102,7 +108,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Four sets, Galaxy Barn twice",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -120,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for The Midnight that spring",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -137,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -157,7 +172,12 @@
    "glyph": "record",
    "bold": [
     "It Comes in Waves"
-   ]
+   ],
+   "line": "It Comes in Waves, on Nettwerk",
+   "ital": [
+    "It Comes in Waves"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -169,7 +189,8 @@
    "evidence_venue": "Le Studio TD",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000881"
+   "art_id": "ART-000881",
+   "baseline": true
   },
   {
    "date": "2023-09-03",

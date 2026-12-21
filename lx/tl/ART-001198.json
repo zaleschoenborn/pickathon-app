@@ -2,7 +2,7 @@
  "art_id": "ART-001198",
  "name": "The Macks",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Willamette Week's best new band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-07",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -93,7 +99,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Slab, Galaxy Barn late, the Windmill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -111,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Treefort in Boise, twice in one spring",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -129,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "On tour with Acid Mothers Temple",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -147,7 +162,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bonanza, on DevilDuck Records",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -159,7 +177,8 @@
    "evidence_venue": "The Wayfarer",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001198"
+   "art_id": "ART-001198",
+   "baseline": true
   },
   {
    "date": "2022-04-22",

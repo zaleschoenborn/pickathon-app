@@ -2,7 +2,7 @@
  "art_id": "ART-000007",
  "name": "79ers Gang",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -43,7 +43,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Expect the Unexpected",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "A KEXP-filmed set at Trans Musicales, Rennes",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-05",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A recent collaboration with Win Butler",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -97,7 +106,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Mardi Gras Indian funk in Paris",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -109,7 +121,8 @@
    "evidence_venue": "Tennessee Amphitheater",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000007"
+   "art_id": "ART-000007",
+   "baseline": true
   },
   {
    "date": "2022-12-03",

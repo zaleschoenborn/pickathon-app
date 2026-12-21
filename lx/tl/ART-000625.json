@@ -2,7 +2,7 @@
  "art_id": "ART-000625",
  "name": "Joseph",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2016
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Below the Heavens on Sound In Color",
+   "ital": [
+    "Released Below the Heavens"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -62,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Native Dreamer Kin comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -125,7 +136,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -170,7 +184,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Back weeks before the ATO record",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -187,7 +204,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-08",
@@ -207,7 +227,12 @@
    "glyph": "record",
    "bold": [
     "I'm Alone"
-   ]
+   ],
+   "line": "I'm Alone, No You're Not, on ATO",
+   "ital": [
+    "I'm Alone"
+   ],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -224,7 +249,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -241,7 +269,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-09",
@@ -260,7 +291,10 @@
    "glyph": "flag",
    "bold": [
     "Fighter"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -277,7 +311,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Sun on ATO",
+   "ital": [
+    "Released The Sun"
+   ],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -294,7 +333,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Closer to Happy on Nettwerk",
+   "ital": [
+    "Released Closer to Happy"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -306,7 +350,8 @@
    "evidence_venue": "Fremont Abbey Arts Center",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000625"
+   "art_id": "ART-000625",
+   "baseline": true
   },
   {
    "date": "2015-09-17",

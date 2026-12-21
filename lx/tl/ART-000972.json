@@ -2,7 +2,7 @@
  "art_id": "ART-000972",
  "name": "Pure Bathing Culture",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -53,7 +56,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Self-titled EP released in 2012; the band is a Portland duo formed in 2011.",
+   "ital": [
+    "Self-titled EP"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -70,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Pure Bathing Culture made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -121,7 +132,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Weeks before Moon Tides",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -139,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Moon Tides, on Partisan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -156,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Moon Tides made year-end lists at Gorilla vs. Bear, Stereogum and musicOMH",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-06",
@@ -174,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Stereogum's Band to Watch",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-08",
@@ -193,7 +216,12 @@
    "glyph": "record",
    "bold": [
     "Debut Moon Tides came out Aug 20"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Debut Moon Tides came out Aug 20"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -210,7 +238,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sold-out UK headline shows in Manchester and London 2015",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -228,7 +259,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Pray for Rain, their second album, comes out",
+   "ital": [
+    "Pray for Rain"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -245,7 +281,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Pray For Rain made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -262,7 +301,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opened for Death Cab for Cutie and The Shins 2017 (support slots, not headline)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-04",
@@ -279,7 +321,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Night Pass",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-11",
@@ -297,7 +342,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "I Said What I Said, on Father/Daughter",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -309,7 +357,8 @@
    "evidence_venue": "Neumos",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000972"
+   "art_id": "ART-000972",
+   "baseline": true
   },
   {
    "date": "2012-07-09",

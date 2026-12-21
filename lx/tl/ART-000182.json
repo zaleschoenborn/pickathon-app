@@ -2,7 +2,7 @@
  "art_id": "ART-000182",
  "name": "Cedric Watson & Bijou Creole",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Born 1983 and raised in San Felipe"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born 1983 and raised in San Felipe"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Leaves the Pine Leaf Boys, forms Bijou Creole",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -99,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "The first of three Grammy nominations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -116,7 +130,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Three Grammy nominations for Best Zydeco or Cajun Music Album",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -133,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -166,7 +186,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Le Troubadour Creole year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -184,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "New Orleans Jazz & Heritage Festival",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -201,7 +227,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-20",
@@ -220,7 +249,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -232,7 +264,8 @@
    "evidence_venue": "Old Town School Of Folk Music",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000182"
+   "art_id": "ART-000182",
+   "baseline": true
   },
   {
    "date": "2012-02-08",

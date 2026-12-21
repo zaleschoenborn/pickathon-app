@@ -2,7 +2,7 @@
  "art_id": "ART-000149",
  "name": "Buddy Wynkoop",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The band starts in a Portland basement",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Better Than Botox",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -102,7 +108,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Portland&#x27;s newest, on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -120,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "On Willamette Week's best new band list",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -132,7 +144,8 @@
    "evidence_venue": "Neurolux",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000149"
+   "art_id": "ART-000149",
+   "baseline": true
   }
  ]
 }

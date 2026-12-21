@@ -2,7 +2,7 @@
  "art_id": "ART-000533",
  "name": "Howe Gelb",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Born in Wilkes-Barre"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born in Wilkes-Barre"
+   ],
+   "show": false
   },
   {
    "date": "2006-03",
@@ -63,7 +68,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released 'Sno Angel Like You on Thrill Jockey",
+   "ital": [
+    "Released 'Sno Angel Like You"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -83,7 +93,12 @@
    "glyph": "record",
    "bold": [
     "Snarl Some Piano"
-   ]
+   ],
+   "line": "Snarl Some Piano, a solo record",
+   "ital": [
+    "Snarl Some Piano"
+   ],
+   "show": true
   },
   {
    "date": "2011-04",
@@ -100,7 +115,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Alegrias on Fire",
+   "ital": [
+    "Released Alegrias"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -118,7 +138,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Tucson: A Country Rock Opera",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -163,7 +186,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Two years before Giant Sand came",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-06",
@@ -182,7 +208,12 @@
    "glyph": "record",
    "bold": [
     "Released Invisible Empire // Crescent Moon on Virgin"
-   ]
+   ],
+   "line": "Released Invisible Empire // Crescent Moon on Virgin, EMI",
+   "ital": [
+    "Released Invisible Empire // Crescent Moon"
+   ],
+   "show": false
   },
   {
    "date": "2013-11",
@@ -199,7 +230,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Coincidentalist on New West",
+   "ital": [
+    "Released The Coincidentalist"
+   ],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -216,7 +252,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Future Standards on Fire",
+   "ital": [
+    "Released Future Standards"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -234,7 +275,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Returns to Valley of Rain",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-03",
@@ -251,7 +295,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Gathered on Fire",
+   "ital": [
+    "Released Gathered"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -263,7 +312,8 @@
    "evidence_venue": "Logo",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000533"
+   "art_id": "ART-000533",
+   "baseline": true
   },
   {
    "date": "1995-10-28",

@@ -2,7 +2,7 @@
  "art_id": "ART-000471",
  "name": "Geese",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Beautiful Memory",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Projector comes out on Partisan as teenagers",
+   "ital": [
+    "Projector comes"
+   ],
+   "show": true
   },
   {
    "date": "2022-01",
@@ -79,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -97,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "3D Country, a Libera nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -114,7 +128,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "4D Country made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -153,7 +170,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "One in the morning, Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -170,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -190,7 +213,12 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "Getting Killed, No. 1 on year-end lists",
+   "ital": [
+    "Getting Killed"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -207,7 +235,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -224,7 +255,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -241,7 +275,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -259,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Their Saturday Night Live debut that January",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -276,7 +316,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "WON the Brit Award for International Group of the Year.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -293,7 +336,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -310,7 +356,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2027",
@@ -327,7 +376,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best New Artist, Best Rock Performance and more, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -339,7 +391,8 @@
    "evidence_venue": "Assembly Rooms",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000471"
+   "art_id": "ART-000471",
+   "baseline": true
   },
   {
    "date": "2011-08-21",

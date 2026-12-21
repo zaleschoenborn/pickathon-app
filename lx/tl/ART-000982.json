@@ -2,7 +2,7 @@
  "art_id": "ART-000982",
  "name": "Raina Rose",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Her first solo album"
-   ]
+   ],
+   "line": "Her first solo album, made in Portland",
+   "ital": [
+    "Her first solo album"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -66,7 +71,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The year she moved to Austin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -83,7 +91,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -100,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released End of Endless False Starts",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -118,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "When May Came comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -136,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Vesta comes out on Folk Potions",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -154,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Afterglow, a community-funded return, comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -166,7 +189,8 @@
    "evidence_venue": "Tractor Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000982"
+   "art_id": "ART-000982",
+   "baseline": true
   },
   {
    "date": "2010-02-10",

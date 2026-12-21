@@ -2,7 +2,7 @@
  "art_id": "ART-000081",
  "name": "Ben Chapman",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Moves to Nashville on New Year's Day",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -84,7 +87,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Feet on Fire out in May",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -104,7 +110,12 @@
    "glyph": "record",
    "bold": [
     "Feet on Fire"
-   ]
+   ],
+   "line": "Feet on Fire, his new record, comes out",
+   "ital": [
+    "Feet"
+   ],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -122,7 +133,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Paul Cauthen",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -141,7 +155,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -153,7 +170,8 @@
    "evidence_venue": "The Basement",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000081"
+   "art_id": "ART-000081",
+   "baseline": true
   },
   {
    "date": "2022-12-15",

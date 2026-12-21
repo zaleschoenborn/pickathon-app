@@ -2,7 +2,7 @@
  "art_id": "ART-000299",
  "name": "Deeper",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled debut on Fire Talk",
+   "ital": [
+    "A self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2018-05",
@@ -62,7 +67,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Deeper on Fire Talk",
+   "ital": [
+    "Released Deeper"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -82,7 +92,12 @@
    "glyph": "record",
    "bold": [
     "Auto-Pain"
-   ]
+   ],
+   "line": "Auto-Pain, Paste's 8.6",
+   "ital": [
+    "Auto-Pain"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -99,7 +114,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Auto-Pain made year-end lists at Noisey",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -138,7 +156,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Weeks after Pitchfork Music Festival",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-07",
@@ -155,7 +176,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The band played Pitchfork Music Festival in Chicago in July 2022.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -173,7 +197,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Careful!, their Sub Pop debut",
+   "ital": [
+    "Careful!"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -190,7 +219,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Careful! made year-end lists at Consequence",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -208,7 +240,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Play a World Cafe mini-concert for NPR",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -226,7 +261,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A live album from opening for Depeche Mode",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -238,7 +276,8 @@
    "evidence_venue": "Union Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000299"
+   "art_id": "ART-000299",
+   "baseline": true
   },
   {
    "date": "2019-03-11",

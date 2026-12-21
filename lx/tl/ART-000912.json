@@ -2,7 +2,7 @@
  "art_id": "ART-000912",
  "name": "Overcoats",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "New York duo Hana Elion and JJ Mitchell"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "New York duo Hana Elion and JJ Mitchell"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -65,7 +70,12 @@
    "glyph": "record",
    "bold": [
     "Debut album Young came out Apr 21"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Debut album Young came out Apr 21"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -82,7 +92,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -100,7 +113,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bob Boilen counts Young among the year's best",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -117,7 +133,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Young made year-end lists at The Wild Honey Pie",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-04",
@@ -135,7 +154,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Young, on Arts & Crafts",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -180,7 +202,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Two voices, one band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -198,7 +223,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Fight, on Loma Vista",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-04",
@@ -216,7 +244,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Winner, their next album, comes out",
+   "ital": [
+    "Winner"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -228,7 +261,8 @@
    "evidence_venue": "9:30 Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000912"
+   "art_id": "ART-000912",
+   "baseline": true
   },
   {
    "date": "2015-11-14",

@@ -2,7 +2,7 @@
  "art_id": "ART-000842",
  "name": "MJ Lenderman",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Him on Sub-Fi",
+   "ital": [
+    "Released Him"
+   ],
+   "show": false
   },
   {
    "date": "2019-06",
@@ -53,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released MJ Lenderman",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -71,7 +79,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Boat Songs, on the year lists",
+   "ital": [
+    "Boat Songs"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -116,7 +129,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Weeks after signing to Anti-",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-02",
@@ -134,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Still playing small clubs on the East Coast",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -154,7 +173,12 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "Manning Fireworks, The New Yorker's No. 1",
+   "ital": [
+    "Manning Fireworks"
+   ],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -171,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-09",
@@ -188,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -206,7 +236,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Americana's Emerging Act of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -223,7 +256,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -240,7 +276,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Album of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -257,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -274,7 +316,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-04",
@@ -291,7 +336,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Three sold-out nights at Brooklyn Steel (1,800 cap) Apr 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-08",
@@ -308,7 +356,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headline London Roundhouse Aug 15 2025, billed 'biggest London headliner yet'",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -320,7 +371,8 @@
    "evidence_venue": "The Odditorium",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000842"
+   "art_id": "ART-000842",
+   "baseline": true
   },
   {
    "date": "2022-11-17",

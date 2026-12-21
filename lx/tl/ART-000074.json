@@ -2,7 +2,7 @@
  "art_id": "ART-000074",
  "name": "Beach House",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their self-titled debut comes out on Carpark",
+   "ital": [
+    "Their self-titled debut comes"
+   ],
+   "show": true
   },
   {
    "date": "2006",
@@ -62,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Beach House made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -79,7 +87,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Devotion made year-end lists at A.V. Club, No Ripcord and Pitchfork",
+   "ital": [
+    "Devotion made year-end lists at A.V. Club"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -97,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Teen Dream comes out on Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -114,7 +130,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Teen Dream made year-end lists at Amazon, American Songwriter and Billboard",
+   "ital": [
+    "Teen Dream made year-end lists at Amazon"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -131,7 +152,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-01",
@@ -148,7 +172,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-12",
@@ -165,7 +192,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -186,7 +216,12 @@
     "Bloom US No. 7",
     "No. 7",
     "No. 8"
-   ]
+   ],
+   "line": "Bloom US No. 7, Depression Cherry (Aug 2015) No. 8",
+   "ital": [
+    "Bloom US No. 7"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -203,7 +238,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Bloom made year-end lists at AllMusic, Beats Per Minute and Cokemachineglow",
+   "ital": [
+    "Bloom made year-end lists at AllMusic"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -220,7 +260,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Depression Cherry made year-end lists at Blare, Complex and Diffuser",
+   "ital": [
+    "Depression Cherry made year-end lists at Blare"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -238,7 +283,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Depression Cherry and Thank Your Lucky Stars",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-10",
@@ -255,7 +303,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -282,7 +333,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Headlining the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -299,7 +353,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "7 made year-end lists at Albumism, BLARE and Consequence of Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -316,7 +373,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Once Twice Melody made year-end lists at A.V. Club, Albumism and BrooklynVegan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-02",
@@ -335,7 +395,10 @@
    "glyph": "chart",
    "bold": [
     "No. 12"
-   ]
+   ],
+   "line": "Once Twice Melody (Feb 2022) No. 12 and Space Song platinum (Jan 2022, TikTok)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -353,7 +416,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A U.S. tour leg ending in Queens",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -370,7 +436,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Devotion made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -387,7 +456,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Teen Dream made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -404,7 +476,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Bloom made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -416,7 +491,8 @@
    "evidence_venue": "Ottobar",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000074"
+   "art_id": "ART-000074",
+   "baseline": true
   },
   {
    "date": "2006-11-19",

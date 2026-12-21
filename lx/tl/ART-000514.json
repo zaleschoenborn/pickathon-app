@@ -2,7 +2,7 @@
  "art_id": "ART-000514",
  "name": "Heartless Bastards",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010,
   2012,
@@ -46,7 +46,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005-02",
@@ -63,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Stairs and Elevators on Fat Possum",
+   "ital": [
+    "Released Stairs and Elevators"
+   ],
+   "show": false
   },
   {
    "date": "2006-08",
@@ -80,7 +88,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released All This Time on Fat Possum",
+   "ital": [
+    "Released All This Time"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -98,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The move from Cincinnati to Austin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -115,7 +131,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -132,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -149,7 +171,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "The Mountain made year-end lists at NPR Listeners Pick The Best Music of",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -182,7 +207,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -221,7 +249,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Arrow year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -241,7 +272,12 @@
    "glyph": "record",
    "bold": [
     "Arrow"
-   ]
+   ],
+   "line": "Arrow, the loud breakthrough, comes out",
+   "ital": [
+    "Arrow"
+   ],
+   "show": true
   },
   {
    "date": "2012-02",
@@ -260,7 +296,12 @@
    "glyph": "record",
    "bold": [
     "Arrow"
-   ]
+   ],
+   "line": "Arrow, their fourth album, came out Feb 14, 2012.",
+   "ital": [
+    "Arrow"
+   ],
+   "show": true
   },
   {
    "date": "2012-04",
@@ -277,7 +318,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -322,7 +366,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Restless Ones, all over the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-06",
@@ -342,7 +389,12 @@
    "glyph": "record",
    "bold": [
     "Restless Ones comes"
-   ]
+   ],
+   "line": "Restless Ones comes out on Partisan",
+   "ital": [
+    "Restless Ones comes"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -360,7 +412,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A Beautiful Life, Wennerstrom's solo record",
+   "ital": [
+    "A Beautiful Life"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -377,7 +434,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "A Beautiful Life made year-end lists at RIFF",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -389,7 +449,8 @@
    "evidence_venue": "The Comet",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000514"
+   "art_id": "ART-000514",
+   "baseline": true
   },
   {
    "date": "2005-06-16",

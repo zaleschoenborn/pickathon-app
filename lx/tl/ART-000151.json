@@ -2,7 +2,7 @@
  "art_id": "ART-000151",
  "name": "Built to Spill",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018,
   2022,
@@ -47,7 +47,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Built to Spill starts in Boise",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1993-05",
@@ -64,7 +67,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ultimate Alternative Wavers on C/Z Records",
+   "ital": [
+    "Released Ultimate Alternative Wavers"
+   ],
+   "show": false
   },
   {
    "date": "1994-09",
@@ -81,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released There's Nothing Wrong with Love on Up",
+   "ital": [
+    "Released There's Nothing Wrong with Love"
+   ],
+   "show": false
   },
   {
    "date": "1997-01",
@@ -100,7 +113,12 @@
    "glyph": "record",
    "bold": [
     "Released Perfect from Now On on Warner Bros."
-   ]
+   ],
+   "line": "Released Perfect from Now On on Warner Bros., City Slang, Spunk",
+   "ital": [
+    "Released Perfect from Now On"
+   ],
+   "show": false
   },
   {
    "date": "1999",
@@ -117,7 +135,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999-02",
@@ -134,7 +155,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Keep It Like a Secret on Warner Bros.",
+   "ital": [
+    "Released Keep It Like a Secret"
+   ],
+   "show": false
   },
   {
    "date": "2001-07",
@@ -151,7 +177,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ancient Melodies of the Future on Warner Bros.",
+   "ital": [
+    "Released Ancient Melodies of the Future"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -168,7 +199,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-04",
@@ -185,7 +219,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released You in Reverse on Warner Bros.",
+   "ital": [
+    "Released You in Reverse"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -202,7 +241,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "There Is No Enemy made year-end lists at Beats Per Minute and No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -219,7 +261,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Untethered Moon made year-end lists at American Songwriter and Crack Magazine",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-04",
@@ -238,7 +283,12 @@
    "glyph": "record",
    "bold": [
     "Untethered Moon"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Untethered Moon"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -277,7 +327,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Long guitar lines, first visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -294,7 +347,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "In 2018 they co-headlined a North American tour with the Afghan Whigs.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-06",
@@ -311,7 +367,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Built to Spill Plays the Songs of Daniel Johnston on Ernest Jenning",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -329,7 +388,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Signs to Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -368,7 +430,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with a new lineup",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -385,7 +450,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-09",
@@ -403,7 +471,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "When the Wind Forgets Your Name, on Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -420,7 +491,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "2025 co-headline with Yo La Tengo incl",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -453,7 +527,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Radford and Esguerra behind him",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -465,7 +542,8 @@
    "evidence_venue": "Crocodile Cafe",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000151"
+   "art_id": "ART-000151",
+   "baseline": true
   },
   {
    "date": "1994-02-25",

@@ -2,7 +2,7 @@
  "art_id": "ART-000584",
  "name": "Jeffrey Martin",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dogs in the Daylight",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-10",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "One Go Around comes out"
-   ]
+   ],
+   "line": "One Go Around comes out, then six quiet years",
+   "ital": [
+    "One Go Around comes out"
+   ],
+   "show": true
   },
   {
    "date": "2023-11",
@@ -84,7 +92,12 @@
    "glyph": "record",
    "bold": [
     "Thank God We Left the Garden"
-   ]
+   ],
+   "line": "Thank God We Left the Garden, on Loose",
+   "ital": [
+    "Thank God We Left the Garden"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -129,7 +142,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Pumphouse, On the Farm, Lucky Barn, Windmill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -147,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "End of the Road, in England",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -165,7 +184,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Port Fairy and the Blue Mountains, Australia",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -177,7 +199,8 @@
    "evidence_venue": "Sam Bond's Garage",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000584"
+   "art_id": "ART-000584",
+   "baseline": true
   },
   {
    "date": "2021-07-15",

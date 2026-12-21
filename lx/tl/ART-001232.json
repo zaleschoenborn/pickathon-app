@@ -2,7 +2,7 @@
  "art_id": "ART-001232",
  "name": "The War on Drugs",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -51,7 +54,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Slave Ambient made year-end lists at Amazon, American Songwriter and Bigger Than The Sound",
+   "ital": [
+    "Slave Ambient made year-end lists at Amazon"
+   ],
+   "show": true
   },
   {
    "date": "2011-08",
@@ -71,7 +79,12 @@
    "glyph": "record",
    "bold": [
     "Slave Ambient"
-   ]
+   ],
+   "line": "Slave Ambient, on Secretly Canadian",
+   "ital": [
+    "Slave Ambient"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -88,7 +101,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-01",
@@ -105,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -122,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Lost in the Dream made year-end lists at A.V. Club, Amazon and American Songwriter",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-03",
@@ -139,7 +161,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Lost in the Dream followed in March 2014.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-03",
@@ -158,7 +183,12 @@
    "glyph": "record",
    "bold": [
     "Lost in the Dream (Mar 2014"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Lost in the Dream (Mar 2014"
+   ],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -175,7 +205,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -192,7 +225,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Libera Award for Record of the Year (for Lost in the Dream), Libera",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -209,7 +245,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-01",
@@ -226,7 +265,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -244,7 +286,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Grammy for A Deeper Understanding",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -261,7 +306,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -278,7 +326,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Best Rock Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-04",
@@ -295,7 +346,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -312,7 +366,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -329,7 +386,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -346,7 +406,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Rock Song, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -363,7 +426,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -380,7 +446,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Lost in the Dream made year-end lists at Consequence",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -392,7 +461,8 @@
    "evidence_venue": "Johnny Brenda's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001232"
+   "art_id": "ART-001232",
+   "baseline": true
   },
   {
    "date": "2007-11-02",

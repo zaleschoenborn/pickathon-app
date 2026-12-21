@@ -2,7 +2,7 @@
  "art_id": "ART-000564",
  "name": "Jackstraw",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2001,
   2003,
@@ -51,7 +51,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Four friends meet at a Portland music store",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1997",
@@ -70,7 +73,12 @@
    "glyph": "record",
    "bold": [
     "Portland"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Portland"
+   ],
+   "show": false
   },
   {
    "date": "2001",
@@ -97,7 +105,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first Pickathon",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -124,7 +135,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back again",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003-02",
@@ -142,7 +156,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Release a self-titled album on Feb 11",
+   "ital": [
+    "Release a self-titled album"
+   ],
+   "show": true
   },
   {
    "date": "2005",
@@ -169,7 +188,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A third time",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -208,7 +230,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three stages in one Sunday",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -241,7 +266,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A fifth visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -260,7 +288,12 @@
    "glyph": "record",
    "bold": [
     "Portland bluegrass quartet who"
-   ]
+   ],
+   "line": "Portland bluegrass quartet who, per their guitarist.",
+   "ital": [
+    "Portland bluegrass quartet who"
+   ],
+   "show": true
   },
   {
    "date": "2012-04",
@@ -278,7 +311,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Sunday Never Comes, their sixth album",
+   "ital": [
+    "Sunday Never Comes"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -311,7 +349,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -344,7 +385,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back after thirteen years",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -361,7 +405,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Listed on the 2022 lineup alongside Hurray for the Riff Raff and GZA.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -379,7 +426,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bluegrass happy hour at the Laurelthirst",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -391,7 +441,8 @@
    "evidence_venue": "The Vogue",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000564"
+   "art_id": "ART-000564",
+   "baseline": true
   },
   {
    "date": "2003-05-16",

@@ -2,7 +2,7 @@
  "art_id": "ART-001095",
  "name": "Sneaks",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Eva Moolchan of Washington"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Eva Moolchan of Washington"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -56,7 +61,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Gymnastics, reissued",
+   "ital": [
+    "Gymnastics"
+   ],
+   "show": true
   },
   {
    "date": "2017-03",
@@ -76,7 +86,12 @@
    "glyph": "record",
    "bold": [
     "It's a Myth comes"
-   ]
+   ],
+   "line": "It's a Myth comes out on Merge",
+   "ital": [
+    "It's a Myth comes"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -121,7 +136,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Highway Hypnosis, that January",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -138,7 +156,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Highway Hypnosis made year-end lists at NME",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-01",
@@ -157,7 +178,12 @@
    "glyph": "record",
    "bold": [
     "Highway Hypnosis (Merge)"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Highway Hypnosis (Merge)"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -174,7 +200,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Happy Birthday made year-end lists at Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-08",
@@ -192,7 +221,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Happy Birthday, on Merge",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-08",
@@ -211,7 +243,12 @@
    "glyph": "record",
    "bold": [
     "Sneaks (Eva Moolchan)"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Sneaks (Eva Moolchan)"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -223,7 +260,8 @@
    "evidence_venue": "Casa Del Popolo",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001095"
+   "art_id": "ART-001095",
+   "baseline": true
   },
   {
    "date": "2017-06-03",

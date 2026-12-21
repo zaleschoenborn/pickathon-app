@@ -2,7 +2,7 @@
  "art_id": "ART-000099",
  "name": "Black Prairie",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The string band starts in Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -84,7 +87,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Feast of the Hunters&#x27; Moon year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-04",
@@ -104,7 +110,12 @@
    "glyph": "record",
    "bold": [
     "Feast of the Hunters' Moon"
-   ]
+   ],
+   "line": "Feast of the Hunters' Moon, with Tucker Martine",
+   "ital": [
+    "Feast of the Hunters' Moon"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -122,7 +133,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Tear in the Eye Is a Wound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -139,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -156,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -174,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Fortune turns the band toward garage folk-rock",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -186,7 +209,8 @@
    "evidence_venue": "Sam Bond's Garage",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000099"
+   "art_id": "ART-000099",
+   "baseline": true
   },
   {
    "date": "2013-02-13",

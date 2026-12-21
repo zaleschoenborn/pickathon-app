@@ -2,7 +2,7 @@
  "art_id": "ART-001354",
  "name": "X",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Doe and Zoom meet through want ads",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1977",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1978",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1980",
@@ -91,7 +100,12 @@
    "glyph": "record",
    "bold": [
     "Los Angeles"
-   ]
+   ],
+   "line": "Los Angeles, produced by Ray Manzarek",
+   "ital": [
+    "Los Angeles"
+   ],
+   "show": true
   },
   {
    "date": "1981-05",
@@ -108,7 +122,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Wild Gift on Slash",
+   "ital": [
+    "Released Wild Gift"
+   ],
+   "show": false
   },
   {
    "date": "1982",
@@ -125,7 +144,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Under the Big Black Sun on Elektra",
+   "ital": [
+    "Released Under the Big Black Sun"
+   ],
+   "show": false
   },
   {
    "date": "1983",
@@ -142,7 +166,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released More Fun in the New World on Elektra",
+   "ital": [
+    "Released More Fun in the New World"
+   ],
+   "show": false
   },
   {
    "date": "1985",
@@ -159,7 +188,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ain't Love Grand! on Elektra",
+   "ital": [
+    "Released Ain't Love Grand!"
+   ],
+   "show": false
   },
   {
    "date": "1987",
@@ -176,7 +210,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released See How We Are on Elektra",
+   "ital": [
+    "Released See How We Are"
+   ],
+   "show": false
   },
   {
    "date": "1993-06",
@@ -193,7 +232,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released hey Zeus! on Big Life",
+   "ital": [
+    "Released hey Zeus!"
+   ],
+   "show": false
   },
   {
    "date": "1995",
@@ -210,7 +254,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-10",
@@ -227,7 +274,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -266,7 +316,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Los Angeles punk on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-12",
@@ -283,7 +336,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -301,7 +357,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "The Alternative Press Icon Award",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -318,7 +377,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Alphabetland made year-end lists at Fresh Air, Louder Than War and Rolling Stone",
+   "ital": [
+    "Alphabetland made year-end lists at Fresh Air"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -336,7 +400,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Smoke & Fiction, billed as their last",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -353,7 +420,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Smoke & Fiction made year-end lists at Kerrang!, Louder Than War and Sound Opinions",
+   "ital": [
+    "Smoke & Fiction made year-end lists at Kerrang!"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -365,7 +437,8 @@
    "evidence_venue": "Metro",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001354"
+   "art_id": "ART-001354",
+   "baseline": true
   },
   {
    "date": "2008-03-23",

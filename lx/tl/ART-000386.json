@@ -2,7 +2,7 @@
  "art_id": "ART-000386",
  "name": "Dylan Earl",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Born half Cajun in Lake Charles"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born half Cajun in Lake Charles"
+   ],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released New Country to Be",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-03",
@@ -83,7 +91,12 @@
    "glyph": "record",
    "bold": [
     "I Saw the Arkansas"
-   ]
+   ],
+   "line": "I Saw the Arkansas, on Paste's list",
+   "ital": [
+    "I Saw the Arkansas"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -101,7 +114,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A record with Willi Carlisle and Jess Harp",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -118,7 +134,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -135,7 +154,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Level-Headed Even Smile (Gar Hole"
+   ],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -152,7 +176,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released album Level-Headed Even Smile via Gar Hole Records.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -185,7 +212,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Country from Fayetteville",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -203,7 +233,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Scotland, Norway and Stockholm",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -215,7 +248,8 @@
    "evidence_venue": "Hi-Dive",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000386"
+   "art_id": "ART-000386",
+   "baseline": true
   },
   {
    "date": "2023-03-11",

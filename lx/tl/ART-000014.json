@@ -2,7 +2,7 @@
  "art_id": "ART-000014",
  "name": "AC Sapphire",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Raised in Pennsylvania"
+   ],
+   "show": false
   },
   {
    "date": "2022-07",
@@ -64,7 +69,12 @@
    "glyph": "record",
    "bold": [
     "Desert Car"
-   ]
+   ],
+   "line": "Desert Car, with Victoria Williams",
+   "ital": [
+    "Desert Car"
+   ],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -82,7 +92,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Dec. 32nd, named for a day that doesn't exist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -100,7 +113,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Portland musicians vote her a best new band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -127,7 +143,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after best new band",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -139,7 +158,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000014"
+   "art_id": "ART-000014",
+   "baseline": true
   }
  ]
 }

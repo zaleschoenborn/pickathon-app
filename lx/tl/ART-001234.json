@@ -2,7 +2,7 @@
  "art_id": "ART-001234",
  "name": "The Weary Boys",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "From Humboldt County to Austin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -69,7 +75,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -86,7 +95,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -104,7 +116,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The members reunite for shows",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -122,7 +137,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "DARKHORSE, a new album, and Texas dates",
+   "ital": [
+    "DARKHORSE"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -134,7 +154,8 @@
    "evidence_venue": "Poor David's Pub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001234"
+   "art_id": "ART-001234",
+   "baseline": true
   },
   {
    "date": "2002-05-25",

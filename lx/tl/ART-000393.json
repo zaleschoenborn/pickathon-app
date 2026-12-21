@@ -2,7 +2,7 @@
  "art_id": "ART-000393",
  "name": "Eilen Jewell",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Eilen Jewell was born April 6"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Eilen Jewell was born April 6"
+   ],
+   "show": false
   },
   {
    "date": "2006-01",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Boundary County",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-07",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Letters from Sinners & Strangers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-04",
@@ -97,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sea of Tears",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -136,7 +150,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-06",
@@ -153,7 +170,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Queen of the Minor Key",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -170,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sundown Over Ghost Town",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -187,7 +210,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Down Hearted Blues",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-05",
@@ -204,7 +230,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Get Behind The Wheel on Signature Sounds",
+   "ital": [
+    "Released Get Behind The Wheel"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -216,7 +247,8 @@
    "evidence_venue": "Iron Horse Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000393"
+   "art_id": "ART-000393",
+   "baseline": true
   },
   {
    "date": "2008-09-18",

@@ -2,7 +2,7 @@
  "art_id": "ART-000873",
  "name": "Nat Myers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -64,7 +64,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The farm, then the Grand Ole Opry",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -82,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Yellow Peril, produced by Dan Auerbach",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -99,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "PBS NewsHour Canvas featured his fight with a rare cancer.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -117,7 +126,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Still playing, still booking shows",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -135,7 +147,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "He announces he is fighting sarcoma",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -152,7 +167,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -164,7 +182,8 @@
    "evidence_venue": "Jalopy Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000873"
+   "art_id": "ART-000873",
+   "baseline": true
   },
   {
    "date": "2023-02-24",

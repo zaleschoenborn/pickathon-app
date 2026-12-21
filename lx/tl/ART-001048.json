@@ -2,7 +2,7 @@
  "art_id": "ART-001048",
  "name": "Say She She",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -53,7 +56,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Prism made year-end lists at Albumism, KCRW and Rough Trade UK",
+   "ital": [
+    "Prism made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -98,7 +106,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Two months before Silver",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -116,7 +127,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Silver, KCRW's album of the year",
+   "ital": [
+    "Silver"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -133,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Support slots at Hollywood Bowl",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -150,7 +169,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -168,7 +190,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Cut & Rewind, then the Old Fruitmarket",
+   "ital": [
+    "Cut & Rewind"
+   ],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -185,7 +212,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -202,7 +232,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "First major headline tour early 2026",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -222,7 +255,10 @@
    "glyph": "flag",
    "bold": [
     "Pawa!"
-   ]
+   ],
+   "line": "They make \"Pawa!\" with Asha Puthli",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -234,7 +270,8 @@
    "evidence_venue": "Sultan Room",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001048"
+   "art_id": "ART-001048",
+   "baseline": true
   },
   {
    "date": "2023-07-19",

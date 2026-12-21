@@ -2,7 +2,7 @@
  "art_id": "ART-000900",
  "name": "Olive Klug",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Don't You Dare Make Me Jaded",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -69,7 +72,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Home to Oregon",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-04",
@@ -89,7 +95,12 @@
    "glyph": "record",
    "bold": [
     "Lost Dog"
-   ]
+   ],
+   "line": "Lost Dog, on Signature Sounds",
+   "ital": [
+    "Lost Dog"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -107,7 +118,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring with The Wood Brothers",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -119,7 +133,8 @@
    "evidence_venue": "Alberta Street Pub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000900"
+   "art_id": "ART-000900",
+   "baseline": true
   },
   {
    "date": "2021-12-09",

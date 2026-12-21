@@ -2,7 +2,7 @@
  "art_id": "ART-001290",
  "name": "Tyler Childers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Bottles and Bibles",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Purgatory made year-end lists at NPR Music, Noisey and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Americana Emerging Artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -96,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -135,7 +147,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Country Squire, out that Friday",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -152,7 +167,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -169,7 +187,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Country Squire made year-end lists at Paste, Rolling Stone and Stereogum",
+   "ital": [
+    "Country Squire made year-end lists at Paste"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -186,7 +209,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -203,7 +229,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -221,7 +250,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Country Squire, his RCA debut, comes out",
+   "ital": [
+    "Country Squire"
+   ],
+   "show": true
   },
   {
    "date": "2019-09",
@@ -238,7 +272,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "First Red Rocks headline Sept 30 2019 (sold out)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-12",
@@ -255,7 +292,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -272,7 +312,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Country Solo Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -289,7 +332,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Long Violent History made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-02",
@@ -306,7 +352,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sold-out Rupp Arena (Feb 2020)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-02",
@@ -323,7 +372,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Four sold-out Ryman nights Feb 2020",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -340,7 +392,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -359,7 +414,10 @@
    "glyph": "chart",
    "bold": [
     "No. 8"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -376,7 +434,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -393,7 +454,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Can I Take My Hounds to Heaven? on Hickman Holler, RCA",
+   "ital": [
+    "Released Can I Take My Hounds to Heaven?"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -410,7 +476,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Rustin' in the Rain made year-end lists at PopMatters and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -427,7 +496,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -444,7 +516,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Bourbon & Beyond headliner 2024",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -461,7 +536,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Artist of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -478,7 +556,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best American Roots Performance, Best Country Song and more, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -495,7 +576,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Snipe Hunter made year-end lists at Billboard, BrooklynVegan and God Is In The TV",
+   "ital": [
+    "Snipe Hunter made year-end lists at Billboard"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -512,7 +598,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -529,7 +618,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Contemporary Country Album and Best Country Duo/Group Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -546,7 +638,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Snipe Hunter won Album of the Year at the Americana Honors at the Ryman.",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-09",
@@ -563,7 +658,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -575,7 +673,8 @@
    "evidence_venue": "The 8x10",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001290"
+   "art_id": "ART-001290",
+   "baseline": true
   },
   {
    "date": "2016-03-18",

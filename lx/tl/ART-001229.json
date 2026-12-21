@@ -2,7 +2,7 @@
  "art_id": "ART-001229",
  "name": "The Two Man Gentlemen Band",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -37,7 +37,12 @@
    "glyph": "record",
    "bold": [
     "Busking in Central Park"
-   ]
+   ],
+   "line": "Busking in Central Park, a first record",
+   "ital": [
+    "Busking in Central Park"
+   ],
+   "show": true
   },
   {
    "date": "2005",
@@ -56,7 +61,12 @@
    "glyph": "record",
    "bold": [
     "Duo of Andy Bean (banjo"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Duo of Andy Bean (banjo"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -75,7 +85,12 @@
    "glyph": "record",
    "bold": [
     "Albums on Serious Business Records included Great Calamities"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Albums"
+   ],
+   "show": false
   },
   {
    "date": "2009-05",
@@ -93,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Drip Dryin', on Serious Business Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-05",
@@ -112,7 +130,10 @@
    "glyph": "radio",
    "bold": [
     "Two at a Time"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -130,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The theme for Disney's Wander Over Yonder",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -142,7 +166,8 @@
    "evidence_venue": "Knitting Factory",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001229"
+   "art_id": "ART-001229",
+   "baseline": true
   },
   {
    "date": "2007-07-11",

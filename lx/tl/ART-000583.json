@@ -2,7 +2,7 @@
  "art_id": "ART-000583",
  "name": "Jeff Tweedy",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Ghost Is Born, a Grammy winner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Wilco's A Ghost Is Born won the Grammy for Best Alternative Album",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-10",
@@ -79,7 +85,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The List on Manhattan",
+   "ital": [
+    "Released The List"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -96,7 +107,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -113,7 +127,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-07",
@@ -130,7 +147,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -169,7 +189,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Wilco&#x27;s leader, on his own",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -186,7 +209,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-07",
@@ -203,7 +229,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Wilco announced Schmilco"
+   ],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -220,7 +251,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Together at Last on dBpm",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -237,7 +271,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -254,7 +291,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "WARM made year-end lists at American Songwriter, Consequence of Sound and Digital Trends",
+   "ital": [
+    "WARM made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -271,7 +313,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best American Roots Song, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-04",
@@ -288,7 +333,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released WARMER on dBpm",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -305,7 +353,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Love Is The King made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -322,7 +373,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -340,7 +394,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Grammy for the Yankee Hotel Foxtrot reissue",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -358,7 +415,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Twilight Override, a 30-song triple album",
+   "ital": [
+    "Twilight Override"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -375,7 +437,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Twilight Override made year-end lists at MAGNET, PopMatters and Sound Opinions",
+   "ital": [
+    "Twilight Override made year-end lists at MAGNET"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -387,7 +454,8 @@
    "evidence_venue": "Lounge Ax",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000583"
+   "art_id": "ART-000583",
+   "baseline": true
   },
   {
    "date": "2001-02-24",

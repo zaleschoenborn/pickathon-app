@@ -2,7 +2,7 @@
  "art_id": "ART-001343",
  "name": "Will Paquin",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -39,7 +39,10 @@
    "glyph": "flag",
    "bold": [
     "Chandelier,"
-   ]
+   ],
+   "line": "\"Chandelier,\" his first single",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -78,7 +81,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Windmill Thursday, Galaxy Barn Sunday",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -96,7 +102,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Hahaha, his first album, comes out",
+   "ital": [
+    "Hahaha"
+   ],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -114,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Playing London Calling at Paradiso in Amsterdam",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -132,7 +146,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Pitchfork's festival bills, Paris and London",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -144,7 +161,8 @@
    "evidence_venue": "PhilaMOCA",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001343"
+   "art_id": "ART-001343",
+   "baseline": true
   },
   {
    "date": "2025-10-04",

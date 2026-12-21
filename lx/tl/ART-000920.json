@@ -2,7 +2,7 @@
  "art_id": "ART-000920",
  "name": "Paleface",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008,
   2009
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "New York's anti-folk scene",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -89,7 +92,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -128,7 +134,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-09",
@@ -145,7 +154,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Helsinki - Shangri-La on XO",
+   "ital": [
+    "Released Helsinki - Shangri-La"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -157,7 +171,8 @@
    "evidence_venue": "Metro",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000920"
+   "art_id": "ART-000920",
+   "baseline": true
   },
   {
    "date": "2008-05-10",

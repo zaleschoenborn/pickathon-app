@@ -2,7 +2,7 @@
  "art_id": "ART-000068",
  "name": "B Boys",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The three of them form the band in Brooklyn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Brooklyn post-punk trio formed in 2014 (Britton Walker"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Brooklyn post-punk trio formed in 2014 (Britton Walker"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -82,7 +90,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Signed to Captured Tracks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -99,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dada made year-end lists at Earbuddy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -138,7 +152,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Dudu that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -155,7 +172,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dudu made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -173,7 +193,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Bad Decisions",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -185,7 +208,8 @@
    "evidence_venue": "Union Pool",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000068"
+   "art_id": "ART-000068",
+   "baseline": true
   },
   {
    "date": "2016-05-11",

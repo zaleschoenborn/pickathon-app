@@ -2,7 +2,7 @@
  "art_id": "ART-000140",
  "name": "Briscoe",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-09",
@@ -61,7 +64,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Austin band Briscoe"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -78,7 +86,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Their second album"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -95,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Fox/Off Broadway-type headline dates fall 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -112,7 +128,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -145,7 +164,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first time on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -163,7 +185,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Second album, produced again by Brad Cook",
+   "ital": [
+    "Second album"
+   ],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -181,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Souvenirs: 80 Years of John Prine",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -193,7 +223,8 @@
    "evidence_venue": "29th Street Ballroom",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000140"
+   "art_id": "ART-000140",
+   "baseline": true
   },
   {
    "date": "2022-12-18",

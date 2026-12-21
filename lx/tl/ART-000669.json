@@ -2,7 +2,7 @@
  "art_id": "ART-000669",
  "name": "Ken Pomeroy",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Christmas Lights in April",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Wall of Death lands on the Twisters soundtrack",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -99,7 +108,12 @@
    "glyph": "record",
    "bold": [
     "Cruel Joke"
-   ]
+   ],
+   "line": "Cruel Joke, on Rounder",
+   "ital": [
+    "Cruel Joke"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -132,7 +146,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Weeks before the Americana Honors",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -150,7 +167,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Americana Emerging Act of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -167,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -179,7 +202,8 @@
    "evidence_venue": "Antone's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000669"
+   "art_id": "ART-000669",
+   "baseline": true
   },
   {
    "date": "2026-02-14",

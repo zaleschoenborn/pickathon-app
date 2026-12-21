@@ -2,7 +2,7 @@
  "art_id": "ART-000555",
  "name": "Iris DeMent",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2006
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1992-09",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Infamous Angel"
-   ]
+   ],
+   "line": "Infamous Angel, on Philo",
+   "ital": [
+    "Infamous Angel"
+   ],
+   "show": true
   },
   {
    "date": "1994-04",
@@ -81,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released My Life on Warner Bros.",
+   "ital": [
+    "Released My Life"
+   ],
+   "show": false
   },
   {
    "date": "1995",
@@ -98,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1995",
@@ -115,7 +131,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1995",
@@ -132,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1996-10",
@@ -149,7 +171,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Way I Should on Warner Bros.",
+   "ital": [
+    "Released The Way I Should"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -166,7 +193,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004-10",
@@ -183,7 +213,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Lifeline on FlariElla",
+   "ital": [
+    "Released Lifeline"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -210,7 +245,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "An Arkansas voice on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -227,7 +265,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sing The Delta made year-end lists at American Songwriter, Pazz & Jop and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -244,7 +285,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Trackless Woods made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -263,7 +307,12 @@
    "glyph": "record",
    "bold": [
     "Released For Better"
-   ]
+   ],
+   "line": "Released For Better, or Worse",
+   "ital": [
+    "Released For Better"
+   ],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -280,7 +329,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -298,7 +350,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Americana's Trailblazer Award, from John Prine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -316,7 +371,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Workin' on a World, her seventh album",
+   "ital": [
+    "Workin' on a World"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -333,7 +393,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -350,7 +413,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "My Life made year-end lists at NPR Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -368,7 +434,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Big Thief at Red Rocks",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -380,7 +449,8 @@
    "evidence_venue": "Freight & Salvage",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000555"
+   "art_id": "ART-000555",
+   "baseline": true
   },
   {
    "date": "1993-07-21",

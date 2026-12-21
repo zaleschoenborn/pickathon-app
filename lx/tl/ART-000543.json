@@ -2,7 +2,7 @@
  "art_id": "ART-000543",
  "name": "Ian Thomas",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2008
@@ -39,7 +39,10 @@
    "glyph": "chart",
    "bold": [
     "No. 4"
-   ]
+   ],
+   "line": "'Painted Ladies' No. 4 Canada RPM 1973, only US Top 40 hit",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1974",
@@ -59,7 +62,10 @@
    "glyph": "flag",
    "bold": [
     "Painted Ladies,"
-   ]
+   ],
+   "line": "\"Painted Ladies,\" a Juno nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1974",
@@ -76,7 +82,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1989",
@@ -93,7 +102,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Album Graphics (1975–1989), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -150,7 +162,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Already a veteran",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -167,7 +182,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Debut album A Young Man's Blues; follow-up Live at Rockwood Music Hall.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -184,7 +202,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -217,7 +238,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -235,7 +259,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "How We Roll, his 19th solo album",
+   "ital": [
+    "How We Roll"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -247,7 +276,8 @@
    "evidence_venue": "Evening Muse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000543"
+   "art_id": "ART-000543",
+   "baseline": true
   },
   {
    "date": "2009-02-13",

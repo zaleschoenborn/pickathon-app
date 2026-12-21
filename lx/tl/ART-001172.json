@@ -2,7 +2,7 @@
  "art_id": "ART-001172",
  "name": "The Dead Tongues",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -42,7 +42,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -59,7 +62,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -77,7 +83,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Desert, the first Dead Tongues record",
+   "ital": [
+    "Desert"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -94,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -113,7 +127,12 @@
    "glyph": "chart",
    "bold": [
     "No. 2"
-   ]
+   ],
+   "line": "Unsung Passage listed No. 2 on The Bluegrass Situation top albums of 2018",
+   "ital": [
+    "Unsung Passage listed No. 2"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -130,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-05",
@@ -148,7 +170,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Unsung Passage, written in a camper near Asheville",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-06",
@@ -168,7 +193,12 @@
    "glyph": "record",
    "bold": [
     "Transmigration Blues"
-   ]
+   ],
+   "line": "Transmigration Blues, about little deaths and rebirths",
+   "ital": [
+    "Transmigration Blues"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -185,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-06",
@@ -203,7 +236,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two albums at once on Psychic Hotline",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -215,7 +251,8 @@
    "evidence_venue": "Cat's Cradle",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001172"
+   "art_id": "ART-001172",
+   "baseline": true
   },
   {
    "date": "2015-05-02",

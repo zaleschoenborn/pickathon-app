@@ -2,7 +2,7 @@
  "art_id": "ART-001247",
  "name": "Thee Sinseers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023,
   2026
@@ -46,7 +46,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "First singles on Colemine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-05",
@@ -80,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -119,7 +128,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -137,7 +149,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Sinseerly Yours, their debut, on Colemine",
+   "ital": [
+    "Sinseerly Yours"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -154,7 +171,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-03",
@@ -171,7 +191,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Debut album Sinseerly Yours (Colemine"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -204,7 +229,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back for Sunday on the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -222,7 +250,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Love Stories, on Colemine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -239,7 +270,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12",
@@ -256,7 +290,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -268,7 +305,8 @@
    "evidence_venue": "Reynolds Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001247"
+   "art_id": "ART-001247",
+   "baseline": true
   },
   {
    "date": "2022-04-14",

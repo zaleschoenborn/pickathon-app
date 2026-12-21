@@ -2,7 +2,7 @@
  "art_id": "ART-000854",
  "name": "MØTRIK",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022,
   2023
@@ -40,7 +40,12 @@
    "glyph": "record",
    "bold": [
     "Formed in Portland"
-   ]
+   ],
+   "line": "Formed in Portland, coveralls and fog",
+   "ital": [
+    "Formed in Portland"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -58,7 +63,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their first record, on Jealous Butcher",
+   "ital": [
+    "Their first record"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -76,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The double LP MØØN comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -93,7 +106,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -120,7 +136,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -159,7 +178,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with a Thursday night set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -177,7 +199,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "EARTH, their fourth record",
+   "ital": [
+    "EARTH"
+   ],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -196,7 +223,12 @@
    "glyph": "record",
    "bold": [
     "The band"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "The band"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -208,7 +240,8 @@
    "evidence_venue": "Polaris Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000854"
+   "art_id": "ART-000854",
+   "baseline": true
   }
  ]
 }

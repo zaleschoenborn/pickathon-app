@@ -2,7 +2,7 @@
  "art_id": "ART-000042",
  "name": "Andrew Alli",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Starts Last Night's Blues Band with Charles Hibbler",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-12",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Living Blues' Breaking Out column",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -102,7 +108,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The harmonica comes to the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -120,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Living Blues Critics' Poll award",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -132,7 +144,8 @@
    "evidence_venue": "Holland America Line - MS Eurodam",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000042"
+   "art_id": "ART-000042",
+   "baseline": true
   }
  ]
 }

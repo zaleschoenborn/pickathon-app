@@ -2,7 +2,7 @@
  "art_id": "ART-001361",
  "name": "Yob",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Mike Scheidt starts Yob in Eugene",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Elaborations of Carbon on 12th",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003-11",
@@ -71,7 +77,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Catharsis on Abstract Sounds",
+   "ital": [
+    "Released Catharsis"
+   ],
+   "show": false
   },
   {
    "date": "2004-10",
@@ -88,7 +99,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Illusion of Motion on Metal Blade",
+   "ital": [
+    "Released The Illusion of Motion"
+   ],
+   "show": false
   },
   {
    "date": "2005-09",
@@ -105,7 +121,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Unreal Never Lived on Metal Blade",
+   "ital": [
+    "Released The Unreal Never Lived"
+   ],
+   "show": false
   },
   {
    "date": "2009-07",
@@ -122,7 +143,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Great Cessation on Profound Lore",
+   "ital": [
+    "Released The Great Cessation"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -139,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Atma made year-end lists at SPIN and The Quietus Albums of The Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -157,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Rolling Stone's best metal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -174,7 +206,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Clearing The Path To Ascend made year-end lists at Decibel, PopMatters and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -191,7 +226,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Our Raw Heart made year-end lists at Consequence of Sound, Decibel and Loudwire",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-06",
@@ -210,7 +248,12 @@
    "glyph": "record",
    "bold": [
     "Our Raw Heart (Relapse"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Our Raw Heart (Relapse"
+   ],
+   "show": false
   },
   {
    "date": "2018-06",
@@ -229,7 +272,12 @@
    "glyph": "record",
    "bold": [
     "Eugene doom trio Yob"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Eugene doom trio Yob"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -262,7 +310,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Saturday at 10 in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-11",
@@ -280,7 +331,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Atma, remastered",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -298,7 +352,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Dave French takes over the drums",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -310,7 +367,8 @@
    "evidence_venue": "Dante's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001361"
+   "art_id": "ART-001361",
+   "baseline": true
   },
   {
    "date": "2011-07-12",

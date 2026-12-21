@@ -2,7 +2,7 @@
  "art_id": "ART-000826",
  "name": "Mike and the Moonpies",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019,
   2022
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "An Austin dancehall band forms",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -55,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -75,7 +81,12 @@
    "glyph": "record",
    "bold": [
     "Steak Night at the Prairie Rose"
-   ]
+   ],
+   "line": "Steak Night at the Prairie Rose, a year's-best contender",
+   "ital": [
+    "Steak Night at the Prairie Rose"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -108,7 +119,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Cheap Silver &amp; Solid Country Gold",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -153,7 +167,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A month before the Opry",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -171,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their Grand Ole Opry debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -189,7 +209,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "On Rolling Stone's country list again",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -206,7 +229,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -218,7 +244,8 @@
    "evidence_venue": "White Water Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000826"
+   "art_id": "ART-000826",
+   "baseline": true
   },
   {
    "date": "2013-08-15",

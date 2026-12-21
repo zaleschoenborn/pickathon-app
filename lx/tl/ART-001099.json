@@ -2,7 +2,7 @@
  "art_id": "ART-001099",
  "name": "Son Little",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Colossus on RJ's Electrical Connections",
+   "ital": [
+    "Released The Colossus"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -75,7 +80,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Months before The Things I Forgot",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -94,7 +102,12 @@
    "glyph": "record",
    "bold": [
     "Aaron Livingston"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Aaron Livingston"
+   ],
+   "show": false
   },
   {
    "date": "2014-11",
@@ -113,7 +126,12 @@
    "glyph": "record",
    "bold": [
     "The Things I Forgot EP (Nov 10"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "The Things I Forgot EP (Nov 10"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -130,7 +148,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -148,7 +169,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "His self-titled debut, nu-soul",
+   "ital": [
+    "His self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -165,7 +191,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-10",
@@ -182,7 +211,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Son Little on Anti-",
+   "ital": [
+    "Released Son Little"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -199,7 +233,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy for Best American Roots Performance (2016, credit belongs to Staples's record)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -217,7 +254,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "New Magic comes out on Anti-",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -234,7 +274,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "aloha made year-end lists at Double J",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -251,7 +294,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Like Neptune on Anti-",
+   "ital": [
+    "Released Like Neptune"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -269,7 +317,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "In Orbit, then a long tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -286,7 +337,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Cityfolk on Anti-",
+   "ital": [
+    "Released Cityfolk"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -298,7 +354,8 @@
    "evidence_venue": "Soda Bar",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001099"
+   "art_id": "ART-001099",
+   "baseline": true
   },
   {
    "date": "2015-06-10",

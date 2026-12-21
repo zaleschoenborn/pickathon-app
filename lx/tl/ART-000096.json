@@ -2,7 +2,7 @@
  "art_id": "ART-000096",
  "name": "Black Belt Eagle Scout",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mother of My Children made year-end lists at Digital Trends and Under the Radar",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-09",
@@ -81,7 +87,12 @@
    "glyph": "record",
    "bold": [
     "Mother of My Children"
-   ]
+   ],
+   "line": "Mother of My Children, her debut",
+   "ital": [
+    "Mother of My Children"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -126,7 +137,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A month before her second album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -143,7 +157,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -160,7 +177,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -180,7 +200,12 @@
    "glyph": "record",
    "bold": [
     "At the Party With My Brown Friends"
-   ]
+   ],
+   "line": "At the Party With My Brown Friends, self-produced",
+   "ital": [
+    "At the Party With My Brown Friends"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -197,7 +222,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "The Land"
+   ],
+   "show": false
   },
   {
    "date": "2023-02",
@@ -215,7 +245,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Land, the Water, the Sky",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-02",
@@ -234,7 +267,12 @@
    "glyph": "record",
    "bold": [
     "Black Belt Eagle Scout"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Black Belt Eagle Scout"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -246,7 +284,8 @@
    "evidence_venue": "Mississippi Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000096"
+   "art_id": "ART-000096",
+   "baseline": true
   },
   {
    "date": "2018-10-27",

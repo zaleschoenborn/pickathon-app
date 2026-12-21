@@ -2,7 +2,7 @@
  "art_id": "ART-000002",
  "name": "10 String Symphony",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -48,7 +48,12 @@
    "bold": [
     "Weight of the World",
     "No. 3"
-   ]
+   ],
+   "line": "Weight of the World, No. 3 in Bluegrass",
+   "ital": [
+    "Weight of the World"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -87,7 +92,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Two fiddles on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -105,7 +113,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Featured on NPR's World Cafe Nashville",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-07",
@@ -123,7 +134,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Generation Frustration, produced by Kris Drever",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -135,7 +149,8 @@
    "evidence_venue": "Cafe Nine",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000002"
+   "art_id": "ART-000002",
+   "baseline": true
   }
  ]
 }

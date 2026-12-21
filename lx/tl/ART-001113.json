@@ -2,7 +2,7 @@
  "art_id": "ART-001113",
  "name": "Steve Earle",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Guitar Town"
-   ]
+   ],
+   "line": "Guitar Town, his debut",
+   "ital": [
+    "Guitar Town"
+   ],
+   "show": true
   },
   {
    "date": "1987",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1987",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Country Song, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1987-05",
@@ -98,7 +109,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Exit 0 on MCA",
+   "ital": [
+    "Released Exit 0"
+   ],
+   "show": false
   },
   {
    "date": "1988",
@@ -115,7 +131,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Male Country Vocal Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1988-10",
@@ -132,7 +151,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Copperhead Road on UNI",
+   "ital": [
+    "Released Copperhead Road"
+   ],
+   "show": false
   },
   {
    "date": "1990-07",
@@ -149,7 +173,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Hard Way on MCA",
+   "ital": [
+    "Released The Hard Way"
+   ],
+   "show": false
   },
   {
    "date": "1995-02",
@@ -166,7 +195,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Train a Comin' on Warner Bros.",
+   "ital": [
+    "Released Train a Comin'"
+   ],
+   "show": false
   },
   {
    "date": "1996",
@@ -183,7 +217,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1996-03",
@@ -200,7 +237,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released I Feel Alright on E-Squared",
+   "ital": [
+    "Released I Feel Alright"
+   ],
+   "show": false
   },
   {
    "date": "1997",
@@ -217,7 +259,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1997-10",
@@ -234,7 +279,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released El Corazón on Warner",
+   "ital": [
+    "Released El Corazón"
+   ],
+   "show": false
   },
   {
    "date": "1999",
@@ -251,7 +301,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999-02",
@@ -268,7 +321,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Mountain on E-Squared",
+   "ital": [
+    "Released The Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2000",
@@ -285,7 +343,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Bluegrass Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000-06",
@@ -302,7 +363,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Transcendental Blues on E-Squared",
+   "ital": [
+    "Released Transcendental Blues"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -319,7 +385,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Jerusalem made year-end lists at SPIN",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -336,7 +405,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003-03",
@@ -353,7 +425,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Rules of Travel on Capitol",
+   "ital": [
+    "Released Rules of Travel"
+   ],
+   "show": false
   },
   {
    "date": "2004",
@@ -370,7 +447,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Honors Spirit of Americana Free Speech Award, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -389,7 +469,10 @@
    "glyph": "award",
    "bold": [
     "Spirit of Americana"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-08",
@@ -406,7 +489,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Revolution Starts Now on Artemis",
+   "ital": [
+    "Released The Revolution Starts Now"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -423,7 +511,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Best Contemporary Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -440,7 +531,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Solo Rock Vocal Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -457,7 +551,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Album of the Year and Artist of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005-02",
@@ -474,7 +571,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-09",
@@ -491,7 +591,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Washington Square Serenade on New West",
+   "ital": [
+    "Released Washington Square Serenade"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -508,7 +613,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Country Collaboration with Vocals, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -525,7 +633,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Song Written for Visual Media, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -542,7 +653,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Townes made year-end lists at Amazon Editors",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -559,7 +673,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -576,7 +693,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I'll Never Get Out of This World Alive made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -593,7 +713,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -610,7 +733,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-04",
@@ -627,7 +753,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Low Highway on New West",
+   "ital": [
+    "Released The Low Highway"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -644,7 +775,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best American Roots Song, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-02",
@@ -661,7 +795,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Terraplane on New West",
+   "ital": [
+    "Released Terraplane"
+   ],
+   "show": false
   },
   {
    "date": "2016-06",
@@ -678,7 +817,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Colvin & Earle on Fantasy",
+   "ital": [
+    "Released Colvin & Earle"
+   ],
+   "show": false
   },
   {
    "date": "2016-09",
@@ -695,7 +839,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -712,7 +859,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released So You Wannabe An Outlaw on Warner Bros.",
+   "ital": [
+    "Released So You Wannabe An Outlaw"
+   ],
+   "show": false
   },
   {
    "date": "2017-12",
@@ -729,7 +881,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-03",
@@ -746,7 +901,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released GUY on New West",
+   "ital": [
+    "Released GUY"
+   ],
+   "show": false
   },
   {
    "date": "2020-05",
@@ -763,7 +923,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ghosts of West Virginia on New West",
+   "ital": [
+    "Released Ghosts of West Virginia"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -780,7 +945,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for AMA Trailblazer, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-01",
@@ -797,7 +965,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released J.T. on New West",
+   "ital": [
+    "Released J.T."
+   ],
+   "show": false
   },
   {
    "date": "2022-05",
@@ -814,7 +987,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Jerry Jeff on New West",
+   "ital": [
+    "Released Jerry Jeff"
+   ],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -832,7 +1010,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Emmylou Harris inducts him into the Opry",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -865,7 +1046,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first time here, headlining",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -883,7 +1067,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Grammy for his Clifton Chenier tribute",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -900,7 +1087,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -912,7 +1102,8 @@
    "evidence_venue": "Rockefeller's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001113"
+   "art_id": "ART-001113",
+   "baseline": true
   },
   {
    "date": "1986-06-18",

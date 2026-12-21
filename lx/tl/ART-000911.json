@@ -2,7 +2,7 @@
  "art_id": "ART-000911",
  "name": "Otis Taylor",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2003
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Back to music after years away",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001-04",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released White African",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002-01",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Respect The Dead",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003",
@@ -98,7 +107,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Truth Is Not Fiction year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003-01",
@@ -115,7 +127,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Truth Is Not Fiction",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -133,7 +148,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Living Blues readers' best male blues artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -151,7 +169,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "A Blues Music Award for banjo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-06",
@@ -168,7 +189,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Pentatonic Wars and Love Songs",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-05",
@@ -187,7 +211,12 @@
    "glyph": "record",
    "bold": [
     "Released Clovis People"
-   ]
+   ],
+   "line": "Released Clovis People, Volume 3",
+   "ital": [
+    "Released Clovis People"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -205,7 +234,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "An NPR Tiny Desk concert for Otis Taylor",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-02",
@@ -222,7 +254,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Otis Taylor's Contraband on Telarc",
+   "ital": [
+    "Released Otis Taylor's Contraband"
+   ],
+   "show": false
   },
   {
    "date": "2013-02",
@@ -239,7 +276,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released My World Is Gone",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-02",
@@ -256,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Fantasizing About Being Black",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -268,7 +311,8 @@
    "evidence_venue": "Salle de la Cité",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000911"
+   "art_id": "ART-000911",
+   "baseline": true
   },
   {
    "date": "2003-02-09",

@@ -2,7 +2,7 @@
  "art_id": "ART-001012",
  "name": "Robyn Hitchcock",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Black Snake Diamond Role",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1982",
@@ -53,7 +56,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Groovy Decay on Albion Records",
+   "ital": [
+    "Released Groovy Decay"
+   ],
+   "show": false
   },
   {
    "date": "1984",
@@ -70,7 +78,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released I Often Dream of Trains on Midnight Music",
+   "ital": [
+    "Released I Often Dream of Trains"
+   ],
+   "show": false
   },
   {
    "date": "1995",
@@ -87,7 +100,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1996-08",
@@ -104,7 +120,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Moss Elixir on Warner Bros.",
+   "ital": [
+    "Released Moss Elixir"
+   ],
+   "show": false
   },
   {
    "date": "1999-07",
@@ -121,7 +142,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Jewels for Sophia on Warner Bros.",
+   "ital": [
+    "Released Jewels for Sophia"
+   ],
+   "show": false
   },
   {
    "date": "2004-10",
@@ -138,7 +164,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Spooked on Yep Roc",
+   "ital": [
+    "Released Spooked"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -155,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -172,7 +206,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-03",
@@ -189,7 +226,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Love From London on Yep Roc",
+   "ital": [
+    "Released Love From London"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -206,7 +248,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Man Upstairs made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -223,7 +268,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -256,7 +304,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The year of the Nashville record",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -273,7 +324,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Robyn Hitchcock made year-end lists at Slant Magazine and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-04",
@@ -293,7 +347,12 @@
    "glyph": "record",
    "bold": [
     "His 21st album"
-   ]
+   ],
+   "line": "His 21st album, with Gillian Welch harmonies",
+   "ital": [
+    "His 21st album"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -311,7 +370,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Shufflemania!, on Tiny Ghost Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -328,7 +390,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Shufflemania! made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -345,7 +410,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released 1967: Vacations in the Past on Tiny Ghost Records",
+   "ital": [
+    "Released 1967: Vacations in the Past"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -363,7 +433,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Confuser, then a full electric band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -380,7 +453,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Confuser made year-end lists at MOJO",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -392,7 +468,8 @@
    "evidence_venue": "The Venue",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001012"
+   "art_id": "ART-001012",
+   "baseline": true
   },
   {
    "date": "1985-07-01",

@@ -2,7 +2,7 @@
  "art_id": "ART-000797",
  "name": "Mary Halvorson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Electric Fruit on Thirsty Ear",
+   "ital": [
+    "Released Electric Fruit"
+   ],
+   "show": false
   },
   {
    "date": "2012-10",
@@ -61,7 +66,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mechanical Malfunction on Thirsty Ear",
+   "ital": [
+    "Released Mechanical Malfunction"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -78,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -95,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Meltframe made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-10",
@@ -112,7 +128,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Away With You on Firehouse 12",
+   "ital": [
+    "Released Away With You"
+   ],
+   "show": false
   },
   {
    "date": "2017-12",
@@ -131,7 +152,12 @@
    "glyph": "record",
    "bold": [
     "Released New American Songbooks"
-   ]
+   ],
+   "line": "Released New American Songbooks, Volume 1 on Sound American",
+   "ital": [
+    "Released New American Songbooks"
+   ],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -148,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Code Girl",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-09",
@@ -165,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Seed Triangular",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-09",
@@ -183,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "MacArthur Fellowship",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -200,7 +235,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released a tangle of stars",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -217,7 +255,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Artlessly Falling made year-end lists at Slate and The Wire",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -234,7 +275,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Amaryllis made year-end lists at Stereogum and The Wire",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-05",
@@ -251,7 +295,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Belladonna on Nonesuch",
+   "ital": [
+    "Released Belladonna"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -268,7 +317,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Cloudward made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -286,7 +338,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "About Ghosts, produced by John Dieterich",
+   "ital": [
+    "About Ghosts"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -319,7 +376,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Studied with Braxton at Wesleyan",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -336,7 +396,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Slo-Mo Neon Luminate Hoverings on Nonesuch",
+   "ital": [
+    "Released Slo-Mo Neon Luminate Hoverings"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -348,7 +413,8 @@
    "evidence_venue": "The Stone",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000797"
+   "art_id": "ART-000797",
+   "baseline": true
   },
   {
    "date": "2018-09-17",

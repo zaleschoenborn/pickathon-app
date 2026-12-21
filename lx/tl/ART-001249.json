@@ -2,7 +2,7 @@
  "art_id": "ART-001249",
  "name": "Theo Lawrence",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -37,7 +37,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Fnac's find of the month, his first album",
+   "ital": [
+    "Fnac's find of the month"
+   ],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -54,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sauce Piquante",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-02",
@@ -72,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Chérie, made in Austin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -111,7 +122,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Cherry Hill, the Edge, the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -128,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -146,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Louisville Palace and the Capitol Theatre",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -164,7 +184,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Havin' a Talk, duets with Melissa Carper",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -176,7 +199,8 @@
    "evidence_venue": "The End",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001249"
+   "art_id": "ART-001249",
+   "baseline": true
   },
   {
    "date": "2019-04-12",

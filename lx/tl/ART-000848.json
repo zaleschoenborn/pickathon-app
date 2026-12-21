@@ -2,7 +2,7 @@
  "art_id": "ART-000848",
  "name": "Moon Duo",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Ripley Johnson and Sanae Yamada start the duo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-02",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Escape on Woodsist",
+   "ital": [
+    "Released Escape"
+   ],
+   "show": false
   },
   {
    "date": "2011-03",
@@ -73,7 +81,12 @@
    "glyph": "record",
    "bold": [
     "Released Mazes on Sacred Bones"
-   ]
+   ],
+   "line": "Released Mazes on Sacred Bones, Souterrain Transmissions",
+   "ital": [
+    "Released Mazes"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -90,7 +103,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Circles made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-02",
@@ -110,7 +126,12 @@
    "glyph": "record",
    "bold": [
     "Shadow of the Sun"
-   ]
+   ],
+   "line": "Shadow of the Sun, on Sacred Bones",
+   "ital": [
+    "Shadow of the Sun"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -143,7 +164,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Motorik drones on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -160,7 +184,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -177,7 +204,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Occult Architecture, Vol. 1 made year-end lists at Piccadilly Records and musicOMH",
+   "ital": [
+    "Occult Architecture"
+   ],
+   "show": false
   },
   {
    "date": "2017-05",
@@ -195,7 +227,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Occult Architecture comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -212,7 +247,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Stars Are The Light made year-end lists at Drift and Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -230,7 +268,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Johnson's monthly NTS show, The Head Zone",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -242,7 +283,8 @@
    "evidence_venue": "Music Hall of Williamsburg",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000848"
+   "art_id": "ART-000848",
+   "baseline": true
   },
   {
    "date": "2010-07-20",

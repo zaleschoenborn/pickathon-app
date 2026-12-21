@@ -2,7 +2,7 @@
  "art_id": "ART-000630",
  "name": "Jourdan Thibodeaux et les Rôdailleurs",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Founds Les Rôdailleurs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -55,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "60 Minutes calls him Cajun music's rock star",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -88,7 +94,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Fiddle and French under the trees",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -106,7 +115,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Two nights, Grand Théâtre de Québec",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,7 +130,8 @@
    "evidence_venue": "Hideaway on Lee",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000630"
+   "art_id": "ART-000630",
+   "baseline": true
   },
   {
    "date": "2024-11-08",

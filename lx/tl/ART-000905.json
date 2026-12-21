@@ -2,7 +2,7 @@
  "art_id": "ART-000905",
  "name": "Operators",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -69,7 +72,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The EP1 year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -89,7 +95,12 @@
    "glyph": "record",
    "bold": [
     "EP1"
-   ]
+   ],
+   "line": "EP1, on Last Gang",
+   "ital": [
+    "EP1"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -106,7 +117,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Blue Wave made year-end lists at Earbuddy",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -124,7 +138,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Blue Wave, their first album",
+   "ital": [
+    "Blue Wave"
+   ],
+   "show": true
   },
   {
    "date": "2019-05",
@@ -144,7 +163,12 @@
    "glyph": "record",
    "bold": [
     "Radiant Dawn"
-   ]
+   ],
+   "line": "Radiant Dawn, Stereogum's Album of the Week",
+   "ital": [
+    "Radiant Dawn"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -156,7 +180,8 @@
    "evidence_venue": "The Monarch",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000905"
+   "art_id": "ART-000905",
+   "baseline": true
   },
   {
    "date": "2013-02-02",

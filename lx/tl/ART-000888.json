@@ -2,7 +2,7 @@
  "art_id": "ART-000888",
  "name": "Nikki Nair",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Renormalization Support Group",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -70,7 +73,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Closing the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -88,7 +94,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Set the Roof, with Hudson Mohawke",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-05",
@@ -105,7 +114,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released the Snake EP on LuckyMe.",
+   "ital": [
+    "Released the Snake EP"
+   ],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -122,7 +136,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released City of Careless Angels on Pizzaslime",
+   "ital": [
+    "Released City of Careless Angels"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -134,7 +153,8 @@
    "evidence_venue": "Holocene",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000888"
+   "art_id": "ART-000888",
+   "baseline": true
   },
   {
    "date": "2021-12-10",

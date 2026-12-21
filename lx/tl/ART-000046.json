@@ -2,7 +2,7 @@
  "art_id": "ART-000046",
  "name": "Andy Shauf",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Darker Days",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Breakthrough Artist of the Year (2013–2024), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -78,7 +84,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -96,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Party, on the Polaris shortlist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -113,7 +125,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Party made year-end lists at Exclaim, FLOOD and Gorilla vs. Bear",
+   "ital": [
+    "The Party made year-end lists at Exclaim"
+   ],
+   "show": true
   },
   {
    "date": "2016-05",
@@ -132,7 +149,12 @@
    "glyph": "record",
    "bold": [
     "The Party was his Anti- debut; he wrote"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "The Party was his Anti- debut; he wrote"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -171,7 +193,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Party, played that summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -189,7 +214,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Juno nomination for Breakthrough Artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-03",
@@ -206,7 +234,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -227,7 +258,12 @@
     "The Neon Skyline No.91 Canada",
     "No.91",
     "No.23"
-   ]
+   ],
+   "line": "The Neon Skyline No.91 Canada, No.23 US Heatseekers",
+   "ital": [
+    "The Neon Skyline No.91 Canada"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -244,7 +280,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Followed by The Neon Skyline.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -262,7 +301,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Neon Skyline comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-09",
@@ -281,7 +323,12 @@
    "glyph": "record",
    "bold": [
     "Released Wilds on Anti-"
-   ]
+   ],
+   "line": "Released Wilds on Anti-, Arts & Crafts",
+   "ital": [
+    "Released Wilds"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -298,7 +345,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Norm made year-end lists at A.V. Club, Far Out Magazine and No Ripcord",
+   "ital": [
+    "Norm made year-end lists at A.V. Club"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -316,7 +368,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Party returns as a double-vinyl anniversary edition",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -328,7 +383,8 @@
    "evidence_venue": "The Drake Hotel - Underground",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000046"
+   "art_id": "ART-000046",
+   "baseline": true
   },
   {
    "date": "2015-07-16",

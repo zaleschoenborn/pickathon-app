@@ -2,7 +2,7 @@
  "art_id": "ART-001332",
  "name": "White Denim",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Workout Holiday made year-end lists at The Guardian and musicOMH",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -70,7 +76,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -88,7 +97,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Fits brings a deal with Downtown Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -105,7 +117,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Fits made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -122,7 +137,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Last Day of Summer made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -140,7 +158,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "D comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -157,7 +178,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "D made year-end lists at Clash, Gorilla vs. Bear and MOJO",
+   "ital": [
+    "D made year-end lists at Clash"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -190,7 +216,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The year they toured with Wilco",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -207,7 +236,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Corsicana Lemonade made year-end lists at Gorilla vs. Bear, The Guardian and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-10",
@@ -225,7 +257,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Corsicana Lemonade, with Jeff Tweedy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-02",
@@ -242,7 +277,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -259,7 +297,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -277,7 +318,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Stiff reaches the UK Top 20",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -294,7 +338,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Stiff made year-end lists at Double J, Gorilla vs. Bear and MOJO",
+   "ital": [
+    "Stiff made year-end lists at Double J"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -311,7 +360,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Performance made year-end lists at Double J and Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-03",
@@ -328,7 +380,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Side Effects on City Slang",
+   "ital": [
+    "Released Side Effects"
+   ],
+   "show": false
   },
   {
    "date": "2020-05",
@@ -345,7 +402,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released World As A Waiting Room",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-11",
@@ -362,7 +422,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Raze Regal & White Denim Inc. on Bella Union",
+   "ital": [
+    "Released Raze Regal & White Denim Inc."
+   ],
+   "show": false
   },
   {
    "date": "2024-12",
@@ -379,7 +444,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released 12 on Bella Union",
+   "ital": [
+    "Released 12"
+   ],
+   "show": false
   },
   {
    "date": "2026-04",
@@ -396,7 +466,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released 13 on Bella Union",
+   "ital": [
+    "Released 13"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -408,7 +483,8 @@
    "evidence_venue": "Mohawk",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001332"
+   "art_id": "ART-001332",
+   "baseline": true
   },
   {
    "date": "2008-03-02",

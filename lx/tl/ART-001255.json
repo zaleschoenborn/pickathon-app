@@ -2,7 +2,7 @@
  "art_id": "ART-001255",
  "name": "Tift Merritt",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2014
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002-01",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Bramble Rose on Lost Highway",
+   "ital": [
+    "Released Bramble Rose"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -106,7 +120,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Tambourine, a Grammy nominee for Country Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -123,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -140,7 +160,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-02",
@@ -157,7 +180,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Another Country",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-06",
@@ -174,7 +200,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released See You On The Moon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-10",
@@ -194,7 +223,12 @@
    "glyph": "record",
    "bold": [
     "Traveling Alone"
-   ]
+   ],
+   "line": "Traveling Alone, her first for Yep Roc",
+   "ital": [
+    "Traveling Alone"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -239,7 +273,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Soulful country-folk on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-03",
@@ -256,7 +293,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Night on Sony Classical",
+   "ital": [
+    "Released Night"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -283,7 +325,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -301,7 +346,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Stitch of the World comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -318,7 +366,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Tambourine 20th-anniversary reissue plus Time and Patience: Tambourine Kitchen Recordings, Glastonbury and AmericanaFest slot",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-08",
@@ -335,7 +386,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Time and Patience",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -353,7 +407,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Kitchen sessions and catalog reissues from her vaults",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -370,7 +427,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sugar on One Riot Records",
+   "ital": [
+    "Released Sugar"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -382,7 +444,8 @@
    "evidence_venue": "Cat's Cradle",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001255"
+   "art_id": "ART-001255",
+   "baseline": true
   },
   {
    "date": "2001-11-17",

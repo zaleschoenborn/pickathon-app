@@ -2,7 +2,7 @@
  "art_id": "ART-001317",
  "name": "Wade Sapp",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opening for Colter Wall at First Avenue",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-07",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Radio Check",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -93,7 +99,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three sets in two days",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -105,7 +114,8 @@
    "evidence_venue": "Eddie's Attic",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001317"
+   "art_id": "ART-001317",
+   "baseline": true
   },
   {
    "date": "2022-05-31",

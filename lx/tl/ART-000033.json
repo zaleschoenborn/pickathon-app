@@ -2,7 +2,7 @@
  "art_id": "ART-000033",
  "name": "Allison de Groot & Tatiana Hargreaves",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Announced for the year COVID canceled",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-03",
@@ -55,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Hurricane Clarice comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -94,7 +100,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three years after the canceled year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-02",
@@ -112,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Celtic Connections, Glasgow's Royal Concert Hall",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -124,7 +136,8 @@
    "evidence_venue": "Glasgow Royal Concert Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000033"
+   "art_id": "ART-000033",
+   "baseline": true
   },
   {
    "date": "2024-02-12",

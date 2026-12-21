@@ -2,7 +2,7 @@
  "art_id": "ART-001284",
  "name": "Tune-Yards",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "BiRd-BrAiNs made year-end lists at Pitchfork and musicOMH",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -55,7 +58,12 @@
    "glyph": "record",
    "bold": [
     "Merrill Garbus's project"
-   ]
+   ],
+   "line": "Merrill Garbus's project, performing with bassist Nate Brenner since 2009.",
+   "ital": [
+    "Merrill Garbus's project"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -74,7 +82,10 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -95,7 +106,12 @@
     "Time No. 6",
     "No. 6",
     "No. 13"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Time No. 6"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -113,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "w h o k i l l, the Village Voice's best",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -130,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -147,7 +169,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "Nikki Nack made year-end lists at BBC Radio 6 Music, Clash and Double J",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-05",
@@ -167,7 +192,12 @@
    "glyph": "chart",
    "bold": [
     "Nikki Nack"
-   ]
+   ],
+   "line": "Nikki Nack, on 4AD, reaches the rock chart",
+   "ital": [
+    "Nikki Nack"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -206,7 +236,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Loops and drums that stood out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -223,7 +256,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-01",
@@ -240,7 +276,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -257,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "sketchy. made year-end lists at Far Out Magazine and Sound Opinions",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -275,7 +317,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Better Dreaming comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -292,7 +337,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Show Me on Kill Rock Stars",
+   "ital": [
+    "Released Show Me"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -304,7 +354,8 @@
    "evidence_venue": "Scotiabank Saddledome",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001284"
+   "art_id": "ART-001284",
+   "baseline": true
   },
   {
    "date": "2014-09-04",

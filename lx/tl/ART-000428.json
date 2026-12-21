@@ -2,7 +2,7 @@
  "art_id": "ART-000428",
  "name": "FEELS",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -61,7 +64,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -78,7 +84,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Post Earth on Wichita",
+   "ital": [
+    "Released Post Earth"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -111,7 +122,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -123,7 +137,8 @@
    "evidence_venue": "The Echo",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000428"
+   "art_id": "ART-000428",
+   "baseline": true
   }
  ]
 }

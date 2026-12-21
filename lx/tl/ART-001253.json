@@ -2,7 +2,7 @@
  "art_id": "ART-001253",
  "name": "Those Darlins",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Those Darlins form in Murfreesboro"
-   ]
+   ],
+   "line": "Those Darlins form in Murfreesboro, Tennessee",
+   "ital": [
+    "Those Darlins form in Murfreesboro"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -58,7 +63,12 @@
    "glyph": "record",
    "bold": [
     "Debut Those Darlins"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Debut Those Darlins"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -75,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -93,7 +106,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Screws Get Loose, on Oh Wow Dang",
+   "ital": [
+    "Screws Get Loose"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -111,7 +129,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Blur the Line, their third record, comes out",
+   "ital": [
+    "Blur the Line"
+   ],
+   "show": true
   },
   {
    "date": "2013-10",
@@ -128,7 +151,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Blur the Line on Oh Wow Dang Records",
+   "ital": [
+    "Released Blur the Line"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -173,7 +201,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Blur the Line",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-07",
@@ -190,7 +221,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -211,7 +245,10 @@
     "Blur the Line,",
     "Into the Wilderness",
     "That Man."
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -229,7 +266,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Final shows, then the end",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -241,7 +281,8 @@
    "evidence_venue": "IOTA Club & Cafe",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001253"
+   "art_id": "ART-001253",
+   "baseline": true
   },
   {
    "date": "2009-09-28",

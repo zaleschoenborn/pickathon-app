@@ -2,7 +2,7 @@
  "art_id": "ART-000810",
  "name": "Melissa Ferrick",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Singer-songwriter from Ipswich"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Singer-songwriter from Ipswich"
+   ],
+   "show": false
   },
   {
    "date": "1992",
@@ -55,7 +60,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1993-07",
@@ -75,7 +83,12 @@
    "glyph": "record",
    "bold": [
     "Massive Blur"
-   ]
+   ],
+   "line": "Massive Blur, on Atlantic",
+   "ital": [
+    "Massive Blur"
+   ],
+   "show": true
   },
   {
    "date": "1998-02",
@@ -92,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Everything I Need",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999",
@@ -109,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -148,7 +167,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Long after going independent",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -165,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -183,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Signed to Kill Rock Stars",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -195,7 +223,8 @@
    "evidence_venue": "Upstairs at The Garage",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000810"
+   "art_id": "ART-000810",
+   "baseline": true
   },
   {
    "date": "1996-08-21",

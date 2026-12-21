@@ -2,7 +2,7 @@
  "art_id": "ART-001199",
  "name": "The Marías",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -42,7 +42,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "First EP Superclean, Vol. I, released November 3 2017.",
+   "ital": [
+    "First EP Superclean"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -60,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Superclean, Vol. II",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-05",
@@ -77,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -95,7 +106,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "CINEMA, their first full-length, on Atlantic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -112,7 +126,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "CINEMA made year-end lists at KCRW and RIFF",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -129,7 +146,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-05",
@@ -146,7 +166,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Un Verano Sin Ti on Rimas",
+   "ital": [
+    "Released Un Verano Sin Ti"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -166,7 +191,12 @@
    "bold": [
     "No One Noticed",
     "No. 22"
-   ]
+   ],
+   "line": "No One Noticed reached No. 22 Hot 100, 6x Platinum",
+   "ital": [
+    "No One Noticed"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -186,7 +216,12 @@
    "bold": [
     "Submarine debuted at No. 17 US and is",
     "No. 17"
-   ]
+   ],
+   "line": "Submarine debuted at No. 17 US and is RIAA Platinum",
+   "ital": [
+    "Submarine debuted at No. 17 US and is"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -203,7 +238,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -221,7 +259,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Submarine, their next album, comes out",
+   "ital": [
+    "Submarine"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -238,7 +281,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Submarine made year-end lists at Business Insider, Coup De Main and EARMILK",
+   "ital": [
+    "Submarine made year-end lists at Business Insider"
+   ],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -255,7 +303,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-01",
@@ -272,7 +323,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-02",
@@ -289,7 +343,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -301,7 +358,8 @@
    "evidence_venue": "The Echo",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001199"
+   "art_id": "ART-001199",
+   "baseline": true
   },
   {
    "date": "2017-10-19",

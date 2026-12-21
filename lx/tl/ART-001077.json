@@ -2,7 +2,7 @@
  "art_id": "ART-001077",
  "name": "Sierra Hull",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Bluegrass mandolinist and singer"
-   ]
+   ],
+   "line": "Bluegrass mandolinist and singer, born 27 Sept 1991; signed to Rounder at 13.",
+   "ital": [
+    "Bluegrass mandolinist and singer"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-05",
@@ -80,7 +88,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Secrets on Rounder",
+   "ital": [
+    "Released Secrets"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -97,7 +110,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-03",
@@ -114,7 +130,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Daybreak on Rounder",
+   "ital": [
+    "Released Daybreak"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -132,7 +153,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "First woman IBMA Mandolin Player of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-01",
@@ -152,7 +176,12 @@
    "glyph": "record",
    "bold": [
     "Weighted Mind"
-   ]
+   ],
+   "line": "Weighted Mind, mostly mandolin and bass, comes out",
+   "ital": [
+    "Weighted Mind"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -169,7 +198,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album and Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -208,7 +240,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A Saturday morning in the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -227,7 +262,10 @@
    "glyph": "award",
    "bold": [
     "Spitfire"
-   ]
+   ],
+   "line": "Newest: a Grammy nomination for Best American Roots Song for \"Spitfire\" at the 68th",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -244,7 +282,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -264,7 +305,10 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "25 Trips, No. 1 bluegrass album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -281,7 +325,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won 2021 award winners, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -298,7 +345,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won IBMA Mandolin Player of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -316,7 +366,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Starts touring with Béla Fleck's band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -333,7 +386,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -350,7 +406,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -367,7 +426,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Arrangement, Instrumental or a Cappella, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -384,7 +446,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Tip Toe High Wire",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -401,7 +466,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "By 2026 she is playing the Grand Ole Opry House and the Ryman",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -418,7 +486,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Americana Performance, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -430,7 +501,8 @@
    "evidence_venue": "Station Inn",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001077"
+   "art_id": "ART-001077",
+   "baseline": true
   },
   {
    "date": "2009-08-29",

@@ -2,7 +2,7 @@
  "art_id": "ART-001336",
  "name": "Widowspeak",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Molly Hamilton starts Widowspeak in Brooklyn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-08",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Widowspeak on Captured Tracks",
+   "ital": [
+    "Released Widowspeak"
+   ],
+   "show": false
   },
   {
    "date": "2013-01",
@@ -79,7 +87,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Almanac on Captured Tracks",
+   "ital": [
+    "Released Almanac"
+   ],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -96,7 +109,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released All Yours on Captured Tracks",
+   "ital": [
+    "Released All Yours"
+   ],
+   "show": false
   },
   {
    "date": "2017-08",
@@ -113,7 +131,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Expect the Best on Captured Tracks",
+   "ital": [
+    "Released Expect the Best"
+   ],
+   "show": false
   },
   {
    "date": "2020-08",
@@ -130,7 +153,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Plum on Captured Tracks",
+   "ital": [
+    "Released Plum"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -148,7 +176,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Jacket",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -187,7 +218,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back in the Northwest",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -205,7 +239,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Roses, their first album in four years",
+   "ital": [
+    "Roses"
+   ],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -222,7 +261,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -240,7 +282,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Leeds, Glasgow, London's Scala and Paris",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -259,7 +304,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Closed their Roses summer tour in Spokane, Washington.",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-31",
@@ -278,7 +326,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played the Otis Mountain Get Down festival in Elizabethtown, New York.",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -290,7 +341,8 @@
    "evidence_venue": "Death By Audio",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001336"
+   "art_id": "ART-001336",
+   "baseline": true
   },
   {
    "date": "2011-11-11",

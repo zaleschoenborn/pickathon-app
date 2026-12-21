@@ -2,7 +2,7 @@
  "art_id": "ART-000794",
  "name": "Martha Scanlan",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2006,
   2007,
@@ -41,7 +41,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "On the Cold Mountain soundtrack",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -74,7 +77,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The farm&#x27;s first summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -113,7 +119,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The West Was Burning that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -130,7 +139,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-02",
@@ -148,7 +160,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The West Was Burning",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -187,7 +202,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three more sets",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -220,7 +238,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Fir Meadows stage",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -265,7 +286,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back nine years on",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -277,7 +301,8 @@
    "evidence_venue": "The Catalyst",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000794"
+   "art_id": "ART-000794",
+   "baseline": true
   },
   {
    "date": "2006-05-07",

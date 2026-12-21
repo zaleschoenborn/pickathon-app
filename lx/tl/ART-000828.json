@@ -2,7 +2,7 @@
  "art_id": "ART-000828",
  "name": "Mike Compton & David Grier",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Compton is a Bill Monroe-influenced mandolinist from Mississippi.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1989",
@@ -55,7 +58,12 @@
    "glyph": "record",
    "bold": [
     "Rounder album Climbing the Walls"
-   ]
+   ],
+   "line": "Rounder album Climbing the Walls, IBMA Album of the Year nominee.",
+   "ital": [
+    "Rounder album Climbing the Walls"
+   ],
+   "show": true
   },
   {
    "date": "1997",
@@ -72,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -90,7 +101,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "O Brother wins Album of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -123,7 +137,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A duo on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -141,7 +158,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Climbing the Walls, an IBMA nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -159,7 +179,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Grier's solo acoustic dates that fall",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

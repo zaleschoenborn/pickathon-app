@@ -2,7 +2,7 @@
  "art_id": "ART-000659",
  "name": "Kassi Valazza",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022,
   2025
@@ -46,7 +46,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Dear Dead Days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -85,7 +88,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Her first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -102,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Kassi Valazza Knows Nothing made year-end lists at whynow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-02",
@@ -120,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Moves from Portland to New Orleans",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -153,7 +165,12 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The goodbye record, home",
+   "ital": [
+    "The goodbye record"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -171,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Uncut's best albums of the year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -189,7 +209,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "From Newman Street, on Loose",
+   "ital": [
+    "From Newman Street"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -201,7 +226,8 @@
    "evidence_venue": "Alberta Street Pub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000659"
+   "art_id": "ART-000659",
+   "baseline": true
   },
   {
    "date": "2023-05-30",

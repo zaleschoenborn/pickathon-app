@@ -2,7 +2,7 @@
  "art_id": "ART-000709",
  "name": "Laura Gibson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008,
   2009,
@@ -48,7 +48,12 @@
    "glyph": "record",
    "bold": [
     "Born Aug 9"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born Aug 9"
+   ],
+   "show": false
   },
   {
    "date": "2006-11",
@@ -65,7 +70,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released If You Come to Greet Me on Souterrain Transmissions",
+   "ital": [
+    "Released If You Come to Greet Me"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -104,7 +114,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Her first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -121,7 +134,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -138,7 +154,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "First artist ever on NPR Tiny Desk",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-04",
@@ -155,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Earlier, one of the inaugural Tiny Desks (Apr 18 2008)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -188,7 +210,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -208,7 +233,10 @@
    "glyph": "radio",
    "bold": [
     "Beasts of Seasons"
-   ]
+   ],
+   "line": "Beasts of Seasons, an NPR First Listen",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -265,7 +293,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The La Grande year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-01",
@@ -285,7 +316,12 @@
    "glyph": "record",
    "bold": [
     "La Grande comes"
-   ]
+   ],
+   "line": "La Grande comes out on Barsuk",
+   "ital": [
+    "La Grande comes"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -303,7 +339,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Empire Builder comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -320,7 +359,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Goners on Barsuk",
+   "ital": [
+    "Released Goners"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -340,7 +384,10 @@
    "glyph": "flag",
    "bold": [
     "Sylvia"
-   ]
+   ],
+   "line": "Signs with Loose Music, releases \"Sylvia\"",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -352,7 +399,8 @@
    "evidence_venue": "Union Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000709"
+   "art_id": "ART-000709",
+   "baseline": true
   },
   {
    "date": "2007-01-18",

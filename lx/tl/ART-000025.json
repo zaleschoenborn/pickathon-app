@@ -2,7 +2,7 @@
  "art_id": "ART-000025",
  "name": "Alela Diane",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2009,
@@ -51,7 +51,12 @@
    "glyph": "record",
    "bold": [
     "Born April 20"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born April 20"
+   ],
+   "show": false
   },
   {
    "date": "1983",
@@ -70,7 +75,12 @@
    "glyph": "record",
    "bold": [
     "Born Apr 20"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born Apr 20"
+   ],
+   "show": false
   },
   {
    "date": "2004",
@@ -89,7 +99,12 @@
    "glyph": "record",
    "bold": [
     "The Pirate's Gospel was self-released in 2004"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "The Pirate's Gospel was self-released in 2004"
+   ],
+   "show": false
   },
   {
    "date": "2004",
@@ -106,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-10",
@@ -123,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Pirate's Gospel",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -168,7 +189,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Four sets in one weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -201,7 +225,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "To Be Still that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -219,7 +246,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "To Be Still makes Uncut's year list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -236,7 +266,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -263,7 +296,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Sunday morning, Mountain View",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -282,7 +318,10 @@
    "glyph": "chart",
    "bold": [
     "No. 158"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -315,7 +354,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A Workshop Barn set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-06",
@@ -332,7 +374,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released About Farewell on Rusted Blue",
+   "ital": [
+    "Released About Farewell"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -349,7 +396,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -388,7 +438,12 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Cusp, a record about motherhood",
+   "ital": [
+    "Cusp"
+   ],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -406,7 +461,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Cusp, her record about motherhood, comes out",
+   "ital": [
+    "Cusp"
+   ],
+   "show": true
   },
   {
    "date": "2022-10",
@@ -423,7 +483,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Looking Glass on naïve",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -462,7 +525,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Who&#x27;s Keeping Time? just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -480,7 +546,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Who's Keeping Time? on MOJO's year list",
+   "ital": [
+    "Who's Keeping Time?"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -492,7 +563,8 @@
    "evidence_venue": "The Mint",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000025"
+   "art_id": "ART-000025",
+   "baseline": true
   },
   {
    "date": "2007-11-30",

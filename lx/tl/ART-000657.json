@@ -2,7 +2,7 @@
  "art_id": "ART-000657",
  "name": "Karma Rivera",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "By now she is rapping for good",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -80,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "I Need to Start a Garden",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -119,7 +128,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A year after her debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -136,7 +148,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Debut full-length Priceless, with an Alberta Abbey release show on Oct 3, 2025.",
+   "ital": [
+    "Debut full-length Priceless"
+   ],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -155,7 +172,12 @@
    "glyph": "record",
    "bold": [
     "Karma Rivera"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Karma Rivera"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -167,7 +189,8 @@
    "evidence_venue": "Doug Fir Lounge",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000657"
+   "art_id": "ART-000657",
+   "baseline": true
   }
  ]
 }

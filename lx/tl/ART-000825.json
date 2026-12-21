@@ -2,7 +2,7 @@
  "art_id": "ART-000825",
  "name": "Mikal Cronin",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -36,7 +36,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mikal Cronin made year-end lists at Amazon, Consequence of Sound and Uncut",
+   "ital": [
+    "Mikal Cronin made year-end lists at Amazon"
+   ],
+   "show": true
   },
   {
    "date": "2011-09",
@@ -56,7 +61,12 @@
    "glyph": "record",
    "bold": [
     "His self-titled debut"
-   ]
+   ],
+   "line": "His self-titled debut, on Trouble in Mind",
+   "ital": [
+    "His self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -73,7 +83,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "MCII made year-end lists at Consequence of Sound, Exclaim! and No Ripcord",
+   "ital": [
+    "MCII made year-end lists at Consequence of Sound"
+   ],
+   "show": true
   },
   {
    "date": "2013-05",
@@ -93,7 +108,12 @@
    "glyph": "record",
    "bold": [
     "MCII"
-   ]
+   ],
+   "line": "MCII, his first for Merge",
+   "ital": [
+    "MCII"
+   ],
+   "show": true
   },
   {
    "date": "2013-07",
@@ -110,7 +130,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -143,7 +166,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after MCII",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-05",
@@ -160,7 +186,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "His third album"
+   ],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -177,7 +208,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "MCIII drew a Metascore of 72 from 22 critic reviews; Paste gave it 8.0.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -195,7 +229,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Seeker comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -212,7 +249,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Seeker made year-end lists at No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-06",
@@ -229,7 +269,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Switched-On Seeker on Merge",
+   "ital": [
+    "Released Switched-On Seeker"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -247,7 +292,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "East Coast club dates that spring",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -259,7 +307,8 @@
    "evidence_venue": "Beachland Ballroom & Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000825"
+   "art_id": "ART-000825",
+   "baseline": true
   },
   {
    "date": "2012-06-07",

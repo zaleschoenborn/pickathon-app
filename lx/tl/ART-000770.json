@@ -2,7 +2,7 @@
  "art_id": "ART-000770",
  "name": "Mac DeMarco",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014,
   2016
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Alternative Album of the Year (2003–present), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "2 made year-end lists at Beats Per Minute, Complex and Crack Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Rock and Roll Night Club made year-end lists at Beats Per Minute",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -88,7 +97,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Canadian songwriter who recorded as Makeout Videotape before signing to Captured Tracks in 2012.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -105,7 +117,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Polaris Music Prize, Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -122,7 +137,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Breakthrough Artist of the Year (2013–2024), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -167,7 +185,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Salad Days summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -184,7 +205,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -202,7 +226,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Salad Days, Pitchfork's Best New Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -219,7 +246,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Salad Days made year-end lists at A.V. Club, Amazon and American Songwriter",
+   "ital": [
+    "Salad Days made year-end lists at A.V. Club"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -236,7 +268,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-04",
@@ -255,7 +290,12 @@
    "glyph": "record",
    "bold": [
     "Salad Days (Apr 1"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Salad Days (Apr 1"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -272,7 +312,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Another One made year-end lists at Blare, Crack Magazine and NME",
+   "ital": [
+    "Another One made year-end lists at Blare"
+   ],
+   "show": true
   },
   {
    "date": "2015-03",
@@ -289,7 +334,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -322,7 +370,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -340,7 +391,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "This Old Dog comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -357,7 +411,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-12",
@@ -374,7 +431,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -391,7 +451,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "The album"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -409,7 +474,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Here Comes the Cowboy, on his own label",
+   "ital": [
+    "Here Comes the Cowboy"
+   ],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -426,7 +496,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Music on Stones Throw",
+   "ital": [
+    "Released Music"
+   ],
+   "show": false
   },
   {
    "date": "2023-01",
@@ -443,7 +518,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Five Easy Hot Dogs on Mac's Record Label",
+   "ital": [
+    "Released Five Easy Hot Dogs"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -460,7 +540,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Guitar made year-end lists at Hot Press",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -478,7 +561,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring Mexico, after Guitar in 2025",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -490,7 +576,8 @@
    "evidence_venue": "Cameo Gallery",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000770"
+   "art_id": "ART-000770",
+   "baseline": true
   },
   {
    "date": "2012-05-10",

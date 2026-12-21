@@ -2,7 +2,7 @@
  "art_id": "ART-001010",
  "name": "Robert Ellis",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "The Great Rearranger comes out"
-   ]
+   ],
+   "line": "The Great Rearranger comes out, self-released",
+   "ital": [
+    "The Great Rearranger comes out"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -59,7 +64,12 @@
    "glyph": "record",
    "bold": [
     "Photographs"
-   ]
+   ],
+   "line": "Photographs, on New West",
+   "ital": [
+    "Photographs"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -76,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Photographs made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -109,7 +122,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "An Americana emerging act",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -126,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -143,7 +162,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -160,7 +182,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -177,7 +202,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-02",
@@ -195,7 +223,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Lights from the Chemical Plant",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -212,7 +243,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -229,7 +263,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Robert Ellis made year-end lists at American Songwriter and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -247,7 +284,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Texas Piano Man, his next record, comes out",
+   "ital": [
+    "Texas Piano Man"
+   ],
+   "show": true
   },
   {
    "date": "2023-05",
@@ -264,7 +306,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Yesterday’s News",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -276,7 +321,8 @@
    "evidence_venue": "Cactus Café, University of Texas",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001010"
+   "art_id": "ART-001010",
+   "baseline": true
   },
   {
    "date": "2011-07-06",

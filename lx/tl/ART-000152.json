@@ -2,7 +2,7 @@
  "art_id": "ART-000152",
  "name": "Butcher Brown",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released All Purpose Music",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "An NPR Tiny Desk (Home) concert",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -71,7 +77,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Butcher Brown Presents Triple Trey on Concord Jazz",
+   "ital": [
+    "Released Butcher Brown Presents Triple Trey"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -116,7 +127,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Solar Music summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-10",
@@ -136,7 +150,12 @@
    "glyph": "record",
    "bold": [
     "Solar Music"
-   ]
+   ],
+   "line": "Solar Music, on Concord Jazz",
+   "ital": [
+    "Solar Music"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -154,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Newlin Music Prize for Solar Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -174,7 +196,12 @@
    "glyph": "record",
    "bold": [
     "Letters From the Atlantic"
-   ]
+   ],
+   "line": "Letters From the Atlantic, with Nicholas Payton",
+   "ital": [
+    "Letters From the Atlantic"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -186,7 +213,8 @@
    "evidence_venue": "The Camel",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000152"
+   "art_id": "ART-000152",
+   "baseline": true
   },
   {
    "date": "2017-06-17",

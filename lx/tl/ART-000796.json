@@ -2,7 +2,7 @@
  "art_id": "ART-000796",
  "name": "Mary Flower",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2005
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "From Denver to Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -81,7 +87,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Fingerstyle blues on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -99,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "The first of three Blues Music Award nominations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -116,7 +128,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -133,7 +148,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Blues Music Award nominee Ragpicker String Band (Blues Foundation), Blues Music Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -151,7 +169,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Cascade Blues Association Hall of Fame",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -169,7 +190,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Folk Alliance West's Best of the West",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -181,7 +205,8 @@
    "evidence_venue": "Fox Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000796"
+   "art_id": "ART-000796",
+   "baseline": true
   },
   {
    "date": "2003-07-26",

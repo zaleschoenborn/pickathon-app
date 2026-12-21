@@ -2,7 +2,7 @@
  "art_id": "ART-001131",
  "name": "SUSTO",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their first self-titled album comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -82,7 +85,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The &amp; I&#x27;m Fine Today year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -100,7 +106,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "& I'm Fine Today comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -117,7 +126,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -134,7 +146,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-07",
@@ -154,7 +169,12 @@
    "glyph": "record",
    "bold": [
     "My Entire Life"
-   ]
+   ],
+   "line": "My Entire Life, on New West",
+   "ital": [
+    "My Entire Life"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -172,7 +192,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Osborne's Charleston residency of full-album sets",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -184,7 +207,8 @@
    "evidence_venue": "Axe & Fiddle",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001131"
+   "art_id": "ART-001131",
+   "baseline": true
   },
   {
    "date": "2015-11-03",

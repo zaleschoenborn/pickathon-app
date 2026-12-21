@@ -2,7 +2,7 @@
  "art_id": "ART-000777",
  "name": "Malcolm Holcombe",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Born Sept 2 1955 in Weaverville"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born Sept 2 1955 in Weaverville"
+   ],
+   "show": false
   },
   {
    "date": "1994",
@@ -55,7 +60,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First solo recording"
+   ],
+   "show": false
   },
   {
    "date": "1994",
@@ -73,7 +83,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "His folk-blues first on record",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -90,7 +103,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "A Hundred Lies"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -123,7 +141,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Folk-blues on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -140,7 +161,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Another Black Hole",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -160,7 +184,12 @@
    "glyph": "record",
    "bold": [
     "Pretty Little Troubles"
-   ]
+   ],
+   "line": "Pretty Little Troubles, with Darrell Scott",
+   "ital": [
+    "Pretty Little Troubles"
+   ],
+   "show": true
   },
   {
    "date": "2021-08",
@@ -177,7 +206,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Tricks of the Trade",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-03",
@@ -195,7 +227,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Malcolm Holcombe dies in Asheville, at 68",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -207,7 +242,8 @@
    "evidence_venue": "Evening Muse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000777"
+   "art_id": "ART-000777",
+   "baseline": true
   },
   {
    "date": "2003-09-13",

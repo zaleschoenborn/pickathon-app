@@ -2,7 +2,7 @@
  "art_id": "ART-000763",
  "name": "Luke Bell",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Luke Bell made year-end lists at Uproxx",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-06",
@@ -71,7 +77,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "His self-titled album, produced by Andrija Tokic",
+   "ital": [
+    "His self-titled album"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -110,7 +121,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Honky-tonk fifty years out of date",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -128,7 +142,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Best Male Honky Tonk Artist, Ameripolitans",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-08",
@@ -146,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "News comes that Luke Bell has died",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -164,7 +184,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The King Is Back, a posthumous record",
+   "ital": [
+    "The King Is Back"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -176,7 +201,8 @@
    "evidence_venue": "The Evening Muse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000763"
+   "art_id": "ART-000763",
+   "baseline": true
   },
   {
    "date": "2016-05-01",

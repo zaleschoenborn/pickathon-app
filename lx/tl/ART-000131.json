@@ -2,7 +2,7 @@
  "art_id": "ART-000131",
  "name": "Brent Cobb",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Shine On Rainy Day, a Grammy nominee",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-10",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Shine On Rainy Day"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Shine On Rainy Day"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -103,7 +111,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "An Americana emerging-act nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -120,7 +131,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -137,7 +151,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Shine on Rainy Day made year-end lists at The Independent",
+   "ital": [
+    "Shine"
+   ],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -154,7 +173,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -171,7 +193,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -188,7 +213,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Providence Canyon made year-end lists at PopMatters, Rolling Stone and The Independent",
+   "ital": [
+    "Providence Canyon made year-end lists at PopMatters"
+   ],
+   "show": false
   },
   {
    "date": "2018-05",
@@ -206,7 +236,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Providence Canyon comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -223,7 +256,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Keep ‘Em on They Toes made year-end lists at Rolling Stone",
+   "ital": [
+    "Keep ‘Em"
+   ],
+   "show": true
   },
   {
    "date": "2022-01",
@@ -242,7 +280,12 @@
    "glyph": "record",
    "bold": [
     "Released And Now"
-   ]
+   ],
+   "line": "Released And Now, Let's Turn to Page… on Ol' Buddy Records",
+   "ital": [
+    "Released And Now"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -259,7 +302,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Southern Star made year-end lists at PopMatters and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -277,7 +323,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Ain't Rocked In A While comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -289,7 +338,8 @@
    "evidence_venue": "The Lyric Oxford",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000131"
+   "art_id": "ART-000131",
+   "baseline": true
   },
   {
    "date": "2012-06-21",

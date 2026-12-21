@@ -2,7 +2,7 @@
  "art_id": "ART-000162",
  "name": "Califone",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Roomsound on Thrill Jockey",
+   "ital": [
+    "Released Roomsound"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -61,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Quicksand / Cradlesnakes made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -78,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Heron King Blues made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -95,7 +106,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Roots & Crowns made year-end lists at A.V. Club, Cokemachineglow and Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -112,7 +126,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "All My Friends Are Funeral Singers made year-end lists at Cokemachineglow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -151,7 +168,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -168,7 +188,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Stitches made year-end lists at Cokemachineglow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-02",
@@ -185,7 +208,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Echo Mine on Jealous Butcher",
+   "ital": [
+    "Released Echo Mine"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -202,7 +230,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "villagers made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -219,7 +250,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Villager's Companion on Jealous Butcher",
+   "ital": [
+    "Released The Villager's Companion"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -231,7 +267,8 @@
    "evidence_venue": "Great American Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000162"
+   "art_id": "ART-000162",
+   "baseline": true
   },
   {
    "date": "2000-04-15",

@@ -2,7 +2,7 @@
  "art_id": "ART-000377",
  "name": "Drive-By Truckers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The band starts in the South",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1998-03",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Gangstabilly on Soul Dump Records",
+   "ital": [
+    "Released Gangstabilly"
+   ],
+   "show": false
   },
   {
    "date": "1999-05",
@@ -79,7 +87,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Pizza Deliverance on Soul Dump Records",
+   "ital": [
+    "Released Pizza Deliverance"
+   ],
+   "show": false
   },
   {
    "date": "2001",
@@ -96,7 +109,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Southern Rock Opera made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -113,7 +129,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Southern Rock Opera made year-end lists at SPIN",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -130,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Decoration Day made year-end lists at SPIN",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -147,7 +169,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -164,7 +189,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-08",
@@ -181,7 +209,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Dirty South on New West",
+   "ital": [
+    "Released The Dirty South"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -198,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006-04",
@@ -215,7 +251,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A Blessing and a Curse on New West",
+   "ital": [
+    "Released A Blessing and a Curse"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -232,7 +273,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Brighter Than Creation's Dark made year-end lists at A.V. Club, MOJO and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -249,7 +293,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -266,7 +313,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Big To-Do made year-end lists at PopMatters and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-03",
@@ -283,7 +333,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -300,7 +353,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Go-Go Boots made year-end lists at American Songwriter, BBC Music Writers and MOJO",
+   "ital": [
+    "Go-Go Boots made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2011-03",
@@ -317,7 +375,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -334,7 +395,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "English Oceans made year-end lists at American Songwriter, Paste and Slant Magazine",
+   "ital": [
+    "English Oceans made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -351,7 +417,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -369,7 +438,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "American Band, on ATO",
+   "ital": [
+    "American Band"
+   ],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -386,7 +460,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -403,7 +480,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -436,7 +516,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The American Band tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -453,7 +536,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Album of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -470,7 +556,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -488,7 +577,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Unraveling comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -505,7 +597,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Unraveling made year-end lists at MOJO, Magnet and Sound Opinions",
+   "ital": [
+    "The Unraveling made year-end lists at MOJO"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -522,7 +619,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -539,7 +639,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -557,7 +660,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Three nights in Portland that November",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -569,7 +675,8 @@
    "evidence_venue": "Local 506",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000377"
+   "art_id": "ART-000377",
+   "baseline": true
   },
   {
    "date": "1999-11-17",

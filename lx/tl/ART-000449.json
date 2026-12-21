@@ -2,7 +2,7 @@
  "art_id": "ART-000449",
  "name": "Frankie and the Witch Fingers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The band moves from Bloomington to Los Angeles",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-10",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Monsters Eating People Eating Monsters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -96,7 +102,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Late Friday in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -114,7 +123,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Data Doom, the album before Trash Classic",
+   "ital": [
+    "Data Doom"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -132,7 +146,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Trash Classic, their next album",
+   "ital": [
+    "Trash Classic"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -144,7 +163,8 @@
    "evidence_venue": "Amnesia",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000449"
+   "art_id": "ART-000449",
+   "baseline": true
   },
   {
    "date": "2016-08-06",

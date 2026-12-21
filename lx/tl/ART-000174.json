@@ -2,7 +2,7 @@
  "art_id": "ART-000174",
  "name": "Cass Mccombs",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012,
   2016
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A on Monitor",
+   "ital": [
+    "Released A"
+   ],
+   "show": false
   },
   {
    "date": "2005-01",
@@ -62,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released PREfection on 4AD",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -79,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dropping The Writ made year-end lists at Prefix",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -96,7 +107,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dropping The Writ made year-end lists at NME",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -113,7 +127,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Catacombs made year-end lists at Amazon Editors and Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -130,7 +147,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Wit's End made year-end lists at Obscure Sound, Prefix and Q",
+   "ital": [
+    "Wit's End made year-end lists at Obscure Sound"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -148,7 +170,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Wit's End and Humor Risk, on Domino",
+   "ital": [
+    "Wit's End and Humor Risk"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -181,7 +208,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -198,7 +228,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Big Wheel and Others made year-end lists at Paste, Q Magazine and The Fly",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-10",
@@ -217,7 +250,12 @@
    "glyph": "record",
    "bold": [
     "Big Wheel and Others (Oct 2013"
-   ]
+   ],
+   "line": "Big Wheel and Others (Oct 2013, Domino) is a 22-song, 86-minute double album.",
+   "ital": [
+    "Big Wheel and Others (Oct 2013"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -250,7 +288,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with Mangy Love",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -267,7 +308,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Mangy Love made year-end lists at American Songwriter, Double J and Exclaim!",
+   "ital": [
+    "Mangy Love made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -287,7 +333,12 @@
    "glyph": "record",
    "bold": [
     "Mangy Love"
-   ]
+   ],
+   "line": "Mangy Love, on Anti-",
+   "ital": [
+    "Mangy Love"
+   ],
+   "show": true
   },
   {
    "date": "2016-08",
@@ -306,7 +357,12 @@
    "glyph": "record",
    "bold": [
     "Mangy Love (Aug 26"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Mangy Love (Aug 26"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -323,7 +379,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Tip of the Sphere made year-end lists at Gothamist and MOJO",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -340,7 +399,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Tip of the Sphere followed on Anti- in February 2019.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -357,7 +419,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Heartmind made year-end lists at MOJO, Record Collector and Under the Radar",
+   "ital": [
+    "Heartmind made year-end lists at MOJO"
+   ],
+   "show": true
   },
   {
    "date": "2023-08",
@@ -374,7 +441,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-09",
@@ -391,7 +461,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Seed Cake On Leap Year on Domino",
+   "ital": [
+    "Released Seed Cake On Leap Year"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -408,7 +483,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -426,7 +504,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Interior Live Oak, a double album, comes out",
+   "ital": [
+    "Interior Live Oak"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -438,7 +521,8 @@
    "evidence_venue": "The Earl",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000174"
+   "art_id": "ART-000174",
+   "baseline": true
   },
   {
    "date": "2005-02-09",

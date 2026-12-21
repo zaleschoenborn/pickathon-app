@@ -2,7 +2,7 @@
  "art_id": "ART-000110",
  "name": "Bobby Patterson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -47,7 +47,12 @@
    "bold": [
     "Born March 13",
     "T.C.B. or T.Y.A."
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born March 13"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -92,7 +97,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The comeback summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-03",
@@ -110,7 +118,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A SXSW set that started the comeback",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-07",
@@ -130,7 +141,12 @@
    "glyph": "record",
    "bold": [
     "I Got More Soul!"
-   ]
+   ],
+   "line": "I Got More Soul!, on Omnivore",
+   "ital": [
+    "I Got More Soul!"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -147,7 +163,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Living Blues critics named him Most Outstanding Blues Singer in their 2015 poll.",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -159,7 +178,8 @@
    "evidence_venue": "The Kessler",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000110"
+   "art_id": "ART-000110",
+   "baseline": true
   }
  ]
 }

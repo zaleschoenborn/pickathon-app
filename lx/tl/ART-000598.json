@@ -2,7 +2,7 @@
  "art_id": "ART-000598",
  "name": "Jessica Lea Mayfield",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008
  ],
@@ -72,7 +72,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A teenager with her debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-09",
@@ -90,7 +93,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "With Blasphemy So Heartfelt",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -108,7 +114,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Tell Me, on Nonesuch",
+   "ital": [
+    "Tell Me"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -125,7 +136,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -143,7 +157,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Make My Head Sing comes out on ATO",
+   "ital": [
+    "Make My Head Sing comes"
+   ],
+   "show": true
   },
   {
    "date": "2015-03",
@@ -160,7 +179,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Seth Avett & Jessica Lea Mayfield Sing Elliott Smith on Ramseur",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -178,7 +200,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sorry Is Gone, praised by Paste",
+   "ital": [
+    "Sorry Is Gone"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -190,7 +217,8 @@
    "evidence_venue": "McMenamins Crystal Ballroom",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000598"
+   "art_id": "ART-000598",
+   "baseline": true
   },
   {
    "date": "2008-07-18",

@@ -2,7 +2,7 @@
  "art_id": "ART-001008",
  "name": "Robbie Fulks",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Country Love Songs"
-   ]
+   ],
+   "line": "Country Love Songs, on Bloodshot",
+   "ital": [
+    "Country Love Songs"
+   ],
+   "show": true
   },
   {
    "date": "1997-10",
@@ -56,7 +61,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released South Mouth on Bloodshot",
+   "ital": [
+    "Released South Mouth"
+   ],
+   "show": false
   },
   {
    "date": "1998",
@@ -73,7 +83,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1998-09",
@@ -90,7 +103,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Let's Kill Saturday Night on Geffen",
+   "ital": [
+    "Released Let's Kill Saturday Night"
+   ],
+   "show": false
   },
   {
    "date": "2013-08",
@@ -109,7 +127,12 @@
    "glyph": "record",
    "bold": [
     "Gone Away Backward (Bloodshot"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Gone Away Backward (Bloodshot"
+   ],
+   "show": false
   },
   {
    "date": "2013-09",
@@ -126,7 +149,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -171,7 +197,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Wit and bluegrass chops",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -189,7 +218,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Upland Stories, two Grammy nominations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -206,7 +238,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Upland Stories made year-end lists at Diffuser, PopMatters and Rolling Stone",
+   "ital": [
+    "Upland Stories made year-end lists at Diffuser"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -223,7 +260,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -240,7 +280,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Wild! Wild! Wild! on Bloodshot",
+   "ital": [
+    "Released Wild! Wild! Wild!"
+   ],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -257,7 +302,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Bluegrass Vacation",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -275,7 +323,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Now Then comes out on Compass",
+   "ital": [
+    "Now Then comes"
+   ],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -293,7 +346,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring with the fiddler Jenny Scheinman",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -305,7 +361,8 @@
    "evidence_venue": "Empty Bottle",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001008"
+   "art_id": "ART-001008",
+   "baseline": true
   },
   {
    "date": "1998-09-26",

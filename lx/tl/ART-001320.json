@@ -2,7 +2,7 @@
  "art_id": "ART-001320",
  "name": "Mandolin Orange",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014,
   2015,
@@ -39,7 +39,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -58,7 +61,12 @@
    "glyph": "record",
    "bold": [
     "North Carolina duo Andrew Marlin and Emily Frantz"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "North Carolina duo Andrew Marlin and Emily Frantz"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -77,7 +85,12 @@
    "glyph": "record",
    "bold": [
     "Formed in 2009 in Chapel Hill"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Formed in 2009 in Chapel Hill"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -95,7 +108,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their first album, devoted traditionalists",
+   "ital": [
+    "Their first album"
+   ],
+   "show": true
   },
   {
    "date": "2013-08",
@@ -114,7 +132,10 @@
    "glyph": "radio",
    "bold": [
     "This Side of Jordan came out Aug 19"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -159,7 +180,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -176,7 +200,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -193,7 +220,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -232,7 +262,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -249,7 +282,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -268,7 +304,12 @@
    "glyph": "record",
    "bold": [
     "Such Jubilee"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Such Jubilee"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -287,7 +328,12 @@
    "glyph": "record",
    "bold": [
     "Blindfaller"
-   ]
+   ],
+   "line": "Blindfaller, their fifth album, came out in 2016 on Yep Roc after Such Jubilee.",
+   "ital": [
+    "Blindfaller"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -304,7 +350,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Blindfaller made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -349,7 +398,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -382,7 +434,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their fourth visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -399,7 +454,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -416,7 +474,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -436,7 +497,12 @@
    "glyph": "chart",
    "bold": [
     "No. 2"
-   ]
+   ],
+   "line": "Tides of a Teardrop reaches No. 2 on Folk",
+   "ital": [
+    "Tides of a Teardrop"
+   ],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -457,7 +523,12 @@
     "Tides of a Teardrop came out Feb 1",
     "No. 164",
     "No. 2"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Tides of a Teardrop came out Feb 1"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -474,7 +545,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Watchhouse made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -491,7 +565,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-08",
@@ -509,7 +586,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Watchhouse, under their new name",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -526,7 +606,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-08",
@@ -543,7 +626,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Watchhouse (Duo)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-01",
@@ -560,7 +646,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Austin City Limits Live at the Moody Theater (Jan 12 2024)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-02",
@@ -577,7 +666,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Andrew Marlin Grammy nomination (Best Bluegrass Album, Mighty Poplar, Feb 2024 ceremony)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -595,7 +687,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Rituals, their eighth album, comes out",
+   "ital": [
+    "Rituals"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -612,7 +709,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Rituals made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -624,7 +724,8 @@
    "evidence_venue": "Cat's Cradle",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001320"
+   "art_id": "ART-001320",
+   "baseline": true
   },
   {
    "date": "2012-11-01",

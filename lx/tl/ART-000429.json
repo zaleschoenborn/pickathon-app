@@ -2,7 +2,7 @@
  "art_id": "ART-000429",
  "name": "Feist",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Presidential Suite on Kitty-Yo",
+   "ital": [
+    "Released Presidential Suite"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -61,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-05",
@@ -80,7 +88,12 @@
    "glyph": "record",
    "bold": [
     "Released Let It Die on Arts & Crafts"
-   ]
+   ],
+   "line": "Released Let It Die on Arts & Crafts, Polydor, Cherrytree, Interscope",
+   "ital": [
+    "Released Let It Die"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -98,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "She wins the Juno for Breakthrough Artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -115,7 +131,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Juno Award for Alternative Album of the Year (for Let It Die), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -132,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -149,7 +171,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Juno Award for Video of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -166,7 +191,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Juno Award for Single of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -183,7 +211,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -200,7 +231,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Reminder made year-end lists at Cokemachineglow, Consequence of Sound and Drowned in Sound",
+   "ital": [
+    "The Reminder made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2008",
@@ -217,7 +253,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Juno Award for Album of the Year (for the Reminder), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -234,7 +273,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Juno Award for Artist of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -251,7 +293,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Juno Award for Pop Album of the Year (for the Reminder), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -268,7 +313,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Juno Award for Single of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -285,7 +333,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Juno Award for Songwriter of the Year (for 1234), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -302,7 +353,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Four Grammy nominations for The Reminder including Best New Artist",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -319,7 +373,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for BRIT Award for International Female Solo Artist, Brit Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -336,7 +393,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Juno Award for Video of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -353,7 +413,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Metals made year-end lists at Amazon, American Songwriter and Exclaim!",
+   "ital": [
+    "Metals made year-end lists at Amazon"
+   ],
+   "show": true
   },
   {
    "date": "2011-10",
@@ -372,7 +437,12 @@
    "glyph": "record",
    "bold": [
     "Metals"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Metals"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -389,7 +459,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Juno Award for Music DVD of the Year, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -406,7 +479,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Juno Award for Adult Alternative Album of the Year (for Metals), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -423,7 +499,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -441,7 +520,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Metals wins the Polaris Music Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -480,7 +562,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after the Polaris",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -497,7 +582,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-06",
@@ -514,7 +602,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-09",
@@ -531,7 +622,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released And I'll Scratch Yours on Real World",
+   "ital": [
+    "Released And I'll Scratch Yours"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -549,7 +645,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Pleasure comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -566,7 +665,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Pleasure made year-end lists at BrooklynVegan, Exclaim! and Les Inrocks",
+   "ital": [
+    "Pleasure made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -583,7 +687,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -600,7 +707,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Multitudes made year-end lists at BrooklynVegan, Exclaim! and MondoSonoro",
+   "ital": [
+    "Multitudes made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2023-10",
@@ -617,7 +729,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -634,7 +749,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -652,7 +770,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Red Rocks and Brookside Park that summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -671,7 +792,12 @@
    "glyph": "record",
    "bold": [
     "Released Hazel Eyes on Capitol UK"
-   ]
+   ],
+   "line": "Released Hazel Eyes on Capitol UK, Polydor, Universal UK",
+   "ital": [
+    "Released Hazel Eyes"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -683,7 +809,8 @@
    "evidence_venue": "Rivoli",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000429"
+   "art_id": "ART-000429",
+   "baseline": true
   },
   {
    "date": "2004-05-01",

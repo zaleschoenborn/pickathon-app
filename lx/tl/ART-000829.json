@@ -2,7 +2,7 @@
  "art_id": "ART-000829",
  "name": "Mike Dillon and Punkadelick",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Booked with Petra Haden at Gold Diggers",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -53,7 +56,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A solo album on Royal Potato Family",
+   "ital": [
+    "A solo album"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -65,7 +73,8 @@
    "evidence_venue": "The Pour House Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000829"
+   "art_id": "ART-000829",
+   "baseline": true
   },
   {
    "date": "2024-07-21",

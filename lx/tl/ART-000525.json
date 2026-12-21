@@ -2,7 +2,7 @@
  "art_id": "ART-000525",
  "name": "Holy Modal Rounders",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   1999
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Stampfel and Weber form the band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1964",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Holy Modal Rounders on Prestige",
+   "ital": [
+    "Released The Holy Modal Rounders"
+   ],
+   "show": false
   },
   {
    "date": "1965",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Holy Modal Rounders 2",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1967",
@@ -88,7 +99,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Indian War Whoop on ESP-Disk'",
+   "ital": [
+    "Released Indian War Whoop"
+   ],
+   "show": false
   },
   {
    "date": "1968",
@@ -105,7 +121,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Moray Eels Eat The Holy Modal Rounders on Elektra",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1971",
@@ -122,7 +141,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Good Taste Is Timeless",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1976",
@@ -139,7 +161,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Have Moicy! on Rounder",
+   "ital": [
+    "Released Have Moicy!"
+   ],
+   "show": false
   },
   {
    "date": "1999",
@@ -159,7 +186,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Too Much Fun! year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999-07",
@@ -176,7 +206,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Too Much Fun! on Rounder",
+   "ital": [
+    "Released Too Much Fun!"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -194,7 +229,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The original pair's last show together",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -212,7 +250,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The documentary Bound to Lose comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -230,7 +271,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Song Shards, Stampfel's solo album at 86",
+   "ital": [
+    "Song Shards"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -242,7 +288,8 @@
    "evidence_venue": "Freight and Salvage",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000525"
+   "art_id": "ART-000525",
+   "baseline": true
   }
  ]
 }

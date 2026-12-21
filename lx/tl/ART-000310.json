@@ -2,7 +2,7 @@
  "art_id": "ART-000310",
  "name": "Destroyer",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -42,7 +42,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Released We'll Build Them a Golden Bridge on Tinker, Scratch",
+   "ital": [
+    "Released We'll Build Them a Golden Bridge"
+   ],
+   "show": false
   },
   {
    "date": "1998",
@@ -61,7 +66,12 @@
    "glyph": "record",
    "bold": [
     "Released City of Daughters on Endearing"
-   ]
+   ],
+   "line": "Released City of Daughters on Endearing, Triple Crown Audio Recordings",
+   "ital": [
+    "Released City of Daughters"
+   ],
+   "show": false
   },
   {
    "date": "2000-09",
@@ -80,7 +90,12 @@
    "glyph": "record",
    "bold": [
     "Released Thief on Cave Canem"
-   ]
+   ],
+   "line": "Released Thief on Cave Canem, Catsup Plate, Triple Crown Audio Recordings",
+   "ital": [
+    "Released Thief"
+   ],
+   "show": false
   },
   {
    "date": "2001-04",
@@ -97,7 +112,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Streethawk: A Seduction on Misra Records",
+   "ital": [
+    "Released Streethawk: A Seduction"
+   ],
+   "show": false
   },
   {
    "date": "2002-10",
@@ -114,7 +134,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released This Night on Merge",
+   "ital": [
+    "Released This Night"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -131,7 +156,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Alternative Album of the Year (2003–present), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004-03",
@@ -150,7 +178,12 @@
    "glyph": "record",
    "bold": [
     "Released Your Blues on Merge"
-   ]
+   ],
+   "line": "Released Your Blues on Merge, Trifekta, Scratch, Talitres, Acuarela",
+   "ital": [
+    "Released Your Blues"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -167,7 +200,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Destroyer's Rubies made year-end lists at A.V. Club, Cokemachineglow and Pitchfork",
+   "ital": [
+    "Destroyer's Rubies made year-end lists at A.V. Club"
+   ],
+   "show": true
   },
   {
    "date": "2008",
@@ -184,7 +222,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -204,7 +245,12 @@
    "glyph": "record",
    "bold": [
     "Kaputt"
-   ]
+   ],
+   "line": "Kaputt, a sax-and-soft-rock breakthrough",
+   "ital": [
+    "Kaputt"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -221,7 +267,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Kaputt made year-end lists at A.V. Club, Amazon and Cokemachineglow",
+   "ital": [
+    "Kaputt made year-end lists at A.V. Club"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -240,7 +291,12 @@
    "glyph": "record",
    "bold": [
     "Project of Vancouver songwriter Dan Bejar"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Project of Vancouver songwriter Dan Bejar"
+   ],
+   "show": false
   },
   {
    "date": "2011-02",
@@ -257,7 +313,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -274,7 +333,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Poison Season made year-end lists at Diffuser, Exclaim! and Magnet",
+   "ital": [
+    "Poison Season made year-end lists at Diffuser"
+   ],
+   "show": false
   },
   {
    "date": "2015-08",
@@ -292,7 +356,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Poison Season, on Merge",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-08",
@@ -309,7 +376,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Poison Season"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -326,7 +398,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "ken made year-end lists at Drowned in Sound, Pitchfork and SPIN",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -343,7 +418,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Have We Met made year-end lists at BrooklynVegan, Exclaim! and Gothamist",
+   "ital": [
+    "Have We Met made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -360,7 +440,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for 2022 Polaris Music Prize, Polaris Prize",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -377,7 +460,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "LABYRINTHITIS made year-end lists at Beats Per Minute, Exclaim! and MAGNET",
+   "ital": [
+    "LABYRINTHITIS made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -395,7 +483,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Dan's Boogie, then a tour with Father John Misty",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -412,7 +503,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Dan's Boogie made year-end lists at Northern Transmissions, Pitchfork and Rolling Stone",
+   "ital": [
+    "Dan's Boogie made year-end lists at Northern Transmissions"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -424,7 +520,8 @@
    "evidence_venue": "Sacramento Memorial Auditorium",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000310"
+   "art_id": "ART-000310",
+   "baseline": true
   },
   {
    "date": "2003-03-20",

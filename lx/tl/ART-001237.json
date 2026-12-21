@@ -2,7 +2,7 @@
  "art_id": "ART-001237",
  "name": "The Wilders",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -36,7 +36,12 @@
    "glyph": "record",
    "bold": [
     "Released Cornbread"
-   ]
+   ],
+   "line": "Released Cornbread, Molasses, and Sassafras Tea",
+   "ital": [
+    "Released Cornbread"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -53,7 +58,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -73,7 +81,12 @@
    "glyph": "record",
    "bold": [
     "Throw Down"
-   ]
+   ],
+   "line": "Throw Down, on Free Dirt",
+   "ital": [
+    "Throw Down"
+   ],
+   "show": true
   },
   {
    "date": "2006",
@@ -90,7 +103,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Herald Angel Award, Edinburgh Festival Fringe 2006, Spiegeltent show sold out",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -109,7 +125,12 @@
    "glyph": "record",
    "bold": [
     "Spring a Leak came"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Spring a Leak came"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -127,7 +148,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their self-titled record",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -139,7 +163,8 @@
    "evidence_venue": "Cain's Ballroom",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001237"
+   "art_id": "ART-001237",
+   "baseline": true
   },
   {
    "date": "2005-03-11",

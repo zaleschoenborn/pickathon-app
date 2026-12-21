@@ -2,7 +2,7 @@
  "art_id": "ART-000556",
  "name": "Irreversible Entanglements",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Irreversible Entanglements made year-end lists at The Wire",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -64,7 +67,12 @@
    "glyph": "chart",
    "bold": [
     "No. 2"
-   ]
+   ],
+   "line": "Who Sent You?, Stereogum's No. 2 jazz album",
+   "ital": [
+    "Who Sent You?"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -81,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Open the Gates made year-end lists at Treble",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -99,7 +110,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Protect Your Light, on Impulse! and International Anthem",
+   "ital": [
+    "Protect Your Light"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -138,7 +154,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Two long improvised sets",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -155,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -173,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "North Sea Jazz, then the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -193,7 +218,12 @@
    "glyph": "record",
    "bold": [
     "Future Present Past"
-   ]
+   ],
+   "line": "Future Present Past, on Impulse!",
+   "ital": [
+    "Future Present Past"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -205,7 +235,8 @@
    "evidence_venue": "Cafe OTO",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000556"
+   "art_id": "ART-000556",
+   "baseline": true
   },
   {
    "date": "2019-02-02",

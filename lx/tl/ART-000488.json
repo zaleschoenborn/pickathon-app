@@ -2,7 +2,7 @@
  "art_id": "ART-000488",
  "name": "Greg Brown",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2006
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Iowa folk singer-songwriter born in Ottumwa"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Iowa folk singer-songwriter born in Ottumwa"
+   ],
+   "show": false
   },
   {
    "date": "1974",
@@ -64,7 +69,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Hacklebarney, his first record",
+   "ital": [
+    "Hacklebarney"
+   ],
+   "show": true
   },
   {
    "date": "1982-01",
@@ -81,7 +91,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released One Night",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1985",
@@ -98,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1985-01",
@@ -115,7 +131,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released In the Dark With You",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1992-03",
@@ -132,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dream Cafe",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1994",
@@ -149,7 +171,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Traditional Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1994-10",
@@ -166,7 +191,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Poet Game",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1996",
@@ -183,7 +211,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Further In",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002-03",
@@ -200,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Milk of the Moon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-01",
@@ -217,7 +251,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Honey In the Lion's Head",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -244,7 +281,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Evening Call year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006-08",
@@ -261,7 +301,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Evening Call",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-09",
@@ -278,7 +321,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Yellow Dog",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -296,7 +342,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Singing Hades on Hadestown",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-05",
@@ -313,7 +362,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Freak Flag",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -330,7 +382,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -348,7 +403,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Greg Brown stops touring after fifty years",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -366,7 +424,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The songbook Ring Around the Moon",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -378,7 +439,8 @@
    "evidence_venue": "Towne Crier Cafe",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000488"
+   "art_id": "ART-000488",
+   "baseline": true
   },
   {
    "date": "1995-10-21",

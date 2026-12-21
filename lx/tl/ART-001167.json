@@ -2,7 +2,7 @@
  "art_id": "ART-001167",
  "name": "The Cairo Gang",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -37,7 +37,12 @@
    "bold": [
     "Emmett Kelly's project",
     "Prince"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Emmett Kelly's project"
+   ],
+   "show": false
   },
   {
    "date": "2006-07",
@@ -54,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Cairo Gang",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-06",
@@ -74,7 +82,12 @@
    "glyph": "record",
    "bold": [
     "Goes Missing"
-   ]
+   ],
+   "line": "Goes Missing, written in his van",
+   "ital": [
+    "Goes Missing"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -92,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Untouchable, on Drag City",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -109,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Untouchable made year-end lists at Drift and Earbuddy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -127,7 +146,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Kelly joins the Hard Quartet with Stephen Malkmus",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -139,7 +161,8 @@
    "evidence_venue": "Hideout",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001167"
+   "art_id": "ART-001167",
+   "baseline": true
   },
   {
    "date": "2017-10-28",

@@ -2,7 +2,7 @@
  "art_id": "ART-000084",
  "name": "Ben Seretan",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled record, a hit in Italy",
+   "ital": [
+    "A self-titled record"
+   ],
+   "show": true
   },
   {
    "date": "2016-06",
@@ -62,7 +67,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Bowl of Plums on Tiny Engines",
+   "ital": [
+    "Released Bowl of Plums"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -79,7 +89,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Youth Pastoral made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -99,7 +112,12 @@
    "glyph": "record",
    "bold": [
     "Allora comes"
-   ]
+   ],
+   "line": "Allora comes out on Tiny Engines",
+   "ital": [
+    "Allora comes"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -150,7 +168,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Four places in one weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -168,7 +189,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Sunbeam of No Illusion",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -180,7 +204,8 @@
    "evidence_venue": "Nightlight",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000084"
+   "art_id": "ART-000084",
+   "baseline": true
   },
   {
    "date": "2015-07-20",

@@ -2,7 +2,7 @@
  "art_id": "ART-001240",
  "name": "The Wood Brothers",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -34,7 +34,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -52,7 +55,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Ways Not to Lose, on Blue Note",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -69,7 +75,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -86,7 +95,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-08",
@@ -105,7 +117,12 @@
    "glyph": "record",
    "bold": [
     "Smoke Ring Halo (Aug 2"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Smoke Ring Halo (Aug 2"
+   ],
+   "show": false
   },
   {
    "date": "2013-10",
@@ -122,7 +139,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Muse came out Oct 2013, produced by Buddy Miller.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -140,7 +160,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Paradise tops the Heatseekers chart",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -157,7 +180,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "One Drop of Truth nominated Best Americana Album at 61st Grammys",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -174,7 +200,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released One Drop Of Truth",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-02",
@@ -192,7 +221,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "One Drop of Truth, a Grammy nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -209,7 +241,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Kingdom In My Mind",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-04",
@@ -226,7 +261,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Ryman Auditorium date Apr 9 2022 (title only)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -246,7 +284,12 @@
    "glyph": "record",
    "bold": [
     "Heart Is the Hero"
-   ]
+   ],
+   "line": "Heart Is the Hero, recorded without screens",
+   "ital": [
+    "Heart Is the Hero"
+   ],
+   "show": true
   },
   {
    "date": "2025-08",
@@ -263,7 +306,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Puff of Smoke",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -275,7 +321,8 @@
    "evidence_venue": "The Orange Peel",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001240"
+   "art_id": "ART-001240",
+   "baseline": true
   },
   {
    "date": "2005-06-11",

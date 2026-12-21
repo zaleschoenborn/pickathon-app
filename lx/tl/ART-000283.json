@@ -2,7 +2,7 @@
  "art_id": "ART-000283",
  "name": "Daniel Norgren",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016,
   2018
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Swedish singer-songwriter born Jul 18"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Swedish singer-songwriter born Jul 18"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -66,7 +71,12 @@
    "glyph": "record",
    "bold": [
     "Swedish singer-songwriter born July 18 1983"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Swedish singer-songwriter born July 18 1983"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -84,7 +94,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Swedish Manifest nomination",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -101,7 +114,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -158,7 +174,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first U.S. summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -176,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "First U.S. shows, in the Pacific Northwest",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -209,7 +231,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back on a bigger run",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -227,7 +252,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Plays Newport Folk and the Bowery Ballroom",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -245,7 +273,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Wooh Dang, his first wide release",
+   "ital": [
+    "Wooh Dang"
+   ],
+   "show": true
   },
   {
    "date": "2019-04",
@@ -262,7 +295,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -279,7 +315,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -297,7 +336,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Alabursy songs used in The Eight Mountains",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -309,7 +351,8 @@
    "evidence_venue": "Musikens Hus",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000283"
+   "art_id": "ART-000283",
+   "baseline": true
   },
   {
    "date": "2011-03-19",

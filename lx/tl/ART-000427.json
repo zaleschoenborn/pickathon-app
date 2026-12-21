@@ -2,7 +2,7 @@
  "art_id": "ART-000427",
  "name": "Federale",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -46,7 +46,12 @@
    "glyph": "record",
    "bold": [
     "Portland band formed in 2004 by Collin Hegna"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Portland band formed in 2004 by Collin Hegna"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Blood Flowed Like Wine",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -90,7 +98,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -107,7 +118,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-11",
@@ -124,7 +138,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released No Justice",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -141,7 +158,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "OPB reported the band was scoring major films by 2020 while still touring.",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -153,7 +173,8 @@
    "evidence_venue": "Bogart's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000427"
+   "art_id": "ART-000427",
+   "baseline": true
   },
   {
    "date": "2010-03-19",

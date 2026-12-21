@@ -2,7 +2,7 @@
  "art_id": "ART-001291",
  "name": "Typhoon",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010,
   2012
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Formed in 2005 by Kyle Morton"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Formed in 2005 by Kyle Morton"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -72,7 +77,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Hunger and Thirst year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -90,7 +98,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Hunger and Thirst, on Tender Loving Empire",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -109,7 +120,12 @@
    "glyph": "record",
    "bold": [
     "Hunger and Thirst"
-   ]
+   ],
+   "line": "Hunger and Thirst, their first full-length on Tender Loving Empire.",
+   "ital": [
+    "Hunger and Thirst"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -129,7 +145,12 @@
    "bold": [
     "Hunger and Thirst (2010",
     "No. 5"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Hunger and Thirst (2010"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -146,7 +167,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -165,7 +189,12 @@
    "glyph": "record",
    "bold": [
     "Portland collective led by singer-songwriter Kyle Morton"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Portland collective led by singer-songwriter Kyle Morton"
+   ],
+   "show": false
   },
   {
    "date": "2011-08",
@@ -183,7 +212,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Their Letterman debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -222,7 +254,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -239,7 +274,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "NPR Best Albums of 2013 #28",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -258,7 +296,12 @@
    "glyph": "chart",
    "bold": [
     "Billboard 200 #105"
-   ]
+   ],
+   "line": "Billboard 200 #105, 'Young Fathers' on NPR's best songs of 2013",
+   "ital": [
+    "Billboard 200 #105"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -275,7 +318,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -293,7 +339,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "White Lighter comes out on Roll Call",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -310,7 +359,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "White Lighter made year-end lists at Amazon, Paste and Slant Magazine",
+   "ital": [
+    "White Lighter made year-end lists at Amazon"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -327,7 +381,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -344,7 +401,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Offerings made year-end lists at God Is In The TV",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -361,7 +421,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at OOR",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-01",
@@ -378,7 +441,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sympathetic Magic on Roll Call",
+   "ital": [
+    "Released Sympathetic Magic"
+   ],
+   "show": false
   },
   {
    "date": "2022-04",
@@ -397,7 +465,12 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "Released Underground Complex No. 1 on Roll Call",
+   "ital": [
+    "Released Underground Complex No. 1"
+   ],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -414,7 +487,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played two concerts in January 2026 for their 20th anniversary.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -432,7 +508,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A 20th-anniversary set on Sauvie Island",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -444,7 +523,8 @@
    "evidence_venue": "The Max, Melkweg",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001291"
+   "art_id": "ART-001291",
+   "baseline": true
   },
   {
    "date": "2007-09-28",

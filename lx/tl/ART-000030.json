@@ -2,7 +2,7 @@
  "art_id": "ART-000030",
  "name": "Alice Gerrard",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Singing bluegrass and old-time",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1966",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1975",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hazel Dickens & Alice Gerrard",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1995",
@@ -96,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Liner Notes of the Year (formerly Liner Notes, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -113,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Distinguished Achievement Award, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -130,7 +145,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Bittersweet",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -147,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Follow the Music",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -180,7 +201,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A pioneer on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -197,7 +221,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album and Best Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -215,7 +242,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "IBMA Hall of Fame, with Hazel Dickens",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-09",
@@ -234,7 +264,12 @@
    "glyph": "record",
    "bold": [
     "Released Sing Me Back Home: The D.C. Tapes"
-   ]
+   ],
+   "line": "Released Sing Me Back Home: The D.C. Tapes, 1965-1969 on Free Dirt",
+   "ital": [
+    "Released Sing Me Back Home: The D.C. Tapes"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -252,7 +287,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "She publishes her memoir, Custom Made Woman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -270,7 +308,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Centerpiece of a Knoxville old-time celebration",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -282,7 +323,8 @@
    "evidence_venue": "Freight & Salvage",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000030"
+   "art_id": "ART-000030",
+   "baseline": true
   },
   {
    "date": "2015-09-19",

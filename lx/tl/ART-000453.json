@@ -2,7 +2,7 @@
  "art_id": "ART-000453",
  "name": "Freakwater",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2005,
   2015
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Louisville"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Louisville"
+   ],
+   "show": false
   },
   {
    "date": "1993-04",
@@ -64,7 +69,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Feels Like the Third Time",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1995-10",
@@ -81,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Old Paint on Thrill Jockey",
+   "ital": [
+    "Released Old Paint"
+   ],
+   "show": false
   },
   {
    "date": "1998-01",
@@ -98,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Springtime",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999-09",
@@ -115,7 +131,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released End Time on Thrill Jockey",
+   "ital": [
+    "Released End Time"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -142,7 +163,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005-09",
@@ -159,7 +183,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Thinking of You... on Thrill Jockey",
+   "ital": [
+    "Released Thinking of You..."
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -192,7 +221,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-02",
@@ -209,7 +241,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Scheherazade on Bloodshot",
+   "ital": [
+    "Released Scheherazade"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -221,7 +258,8 @@
    "evidence_venue": "Upstairs, The Middle East Restaurant and Nightclub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000453"
+   "art_id": "ART-000453",
+   "baseline": true
   },
   {
    "date": "1995-12-05",

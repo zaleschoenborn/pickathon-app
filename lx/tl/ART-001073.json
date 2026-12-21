@@ -2,7 +2,7 @@
  "art_id": "ART-001073",
  "name": "Shinyribs",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2008,
@@ -57,7 +57,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A side project&#x27;s first summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -74,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -92,7 +98,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Begun as a Gourds side project",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -111,7 +120,12 @@
    "glyph": "record",
    "bold": [
     "Kevin Russell's alter ego outfit"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Kevin Russell's alter ego outfit"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -144,7 +158,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -162,7 +179,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Well After Awhile, the first album, on Nine Mile",
+   "ital": [
+    "Well After Awhile"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -207,7 +229,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Now his main band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -224,7 +249,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Okra Candy followed in 2015; the Gourds went on hiatus in late 2013.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -242,7 +270,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Gourds go on hiatus; Shinyribs takes over",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -261,7 +292,12 @@
    "glyph": "record",
    "bold": [
     "Gulf Coast Museum"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Gulf Coast Museum"
+   ],
+   "show": false
   },
   {
    "date": "2017-02",
@@ -278,7 +314,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released I Got Your Medicine",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -323,7 +362,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A southern-soul band behind him",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-07",
@@ -343,7 +385,12 @@
    "glyph": "record",
    "bold": [
     "Transit Damage"
-   ]
+   ],
+   "line": "Transit Damage, a new album",
+   "ital": [
+    "Transit Damage"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -355,7 +402,8 @@
    "evidence_venue": "The Continental Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001073"
+   "art_id": "ART-001073",
+   "baseline": true
   },
   {
    "date": "2008-07-12",

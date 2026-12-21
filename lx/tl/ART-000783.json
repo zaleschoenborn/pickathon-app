@@ -2,7 +2,7 @@
  "art_id": "ART-000783",
  "name": "Marcos Valle",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Demais"
-   ]
+   ],
+   "line": "Released Samba \"Demais\" on Odeon",
+   "ital": [
+    "Released Samba \"Demais\""
+   ],
+   "show": false
   },
   {
    "date": "1965",
@@ -55,7 +60,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released O Compositor e o Cantor on Odeon",
+   "ital": [
+    "Released O Compositor e o Cantor"
+   ],
+   "show": false
   },
   {
    "date": "1968",
@@ -72,7 +82,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Viola Enluarada on Odeon",
+   "ital": [
+    "Released Viola Enluarada"
+   ],
+   "show": false
   },
   {
    "date": "1968",
@@ -89,7 +104,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Samba '68 on Verve",
+   "ital": [
+    "Released Samba '68"
+   ],
+   "show": false
   },
   {
    "date": "1970",
@@ -106,7 +126,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Marcos Valle on Odeon",
+   "ital": [
+    "Released Marcos Valle"
+   ],
+   "show": false
   },
   {
    "date": "1971-01",
@@ -123,7 +148,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Garra on Odeon",
+   "ital": [
+    "Released Garra"
+   ],
+   "show": false
   },
   {
    "date": "1972",
@@ -140,7 +170,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Vento Sul on Odeon",
+   "ital": [
+    "Released Vento Sul"
+   ],
+   "show": false
   },
   {
    "date": "1973",
@@ -157,7 +192,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Previsão do Tempo on Odeon",
+   "ital": [
+    "Released Previsão do Tempo"
+   ],
+   "show": false
   },
   {
    "date": "1983",
@@ -174,7 +214,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Marcos Valle on Som Livre",
+   "ital": [
+    "Released Marcos Valle"
+   ],
+   "show": false
   },
   {
    "date": "2001-08",
@@ -191,7 +236,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Escape on Far Out Recordings",
+   "ital": [
+    "Released Escape"
+   ],
+   "show": false
   },
   {
    "date": "2010-09",
@@ -208,7 +258,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Estática on Far Out Recordings",
+   "ital": [
+    "Released Estática"
+   ],
+   "show": false
   },
   {
    "date": "2019-06",
@@ -225,7 +280,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sempre on Far Out Recordings",
+   "ital": [
+    "Released Sempre"
+   ],
+   "show": false
   },
   {
    "date": "2020-01",
@@ -242,7 +302,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Cinzento on Deck",
+   "ital": [
+    "Released Cinzento"
+   ],
+   "show": false
   },
   {
    "date": "2020-08",
@@ -260,7 +325,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A Jazz Is Dead album with Adrian Younge",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -279,7 +347,12 @@
    "glyph": "record",
    "bold": [
     "Marcos Valle"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Marcos Valle"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -306,7 +379,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Bossa nova&#x27;s first wave, on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-07",
@@ -323,7 +399,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headliner at JAZZ IS DEAD, Belly Up Solana Beach (Jul 24 2026)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-31",
@@ -342,7 +421,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-31",
@@ -361,7 +443,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Deseo Club in Buenos Aires.",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -373,7 +458,8 @@
    "evidence_venue": "VEGA",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000783"
+   "art_id": "ART-000783",
+   "baseline": true
   },
   {
    "date": "2006-10-27",

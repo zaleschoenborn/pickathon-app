@@ -2,7 +2,7 @@
  "art_id": "ART-000036",
  "name": "Alvin Youngblood Hart",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Big Mama's Door, on OKeh",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1997",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Won Critics' Poll Best Blues Album of 1996 (New Recording- All Types), Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -79,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Won Readers' Poll Best Blues Album of 1998 (New Recording-All Types), Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -96,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2001",
@@ -113,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Readers' Poll Best Musicain/Guitar (tie), Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -131,7 +146,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Down in the Alley, a Grammy nominee for Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -148,7 +166,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Readers' Poll Best Musician—Guitar, Living Blues",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -165,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy for producing/contributing to Beautiful Dreamer compilation",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -182,7 +206,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nomination (Best Traditional Blues Album)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -221,7 +248,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Blues guitar on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -239,7 +269,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Dates in Finland, and Orkney booked",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -251,7 +284,8 @@
    "evidence_venue": "Pine Knob Music Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000036"
+   "art_id": "ART-000036",
+   "baseline": true
   },
   {
    "date": "1999-02-28",

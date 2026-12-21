@@ -2,7 +2,7 @@
  "art_id": "ART-000470",
  "name": "Garrett T Capps",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -89,7 +92,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Past 1 a.m. on Starlight",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -107,7 +113,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "All Right, All Night makes a year-end list",
+   "ital": [
+    "All Right"
+   ],
+   "show": true
   },
   {
    "date": "2022-11",
@@ -125,7 +136,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Rolling Stone, with NASA Country",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -137,7 +151,8 @@
    "evidence_venue": "Rubber Gloves Rehearsal Studios",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000470"
+   "art_id": "ART-000470",
+   "baseline": true
   },
   {
    "date": "2015-06-04",

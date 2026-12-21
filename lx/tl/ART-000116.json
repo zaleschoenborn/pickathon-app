@@ -2,7 +2,7 @@
  "art_id": "ART-000116",
  "name": "Bonnie \"Prince\" Billy",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Will Oldham's stage name since 1999 after Palace Brothers and Palace Music.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999-01",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "I See a Darkness"
-   ]
+   ],
+   "line": "I See a Darkness, covered by Johnny Cash",
+   "ital": [
+    "I See a Darkness"
+   ],
+   "show": true
   },
   {
    "date": "2001-03",
@@ -81,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ease Down the Road on Palace Records",
+   "ital": [
+    "Released Ease Down the Road"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -98,7 +111,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Master and Everyone made year-end lists at NME",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004-03",
@@ -115,7 +131,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sings Greatest Palace Music on Drag City",
+   "ital": [
+    "Released Sings Greatest Palace Music"
+   ],
+   "show": false
   },
   {
    "date": "2005-01",
@@ -132,7 +153,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Superwolf on Drag City",
+   "ital": [
+    "Released Superwolf"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -149,7 +175,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-01",
@@ -166,7 +195,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Brave and the Bold on Overcoat",
+   "ital": [
+    "Released The Brave and the Bold"
+   ],
+   "show": false
   },
   {
    "date": "2006-09",
@@ -183,7 +217,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Letting Go on Drag City",
+   "ital": [
+    "Released The Letting Go"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -200,7 +239,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -217,7 +259,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Beware made year-end lists at Amazon Editors",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-03",
@@ -234,7 +279,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Wonder Show of the World on Drag City",
+   "ital": [
+    "Released The Wonder Show of the World"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -251,7 +301,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Wolfroy Goes to Town made year-end lists at Obscure Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-04",
@@ -268,7 +321,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Marble Downs on Honest Jon's",
+   "ital": [
+    "Released The Marble Downs"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -285,7 +343,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Bonnie ‘Prince’ Billy on Palace Records",
+   "ital": [
+    "Released Bonnie ‘Prince’ Billy"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -302,7 +365,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-02",
@@ -319,7 +385,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released What The Brothers Sang on Drag City",
+   "ital": [
+    "Released What The Brothers Sang"
+   ],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -336,7 +407,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Singer's Grave a Sea of Tongues on Drag City",
+   "ital": [
+    "Released Singer's Grave a Sea of Tongues"
+   ],
+   "show": false
   },
   {
    "date": "2016-01",
@@ -353,7 +429,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Pond Scum on Drag City",
+   "ital": [
+    "Released Pond Scum"
+   ],
+   "show": false
   },
   {
    "date": "2016-03",
@@ -370,7 +451,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Epic Jammers and Fortunate Little Ditties on Drag City",
+   "ital": [
+    "Released Epic Jammers and Fortunate Little Ditties"
+   ],
+   "show": false
   },
   {
    "date": "2017-05",
@@ -387,7 +473,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Best Troubador on Drag City",
+   "ital": [
+    "Released Best Troubador"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -404,7 +495,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "I Made A Place made year-end lists at Slant Magazine and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-08",
@@ -421,7 +515,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released When We Are Inhuman on 37d03d",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -439,7 +536,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Superwolves with Matt Sweeney, Stereogum's Album of the Week",
+   "ital": [
+    "Superwolves with Matt Sweeney"
+   ],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -456,7 +558,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Superwolves on Drag City",
+   "ital": [
+    "Released Superwolves"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -474,7 +581,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Keeping Secrets Will Destroy You, on Drag City",
+   "ital": [
+    "Keeping Secrets Will Destroy You"
+   ],
+   "show": true
   },
   {
    "date": "2023-08",
@@ -491,7 +603,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -536,7 +651,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back fourteen years later to headline",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -554,7 +672,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Purple Bird comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -571,7 +692,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "We Are Together Again made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -583,7 +707,8 @@
    "evidence_venue": "Tramps",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000116"
+   "art_id": "ART-000116",
+   "baseline": true
   },
   {
    "date": "1995-11-15",

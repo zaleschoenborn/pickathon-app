@@ -2,7 +2,7 @@
  "art_id": "ART-001019",
  "name": "Rose City Band",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A nearly anonymous first record",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-05",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Rose City Band on Jean Sandwich",
+   "ital": [
+    "Released Rose City Band"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Summerlong made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Earth Trip made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -105,7 +119,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Garden Party made year-end lists at Norman Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-10",
@@ -122,7 +139,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -161,7 +181,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Home from a spring in Europe",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-01",
@@ -181,7 +204,12 @@
    "glyph": "record",
    "bold": [
     "Sol y Sombra"
-   ]
+   ],
+   "line": "Sol y Sombra, on Thrill Jockey",
+   "ital": [
+    "Sol y Sombra"
+   ],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -198,7 +226,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Fall tour, Connecticut to Boulder.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -216,7 +247,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "High Sierra Music Festival",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -228,7 +262,8 @@
    "evidence_venue": "Tractor Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001019"
+   "art_id": "ART-001019",
+   "baseline": true
   },
   {
    "date": "2023-06-01",

@@ -2,7 +2,7 @@
  "art_id": "ART-000277",
  "name": "Damien Jurado",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011,
   2019
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Waters Ave S. on Sub Pop",
+   "ital": [
+    "Released Waters Ave S."
+   ],
+   "show": false
   },
   {
    "date": "1999-02",
@@ -62,7 +67,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Rehearsals for Departure on Sub Pop",
+   "ital": [
+    "Released Rehearsals for Departure"
+   ],
+   "show": false
   },
   {
    "date": "2000-09",
@@ -79,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ghost of David on Sub Pop",
+   "ital": [
+    "Released Ghost of David"
+   ],
+   "show": false
   },
   {
    "date": "2002-02",
@@ -96,7 +111,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released I Break Chairs on Sub Pop",
+   "ital": [
+    "Released I Break Chairs"
+   ],
+   "show": false
   },
   {
    "date": "2003-03",
@@ -113,7 +133,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Where Shall You Take Me? on Secretly Canadian",
+   "ital": [
+    "Released Where Shall You Take Me?"
+   ],
+   "show": false
   },
   {
    "date": "2005-04",
@@ -130,7 +155,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released On My Way to Absence on Secretly Canadian",
+   "ital": [
+    "Released On My Way to Absence"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -147,7 +177,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "And Now That I'm in Your Shadow made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-09",
@@ -164,7 +197,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Caught in the Trees on Secretly Canadian",
+   "ital": [
+    "Released Caught in the Trees"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -183,7 +221,12 @@
    "glyph": "record",
    "bold": [
     "Released Other People's Songs"
-   ]
+   ],
+   "line": "Released Other People's Songs, Vol. 1 on Secretly Canadian",
+   "ital": [
+    "Released Other People's Songs"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -201,7 +244,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Saint Bartlett, on the year-end lists",
+   "ital": [
+    "Saint Bartlett"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -246,7 +294,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Saint Bartlett, a year old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -263,7 +314,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -280,7 +334,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Maraqopa made year-end lists at Paste and Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -297,7 +354,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -314,7 +374,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Visions of Us on the Land made year-end lists at Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -331,7 +394,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Horizon Just Laughed made year-end lists at Digital Trends and OOR",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -351,7 +417,12 @@
    "glyph": "record",
    "bold": [
     "The Horizon Just Laughed"
-   ]
+   ],
+   "line": "The Horizon Just Laughed, his first self-produced",
+   "ital": [
+    "The Horizon Just Laughed"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -384,7 +455,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A record cut in two hours",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -401,7 +475,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "In the Shape of a Storm made year-end lists at Drift",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-04",
@@ -418,7 +495,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-04",
@@ -437,7 +517,12 @@
    "glyph": "record",
    "bold": [
     "Damien Jurado's 14th album"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Damien Jurado's 14th album"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -455,7 +540,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "What's New, Tomboy? comes out that year",
+   "ital": [
+    "What's New"
+   ],
+   "show": true
   },
   {
    "date": "2021-05",
@@ -472,7 +562,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Monster Who Hated Pennsylvania on Maraqopa",
+   "ital": [
+    "Released The Monster Who Hated Pennsylvania"
+   ],
+   "show": false
   },
   {
    "date": "2022-06",
@@ -489,7 +584,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Reggae Film Star on Maraqopa",
+   "ital": [
+    "Released Reggae Film Star"
+   ],
+   "show": false
   },
   {
    "date": "2023-03",
@@ -506,7 +606,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Sometimes You Hurt The Ones You Hate on Maraqopa Records",
+   "ital": [
+    "Released Sometimes You Hurt The Ones You Hate"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -524,7 +629,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Private Hospital",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -541,7 +649,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Did Something In Me Break",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -553,7 +664,8 @@
    "evidence_venue": "Tractor Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000277"
+   "art_id": "ART-000277",
+   "baseline": true
   },
   {
    "date": "2003-10-07",

@@ -150,6 +150,18 @@ def bold_of(b):
         if c and c not in out: out.append(c)
     return out[:3]
 
+def line_of(b):
+    """the printable line: Copy's short wording, else the raw fact if it reads as one beat (14 words or fewer)"""
+    t = (b.get('copy_text') or '').strip()
+    if t: return t
+    t = (b.get('text') or '').strip()
+    return t if len(t.split()) <= 14 else ''
+def ital_of(b):
+    """record titles print in italics (the master: And the War Came, Movie of the Week); Copy wraps none, so the leading title of a record beat"""
+    if glyph_of(b) not in ('record', 'chart'): return []
+    m = re.match(r"^([A-Z][^,]{1,60}?)(?:,| debuts| reached| reaches| is out| out on| on [A-Z]| released| RIAA| goes| went| certified)", b.get('copy_text') or b.get('text') or '')
+    return [m.group(1).strip()] if m and len(m.group(1).split()) <= 8 else []
+
 def build(art, name, slug, pts, rooms, copy):
     beats = []
     for r in pts.get(art, []):
@@ -220,7 +232,13 @@ def build(art, name, slug, pts, rooms, copy):
     # v2: each beat says which glyph the master draws in its ring, and which words print bold (titles, chart places)
     for b in beats:
         b['glyph'] = glyph_of(b); b['bold'] = bold_of(b)
-    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v2 (room steps first reach only, glyph + bold per beat)', 'pickathon': sorted(int(y) for y in visits),
+        b['line'] = line_of(b); b['ital'] = ital_of(b)
+        # show: what the painter prints. The master prints Copy's short lines; a raw fact prints only when it is checked, dated,
+        # not a repeat and short enough to read as one beat. Future beats print only when a second source confirmed them.
+        b['show'] = bool(b['line']) and not b['dup_of'] and b.get('printable', True) is not False and (b['kind'] == 'pickathon' or bool(b['copy_text']) or b['checked'] == 'yes')
+    # the first room tier is where the line starts: no step is drawn for it (the master opens on the first color, then "Now playing theaters")
+    if rm: rm[0]['baseline'] = True
+    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)', 'pickathon': sorted(int(y) for y in visits),
             'sources': {'career_points': 'sha ' + sha(CP), 'room_steps': os.path.basename(RS) + ' sha ' + sha(RS),
                         'shelf_copy': os.path.basename(SC) + ' sha ' + sha(SC), 'shelf_page': 'lx/a/%s.html' % slug if slug else ''},
             'counts': {'beats': len(beats), 'repeats': sum(1 for b in beats if b['dup_of']), 'rooms': len(rm), 'first_reach': sum(1 for r in rm if r['first']),

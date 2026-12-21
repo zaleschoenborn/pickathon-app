@@ -2,7 +2,7 @@
  "art_id": "ART-000250",
  "name": "Colton Turner",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -78,7 +78,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "An On the Farm session",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -96,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Saving Country Music: one of the weekend's biggest impressions",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -113,7 +119,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Austin rockabilly and honky-tonk singer-songwriter; brother Zane plays guitar.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-03",
@@ -131,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sunday dance residency at the Sagebrush",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -143,7 +155,8 @@
    "evidence_venue": "The White Horse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000250"
+   "art_id": "ART-000250",
+   "baseline": true
   }
  ]
 }

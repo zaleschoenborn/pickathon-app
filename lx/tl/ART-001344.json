@@ -2,7 +2,7 @@
  "art_id": "ART-001344",
  "name": "William Tyler",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2017
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Born Dec 25"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born Dec 25"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -56,7 +61,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Behold The Spirit made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -73,7 +81,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -90,7 +101,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Impossible Truth made year-end lists at Spin",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-03",
@@ -110,7 +124,12 @@
    "glyph": "record",
    "bold": [
     "Impossible Truth"
-   ]
+   ],
+   "line": "Impossible Truth, his Merge debut",
+   "ital": [
+    "Impossible Truth"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -149,7 +168,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -166,7 +188,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Modern Country made year-end lists at Magnet, Pitchfork and Rolling Stone",
+   "ital": [
+    "Modern Country made year-end lists at Magnet"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -199,7 +226,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with the Modern Country Band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -217,7 +247,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Goes West comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -234,7 +267,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "New Vanitas made year-end lists at The FADER",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -252,7 +288,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Lost Futures, a duo record with Marisa Anderson",
+   "ital": [
+    "Lost Futures"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -270,7 +311,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Time Indefinite, his next record, comes out",
+   "ital": [
+    "Time Indefinite"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -287,7 +333,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Time Indefinite made year-end lists at MOJO",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -304,7 +353,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released 41 Longfield Street Late '80s on Eat Your Own Ears",
+   "ital": [
+    "Released 41 Longfield Street Late '80s"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -321,7 +375,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -333,7 +390,8 @@
    "evidence_venue": "Great Scott",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001344"
+   "art_id": "ART-001344",
+   "baseline": true
   },
   {
    "date": "2013-07-23",

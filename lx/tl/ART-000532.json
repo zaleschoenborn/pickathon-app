@@ -2,7 +2,7 @@
  "art_id": "ART-000532",
  "name": "House and Land",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "House and Land made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -63,7 +66,12 @@
    "glyph": "record",
    "bold": [
     "Asheville"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Asheville"
+   ],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -81,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Self-titled debut on Thrill Jockey",
+   "ital": [
+    "Self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -99,7 +112,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Magnet ranks the debut 25th of the year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -138,7 +154,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A Lucky Barn session, filmed",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -156,7 +175,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Across the Field, their second album",
+   "ital": [
+    "Across the Field"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -168,7 +192,8 @@
    "evidence_venue": "The Mill",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000532"
+   "art_id": "ART-000532",
+   "baseline": true
   }
  ]
 }

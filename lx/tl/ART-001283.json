@@ -2,7 +2,7 @@
  "art_id": "ART-001283",
  "name": "True Loves",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Seattle jam session around David McGraw",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -72,7 +78,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "A KEXP session, two million views",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -90,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Booked for a Pickathon that never happened",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -135,7 +147,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Here at last, four years late",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -153,7 +168,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Halls in the Netherlands",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -165,7 +183,8 @@
    "evidence_venue": "Tractor Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001283"
+   "art_id": "ART-001283",
+   "baseline": true
   },
   {
    "date": "2018-10-31",

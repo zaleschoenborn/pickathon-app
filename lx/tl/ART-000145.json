@@ -2,7 +2,7 @@
  "art_id": "ART-000145",
  "name": "Bruce Molsky",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011,
   2012
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1976",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Moves south to learn from Tommy Jarrell",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1989",
@@ -80,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Take Me As I Am",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003",
@@ -97,7 +106,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nomination, Best Traditional Folk Album, 45th Grammys for Fiddlers 4 with Darol Anger",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -142,7 +154,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -187,7 +202,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -204,7 +222,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -222,7 +243,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "On Mark Knopfler's Tracker",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-01",
@@ -239,7 +263,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released 1865 on Harmonia Mundi",
+   "ital": [
+    "Released 1865"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -257,7 +286,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Closing the Gap, with his Mountain Drifters",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -269,7 +301,8 @@
    "evidence_venue": "Freight and Salvage",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000145"
+   "art_id": "ART-000145",
+   "baseline": true
   },
   {
    "date": "2006-09-20",

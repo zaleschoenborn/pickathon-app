@@ -2,7 +2,7 @@
  "art_id": "ART-000191",
  "name": "Charlie Parr",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011,
   2014
@@ -47,7 +47,12 @@
    "glyph": "record",
    "bold": [
     "Born in Austin"
-   ]
+   ],
+   "line": "Born in Austin, Minnesota, raised in Hollandale, and began his music career in Duluth.",
+   "ital": [
+    "Born in Austin"
+   ],
+   "show": true
   },
   {
    "date": "2002",
@@ -65,7 +70,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "1922 and Criminals and Sinners",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -84,7 +92,12 @@
    "glyph": "record",
    "bold": [
     "Duluth"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Duluth"
+   ],
+   "show": false
   },
   {
    "date": "2008-11",
@@ -101,7 +114,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Roustabout on Misplaced Music",
+   "ital": [
+    "Released Roustabout"
+   ],
+   "show": false
   },
   {
    "date": "2010-11",
@@ -118,7 +136,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released When the Devil Goes Blind on Nero's Neptune",
+   "ital": [
+    "Released When the Devil Goes Blind"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -169,7 +192,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -187,7 +213,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Keep Your Hands on the Plow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-02",
@@ -206,7 +235,12 @@
    "glyph": "record",
    "bold": [
     "Barnswallow"
-   ]
+   ],
+   "line": "Barnswallow, his eleventh studio album, came out in February 2013, engineered by Tom Herbers.",
+   "ital": [
+    "Barnswallow"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -239,7 +273,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back three years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -256,7 +293,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Signed with Red House Records in 2015 and"
+   ],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -273,7 +315,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Charlie Parr",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -291,7 +336,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Smithsonian Folkways releases one of his albums",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -310,7 +358,12 @@
    "glyph": "record",
    "bold": [
     "Released Little Sun on Smithsonian Folkways"
-   ]
+   ],
+   "line": "Released Little Sun on Smithsonian Folkways, Folkways",
+   "ital": [
+    "Released Little Sun"
+   ],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -327,7 +380,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Rooming House on Smithsonian Folkways",
+   "ital": [
+    "Released Rooming House"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -339,7 +397,8 @@
    "evidence_venue": "Jackpot Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000191"
+   "art_id": "ART-000191",
+   "baseline": true
   },
   {
    "date": "2007-02-17",

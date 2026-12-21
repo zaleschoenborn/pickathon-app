@@ -2,7 +2,7 @@
  "art_id": "ART-000813",
  "name": "Mereba",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -38,7 +38,12 @@
    "glyph": "record",
    "bold": [
     "Atlanta-based singer"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Atlanta-based singer"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -55,7 +60,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Self-released EP Room for Living, February 14, 2013.",
+   "ital": [
+    "Self-released EP Room for Living"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -73,7 +83,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Signs to Interscope",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -112,7 +125,12 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Her debut, months old",
+   "ital": [
+    "Her debut"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -129,7 +147,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First album"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -146,7 +169,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Jungle Is The Only Way Out made year-end lists at DJBooth",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -163,7 +189,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -181,7 +210,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "She appears on Spillage Village's Spilligion",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -199,7 +231,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The Breeze Grew a Fire",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -216,7 +251,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Breeze Grew A Fire on Secretly Canadian",
+   "ital": [
+    "Released The Breeze Grew A Fire"
+   ],
+   "show": false
   },
   {
    "date": "2025-08",
@@ -235,7 +275,12 @@
    "glyph": "record",
    "bold": [
     "Released God Does Like Ugly on Dreamville"
-   ]
+   ],
+   "line": "Released God Does Like Ugly on Dreamville, Interscope",
+   "ital": [
+    "Released God Does Like Ugly"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -247,7 +292,8 @@
    "evidence_venue": "Melkweg",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000813"
+   "art_id": "ART-000813",
+   "baseline": true
   },
   {
    "date": "2022-06-10",

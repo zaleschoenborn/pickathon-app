@@ -2,7 +2,7 @@
  "art_id": "ART-000480",
  "name": "Gold Star",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Dark Days",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-09",
@@ -63,7 +66,12 @@
    "glyph": "chart",
    "bold": [
     "Gold Star's third album"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Gold Star's third album"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -102,7 +110,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Uppers &amp; Downers, a year out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -122,7 +133,12 @@
    "glyph": "record",
    "bold": [
     "Headlights U.S.A."
-   ]
+   ],
+   "line": "Headlights U.S.A., both parts, comes out",
+   "ital": [
+    "Headlights U.S.A."
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -140,7 +156,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "On tour with Orville Peck",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -152,7 +171,8 @@
    "evidence_venue": "Hotel Cafe",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000480"
+   "art_id": "ART-000480",
+   "baseline": true
   },
   {
    "date": "2018-08-21",

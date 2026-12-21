@@ -2,7 +2,7 @@
  "art_id": "ART-000236",
  "name": "Circus Contraption",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2002
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Gallimaufry"
-   ]
+   ],
+   "line": "Gallimaufry, with a Jack Straw grant",
+   "ital": [
+    "Gallimaufry"
+   ],
+   "show": true
   },
   {
    "date": "2002",
@@ -59,7 +64,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The circus band on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002-06",
@@ -77,7 +85,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Our Latest Catalogue comes out that June",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-05",
@@ -94,7 +105,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Half-Wit's Descent",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -112,7 +126,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "The troupe disbands",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -124,7 +141,8 @@
    "evidence_venue": "Tractor Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000236"
+   "art_id": "ART-000236",
+   "baseline": true
   },
   {
    "date": "2006-10-27",

@@ -2,7 +2,7 @@
  "art_id": "ART-000498",
  "name": "Hailu Mergia",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -44,7 +44,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Tezeta on Awesome Tapes From Africa",
+   "ital": [
+    "Released Tezeta"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -62,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Awesome Tapes reissues Shemonmuanaye",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Tche Belew, from 1977, is reissued",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -119,7 +130,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Lala Belu, months old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -136,7 +150,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Lala Belu made year-end lists at Drift, MOJO and Passion of the Weiss",
+   "ital": [
+    "Lala Belu made year-end lists at Drift"
+   ],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -154,7 +173,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Lala Belu, first studio album in 15 years",
+   "ital": [
+    "Lala Belu"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -172,7 +196,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Yene Mircha comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -189,7 +216,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Yene Mircha made year-end lists at Drift",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -201,7 +231,8 @@
    "evidence_venue": "Monarch",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000498"
+   "art_id": "ART-000498",
+   "baseline": true
   },
   {
    "date": "2014-05-23",

@@ -2,7 +2,7 @@
  "art_id": "ART-000100",
  "name": "Black Pumas",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Burton and Quesada meet",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -84,7 +87,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A year before the debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -101,7 +107,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-08",
@@ -118,7 +127,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -135,7 +147,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "First album, Black Pumas, released June 21, 2019 on ATO Records.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -153,7 +170,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their debut, on ATO",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -170,7 +192,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -187,7 +212,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -204,7 +232,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -222,7 +253,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Grammy nominees for Best New Artist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -239,7 +273,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-01",
@@ -256,7 +293,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-06",
@@ -273,7 +313,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-06",
@@ -290,7 +333,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -307,7 +353,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -325,7 +374,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Album and Record of the Year nominations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-06",
@@ -342,7 +394,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -359,7 +414,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Rock Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -376,7 +434,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Boxed or Special Limited Edition Package, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -393,7 +454,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Chronicles of a Diamond made year-end lists at WXPN",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -410,7 +474,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Best Rock Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -427,7 +494,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -439,7 +509,8 @@
    "evidence_venue": "Antone's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000100"
+   "art_id": "ART-000100",
+   "baseline": true
   },
   {
    "date": "2018-12-06",

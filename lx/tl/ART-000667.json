@@ -2,7 +2,7 @@
  "art_id": "ART-000667",
  "name": "Kelly Joe Phelps",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2000,
   2006,
@@ -48,7 +48,12 @@
    "glyph": "record",
    "bold": [
     "Born in Sumner"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born in Sumner"
+   ],
+   "show": false
   },
   {
    "date": "1997",
@@ -68,7 +73,12 @@
    "glyph": "chart",
    "bold": [
     "No. 10"
-   ]
+   ],
+   "line": "Roll Away the Stone, No. 10 blues",
+   "ital": [
+    "Roll Away the Stone"
+   ],
+   "show": true
   },
   {
    "date": "1999-07",
@@ -85,7 +95,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Shine Eyed Mister Zen",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000",
@@ -112,7 +125,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -130,7 +146,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sky Like a Broken Clock, on Rykodisc",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003-03",
@@ -147,7 +166,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Slingshot Professionals",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -165,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Tap the Red Cane Whirlwind comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -192,7 +217,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back six years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -211,7 +239,12 @@
    "glyph": "record",
    "bold": [
     "Tunesmith Retrofit (Rykodisc"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Tunesmith Retrofit (Rykodisc"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -250,7 +283,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-08",
@@ -267,7 +303,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Brother Sinner & The Whale",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-05",
@@ -284,7 +323,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -296,7 +338,8 @@
    "evidence_venue": "The Palms Playhouse",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000667"
+   "art_id": "ART-000667",
+   "baseline": true
   },
   {
    "date": "1995-11-02",

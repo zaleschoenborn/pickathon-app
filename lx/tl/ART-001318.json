@@ -2,7 +2,7 @@
  "art_id": "ART-001318",
  "name": "Wand",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2018
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -62,7 +65,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -81,7 +87,12 @@
    "glyph": "record",
    "bold": [
     "Five albums in five years: Ganglion Reef"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Five albums in five years: Ganglion Reef"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -101,7 +112,12 @@
    "glyph": "record",
    "bold": [
     "Ganglion Reef"
-   ]
+   ],
+   "line": "Ganglion Reef, on Ty Segall's God?",
+   "ital": [
+    "Ganglion Reef"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -140,7 +156,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three albums in fourteen months",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -157,7 +176,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "1000 Days made year-end lists at Loud and Quiet",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -174,7 +196,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at Consequence of Sound and Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -213,7 +238,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with Perfume",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-05",
@@ -231,7 +259,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Perfume EP, made between tours and fire seasons",
+   "ital": [
+    "Perfume EP"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -248,7 +281,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Laughing Matter made year-end lists at Noisey and Paste",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-04",
@@ -266,7 +302,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Laughing Matter, their next album, comes out",
+   "ital": [
+    "Laughing Matter"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -283,7 +324,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Vertigo and Help Desk/Goldfish EP",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -301,7 +345,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Vertigo, Stereogum's Album of the Week",
+   "ital": [
+    "Vertigo"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -318,7 +367,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "a record made year-end lists at No Ripcord, Treble and Uproxx",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -335,7 +387,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Stereogum made Vertigo (Drag City"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -347,7 +404,8 @@
    "evidence_venue": "The Earl",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001318"
+   "art_id": "ART-001318",
+   "baseline": true
   },
   {
    "date": "2014-09-15",

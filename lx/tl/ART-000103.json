@@ -2,7 +2,7 @@
  "art_id": "ART-000103",
  "name": "Blitzen Trapper",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009,
   2012
@@ -46,7 +46,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Bored Salem kids start a band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004-01",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Field Rexx",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -80,7 +86,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Wild Mountain Nation made year-end lists at Cokemachineglow, PopMatters and Prefix",
+   "ital": [
+    "Wild Mountain Nation made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2008",
@@ -97,7 +108,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -114,7 +128,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Furr made year-end lists at PopMatters, Rolling Stone and Treble",
+   "ital": [
+    "Furr made year-end lists at PopMatters"
+   ],
+   "show": true
   },
   {
    "date": "2008-09",
@@ -134,7 +153,12 @@
    "glyph": "record",
    "bold": [
     "Furr"
-   ]
+   ],
+   "line": "Furr, on many best-of lists",
+   "ital": [
+    "Furr"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -173,7 +197,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -190,7 +217,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -207,7 +237,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Destroyer of the Void made year-end lists at Paste and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -224,7 +257,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-06",
@@ -241,7 +277,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-09",
@@ -258,7 +297,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Released American Goldwing on Sub Pop",
+   "ital": [
+    "Released American Goldwing"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -291,7 +335,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back three years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-10",
@@ -308,7 +355,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released All Across This Land on Vagrant",
+   "ital": [
+    "Released All Across This Land"
+   ],
+   "show": false
   },
   {
    "date": "2017-11",
@@ -325,7 +377,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Wild and Reckless",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-09",
@@ -343,7 +398,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Furr's tenth-anniversary deluxe edition",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-09",
@@ -360,7 +418,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Holy Smokes Future Jokes on Yep Roc",
+   "ital": [
+    "Released Holy Smokes Future Jokes"
+   ],
+   "show": false
   },
   {
    "date": "2024-05",
@@ -379,7 +442,12 @@
    "glyph": "record",
    "bold": [
     "Released 100's of 1000's"
-   ]
+   ],
+   "line": "Released 100's of 1000's, Millions of Billions on Yep Roc",
+   "ital": [
+    "Released 100's of 1000's"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -391,7 +459,8 @@
    "evidence_venue": "Sam Bond's Garage",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000103"
+   "art_id": "ART-000103",
+   "baseline": true
   },
   {
    "date": "2005-12-14",

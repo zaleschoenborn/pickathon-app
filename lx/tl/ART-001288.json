@@ -2,7 +2,7 @@
  "art_id": "ART-001288",
  "name": "Ty Segall",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2015,
@@ -41,7 +41,12 @@
    "glyph": "record",
    "bold": [
     "Born Jun 8"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Born Jun 8"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -58,7 +63,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Horn the Unicorn on Wizard Mountain",
+   "ital": [
+    "Released Horn the Unicorn"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -76,7 +86,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "His solo career begins",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-12",
@@ -93,7 +106,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ty Segall on Castle Face",
+   "ital": [
+    "Released Ty Segall"
+   ],
+   "show": false
   },
   {
    "date": "2009-07",
@@ -110,7 +128,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Lemons on Goner",
+   "ital": [
+    "Released Lemons"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -127,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Melted made year-end lists at American Songwriter and Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -144,7 +170,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Goodbye Bread made year-end lists at Consequence of Sound, Exclaim! and Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -161,7 +190,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Twins made year-end lists at Beats Per Minute, Crack Magazine and MAGNET",
+   "ital": [
+    "Twins made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2012-04",
@@ -178,7 +212,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Hair on Drag City",
+   "ital": [
+    "Released Hair"
+   ],
+   "show": false
   },
   {
    "date": "2012-10",
@@ -195,7 +234,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -234,7 +276,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -251,7 +296,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Fuzz came Oct 1, 2013 and Manipulator in 2014 on Drag City.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -268,7 +316,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Sleeper made year-end lists at The Fly and Under the Radar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-08",
@@ -287,7 +338,12 @@
    "glyph": "record",
    "bold": [
     "Sleeper (Aug 20"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Sleeper (Aug 20"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -304,7 +360,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -321,7 +380,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Manipulator made year-end lists at American Songwriter, Consequence of Sound and Entertainment Weekly",
+   "ital": [
+    "Manipulator made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2014-08",
@@ -340,7 +404,12 @@
    "glyph": "record",
    "bold": [
     "Manipulator"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Manipulator"
+   ],
+   "show": false
   },
   {
    "date": "2014-08",
@@ -359,7 +428,12 @@
    "glyph": "record",
    "bold": [
     "Manipulator"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Manipulator"
+   ],
+   "show": false
   },
   {
    "date": "2014-08",
@@ -378,7 +452,12 @@
    "glyph": "record",
    "bold": [
     "Manipulator"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Manipulator"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -417,7 +496,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back two summers later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -436,7 +518,12 @@
    "glyph": "record",
    "bold": [
     "Ty Rex"
-   ]
+   ],
+   "line": "Ty Rex, a covers album of T. Rex songs, followed in 2015.",
+   "ital": [
+    "Ty Rex"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -469,7 +556,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Again the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -486,7 +576,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Emotional Mugger made year-end lists at Crack Magazine, Drift and Earbuddy",
+   "ital": [
+    "Emotional Mugger made year-end lists at Crack Magazine"
+   ],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -503,7 +598,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -542,7 +640,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The self-titled Albini year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -559,7 +660,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Ty Segall made year-end lists at Diffuser, Digital Trends and FLOOD'S Best Albums of",
+   "ital": [
+    "Ty Segall made year-end lists at Diffuser"
+   ],
+   "show": true
   },
   {
    "date": "2017-02",
@@ -576,7 +682,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -593,7 +702,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Freedom's Goblin made year-end lists at Consequence of Sound, Digital Trends and Earbuddy",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-01",
@@ -610,7 +722,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -627,7 +742,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Fudge Sandwich on In The Red",
+   "ital": [
+    "Released Fudge Sandwich"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -644,7 +764,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "First Taste made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-08",
@@ -661,7 +784,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Harmonizer on Drag City",
+   "ital": [
+    "Released Harmonizer"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -680,7 +808,10 @@
    "glyph": "chart",
    "bold": [
     "Hello, Hi"
-   ]
+   ],
+   "line": "\"Hello, Hi\" made year-end lists at God Is In The TV and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-01",
@@ -697,7 +828,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Three Bells on Drag City",
+   "ital": [
+    "Released Three Bells"
+   ],
+   "show": false
   },
   {
    "date": "2024-09",
@@ -714,7 +850,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Glossolalia on Joyful Noise",
+   "ital": [
+    "Released Glossolalia"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -731,7 +872,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -749,7 +893,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Possession comes out, a year before Chrome",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -766,7 +913,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Possession made year-end lists at Louder Than War, MOJO and Northern Transmissions",
+   "ital": [
+    "Possession made year-end lists at Louder Than War"
+   ],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -783,7 +935,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -800,7 +955,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Possession, billed as his 17th album, came out May 30, 2025 on Drag City.",
+   "ital": [
+    "Possession"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -818,7 +978,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Chrome, tracked in six days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -835,7 +998,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Chrome made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -847,7 +1013,8 @@
    "evidence_venue": "Hemlock Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001288"
+   "art_id": "ART-001288",
+   "baseline": true
   },
   {
    "date": "2009-08-31",

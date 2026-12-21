@@ -2,7 +2,7 @@
  "art_id": "ART-000420",
  "name": "Ezra Furman",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016,
   2018
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Banging Down the Doors",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-10",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Inside the Human Body on Minty Fresh",
+   "ital": [
+    "Released Inside the Human Body"
+   ],
+   "show": false
   },
   {
    "date": "2011-04",
@@ -79,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mysterious Power",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-02",
@@ -96,7 +107,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Year of No Returning on Bar/None",
+   "ital": [
+    "Released The Year of No Returning"
+   ],
+   "show": false
   },
   {
    "date": "2013-10",
@@ -113,7 +129,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Day of the Dog on Bar/None",
+   "ital": [
+    "Released Day of the Dog"
+   ],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -130,7 +151,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sold-out London Scala Sept 2014",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -148,7 +172,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Perpetual Motion People",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -165,7 +192,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-07",
@@ -184,7 +214,12 @@
    "glyph": "record",
    "bold": [
     "Perpetual Motion People (Jul 10"
-   ]
+   ],
+   "line": "Perpetual Motion People (Jul 10, 2015 US, Bella Union) was her third solo album.",
+   "ital": [
+    "Perpetual Motion People (Jul 10"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -229,7 +264,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Her first weekend here",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -274,7 +312,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back by request",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -291,7 +332,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Transangelic Exodus made year-end lists at Far Out Magazine, Gigwise and No Ripcord",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -308,7 +352,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Transangelic Exodus (Feb 9"
+   ],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -328,7 +377,12 @@
    "glyph": "record",
    "bold": [
     "Transangelic Exodus"
-   ]
+   ],
+   "line": "Transangelic Exodus, a half-true memoir, comes out",
+   "ital": [
+    "Transangelic Exodus"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -345,7 +399,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Twelve Nudes followed in 2019.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -362,7 +419,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Twelve Nudes made year-end lists at Far Out Magazine, The Independent and Uncut",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -380,7 +440,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Sex Education soundtrack album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -397,7 +460,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Homecoming on Daemon T.V",
+   "ital": [
+    "Released Homecoming"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -414,7 +482,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -432,7 +503,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Goodbye Small Head, her next album, comes out",
+   "ital": [
+    "Goodbye Small Head"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -444,7 +520,8 @@
    "evidence_venue": "Wilbert's Food & Music",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000420"
+   "art_id": "ART-000420",
+   "baseline": true
   },
   {
    "date": "2009-04-14",

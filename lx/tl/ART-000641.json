@@ -2,7 +2,7 @@
  "art_id": "ART-000641",
  "name": "Julianna Barwick",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Magic Place made year-end lists at BBC Music Writers, Cokemachineglow and FACT Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "The Magic Place"
-   ]
+   ],
+   "line": "The Magic Place, her first record, comes out",
+   "ital": [
+    "The Magic Place"
+   ],
+   "show": true
   },
   {
    "date": "2011-06",
@@ -81,7 +89,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released FRKWYS Vol. 6 on RVNG",
+   "ital": [
+    "Released FRKWYS Vol. 6"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -98,7 +111,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Nepenthe made year-end lists at Cokemachineglow, Crack Magazine and Drowned in Sound",
+   "ital": [
+    "Nepenthe made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2013-08",
@@ -118,7 +136,12 @@
    "glyph": "record",
    "bold": [
     "Nepenthe"
-   ]
+   ],
+   "line": "Nepenthe, recorded in Iceland",
+   "ital": [
+    "Nepenthe"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -151,7 +174,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Nepenthe",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -168,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Will followed in 2016 on Dead Oceans.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -186,7 +215,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Will comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -203,7 +235,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Will made year-end lists at Crack Magazine, Earbuddy and Gorilla vs. Bear",
+   "ital": [
+    "Will made year-end lists at Crack Magazine"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -221,7 +258,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Healing Is a Miracle comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -238,7 +278,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Disiniblud on Smugglers Way",
+   "ital": [
+    "Released Disiniblud"
+   ],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -255,7 +300,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Tragic Magic on InFiné",
+   "ital": [
+    "Released Tragic Magic"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -267,7 +317,8 @@
    "evidence_venue": "Zé dos Bois (ZDB) Gallery",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000641"
+   "art_id": "ART-000641",
+   "baseline": true
   },
   {
    "date": "2009-11-11",

@@ -2,7 +2,7 @@
  "art_id": "ART-001196",
  "name": "The Last Artful, Dodgr",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -36,7 +36,12 @@
    "glyph": "record",
    "bold": [
     "Alana Chenevert"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Alana Chenevert"
+   ],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -56,7 +61,10 @@
    "glyph": "tv",
    "bold": [
     "Caroline"
-   ]
+   ],
+   "line": "Backup on Aminé's Tonight Show \"Caroline\"",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -73,7 +81,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-02",
@@ -93,7 +104,12 @@
    "glyph": "record",
    "bold": [
     "Bone Music"
-   ]
+   ],
+   "line": "Bone Music, with Neill Von Tally",
+   "ital": [
+    "Bone Music"
+   ],
+   "show": true
   },
   {
    "date": "2018-11",
@@ -112,7 +128,12 @@
    "glyph": "record",
    "bold": [
     "Released Oxnard on Aftermath"
-   ]
+   ],
+   "line": "Released Oxnard on Aftermath, OBE, 12Tone",
+   "ital": [
+    "Released Oxnard"
+   ],
+   "show": false
   },
   {
    "date": "2020-10",
@@ -129,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-08",
@@ -147,7 +171,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Her major-label album, on Interscope",
+   "ital": [
+    "Her major-label album"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -165,7 +194,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The EP databreach001: Mr. I Don't Miss",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -177,7 +209,8 @@
    "evidence_venue": "Holocene",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001196"
+   "art_id": "ART-001196",
+   "baseline": true
   }
  ]
 }

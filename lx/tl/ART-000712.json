@@ -2,7 +2,7 @@
  "art_id": "ART-000712",
  "name": "Laura Veirs",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011,
   2019
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Laura Veirs on Raven Marching Band",
+   "ital": [
+    "Released Laura Veirs"
+   ],
+   "show": false
   },
   {
    "date": "1999",
@@ -63,7 +68,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Starts recording in Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -80,7 +88,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2001-07",
@@ -97,7 +108,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Triumphs and Travails of Orphan Mae on Raven Marching Band",
+   "ital": [
+    "Released The Triumphs and Travails of Orphan Mae"
+   ],
+   "show": false
   },
   {
    "date": "2003-03",
@@ -114,7 +130,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Troubled by the Fire on Bella Union",
+   "ital": [
+    "Released Troubled by the Fire"
+   ],
+   "show": false
   },
   {
    "date": "2004-08",
@@ -133,7 +154,12 @@
    "glyph": "record",
    "bold": [
     "Released Carbon Glacier on Bella Union"
-   ]
+   ],
+   "line": "Released Carbon Glacier on Bella Union, Nonesuch",
+   "ital": [
+    "Released Carbon Glacier"
+   ],
+   "show": false
   },
   {
    "date": "2005-08",
@@ -150,7 +176,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Year of Meteors on Nonesuch",
+   "ital": [
+    "Released Year of Meteors"
+   ],
+   "show": false
   },
   {
    "date": "2007-03",
@@ -167,7 +198,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Saltbreakers on Nonesuch",
+   "ital": [
+    "Released Saltbreakers"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -184,7 +220,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -201,7 +240,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "July Flame made year-end lists at American Songwriter and Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -234,7 +276,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "July Flame on the lists",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-11",
@@ -253,7 +298,12 @@
    "glyph": "record",
    "bold": [
     "Released Tumble Bee on Raven Marching Band"
-   ]
+   ],
+   "line": "Released Tumble Bee on Raven Marching Band, Nonesuch, Bella Union",
+   "ital": [
+    "Released Tumble Bee"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -270,7 +320,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Warp and Weft made year-end lists at Rough Trade and musicOMH",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-06",
@@ -288,7 +341,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "case/lang/veirs, with Neko Case and k.d. lang",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -305,7 +361,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Lookout made year-end lists at Albumism, Fopp and MOJO",
+   "ital": [
+    "The Lookout made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2018-04",
@@ -325,7 +386,12 @@
    "glyph": "record",
    "bold": [
     "The Lookout"
-   ]
+   ],
+   "line": "The Lookout, on her Raven Marching Band label",
+   "ital": [
+    "The Lookout"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -358,7 +424,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Lookout, a year out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-10",
@@ -377,7 +446,12 @@
    "glyph": "record",
    "bold": [
     "Released My Echo on Bella Union"
-   ]
+   ],
+   "line": "Released My Echo on Bella Union, Raven Marching Band",
+   "ital": [
+    "Released My Echo"
+   ],
+   "show": false
   },
   {
    "date": "2022-07",
@@ -395,7 +469,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Found Light, her first without Tucker Martine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-11",
@@ -412,7 +489,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Phone Orphans on Raven Marching Band",
+   "ital": [
+    "Released Phone Orphans"
+   ],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -429,7 +511,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Temple Songs on Raven Marching Band",
+   "ital": [
+    "Released Temple Songs"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -441,7 +528,8 @@
    "evidence_venue": "The Musician Pub",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000712"
+   "art_id": "ART-000712",
+   "baseline": true
   },
   {
    "date": "2004-09-27",

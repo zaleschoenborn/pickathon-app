@@ -2,7 +2,7 @@
  "art_id": "ART-000645",
  "name": "Justin Townes Earle",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008,
   2009
@@ -73,7 +73,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -90,7 +93,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-03",
@@ -107,7 +113,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Good Life on Bloodshot",
+   "ital": [
+    "Released The Good Life"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -146,7 +157,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The Midnight at the Movies year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -164,7 +178,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Americana's Emerging Act of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -181,7 +198,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Album of the Year and Artist of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-03",
@@ -198,7 +218,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Midnight at the Movies on Bloodshot",
+   "ital": [
+    "Released Midnight at the Movies"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -216,7 +241,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Harlem River Blues comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -233,7 +261,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -250,7 +281,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Won Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -269,7 +303,10 @@
    "glyph": "chart",
    "bold": [
     "No. 37"
-   ]
+   ],
+   "line": "2012 album Nothing's Gonna Change... No. 37 of Rolling Stone's top 50 of 2012",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -286,7 +323,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -303,7 +343,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -320,7 +363,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Single Mothers made year-end lists at American Songwriter, Paste and PopMatters",
+   "ital": [
+    "Single Mothers made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2015-01",
@@ -337,7 +385,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Absent Fathers on Vagrant",
+   "ital": [
+    "Released Absent Fathers"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -354,7 +407,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Kids in the Street made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -371,7 +427,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Saint of Lost Causes made year-end lists at Paste and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -389,7 +448,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Justin Townes Earle dies, at 38",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-01",
@@ -406,7 +468,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Ryman tribute Jan 4 2023",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -418,7 +483,8 @@
    "evidence_venue": "Recher Theatre",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000645"
+   "art_id": "ART-000645",
+   "baseline": true
   },
   {
    "date": "2003-12-07",

@@ -2,7 +2,7 @@
  "art_id": "ART-001319",
  "name": "Warpaint",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The band forms in Los Angeles",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -54,7 +57,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "The Fool made year-end lists at American Songwriter, Cokemachineglow and Consequence of Sound",
+   "ital": [
+    "The Fool made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-09",
@@ -88,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -121,7 +135,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "The self-titled summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -138,7 +155,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Warpaint made year-end lists at American Songwriter, Consequence of Sound and Crack Magazine",
+   "ital": [
+    "Warpaint made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2014-01",
@@ -158,7 +180,12 @@
    "glyph": "record",
    "bold": [
     "Their self-titled album"
-   ]
+   ],
+   "line": "Their self-titled album, on Rough Trade",
+   "ital": [
+    "Their self-titled album"
+   ],
+   "show": true
   },
   {
    "date": "2014-03",
@@ -175,7 +202,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -193,7 +223,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Heads Up comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -210,7 +243,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Heads Up made year-end lists at American Songwriter, BLARE and Crack Magazine",
+   "ital": [
+    "Heads Up made year-end lists at American Songwriter"
+   ],
+   "show": false
   },
   {
    "date": "2016-12",
@@ -227,7 +265,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -244,7 +285,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Opened four Depeche Mode Hollywood Bowl shows in 2017 (support)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -262,7 +306,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Radiate Like This, their next record, comes out",
+   "ital": [
+    "Radiate Like This"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -279,7 +328,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Radiate Like This made year-end lists at Les Inrocks, NME and Rough Trade UK",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-04",
@@ -298,7 +350,12 @@
    "glyph": "record",
    "bold": [
     "Released Heart Tax on Jennys"
-   ]
+   ],
+   "line": "Released Heart Tax on Jennys, Caroline",
+   "ital": [
+    "Released Heart Tax"
+   ],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -315,7 +372,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -327,7 +387,8 @@
    "evidence_venue": "40 Watt Club",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001319"
+   "art_id": "ART-001319",
+   "baseline": true
   },
   {
    "date": "2007-05-07",

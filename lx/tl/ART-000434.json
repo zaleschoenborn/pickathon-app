@@ -2,7 +2,7 @@
  "art_id": "ART-000434",
  "name": "Flasher",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Flasher made year-end lists at Bandcamp Daily",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A self-titled EP on Bandcamp Daily's list",
+   "ital": [
+    "A self-titled EP"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -79,7 +87,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -96,7 +107,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Constant Image made year-end lists at Drift, Flavorwire and Gigwise",
+   "ital": [
+    "Constant Image made year-end lists at Drift"
+   ],
+   "show": false
   },
   {
    "date": "2018-06",
@@ -116,7 +132,12 @@
    "glyph": "record",
    "bold": [
     "Constant Image"
-   ]
+   ],
+   "line": "Constant Image, Stereogum's Album of the Week",
+   "ital": [
+    "Constant Image"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -149,7 +170,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Constant Image, a year old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -167,7 +191,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Love Is Yours, on Domino",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -179,7 +206,8 @@
    "evidence_venue": "Comet Ping Pong",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000434"
+   "art_id": "ART-000434",
+   "baseline": true
   },
   {
    "date": "2016-12-09",

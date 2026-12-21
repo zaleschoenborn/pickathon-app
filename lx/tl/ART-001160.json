@@ -2,7 +2,7 @@
  "art_id": "ART-001160",
  "name": "The Black Lillies",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -35,7 +35,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Whiskey Angel, recorded at Contreras's house",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -54,7 +57,12 @@
    "glyph": "record",
    "bold": [
     "Debut Whiskey Angel"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Debut Whiskey Angel"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -71,7 +79,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -91,7 +102,12 @@
    "glyph": "record",
    "bold": [
     "Runaway Freeway Blues"
-   ]
+   ],
+   "line": "Runaway Freeway Blues, the breakout record, comes out",
+   "ital": [
+    "Runaway Freeway Blues"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -108,7 +124,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Runaway Freeway Blues made year-end lists at American Songwriter",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-05",
@@ -125,7 +144,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -144,7 +166,10 @@
    "glyph": "chart",
    "bold": [
     "No. 11"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -162,7 +187,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Hard to Please, on Thirty Tigers",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-04",
@@ -179,7 +207,10 @@
    "when": "past",
    "future": false,
    "glyph": "radio",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -197,7 +228,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Stranger to Me, their next record, comes out",
+   "ital": [
+    "Stranger to Me"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -209,7 +245,8 @@
    "evidence_venue": "The Square Room",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001160"
+   "art_id": "ART-001160",
+   "baseline": true
   },
   {
    "date": "2009-08-28",

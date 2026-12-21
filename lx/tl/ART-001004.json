@@ -2,7 +2,7 @@
  "art_id": "ART-001004",
  "name": "Riley Downing",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-05",
@@ -64,7 +67,12 @@
    "glyph": "record",
    "bold": [
     "Start It Over"
-   ]
+   ],
+   "line": "Start It Over, his solo debut on New West",
+   "ital": [
+    "Start It Over"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -103,7 +111,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three sets in one weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-07",
@@ -121,7 +132,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Ways and Means, a Deslondes record, comes out",
+   "ital": [
+    "Ways and Means"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -139,7 +155,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Landfill Poetry, his second solo album",
+   "ital": [
+    "Landfill Poetry"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -151,7 +172,8 @@
    "evidence_venue": "Broadside",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001004"
+   "art_id": "ART-001004",
+   "baseline": true
   },
   {
    "date": "2021-08-17",

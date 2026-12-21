@@ -2,7 +2,7 @@
  "art_id": "ART-000582",
  "name": "JD McPherson",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2015
@@ -45,7 +45,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Signs & Signifiers on Rounder",
+   "ital": [
+    "Released Signs & Signifiers"
+   ],
+   "show": false
   },
   {
    "date": "2012-06",
@@ -62,7 +67,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -101,7 +109,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -119,7 +130,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "An Americana emerging-act nomination",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -136,7 +150,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -153,7 +170,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -192,7 +212,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with Let the Good Times Roll",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -209,7 +232,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Let the Good Times Roll made year-end lists at Paste and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -226,7 +252,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Undivided Heart & Soul made year-end lists at American Songwriter, Paste and Rolling Stone",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-10",
@@ -245,7 +274,12 @@
    "glyph": "chart",
    "bold": [
     "No. 5"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Undivided Heart & Soul (October 6"
+   ],
+   "show": false
   },
   {
    "date": "2024-09",
@@ -262,7 +296,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Nite Owls on New West",
+   "ital": [
+    "Released Nite Owls"
+   ],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -280,7 +319,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Scoring the film The Lowdown",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -298,7 +340,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Touring with Melissa Carper, the Aladdin to the Tractor",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -310,7 +355,8 @@
    "evidence_venue": "FitzGerald's",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000582"
+   "art_id": "ART-000582",
+   "baseline": true
   },
   {
    "date": "2011-07-04",

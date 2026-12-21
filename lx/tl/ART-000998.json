@@ -2,7 +2,7 @@
  "art_id": "ART-000998",
  "name": "Rhododendron",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -39,7 +39,12 @@
    "glyph": "record",
    "bold": [
     "Protozoan Battle Hymns"
-   ]
+   ],
+   "line": "Protozoan Battle Hymns, on Happy Family",
+   "ital": [
+    "Protozoan Battle Hymns"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -78,7 +83,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Played straight through a power outage",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -96,7 +104,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Sixth in Willamette Week's best new band poll",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -114,7 +125,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Headlining Portland's Aladdin Theater at month's end",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -134,7 +148,12 @@
    "glyph": "record",
    "bold": [
     "Ascent Effort"
-   ]
+   ],
+   "line": "Ascent Effort, on The Flenser",
+   "ital": [
+    "Ascent Effort"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -146,7 +165,8 @@
    "evidence_venue": "Cafe Colonial",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000998"
+   "art_id": "ART-000998",
+   "baseline": true
   },
   {
    "date": "2024-03-02",

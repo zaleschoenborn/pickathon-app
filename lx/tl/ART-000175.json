@@ -2,7 +2,7 @@
  "art_id": "ART-000175",
  "name": "Cassandra Jenkins",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -44,7 +44,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Play Till You Win",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -62,7 +65,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "An Overview on Phenomenal Nature",
+   "ital": [
+    "An Overview"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -107,7 +115,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "An On The Farm session, filmed",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -124,7 +135,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -141,7 +155,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-03",
@@ -159,7 +176,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Pygmalion comes out on Secretly Canadian",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -179,7 +199,12 @@
    "glyph": "chart",
    "bold": [
     "My Light"
-   ]
+   ],
+   "line": "My Light, My Destroyer, on Dead Oceans",
+   "ital": [
+    "My Light"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -197,7 +222,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Tops two year-end lists, Loud and Quiet included",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -214,7 +242,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "My Light"
+   ],
+   "show": false
   },
   {
    "date": "2025-08",
@@ -233,7 +266,12 @@
    "glyph": "record",
    "bold": [
     "Released My Light"
-   ]
+   ],
+   "line": "Released My Light, My Massage Parlor on Dead Oceans",
+   "ital": [
+    "Released My Light"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -245,7 +283,8 @@
    "evidence_venue": "Glasslands Gallery",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000175"
+   "art_id": "ART-000175",
+   "baseline": true
   },
   {
    "date": "2022-05-01",

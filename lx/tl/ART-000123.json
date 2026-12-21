@@ -2,7 +2,7 @@
  "art_id": "ART-000123",
  "name": "Boy Golden",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "A Juno nomination for contemporary roots album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -63,7 +66,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Canadian Folk Music Award, Contemporary Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -96,7 +102,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A 1 a.m. Galaxy Barn set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -115,7 +124,10 @@
    "glyph": "chart",
    "bold": [
     "No. 1"
-   ]
+   ],
+   "line": "Billboard Canada Modern Rock No. 1",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -133,7 +145,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Best of Our Possible Lives makes the Polaris long list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -150,7 +165,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "A Ryman stage, September 2026.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -168,7 +186,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Plays the Ryman as an Americana nominee",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -180,7 +201,8 @@
    "evidence_venue": "The Horseshoe Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000123"
+   "art_id": "ART-000123",
+   "baseline": true
   },
   {
    "date": "2022-09-22",

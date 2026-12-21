@@ -2,7 +2,7 @@
  "art_id": "ART-000460",
  "name": "Fruit Bats",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010,
   2011,
@@ -52,7 +52,12 @@
    "glyph": "record",
    "bold": [
     "Echolocation"
-   ]
+   ],
+   "line": "Echolocation, the debut",
+   "ital": [
+    "Echolocation"
+   ],
+   "show": true
   },
   {
    "date": "2003-04",
@@ -69,7 +74,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Mouthfuls on Sub Pop",
+   "ital": [
+    "Released Mouthfuls"
+   ],
+   "show": false
   },
   {
    "date": "2005-07",
@@ -86,7 +96,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Spelled in Bones on Sub Pop",
+   "ital": [
+    "Released Spelled in Bones"
+   ],
+   "show": false
   },
   {
    "date": "2009-08",
@@ -103,7 +118,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Ruminant Band on Sub Pop",
+   "ital": [
+    "Released The Ruminant Band"
+   ],
+   "show": false
   },
   {
    "date": "2009-10",
@@ -120,7 +140,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -159,7 +182,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Banjo alone in the Workshop Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -204,7 +230,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Tripper out on Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -223,7 +252,12 @@
    "glyph": "record",
    "bold": [
     "Tripper"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Tripper"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -275,7 +309,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Filmed on the farm, off the lineup.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -320,7 +357,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with Absolute Loser",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -338,7 +378,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Absolute Loser brings the band back",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -355,7 +398,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -394,7 +440,12 @@
    "when": "pickathon",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Gold Past Life, his first for Merge",
+   "ital": [
+    "Gold Past Life"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -411,7 +462,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Charted Heatseekers and Independent",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -430,7 +484,12 @@
    "glyph": "chart",
    "bold": [
     "Gold Past Life (2019"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Gold Past Life (2019"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -447,7 +506,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Gold Past Life made year-end lists at The Wild Honey Pie",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-06",
@@ -466,7 +528,12 @@
    "glyph": "chart",
    "bold": [
     "Gold Past Life"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "Gold Past Life"
+   ],
+   "show": false
   },
   {
    "date": "2020-09",
@@ -483,7 +550,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Siamese Dream on Merge",
+   "ital": [
+    "Released Siamese Dream"
+   ],
+   "show": false
   },
   {
    "date": "2021-03",
@@ -500,7 +572,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released The Pet Parade on Merge",
+   "ital": [
+    "Released The Pet Parade"
+   ],
+   "show": false
   },
   {
    "date": "2021-03",
@@ -517,7 +594,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -534,7 +614,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released A River Running to Your Heart on Merge",
+   "ital": [
+    "Released A River Running to Your Heart"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -567,7 +652,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Music at the Curation dinner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -584,7 +672,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Released Baby Man"
+   ],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -602,7 +695,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The Landfill, his twelfth album",
+   "ital": [
+    "The Landfill"
+   ],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -619,7 +717,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [
+    "The Landfill"
+   ],
+   "show": false
   },
   {
    "date": "2027-01-10",
@@ -638,7 +741,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2027-04-22",
@@ -657,7 +763,10 @@
    "when": "future",
    "future": true,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -669,7 +778,8 @@
    "evidence_venue": "Schubas Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000460"
+   "art_id": "ART-000460",
+   "baseline": true
   },
   {
    "date": "2006-04-06",

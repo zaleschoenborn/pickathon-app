@@ -2,7 +2,7 @@
  "art_id": "ART-001147",
  "name": "Terror/Cactus",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -37,7 +37,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Portland with Dreckig and Cuervo Cuervo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -76,7 +79,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Three sets over two days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -93,7 +99,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -113,7 +122,12 @@
    "glyph": "record",
    "bold": [
     "Colapso comes"
-   ]
+   ],
+   "line": "Colapso comes out on Share It Music",
+   "ital": [
+    "Colapso comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -125,7 +139,8 @@
    "evidence_venue": "Barboza",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001147"
+   "art_id": "ART-001147",
+   "baseline": true
   },
   {
    "date": "2024-03-19",

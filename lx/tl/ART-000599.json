@@ -2,7 +2,7 @@
  "art_id": "ART-000599",
  "name": "Jessica Pratt",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2015
@@ -45,7 +45,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Jessica Pratt made year-end lists at Gorilla vs. Bear and Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -65,7 +68,12 @@
    "glyph": "record",
    "bold": [
     "Her self-titled debut"
-   ]
+   ],
+   "line": "Her self-titled debut, made at home",
+   "ital": [
+    "Her self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -104,7 +112,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Her first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -143,7 +154,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back with On Your Own Love Again",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -160,7 +174,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-01",
@@ -179,7 +196,12 @@
    "glyph": "record",
    "bold": [
     "On Your Own Love Again"
-   ]
+   ],
+   "line": "",
+   "ital": [
+    "On Your Own Love Again"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -196,7 +218,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Quiet Signs made year-end lists at Albumism, BrooklynVegan and Crack Magazine",
+   "ital": [
+    "Quiet Signs made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -214,7 +241,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Quiet Signs, on Mexican Summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -232,7 +262,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Here in the Pitch, on the year-end lists",
+   "ital": [
+    "Here in the Pitch"
+   ],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -249,7 +284,10 @@
    "when": "past",
    "future": false,
    "glyph": "tv",
-   "bold": []
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -266,7 +304,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -283,7 +324,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Don't Be Dumb on A$AP",
+   "ital": [
+    "Released Don't Be Dumb"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -295,7 +341,8 @@
    "evidence_venue": "Union Pool",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000599"
+   "art_id": "ART-000599",
+   "baseline": true
   },
   {
    "date": "2014-01-25",

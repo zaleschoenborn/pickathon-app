@@ -2,7 +2,7 @@
  "art_id": "ART-001327",
  "name": "Western Centuries",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -64,7 +64,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Country made the way it should be",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -84,7 +87,12 @@
    "glyph": "record",
    "bold": [
     "Weight of the World"
-   ]
+   ],
+   "line": "Weight of the World, with Rusty Blake's steel",
+   "ital": [
+    "Weight of the World"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -101,7 +109,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Second album Songs from the Deluge came out on Free Dirt Records.",
+   "ital": [
+    "Second album Songs from the Deluge came"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -119,7 +132,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Call the Captain, on Free Dirt",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -131,7 +147,8 @@
    "evidence_venue": "Sessions Music Hall",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001327"
+   "art_id": "ART-001327",
+   "baseline": true
   },
   {
    "date": "2016-05-12",

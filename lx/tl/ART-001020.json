@@ -2,7 +2,7 @@
  "art_id": "ART-001020",
  "name": "Rose Gerber",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025,
   2026
@@ -38,7 +38,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Leaves Vermont for graduate school at Portland State",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -56,7 +59,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Another Heartache, with her band Sweet Relief",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -74,7 +80,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Untraveled Highway",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -107,7 +116,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Two barns, her first visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -140,7 +152,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "Back a second summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -159,7 +174,10 @@
    "glyph": "flag",
    "bold": [
     "cowboy boots meet Doc Martens"
-   ]
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-04",
@@ -177,7 +195,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Willamette Week's best new bands",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -189,7 +210,8 @@
    "evidence_venue": "Rontoms",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001020"
+   "art_id": "ART-001020",
+   "baseline": true
   },
   {
    "date": "2026-07-16",

@@ -2,7 +2,7 @@
  "art_id": "ART-001308",
  "name": "Viet Cong",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": []
+   "bold": [],
+   "line": "Nominated for Alternative Album of the Year (2003–present), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -54,7 +57,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The four-piece band forms in Calgary",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -71,7 +77,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Cassette made year-end lists at Cokemachineglow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -88,7 +97,10 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Cassette made year-end lists at Gorilla vs. Bear and Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -121,7 +133,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "The debut year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -138,7 +153,12 @@
    "when": "past",
    "future": false,
    "glyph": "chart",
-   "bold": []
+   "bold": [],
+   "line": "Viet Cong made year-end lists at Exclaim!, FLOOD and FasterLouder",
+   "ital": [
+    "Viet Cong made year-end lists at Exclaim!"
+   ],
+   "show": true
   },
   {
    "date": "2015-01",
@@ -156,7 +176,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Their debut, Best New Music",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2015-01",
@@ -175,7 +200,12 @@
    "glyph": "record",
    "bold": [
     "Debut album Viet Cong came out Jan 20"
-   ]
+   ],
+   "line": "Debut album Viet Cong came out Jan 20, 2015 on Flemish Eye and Jagjaguwar.",
+   "ital": [
+    "Debut album Viet Cong came out Jan 20"
+   ],
+   "show": true
   },
   {
    "date": "2016-04",
@@ -193,7 +223,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Renamed Preoccupations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-03",
@@ -210,7 +243,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released New Material on Jagjaguwar",
+   "ital": [
+    "Released New Material"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -228,7 +266,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Arrangements comes out, under the name Preoccupations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -245,7 +286,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Arrangements on Flemish Eye",
+   "ital": [
+    "Released Arrangements"
+   ],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -262,7 +308,12 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released Ill at ease on Born Losers",
+   "ital": [
+    "Released Ill at ease"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -274,7 +325,8 @@
    "evidence_venue": "Swan Dive",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001308"
+   "art_id": "ART-001308",
+   "baseline": true
   },
   {
    "date": "2015-02-17",

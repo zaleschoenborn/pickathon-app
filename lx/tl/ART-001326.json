@@ -2,7 +2,7 @@
  "art_id": "ART-001326",
  "name": "Weinland",
  "built": "2026-12-20",
- "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010
  ],
@@ -36,7 +36,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-02",
@@ -53,7 +56,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Released La Lamentor",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -73,7 +79,12 @@
    "glyph": "record",
    "bold": [
     "Breaks in the Sun"
-   ]
+   ],
+   "line": "Breaks in the Sun, heartbreakingly gorgeous",
+   "ital": [
+    "Breaks in the Sun"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -106,7 +117,10 @@
    "when": "pickathon",
    "future": false,
    "glyph": "pickathon",
-   "bold": []
+   "bold": [],
+   "line": "A year after Breaks in the Sun",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -123,7 +137,10 @@
    "when": "past",
    "future": false,
    "glyph": "flag",
-   "bold": []
+   "bold": [],
+   "line": "Shearer is also a member of Alialujah Choir.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-06",
@@ -141,7 +158,10 @@
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": []
+   "bold": [],
+   "line": "Los Processaur comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -153,7 +173,8 @@
    "evidence_venue": "The Sunset Tavern",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-001326"
+   "art_id": "ART-001326",
+   "baseline": true
   },
   {
    "date": "2008-06-28",
