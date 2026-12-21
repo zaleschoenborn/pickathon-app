@@ -7091,6 +7091,8 @@
       /* Dec 20 (Zale phone test: the video sat too high with a black gap under it): playing, the video starts below the phone's status
          area, and the card meets the video's bottom edge with no dark band between them */
       'html body .pk-vo.pk-vo-ph.pk-gb:not(.pk-vo-dock) .pk-vo-fr:not(#pkz#pkz#pkz#pkz){margin-top:env(safe-area-inset-top,0px)!important}',
+      /* Zale 01:05 (iPhone turned sideways): full screen runs edge to edge, no strip of the page above the video */
+      '@media (orientation:landscape) and (max-height:520px){html body .pk-vo.pk-vo-ph:not(.pk-vo-dock):not(#pkz#pkz#pkz#pkz#pkz){inset:0!important;top:0!important;margin:0!important;transform:none!important;border-radius:0!important}html body .pk-vo.pk-vo-ph:not(.pk-vo-dock) .pk-vo-fr:not(#pkz#pkz#pkz#pkz#pkz){margin-top:0!important}}',
       '.pk-gbc.is-play .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
       '.pk-gbc .kk{display:flex;align-items:center;gap:8px;min-height:24px;margin:0 0 10px;padding:0;border:0;background:none;color:var(--ds-text);font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;max-width:100%}',
       '.pk-gbc .kk img{width:30px;height:30px;flex:none;border-radius:6px;background:var(--ds-text);object-fit:contain;padding:2px;box-sizing:border-box}',
