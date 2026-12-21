@@ -7806,10 +7806,10 @@
     /* one card order (rubric A1): the series section sits after the band's notes and timeline and before If you like, which lives in
        the liner's shadow root, so the section moves in there (with its own copy of the styles) once the liner has drawn */
     (function place(n) {
-      /* Zale Dec 21 10:41 ("the archive should come first" = videos before the story): the series' episode grid now leads the
-         liner notes, above the story and timeline, on every series card (Watch series, artist series, Farm series) */
+      /* Zale Dec 21 10:48: ONLY an artist's own series (opened from that artist's timeline, so the notes were just read) puts its
+         videos before the liner notes. Every other card keeps the one pattern: liner notes, then series notes, then episodes. */
       var L = g.querySelector('.gbn'), R = L && L.shadowRoot, yl = R && R.querySelector('section.shelf.yl');
-      var nts = g.querySelector('.sc .nts');
+      var nts = isA && g.querySelector('.sc .nts');
       if (nts) { if (w.nextSibling !== nts) nts.parentNode.insertBefore(w, nts); return; }
       if (yl) {
         if (!R.getElementById('ds-gser-s')) { var s2 = document.createElement('style'); s2.id = 'ds-gser-s'; s2.textContent = gbSerCss('') + '.shelf.yl em,.shelf.yl .ut em{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;display:block!important}'; R.appendChild(s2); }
