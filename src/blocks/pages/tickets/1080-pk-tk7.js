@@ -158,7 +158,7 @@
      priced by the same engine, and is written after the main group's own passes in S.more. */
   /* Dec 21 (Zale, picker: "Switch teens automatically"): when a teen's day tickets cost more than the Teen 4-Day, adults keep their
      day tickets and the teens get the Teen 4-Day (all four days, half price). The teens ride as their own group, { pass: 'p4',
-     adult: 0, teen: n }, next to the adults' day tickets. Camping and parking still follow the adults' tickets (1070 tgok) */
+     adult: 0, teen: n }, next to the adults' day tickets. Zale 12:25: teens on the Teen 4-Day can camp even when their adults hold day tickets; parking still follows the adults' tickets (1070 pbase) */
   function isTG(g) {
     return !!g && !g.adult && (g.teen || 0) > 0 && /^(p3|p4)$/.test(g.pass);
   }
@@ -299,7 +299,7 @@
       k === 'wk' ||
       k === 'pat' ||
       (r.more || []).some(function (g) {
-        return /^(p3|p4|pat)$/.test(g.pass) && g.adult > 0;
+        return /^(p3|p4|pat)$/.test(g.pass);
       })
     );
   }

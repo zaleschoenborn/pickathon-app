@@ -753,7 +753,7 @@
       groups(s)
         .concat(gkey(s) ? [s] : [])
         .some(function (g) {
-          return (kind(g.pass) === 'wk' || g.pass === 'pat') && g.adult > 0;
+          return (kind(g.pass) === 'wk' || g.pass === 'pat');
         })
     );
   }
@@ -889,7 +889,7 @@
       cam =
         none ||
         G.some(function (g) {
-          return (kind(g.pass) === 'wk' || g.pass === 'pat') && g.adult > 0;
+          return (kind(g.pass) === 'wk' || g.pass === 'pat');
         }),
       veh = cam && VEH.test(s.sleep); // camping lines only with a finished weekend or Patron pass (or Add-ons only)
     if (some && cam) {
