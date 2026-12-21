@@ -2096,7 +2096,7 @@
         isV,
         'Vehicle camping',
         soldAll ? 'Sold out. Tent camping is still included.' : t8on() ? 'Car, van or RV' : 'Car, van or RV · Willow or South Camp',
-        (t8on() ? 'From ' : 'from ') +
+        soldAll ? '' : (t8on() ? 'From ' : 'from ') +
           money(
             Math.min.apply(
               null,
