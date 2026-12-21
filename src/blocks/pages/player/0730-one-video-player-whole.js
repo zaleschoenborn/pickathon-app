@@ -7091,6 +7091,9 @@
       /* Dec 20 (Zale phone test: the video sat too high with a black gap under it): playing, the video starts below the phone's status
          area, and the card meets the video's bottom edge with no dark band between them */
       'html body .pk-vo.pk-vo-ph.pk-gb:not(.pk-vo-dock) .pk-vo-fr:not(#pkz#pkz#pkz#pkz){margin-top:env(safe-area-inset-top,0px)!important}',
+      /* Zale 01:02 (the thin black strip above the video): the year hero's old .pk-one card style (10px top margin, rounded top) also
+         matched the player, which carries pk-one; the open player starts right at the top, edge to edge */
+      'html body .pk-vo.pk-one:not(.pk-vo-dock):not(#pkz#pkz#pkz){margin-top:0!important;border-radius:0!important;border-top-width:0!important}',
       /* Zale 01:05 (iPhone turned sideways): full screen runs edge to edge, no strip of the page above the video */
       '@media (orientation:landscape) and (max-height:520px){html body .pk-vo.pk-vo-ph:not(.pk-vo-dock):not(#pkz#pkz#pkz#pkz#pkz){inset:0!important;top:0!important;margin:0!important;transform:none!important;border-radius:0!important}html body .pk-vo.pk-vo-ph:not(.pk-vo-dock) .pk-vo-fr:not(#pkz#pkz#pkz#pkz#pkz){margin-top:0!important}}',
       '.pk-gbc.is-play .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
@@ -7149,8 +7152,12 @@
          above the video so it is clear the player pulls down */
       '.pk-gbc .top:not(#pkz){position:fixed;top:0;left:0;right:0;z-index:30}',
       '.pk-gbc.is-play .top .hdl:not(#pkz#pkz){display:none}',
+      '.pk-gbc.ds-nov .gplay:not(#pkz#pkz),.pk-gbc.ds-nov .gdk .pp:not(#pkz#pkz),.pk-gbc.ds-nov .gsl .pp:not(#pkz#pkz),.pk-gbc.ds-nov .gpin .pp:not(#pkz#pkz),.pk-gbm.ds-nov .pp:not(#pkz#pkz){visibility:hidden!important;pointer-events:none!important}',
+      '.pk-gbc.is-play.ds-tch .top .hdl:not(#pkz#pkz#pkz),.pk-gbc.is-play.ds-pz .top .hdl:not(#pkz#pkz#pkz){display:block}',
+      /* Zale 01:00: a play button on the video's picture too (not only the one in the bar); either one plays */
+      '.pk-gbc:not(.is-play) .gplay:not(#pkz#pkz) svg{display:block!important;position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;padding:24px 22px 24px 26px;box-sizing:border-box;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(18,22,15,.35);color:#fff;fill:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}',
       '.pk-gbc .top .hdl:not(#pkz){display:block;top:calc(env(safe-area-inset-top,0px) + 8px);width:40px;height:5px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.45)}',   /* Zale 01:02: the handle sits on the picture itself (the universal pull-down mark), not in a strip above it */
-      '.pk-gbc .top .gc:not(#pkz){top:calc(env(safe-area-inset-top,0px) + 12px);background:rgba(20,17,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
+      '.pk-gbc .top .gc:not(#pkz){top:calc(env(safe-area-inset-top,0px) + 12px);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.5),0 4px 14px rgba(0,0,0,.35);background:rgba(20,17,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
       'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',   /* Zale 22:06: one play button in the mini (the ring beside the name), none on its picture */
       '.pk-gbc .gpin:not(#pkz){top:calc(var(--gb-vh,220px) + 6px)}',   /* R026: scrolled past the card, the band's row locks right under the video, never over it */
       '.pk-gbc:not(.is-play) .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
@@ -7307,10 +7314,53 @@
     g.insertBefore(gp, g.querySelector('.sc'));
     var tp0 = g.querySelector('.stg > .top'); if (tp0) g.appendChild(tp0);   /* Zale 22:11: the down arrow, share and handle live on the player itself, above the video, never inside the scrolling story */   /* R026: the tap area is the video's thumbnail, which no longer scrolls */
     gbSwipe(gp); gbSwipe(g.querySelector('.sc'));
-    /* pull down on the video's picture (not playing) = down to the bar, like the story and the video itself */
-    (function () { var y0 = 0, x0 = 0, d = 0, on = false; gp.addEventListener('touchstart', function (e) { on = e.touches.length === 1; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; }, { passive: true });
-      gp.addEventListener('touchmove', function (e) { if (!on) return; var dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0; if (d === 0 && (Math.abs(dx) > Math.abs(dy) || dy < 8)) { if (Math.abs(dx) > 10 || dy < -8) on = false; return; } d = Math.max(0, dy); g.style.transition = 'none'; g.style.transform = 'translateY(' + Math.round(d * 0.85) + 'px)'; if (e.cancelable) e.preventDefault(); }, { passive: false });
-      gp.addEventListener('touchend', function () { if (!on || !d) { on = false; return; } on = false; gp._pkSwT = Date.now(); g.style.transition = 'transform .28s cubic-bezier(.2,.7,.3,1)'; if (d > 110) { g.style.transform = ''; gbDown(); } else g.style.transform = ''; }, { passive: true }); })();
+    /* Zale 01:00: pull the band page down from anywhere on it (photo, name, card, story at its top) and the WHOLE player moves as one
+       piece, with real weight: it follows at about half the finger, a light touch eases back, and only a real pull or a firm flick takes
+       it down. While touched or paused, the handle shows on the picture. */
+    (function () {
+      var y0 = 0, x0 = 0, d = 0, t0 = 0, st = 0, tT = 0;
+      var tch = function () { g.classList.add('ds-tch'); clearTimeout(tT); tT = setTimeout(function () { g.classList.remove('ds-tch'); }, 2500); };
+      g.addEventListener('touchstart', function (e) {
+        tch();
+        st = 0; d = 0;
+        if (e.touches.length !== 1) return;
+        var t = e.target; if (t.closest && t.closest('.pk-gq,.gq,.ds-sheet,input,textarea,.hsc')) return;
+        var sc = g.querySelector('.sc'); if (sc && sc.scrollTop > 0) return;
+        if (o.classList.contains('pk-vo-dock')) return;
+        st = 1; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now();
+      }, { passive: true, capture: true });
+      g.addEventListener('touchmove', function (e) {
+        if (!st) return;
+        var dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
+        if (st === 1) {
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { st = 0; return; }
+          if (dy < -6) { st = 0; return; }
+          if (dy < 10) return;
+          var sc = g.querySelector('.sc'); if (sc && sc.scrollTop > 0) { st = 0; return; }
+          st = 2; y0 = e.touches[0].clientY; t0 = Date.now();
+          dy = 0;
+        }
+        d = Math.max(0, dy);
+        var m = d * 0.5 + Math.min(d, 40) * 0.1;   /* half the finger, a touch firmer at first */
+        o.style.transition = 'none'; o.style.transform = 'translate3d(0,' + m.toFixed(1) + 'px,0)';
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false, capture: true });
+      var end = function () {
+        if (st !== 2) { st = 0; return; }
+        st = 0; gp._pkSwT = Date.now();
+        var v = d / Math.max(1, Date.now() - t0);
+        if (d > 170 || (v > 0.8 && d > 60)) {
+          o.style.transition = 'transform .24s cubic-bezier(.4,0,.9,.6)'; o.style.transform = 'translate3d(0,' + innerHeight + 'px,0)';
+          setTimeout(function () { gbDown(); requestAnimationFrame(function () { o.style.transition = 'none'; o.style.transform = ''; setTimeout(function () { o.style.transition = ''; }, 50); }); }, 240);
+        } else {
+          o.style.transition = 'transform .42s cubic-bezier(.2,.8,.2,1)'; o.style.transform = '';
+          setTimeout(function () { o.style.transition = ''; }, 440);
+        }
+        d = 0;
+      };
+      g.addEventListener('touchend', end, { passive: true, capture: true }); g.addEventListener('touchcancel', end, { passive: true, capture: true });
+      setInterval(function () { if (g.isConnected) g.classList.toggle('ds-pz', !!PH.paused); }, 500);
+    })();
     var pin = document.createElement('div'); pin.className = 'gpin';
     pin.innerHTML = '<img alt="" aria-hidden="true"><div class="t"><small></small><b></b></div><button type="button" aria-label="Play">' + GBI.pl + '</button>';
     pin.querySelector('button').onclick = function (e) { e.stopPropagation(); gbPP(); };
@@ -7439,6 +7489,8 @@
     if (!g) return;
     var t = Q[i] || {}, E = meta(t), a = E.a || t.a || '', n = Q.length;
     GB.ri = i;
+    /* Zale 01:02 (Acid King "won't play"): a band with no video on file shows no play button anywhere on its page or bar */
+    var nov = !!t.still || !(t.u || t.id || t.v); g.classList.toggle('ds-nov', nov); if (GB.mini) GB.mini.classList.toggle('ds-nov', nov);
     var lab = (shm && (shm.show || shm.label)) || '';
     if (shm && /^ser:/.test(shm.key || '') && shm.y && lab.indexOf(String(shm.y)) < 0) lab += ' ' + shm.y;
     /* Dec 20 14:55 (Zale: ripple the bar to every page that plays): the bar's top line is always one short line, the same shape
