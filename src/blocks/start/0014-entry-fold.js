@@ -30,7 +30,8 @@
     /* Zale 20:11: the card sits low on the opening screen; under it one small line says the list is below (no peek of tiles) */
     '.ss-op.gl.ds-fold-op{height:calc(100svh - 48px)!important;min-height:520px}',
     '.ds-fsp{position:relative;pointer-events:none}',
-    '.ds-fold-op .gl-on:not(#z){bottom:var(--ds-capb,218px)!important}',
+    /* Zale 10:53: the name and its line sit clear above the card on every glass entry: Watch series (.sx-glon) as well as Lineup and past summers (.gl-on) */
+    '.ds-fold-op .gl-on:not(#z),.ds-fold-op .sx-glon:not(#z){bottom:var(--ds-capb,218px)!important}',
     '.ds-fhint{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font:600 13px/1 var(--text,"Bricolage Grotesque",sans-serif);color:#C9C2B5;letter-spacing:.02em}',
     '.ds-fhint svg{width:14px;height:14px}',
     '.ds-fold-op{overflow-anchor:none}',
@@ -393,6 +394,8 @@
     var bgOf = function (e) { while (e) { var c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; e = e.parentElement || (e.getRootNode && e.getRootNode().host); } return '#2B2628'; };
     lu.classList.add('ds-fsheet'); lu.style.setProperty('--ds-fsheet-bg', bgOf(lu));
     F.push(f); align(f);
+    /* the card can grow after it first draws (fonts arrive, a line wraps on a narrower phone): measure again so the name stays clear */
+    try { var rz = 0; new ResizeObserver(function () { if (f.y > 4 || B.classList.contains('ds-stuck')) return; clearTimeout(rz); rz = setTimeout(function () { if (f.y <= 4) align(f); }, 120); }).observe(C); } catch (x) {}
   }
   /* Zale 20:11-20:15 (R025): one simple move. The card rides up with your finger and its title never changes size or speed, so it
      simply arrives at the top; on the way its line and Liner notes fade and tuck away, and the list follows the card's bottom edge
