@@ -87,9 +87,28 @@
       b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
       b.onclick = function () { var h = document.querySelector('#root header button[aria-label="Search the site"]'); if (h) h.click(); else location.hash = '#/search'; };
       document.body.appendChild(b);
-      var c = document.createElement('style'); c.textContent = '#ds-fpsr{left:auto!important;right:calc(12px + env(safe-area-inset-right,0px));display:none!important}html.ds-lxview:not(.pk-apptop) #ds-fpsr{display:grid!important}';
+      var c = document.createElement('style'); c.textContent = '#ds-fpsr{left:auto!important;right:calc(64px + env(safe-area-inset-right,0px));display:none!important}html.ds-lxview:not(.pk-apptop):not(.ds-pinbar) #ds-fpsr{display:grid!important}';
       document.head.appendChild(c);
     }
+    /* Zale Dec 21 12:36 (picked "Ticket right + one extra"): in a browser tab the ticket is always the rightmost top button on every
+       full page; it hides only in the ticket steps and the full-size player. If the page already draws its own ticket there, ours stays away. */
+    var tkr = /^#\/(tickets|checkout)/.test(location.hash || ''), full = H.classList.contains('pk-fullpg') || inView || H.classList.contains('pkgl-on');
+    var vo = document.querySelector('.pk-vo:not(.pk-vo-dock):not([hidden])');
+    var own = false; [].forEach.call(document.querySelectorAll('.pkpl-tixd,[aria-label="Tickets"]'), function (e) { if (e.id === 'ds-fptk') return; var b = e.getBoundingClientRect(); if (b.width && b.top < 70 && b.left > innerWidth - 120 && getComputedStyle(e).visibility !== 'hidden') own = true; });
+    var ft = document.getElementById('ds-fptk');
+    if (!ft && document.body) {
+      ft = document.createElement('button'); ft.type = 'button'; ft.id = 'ds-fptk'; ft.className = 'pk-fpbk'; ft.setAttribute('aria-label', 'Tickets');
+      ft.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>';   /* the app's own ticket mark, same look */
+      ft.onclick = function () { location.hash = (window.__pkTkSt && window.__pkTkSt.href) || '#/tickets'; };
+      document.body.appendChild(ft);
+      var c2 = document.createElement('style'); c2.textContent = '#ds-fptk{left:auto!important;right:calc(12px + env(safe-area-inset-right,0px));display:none!important}html.ds-fptk-on:not(.pk-apptop) #ds-fptk{display:grid!important}' +
+        /* the Farm's own share disc moves left of the ticket (one extra, never in the ticket's spot) */
+        '#pkgl .pkgl-top .pkgl-sh{margin-right:52px}' +
+        /* the app's right-hand buttons sit on the same line as the full page's Back (12px), so the pinned row reads as one row */
+        'html.pk-apptop.pk-fullpg #pk-apptop .g:last-child{transform:translateY(4px)}';
+      document.head.appendChild(c2);
+    }
+    H.classList.toggle('ds-fptk-on', full && !tkr && !vo && !own && window.innerWidth < 900);
   }, 700);
   /* Zale 01:32 (design_home-310): when a player opens over a page, everything playing behind it stops (preview loops on Home,
      Lineup, the Farm and Watch, in the page or inside a page's shadow root) and starts again when the player closes or docks */
@@ -223,8 +242,13 @@
               var fb = n.getBoundingClientRect();
               hits = n.contentDocument.elementsFromPoint(cx - fb.left, cy - fb.top);
             }
+            var cov = false;   /* a pinned bar covers what scrolls under it: a tile's star below the bar is not a control in our spot */
             hits.forEach(function (m) {
-              if (!own && !bar.contains(m) && m.closest) own = m.closest('button,a[href],[role=button],input,label,form');
+              if (cov || own || bar.contains(m) || !m.closest) return;
+              own = m.closest('button,a[href],[role=button],input,label,form');
+              /* a control that is folded away (opacity 0, e.g. the season chips waiting in a pinned title row) is not in our spot */
+              for (var q = own; own && q && q.nodeType === 1; q = q.parentElement || (q.getRootNode && q.getRootNode().host)) { var qs = getComputedStyle(q); if (qs.visibility === 'hidden' || +qs.opacity === 0) { own = null; break; } }
+              if (!own && m.closest('.ds-stuck')) cov = true;
             });
           });
         }

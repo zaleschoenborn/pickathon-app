@@ -76,6 +76,9 @@
     '.ds-wbar:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
     /* pinned over reading text and tiles: the glass goes nearly solid so the series, controls and selection stay legible */
     '.ds-wbar.ds-stuck,.lub.ds-fold.ds-fold-on.ds-stuck{background:rgba(36,31,33,.92)!important}',
+    /* Dec 21 12:39: the pinned top row leaves room for the ticket on the right as well as Back on the left (8px gaps) */
+    '.lub.ds-fold.ds-fold-on.ds-stuck .lub2{padding-left:34px!important;padding-right:34px!important}',
+    '.ds-wbar.ds-stuck .ds-wr1{padding-left:50px!important;padding-right:50px!important}',   /* bar inset 14 + 50 = 64 */   /* card edge 16 + 14 inside = 30; Back and ticket end 56px in, + 8px gap = 64 */
     '.ds-wr1{display:flex;align-items:center;gap:10px;min-height:36px;padding-left:52px;margin-bottom:10px}',
     '.ds-wr1 .sx-gllogo{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#F2EDE3}',
     '.ds-wr1 .sx-gllogo i{display:block;width:34px;height:34px;background:#2B2628;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}',
@@ -278,6 +281,18 @@
       var roots = [document]; var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) roots.push(lh.shadowRoot);
       roots.forEach(function (r) {
         [].forEach.call(r.querySelectorAll('.lub.ds-fold.ds-fold-on .lub-ser,.ds-wser'), function (el) {
+          /* Dec 21 12:39: with the ticket back in the top row the title has less room; it first shrinks a little (to 19px at most), and
+             only a title still too long after that scrolls, so a short one like "Pickathon 2027" sits still */
+          var pin = el.closest('.ds-stuck');
+          if (pin) {
+            /* measure with the scroll stopped (a running text-indent animation beats inline styles) and the title at its own size;
+               the room is the row's width less the logo, because the title box itself only ever wraps its text */
+            el.classList.remove('ds-mq'); el.style.fontSize = '';
+            var row = el.closest('.lub2,.ds-wr1'), lg = row && row.querySelector('.ds-glogo,.sx-gllogo,img');
+            var cs = row && getComputedStyle(row), room = row ? row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (lg ? lg.getBoundingClientRect().width + 10 : 0) : el.clientWidth;
+            var base = parseFloat(getComputedStyle(el).fontSize) || 24, need = el.scrollWidth;
+            if (need > room + 1 && room > 0) el.style.fontSize = Math.max(19, Math.floor(base * room / need * 10) / 10) + 'px';
+          } else if (el.style.fontSize) el.style.fontSize = '';
           var over = el.scrollWidth - el.clientWidth;
           if (el.classList.contains('ds-mq')) { el.style.textIndent = '0'; over = el.scrollWidth - el.clientWidth; el.style.textIndent = ''; }
           if (over > 4 && el.clientWidth > 0) { el.style.setProperty('--mqd', -(over + 28) + 'px'); el.style.setProperty('--mqt', Math.max(6, (over + 28) / 22 + 4).toFixed(1) + 's'); el.classList.add('ds-mq'); }
@@ -511,8 +526,8 @@
   }
   function fold() {
     if (!document.getElementById('ds-fold-top')) { var t = document.createElement('style'); t.id = 'ds-fold-top'; t.textContent = 'html.pk-dsfold.pk-dsfold .pk-fpbk{display:grid!important}' +
-      /* Zale 19:10: in the installed app, search and tickets step aside while a bar is pinned (they return at the photo); the bar stays the card's own row */
-      '#pk-apptop .g:last-child{transition:opacity .2s ease}html.pk-apptop.pk-dsfold #pk-apptop .g:last-child,html.pk-apptop.ds-fpin #pk-apptop .g:last-child{opacity:0;pointer-events:none}'; document.head.appendChild(t); }
+      /* Zale 19:10 + Dec 21 12:39: a pinned bar sits in the top row, Back | bar | ticket; only the extra button (search or share) steps aside while pinned (it returns at the photo); the ticket stays */
+      '#pk-apptop .g:last-child .sr{transition:opacity .2s ease}html.pk-apptop.pk-dsfold #pk-apptop .g:last-child .sr,html.pk-apptop.ds-fpin #pk-apptop .g:last-child .sr,html.ds-pinbar #pk-apptop .g:last-child .sr{opacity:0;pointer-events:none}'; document.head.appendChild(t); }
     var any = false;
     F.forEach(function (f) {
       if (!f.op.isConnected) return;
@@ -530,7 +545,7 @@
     /* Zale 00:57: search and tickets bow out early as the card rises, so the title never passes under them */
     try {
       var pm = 0; F.forEach(function (f) { if (f.op.isConnected) pm = Math.max(pm, f.B.classList.contains('ds-stuck') ? 1 : (f.p || 0)); });
-      var rg = document.querySelector('#pk-apptop .g:last-child');
+      var rg = document.querySelector('#pk-apptop .g:last-child .sr');   /* Dec 21 12:39: only the extra button bows out; the ticket stays (the bar leaves it room) */
       if (rg) { var ro = Math.max(0, 1 - pm * 3); rg.style.opacity = ro < 1 ? ro.toFixed(3) : ''; rg.style.pointerEvents = ro < .5 ? 'none' : ''; }
     } catch (x) {}
   }
