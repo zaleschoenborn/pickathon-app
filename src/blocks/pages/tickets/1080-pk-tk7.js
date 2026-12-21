@@ -822,6 +822,15 @@
       keep();
     }
     var back = U.back0 && !U.seen && !!r.pass && count() > 0;
+    /* Dec 20 (Zale): whenever someone comes back into the ticket path with an order already started, step one shows it with a
+       Finish your order bar, until they touch the days or move on */
+    if (window.__pkTkEntry && !!r.pass && count() > 0) {
+      var ls0 = '';
+      try {
+        ls0 = localStorage.getItem('pk27step') || '';
+      } catch (x) {}
+      if (STEPS.indexOf(ls0) > 0) back = true;
+    }
     if (!unit('p3') && !unit('p4')) {
       if (!U.t0) U.t0 = Date.now();
       var wait = Date.now() - U.t0 < 8000;
@@ -1156,16 +1165,8 @@
           ? t8hero(DAYIMG[look] || IMG.hero, 'Come this August', 'Aug 5–8 · Happy Valley, Oregon', '')
           : t8hero(DAYIMG[look] || IMG.hero, 'When are you coming?', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : DAYSTORY, '')) +
         '<div class="t8-body t8-dq">' +
-        (back
-          ? '<div class="t7-wb"><b>' +
-            (U.door === 'trip' ? 'Pick up your plan.' : 'Pick up where you left off.') +
-            '</b><p>' +
-            esc(o.summary || '') +
-            ' · ' +
-            o.totalS +
-            '</p><div class="t7-two"><button type="button" class="t7-btn t7-pri" data-a="resume">' +
-            (U.door === 'trip' ? 'See your plan' : 'Finish your order') +
-            '</button><button type="button" class="t7-btn t7-sec" data-a="restart">Start over</button></div></div>'
+        (back && t8on()
+          ? '<div class="t8-wbx">Your order is saved. <button type="button" class="t8-link" data-a="restart">Start over</button></div>'
           : '') +
         '<div class="t8-days" role="group" aria-label="Your days">' +
         d4 +
@@ -1179,7 +1180,7 @@
         soldNote(on, gone) +
         '<button type="button" class="t8-link" data-a="haspass">Already have a pass? Add camping, parking or meals</button>' +
         '</div>' +
-        bar('Continue', !!(p && p.k))
+        (back ? bar8('Finish your order', true, 'resume') : bar('Continue', !!(p && p.k)))
       );
     }
     return (
@@ -4042,6 +4043,7 @@
      code as #/tickets/days (full-bleed photo, "Days · 1 of 6", one gold Continue); only its title is Home's. */
   var HM8 = 0,
     HM8T = 0;
+  window.__pkTkEntry = 1; /* a fresh page load is an entry into the ticket path */
   /* laptops: step one fills the screen below the header exactly; the photo gives up height until the days, the price line and the
      order card all fit (never under 200px) */
   function hm8Fit() {
@@ -4108,8 +4110,24 @@
     TKIO.observe(sec);
     sec._tkio = 1;
   }
-  window.addEventListener('hashchange', function () {
+  window.addEventListener('hashchange', function (e) {
     setTimeout(tkFrameSync, 0);
+    /* remember the page before the ticket path, for X Leave */
+    try {
+      var o = new URL(e.oldURL).hash || '#/',
+        n = location.hash || '';
+      if (/^#\/tickets/.test(n) && !/^#\/tickets/.test(o)) {
+        sessionStorage.setItem('pk_tkfrom', o);
+        window.__pkTkEntry = 1;
+        setTimeout(function () {
+          try {
+            /* only a bare #/tickets redraws here (step one with the Finish bar); a step address is drawn by the route */
+            if (root && root.isConnected && !root.classList.contains('t7-hm') && /^#\/?tickets\/?$/.test(location.hash || '')) draw();
+          } catch (x) {}
+        }, 60);
+      }
+      if (!/^#\/tickets/.test(n) && !/^#\/?$/.test(n)) window.__pkTkEntry = 0;
+    } catch (x) {}
   });
   function t8st(html) {
     /* the shared stepper, drawn as the round 40px rings (own class and labels, so no older stepper layer reaches it) */
@@ -4298,7 +4316,9 @@
       })
       .join('');
     return (
-      '<nav class="t8-strip" aria-label="Ticket steps"><p class="t8-where"><b>' +
+      '<nav class="t8-strip" aria-label="Ticket steps">' +
+      (HM8 ? '' : '<button type="button" class="t8-leave ds-round" data-a="exit" aria-label="Leave tickets. Your order is kept."><span aria-hidden="true">✕</span></button>') +
+      '<p class="t8-where"><b>' +
       nm(U.step) +
       '</b> · ' +
       (i + 1) +
@@ -4408,6 +4428,17 @@
     );
   }
   /* the bar: total and "Fee included" on the left, Continue on the right (phones and tablets standing up) */
+  function resumeN() {
+    var lastS = '';
+    try {
+      lastS = localStorage.getItem('pk27step') || '';
+    } catch (x) {}
+    var list = STEPS.filter(function (x) {
+      return !(x === 'stay' && !camps(rec()));
+    });
+    var k = list.indexOf(lastS);
+    return (k > 0 ? k + 1 : 2) + ' of ' + list.length;
+  }
   function bar8(nextLabel, ok, nextTo) {
     BARX = { label: nextLabel, ok: ok, to: nextTo };
     var n = count(),
@@ -4419,11 +4450,19 @@
       '<div class="t8-bar"><button type="button" class="t8-tot" data-a="cart" aria-label="Your order"><b class="num">' +
       (n ? o.totalS : U.step === 'days' ? 'Pick your days' : '—') +
       '</b><small>' +
-      (n ? (U.door === 'trip' ? 'Estimate · fee included' : 'Fee included') : U.step === 'days' ? 'Fee included in every price' : '') +
+      (nextTo === 'resume'
+        ? esc((o.summary || '') + ' · step ' + resumeN())
+        : n
+          ? U.door === 'trip'
+            ? 'Estimate · fee included'
+            : 'Fee included'
+          : U.step === 'days'
+            ? 'Fee included in every price'
+            : '') +
       '</small></button><button type="button" class="t8-go' +
       (ok ? '' : ' wait') +
       '" data-a="' +
-      (nextTo === 'checkout' ? 'checkout' : 'next') +
+      (nextTo === 'checkout' ? 'checkout' : nextTo === 'resume' ? 'resume' : 'next') +
       '"' +
       waitAttr(ok, nod) +
       '>' +
@@ -4454,7 +4493,7 @@
         : '<button type="button" class="t8-go full' +
           (bx.ok ? '' : ' wait') +
           '" data-a="' +
-          (bx.to === 'checkout' ? 'checkout' : 'next') +
+          (bx.to === 'checkout' ? 'checkout' : bx.to === 'resume' ? 'resume' : 'next') +
           '"' +
           waitAttr(bx.ok, !rec().pass && !n && U.step !== 'days') +
           '>' +
@@ -5092,6 +5131,7 @@
       return;
     }
     if (a === 'day') {
+      window.__pkTkEntry = 0;
       window.__pkTkTapped = 1; /* Dec 14: a day tapped in this visit; Home's press quote steps aside */
       U.look = id;
       U.on = U.on || {};
@@ -5289,6 +5329,7 @@
       else draw();
       return;
     }
+    if (a === 'next' || a === 'goto') window.__pkTkEntry = 0;
     if (a === 'next') {
       var n = nextStep(U.step);
       if (U.step === 'days' && !applyDays()) return;
@@ -5331,7 +5372,14 @@
     }
     if (a === 'resume') {
       U.seen = true;
-      go('plan');
+      window.__pkTkEntry = 0;
+      /* Dec 20 (Zale): Finish your order takes you back to the step you left, not straight to Review */
+      var lastS = '';
+      try {
+        lastS = localStorage.getItem('pk27step') || '';
+      } catch (x) {}
+      var toS = STEPS.indexOf(lastS) > 0 ? lastS : 'who';
+      go(toS);
       return;
     }
     if (a === 'restart') {
@@ -5670,6 +5718,11 @@
     var raw = /^#\/?tickets\/([a-z-]+)/.exec(location.hash || ''),
       want = raw ? U2S[raw[1]] || 'days' : '';
     if (raw) U.door = tripAddr() ? 'trip' : '';
+    /* Dec 20 (Zale): a bare #/tickets is the way in: step one, never a step in the middle */
+    if (!raw && /^#\/?tickets\/?$/.test(location.hash || '') && U.step !== 'days') {
+      want = 'days';
+      window.__pkTkEntry = 1;
+    }
     if (raw && /[?&]focus=curation/.test(location.hash || '')) {
       U.open.extras = 'cur';
       keep();
@@ -5715,7 +5768,10 @@
         try {
           last = localStorage.getItem('pk27step') || '';
         } catch (e) {}
-        U.step = U.step && U.step !== 'days' ? U.step : STEPS.indexOf(last) > 0 ? last : 'who';
+        /* Dec 20 (Zale, supersedes Dec 12): Tickets never drops you mid-order. It opens step one with your order showing and a
+           Finish your order bar that takes you back to the step you left */
+        U.step = 'days';
+        if (STEPS.indexOf(last) > 0) window.__pkTkEntry = 1;
       }
       if (U.step !== 'days') U.seen = true;
       if (!U.on) U.on = onFromRec(rec());
@@ -5802,8 +5858,13 @@
   function exit() {
     closeSheet();
     if (root && !root.classList.contains('t7-layer')) {
+      /* Dec 20 (Zale): Leave goes back where the visitor came from (Home if they arrived by link); the order is kept */
+      var from = '';
       try {
-        location.hash = U.door === 'trip' ? '#/plan' : '#/';
+        from = sessionStorage.getItem('pk_tkfrom') || '';
+      } catch (e) {}
+      try {
+        location.hash = U.door === 'trip' ? '#/plan' : from && !/^#\/tickets/.test(from) ? from : '#/';
       } catch (e) {}
       return;
     }

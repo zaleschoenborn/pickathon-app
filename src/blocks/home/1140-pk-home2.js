@@ -343,10 +343,9 @@ window.pkClimbRank = function (C, dd) {
       var o1 = JSON.parse(window.localStorage.getItem('pk27order') || 'null'),
         far = window.localStorage.getItem('pk27step') || '',
         S2U = { who: 'who', stay: 'sleep', go: 'travel', extras: 'extras', plan: 'plan' };
-      if (o1 && o1.at && o1.pass && o1.pass !== 'none' && S2U[far]) {
-        location.hash = '#/tickets/' + S2U[far];
-        return true;
-      }
+      /* Dec 20 (Zale, supersedes Dec 11): Tickets never drops you mid-order. You land on Come this August with your order showing
+         and a Finish your order bar back to the step you left (1080 draws it when __pkTkEntry is set) */
+      if (o1 && o1.at && o1.pass && o1.pass !== 'none' && S2U[far]) window.__pkTkEntry = 1;
     } catch (x) {}
     mountTk();
     var e = document.getElementById('h2-h4');
