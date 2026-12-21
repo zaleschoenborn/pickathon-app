@@ -22,7 +22,12 @@
        the pinned bar is the same glass card (inset, rounded) and sits in the card's slot; as you scroll, the card trims (hook and Liner
        notes row tuck away, the title steps down) and becomes the pinned bar exactly as it reaches the top; the photo darkens a little */
     '@media (max-width:899px){',
-    '.ss-op.gl.ds-fold-op{height:calc(100svh - 64px)!important;min-height:520px}',
+    /* Zale 20:11: the card sits low on the opening screen; under it one small line says the list is below (no peek of tiles) */
+    '.ss-op.gl.ds-fold-op{height:calc(100svh - 48px - env(safe-area-inset-bottom,0px))!important;min-height:520px}',
+    '.ds-fsp{position:relative;pointer-events:none}',
+    '.ds-fhint{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font:600 13px/1 var(--text,"Bricolage Grotesque",sans-serif);color:#C9C2B5;letter-spacing:.02em}',
+    '.ds-fhint svg{width:14px;height:14px}',
+    '.ds-fold-op{overflow-anchor:none}',
     /* Zale 15:58: pinned means locked to the very top, no margin; the bar's first row leaves room for the back button (44 at left 12, top safe+8) */
     '.lub.ds-fold.ds-fold-on .lub2{padding-left:52px!important}',
     '.lub.ds-fold.ds-fold-on{top:0!important;margin:0 0 18px!important;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 14px!important;border-radius:0 0 22px 22px;background:var(--ds-glass-bg,rgba(40,35,37,.72))!important;-webkit-backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.22)),0 10px 30px rgba(0,0,0,.4)!important}',
@@ -32,8 +37,8 @@
     '.lub.ds-fold .lu27bk{display:none!important}',
     '.sch .lub.ds-fold.ds-fold-on .sgb{margin-bottom:0!important}',
     /* the sheet: the list's own background starts just under the bar's slot, with a rounded top edge; the card rides above it */
-    '.ds-sheet{position:relative!important;z-index:6!important;background:linear-gradient(transparent 0,transparent var(--ds-sheet-top,0px),var(--ds-sheet-bg) var(--ds-sheet-top,0px))!important}',
-    '.ds-sheet::before{content:"";position:absolute;left:0;right:0;top:calc(var(--ds-sheet-top,0px) - 22px);height:22px;border-radius:22px 22px 0 0;background:var(--ds-sheet-bg);pointer-events:none}',
+    '.ds-fsheet{position:relative!important;z-index:6!important;background:linear-gradient(transparent 0,transparent var(--ds-fsheet-top,0px),var(--ds-fsheet-bg) var(--ds-fsheet-top,0px))!important}',
+    '.ds-fsheet::before{content:"";position:absolute;left:0;right:0;top:calc(var(--ds-fsheet-top,0px) - 22px);height:22px;border-radius:22px 22px 0 0;background:var(--ds-fsheet-bg);pointer-events:none}',
     '.ds-fold-op .gl-card,.ds-fold-op .ds-gcard{z-index:7!important}',
     '.ds-fold-op{overflow:visible!important}',
     /* R023 (Zale 19:16): the opening card is the cover (series, line, Liner notes); its controls unfold in the last part of the fold,
@@ -44,7 +49,7 @@
     '.lub.ds-fold.ds-fold-on:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
     '.gl-card.ds-folding,.ds-gcard.ds-folding{overflow:hidden;will-change:height}',
     /* Watch series (R019, season picker): same fold; hero 3/4, card carries the seasons, the pinned bar is series big, seasons, selection small */
-    '.sx-gl.ds-fold-op{height:calc(100svh - 64px)!important;min-height:520px}',
+    '.sx-gl.ds-fold-op{height:calc(100svh - 48px - env(safe-area-inset-bottom,0px))!important;min-height:520px}',
     '.ds-gcard.ds-gone{opacity:0!important;pointer-events:none!important}',
     '.sx-body .sx-chips.ds-hide{display:none!important}',
     '.ds-wbar{position:sticky;top:0;z-index:6;margin-bottom:14px;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 14px;border-radius:0 0 22px 22px;background:var(--ds-glass-bg,rgba(40,35,37,.72));-webkit-backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.22)),0 10px 30px rgba(0,0,0,.4)}',
@@ -68,6 +73,8 @@
     '.ds-fold-op .ds-gcard.gl-gone:not(.ds-gone),.ds-fold-op .gl-card.gl-gone:not(.ds-gone){opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important}',
     '.ds-fold-dim{position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none}',
     '}',
+    /* the one transparent play ring sitewide (Zale 20:11): the Lineup hero's shortcut too */
+    '.ds-gplay:not(#z){border:2px solid rgba(255,255,255,.92)!important;background:rgba(18,22,15,.35)!important;color:#fff!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}',
     '.gl-card .lub.ds-fold-in{position:static!important;top:auto!important;margin:12px 0 2px!important;padding:0!important;background:none!important;box-shadow:none!important;display:block}',
     '.gl-card .lub.ds-fold-in .lub1{display:flex;align-items:center;gap:10px}',
     '.gl-card .lub.ds-fold-in .lub-sw{flex:1 1 auto;width:auto;min-width:0}',
@@ -75,6 +82,7 @@
     /* a page with no switch (past summers): the selection and the filter share one row, in the card and in the bar */
     '.lub.ds-fold.no-sw .lub-sel{flex:1;margin:0}',
     '.lub.ds-fold.no-sw .lub1{align-items:center}',
+    '.gl-card .lub.ds-fold-in > .lub-sel{display:flex;margin:10px 0 0!important}',
     '.gl-card .lub.ds-fold-in .lub-sel{flex:1;margin:0;font:700 15px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.08em}'
   ].join('');
   function css(R) { if (R.getElementById && R.getElementById('ds-fold-css')) return; var s = document.createElement('style'); s.id = 'ds-fold-css'; s.textContent = CSS; (R.head || R).appendChild(s); }
@@ -109,6 +117,7 @@
     var sw = B.querySelector('.lub-sw'), f = B.querySelector('.lub-f');
     if (sw) { var s2 = sw.cloneNode(true); s2.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var real = B.querySelector('.lub-sw button[data-v="' + b.dataset.v + '"]'); if (real) real.click(); }); }); row.appendChild(s2); }
     if (f) { var f2 = f.cloneNode(true); f2.addEventListener('click', function (e) { e.stopPropagation(); var lu = B.parentNode; try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} setTimeout(function () { f.click(); }, 450); }); row.appendChild(f2); }
+    if (sw) { var sc3 = document.createElement('p'); sc3.className = 'lub-sel'; wrap.appendChild(sc3); }   /* the selection line too, so the card ends exactly as the pinned bar */
     var after = C.querySelector('.gl-sh') || C.querySelector('.ds-grow'); if (!after || !after.parentNode) return;
     after.parentNode.insertBefore(wrap, after.nextSibling);
     C._row = row;
@@ -121,7 +130,7 @@
     var n = B.querySelector('.lub-n'), n2 = row.querySelector('.lub-n'), f = B.querySelector('.lub-f'), f2 = row.querySelector('.lub-f');
     if (n && n2 && n2.textContent !== n.textContent) n2.textContent = n.textContent;
     if (f && f2 && f2.className !== f.className) f2.className = f.className;
-    var s1 = B.querySelector('.lub-sel'), s3 = row.querySelector('.lub-sel'); if (s1 && s3 && s3.innerHTML !== s1.innerHTML) s3.innerHTML = s1.innerHTML;
+    var s1 = B.querySelector('.lub-sel'), s3 = row.parentNode.querySelector('.lub-sel'); if (s1 && s3 && s3.innerHTML !== s1.innerHTML) s3.innerHTML = s1.innerHTML;
   }
   function run() {
     var hosts = [document]; document.querySelectorAll('.lx-host').forEach(function (h) { if (h.shadowRoot) hosts.push(h.shadowRoot); });
@@ -191,22 +200,85 @@
     var f = { op: op, C: C, B: B, lu: lu, dim: dim, sh: C.querySelector('.gl-sh,.sx-glpl'), lr: C.querySelector('.gl-lr,.sx-gllr'), t: C.querySelector('.gl-t,.ds-gt') };
     /* R021 (Zale 16:30): the photo stays still; the card and the list slide up over it like a sheet (only the top layer moves, R015) */
     var bgOf = function (e) { while (e) { var c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; e = e.parentElement || (e.getRootNode && e.getRootNode().host); } return '#2B2628'; };
-    lu.classList.add('ds-sheet'); lu.style.setProperty('--ds-sheet-bg', bgOf(lu));
+    lu.classList.add('ds-fsheet'); lu.style.setProperty('--ds-fsheet-bg', bgOf(lu));
     F.push(f); align(f);
   }
-  function align(f) {   /* put the bar's slot exactly under the card: bar bottom = card bottom */
-    f.lu.style.marginTop = '0px'; f.C.style.height = ''; f.C.classList.remove('ds-folding');
-    var cb = f.C.getBoundingClientRect().bottom, bb = f.B.getBoundingClientRect().bottom;
-    if (f.B.classList.contains('ds-stuck')) return;
-    f.shift = Math.round(cb - bb); f.lu.style.marginTop = f.shift + 'px';
-    f.h0 = f.C.offsetHeight; f.hb = f.B.offsetHeight;
-    f.C.style.left = ''; f.C.style.right = ''; var cs = getComputedStyle(f.C); f.l0 = parseFloat(cs.left) || 0; f.r0 = parseFloat(cs.right) || 0;
-    f.g = f.C.querySelector('.ds-grow'); if (f.t) { f.t.style.removeProperty('font-size'); f.t0 = parseFloat(getComputedStyle(f.t).fontSize) || 30; }
-    f.row = f.C.querySelector('.ds-fold-in');
-    if (f.row) { f.row.style.maxHeight = 'none'; f.row.style.opacity = '1'; f.rowH = f.row.offsetHeight; f.rowM = 12; f.row.style.maxHeight = ''; f.row.style.opacity = ''; f.h0 = f.C.offsetHeight; }
+  /* Zale 20:11-20:15 (R025): one simple move. The card rides up with your finger and its title never changes size or speed, so it
+     simply arrives at the top; on the way its line and Liner notes fade and tuck away, and the list follows the card's bottom edge
+     (no gap, no overlap); near the top the card meets the screen edges and Lineup / Schedule drops in under the title; at the top it
+     locks as the pinned bar, which sits exactly where the card ends. */
+  var GAP = 10, HINT = 36;
+  function align(f) {
+    var C = f.C, B = f.B, lu = f.lu;
+    lu.style.marginTop = '0px'; C.style.height = ''; C.style.top = ''; C.style.bottom = ''; C.style.left = ''; C.style.right = ''; C.style.paddingTop = '';
+    C.classList.remove('ds-folding'); if (f.g) f.g.style.paddingLeft = '';
+    if (f.sh) { f.sh.style.maxHeight = ''; f.sh.style.opacity = ''; }
+    if (f.lr) { f.lr.style.maxHeight = ''; f.lr.style.opacity = ''; }
+    if (B.classList.contains('ds-stuck')) return;
+    if (!f.sp) {
+      f.sp = document.createElement('div'); f.sp.className = 'ds-fsp';
+      var m = (C.textContent || '').match(/(\d+)\s+(acts|episodes|films|videos|sets)/i);
+      f.sp.innerHTML = '<p class="ds-fhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span></span></p>';
+      f.sp.querySelector('span').textContent = m ? 'Scroll for all ' + m[1] + ' ' + m[2].toLowerCase() : 'Scroll for more';
+      B.parentNode.insertBefore(f.sp, B.nextSibling);
+    }
+    f.sp.style.height = '0px';
+    f.g = C.querySelector('.ds-grow'); C.style.paddingBottom = '';
+    f.row = C.querySelector('.ds-fold-in');
+    if (f.row) { f.row.style.maxHeight = 'none'; f.row.style.opacity = '1'; f.row.style.marginTop = '12px'; f.rowH = f.row.offsetHeight; f.rowM = 12; f.row.style.maxHeight = ''; f.row.style.opacity = ''; f.row.style.marginTop = ''; f.row.style.transform = ''; }
+    f.h0 = C.offsetHeight; f.hb = B.offsetHeight;
+    f.pb0 = parseFloat(getComputedStyle(C).paddingBottom) || 0;
     f.shH = f.sh ? f.sh.offsetHeight : 0; f.lrH = f.lr ? f.lr.offsetHeight : 0;
-    var lr = f.lu.getBoundingClientRect(), br = f.B.getBoundingClientRect();
-    f.lu.style.setProperty('--ds-sheet-top', Math.round(br.bottom - lr.top + 12) + 'px');
+    var cr = C.getBoundingClientRect(), br = B.getBoundingClientRect(), orr = f.op.getBoundingClientRect();
+    /* pin the card by its top so the title rides with the scroll */
+    C.style.top = Math.round(cr.top - orr.top) + 'px'; C.style.bottom = 'auto';
+    var cs = getComputedStyle(C); f.l0 = parseFloat(cs.left) || 0; f.r0 = parseFloat(cs.right) || 0; f.pt0 = parseFloat(cs.paddingTop) || 0;
+    /* the bar's top meets the card's top */
+    lu.style.marginTop = Math.round(cr.top - br.top) + 'px';
+    br = B.getBoundingClientRect(); var lr = lu.getBoundingClientRect();
+    f.bOff = br.top - lr.top;
+    f.l1 = br.left - orr.left; f.r1 = orr.right - br.right;
+    var ct = C.querySelector('.ds-glogo,.sx-gllogo'), bt = B.querySelector('.lub-fy .ds-glogo,.lub-fy img,.ds-wr1 .sx-gllogo');
+    f.dx = 0; f.dy = 0;
+    if (ct && bt) { var a = ct.getBoundingClientRect(), b2 = bt.getBoundingClientRect(); f.dx = (b2.left - br.left) - (a.left - cr.left); f.dy = (b2.top - br.top) - (a.top - cr.top); }
+    f.T0 = Math.max(1, cr.top - orr.top);
+    f.fx = [].filter.call(f.op.children, function (k) { return k !== C && k !== f.dim && (k.textContent || '').trim(); });
+    /* the card's height at the top, before its last padding: title + Lineup / Schedule row + selection (the line and Liner notes gone) */
+    f.endH = f.h0 - f.shH - f.lrH + (f.rowH || 0) + (f.rowM || 0) + f.dy;
+    f.y = -1; fold1(f, 0);
+  }
+  function fold1(f, y) {
+    var C = f.C, p = Math.max(0, Math.min(1, y / f.T0));
+    var a = Math.min(1, p / .65), q = Math.max(0, Math.min(1, (p - .4) / .6)), w = Math.max(0, Math.min(1, (p - .7) / .3));
+    var ez = function (t) { return t * t * (3 - 2 * t); };
+    a = ez(a); q = ez(q); w = ez(w);
+    var h = f.h0;
+    if (p > 0) {
+      C.classList.add('ds-folding'); C.style.height = '';
+      if (f.sh) { f.sh.style.overflow = 'hidden'; f.sh.style.maxHeight = (f.shH * (1 - a)).toFixed(1) + 'px'; f.sh.style.opacity = String(Math.max(0, 1 - a * 1.4)); }
+      if (f.lr) { f.lr.style.overflow = 'hidden'; f.lr.style.maxHeight = (f.lrH * (1 - a)).toFixed(1) + 'px'; f.lr.style.opacity = String(Math.max(0, 1 - a * 1.4)); }
+      if (f.row) { f.row.style.maxHeight = (f.rowH * q).toFixed(1) + 'px'; f.row.style.marginTop = (f.rowM * q).toFixed(1) + 'px'; f.row.style.opacity = String(q); f.row.style.transform = 'translateY(' + (-10 * (1 - q)).toFixed(1) + 'px)'; f.row.style.pointerEvents = q > .9 ? 'auto' : 'none'; }
+      C.style.left = (f.l0 + (f.l1 - f.l0) * w).toFixed(1) + 'px'; C.style.right = (f.r0 + (f.r1 - f.r0) * w).toFixed(1) + 'px';
+      var rr = (22 * (1 - w)).toFixed(1) + 'px'; C.style.borderTopLeftRadius = rr; C.style.borderTopRightRadius = rr;
+      C.style.paddingTop = (f.pt0 + f.dy * w).toFixed(1) + 'px';
+      if (f.g) f.g.style.paddingLeft = Math.max(0, f.dx * w).toFixed(1) + 'px';
+      /* the card's own height follows what it holds; at the top it ends exactly as tall as the pinned bar */
+      C.style.paddingBottom = Math.max(0, f.pb0 + (f.hb - f.endH) * w).toFixed(1) + 'px';
+      h = C.offsetHeight;
+      /* the hero's own words (the names, the band and its play ring) fade as the card rises, so nothing shows through the glass */
+      f.fx.forEach(function (k) { k.style.opacity = String(Math.max(0, 1 - a * 1.6)); });
+    } else {
+      C.style.paddingBottom = ''; f.fx.forEach(function (k) { k.style.opacity = ''; });
+      C.classList.remove('ds-folding'); C.style.height = ''; C.style.left = ''; C.style.right = ''; C.style.borderTopLeftRadius = ''; C.style.borderTopRightRadius = ''; C.style.paddingTop = '';
+      if (f.g) f.g.style.paddingLeft = '';
+      if (f.sh) { f.sh.style.maxHeight = ''; f.sh.style.opacity = ''; }
+      if (f.lr) { f.lr.style.maxHeight = ''; f.lr.style.opacity = ''; }
+      if (f.row) { f.row.style.maxHeight = ''; f.row.style.marginTop = ''; f.row.style.opacity = ''; f.row.style.transform = ''; f.row.style.pointerEvents = ''; }
+    }
+    /* the list follows the card's bottom edge; the hint fades as soon as you move */
+    if (f.sp) { var v = h - f.hb + GAP + HINT * (1 - a); f.sp.style.height = Math.max(0, v).toFixed(1) + 'px'; f.sp.style.marginTop = Math.min(0, v).toFixed(1) + 'px'; f.sp.firstChild.style.opacity = String(Math.max(0, 1 - p * 4)); }
+    f.lu.style.setProperty('--ds-fsheet-top', Math.round(f.bOff + h + GAP) + 'px');
+    f.dim.style.opacity = String((p * 0.35).toFixed(3));
   }
   function fold() {
     if (!document.getElementById('ds-fold-top')) { var t = document.createElement('style'); t.id = 'ds-fold-top'; t.textContent = 'html.pk-dsfold.pk-dsfold .pk-fpbk{display:grid!important}' +
@@ -218,32 +290,11 @@
       var y = Math.max(0, Math.round(-f.op.getBoundingClientRect().top));
       if (f.y !== y) { f.y = y; [].forEach.call(f.op.children, function (k) { if (k !== f.C) k.style.transform = y ? 'translate3d(0,' + y + 'px,0)' : ''; }); }
       var top = parseFloat(getComputedStyle(f.B).top) || 0;
-      var cb = f.C.getBoundingClientRect().bottom, end = top + f.hb, start = end + 220;
-      var p = Math.max(0, Math.min(1, (start - cb) / (start - end)));
-      var stuck = f.B.getBoundingClientRect().top <= top + 0.5;
-      if (p > 0 && !stuck) {
-        f.C.classList.add('ds-folding');
-        f.C.style.height = Math.round(f.h0 + (f.hb - f.h0) * p) + 'px';
-        if (f.sh) { f.sh.style.maxHeight = Math.round(f.shH * (1 - p)) + 'px'; f.sh.style.opacity = String(Math.max(0, 1 - p * 1.6)); f.sh.style.overflow = 'hidden'; }
-        if (f.lr) f.lr.style.opacity = String(Math.max(0, 1 - p * 1.6));
-        if (f.row) { var q = Math.max(0, Math.min(1, (p - .35) / .65)); f.row.style.maxHeight = (f.rowH * q).toFixed(1) + 'px'; f.row.style.marginTop = (f.rowM * q).toFixed(1) + 'px'; f.row.style.opacity = String(q); f.row.style.pointerEvents = q > .9 ? 'auto' : 'none'; }
-        /* Zale 16:38: the title keeps its size all the way up, so the pinned row is the card's own row */
-        /* the card widens to the screen edges and squares its top corners as it reaches the top, and its title row slides right to clear the back button */
-        f.C.style.left = (f.l0 * (1 - p)).toFixed(1) + 'px'; f.C.style.right = (f.r0 * (1 - p)).toFixed(1) + 'px';
-        var rr = (22 * (1 - p)).toFixed(1) + 'px'; f.C.style.borderTopLeftRadius = rr; f.C.style.borderTopRightRadius = rr;
-        if (f.g) f.g.style.paddingLeft = (38 * p).toFixed(1) + 'px';
-      } else if (!stuck) {
-        f.C.style.left = ''; f.C.style.right = ''; f.C.style.borderTopLeftRadius = ''; f.C.style.borderTopRightRadius = '';
-        if (f.g) f.g.style.paddingLeft = '';
-        f.C.classList.remove('ds-folding'); f.C.style.height = '';
-        if (f.sh) { f.sh.style.maxHeight = ''; f.sh.style.opacity = ''; }
-        if (f.lr) f.lr.style.opacity = '';
-        if (f.row) { f.row.style.maxHeight = ''; f.row.style.marginTop = ''; f.row.style.opacity = ''; f.row.style.pointerEvents = ''; }
-        if (f.t) f.t.style.removeProperty('font-size');
-      }
-      f.B.classList.toggle('ds-stuck', stuck); if (stuck && f.op.isConnected) any = true;
+      var stuck = f.B.getBoundingClientRect().top <= top + 0.5 && y > 0;
+      if (!stuck && f.B.offsetHeight !== f.hb) align(f);
+      if (!stuck) fold1(f, y); else fold1(f, f.T0);
+      f.B.classList.toggle('ds-stuck', stuck); if (stuck) any = true;
       f.C.classList.toggle('ds-gone', stuck);
-      f.dim.style.opacity = String((p * 0.35).toFixed(3));
     });
     /* the floating back button stays over the pinned bar's first row (the bar leaves it room) */
     document.documentElement.classList.toggle('pk-dsfold', any);
