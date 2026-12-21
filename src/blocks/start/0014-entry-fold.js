@@ -12,6 +12,7 @@
     '.lub.ds-fold .lub-ser{margin:0;font:400 26px/1 var(--display,"Pickathon 2014",sans-serif);text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3;white-space:nowrap}',
     '.lub.ds-fold .lub-tw{display:none}',
     '.lub.ds-fold .lub-sel{display:flex;align-items:baseline;gap:8px;margin:10px 0 0;font:700 15px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.08em}',
+    '.gl-card .lub.ds-fold-in .lub-sel span{margin-left:8px;color:#C9C2B5;letter-spacing:0;text-transform:none;font-weight:600}',
     '.lub.ds-fold .lub-sel span{color:#C9C2B5;letter-spacing:0;text-transform:none}',
     '.lub.ds-fold .lub-c{margin-left:auto}',
     '.lub.ds-fold .lub-y{display:none!important}',
@@ -29,6 +30,11 @@
     '.lub.ds-fold .lub2 .lub-c{display:none!important}',
     '.lub.ds-fold .lu27bk{display:none!important}',
     '.sch .lub.ds-fold.ds-fold-on .sgb{margin-bottom:0!important}',
+    /* the sheet: the list's own background starts just under the bar's slot, with a rounded top edge; the card rides above it */
+    '.ds-sheet{position:relative!important;z-index:6!important;background:linear-gradient(transparent 0,transparent var(--ds-sheet-top,0px),var(--ds-sheet-bg) var(--ds-sheet-top,0px))!important}',
+    '.ds-sheet::before{content:"";position:absolute;left:0;right:0;top:calc(var(--ds-sheet-top,0px) - 22px);height:22px;border-radius:22px 22px 0 0;background:var(--ds-sheet-bg);pointer-events:none}',
+    '.ds-fold-op .gl-card,.ds-fold-op .ds-gcard{z-index:7!important}',
+    '.ds-fold-op{overflow:visible!important}',
     '.lub.ds-fold.ds-fold-on:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
     '.gl-card.ds-folding,.ds-gcard.ds-folding{overflow:hidden;will-change:height}',
     /* Watch series (R019, season picker): same fold; hero 3/4, card carries the seasons, the pinned bar is series big, seasons, selection small */
@@ -171,6 +177,9 @@
     op._dsf = 1; op.classList.add('ds-fold-op'); B.classList.add('ds-fold-on');
     var dim = document.createElement('i'); dim.className = 'ds-fold-dim'; op.insertBefore(dim, op.firstChild);
     var f = { op: op, C: C, B: B, lu: lu, dim: dim, sh: C.querySelector('.gl-sh,.sx-glpl'), lr: C.querySelector('.gl-lr,.sx-gllr'), t: C.querySelector('.gl-t,.ds-gt') };
+    /* R021 (Zale 16:30): the photo stays still; the card and the list slide up over it like a sheet (only the top layer moves, R015) */
+    var bgOf = function (e) { while (e) { var c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; e = e.parentElement || (e.getRootNode && e.getRootNode().host); } return '#2B2628'; };
+    lu.classList.add('ds-sheet'); lu.style.setProperty('--ds-sheet-bg', bgOf(lu));
     F.push(f); align(f);
   }
   function align(f) {   /* put the bar's slot exactly under the card: bar bottom = card bottom */
@@ -182,12 +191,16 @@
     f.C.style.left = ''; f.C.style.right = ''; var cs = getComputedStyle(f.C); f.l0 = parseFloat(cs.left) || 0; f.r0 = parseFloat(cs.right) || 0;
     f.g = f.C.querySelector('.ds-grow'); if (f.t) { f.t.style.removeProperty('font-size'); f.t0 = parseFloat(getComputedStyle(f.t).fontSize) || 30; }
     f.shH = f.sh ? f.sh.offsetHeight : 0; f.lrH = f.lr ? f.lr.offsetHeight : 0;
+    var lr = f.lu.getBoundingClientRect(), br = f.B.getBoundingClientRect();
+    f.lu.style.setProperty('--ds-sheet-top', Math.round(br.bottom - lr.top + 12) + 'px');
   }
   function fold() {
     if (!document.getElementById('ds-fold-top')) { var t = document.createElement('style'); t.id = 'ds-fold-top'; t.textContent = 'html.pk-dsfold.pk-dsfold .pk-fpbk{display:grid!important}'; document.head.appendChild(t); }
     var any = false;
     F.forEach(function (f) {
       if (!f.op.isConnected) return;
+      var y = Math.max(0, Math.round(-f.op.getBoundingClientRect().top));
+      if (f.y !== y) { f.y = y; [].forEach.call(f.op.children, function (k) { if (k !== f.C) k.style.transform = y ? 'translate3d(0,' + y + 'px,0)' : ''; }); }
       var top = parseFloat(getComputedStyle(f.B).top) || 0;
       var cb = f.C.getBoundingClientRect().bottom, end = top + f.hb, start = end + 220;
       var p = Math.max(0, Math.min(1, (start - cb) / (start - end)));
