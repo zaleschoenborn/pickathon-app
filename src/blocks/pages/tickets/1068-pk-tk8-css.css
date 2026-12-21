@@ -1811,3 +1811,58 @@ html .t8-sheet .t8-cundo button {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Dec 20 (Zale): Questions opens on the step; first-timer primer folded; every question below; a person last */
+.t8-new {
+  margin: 4px 0 16px;
+  border: 1px solid var(--t8-hair, rgba(242, 237, 227, 0.14));
+  border-radius: 12px;
+  background: var(--t8-row, rgba(242, 237, 227, 0.05));
+}
+.t8-new > summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 700;
+  font-size: 16px;
+  list-style: none;
+}
+.t8-new > summary::-webkit-details-marker {
+  display: none;
+}
+.t8-new > summary::after {
+  content: '+';
+  float: right;
+  color: var(--ds-gold);
+}
+.t8-new[open] > summary::after {
+  content: '−';
+}
+.t8-new-g {
+  display: grid;
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+.t8-new-c b {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+.t8-new-c > div {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--t8-mut, rgba(242, 237, 227, 0.72));
+}
+.t8-qall {
+  margin-top: 20px;
+}
+.t8-qall .t8-k {
+  margin-bottom: 8px;
+}
+.t8-ask2 {
+  margin: 20px 0 8px;
+  font-size: 15px;
+  color: var(--t8-mut, rgba(242, 237, 227, 0.72));
+}
+.t8-ask2 a {
+  color: var(--ds-text);
+}

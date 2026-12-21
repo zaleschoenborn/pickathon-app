@@ -3510,45 +3510,112 @@
     if (!gen && !o) return;
     var head, body, foot;
     if (gen) {
-      var top = key.split(':')[1] || 'all',
-        T = T8TOP.filter(function (t) {
-          return t[0] === top;
-        })[0] || T8TOP[0];
-      head =
-        '<div class="t8-tabs" role="tablist">' +
-        T8TOP.map(function (t) {
-          return (
-            '<button type="button" role="tab" aria-selected="' +
-            (t === T) +
-            '" class="' +
-            (t === T ? 'on' : '') +
-            '" data-a="panel" data-id="_q:' +
-            t[0] +
-            '">' +
-            t[1] +
-            '</button>'
-          );
-        }).join('') +
-        '</div>';
-      var all = [];
-      T[2].forEach(function (k) {
-        (SH[k] && SH[k].secs ? SH[k].secs : []).forEach(function (sc) {
+      /* Dec 20 (Zale 16:45): people are learning how Pickathon works while they buy. Questions opens on the step they're on (3-5
+         questions), "New to Pickathon?" folded on top for first-timers, then every question with search, then a real person.
+         The order stays on screen behind the sheet; the way back names the step. Words are mock until Copy Review. */
+      /* Dec 20 (Zale 16:49): first full draft of the answers, written for someone working out how Pickathon works while they buy.
+         Facts only from what the site already says (prices from the price data). Copy Review reviews next. */
+      var M = function (id) {
+          return money(unit(id));
+        },
+        hold = Math.max(1, +(window.PK_TICKETS || {}).holdMinutes || 10),
+        plan8 = (function () {
+          try {
+            var o = K().order ? K().order() : {};
+            return o.hasPlan && o.plan ? o.plan : '';
+          } catch (x) {
+            return '';
+          }
+        })(),
+        SQ = {
+          days: [
+            ['Which days should I pick?', ['Tap the days you want to be there. If those days cost more than a pass, you get the pass instead, and we show you why with the numbers.', 'Most acts play more than once, on different stages, so even one day is a lot of music.']],
+            ['3-Day or 4-Day?', ['The 3-Day is Friday to Sunday (' + M('p3') + '). The 4-Day adds Thursday (' + M('p4') + ').', 'Only the 4-Day can add Wednesday early arrival on Aug 4 (+' + M('early') + ' a person).']],
+            ['What does a pass cover?', ['Every stage and every set on your days.', 'The 3-Day and 4-Day include tent camping in the forest. Kids 12 and under come free with you.', 'The 5% fee is already in every price.']],
+            ['What is the Patron Pass?', ['Backstage all weekend, any age, one per person (' + M('patron') + '). Wednesday early arrival is included.']],
+            ['Already have a pass?', ['Add camping, parking or meals from the link under the days, or any time from My Pickathon.']],
+          ],
+          who: [
+            ['Who needs a pass?', ['Everyone 13 and up. Kids 12 and under come free with you.', 'Every order needs at least one adult.']],
+            ['What do teens get?', ['Teens 13 to 17 get the same weekend at the teen price, ' + M('teen') + '.']],
+            ['Is it good for kids?', ['Yes. The Coyote is theirs: kids camp, games and their own stage.']],
+            ['Can I send a pass to someone?', ['Yes. Send a pass to a friend any time from My Pickathon. All sales are final.']],
+          ],
+          stay: [
+            ['Do I have to camp?', ['No. Pick Stay nearby, sleep in a bed and come in each day.']],
+            ['Where do tents go?', ['Lush Camp, east of the logging road: shaded and full of ferns. Wild Camp, west of it: Douglas firs up on the ridge, more secluded.', 'Come early for the best sites: arrive Thursday, or add Wednesday early arrival to a 4-Day.']],
+            ['How does my gear get in?', ['Park at the Welcome Lot and drop your gear at the Camphost Station, Wednesday to Saturday. The trucks carry it into the woods to the nearest of four Gear Drops.', 'Camp hosts help you pick a site. Pack in containers you can carry from the Gear Drop.']],
+            ['Can I sleep in my car, van or RV?', ['Yes. South Camp is right across from the main entrance; Willow Camp is quieter, half a mile out.', 'Pack everything before you park: once you are in, you stay until Monday. No generators.']],
+            ['What is at camp?', ['Free filtered water through the camps, food and drink on the farm all weekend (skip the cooler), and hot showers as a paid service at the Refuge.']],
+          ],
+          go: [
+            ['Where do I park?', ['At the Welcome Lot, 19208 SE Foster Rd. Don’t type “Pickathon” into your GPS.', 'One parking pass per car. Parking only: no sleeping in the lot.']],
+            ['How do I get from the lot to the gate?', ['A free shuttle runs to the gate until about 2 am, so you can stay for the late sets. Or walk the trail.']],
+            ['How do MAX and the shuttle work?', ['Ride the MAX Green Line to Lents Town Center/SE Foster. The Pickathon shuttle stops in front of The ZED / Zoiglhaus, 5716 SE 92nd Ave.', 'One shuttle pass per rider over 12. Camping? Your gear rides with you. There is no parking at the stop.']],
+            ['Flying or coming by train?', ['Fly into PDX and you never need a car: MAX Red Line to Gateway, then the Green Line. From Amtrak at Union Station, ride MAX east to Gateway and change to the Green Line.', 'MAX routes change; check trimet.org for 2027 service.']],
+            ['Can I bike in?', ['Yes, on the Springwater Corridor. A free Bicycle Pass gets you a spot in the corral.']],
+          ],
+          extras: [
+            ['What is Curation?', ['Long tables hidden on the farm: a chef’s meal, course after course, then an artist plays for the room. One ticket per seat.']],
+            ['Why a cup and plate?', ['The farm runs on reusable dishes. Pre-order yours and it’s waiting when you arrive.']],
+            ['What does giving back do?', ['It funds the tools, and the students who help build the neighborhoods each summer.']],
+            ['Can I add these later?', ['Yes, any time from My Pickathon.']],
+          ],
+          plan: [
+            ['Are my passes held?', ['When you continue to payment, your passes are held for ' + hold + ' minutes while you pay.']],
+            ['How do I pay?', ['Card, Apple Pay or Google Pay.' + (plan8 ? ' Or pay over time: ' + plan8 + '.' : '')]],
+            ['Do I print anything?', ['No. Your passes are in My Pickathon. Bring ID in August.']],
+            ['Can I get a refund?', ['All sales are final. If plans change, send a pass to a friend from My Pickathon.']],
+            ['Is it accessible?', ['ADA campsites, ADA parking and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome. Email info@pickathon.com two weeks ahead for anything else.']],
+          ],
+        },
+        toSec = function (a) {
+          return a.map(function (x) {
+            return ['', x[0], x[1].map(esc)];
+          });
+        },
+        mine = toSec(SQ[U.step] || SQ.days),
+        rest = [];
+      Object.keys(SQ).forEach(function (k) {
+        if (k === (SQ[U.step] ? U.step : 'days')) return;
+        toSec(SQ[k]).forEach(function (sc) {
           if (
-            !all.some(function (x) {
-              return x[1] === sc[1] || T8Q[x[1]] === T8Q[sc[1]];
+            !rest.some(function (x) {
+              return x[1] === sc[1];
             })
           )
-            all.push(sc);
+            rest.push(sc);
         });
       });
+      var
+        stepNm = U.step === 'plan' ? 'Review' : NAMES[U.step] || 'Days',
+        NEW = [
+          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.'],
+          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Most acts play more than once, so you can catch who you missed.'],
+          ['Camping is included', 'Weekend passes include a tent spot in the forest, a short walk from the music. Or sleep nearby and come in each day.'],
+          ['Getting in', 'Drive and park at the Welcome Lot, ride MAX and the shuttle, or bike in on the Springwater Corridor.'],
+        ];
+      head = '<div class="t8-tabs"></div>';
       body =
-        '<h2 class="t8-sh">Questions?</h2>' +
+        '<h2 class="t8-sh">Questions about ' +
+        esc(stepNm) +
+        '</h2>' +
+        '<details class="t8-new"><summary>New to Pickathon? Four things to know</summary><div class="t8-new-g">' +
+        NEW.map(function (n) {
+          return '<div class="t8-new-c"><b>' + n[0] + '</b><div>' + n[1] + '</div></div>';
+        }).join('') +
+        '</div></details>' +
+        '<div class="t8-qs t8-qmine">' +
+        t8qs(mine, mine[0] ? mine[0][1] : null) +
+        '</div>' +
+        '<div class="t8-qall"><div class="t8-k">Every question</div>' +
         '<label class="t8-srch"><span class="t8-vh">Search the questions</span><input type="search" data-q="1" placeholder="Search tickets, camping, kids…" autocomplete="off"></label>' +
         '<div class="t8-qs">' +
-        t8qs(all, top === 'kids' ? 'Easy with kids' : null) +
+        t8qs(rest, '__none__') +
         '</div>' +
-        '<div class="t8-none" hidden>Nothing matches yet. Try another word.</div>';
-      foot = '<button type="button" class="t8-sgo" data-a="close">Back to tickets</button>';
+        '<div class="t8-none" hidden>Nothing matches yet. Try another word.</div></div>' +
+        '<div class="t8-ask2">Still stuck? <a href="mailto:info@pickathon.com">Email us</a> and a person writes back.</div>';
+      foot = '<button type="button" class="t8-sgo" data-a="close">Back to ' + esc(stepNm) + '</button>';
     } else {
       var sib = o.sib ? SIBS[o.sib] : null;
       head = sib
