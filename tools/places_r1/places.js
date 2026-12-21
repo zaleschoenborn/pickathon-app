@@ -2071,17 +2071,21 @@
      The schedule opens from the series bar at the bottom (the place card). No docking and no corner map (Zale 20:30-20:44). Built on Studio's 0006 parts. */
   var GLX = [['Music', 'music'], ['DJs', 'djs'], ['Architecture', 'art'], ['Family', 'family'], ['Food', 'food'], ['Craft', 'craft'], ['Wellness', 'wellness'], ['Mission', 'mission'], ['Sustainability', 'sustainability']];
   var GL = { on: 0, mode: 'front', e: '', k: '', i: 0, half: 1, from: '', el: null, sched: 0 };
-  function glPhone() { return !wide() && (window.innerWidth || 999) < 900; }
+  /* Dec 21 (Studio -926, Zale 01:55): the desktop Farm runs this same flow as a full-screen pop-up. Studio switches it on with window.__pkGlassDesk = true;
+     then the glass runs at any width, never sits at half over the map, and arrow keys step the photos */
+  function glDesk() { return !!window.__pkGlassDesk && (window.innerWidth || 0) >= 900; }
+  function glPhone() { return glDesk() || (!wide() && (window.innerWidth || 999) < 900); }
   function glLk(e) { for (var j = 0; j < GLX.length; j++) if (GLX[j][0] === e) return GLX[j][1]; return String(e || '').toLowerCase(); }
   function glNm(k) { return (((data() || {}).hoods || {})[k] || {}).n || ''; }
   function glGal(e, k) { var g = ((window.pkplPlaceGal17 || {})[k] || {})[glLk(e)] || []; if (g.length) return g; return xpPhotos(e, k).map(function (z) { return { i: z.i, p: z.p, y: '', who: '' }; }); }
   /* Dec 20 (Studio -904): a schedule guide lists only places that have listings in it (no Music at Curation; no DJs at Market, Courtyard or Curation; no Wellness at the Courtyard) */
+  var GLKEEP = { 'courtyard|djs': 1, 'market|djs': 1 };   /* Zale's rulings beat the 2026 stand-in schedule: Courtyard DJs (Dec 20 20:44), Market DJs (Dec 21 01:57) */
   var GLSCH = { music: 1, djs: 1, wellness: 1, family: 1, literary: 1, comedy: 1 }, GLHAS = null;
   function glHas(e, k) {
     var lk = glLk(e); if (!GLSCH[lk]) return true;
     var d = null; try { d = window.__pkApp.state.data; } catch (x) { } if (!d || !d.sets || !d.stages) return true;
     if (!GLHAS) { GLHAS = {}; var SH = {}; d.stages.forEach(function (x) { SH[x.id] = x.h; }); d.sets.forEach(function (z) { var h = SH[z.st]; if (h) GLHAS[h + '|' + z.l] = 1; }); }
-    return !!GLHAS[k + '|' + lk] || k + '|' + lk === 'courtyard|djs';   /* Zale Dec 20 20:44: the Courtyard hosts DJs even where the 2026 stand-in schedule has no booth sets */
+    return !!GLHAS[k + '|' + lk] || GLKEEP[k + '|' + lk];   /* Zale Dec 20 20:44: the Courtyard hosts DJs even where the 2026 stand-in schedule has no booth sets */
   }
   function glPlaces(e) { var H = (data() || {}).hoods || {}; var L = []; try { L = xpPlaces(e); } catch (x) { } return L.filter(function (k) { return H[k] && glGal(e, k).length && glHas(e, k); }); }
   function glHook(e) { return ((LAD.hero || {})[e]) || ''; }
@@ -2174,7 +2178,7 @@
     b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + (glLk(GL.e) === 'art' ? (GL.n === 1 ? ' build' : ' builds') : ' sets') : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
     b.setAttribute('aria-label', 'Open the schedule');
   }
-  function glPaint() {
+  function glPaint() { if (glDesk()) GL.half = 0;
     if (!GL.on) return; var el = glEl(); HT9().classList.toggle('pkgl-half', !!GL.half); HT9().classList.toggle('pkgl-full', !GL.half); HT9().classList.toggle('pkgl-front', GL.mode === 'front');
     var tk9 = GL.mode + '|' + GL.e + '|' + GL.k; if (GL._tk !== tk9) { GL._tk = tk9; GL.first = null; GL.n = 0; HT9().classList.remove('pkgl-con'); var sc8 = $('.pkgl-sc', el); if (sc8) sc8.scrollTop = 0; GL.dayOn = ''; }
     glCard(); glPhoto(); if (GL.mode !== 'front') glList(); glSer();
@@ -2245,7 +2249,8 @@
   }
   window.addEventListener('hashchange', function () { setTimeout(glOn, 0); });
   window.addEventListener('resize', function () { glOn(); });
-  window.__pkGlass = { state: function () { return JSON.parse(JSON.stringify({ on: GL.on, mode: GL.mode, e: GL.e, k: GL.k, i: GL.i, half: GL.half })); }, xp: function (e) { glXp(e); }, place: function (k, e) { glPlace(k, e); }, back: glBack, step: glStep, sched: glSched, refresh: glOn };
+  document.addEventListener('keydown', function (e) { if (!GL.on || !glDesk() || GL.mode === 'front') return; var t = e.target; if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return; if (e.key === 'ArrowRight') { glStep(1); glHold(); } else if (e.key === 'ArrowLeft') { glStep(-1); glHold(); } });
+  window.__pkGlass = { desk: function (on) { window.__pkGlassDesk = !!on; try { glOn(); } catch (x) { } }, state: function () { return JSON.parse(JSON.stringify({ on: GL.on, mode: GL.mode, e: GL.e, k: GL.k, i: GL.i, half: GL.half })); }, xp: function (e) { glXp(e); }, place: function (k, e) { glPlace(k, e); }, back: glBack, step: glStep, sched: glSched, refresh: glOn };
   var mountG = mount; mount = function () { mountG(); setTimeout(glOn, 0); };
   window.__pkPlaces = { map: function () { return M; }, open: open, home: function () { if (M) home(); }, find: function () { if (M) findOpen(); } };   /* Dec 20: Find opens from any control (header search, the glass card) */
   sync();
