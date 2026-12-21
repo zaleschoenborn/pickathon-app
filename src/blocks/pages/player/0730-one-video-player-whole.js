@@ -2454,6 +2454,8 @@
     /* the card that opened the player, read before the player takes focus (for the phone grow-in) */
     try { var ae0 = document.activeElement, ar0 = ae0 && ae0 !== document.body && !(o && o.contains(ae0)) ? ae0.getBoundingClientRect() : null;
       window.__pkFocusR = ar0 && ar0.width > 40 && ar0.height > 30 && ar0.width * ar0.height < innerWidth * innerHeight * 0.6 ? { top: ar0.top, left: ar0.left, right: ar0.right, bottom: ar0.bottom } : null; } catch (x) {}
+    /* Zale Dec 21 00:03: on a wide screen a closed player is never reused for the next open (it kept the last band's cover and header) */
+    try { if (!(o && o.isConnected && !o.classList.contains('pk-vo-idle'))) { PH.M = null; DC.k = ''; if (o) { o.classList.remove('pk-vo-cue'); [].forEach.call(o.querySelectorAll('.pk-vo-cv'), function (n) { n.remove(); }); } } } catch (x) {}   /* a fresh open never paints the last band's name or notes */
     var live = !!o && o.isConnected,
       keep = live && !o.classList.contains('pk-vo-idle');
     clearTimeout(idleT);
@@ -2894,7 +2896,9 @@
   }
   function phCover(c) {
     o.classList.add('pk-vo-cue');
-    var cv = phEl('div', 'pk-vo-cv pk-vo-pcv'), L = c.cover.slice(0, 12), k = 0, ims = [];
+    /* Zale Dec 21 00:03: a series cover given as one picture (a string) threw here and left the last band's card on screen */
+    var CVL = Array.isArray(c.cover) ? c.cover : (c.cover ? [{ src: String(c.cover) }] : []);
+    var cv = phEl('div', 'pk-vo-cv pk-vo-pcv'), L = CVL.slice(0, 12), k = 0, ims = [];
     L.forEach(function (p, n) {
       var im = document.createElement('img');
       im.alt = '';
@@ -4551,6 +4555,7 @@
     if (!dcOn() || !PH.dc) return;
     try { if (PH.dcShrink) PH.dcShrink(); } catch (x) {}
     var q = Q[i] || {}, M = PH.M || {}, ov = box.querySelector('.pk-dc-ov');
+    if (M.u && q.u && M.u !== q.u) M = {};   /* Zale Dec 21 00:03: a stale meta from the last player (Ben Chapman) never names this episode */
     var nm = M.a || q.a || q.c || '';
     if (ov) {
       ov.querySelector('.k').textContent = q.g || (DC.feed[PH.k] && DC.feed[PH.k].kick) || '';
@@ -8107,8 +8112,13 @@
   } catch (x) {}
   window.__pkRadio = function (list, label, nm, yr, ctx, i0) {
     if (!list || !list.length) return;
+    /* Zale Dec 21 00:03 (laptop): after a 2027 Lineup card, a Watch episode (Billy Strings) opened with Ben Chapman's card still painted.
+       On a wide screen a new series starts the card fresh: the old one closes first, then the new one opens */
+    try { if (o && o.isConnected && !o.classList.contains('pk-vo-idle') && shm && ctx && ctx.key && shm.key !== ctx.key && dskMQ()) close(true); } catch (x) {}
     if (!ctx || ctx.key !== 'lu27') PH.v = '';   /* the lineup player's Lineup / Schedule page choice lasts while that player plays */
-    show(list, label || '', nm, yr, ctx, i0);
+    try { show(list, label || '', nm, yr, ctx, i0); } catch (e) { try { console.warn('pk-show', e && e.stack ? e.stack.slice(0, 600) : e); } catch (y) {} }
+    /* Zale Dec 21 00:03: the wide card always names the episode it opened on, even when an earlier player left its words behind */
+    [60, 400, 1400].forEach(function (ms) { setTimeout(function () { if (!dcOn() || !Q[i]) return; try { dcSync(); } catch (x) {} try { phSync(meta(Q[i])); } catch (x) { try { console.warn('pk-dc sync', x); } catch (y) {} } }, ms); });
     /* Dec 13 (Zale, lineup player): tapping an act brings its liner notes straight up; auto-advance never does */
     /* Dec 18 (Zale Dec 17 21:42, replaces the Dec 13 phone half): on phone the shelf stays low when a video starts; people open it when
        they want it. Desktop keeps its notes panel. */
