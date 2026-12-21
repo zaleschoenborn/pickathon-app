@@ -301,16 +301,19 @@
       covEl.classList.remove('on', 'pz');
     }, 400);
   }
-  var ldT = 0;
+  var ldT = 0, ldV = 0;
+  /* Zale Dec 21 01:47: moving to the next video crossfades into its picture; the spinner only shows if loading runs past 2.2 s */
   function ldOn() {
     if (!box) return;
     box.classList.add('pk-vo-ld');
-    clearTimeout(ldT);
+    box.classList.remove('pk-vo-ldv');
+    clearTimeout(ldT); clearTimeout(ldV);
+    var b0 = box; ldV = setTimeout(function () { if (b0.classList.contains('pk-vo-ld')) b0.classList.add('pk-vo-ldv'); }, 2200);
     ldT = setTimeout(ldOff, 15000);   /* never spin forever */
   }
   function ldOff() {
-    clearTimeout(ldT);
-    if (box) box.classList.remove('pk-vo-ld');
+    clearTimeout(ldT); clearTimeout(ldV);
+    if (box) box.classList.remove('pk-vo-ld', 'pk-vo-ldv');
   }
   function covPause() {
     if (!covEl || !fr) return;
@@ -2384,6 +2387,7 @@
   }
   function close(viaPop) {
     if (!o || o.classList.contains('pk-vo-idle')) return;
+    PH.dcStk = [];
     try { document.documentElement.classList.remove('pk-dcblur'); o.classList.remove('pk-vo-xonly'); } catch (x) {}
     try { (PH.bgv || []).forEach(function (v0) { if (v0.isConnected) { var p0 = v0.play(); if (p0 && p0.catch) p0.catch(function () {}); } }); PH.bgv = null; } catch (x) {}
     if (viaPop !== true && VD > 0) {
@@ -2442,6 +2446,13 @@
     return '';
   }
   function show(list, label, nm, yr, ctx, i0) {
+    /* Zale Dec 21 01:37-01:45: every card has a Back arrow that returns to the card you came from (the episode you were on), so
+       remember the card that is open before another one replaces it */
+    try {
+      if (!PH._dcBackGo && dcOn() && o && o.isConnected && !o.classList.contains('pk-vo-idle') && !o.classList.contains('pk-vo-dock') && Q && Q.length && Q[i] && list && list.length && !(list[i0 || 0] && Q[i] && list[i0 || 0].u === Q[i].u)) {
+        PH.dcStk = (PH.dcStk || []).slice(-7); PH.dcStk.push({ Q: Q.slice(), i: i, lab: curLab, yr: curYr, ctx: shm });
+      }
+    } catch (x) {}
     /* Dec 16 19:45 (Zale: "it brings up the old player that's not even used anymore"): every play opens the one player. A list with no
        series of its own (A Concert A Day, a reel, a single clip) becomes a one-season series named by its label */
     if (!ctx && list && list.length) {
@@ -3796,6 +3807,11 @@
       R + '.pk-dc-one .pk-dc-pb .nx span{display:none}' + R + '.pk-dc-one .pk-dc-pb .r1>b{font-size:19px!important}',
       /* once the card has narrowed, the words and controls live in the pinned bar, so the video itself stays clean */
       R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-pb{display:none!important}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-ov{z-index:21}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-vo-col .pk-dc-ov .k{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-vo-col .pk-dc-ov .n{display:block!important}',
+      /* one pattern (Zale Dec 21 01:41): the series says itself once (its story, then one season picker); episode tiles carry their words on the photo over a soft gradient */
+      R + ' .pk-dc-1p > .pk-dc-eps:not(.pk-dc-s1) .pk-vo-cb,' + R + ' .pk-dc-1p > .pk-dc-eps:not(.pk-dc-s1) .th,' + R + ' .pk-dc-1p .pk-dc-s1 .pk-dcsl{display:none!important}',
+      R + ' .pk-dc-1p .pk-dc-s1 .pk-vo-up button.one .ov:not(#pkz){display:flex!important;flex-direction:column;justify-content:flex-end;position:absolute;inset:0;padding:12px;background:linear-gradient(transparent 45%,rgba(12,10,11,.72) 78%,rgba(12,10,11,.9));pointer-events:none}' + R + ' .pk-dc-1p .pk-dc-s1 .pk-vo-up button.one .ut:not(#pkz){display:none!important}' + R + ' .pk-dc-1p .pk-dc-s1 .pk-vo-up button.one .tb{position:relative}',
+      R + ' .pk-dc-1p .pk-dc-s1 button.one .pk-vo-epr:not(#pkz),' + R + ' .pk-dc-ke .ds-card-play:not(#pkz){display:none!important}',   /* R033: no play rings on grid tiles */
+      '.pk-vo .pk-vo-fr.pk-vo-ld:not(.pk-vo-ldv)>.pk-vo-spn:not(#pkz#pkz){opacity:0!important;transition:opacity .3s}',
       R + ' .pk-dc-ov .gn{display:none}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one) .pk-dc-ov .gn:not(:empty){display:block;margin:14px 0 -8px;font:800 14px/1.2 ' + B + ';letter-spacing:.16em;text-transform:uppercase;color:var(--dcGt)}',
       R + ' .pk-dc-ov .k.pk-hk img{width:42px;height:42px;border-radius:8px;background:#000}' + R + ' .pk-dc-ov .k.pk-hk img[hidden]{display:none}' + R + ' .pk-dc-ov .k.pk-hk b{font:400 30px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}' + R + ' .pk-dc-ov .k.pk-hk i{font:800 14px/1 ' + B + ';font-style:normal;letter-spacing:.06em;color:var(--dcGt)}' + R + ' .pk-dc-ov .k.pk-hk u{text-decoration:none;font:600 13px/1 ' + B + ';letter-spacing:0;text-transform:none;color:rgba(242,237,227,.7)}' + R + ' .pk-dc-ov .k.pk-hk u[hidden]{display:none}',
       R + ' .pk-dc-ovs{display:none!important}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-ovs:not([hidden]){display:grid!important;position:absolute;top:22px;right:22px;pointer-events:auto}' + R + '.pk-dc-idle .pk-dc-ovs{pointer-events:none!important}',
@@ -3945,8 +3961,7 @@
       R + ' .pk-dc-eps .pk-vo-up.pk-vo-eps{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px!important;overflow:visible!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;flex-flow:unset!important}',
       R + ' .pk-dc-eps .pk-vo-up.pk-vo-eps>button{width:auto!important;height:auto!important;max-height:none!important;aspect-ratio:4/5!important;border-radius:10px!important;margin:0!important}',
       R + ' .pk-dc-eps .pk-vo-up.pk-vo-eps>.pk-vo-ym{display:none!important}',
-      R + '.pk-vo-art .pk-dc-eps .pk-vo-up.pk-vo-eps{grid-template-columns:repeat(3,minmax(0,1fr))!important}',
-      R + '.pk-vo-art .pk-dc-eps .pk-vo-up.pk-vo-eps>button{aspect-ratio:16/9!important}',
+      /* Zale Dec 21 01:45: an artist's own series (Lake Street Dive at Pickathon) uses the same episode tiles as every other series */
       R + ' .pk-dc-rm{margin:0 0 22px}',
       R + ' .pk-dc-rm .k{display:block;font:700 13px/1 ' + B + ';letter-spacing:.16em;color:var(--dcGt);text-transform:uppercase}',
       R + ' .pk-dc-rm b{display:block;margin:8px 0 10px;font:400 40px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}',
@@ -4232,8 +4247,10 @@
       bk0.onclick = function (e) {
         e.stopPropagation();
         /* back goes one step: to the player this one came from (an artist's set back to the series), else the page underneath */
+        var st = PH.dcStk || [];
+        if (st.length) { var p = st.pop(); PH._dcBackGo = 1; try { show(p.Q, p.lab, true, p.yr, p.ctx, p.i); dcTop(); } finally { PH._dcBackGo = 0; } return; }
         var pb = PH.dc && PH.dc.querySelector('.pk-dc-back');
-        if (PH.dcPrev && pb) pb.click(); else phBack();
+        if (PH.dcPrev && pb) pb.click(); else close();
       };
       box.insertBefore(bk0, x);
       /* Dec 17 20:25 (Zale, sitewide: back and close always there, not just at the top): they sit in a zero-height strip that sticks
@@ -4692,10 +4709,16 @@
         if (ke1) DD.insertBefore(ep1, ke1);
         /* Dec 19 (Zale 10:48): a summer or the 2027 Lineup is about the band: its notes come right under the video, the lineup after them.
            A Watch series stays Netflix-like (episodes first). */
-        if (luNP() && mid1) {
+        /* Zale Dec 21 01:41 ("one pattern, over and over"): every card is the same: the video, the episode's or band's liner notes
+           (story, Read more, timeline), then the series (its story and season picker), then its episodes, then Keep exploring. A Watch
+           series no longer puts episodes first. */
+        if (mid1) {
           var tg1 = DD.querySelector(':scope > .pk-dc-tog'), aft = (tg1 && tg1.offsetParent !== null) ? tg1 : mid1;
           DD.insertBefore(ah, DD.firstChild); DD.insertBefore(mid1, ah.nextSibling); if (tg1) DD.insertBefore(tg1, mid1.nextSibling);
-          DD.insertBefore(s1, (tg1 || mid1).nextSibling);
+          var tlx = DD.querySelector(':scope > .pk-dc-tl'); if (tlx && tg1) DD.insertBefore(tlx, tg1.nextSibling);
+          if (!luNP() && ep1) DD.insertBefore(ep1, ((tlx && tg1) ? tlx : (tg1 || mid1)).nextSibling);
+          DD.classList.add('pk-dc-1p');
+          DD.insertBefore(s1, ((!luNP() && ep1) || (tlx && tg1 ? tlx : null) || tg1 || mid1).nextSibling);
           var s2b = DD.querySelector(':scope > .pk-dc-s2'); if (s2b) DD.insertBefore(s2b, s1.nextSibling);
         }
       }
@@ -4733,6 +4756,8 @@
       tog.hidden = !F.beats.length;
       dcTL(F, nm);
       dcMore(F, nm, WD);
+      /* Zale Dec 21 01:41: the band's timeline stands open under its story on every card (R036) */
+      if (F.beats.length) { try { var tl0 = PH.dc.querySelector('.pk-dc-tl'), tg0 = PH.dc.querySelector(':scope > .pk-dc-tog'); if (tl0 && tg0 && tg0.parentNode) tg0.parentNode.insertBefore(tl0, tg0.nextSibling); dcNotes(true, true); } catch (x) {} }
     }).catch(function (e) { try { console.warn('pk-dc', e); } catch (x) {} });
   }
   function dcNotes(on, quiet) {
@@ -5795,7 +5820,7 @@
       P + ' .pk-dcsm .it:hover{background:rgba(242,237,227,.06)}',
       P + ' .pk-dcsm .it b{display:block;font:700 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif}',
       P + ' .pk-dcsm .it.on b{color:#F2CF62}',
-      '.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-nxe{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-cast[hidden]{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-bk{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-x:not(.pk-dc-bk){left:16px!important;right:auto!important}',
+      '.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-nxe{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-cast[hidden]{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-x:not(.pk-dc-bk){display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-bk{display:grid!important;left:16px!important;right:auto!important}',   /* Zale Dec 21 01:45: a Back arrow on every pop-up instead of an X: it steps back one card, and from the first card back to the page */
       '.pk-vo.pk-vo-cue:not(#pkz#pkz) .pk-vo-spn{display:none!important}',
       '.pk-vo.pk-vo-dc:not(#pkz#pkz) .pk-vo-cv{cursor:pointer}',
       '.pk-vo:not(#pkz#pkz) .k.pk-lk{display:flex!important;align-items:center;gap:10px;text-transform:none!important;letter-spacing:0!important;margin-bottom:8px}',
@@ -7163,7 +7188,8 @@
       '.pk-gbc:not(.is-play) .gplay:not(#pkz#pkz) svg{display:block!important;position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;padding:24px 22px 24px 26px;box-sizing:border-box;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(18,22,15,.35);color:#fff;fill:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}',
       '.pk-gbc .top .hdl:not(#pkz){display:block;top:calc(env(safe-area-inset-top,0px) + 8px);width:40px;height:5px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.45)}',   /* Zale 01:02: the handle sits on the picture itself (the universal pull-down mark), not in a strip above it */
       '.pk-gbc .top .gc:not(#pkz){top:calc(env(safe-area-inset-top,0px) + 12px);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.5),0 4px 14px rgba(0,0,0,.35);background:rgba(20,17,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
-      'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',   /* Zale 22:06: one play button in the mini (the ring beside the name), none on its picture */
+      'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',
+      '.pk-vo .pk-vo-fr.pk-vo-ld:not(.pk-vo-ldv)>.pk-vo-spn:not(#pkz#pkz){opacity:0!important;transition:opacity .3s}',   /* Zale 22:06: one play button in the mini (the ring beside the name), none on its picture */
       '.pk-gbc .gpin:not(#pkz){top:calc(var(--gb-vh,220px) + 6px)}',   /* R026: scrolled past the card, the band's row locks right under the video, never over it */
       '.pk-gbc:not(.is-play) .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
       '.pk-gbc .ctl button.pp:not(#pkz#pkz#pkz),.pk-gbc .gsl button.pp:not(#pkz#pkz#pkz),.pk-gbm button.pp:not(#pkz#pkz#pkz){border:2px solid rgba(255,255,255,.92)!important;background:rgba(18,22,15,.35)!important;color:#fff!important;box-shadow:none!important}',
