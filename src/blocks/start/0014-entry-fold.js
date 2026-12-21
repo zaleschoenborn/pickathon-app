@@ -548,14 +548,14 @@
         '.ds-fs{position:fixed;left:0;right:0;bottom:0;z-index:2147483591;max-height:86svh;overflow-y:auto;padding:14px 18px calc(24px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:#2B2628;color:#F2EDE3;box-shadow:0 -14px 36px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.25,1);font-family:var(--ds-font,"Bricolage Grotesque"),sans-serif}.ds-fs.on{transform:none}' +
         '.ds-fs .hd{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);margin:0 auto 10px}.ds-fs h4{margin:16px 0 10px;font:800 12px/1 inherit;letter-spacing:.14em;text-transform:uppercase;color:#C9C2B5}' +
         '.ds-fs .ch{display:flex;flex-wrap:wrap;gap:8px}.ds-fs .ch button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4a4244;background:none;color:#F2EDE3;font:700 15px/1 inherit;cursor:pointer}.ds-fs .ch button.on{background:#F2CF62;border-color:#F2CF62;color:#1E1A1C}' +
-        '.ds-fs .go{display:block;width:100%;margin-top:20px;min-height:52px;border:0;border-radius:999px;background:#F2CF62;color:#1E1A1C;font:800 16px/1 inherit;cursor:pointer}.ds-fs .go.ds-wait{background:rgba(242,237,227,.12);color:#C9C2B5;cursor:default}';
+        '.ds-fs .go{display:block;width:100%;margin-top:20px;min-height:52px;border:0;border-radius:999px;background:#F2CF62;color:#1E1A1C;font:800 16px/1 inherit;cursor:pointer}';
       document.head.appendChild(st);
       var dim = document.createElement('div'); dim.className = 'ds-fs-dim';
       FS = document.createElement('section'); FS.className = 'ds-fs'; FS.setAttribute('aria-label', 'Choose where and what');
       FS.innerHTML = '<div class="hd"></div><h4>Where</h4><div class="ch w"></div><h4>What</h4><div class="ch x"></div><button type="button" class="go"></button>';
       document.body.appendChild(dim); document.body.appendChild(FS); FS._dim = dim;
       dim.onclick = function () { fSheet(false); };
-      FS.querySelector('.go').onclick = function () { if (this.classList.contains('ds-wait')) return; fSheet(false); };
+      FS.querySelector('.go').onclick = function () { fSheet(false); };
     }
     if (!on) { FS.classList.remove('on'); FS._dim.classList.remove('on'); return; }
     FS._C = C; fFill(); FS._dim.classList.add('on'); void FS.offsetWidth; FS.classList.add('on');
@@ -570,7 +570,7 @@
        What shows only the guides that this place has; Where shows only the places that this guide has (Farm's own list) */
     var w = FS.querySelector('.w'), x = FS.querySelector('.x'), W = [], X = [];
     var pressed = C.querySelector('.pkgl-emb [aria-pressed="true"]');
-    /* Zale 02:04: the Farm is about picking a place; its schedule never mixes neighborhoods, so there is no 'whole farm' choice */
+    W.push(['The whole farm', !pressed, function () { try { window.__pkGlass.xp(st.e); } catch (e) {} }]);
     [].forEach.call(C.querySelectorAll('.pkgl-emb button[aria-label]'), function (r) { var lb = r.getAttribute('aria-label'); W.push([lb === 'Lucky' ? 'Lucky Barn' : lb, r.getAttribute('aria-pressed') === 'true', function () { if (r.getAttribute('aria-pressed') !== 'true') r.click(); }]); });
     [].forEach.call(C.querySelectorAll('.pkgl-xpk button'), function (r) { if (pressed && r.classList.contains('pkgl-off')) return; var lb = r.textContent.trim(); X.push([lb, lb === st.e, function () { if (lb !== st.e) r.click(); }]); });
     var put = function (box, L) {
@@ -580,7 +580,7 @@
     };
     var sc = FS.scrollTop; put(w, W); put(x, X); FS.scrollTop = sc;
     var cnt = (((C.querySelector('.pkgl-schrow span') || {}).textContent || '').match(/\d+\s+(sets|acts|events|classes|things)/) || [''])[0];
-    var gob = FS.querySelector('.go'); gob.textContent = !pressed ? 'Pick a neighborhood' : cnt ? 'Show ' + cnt : 'Done'; gob.classList.toggle('ds-wait', !pressed);
+    FS.querySelector('.go').textContent = cnt ? 'Show ' + cnt : 'Done';
   }
   function farmP(f, p) {   /* one step of the fold: hook, selection and schedule row tuck away, the days row opens, the card widens */
     var C = f.C;
