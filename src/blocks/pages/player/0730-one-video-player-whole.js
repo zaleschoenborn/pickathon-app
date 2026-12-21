@@ -4144,11 +4144,22 @@
       return fetch('lx/tl/' + a + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     });
   }
+  /* Dec 21 (L&W template draft 1): beat text with the feed's bold words and italic titles */
+  function dcRich(b) {
+    var E = function (x) { return String(x || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var h = E(b.tx), it = (b.it || []).map(E), bo = (b.bo || []).map(E);
+    bo.concat(it).sort(function (a, c) { return c.length - a.length; }).forEach(function (w) {
+      if (!w || h.indexOf(w) < 0 || h.indexOf('>' + w + '<') >= 0) return;
+      var x = w; if (it.indexOf(w) >= 0) x = '<em>' + x + '</em>'; if (bo.indexOf(w) >= 0) x = '<b>' + x + '</b>';
+      h = h.replace(w, x);
+    });
+    return h;
+  }
   function dcFromTL(T, F) {
     var rooms = (T.rooms || []).filter(function (r) { return r.first; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     var tierAt = function (d) { var t = 0; rooms.forEach(function (r) { if (r.date.slice(0, 7) <= String(d).slice(0, 7)) t = Math.max(t, (+r.tier || 0) + 1); }); return t; };
     var all = [], per = {};
-    var B0 = (T.beats || []).filter(function (b) { return !b.dup_of && b.printable !== false && b.printable !== 'no'; });   /* unconfirmed dates wait for Artist Classification (design_lineup_watch-278) */
+    var B0 = (T.beats || []).filter(function (b) { return !b.dup_of && b.printable !== false && b.printable !== 'no' && b.show !== false; });   /* Dec 21: tl_feed v3 says what prints (show) */   /* unconfirmed dates wait for Artist Classification (design_lineup_watch-278) */
     B0.forEach(function (b) {
       if (b.kind !== 'pickathon' && dcSkip(b, B0)) return;
       var y = String(b.y || String(b.date || '').slice(0, 4));
@@ -4159,7 +4170,7 @@
         return;
       }
       var kk = dcKindOf(b), keep = b.kind === 'origin' || /^(rec|win|nom|rank)$/.test(kk);   /* records, awards and charts always stay (Zale 12:01) */
-      var it = { d: b.date || y, o: 1, r: +b.rank || 9, keep: keep, cp: !!b.copy_text, b: { kind: kk, y: b.m ? DCM[b.m - 1] + ' ' + y : y, tx: b.copy_text || b.text, fut: !!b.future } };
+      var it = { d: b.date || y, o: 1, r: +b.rank || 9, keep: keep, cp: !!b.copy_text, b: { kind: kk, y: b.m ? DCM[b.m - 1] + ' ' + y : y, tx: b.line || b.copy_text || b.text, bo: b.bold || [], it: b.ital || [], fut: !!b.future } };
       (per[y] = per[y] || []).push(it);
       all.push(it);
     });
@@ -4167,7 +4178,8 @@
       per[y].filter(function (x) { return !x.keep; }).sort(function (a, b) { return (b.cp - a.cp) || (a.r - b.r); }).slice(2).forEach(function (x) { x.cut = 1; });
     });
     rooms.forEach(function (r) {
-      all.push({ d: r.date, o: 2, b: { kind: 'tier', tier: r.word, venue: r.venue, y: r.date.slice(0, 4) } });
+      if (r.baseline) return;   /* the first tier is where the line starts: no step (template draft 1) */
+      all.push({ d: r.date, o: 2, b: { kind: 'tier', tier: r.word, label: r.label || ('Now playing ' + String(r.word || '').toLowerCase()), y: r.date.slice(0, 4) } });
     });
     all = all.filter(function (x) { return !x.cut; }).sort(function (a, b) { var da = String(a.d).slice(0, 7), db = String(b.d).slice(0, 7); return da < db ? -1 : da > db ? 1 : a.o - b.o; });
     return all.map(function (x) { x.b.t = tierAt(x.d); return x.b; });
@@ -6559,14 +6571,14 @@
         var parts = String(b.y || '').split(' '), yr = parts.pop(), mo = parts.join(' ');
         var md = '<span class="ap2-md">' + (mo ? '<small>' + E(mo) + '</small>' : '') + '<b>' + E(yr) + '</b></span>';
         if (b.kind === 'tier') {
-          out.push('<li class="ap2-m pk-tl" data-t="' + (b.t || 0) + '" style="' + sty(b) + '"><i class="ap2-mk pk-nd" aria-hidden="true">' + dcSvg('bld') + '</i>' + md +
-            '<p>' + E(b.venue || '') + '</p><span class="pk-tier">' + dcSvg('bld') + E(b.tier) + '</span></li>');
+          out.push('<li class="ap2-m pk-tl pk-step" data-t="' + (b.t || 0) + '" style="' + sty(b) + '"><i class="ap2-mk pk-nd" aria-hidden="true"></i>' + md +
+            '<span class="pk-tier">' + E(b.label || b.tier) + '</span></li>');
           return;
         }
         var IK = { pin: 'pin', rec: 'rec', rank: 'star', nom: 'tro', win: 'tro', tv: 'tv', hl: 'bld', fest: 'fest', tour: 'tour' };
         var ic = b.fut ? 'cal' : IK[b.kind] || 'pin';
         out.push('<li class="ap2-m pk-tl' + (b.kind === 'win' || b.kind === 'nom' ? ' w' : '') + (b.fut ? ' fut' : '') + '" data-t="' + (b.t || 0) + '" style="' + sty(b) + '"><i class="ap2-mk pk-nd" aria-hidden="true">' + dcSvg(ic) + '</i>' +
-          md + '<p>' + E(b.tx) + '</p></li>');
+          md + '<p>' + dcRich(b) + '</p></li>');
         last = b;
       });
       Object.keys(pk).forEach(function (y) { if (!used[y]) out.push(pk[y].outerHTML); });
@@ -6591,10 +6603,14 @@
           '.ap2-line-l>li.pk-tl .pk-tier{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 12px 5px 8px;border-radius:999px;background:var(--tc);color:#1C191A;font:800 11.5px/1 var(--sans,Bricolage Grotesque,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase}' +
           '.ap2-line-l>li.pk-tl .pk-tier svg{width:14px;height:14px}' +
           /* Dec 20 (L&W -375, shelf rule): a room step is a 12px dot on the line plus its label, then the line changes color; no pill, no icon */
-          '.ap2-line-l>li.pk-tl .pk-tier:not(#pkz){display:block;margin-top:4px;padding:0;background:none;border-radius:0;color:var(--tc);font:800 var(--ds-fs-caps,12px)/1.3 var(--ds-font,system-ui);letter-spacing:.12em;text-transform:uppercase}' +
-          '.ap2-line-l>li.pk-tl .pk-tier svg:not(#pkz){display:none!important}' +
-          '.ap2-line-l>li.pk-tl .pk-nd:not(#pkz){width:12px;height:12px;min-width:12px;padding:0;border:0;border-radius:50%;background:var(--tc)}' +
-          '.ap2-line-l>li.pk-tl .pk-nd svg:not(#pkz){display:none!important}';
+          /* Dec 21 (L&W, Zale 08:52 phone shot, template draft 1): the step rules apply to the room step row only; every other beat keeps its icon */
+          '.ap2-line-l>li.pk-tl.pk-step{min-height:0!important;padding-top:2px!important;padding-bottom:18px!important}' +
+          '.ap2-line-l>li.pk-tl.pk-step .ap2-md{visibility:hidden}' +
+          '.ap2-line-l>li.pk-tl.pk-step .pk-tier:not(#pkz){display:block;margin-top:0;padding:0;background:none;border-radius:0;color:var(--tc);font:800 var(--ds-fs-caps,12px)/1.3 var(--ds-font,system-ui);letter-spacing:.12em;text-transform:uppercase}' +
+          '.ap2-line-l>li.pk-tl.pk-step .pk-tier svg:not(#pkz){display:none!important}' +
+          '.ap2-line-l>li.pk-tl.pk-step .pk-nd:not(#pkz){width:12px!important;height:12px!important;min-width:12px;margin-left:-6px!important;top:3px!important;padding:0;border:0!important;border-radius:50%;background:var(--tc)!important}' +
+          '.ap2-line-l>li.pk-tl.pk-step .pk-nd svg:not(#pkz){display:none!important}' +
+          '.ap2-line-l>li.pk-tl p b{font-weight:800;color:#F2EDE3}.ap2-line-l>li.pk-tl p em{font-style:italic}';
         root.appendChild(st);
       }
     });

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000829",
  "name": "Mike Dillon and Punkadelick",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 2,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 2
  },
@@ -33,7 +33,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Booked with Petra Haden at Gold Diggers",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -49,7 +54,14 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A solo album on Royal Potato Family",
+   "ital": [
+    "A solo album"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -57,27 +69,21 @@
    "date": "2022-09-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Pour House Music Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Pour House Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000829"
-  },
-  {
-   "date": "2022-09-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Pour House Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000829"
+   "kind": "room_step",
+   "art_id": "ART-000829",
+   "baseline": true
   },
   {
    "date": "2024-07-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Woodward Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "The Woodward Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000829"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000152",
  "name": "Butcher Brown",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released All Purpose Music",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -50,7 +55,12 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "An NPR Tiny Desk (Home) concert",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -65,7 +75,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Butcher Brown Presents Triple Trey on Concord Jazz",
+   "ital": [
+    "Released Butcher Brown Presents Triple Trey"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -108,7 +125,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Solar Music summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-10",
@@ -124,7 +146,16 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Solar Music"
+   ],
+   "line": "Solar Music, on Concord Jazz",
+   "ital": [
+    "Solar Music"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -140,7 +171,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Newlin Music Prize for Solar Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -156,7 +192,16 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Letters From the Atlantic"
+   ],
+   "line": "Letters From the Atlantic, with Nicholas Payton",
+   "ital": [
+    "Letters From the Atlantic"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -164,108 +209,51 @@
    "date": "2014-03-27",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Camel",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Camel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000152"
-  },
-  {
-   "date": "2014-04-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Mint",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000152"
+   "kind": "room_step",
+   "art_id": "ART-000152",
+   "baseline": true
   },
   {
    "date": "2017-06-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Brooklyn Bowl",
+   "label": "Now playing halls",
+   "evidence_venue": "Brooklyn Bowl",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000152"
-  },
-  {
-   "date": "2019-10-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Bottom Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000152"
-  },
-  {
-   "date": "2020-10-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "New Morning",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000152"
-  },
-  {
-   "date": "2021-10-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "La Nef",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000152"
   },
   {
    "date": "2023-02-22",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paramount Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paramount Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000152"
-  },
-  {
-   "date": "2023-02-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paramount Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000152"
   },
   {
    "date": "2023-06-18",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Hollywood Bowl",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Hollywood Bowl",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000152"
   },
   {
    "date": "2024-03-13",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Capital One Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Capital One Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000152"
-  },
-  {
-   "date": "2025-10-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Rocher De Palmer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000152"
-  },
-  {
-   "date": "2026-03-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Atlantis",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000152"
   }
  ]

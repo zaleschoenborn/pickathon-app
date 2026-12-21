@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001260",
  "name": "TOBi",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 11,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Songwriter of the Year (2003, Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -50,7 +55,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A song placed in HBO's Insecure",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-09",
@@ -65,7 +75,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released A Good Girl",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -80,7 +95,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-05",
@@ -95,7 +115,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released STILL on Same Plate Entertainment"
+   ],
+   "line": "Released STILL on Same Plate Entertainment, Sony",
+   "ital": [
+    "Released STILL"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -110,7 +139,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "ELEMENTS Vol. 1 made year-end lists at Exclaim!",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -126,7 +160,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Elements Vol. 1, a Juno winner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -163,7 +202,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Weeks before PANIC came out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -178,7 +222,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "PANIC made year-end lists at Exclaim!",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -194,7 +243,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Two more Junos for PANIC",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -209,7 +263,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Perfect Blue on Real Bad Man",
+   "ital": [
+    "Released The Perfect Blue"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -217,54 +278,31 @@
    "date": "2019-06-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rough Trade NYC",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rough Trade NYC",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001260"
-  },
-  {
-   "date": "2019-06-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rough Trade NYC",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001260"
+   "kind": "room_step",
+   "art_id": "ART-001260",
+   "baseline": true
   },
   {
    "date": "2021-12-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Danforth Music Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Danforth Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001260"
-  },
-  {
-   "date": "2021-12-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Danforth Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001260"
   },
   {
    "date": "2025-11-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Opera House",
+   "label": "Now playing halls",
+   "evidence_venue": "The Opera House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001260"
-  },
-  {
-   "date": "2025-11-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Opera House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001260"
   }
  ]

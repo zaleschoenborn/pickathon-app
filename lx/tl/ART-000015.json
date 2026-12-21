@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000015",
  "name": "Acid King",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "1993",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Lori S. starts Acid King in San Francisco",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1995-08",
@@ -58,7 +63,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Zoroaster on Sympathy for the Record Industry",
+   "ital": [
+    "Released Zoroaster"
+   ],
+   "show": false
   },
   {
    "date": "1999-01",
@@ -74,7 +86,12 @@
    "dup_of": "",
    "copy_date": "1999",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Busse Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -89,7 +106,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-04",
@@ -104,7 +126,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Middle of Nowhere"
+   ],
+   "line": "Released Middle of Nowhere, Center of Everywhere on Svart",
+   "ital": [
+    "Released Middle of Nowhere"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -120,7 +151,12 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Beyond Vision brings in keyboards and synths",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -157,7 +193,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Busse Woods, played whole",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -165,144 +206,31 @@
    "date": "1994-02-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Great American Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Great American Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "1994-02-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
+   "kind": "room_step",
+   "art_id": "ART-000015",
+   "baseline": true
   },
   {
    "date": "1996-07-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Alligator Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Alligator Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "1996-07-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alligator Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000015"
   },
   {
    "date": "2006-09-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Emo's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Emo's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2006-10-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Slim's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2007-02-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Funhouse, El Corazón",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2009-08-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arena Wien",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2011-04-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bloom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2015-10-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Riot Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2016-10-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Stage 112",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2017-08-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Barby Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2023-11-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Brick by Brick",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2024-09-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Underground Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2025-07-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Harlow's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000015"
-  },
-  {
-   "date": "2026-06-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Z-Bau",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000015"
   }
  ]

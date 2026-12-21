@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000809",
  "name": "Melissa Carper",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Brand New Old-Time Songs",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-03",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Released Daddy's Country Gold",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -65,7 +75,14 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Ramblin' Soul, on Rolling Stone's list",
+   "ital": [
+    "Ramblin' Soul"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -81,7 +98,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Smithsonian Folklife Festival on the National Mall",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -118,7 +140,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Woods, On the Farm, Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -134,7 +161,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "AmericanaFest and the Ryman that fall",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -149,7 +181,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Borned in Ya",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-02",
@@ -165,7 +202,16 @@
    "dup_of": "",
    "copy_date": "Feb 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Havin' a Talk"
+   ],
+   "line": "Havin' a Talk, duets with Theo Lawrence",
+   "ital": [
+    "Havin' a Talk"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -173,54 +219,31 @@
    "date": "2021-03-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Sagebrush",
+   "label": "Now playing clubs",
+   "evidence_venue": "Sagebrush",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000809"
-  },
-  {
-   "date": "2021-08-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sagebrush",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000809"
+   "kind": "room_step",
+   "art_id": "ART-000809",
+   "baseline": true
   },
   {
    "date": "2022-12-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000809"
   },
   {
    "date": "2023-02-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Lyric",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Lyric",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000809"
-  },
-  {
-   "date": "2023-12-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paramount Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000809"
-  },
-  {
-   "date": "2026-07-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sanctuary, The Southgate House Revival",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000809"
   }
  ]

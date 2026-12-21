@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000777",
  "name": "Malcolm Holcombe",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born Sept 2 1955 in Weaverville"
+   ],
+   "line": "",
+   "ital": [
+    "Born Sept 2 1955 in Weaverville"
+   ],
+   "show": false
   },
   {
    "date": "1994",
@@ -49,7 +58,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First solo recording"
+   ],
+   "show": false
   },
   {
    "date": "1994",
@@ -65,7 +81,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "His folk-blues first on record",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999",
@@ -80,7 +101,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "A Hundred Lies"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -111,7 +139,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Folk-blues on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -126,7 +159,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Another Black Hole",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -142,7 +180,16 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Pretty Little Troubles"
+   ],
+   "line": "Pretty Little Troubles, with Darrell Scott",
+   "ital": [
+    "Pretty Little Troubles"
+   ],
+   "show": true
   },
   {
    "date": "2021-08",
@@ -157,7 +204,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Tricks of the Trade",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-03",
@@ -173,7 +225,12 @@
    "dup_of": "",
    "copy_date": "Mar 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Malcolm Holcombe dies in Asheville, at 68",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -181,144 +238,31 @@
    "date": "2002-03-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Evening Muse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2002-05-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Evening Muse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
+   "kind": "room_step",
+   "art_id": "ART-000777",
+   "baseline": true
   },
   {
    "date": "2003-09-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neighborhood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Neighborhood Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2003-09-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2004-11-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Purple Fiddle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2005-12-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2006-02-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "3rd and Lindsley",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000777"
   },
   {
    "date": "2007-03-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2007-12-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Orange Peel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2008-04-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Karlstorbahnhof - Saal / Sommerbühne",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2010-06-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Bijou Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2012-10-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Paradiso Bovenzaal (Upstairs Hall)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2018-01-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Orange Peel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2020-01-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Evening Muse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2021-09-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000777"
-  },
-  {
-   "date": "2023-06-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Evening Muse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000777"
   }
  ]

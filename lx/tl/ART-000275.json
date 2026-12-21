@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000275",
  "name": "Dale Watson",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2009,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 16,
   "repeats": 0,
-  "rooms": 24,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 6
  },
@@ -44,7 +44,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born Oct 7"
+   ],
+   "line": "",
+   "ital": [
+    "Born Oct 7"
+   ],
+   "show": false
   },
   {
    "date": "1995",
@@ -60,7 +69,16 @@
    "dup_of": "",
    "copy_date": "1995",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Cheatin' Heart Attack"
+   ],
+   "line": "Cheatin' Heart Attack, on HighTone",
+   "ital": [
+    "Cheatin' Heart Attack"
+   ],
+   "show": true
   },
   {
    "date": "1997",
@@ -75,7 +93,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -90,7 +113,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -105,7 +133,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -120,7 +153,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -151,7 +189,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -167,7 +210,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Texas names him a State Musician",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -182,7 +230,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "From The Cradle To The Grave made year-end lists at Slant Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -213,7 +266,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -250,7 +308,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Still 300 shows a year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -265,7 +328,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "First Austin City Limits appearance in 2013",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -280,7 +348,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -295,7 +368,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-10",
@@ -310,7 +388,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "",
+   "ital": [
+    "Call Me Insane No. 1"
+   ],
+   "show": false
   },
   {
    "date": "2026-04",
@@ -326,7 +413,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Unwanted, written and produced himself",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -334,216 +426,51 @@
    "date": "1995-08-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Schubas Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Schubas Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "1995-08-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Schubas Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
+   "kind": "room_step",
+   "art_id": "ART-000275",
+   "baseline": true
   },
   {
    "date": "1995-09-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "Broken Spoke",
+   "label": "Now playing halls",
+   "evidence_venue": "Broken Spoke",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000275"
   },
   {
    "date": "1996-03-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "La Luna",
+   "label": "Now playing theaters",
+   "evidence_venue": "La Luna",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "1996-03-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "La Luna",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "1997-02-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Poor David's Pub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000275"
   },
   {
    "date": "2005-06-02",
    "tier": 4,
    "word": "Arenas",
-   "venue": "The Travis County Expo Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "The Travis County Expo Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000275"
   },
   {
    "date": "2005-09-03",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Nutty Brown Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Nutty Brown Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2005-09-03",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Nutty Brown Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2006-11-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Poppodium 013",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2010-12-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Broken Spoke",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2011-06-22",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Nutty Brown Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2012-08-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scholz Garten",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2013-07-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "North Carolina Museum of Art",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2015-12-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Broken Spoke",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2016-06-03",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Arlington",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2017-12-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "9:30 Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2018-05-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Potawatomi Hotel & Casino",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2019-05-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gruene Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2020-04-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "John T. Floore's Country Store",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2021-07-17",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Arlington",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2022-07-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Amplified Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2024-04-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "John T. Floore's Country Store",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000275"
-  },
-  {
-   "date": "2025-08-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gruene Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000275"
   }
  ]

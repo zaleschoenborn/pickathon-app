@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000638",
  "name": "Julia Holter",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 16,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Julia Holter, a Los Angeles composer and songwriter, made Ekstasis in 2012 and signed to Domino the next year for Loud City Song. She played the farm in 2016, three years after that signing.",
-  "p2": "Aviary followed in 2018, and Holter described it as digging into her own subconscious.",
-  "p3": "",
+  "closed": "In 2024, between spring and winter tours behind Something in the Room She Moves, Julia Holter wanted one new song for her band to play, and that one song led to another.",
+  "p2": "She is a Los Angeles composer who made Ekstasis in 2012 and signed to Domino the next year for Loud City Song. She played the farm in 2016, and Aviary followed in 2018. She has scored three films and a TV show, including Never Rarely Sometimes Always in 2020.",
+  "p3": "Her score for The Passion of Joan of Arc, first performed in 2017, played the Melbourne International Film Festival in August 2025. Materia, her 2026 album, gathers recordings from 2020 to 2024, and she calls it a sequel in intent to the last record. She likes sequels, from the Goddess Eyes songs to Maxim's I and II.",
   "caption_2026": "Los Angeles composer",
   "subject": "Julia Holter",
   "title": "Ekstasis to Aviary",
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Cookbook on Sleepy Mammal",
+   "ital": [
+    "Released Cookbook"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -57,7 +64,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Tragedy made year-end lists at FACT Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -72,7 +84,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Ekstasis made year-end lists at Beats Per Minute, Clash and Cokemachineglow",
+   "ital": [
+    "Ekstasis made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -88,7 +107,16 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Ekstasis"
+   ],
+   "line": "Ekstasis, then a deal with Domino",
+   "ital": [
+    "Ekstasis"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -103,7 +131,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Loud City Song made year-end lists at Bleep, Cokemachineglow and Consequence of Sound",
+   "ital": [
+    "Loud City Song made year-end lists at Bleep"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -119,7 +154,12 @@
    "dup_of": "",
    "copy_date": "Sep 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Have You in My Wilderness",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-09",
@@ -134,7 +174,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Have You in My Wilderness (Domino"
+   ],
+   "line": "",
+   "ital": [
+    "Have You in My Wilderness (Domino"
+   ],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -149,7 +198,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [
+    "Have You in My Wilderness (Sep 25"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -180,7 +236,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Wilderness",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -195,7 +256,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -210,7 +276,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Aviary made year-end lists at Consequence of Sound, Earbuddy and Gorilla vs. Bear",
+   "ital": [
+    "Aviary made year-end lists at Consequence of Sound"
+   ],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -226,7 +299,14 @@
    "dup_of": "",
    "copy_date": "Oct 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Aviary, a double album",
+   "ital": [
+    "Aviary"
+   ],
+   "show": true
   },
   {
    "date": "2023-03",
@@ -241,7 +321,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Behind the Wallpaper on New Amsterdam",
+   "ital": [
+    "Released Behind the Wallpaper"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -256,7 +343,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -272,7 +364,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Materia comes out on Domino that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -287,7 +384,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Materia made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -295,81 +397,31 @@
    "date": "2007-10-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Echo",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Echo",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000638"
-  },
-  {
-   "date": "2007-10-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Echo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000638"
+   "kind": "room_step",
+   "art_id": "ART-000638",
+   "baseline": true
   },
   {
    "date": "2012-03-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Le Poisson Rouge",
+   "label": "Now playing halls",
+   "evidence_venue": "Le Poisson Rouge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000638"
-  },
-  {
-   "date": "2012-03-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000638"
   },
   {
    "date": "2013-11-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Vondel Openluchttheatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Vondel Openluchttheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000638"
-  },
-  {
-   "date": "2015-11-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Berghain",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000638"
-  },
-  {
-   "date": "2017-06-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "National Sawdust",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000638"
-  },
-  {
-   "date": "2018-11-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Funkhaus Berlin",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000638"
-  },
-  {
-   "date": "2020-06-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Leeds Town Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000638"
   }
  ]

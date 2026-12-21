@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000504",
  "name": "Hannah Juanita",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-08",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "Aug 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Tennessee Songbird"
+   ],
+   "line": "Tennessee Songbird, Alt Country top three",
+   "ital": [
+    "Tennessee Songbird"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -73,7 +87,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy.com one of five female artists shaping country's future",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -89,7 +108,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Her first tour of Europe and the UK",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -126,7 +150,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back to Nashville, Loretta along",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -142,7 +171,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy.com names her among country's future",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-07",
@@ -157,7 +191,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Magnolia Sessions on Anti-Corp",
+   "ital": [
+    "Released The Magnolia Sessions"
+   ],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -172,7 +213,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-31",
@@ -189,7 +235,14 @@
    "dup_of": "",
    "url": "https://sedate-bookings.com/news/hannah-juanita-shares-new-the-magnolia-sessions-release-ahead-of-european-tour",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released a Magnolia Sessions recording with Anti-Corp Music, then toured Europe in August.",
+   "ital": [
+    "Released a Magnolia Sessions recording with Anti-Corp Music"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -197,63 +250,31 @@
    "date": "2022-04-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The 5 Spot",
+   "label": "Now playing clubs",
+   "evidence_venue": "The 5 Spot",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000504"
-  },
-  {
-   "date": "2022-04-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The 5 Spot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000504"
+   "kind": "room_step",
+   "art_id": "ART-000504",
+   "baseline": true
   },
   {
    "date": "2023-02-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Guesthouse at Graceland",
+   "label": "Now playing halls",
+   "evidence_venue": "The Guesthouse at Graceland",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000504"
-  },
-  {
-   "date": "2023-02-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Guesthouse at Graceland",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000504"
-  },
-  {
-   "date": "2024-10-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Gottscheer Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000504"
-  },
-  {
-   "date": "2026-06-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pustervik",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000504"
   },
   {
    "date": "2026-08-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000504"
   }
  ]

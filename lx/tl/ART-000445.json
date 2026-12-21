@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000445",
  "name": "Folk Bitch Trio",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Folk Bitch Trio is a Melbourne trio. Their debut album, Now Would Be a Good Time, came out on Jagjaguwar on July 25, 2025 and made five year-end lists, including Double J's best albums of 2025.",
-  "p2": "In 2026 they came to the farm.",
-  "p3": "",
+  "closed": "Folk Bitch Trio got its name in year 12 at a Melbourne high school, after a text from Jeanie Pilkington asking Gracie Sinclair and Heide Peverelle if they wanted to start one.",
+  "p2": "They recorded their debut, Now Would Be a Good Time, to tape in Auckland with producer Tom Healy, after trying digital and deciding it was not right. It came out on Jagjaguwar on July 25, 2025, and days earlier they handed the vinyl to fans at a live show.",
+  "p3": "They are three distinct voices: Pilkington brings Americana roots, Peverelle is a visual artist with a pop ear, and Sinclair is the theatrical one. At 23 they told The Guardian the music industry is exactly what everyone warns about, and that being pathetic and lonely is good for songwriting. They played the farm in 2026.",
   "caption_2026": "Their first Pickathon, in 2026.",
   "subject": "Folk Bitch Trio",
   "title": "A Melbourne debut on Jagjaguwar.",
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released debut single Houselights.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -58,7 +63,12 @@
    "dup_of": "",
    "copy_date": "Jul 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A Jagjaguwar debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -74,7 +84,14 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "NME, Far Out and Double J list the debut",
+   "ital": [
+    "NME"
+   ],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -89,7 +106,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released debut studio album Now Would Be a Good Time via Jagjaguwar.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -104,7 +126,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Folk Bitch Trio's debut album"
+   ],
+   "line": "",
+   "ital": [
+    "Folk Bitch Trio's debut album"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -141,7 +172,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Close harmony on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -157,7 +193,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Up for three AIR Awards, Independent Album included",
+   "ital": [
+    "Up for three AIR Awards"
+   ],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -172,7 +215,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -180,54 +228,31 @@
    "date": "2021-12-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Croxton Bandroom",
+   "label": "Now playing halls",
+   "evidence_venue": "The Croxton Bandroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000445"
-  },
-  {
-   "date": "2021-12-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Croxton Bandroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000445"
+   "kind": "room_step",
+   "art_id": "ART-000445",
+   "baseline": true
   },
   {
    "date": "2022-01-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The John Curtin Hotel",
+   "label": "Now playing clubs",
+   "evidence_venue": "The John Curtin Hotel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000445"
-  },
-  {
-   "date": "2022-01-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The John Curtin Hotel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000445"
   },
   {
    "date": "2023-10-07",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Northcote Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Northcote Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000445"
-  },
-  {
-   "date": "2025-11-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Midway Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000445"
   }
  ]

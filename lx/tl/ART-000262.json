@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000262",
  "name": "Courtney Marie Andrews",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017,
   2019,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 17,
   "repeats": 1,
-  "rooms": 10,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
@@ -44,7 +44,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released No One's Slate is Clean",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -60,7 +65,14 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Honest Life, on the year-end lists",
+   "ital": [
+    "Honest Life"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -103,7 +115,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Honest Life on the lists",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -119,7 +136,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Nine months on the road, across five continents",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -134,7 +156,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Honest Life made year-end lists at Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -149,7 +176,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -164,7 +196,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "May Your Kindness Remain made year-end lists at Albumism, Double J and Fopp",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -201,7 +238,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "May Your Kindness Remain",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -216,7 +258,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -231,7 +278,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -247,7 +299,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Old Flowers, her next album, comes out",
+   "ital": [
+    "Old Flowers"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -262,7 +321,14 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Old Flowers made year-end lists at Albumism, Good Morning America and Magnet",
+   "ital": [
+    "Old Flowers made year-end lists at Albumism"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -277,7 +343,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -292,7 +363,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Loose Future made year-end lists at Albumism, Good Morning America and Norman Records",
+   "ital": [
+    "Loose Future made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -335,7 +413,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Loose Future in hand",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -350,7 +433,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Announced spring tour dates supporting her album Valentine"
+   ],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -365,7 +455,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Valentine on Loose Future"
+   ],
+   "line": "Released Valentine on Loose Future, Thirty Tigers",
+   "ital": [
+    "Released Valentine"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -373,90 +472,41 @@
    "date": "2008-12-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Modified Arts",
+   "label": "Now playing clubs",
+   "evidence_venue": "Modified Arts",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000262"
-  },
-  {
-   "date": "2008-12-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Modified Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000262"
+   "kind": "room_step",
+   "art_id": "ART-000262",
+   "baseline": true
   },
   {
    "date": "2009-07-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Loft",
+   "label": "Now playing halls",
+   "evidence_venue": "The Loft",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000262"
   },
   {
    "date": "2017-09-09",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000262"
-  },
-  {
-   "date": "2017-11-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000262"
   },
   {
    "date": "2019-08-24",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000262"
-  },
-  {
-   "date": "2020-06-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Omeara",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000262"
-  },
-  {
-   "date": "2021-09-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000262"
-  },
-  {
-   "date": "2024-08-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Little Saint",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000262"
-  },
-  {
-   "date": "2026-05-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Tonhalle München, Werksviertel Mitte",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000262"
   }
  ]

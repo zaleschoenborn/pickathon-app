@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000814",
  "name": "Meridian Brothers",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023,
   2026
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -44,7 +44,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A solo cassette project",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-09",
@@ -59,7 +64,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Desesperanza on Soundway",
+   "ital": [
+    "Released Desesperanza"
+   ],
+   "show": false
   },
   {
    "date": "2014-04",
@@ -74,7 +86,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Salvadora Robot",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-11",
@@ -89,7 +106,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Los Suicidas on Soundway",
+   "ital": [
+    "Released Los Suicidas"
+   ],
+   "show": false
   },
   {
    "date": "2017-09",
@@ -104,7 +128,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released ¿Dónde Estás María?",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -119,7 +148,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Cumbia Siglo XXI made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -134,7 +168,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -171,7 +210,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -186,7 +230,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-07",
@@ -201,7 +250,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Mi Latinoam​é​rica Sufre on Ansonia",
+   "ital": [
+    "Released Mi Latinoam​é​rica Sufre"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -232,7 +288,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back with Ruido Tovar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -248,7 +309,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Chupame El Dedo, Bogotá",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -263,7 +329,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Ruido Tovar"
+   ],
+   "line": "",
+   "ital": [
+    "Ruido Tovar"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -271,54 +346,31 @@
    "date": "2013-04-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Cargo",
+   "label": "Now playing clubs",
+   "evidence_venue": "Cargo",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000814"
-  },
-  {
-   "date": "2013-06-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rotown",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000814"
+   "kind": "room_step",
+   "art_id": "ART-000814",
+   "baseline": true
   },
   {
    "date": "2022-03-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Doornroosje",
+   "label": "Now playing halls",
+   "evidence_venue": "Doornroosje",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000814"
-  },
-  {
-   "date": "2022-03-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Patronaat",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000814"
   },
   {
    "date": "2024-07-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Lena Horne Bandshell",
+   "label": "Now playing theaters",
+   "evidence_venue": "Lena Horne Bandshell",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000814"
-  },
-  {
-   "date": "2025-07-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sala Villanos",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000814"
   }
  ]

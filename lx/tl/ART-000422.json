@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000422",
  "name": "Family Company",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 1,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 1
  },
@@ -62,7 +62,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Four sets, midnight at the Paddock",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -70,19 +75,12 @@
    "date": "2026-04-29",
    "tier": 1,
    "word": "Halls",
-   "venue": "Tipitina's",
+   "label": "Now playing halls",
+   "evidence_venue": "Tipitina's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000422"
-  },
-  {
-   "date": "2026-04-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000422"
+   "kind": "room_step",
+   "art_id": "ART-000422",
+   "baseline": true
   }
  ]
 }

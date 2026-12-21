@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001332",
  "name": "White Denim",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 21,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Workout Holiday made year-end lists at The Guardian and musicOMH",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -64,7 +74,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -80,7 +95,12 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Fits brings a deal with Downtown Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -95,7 +115,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Fits made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -110,7 +135,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Last Day of Summer made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -126,7 +156,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "D comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -141,7 +176,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "D made year-end lists at Clash, Gorilla vs. Bear and MOJO",
+   "ital": [
+    "D made year-end lists at Clash"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -172,7 +214,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The year they toured with Wilco",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -187,7 +234,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Corsicana Lemonade made year-end lists at Gorilla vs. Bear, The Guardian and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-10",
@@ -203,7 +255,12 @@
    "dup_of": "",
    "copy_date": "Oct 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Corsicana Lemonade, with Jeff Tweedy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-02",
@@ -218,7 +275,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -233,7 +295,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -249,7 +316,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Stiff reaches the UK Top 20",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -264,7 +336,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Stiff made year-end lists at Double J, Gorilla vs. Bear and MOJO",
+   "ital": [
+    "Stiff made year-end lists at Double J"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -279,7 +358,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Performance made year-end lists at Double J and Rough Trade",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-03",
@@ -294,7 +378,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Side Effects on City Slang",
+   "ital": [
+    "Released Side Effects"
+   ],
+   "show": false
   },
   {
    "date": "2020-05",
@@ -309,7 +400,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released World As A Waiting Room",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-11",
@@ -324,7 +420,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Raze Regal & White Denim Inc. on Bella Union",
+   "ital": [
+    "Released Raze Regal & White Denim Inc."
+   ],
+   "show": false
   },
   {
    "date": "2024-12",
@@ -339,7 +442,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released 12 on Bella Union",
+   "ital": [
+    "Released 12"
+   ],
+   "show": false
   },
   {
    "date": "2026-04",
@@ -354,7 +464,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released 13 on Bella Union",
+   "ital": [
+    "Released 13"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -362,108 +479,31 @@
    "date": "2007-06-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001332"
-  },
-  {
-   "date": "2007-06-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001332"
+   "kind": "room_step",
+   "art_id": "ART-001332",
+   "baseline": true
   },
   {
    "date": "2008-03-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hi-Dive",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hi-Dive",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001332"
   },
   {
    "date": "2008-03-09",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Emo's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Emo's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001332"
-  },
-  {
-   "date": "2008-03-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001332"
-  },
-  {
-   "date": "2009-09-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fri-Son",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001332"
-  },
-  {
-   "date": "2012-05-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "HMV Ritz",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001332"
-  },
-  {
-   "date": "2013-11-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Village Underground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001332"
-  },
-  {
-   "date": "2014-05-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Shepherd's Bush Empire",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001332"
-  },
-  {
-   "date": "2017-05-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Orpheum Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001332"
-  },
-  {
-   "date": "2024-12-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Leeds University",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001332"
-  },
-  {
-   "date": "2026-09-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sala Apolo",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001332"
   }
  ]

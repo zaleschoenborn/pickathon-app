@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000401",
  "name": "ELUCID",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 0
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Bible and the Gun",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -57,7 +62,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Save Yourself made year-end lists at Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-03",
@@ -72,7 +82,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released SEERSHIP!",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -97,7 +112,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -112,7 +132,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "I Told Bessie made year-end lists at BrooklynVegan"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -127,7 +154,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "REVELATOR made year-end lists at BrooklynVegan, Crack Magazine and No Ripcord",
+   "ital": [
+    "REVELATOR made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2024-12",
@@ -142,7 +176,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released INTERFERENCE PATTERN",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -157,7 +196,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released I Guess U Had To Be There on Backwoodz, Rhymesayers",
+   "ital": [
+    "Released I Guess U Had To Be There"
+   ],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -172,7 +218,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -180,54 +231,31 @@
    "date": "2018-09-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Haunt",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Haunt",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000401"
-  },
-  {
-   "date": "2018-09-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Haunt",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000401"
+   "kind": "room_step",
+   "art_id": "ART-000401",
+   "baseline": true
   },
   {
    "date": "2025-02-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "Botanique",
+   "label": "Now playing halls",
+   "evidence_venue": "Botanique",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000401"
-  },
-  {
-   "date": "2025-02-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Botanique",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000401"
   },
   {
    "date": "2025-09-25",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knockdown Center",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knockdown Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000401"
-  },
-  {
-   "date": "2026-02-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Loving Touch",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000401"
   }
  ]

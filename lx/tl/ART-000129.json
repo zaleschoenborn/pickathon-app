@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000129",
  "name": "Breathe Owl Breathe",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009,
   2010,
@@ -18,7 +18,7 @@
  "counts": {
   "beats": 11,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 7
  },
@@ -45,7 +45,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "First album, The Fall Album, released 2004 on Earthwork Music.",
+   "ital": [
+    "First album"
+   ],
+   "show": true
   },
   {
    "date": "2004",
@@ -61,7 +68,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Their first records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -76,7 +88,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Trio of Micah Middaugh"
+   ],
+   "line": "",
+   "ital": [
+    "Trio of Micah Middaugh"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -125,7 +146,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -156,7 +182,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-09",
@@ -171,7 +202,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Magic Central",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -208,7 +244,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A third summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -257,7 +298,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Magic Central year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-01",
@@ -273,7 +319,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Daytrotter records a session with them that January",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-10",
@@ -289,7 +340,12 @@
    "dup_of": "",
    "copy_date": "Oct 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Passage of Pegasus comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-22",
@@ -306,7 +362,12 @@
    "dup_of": "",
    "url": "https://www.thealluvion.org/tickets/alluvion-presents-breathe-owl-breathe",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -314,27 +375,21 @@
    "date": "2010-06-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Ark",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Ark",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000129"
-  },
-  {
-   "date": "2010-07-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Cedar Cultural Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000129"
+   "kind": "room_step",
+   "art_id": "ART-000129",
+   "baseline": true
   },
   {
    "date": "2013-08-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "City Opera House",
+   "label": "Now playing halls",
+   "evidence_venue": "City Opera House",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000129"
   }
  ]

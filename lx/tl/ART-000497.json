@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000497",
  "name": "Hacienda Brothers",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2005,
   2007
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -59,7 +64,12 @@
    "dup_of": "",
    "copy_date": "2002",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The band forms at a birthday party",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -84,7 +94,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The year of the Dan Penn debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -99,7 +114,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005-02",
@@ -114,7 +134,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Hacienda Brothers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-06",
@@ -130,7 +155,16 @@
    "dup_of": "",
    "copy_date": "Jun 2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "What's Wrong With Right"
+   ],
+   "line": "What's Wrong With Right, on Proper",
+   "ital": [
+    "What's Wrong With Right"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -161,7 +195,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -176,7 +215,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-04",
@@ -191,7 +235,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-06",
@@ -207,7 +256,16 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Arizona Motel"
+   ],
+   "line": "Arizona Motel, then Gaffney dies that April",
+   "ital": [
+    "Arizona Motel"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -215,54 +273,31 @@
    "date": "2003-10-31",
    "tier": 1,
    "word": "Halls",
-   "venue": "Rialto Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Rialto Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000497"
-  },
-  {
-   "date": "2003-10-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rialto Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000497"
+   "kind": "room_step",
+   "art_id": "ART-000497",
+   "baseline": true
   },
   {
    "date": "2005-03-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Exit/In",
+   "label": "Now playing clubs",
+   "evidence_venue": "Exit/In",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000497"
   },
   {
    "date": "2005-04-22",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000497"
-  },
-  {
-   "date": "2006-01-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues San Diego",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000497"
-  },
-  {
-   "date": "2008-03-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gruene Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000497"
   }
  ]

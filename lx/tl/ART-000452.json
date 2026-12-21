@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000452",
  "name": "Freak Mountain Ramblers",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2000,
   2004
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -36,7 +36,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "Buckets of Rain,"
+   ],
+   "line": "\"Buckets of Rain,\" live on video",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000",
@@ -61,7 +68,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -86,7 +98,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back four years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-01",
@@ -102,7 +119,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The band comes to an end",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -118,7 +140,12 @@
    "dup_of": "",
    "copy_date": "Oct 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The Oregon Music Hall of Fame inducts them",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -126,54 +153,31 @@
    "date": "2009-02-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "McMenamins Crystal Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000452"
-  },
-  {
-   "date": "2009-02-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000452"
+   "kind": "room_step",
+   "art_id": "ART-000452",
+   "baseline": true
   },
   {
    "date": "2009-07-08",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000452"
   },
   {
    "date": "2009-07-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Kennedy School",
+   "label": "Now playing clubs",
+   "evidence_venue": "Kennedy School",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000452"
-  },
-  {
-   "date": "2016-07-06",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000452"
-  },
-  {
-   "date": "2018-02-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Laurelthirst Public House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000452"
   }
  ]

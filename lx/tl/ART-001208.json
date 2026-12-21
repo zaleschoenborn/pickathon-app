@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001208",
  "name": "The Packway Handle Band",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 3,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 3
  },
@@ -33,7 +33,16 @@
    "dup_of": "",
    "copy_date": "2001",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The quintet forms in Athens"
+   ],
+   "line": "The quintet forms in Athens, Georgia",
+   "ital": [
+    "The quintet forms in Athens"
+   ],
+   "show": true
   },
   {
    "date": "2004",
@@ -49,7 +58,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Second at Telluride's band competition",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-09",
@@ -65,7 +79,12 @@
    "dup_of": "",
    "copy_date": "Sep 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A tour with Kid Rock and Foreigner ends",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -73,19 +92,12 @@
    "date": "2008-04-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Eddie's Attic",
+   "label": "Now playing clubs",
+   "evidence_venue": "Eddie's Attic",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001208"
-  },
-  {
-   "date": "2008-08-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Eddie's Attic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001208"
+   "kind": "room_step",
+   "art_id": "ART-001208",
+   "baseline": true
   }
  ]
 }

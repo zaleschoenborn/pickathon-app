@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000878",
  "name": "Nathaniel Rateliff & The Night Sweats",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 18,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at Amazon",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -50,7 +55,12 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Forms the Night Sweats with Pope and Meese",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -65,7 +75,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -80,7 +95,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Self-titled debut on Stax"
+   ],
+   "line": "",
+   "ital": [
+    "Self-titled debut"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -95,7 +119,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-08",
@@ -110,7 +139,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -125,7 +159,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-11",
@@ -140,7 +179,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -155,7 +199,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -170,7 +219,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -186,7 +240,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Tearing at the Seams",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -201,7 +260,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -244,7 +308,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Saturday night on Mt Hood",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -259,7 +328,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Saturday Night Live",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -274,7 +348,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "American Tune Revue"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-02",
@@ -289,7 +370,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "He was the musical guest on Saturday Night Live on Feb 13 2021",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -305,7 +391,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Plays with Paul Simon at Newport Folk",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -321,7 +412,14 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Americana Album of the Year, South of Here",
+   "ital": [
+    "Americana Album of the Year"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -329,135 +427,51 @@
    "date": "2005-02-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Phoenix Concert Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Phoenix Concert Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000878"
-  },
-  {
-   "date": "2005-02-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Phoenix Concert Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000878"
+   "kind": "room_step",
+   "art_id": "ART-000878",
+   "baseline": true
   },
   {
    "date": "2013-04-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bluebird Theater",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bluebird Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000878"
   },
   {
    "date": "2014-01-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ogden Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ogden Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000878"
-  },
-  {
-   "date": "2014-01-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ogden Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000878"
   },
   {
    "date": "2016-08-21",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000878"
-  },
-  {
-   "date": "2016-08-21",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000878"
   },
   {
    "date": "2017-07-28",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Xfinity Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Xfinity Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000878"
-  },
-  {
-   "date": "2017-08-16",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Blossom Music Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000878"
-  },
-  {
-   "date": "2018-10-13",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000878"
-  },
-  {
-   "date": "2022-06-22",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Credit One Stadium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000878"
-  },
-  {
-   "date": "2023-08-23",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000878"
-  },
-  {
-   "date": "2024-03-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Rogers Place",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000878"
-  },
-  {
-   "date": "2025-03-21",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Scotiabank Arena",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000878"
-  },
-  {
-   "date": "2026-01-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Moon Palace Cancun",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000878"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000796",
  "name": "Mary Flower",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2005
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "dup_of": "",
    "copy_date": "2004",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "From Denver to Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -75,7 +85,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Fingerstyle blues on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -91,7 +106,12 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The first of three Blues Music Award nominations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -106,7 +126,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -121,7 +146,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Blues Music Award nominee Ragpicker String Band (Blues Foundation), Blues Music Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -137,7 +167,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Cascade Blues Association Hall of Fame",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-10",
@@ -153,7 +188,12 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Folk Alliance West's Best of the West",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -161,63 +201,31 @@
    "date": "1996-09-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fox Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Fox Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000796"
-  },
-  {
-   "date": "1996-09-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fox Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000796"
+   "kind": "room_step",
+   "art_id": "ART-000796",
+   "baseline": true
   },
   {
    "date": "2003-07-26",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Evening Muse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000796"
-  },
-  {
-   "date": "2003-07-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Evening Muse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000796"
-  },
-  {
-   "date": "2013-03-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aladdin Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000796"
-  },
-  {
-   "date": "2014-05-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alberta Rose Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000796"
   },
   {
    "date": "2015-02-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "McMenamins Crystal Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000796"
   }
  ]

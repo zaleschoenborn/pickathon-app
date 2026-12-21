@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001058",
  "name": "Setting",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 3
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First jam under a carport",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Shone a Rainbow Light On made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -87,7 +97,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Three sets, one at 1 a.m.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -102,7 +117,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Setting made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -118,7 +138,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A self-titled album of five instrumentals, on Thrill Jockey",
+   "ital": [
+    "A self-titled album of five instrumentals"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -126,19 +153,12 @@
    "date": "2023-12-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rhizome DC",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rhizome DC",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001058"
-  },
-  {
-   "date": "2023-12-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Cat's Cradle Back Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001058"
+   "kind": "room_step",
+   "art_id": "ART-001058",
+   "baseline": true
   }
  ]
 }

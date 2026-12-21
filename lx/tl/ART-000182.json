@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000182",
  "name": "Cedric Watson & Bijou Creole",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born 1983 and raised in San Felipe"
+   ],
+   "line": "",
+   "ital": [
+    "Born 1983 and raised in San Felipe"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -58,7 +67,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Leaves the Pine Leaf Boys, forms Bijou Creole",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -73,7 +87,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -89,7 +108,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The first of three Grammy nominations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -104,7 +128,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Three Grammy nominations for Best Zydeco or Cajun Music Album",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -119,7 +148,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -150,7 +184,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Le Troubadour Creole year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -166,7 +205,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "New Orleans Jazz & Heritage Festival",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -181,7 +225,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-20",
@@ -198,7 +247,12 @@
    "dup_of": "",
    "url": "https://www.gomry.com/event/Cedric-Watson-FMTC0tyhZGA42zgwz4tx",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -206,54 +260,21 @@
    "date": "2011-02-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
+   "label": "Now playing clubs",
+   "evidence_venue": "Old Town School Of Folk Music",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000182"
-  },
-  {
-   "date": "2011-06-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Iron Horse Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000182"
+   "kind": "room_step",
+   "art_id": "ART-000182",
+   "baseline": true
   },
   {
    "date": "2012-02-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "Byham Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Byham Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000182"
-  },
-  {
-   "date": "2012-11-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Howlin' Wolf",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000182"
-  },
-  {
-   "date": "2013-04-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Haunt",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000182"
-  },
-  {
-   "date": "2014-01-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Howlin' Wolf",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000182"
   }
  ]

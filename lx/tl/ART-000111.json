@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000111",
  "name": "Bodega",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Bodega is a Brooklyn five-piece led by Ben Hozie and Nikki Belfiglio, who formed it from the ashes of their earlier band Bodega Bay. Their debut, Endless Scroll, came out July 6, 2018 on What's Your Rupture?, produced by Parquet Courts' Austin Brown.",
-  "p2": "NME called them New York's most exciting band after SXSW, as relayed by The Guardian. In 2019 they came to the farm, and Shiny New Model made a year-end list.",
-  "p3": "Broken Equipment, their second album, came out in 2022 on What's Your Rupture? and made a year-end list.",
+  "closed": "Ben Hozie says the first rock he fell in love with was 90s alternative, Jane's Addiction above all, and that Bodega's fourth album is a love letter to that teenager, made for the first time outside New York.",
+  "p2": "Hozie and Nikki Belfiglio formed Bodega from the ashes of Bodega Bay, and the band's debut, Endless Scroll, came out July 6, 2018 on What's Your Rupture? with Austin Brown of Parquet Courts producing. They played the farm in 2019. Broken Equipment followed in 2022 and Our Brand Could Be Yr Life in 2024.",
+  "p3": "All Inside Aquarium came out October 9, 2026, produced in Leeds. Hozie told NME he wanted proper rock without the indie modifier, pairing open-hearted lyrics with technical guitar solos, and that he never thought of Bodega as post-punk, only as a conceptual rock band.",
   "caption_2026": "The summer after Endless Scroll.",
   "subject": "Bodega",
   "title": "A Brooklyn five-piece from the ashes of Bodega Bay.",
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -57,7 +62,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Endless Scroll made year-end lists at Earbuddy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-07",
@@ -72,7 +82,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-07",
@@ -88,7 +103,16 @@
    "dup_of": "",
    "copy_date": "Jul 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Endless Scroll"
+   ],
+   "line": "Endless Scroll, their debut",
+   "ital": [
+    "Endless Scroll"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -137,7 +161,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Endless Scroll",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -153,7 +182,12 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Shiny New Model makes year-end lists",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -168,7 +202,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Broken Equipment made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-03",
@@ -184,7 +223,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Broken Equipment",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -199,7 +243,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Our Brand Could Be Yr Life on Chrysalis",
+   "ital": [
+    "Released Our Brand Could Be Yr Life"
+   ],
+   "show": false
   },
   {
    "date": "2026-10",
@@ -214,7 +265,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released All Inside Aquarium on Chrysalis",
+   "ital": [
+    "Released All Inside Aquarium"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -222,117 +280,31 @@
    "date": "2013-03-31",
    "tier": 1,
    "word": "Halls",
-   "venue": "Amos' Southend",
+   "label": "Now playing halls",
+   "evidence_venue": "Amos' Southend",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000111"
-  },
-  {
-   "date": "2013-03-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Amos' Southend",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000111"
+   "kind": "room_step",
+   "art_id": "ART-000111",
+   "baseline": true
   },
   {
    "date": "2016-11-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Union Pool",
+   "label": "Now playing clubs",
+   "evidence_venue": "Union Pool",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000111"
-  },
-  {
-   "date": "2016-11-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Union Pool",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000111"
   },
   {
    "date": "2018-04-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Brooklyn Steel",
+   "label": "Now playing theaters",
+   "evidence_venue": "Brooklyn Steel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000111"
-  },
-  {
-   "date": "2018-04-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Brooklyn Steel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000111"
-  },
-  {
-   "date": "2019-02-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scala",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000111"
-  },
-  {
-   "date": "2020-01-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Broken City",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000111"
-  },
-  {
-   "date": "2022-04-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Stereolux",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000111"
-  },
-  {
-   "date": "2023-09-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Clwb Ifor Bach",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000111"
-  },
-  {
-   "date": "2024-09-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000111"
-  },
-  {
-   "date": "2025-09-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ottobar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000111"
-  },
-  {
-   "date": "2026-11-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Garage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000111"
   }
  ]

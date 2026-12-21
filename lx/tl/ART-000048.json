@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000048",
  "name": "Angel Olsen",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 18,
   "repeats": 2,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Half Way Home made year-end lists at Gorilla vs. Bear and Tiny Mix Tapes",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -73,7 +78,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "On the cusp of stardom",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -88,7 +98,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -103,7 +118,12 @@
    "from": "career_points",
    "dup_of": "RET:02056",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-06",
@@ -119,7 +139,12 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Burn Your Fire for No Witness",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -134,7 +159,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -150,7 +180,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "My Woman comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -165,7 +200,14 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "MY WOMAN made year-end lists at A.V. Club, American Songwriter and BLARE",
+   "ital": [
+    "MY WOMAN made year-end lists at A.V. Club"
+   ],
+   "show": false
   },
   {
    "date": "2016-08",
@@ -180,7 +222,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -195,7 +242,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Phases made year-end lists at Gorilla vs. Bear",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -210,7 +262,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-02",
@@ -225,7 +282,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-12",
@@ -240,7 +302,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sold-out Brooklyn Steel Dec 1 2017 plus two Town Hall shows two days earlier",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -255,7 +322,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "All Mirrors made year-end lists at Albumism, Billboard and BrooklynVegan",
+   "ital": [
+    "All Mirrors made year-end lists at Albumism"
+   ],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -270,7 +344,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -285,7 +364,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Whole New Mess made year-end lists at Drift"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -301,7 +387,14 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Big Time, an Americana Album of the Year nominee",
+   "ital": [
+    "Big Time"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -316,7 +409,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Forever Means made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -324,108 +422,41 @@
    "date": "2010-09-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Schubas Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Schubas Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2010-09-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Schubas Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
+   "kind": "room_step",
+   "art_id": "ART-000048",
+   "baseline": true
   },
   {
    "date": "2012-09-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Muziekgebouw Frits Philips",
+   "label": "Now playing halls",
+   "evidence_venue": "Muziekgebouw Frits Philips",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000048"
   },
   {
    "date": "2014-04-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2014-10-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Feierwerk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2015-10-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2017-12-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Riviera Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2021-06-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Gov",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000048"
   },
   {
    "date": "2022-08-02",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2022-08-18",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Leader Bank Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2023-02-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "College Street Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2024-09-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Libbey Bowl",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000048"
   }
  ]

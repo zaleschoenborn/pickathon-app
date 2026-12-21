@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000517",
  "name": "Help",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First show at the Firkin Tavern",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -80,7 +85,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A late add to the lineup",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -95,7 +105,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -110,7 +125,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-03",
@@ -126,7 +146,12 @@
    "dup_of": "",
    "copy_date": "Mar 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "2053, their first full-length, comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-06",
@@ -142,7 +167,12 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Signed to Three One G",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -150,27 +180,21 @@
    "date": "2021-10-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Fixin' To",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Fixin' To",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000517"
-  },
-  {
-   "date": "2021-10-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Fixin' To",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000517"
+   "kind": "room_step",
+   "art_id": "ART-000517",
+   "baseline": true
   },
   {
    "date": "2025-06-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "A38",
+   "label": "Now playing halls",
+   "evidence_venue": "A38",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000517"
   }
  ]

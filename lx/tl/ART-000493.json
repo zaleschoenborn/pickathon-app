@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000493",
  "name": "Guerilla Toss",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 1,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Jeffrey Johnson on Feeding Tube",
+   "ital": [
+    "Released Jeffrey Johnson"
+   ],
+   "show": false
   },
   {
    "date": "2013-05",
@@ -57,7 +64,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Guerilla Toss on Tzadik",
+   "ital": [
+    "Released Guerilla Toss"
+   ],
+   "show": false
   },
   {
    "date": "2013-05",
@@ -73,7 +87,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A self-titled album comes out on Tzadik",
+   "ital": [
+    "A self-titled album comes"
+   ],
+   "show": true
   },
   {
    "date": "2013-12",
@@ -88,7 +109,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Gay Disco on NNA Tapes",
+   "ital": [
+    "Released Gay Disco"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -103,7 +131,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Eraser Stargazer made year-end lists at Crack Magazine and Earbuddy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -118,7 +151,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "GT ULTRA made year-end lists at Stereogum and The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -133,7 +171,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Twisted Crystal made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -148,7 +191,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "What Would the Odd Do? made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -185,7 +233,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Late in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -200,7 +253,12 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Famously Alive made year-end lists at PopMatters and SPIN",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-03",
@@ -216,7 +274,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Famously Alive, their first for Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -231,7 +294,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opened Primus/Coheed and Cambria co-headline summer 2024",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -247,7 +315,16 @@
    "dup_of": "",
    "copy_date": "Sep 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "You're Weird Now"
+   ],
+   "line": "You're Weird Now, on Sub Pop",
+   "ital": [
+    "You're Weird Now"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -263,7 +340,12 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Needle Drop ranks You're Weird Now fourth",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -271,99 +353,31 @@
    "date": "2011-08-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Death By Audio",
+   "label": "Now playing clubs",
+   "evidence_venue": "Death By Audio",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000493"
-  },
-  {
-   "date": "2011-08-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Death By Audio",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000493"
+   "kind": "room_step",
+   "art_id": "ART-000493",
+   "baseline": true
   },
   {
    "date": "2015-04-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "Brooklyn Bazaar",
+   "label": "Now playing halls",
+   "evidence_venue": "Brooklyn Bazaar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000493"
-  },
-  {
-   "date": "2016-09-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Observatory",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000493"
   },
   {
    "date": "2016-12-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knockdown Center",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knockdown Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000493"
-  },
-  {
-   "date": "2017-10-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Our Wicked Lady",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000493"
-  },
-  {
-   "date": "2019-09-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Columbus Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000493"
-  },
-  {
-   "date": "2022-09-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Massey Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000493"
-  },
-  {
-   "date": "2023-07-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Stone Church",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000493"
-  },
-  {
-   "date": "2025-10-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000493"
-  },
-  {
-   "date": "2026-10-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Zone One, Elsewhere",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000493"
   }
  ]

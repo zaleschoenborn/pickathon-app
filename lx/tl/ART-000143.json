@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000143",
  "name": "BRONCHO",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 1,
-  "rooms": 14,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Ryan Lindsey starts the band in Norman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -58,7 +63,17 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Albums: Can't Get Past the Lips (2011",
+    "It's On"
+   ],
+   "line": "",
+   "ital": [
+    "Albums: Can't Get Past the Lips (2011"
+   ],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -74,7 +89,12 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Just Enough Hip to Be Woman",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -105,7 +125,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The year he recorded Double Vanity",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -120,7 +145,12 @@
    "from": "career_points",
    "dup_of": "RET:00911",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Double Vanity made year-end lists at Variance",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-06",
@@ -136,7 +166,12 @@
    "dup_of": "",
    "copy_date": "Jun 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Double Vanity, on Dine Alone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -151,7 +186,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Bad Behavior",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-04",
@@ -167,7 +207,16 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Natural Pleasure"
+   ],
+   "line": "Natural Pleasure, on Kung Fu Records",
+   "ital": [
+    "Natural Pleasure"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -175,126 +224,41 @@
    "date": "2010-03-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Double Wide",
+   "label": "Now playing clubs",
+   "evidence_venue": "Double Wide",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2010-03-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Double Wide",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000143"
+   "kind": "room_step",
+   "art_id": "ART-000143",
+   "baseline": true
   },
   {
    "date": "2012-06-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Riot Room",
+   "label": "Now playing halls",
+   "evidence_venue": "The Riot Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2012-06-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000143"
   },
   {
    "date": "2013-09-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000143"
   },
   {
    "date": "2016-05-10",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Bell Centre",
+   "label": "Now playing arenas",
+   "evidence_venue": "Bell Centre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2016-05-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palace Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2017-09-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paper Tiger",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2019-10-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2020-02-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Vanguard",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2022-09-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Beacham",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2023-09-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Get Down",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2024-11-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cain's Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2026-04-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Underground Arts",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000143"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000116",
  "name": "Bonnie \"Prince\" Billy",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 30,
   "repeats": 0,
-  "rooms": 25,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Will Oldham's stage name since 1999 after Palace Brothers and Palace Music.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1999-01",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "Jan 1999",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "I See a Darkness"
+   ],
+   "line": "I See a Darkness, covered by Johnny Cash",
+   "ital": [
+    "I See a Darkness"
+   ],
+   "show": true
   },
   {
    "date": "2001-03",
@@ -73,7 +87,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Ease Down the Road on Palace Records",
+   "ital": [
+    "Released Ease Down the Road"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -88,7 +109,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Master and Everyone made year-end lists at NME",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004-03",
@@ -103,7 +129,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Sings Greatest Palace Music on Drag City",
+   "ital": [
+    "Released Sings Greatest Palace Music"
+   ],
+   "show": false
   },
   {
    "date": "2005-01",
@@ -118,7 +151,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Superwolf on Drag City",
+   "ital": [
+    "Released Superwolf"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -133,7 +173,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-01",
@@ -148,7 +193,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Brave and the Bold on Overcoat",
+   "ital": [
+    "Released The Brave and the Bold"
+   ],
+   "show": false
   },
   {
    "date": "2006-09",
@@ -163,7 +215,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Letting Go on Drag City",
+   "ital": [
+    "Released The Letting Go"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -178,7 +237,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -193,7 +257,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Beware made year-end lists at Amazon Editors",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-03",
@@ -208,7 +277,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Wonder Show of the World on Drag City",
+   "ital": [
+    "Released The Wonder Show of the World"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -223,7 +299,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Wolfroy Goes to Town made year-end lists at Obscure Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-04",
@@ -238,7 +319,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Marble Downs on Honest Jon's",
+   "ital": [
+    "Released The Marble Downs"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -253,7 +341,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Bonnie ‘Prince’ Billy on Palace Records",
+   "ital": [
+    "Released Bonnie ‘Prince’ Billy"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -268,7 +363,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-02",
@@ -283,7 +383,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released What The Brothers Sang on Drag City",
+   "ital": [
+    "Released What The Brothers Sang"
+   ],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -298,7 +405,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Singer's Grave a Sea of Tongues on Drag City",
+   "ital": [
+    "Released Singer's Grave a Sea of Tongues"
+   ],
+   "show": false
   },
   {
    "date": "2016-01",
@@ -313,7 +427,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Pond Scum on Drag City",
+   "ital": [
+    "Released Pond Scum"
+   ],
+   "show": false
   },
   {
    "date": "2016-03",
@@ -328,7 +449,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Epic Jammers and Fortunate Little Ditties on Drag City",
+   "ital": [
+    "Released Epic Jammers and Fortunate Little Ditties"
+   ],
+   "show": false
   },
   {
    "date": "2017-05",
@@ -343,7 +471,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Best Troubador on Drag City",
+   "ital": [
+    "Released Best Troubador"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -358,7 +493,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "I Made A Place made year-end lists at Slant Magazine and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-08",
@@ -373,7 +513,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released When We Are Inhuman on 37d03d",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -389,7 +534,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Superwolves with Matt Sweeney, Stereogum's Album of the Week",
+   "ital": [
+    "Superwolves with Matt Sweeney"
+   ],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -404,7 +556,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Superwolves on Drag City",
+   "ital": [
+    "Released Superwolves"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -420,7 +579,14 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Keeping Secrets Will Destroy You, on Drag City",
+   "ital": [
+    "Keeping Secrets Will Destroy You"
+   ],
+   "show": true
   },
   {
    "date": "2023-08",
@@ -435,7 +601,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -478,7 +649,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back fourteen years later to headline",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -494,7 +670,12 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Purple Bird comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -509,7 +690,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "We Are Together Again made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -517,225 +703,31 @@
    "date": "1995-07-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Tramps",
+   "label": "Now playing halls",
+   "evidence_venue": "Tramps",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000116"
+   "kind": "room_step",
+   "art_id": "ART-000116",
+   "baseline": true
   },
   {
    "date": "1995-11-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Blind Pig",
+   "label": "Now playing clubs",
+   "evidence_venue": "Blind Pig",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "1995-11-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blind Pig",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000116"
   },
   {
    "date": "2000-03-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Forum Melbourne",
+   "label": "Now playing theaters",
+   "evidence_venue": "Forum Melbourne",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2000-12-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "9:30 Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2001-04-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2002-04-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Belly Up Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2003-06-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Vicar Street",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2004-06-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Orange Peel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2005-08-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2006-04-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "O2 ABC Glasgow",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2007-03-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2011-10-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Lieu Unique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2012-01-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Vicar Street",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2013-10-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Calvin Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2014-11-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Hackney Church",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2015-07-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Conrad Sohm",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2016-06-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Union Transfer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2017-07-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Teatro Da Trindade",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2018-04-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Theatre at Ace Hotel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2020-03-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2022-12-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2023-05-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neptune Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2025-05-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000116"
-  },
-  {
-   "date": "2027-01-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aladdin Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000116"
   }
  ]

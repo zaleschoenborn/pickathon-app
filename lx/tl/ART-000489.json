@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000489",
  "name": "Greg Freeman",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -43,7 +43,16 @@
    "dup_of": "",
    "copy_date": "Oct 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "I Looked Out"
+   ],
+   "line": "I Looked Out, on Bud Tapes",
+   "ital": [
+    "I Looked Out"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -80,7 +89,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Cherry Hill and three songs on the Slab",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-11",
@@ -96,7 +110,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Canvasback and Transgressive reissue the debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -111,7 +130,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Burnover made year-end lists at BrooklynVegan, No Ripcord and Paste",
+   "ital": [
+    "Burnover made year-end lists at BrooklynVegan"
+   ],
+   "show": true
   },
   {
    "date": "2025-08",
@@ -127,7 +153,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Burnover, a rock hero in the making",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -143,7 +174,16 @@
    "dup_of": "",
    "copy_date": "Oct 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "All Set the Bone"
+   ],
+   "line": "All Set the Bone, then Webster Hall",
+   "ital": [
+    "All Set the Bone"
+   ],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -158,7 +198,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -166,45 +211,21 @@
    "date": "2023-02-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Sleeping Village",
+   "label": "Now playing clubs",
+   "evidence_venue": "Sleeping Village",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000489"
-  },
-  {
-   "date": "2023-06-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mahall's 20 Lanes",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000489"
+   "kind": "room_step",
+   "art_id": "ART-000489",
+   "baseline": true
   },
   {
    "date": "2025-09-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Molotow Club",
+   "label": "Now playing halls",
+   "evidence_venue": "Molotow Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000489"
-  },
-  {
-   "date": "2026-11-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ballroom, Higher Ground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000489"
-  },
-  {
-   "date": "2027-02-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Thekla",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000489"
   }
  ]

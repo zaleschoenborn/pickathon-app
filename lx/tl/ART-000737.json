@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000737",
  "name": "Little Freddie King",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -34,7 +34,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "New Orleans blues guitarist born Fread Eugene Martin"
+   ],
+   "show": false
   },
   {
    "date": "1969",
@@ -50,7 +57,12 @@
    "dup_of": "",
    "copy_date": "1969",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The first electric blues album in New Orleans",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -93,7 +105,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Gutbucket blues on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -109,7 +126,12 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Jaw Jackin' Blues, on Made Wright",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -125,7 +147,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Blues Medicine comes out on Made Wright",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -133,19 +160,12 @@
    "date": "2008-04-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Parish",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Parish",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000737"
-  },
-  {
-   "date": "2008-04-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Parish",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000737"
+   "kind": "room_step",
+   "art_id": "ART-000737",
+   "baseline": true
   }
  ]
 }

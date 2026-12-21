@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001263",
  "name": "Todd Snider",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 23,
   "repeats": 0,
-  "rooms": 19,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Singer-songwriter born 11 Oct 1966"
+   ],
+   "line": "Singer-songwriter born 11 Oct 1966, on his own Aimless Records.",
+   "ital": [
+    "Singer-songwriter born 11 Oct 1966"
+   ],
+   "show": true
   },
   {
    "date": "1994-10",
@@ -49,7 +58,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Songs for the Daily Planet on MCA",
+   "ital": [
+    "Released Songs for the Daily Planet"
+   ],
+   "show": false
   },
   {
    "date": "1995",
@@ -64,7 +80,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1996",
@@ -79,7 +100,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1998-04",
@@ -94,7 +120,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Viva Satellite on Geffen",
+   "ital": [
+    "Released Viva Satellite"
+   ],
+   "show": false
   },
   {
    "date": "2002-05",
@@ -109,7 +142,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released New Connection",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-07",
@@ -124,7 +162,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released East Nashville Skyline on Oh Boy",
+   "ital": [
+    "Released East Nashville Skyline"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -139,7 +184,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Devil You Know made year-end lists at Paste and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -155,7 +205,12 @@
    "dup_of": "",
    "copy_date": "2007",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "An Americana Artist of the Year nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-10",
@@ -170,7 +225,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Peace Queer",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -185,7 +245,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-06",
@@ -200,7 +265,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Excitement Plan on Yep Roc",
+   "ital": [
+    "Released The Excitement Plan"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -231,7 +303,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Two albums in seven weeks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -246,7 +323,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-03",
@@ -261,7 +343,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-08",
@@ -276,7 +363,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Cheatham Street Warehouse",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -291,7 +383,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Eastside Bulldog made year-end lists at Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -306,7 +403,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Cash Cabin Sessions"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -321,7 +425,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-04",
@@ -336,7 +445,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released First Agnostic Church of Hope and Wonder",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-10",
@@ -351,7 +465,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released High"
+   ],
+   "line": "Released High, Lonesome and Then Some.",
+   "ital": [
+    "Released High"
+   ],
+   "show": false
   },
   {
    "date": "2025-11",
@@ -367,7 +490,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Todd Snider dies",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -383,7 +511,16 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "A posthumous album"
+   ],
+   "line": "A posthumous album, My Second Rodeo, comes out",
+   "ital": [
+    "A posthumous album"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -391,171 +528,51 @@
    "date": "1993-10-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "New Daisy Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "New Daisy Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "1993-10-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "New Daisy Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
+   "kind": "room_step",
+   "art_id": "ART-001263",
+   "baseline": true
   },
   {
    "date": "1994-12-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Exit/In",
+   "label": "Now playing clubs",
+   "evidence_venue": "Exit/In",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001263"
   },
   {
    "date": "1995-02-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "House of Blues Anaheim",
+   "label": "Now playing theaters",
+   "evidence_venue": "House of Blues Anaheim",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "1995-02-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Anaheim",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "1996-06-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "New Daisy Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "1997-11-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Verizon Wireless Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001263"
   },
   {
    "date": "1998-07-01",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Riverbend Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Riverbend Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "1999-11-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "2001-10-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Masonic Temple",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "2002-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Variety Playhouse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "2004-10-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Chicago",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001263"
   },
   {
    "date": "2007-09-02",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "2008-12-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Lyric Oxford",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "2011-05-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Shed Smokehouse & Juke Joint",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "2015-04-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Barrymore Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "2018-06-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Atlanta Botanical Garden",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "2023-11-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Castle Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001263"
-  },
-  {
-   "date": "2025-11-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001263"
   }
  ]

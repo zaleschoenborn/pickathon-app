@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001008",
  "name": "Robbie Fulks",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "1996",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Country Love Songs"
+   ],
+   "line": "Country Love Songs, on Bloodshot",
+   "ital": [
+    "Country Love Songs"
+   ],
+   "show": true
   },
   {
    "date": "1997-10",
@@ -50,7 +59,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released South Mouth on Bloodshot",
+   "ital": [
+    "Released South Mouth"
+   ],
+   "show": false
   },
   {
    "date": "1998",
@@ -65,7 +81,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1998-09",
@@ -80,7 +101,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Let's Kill Saturday Night on Geffen",
+   "ital": [
+    "Released Let's Kill Saturday Night"
+   ],
+   "show": false
   },
   {
    "date": "2013-08",
@@ -95,7 +123,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Gone Away Backward (Bloodshot"
+   ],
+   "line": "",
+   "ital": [
+    "Gone Away Backward (Bloodshot"
+   ],
+   "show": false
   },
   {
    "date": "2013-09",
@@ -110,7 +147,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -153,7 +195,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Wit and bluegrass chops",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -169,7 +216,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Upland Stories, two Grammy nominations",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -184,7 +236,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Upland Stories made year-end lists at Diffuser, PopMatters and Rolling Stone",
+   "ital": [
+    "Upland Stories made year-end lists at Diffuser"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -199,7 +258,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Contemporary Folk Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -214,7 +278,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Wild! Wild! Wild! on Bloodshot",
+   "ital": [
+    "Released Wild! Wild! Wild!"
+   ],
+   "show": false
   },
   {
    "date": "2023-04",
@@ -229,7 +300,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Bluegrass Vacation",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -245,7 +321,14 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Now Then comes out on Compass",
+   "ital": [
+    "Now Then comes"
+   ],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -261,7 +344,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Touring with the fiddler Jenny Scheinman",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -269,108 +357,31 @@
    "date": "1995-01-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Empty Bottle",
+   "label": "Now playing clubs",
+   "evidence_venue": "Empty Bottle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001008"
-  },
-  {
-   "date": "1995-08-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Schubas Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001008"
+   "kind": "room_step",
+   "art_id": "ART-001008",
+   "baseline": true
   },
   {
    "date": "1998-09-26",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001008"
   },
   {
    "date": "1999-06-25",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Memorial Union Terrace",
+   "label": "Now playing theaters",
+   "evidence_venue": "Memorial Union Terrace",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001008"
-  },
-  {
-   "date": "2007-05-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "O2 ABC Glasgow",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001008"
-  },
-  {
-   "date": "2008-02-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001008"
-  },
-  {
-   "date": "2015-05-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Southland Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001008"
-  },
-  {
-   "date": "2017-07-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Anderson Japanese Gardens",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001008"
-  },
-  {
-   "date": "2018-09-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001008"
-  },
-  {
-   "date": "2019-02-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lincoln Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001008"
-  },
-  {
-   "date": "2023-11-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001008"
-  },
-  {
-   "date": "2026-10-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Open Chord Stage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001008"
   }
  ]

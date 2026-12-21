@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000257",
  "name": "Cotton Jones",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010,
   2018
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 6
  },
@@ -43,7 +43,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-09",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The River Strumming",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -73,7 +83,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-01",
@@ -89,7 +104,14 @@
    "dup_of": "",
    "copy_date": "Jan 2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Paranoid Cocoon on Suicide Squeeze",
+   "ital": [
+    "Paranoid Cocoon"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -120,7 +142,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Tall Hours just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-08",
@@ -135,7 +162,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Tall Hours In the Glowstream",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -151,7 +183,16 @@
    "dup_of": "",
    "copy_date": "Feb 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Mowing"
+   ],
+   "line": "Mowing, Nau's solo debut, comes out",
+   "ital": [
+    "Mowing"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -166,7 +207,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Mowing made year-end lists at FLOOD",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -181,7 +227,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Some Twist",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -218,7 +269,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back, now a solo act",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -234,7 +290,12 @@
    "dup_of": "",
    "copy_date": "Aug 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Michael Nau & The Mighty Thread comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -250,7 +311,14 @@
    "dup_of": "",
    "copy_date": "Dec 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Accompany, his fifth solo album",
+   "ital": [
+    "Accompany"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -265,7 +333,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Accompany made year-end lists at Far Out Magazine",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -273,99 +346,51 @@
    "date": "2007-02-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Pike Room, The Crofoot",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Pike Room, The Crofoot",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000257"
-  },
-  {
-   "date": "2007-02-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Pike Room, The Crofoot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000257"
+   "kind": "room_step",
+   "art_id": "ART-000257",
+   "baseline": true
   },
   {
    "date": "2010-09-25",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Emo's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Emo's",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000257"
   },
   {
    "date": "2010-09-26",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fitzgerald's",
+   "label": "Now playing halls",
+   "evidence_venue": "Fitzgerald's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000257"
-  },
-  {
-   "date": "2010-09-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fitzgerald's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000257"
-  },
-  {
-   "date": "2011-06-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lincoln Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000257"
-  },
-  {
-   "date": "2012-05-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Opera House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000257"
-  },
-  {
-   "date": "2013-03-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Off Broadway Nightclub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000257"
   },
   {
    "date": "2017-02-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Resident",
+   "label": "Now playing clubs",
+   "evidence_venue": "Resident",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000257"
-  },
-  {
-   "date": "2017-11-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Basement",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000257"
   },
   {
    "date": "2019-03-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "Pabst Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Pabst Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000257"
   }
  ]

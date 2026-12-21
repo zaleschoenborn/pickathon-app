@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001325",
  "name": "Wednesday",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 15,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released yep definitely",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "I Was Trying to Describe You to Someone made year-end lists at The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -65,7 +75,14 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Twin Plagues, on Stereogum's list",
+   "ital": [
+    "Twin Plagues"
+   ],
+   "show": true
   },
   {
    "date": "2022-03",
@@ -80,7 +97,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Mowing the Leaves Instead of Piling 'em Up on Orindal",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -117,7 +139,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Still playing clubs that summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -133,7 +160,16 @@
    "dup_of": "",
    "copy_date": "Dec 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "Rat Saw God, Paste's No. 1",
+   "ital": [
+    "Rat Saw God"
+   ],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -149,7 +185,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Primavera Sound in June, after the clubs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -164,7 +205,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -179,7 +225,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-01",
@@ -194,7 +245,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -209,7 +265,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Bleeds made year-end lists at Beats Per Minute, Chorus.fm and Clash",
+   "ital": [
+    "Bleeds made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -224,7 +287,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -239,7 +307,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Colbert performance May 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -254,7 +327,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Newest: they played Colbert in May 2025 (Wikipedia)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -269,7 +347,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Co-headline tour with Mannequin Pussy Oct 30-Nov 18 2026",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -277,45 +360,31 @@
    "date": "2019-05-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Mothlight",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Mothlight",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001325"
-  },
-  {
-   "date": "2019-05-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Mothlight",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001325"
+   "kind": "room_step",
+   "art_id": "ART-001325",
+   "baseline": true
   },
   {
    "date": "2021-08-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001325"
   },
   {
    "date": "2023-06-28",
    "tier": 2,
    "word": "Theaters",
-   "venue": "First Avenue",
+   "label": "Now playing theaters",
+   "evidence_venue": "First Avenue",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001325"
-  },
-  {
-   "date": "2023-06-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001325"
   }
  ]

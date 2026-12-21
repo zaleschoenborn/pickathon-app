@@ -192,6 +192,14 @@ def ren_show(sh, y=''):
     return sh
 
 
+# Copy's series lines (copy_review-360, work/copy_review/watch/watch_series_lines_dec21_draft1.csv, copied into stream/ at build)
+SERLINES = {}
+try:
+    import csv as _csv
+    for _r in _csv.DictReader(open(os.path.join(HERE, 'stream', 'watch_series_lines_live.csv'), encoding='utf-8-sig')):
+        if (_r.get('show') or '').strip() and (_r.get('series_line') or '').strip(): SERLINES[_r['show'].strip()] = _r['series_line'].strip()
+except Exception as _e: print('series lines', _e)
+
 def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None):
     """ARC: the Archive data dict. big(slug, year) -> a large local picture path for a hero, or None.
     has_page: set of artist slugs with a page under lx/a/. Returns (data, stats)."""
@@ -694,6 +702,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         o['im'] = im; o['po'] = po or '50% 40%'
         o['ln'] = WSL.get(sn) or lines.get((sn, 'all')) or ''
         if sn in RENAMED_LINES: o['ln'] = RENAMED_LINES[sn]   # Dec 17: stopgap until Copy rewrites (credits KEXP)
+        _sl = SERLINES.get(sn) or SERLINES.get(re.sub(r' Sessions?$', '', sn)) or SERLINES.get(re.sub(r' Stage$', '', sn))
+        if _sl: o['ln'] = _sl   # Dec 21 (ds-956, Copy -360): Copy's series lines; a series line names no acts
         if not o['ln'] and E: COPYGAP.append((sn, 'show line'))
         o['own'] = 1 if sn in OWN else 0
         o['sub'] = dict(ORIG).get(sn) or dict(MORE).get(sn) or ''
@@ -721,6 +731,20 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     eps = [e for e in eps if e[9] in keep]
     shi = {o['t']: i for i, o in enumerate(SH)}
     for e in eps: e[7] = shi[e[9]]
+    # Dec 21 (design_studio-975): an episode with no picture of its own borrows its season's own photo (sh.sea[y].p), never the empty tile
+    NOPIC = []
+    for e in eps:
+        if not e[5]:
+            _sp = ((SH[e[7]].get('sea') or {}).get(e[3]) or {}).get('p')
+            if not _sp and SH[e[7]].get('im'): _sp = [SH[e[7]]['im'], SH[e[7]].get('po') or '50% 40%']   # no season photo: the series' own tile photo
+            NOPIC.append([e[11], e[9], e[3], e[1] or slug_name.get(e[8], ''), e[2], 'season or series photo' if _sp else 'none'])
+            if _sp: e[5], e[6] = _sp[0], _sp[1]
+    try:
+        with open(HERE + 'stream/episodes_no_picture.csv', 'w', newline='', encoding='utf-8') as _f:
+            _w = csv.writer(_f); _w.writerow(['vid', 'series', 'year', 'act', 'song', 'now_uses']); _w.writerows(NOPIC)
+    except Exception: pass
+    st['episodes with no picture (season photo used)'] = sum(1 for r in NOPIC if r[5] == 'season or series photo')
+    st['episodes with no picture at all'] = sum(1 for r in NOPIC if r[5] == 'none')
     vid_ix = {e[11]: i for i, e in enumerate(eps)}
     url_ix = {}
     for i, e in enumerate(eps): url_ix.setdefault(e[0], i)
@@ -831,7 +855,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 m = MAG.get((k, y), 0)
                 if k not in tb or m > tb[k][0]: tb[k] = (m, v[1])
         top = [v[1] for _, v in sorted(tb.items(), key=lambda kv: (-kv[1][0], slug_name.get(kv[0], kv[0]).lower()))]
-        CH.append({'id': cid, 't': t, 'sub': WSL.get(t) or sub, 'im': im, 'po': po, 'sea': cs, 'top': top, 'hk': {y: v for y, v in (WC.get(t) or {}).items() if v and y in cs}})
+        CH.append({'id': cid, 't': t, 'sub': SERLINES.get(t) or WSL.get(t) or sub, 'im': im, 'po': po, 'sea': cs, 'top': top, 'hk': {y: v for y, v in (WC.get(t) or {}).items() if v and y in cs}})
         for y in cs:
             if not (WC.get(t) or {}).get(y): COPYGAP.append((t, y))
 

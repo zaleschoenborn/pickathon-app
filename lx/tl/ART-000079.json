@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000079",
  "name": "Being Dead",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -43,7 +43,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Two friends start the band in Austin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -73,7 +83,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Second album EELS out Sept 27 2024"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -89,7 +106,14 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "EELS, on a dozen year-end lists",
+   "ital": [
+    "EELS"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -104,7 +128,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -141,7 +170,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Midnight on the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -157,7 +191,12 @@
    "dup_of": "",
    "copy_date": "Oct 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Signed to Polyvinyl",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -165,45 +204,31 @@
    "date": "2019-07-27",
    "tier": 1,
    "word": "Halls",
-   "venue": "Barracuda",
+   "label": "Now playing halls",
+   "evidence_venue": "Barracuda",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000079"
-  },
-  {
-   "date": "2019-07-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Barracuda",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000079"
+   "kind": "room_step",
+   "art_id": "ART-000079",
+   "baseline": true
   },
   {
    "date": "2021-08-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hotel Vegas",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hotel Vegas",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000079"
-  },
-  {
-   "date": "2021-08-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hotel Vegas",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000079"
   },
   {
    "date": "2022-08-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000079"
   }
  ]

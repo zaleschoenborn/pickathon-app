@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001201",
  "name": "The Men",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 11,
   "repeats": 1,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -33,7 +33,12 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The band forms in Brooklyn as punks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -48,7 +53,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Leave Home made year-end lists at Cokemachineglow, Consequence of Sound and SPIN",
+   "ital": [
+    "Leave Home made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -63,7 +75,12 @@
    "from": "career_points",
    "dup_of": "RET:01673",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Open Your Heart made year-end lists at A.V. Club, Beats Per Minute and Cokemachineglow",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-03",
@@ -79,7 +96,16 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Open Your Heart"
+   ],
+   "line": "Open Your Heart, Best New Music",
+   "ital": [
+    "Open Your Heart"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -94,7 +120,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "New Moon made year-end lists at Consequence of Sound, Rough Trade and The Fly",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -109,7 +140,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Tomorrow's Hits made year-end lists at Consequence of Sound and Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-11",
@@ -124,7 +160,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "After Tomorrow's Hits (March 2014)"
+   ],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -139,7 +182,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-02",
@@ -154,7 +202,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Mercy on Sacred Bones",
+   "ital": [
+    "Released Mercy"
+   ],
+   "show": false
   },
   {
    "date": "2023-02",
@@ -170,7 +225,16 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "New York City"
+   ],
+   "line": "New York City, on Fuzz Club",
+   "ital": [
+    "New York City"
+   ],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -186,7 +250,16 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Buyer Beware comes"
+   ],
+   "line": "Buyer Beware comes out on Fuzz Club",
+   "ital": [
+    "Buyer Beware comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -194,90 +267,31 @@
    "date": "2008-02-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Neurolux",
+   "label": "Now playing clubs",
+   "evidence_venue": "Neurolux",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2008-02-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Grog Shop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001201"
+   "kind": "room_step",
+   "art_id": "ART-001201",
+   "baseline": true
   },
   {
    "date": "2008-03-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "Black Cat",
+   "label": "Now playing halls",
+   "evidence_venue": "Black Cat",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2010-04-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Conne Island",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001201"
   },
   {
    "date": "2011-06-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Sala Razzmatazz",
+   "label": "Now playing theaters",
+   "evidence_venue": "Sala Razzmatazz",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2011-09-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2012-06-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scala",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2013-03-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2014-04-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2016-04-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Union Pool",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001201"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000102",
  "name": "Blind Pilot",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 18,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 0
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Portland indie-folk band from Astoria"
+   ],
+   "line": "",
+   "ital": [
+    "Portland indie-folk band from Astoria"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -57,7 +66,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -72,7 +86,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -87,7 +106,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -102,7 +126,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 56"
+   ],
+   "line": "We Are the Tide peaked No. 56 on Billboard 200, about 65,000 US copies",
+   "ital": [
+    "We Are the Tide peaked No. 56"
+   ],
+   "show": false
   },
   {
    "date": "2011-09",
@@ -117,7 +150,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "We Are the Tide (Sep 13"
+   ],
+   "line": "",
+   "ital": [
+    "We Are the Tide (Sep 13"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -132,7 +174,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -163,7 +210,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -178,7 +230,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -193,7 +250,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "And Then Like Lions followed in 2016 on ATO.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -208,7 +270,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released In The Shadow Of The Holy Mountain on ATO",
+   "ital": [
+    "Released In The Shadow Of The Holy Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2024-12",
@@ -223,7 +292,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -231,162 +305,51 @@
    "date": "2008-06-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Dante's",
+   "label": "Now playing clubs",
+   "evidence_venue": "Dante's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2008-06-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dante's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
+   "kind": "room_step",
+   "art_id": "ART-000102",
+   "baseline": true
   },
   {
    "date": "2008-12-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Aladdin Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Aladdin Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000102"
   },
   {
    "date": "2009-08-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "House of Blues Chicago",
+   "label": "Now playing theaters",
+   "evidence_venue": "House of Blues Chicago",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2009-10-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Granada Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2010-09-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tower Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2011-07-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Red Butte Garden",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000102"
   },
   {
    "date": "2011-09-02",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "The Gorge Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "The Gorge Amphitheatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000102"
   },
   {
    "date": "2012-06-03",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Blossom Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Blossom Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2012-12-30",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Gallivan Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2013-04-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arlene Schnitzer Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2019-06-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Liberty Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2020-02-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lobero Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2022-07-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Fawcett Hall at Alma Mater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2024-11-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gothic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2025-07-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2026-06-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Chautauqua Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000102"
-  },
-  {
-   "date": "2027-05-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arlene Schnitzer Concert Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000102"
   }
  ]

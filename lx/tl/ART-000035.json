@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000035",
  "name": "Altin Gün",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 13,
   "repeats": 1,
-  "rooms": 5,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 3
  },
@@ -41,7 +41,12 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Jasper Verhulst finds Turkish rock in Istanbul",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -56,7 +61,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -71,7 +81,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released On on Bongo Joe",
+   "ital": [
+    "Released On"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -86,7 +103,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Gece made year-end lists at Passion of the Weiss and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-04",
@@ -101,7 +123,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [
+    "Gece"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-11",
@@ -117,7 +146,12 @@
    "dup_of": "",
    "copy_date": "Nov 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nominee, Best World Music Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -132,7 +166,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Global Music Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -147,7 +186,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Yol and Alem came in 2021"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -163,7 +209,12 @@
    "from": "copy_beats",
    "dup_of": "RET:01463",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Yol and Alem, two albums in one year",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -178,7 +229,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Yol made year-end lists at Passion of the Weiss, Piccadilly Records and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -193,7 +249,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -208,7 +269,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Aşk made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -223,7 +289,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Garip on Glitterbeat"
+   ],
+   "line": "Released Garip on Glitterbeat, ATO",
+   "ital": [
+    "Released Garip"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -231,45 +306,41 @@
    "date": "2017-01-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Simplon",
+   "label": "Now playing clubs",
+   "evidence_venue": "Simplon",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000035"
+   "kind": "room_step",
+   "art_id": "ART-000035",
+   "baseline": true
   },
   {
    "date": "2017-01-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Doornroosje",
+   "label": "Now playing halls",
+   "evidence_venue": "Doornroosje",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000035"
   },
   {
    "date": "2017-09-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Poppodium 013",
+   "label": "Now playing theaters",
+   "evidence_venue": "Poppodium 013",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000035"
-  },
-  {
-   "date": "2017-09-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Poppodium 013",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000035"
   },
   {
    "date": "2025-09-06",
    "tier": 4,
    "word": "Arenas",
-   "venue": "İzmir Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "İzmir Arena",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000035"
   }
  ]

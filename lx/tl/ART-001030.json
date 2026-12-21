@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001030",
  "name": "Sam Amidon",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2018
@@ -16,12 +16,12 @@
  "counts": {
   "beats": 17,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
  "story": {
-  "closed": "Sam Amidon was born in Brattleboro, Vermont in 1981 to folk singing parents who had performed with Bread and Puppet Theater, and he started on fiddle at three. He grew into a singer, fiddler and banjoist who reimagines traditional songs.",
+  "closed": "Sam Amidon's parents were folk singers who had performed with Bread and Puppet Theater, and he started on fiddle at three, in Brattleboro, Vermont, where he was born in 1981. He grew into a singer, fiddler and banjoist who reimagines traditional songs.",
   "p2": "His Nonesuch run began with Bright Sunny South in 2013 and Lily-O in 2014, made with guitarist Bill Frisell, and he approached the old songs with adventure, not reverence. He first came to the farm in 2015, to the Woods Stage and the Lucky Barn, and sang on the Kronos Quartet's 2017 Folk Songs.",
   "p3": "The Following Mountain, in 2017, was his first record of all original songs. He toured it in 2018 from Big Ears to an October run across the UK, played the farm again on the Lucky Barn and Treeline Stage, and that November came back to Portland for a Pickathon night at Polaris Hall. A self-titled album of traditional songs followed October 23, 2020, and Salt River landed on Loud and Quiet's best of 2025.",
   "caption_2026": "Vermont folk, reimagined",
@@ -43,7 +43,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born June 3"
+   ],
+   "line": "",
+   "ital": [
+    "Born June 3"
+   ],
+   "show": false
   },
   {
    "date": "2007-01",
@@ -58,7 +67,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released All Is Well on Bedroom Community",
+   "ital": [
+    "Released All Is Well"
+   ],
+   "show": false
   },
   {
    "date": "2007-02",
@@ -73,7 +89,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released But This Chicken Proved False Hearted on Plug Research",
+   "ital": [
+    "Released But This Chicken Proved False Hearted"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -88,7 +111,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "I See the Sign made year-end lists at MOJO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -103,7 +131,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "His Nonesuch run started with Bright Sunny South"
+   ],
+   "line": "",
+   "ital": [
+    "His Nonesuch run started with Bright Sunny South"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -118,7 +155,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Bright Sunny South made year-end lists at eMusic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -134,7 +176,16 @@
    "dup_of": "",
    "copy_date": "May 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Bright Sunny South"
+   ],
+   "line": "Bright Sunny South, his Nonesuch debut",
+   "ital": [
+    "Bright Sunny South"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -149,7 +200,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -165,7 +221,16 @@
    "dup_of": "",
    "copy_date": "Sep 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Lily-O"
+   ],
+   "line": "Lily-O, made with Bill Frisell, comes out",
+   "ital": [
+    "Lily-O"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -202,7 +267,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first weekend here",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-05",
@@ -218,7 +288,16 @@
    "dup_of": "",
    "copy_date": "May 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Following Mountain"
+   ],
+   "line": "The Following Mountain, all his own songs",
+   "ital": [
+    "The Following Mountain"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -261,7 +340,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Touring his own songs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -276,7 +360,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "In 2018 he toured The Following Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2020-10",
@@ -291,7 +382,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Sam Amidon on Nonesuch",
+   "ital": [
+    "Released Sam Amidon"
+   ],
+   "show": false
   },
   {
    "date": "2020-10",
@@ -307,7 +405,12 @@
    "dup_of": "",
    "copy_date": "Oct 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A self-titled Nonesuch album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -322,7 +425,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Salt River made year-end lists at Loud And Quiet Albums of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -337,7 +445,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Willows on PLATOON LTD",
+   "ital": [
+    "Released Willows"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -345,144 +460,31 @@
    "date": "2006-04-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Stone",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Stone",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2006-04-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Stone",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
+   "kind": "room_step",
+   "art_id": "ART-001030",
+   "baseline": true
   },
   {
    "date": "2008-05-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Patronaat",
+   "label": "Now playing halls",
+   "evidence_venue": "Patronaat",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001030"
   },
   {
    "date": "2009-02-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cirque Royal / Koninklijk Circus",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cirque Royal / Koninklijk Circus",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2009-11-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Auditorio M.A.R.C.O.",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2010-11-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Roepaen",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2011-05-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cork Opera House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2012-05-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Vicar Street",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2014-04-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cactus Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2017-05-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ordway Center For The Perf. Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2018-09-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Holland Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2020-10-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kings Place",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2021-07-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "MS Rheinfantasie Monheim",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2023-05-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2024-03-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001030"
-  },
-  {
-   "date": "2026-02-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Guildhall Arts Centre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001030"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000498",
  "name": "Hailu Mergia",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 2,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Tezeta on Awesome Tapes From Africa",
+   "ital": [
+    "Released Tezeta"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -58,7 +65,12 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Awesome Tapes reissues Shemonmuanaye",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -74,7 +86,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Tche Belew, from 1977, is reissued",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -111,7 +128,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Lala Belu, months old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -126,7 +148,14 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Lala Belu made year-end lists at Drift, MOJO and Passion of the Weiss",
+   "ital": [
+    "Lala Belu made year-end lists at Drift"
+   ],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -142,7 +171,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Lala Belu, first studio album in 15 years",
+   "ital": [
+    "Lala Belu"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -158,7 +194,12 @@
    "dup_of": "",
    "copy_date": "Mar 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Yene Mircha comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -173,7 +214,12 @@
    "from": "career_points",
    "dup_of": "RET:01103",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Yene Mircha made year-end lists at Drift",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -181,90 +227,31 @@
    "date": "2013-12-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Monarch",
+   "label": "Now playing clubs",
+   "evidence_venue": "Monarch",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000498"
-  },
-  {
-   "date": "2013-12-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Copenhagen Jazzhouse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000498"
+   "kind": "room_step",
+   "art_id": "ART-000498",
+   "baseline": true
   },
   {
    "date": "2014-05-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "Le Poisson Rouge",
+   "label": "Now playing halls",
+   "evidence_venue": "Le Poisson Rouge",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000498"
   },
   {
    "date": "2015-10-01",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Radio City Music Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Radio City Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000498"
-  },
-  {
-   "date": "2015-11-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Danforth Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000498"
-  },
-  {
-   "date": "2016-10-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Silent Green",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000498"
-  },
-  {
-   "date": "2017-05-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jazz Cafe",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000498"
-  },
-  {
-   "date": "2019-04-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Pioneer Works",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000498"
-  },
-  {
-   "date": "2020-05-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Headrow House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000498"
-  },
-  {
-   "date": "2022-06-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Regent Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000498"
   }
  ]

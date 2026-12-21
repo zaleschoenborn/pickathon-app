@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000669",
  "name": "Ken Pomeroy",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Christmas Lights in April",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -58,7 +63,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Wall of Death lands on the Twisters soundtrack",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -73,7 +83,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -89,7 +104,16 @@
    "dup_of": "",
    "copy_date": "May 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Cruel Joke"
+   ],
+   "line": "Cruel Joke, on Rounder",
+   "ital": [
+    "Cruel Joke"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -120,7 +144,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Weeks before the Americana Honors",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -136,7 +165,12 @@
    "dup_of": "",
    "copy_date": "Sep 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Americana Emerging Act of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -151,7 +185,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -159,36 +198,21 @@
    "date": "2025-10-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Antone's",
+   "label": "Now playing clubs",
+   "evidence_venue": "Antone's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000669"
-  },
-  {
-   "date": "2025-10-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Antone's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000669"
+   "kind": "room_step",
+   "art_id": "ART-000669",
+   "baseline": true
   },
   {
    "date": "2026-02-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "GLC Live at 20 Monroe",
+   "label": "Now playing theaters",
+   "evidence_venue": "GLC Live at 20 Monroe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000669"
-  },
-  {
-   "date": "2026-10-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Jones Assembly",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000669"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001210",
  "name": "The Quebe Sisters",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 3
  },
@@ -32,7 +32,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Three sisters from Burleson"
+   ],
+   "line": "",
+   "ital": [
+    "Three sisters from Burleson"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -48,7 +57,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Playing Connie Smith's Hall of Fame induction",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -64,7 +78,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Singing with Willie Nelson on a Bob Wills tribute",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -79,7 +98,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Austin City Limits Bob Wills tribute with Asleep at the Wheel 2017",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-09",
@@ -94,7 +118,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Their self-titled fourth album came out September 20"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -110,7 +141,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A farewell tour, then a hiatus",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,126 +154,51 @@
    "date": "2008-02-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Dan's Silverleaf",
+   "label": "Now playing clubs",
+   "evidence_venue": "Dan's Silverleaf",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001210"
-  },
-  {
-   "date": "2008-02-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dan's Silverleaf",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001210"
+   "kind": "room_step",
+   "art_id": "ART-001210",
+   "baseline": true
   },
   {
    "date": "2009-07-03",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Arlington",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Arlington",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001210"
-  },
-  {
-   "date": "2009-07-03",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Arlington",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001210"
-  },
-  {
-   "date": "2010-08-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Luminaire",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001210"
   },
   {
    "date": "2010-08-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Oregon Zoo Amphitheatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Oregon Zoo Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001210"
-  },
-  {
-   "date": "2012-09-29",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Arlington",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001210"
-  },
-  {
-   "date": "2013-11-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Live Oak Music Hall & Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001210"
-  },
-  {
-   "date": "2015-09-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grand Ole Opry House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001210"
   },
   {
    "date": "2016-02-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Sheldon Concert Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Sheldon Concert Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001210"
   },
   {
    "date": "2017-07-04",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Riverbend Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Riverbend Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001210"
-  },
-  {
-   "date": "2018-08-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rockefellers",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001210"
-  },
-  {
-   "date": "2020-09-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Open Chord Stage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001210"
-  },
-  {
-   "date": "2023-10-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Greenville Municipal Auditorium",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001210"
   }
  ]

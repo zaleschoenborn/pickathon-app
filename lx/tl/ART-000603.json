@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000603",
  "name": "JJUUJJUU",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019,
   2024
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
@@ -44,7 +44,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Phil Pirrone borrows an SG and a delay pedal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -60,7 +65,16 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "FRST"
+   ],
+   "line": "FRST, the first EP, comes out",
+   "ital": [
+    "FRST"
+   ],
+   "show": true
   },
   {
    "date": "2018-04",
@@ -76,7 +90,16 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Zionic Mud"
+   ],
+   "line": "Zionic Mud, their debut album",
+   "ital": [
+    "Zionic Mud"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -107,7 +130,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Past one in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -144,7 +172,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back for three sets",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -160,7 +193,12 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Coachella and Primavera Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-08",
@@ -175,7 +213,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Live on KEXP in August 2024, covered by JamBase Oct 2024.",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -183,81 +226,41 @@
    "date": "2013-04-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Lowbrow Palace",
+   "label": "Now playing clubs",
+   "evidence_venue": "Lowbrow Palace",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000603"
-  },
-  {
-   "date": "2013-12-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "La Rotonde",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000603"
+   "kind": "room_step",
+   "art_id": "ART-000603",
+   "baseline": true
   },
   {
    "date": "2016-06-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Beacham",
+   "label": "Now playing halls",
+   "evidence_venue": "The Beacham",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000603"
-  },
-  {
-   "date": "2016-08-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Irving Plaza",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000603"
   },
   {
    "date": "2018-06-09",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Michigan Lottery Amphitheatre at Freedom Hill",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Michigan Lottery Amphitheatre at Freedom Hill",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000603"
-  },
-  {
-   "date": "2018-06-25",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000603"
   },
   {
    "date": "2019-06-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000603"
-  },
-  {
-   "date": "2019-11-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Baracuda",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000603"
-  },
-  {
-   "date": "2022-11-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Foro Indie Rocks!",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000603"
   }
  ]

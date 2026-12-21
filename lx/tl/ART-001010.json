@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001010",
  "name": "Robert Ellis",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Great Rearranger comes out"
+   ],
+   "line": "The Great Rearranger comes out, self-released",
+   "ital": [
+    "The Great Rearranger comes out"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -51,7 +60,16 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Photographs"
+   ],
+   "line": "Photographs, on New West",
+   "ital": [
+    "Photographs"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -66,7 +84,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Photographs made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -97,7 +120,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "An Americana emerging act",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -112,7 +140,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -127,7 +160,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -142,7 +180,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -157,7 +200,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-02",
@@ -173,7 +221,12 @@
    "dup_of": "",
    "copy_date": "Feb 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Lights from the Chemical Plant",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -188,7 +241,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -203,7 +261,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Robert Ellis made year-end lists at American Songwriter and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -219,7 +282,14 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Texas Piano Man, his next record, comes out",
+   "ital": [
+    "Texas Piano Man"
+   ],
+   "show": true
   },
   {
    "date": "2023-05",
@@ -234,7 +304,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Yesterday’s News",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -242,108 +317,31 @@
    "date": "2011-07-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Cactus Café, University of Texas",
+   "label": "Now playing clubs",
+   "evidence_venue": "Cactus Café, University of Texas",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001010"
+   "kind": "room_step",
+   "art_id": "ART-001010",
+   "baseline": true
   },
   {
    "date": "2011-07-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fitzgerald's",
+   "label": "Now playing halls",
+   "evidence_venue": "Fitzgerald's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001010"
-  },
-  {
-   "date": "2011-07-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fitzgerald's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001010"
   },
   {
    "date": "2012-04-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001010"
-  },
-  {
-   "date": "2012-04-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001010"
-  },
-  {
-   "date": "2014-12-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001010"
-  },
-  {
-   "date": "2015-05-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hi-Dive",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001010"
-  },
-  {
-   "date": "2016-06-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "F.M. Kirby Center For Perf. Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001010"
-  },
-  {
-   "date": "2018-10-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Columbus Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001010"
-  },
-  {
-   "date": "2020-01-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Kessler Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001010"
-  },
-  {
-   "date": "2023-10-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trix",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001010"
-  },
-  {
-   "date": "2024-10-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001010"
   }
  ]

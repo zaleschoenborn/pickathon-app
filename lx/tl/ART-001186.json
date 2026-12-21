@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001186",
  "name": "The Gourds",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 18,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1996",
@@ -48,7 +53,12 @@
    "dup_of": "",
    "copy_date": "1996",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Dem's Good Beeble",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1998-05",
@@ -63,7 +73,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Stadium Blitzer on Munich Records"
+   ],
+   "line": "Released Stadium Blitzer on Munich Records, Watermelon",
+   "ital": [
+    "Released Stadium Blitzer"
+   ],
+   "show": false
   },
   {
    "date": "1999-01",
@@ -78,7 +97,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Ghosts of Hallelujah on Glitterhouse"
+   ],
+   "line": "Released Ghosts of Hallelujah on Glitterhouse, Munich Records, Sugar Hill",
+   "ital": [
+    "Released Ghosts of Hallelujah"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -93,7 +121,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -108,7 +141,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -123,7 +161,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -138,7 +181,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-01",
@@ -154,7 +202,16 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Haymaker!"
+   ],
+   "line": "Haymaker!, on Yep Roc",
+   "ital": [
+    "Haymaker!"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -169,7 +226,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -185,7 +247,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A hiatus while Russell leads Shinyribs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -200,7 +267,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sold-out reunion shows at Sam's Town Point, Austin, Apr 12-13 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -216,7 +288,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Two reunion shows at Austin's Paramount",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -224,162 +301,41 @@
    "date": "1996-09-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hole In The Wall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hole In The Wall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "1996-09-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hole In The Wall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
+   "kind": "room_step",
+   "art_id": "ART-001186",
+   "baseline": true
   },
   {
    "date": "1997-06-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001186"
   },
   {
    "date": "1997-08-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "Bruges",
+   "label": "Now playing halls",
+   "evidence_venue": "Bruges",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "1997-12-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2002-03-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Doornroosje",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2003-08-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2004-10-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "La Zona Rosa",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001186"
   },
   {
    "date": "2005-04-09",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Nutty Brown Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Nutty Brown Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2005-10-15",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Nutty Brown Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2006-05-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2008-05-31",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Nutty Brown Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2009-05-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ting Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2010-08-14",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Nutty Brown Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2012-07-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cain's Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2013-01-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gruene Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2014-10-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Off Broadway",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001186"
-  },
-  {
-   "date": "2026-05-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paramount Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001186"
   }
  ]

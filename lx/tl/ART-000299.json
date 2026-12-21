@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000299",
  "name": "Deeper",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
@@ -43,7 +43,14 @@
    "dup_of": "",
    "copy_date": "May 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A self-titled debut on Fire Talk",
+   "ital": [
+    "A self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2018-05",
@@ -58,7 +65,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Deeper on Fire Talk",
+   "ital": [
+    "Released Deeper"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -74,7 +88,16 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Auto-Pain"
+   ],
+   "line": "Auto-Pain, Paste's 8.6",
+   "ital": [
+    "Auto-Pain"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -89,7 +112,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Auto-Pain made year-end lists at Noisey",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -126,7 +154,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Weeks after Pitchfork Music Festival",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-07",
@@ -141,7 +174,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The band played Pitchfork Music Festival in Chicago in July 2022.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -157,7 +195,14 @@
    "dup_of": "",
    "copy_date": "Sep 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Careful!, their Sub Pop debut",
+   "ital": [
+    "Careful!"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -172,7 +217,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Careful! made year-end lists at Consequence",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -188,7 +238,12 @@
    "dup_of": "",
    "copy_date": "Mar 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Play a World Cafe mini-concert for NPR",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -204,7 +259,12 @@
    "dup_of": "",
    "copy_date": "Apr 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A live album from opening for Depeche Mode",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -212,72 +272,31 @@
    "date": "2016-06-28",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Union Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Union Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000299"
-  },
-  {
-   "date": "2016-06-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Union Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000299"
+   "kind": "room_step",
+   "art_id": "ART-000299",
+   "baseline": true
   },
   {
    "date": "2019-03-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000299"
   },
   {
    "date": "2020-02-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ancienne Belgique",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ancienne Belgique",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000299"
-  },
-  {
-   "date": "2020-02-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Electric Brixton",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000299"
-  },
-  {
-   "date": "2021-11-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hafenklang",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000299"
-  },
-  {
-   "date": "2023-11-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000299"
-  },
-  {
-   "date": "2024-02-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "World Cafe Live",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000299"
   }
  ]

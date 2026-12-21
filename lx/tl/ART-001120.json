@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001120",
  "name": "Sudan Archives",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 16,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Two EPs"
+   ],
+   "line": "",
+   "ital": [
+    "Two EPs"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -49,7 +58,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Sudan Archives made year-end lists at FACT",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -64,7 +78,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Brittney Parks"
+   ],
+   "line": "",
+   "ital": [
+    "Brittney Parks"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -79,7 +102,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Sink made year-end lists at Passion of the Weiss",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -116,7 +144,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Months before her first album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -131,7 +164,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -146,7 +184,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-11",
@@ -162,7 +205,14 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Athena, Stereogum's Album of the Week",
+   "ital": [
+    "Athena"
+   ],
+   "show": true
   },
   {
    "date": "2019-11",
@@ -177,7 +227,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -192,7 +247,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -208,7 +268,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Natural Brown Prom Queen",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-09",
@@ -223,7 +288,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -238,7 +308,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-01",
@@ -253,7 +328,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -268,7 +348,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "THE BPM made year-end lists at Beats Per Minute, Billboard and Clash",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -283,7 +368,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Jan-Feb 2026 North American headline tour incl",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -291,90 +381,31 @@
    "date": "2017-07-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Zebulon",
+   "label": "Now playing clubs",
+   "evidence_venue": "Zebulon",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001120"
-  },
-  {
-   "date": "2017-11-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Cloud Nine, TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001120"
+   "kind": "room_step",
+   "art_id": "ART-001120",
+   "baseline": true
   },
   {
    "date": "2018-06-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "Pustervik",
+   "label": "Now playing halls",
+   "evidence_venue": "Pustervik",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001120"
-  },
-  {
-   "date": "2018-06-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pustervik",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001120"
   },
   {
    "date": "2018-08-28",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Newport Music Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Newport Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001120"
-  },
-  {
-   "date": "2019-11-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rough Trade East",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001120"
-  },
-  {
-   "date": "2022-11-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "KOKO",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001120"
-  },
-  {
-   "date": "2023-08-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Bellwether",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001120"
-  },
-  {
-   "date": "2024-07-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rickshaw Stop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001120"
-  },
-  {
-   "date": "2025-09-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Waller Creek Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001120"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000316",
  "name": "Dinosaur Jr.",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 23,
   "repeats": 2,
-  "rooms": 21,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Amherst"
+   ],
+   "line": "",
+   "ital": [
+    "Amherst"
+   ],
+   "show": false
   },
   {
    "date": "1985-07",
@@ -57,7 +66,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Dinosaur on Homestead Records",
+   "ital": [
+    "Released Dinosaur"
+   ],
+   "show": false
   },
   {
    "date": "1987-12",
@@ -72,7 +88,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released You're Living All Over Me on SST",
+   "ital": [
+    "Released You're Living All Over Me"
+   ],
+   "show": false
   },
   {
    "date": "1991-02",
@@ -87,7 +110,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Green Mind on Cherry Red",
+   "ital": [
+    "Released Green Mind"
+   ],
+   "show": false
   },
   {
    "date": "1993-02",
@@ -102,7 +132,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Where You Been on Sire"
+   ],
+   "line": "Released Where You Been on Sire, Blanco y Negro",
+   "ital": [
+    "Released Where You Been"
+   ],
+   "show": false
   },
   {
    "date": "1994-08",
@@ -117,7 +156,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Without a Sound on Sire"
+   ],
+   "line": "Released Without a Sound on Sire, Blanco y Negro",
+   "ital": [
+    "Released Without a Sound"
+   ],
+   "show": false
   },
   {
    "date": "1997-03",
@@ -132,7 +180,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Hand It Over on Blanco y Negro"
+   ],
+   "line": "Released Hand It Over on Blanco y Negro, Reprise",
+   "ital": [
+    "Released Hand It Over"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -148,7 +205,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The original trio reunites in Amherst",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005-04",
@@ -163,7 +225,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -178,7 +245,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -193,7 +265,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Beyond made year-end lists at No Ripcord, Paste and Pitchfork",
+   "ital": [
+    "Beyond made year-end lists at No Ripcord"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -208,7 +287,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Farm made year-end lists at Beats Per Minute, No Ripcord and Pitchfork",
+   "ital": [
+    "Farm made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2009-06",
@@ -223,7 +309,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -238,7 +329,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "I Bet on Sky made year-end lists at SPIN",
+   "ital": [
+    "I Bet"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -254,7 +352,12 @@
    "dup_of": "RET:01032",
    "copy_date": "Aug 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Give a Glimpse of What Yer Not",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-08",
@@ -269,7 +372,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-12",
@@ -284,7 +392,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -321,7 +434,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The reunited trio on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -336,7 +454,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -352,7 +475,12 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Sweep It Into Space comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -367,7 +495,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -382,7 +515,12 @@
    "from": "career_points",
    "dup_of": "RET:02308",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "There Near made year-end lists at MOJO and Uncut",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-08",
@@ -398,7 +536,12 @@
    "dup_of": "",
    "copy_date": "Aug 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "There Near comes out on Jagjaguwar",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -406,189 +549,51 @@
    "date": "1987-07-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Metro",
+   "label": "Now playing halls",
+   "evidence_venue": "Metro",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000316"
+   "kind": "room_step",
+   "art_id": "ART-000316",
+   "baseline": true
   },
   {
    "date": "1987-09-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Blind Pig",
+   "label": "Now playing clubs",
+   "evidence_venue": "Blind Pig",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1987-10-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Effenaar Grote Zaal",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000316"
   },
   {
    "date": "1988-10-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1988-10-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1989-05-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "John Anson Ford Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000316"
   },
   {
    "date": "1991-06-14",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Hollywood Palladium",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Hollywood Palladium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1991-10-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Forum Kentish Town",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1996-06-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boulder Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1997-10-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palace Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2004-11-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Amos' Southend",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2005-08-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Las Vegas, Mandalay Bay Resort and Casino",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2013-07-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Theaterfabrik",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2015-07-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The National",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2018-09-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Grog Shop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2019-11-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fonda Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2020-05-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Indoor, Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2021-09-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Athenaeum Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2023-09-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2024-12-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Bellwether",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000316"
   },
   {
    "date": "2025-07-25",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Andrew J. Brady Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Andrew J. Brady Music Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000316"
   }
  ]

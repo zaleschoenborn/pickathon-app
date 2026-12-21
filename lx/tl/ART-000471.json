@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000471",
  "name": "Geese",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 16,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released A Beautiful Memory",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -58,7 +63,14 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Projector comes out on Partisan as teenagers",
+   "ital": [
+    "Projector comes"
+   ],
+   "show": true
   },
   {
    "date": "2022-01",
@@ -73,7 +85,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -89,7 +106,12 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "3D Country, a Libera nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -104,7 +126,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "4D Country made year-end lists at The Needle Drop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -141,7 +168,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "One in the morning, Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -156,7 +188,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -172,7 +209,16 @@
    "dup_of": "",
    "copy_date": "Sep 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "Getting Killed, No. 1 on year-end lists",
+   "ital": [
+    "Getting Killed"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -187,7 +233,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -202,7 +253,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -217,7 +273,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -233,7 +294,12 @@
    "dup_of": "",
    "copy_date": "Jan 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Their Saturday Night Live debut that January",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -248,7 +314,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "WON the Brit Award for International Group of the Year.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -263,7 +334,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -278,7 +354,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2027",
@@ -293,7 +374,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best New Artist, Best Rock Performance and more, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -301,72 +387,41 @@
    "date": "2011-08-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Assembly Rooms",
+   "label": "Now playing halls",
+   "evidence_venue": "Assembly Rooms",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000471"
+   "kind": "room_step",
+   "art_id": "ART-000471",
+   "baseline": true
   },
   {
    "date": "2011-08-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Stereo",
+   "label": "Now playing clubs",
+   "evidence_venue": "Stereo",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000471"
-  },
-  {
-   "date": "2011-11-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Victoria",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000471"
-  },
-  {
-   "date": "2023-05-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Belly Up Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000471"
   },
   {
    "date": "2025-11-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Waller Creek Amphitheater",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Waller Creek Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000471"
-  },
-  {
-   "date": "2025-11-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Brooklyn Paramount",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000471"
   },
   {
    "date": "2026-10-02",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Forest Hills Stadium",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Forest Hills Stadium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000471"
-  },
-  {
-   "date": "2026-10-02",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Forest Hills Stadium",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000471"
   }
  ]

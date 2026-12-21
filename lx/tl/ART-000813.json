@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000813",
  "name": "Mereba",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 11,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Atlanta-based singer"
+   ],
+   "line": "",
+   "ital": [
+    "Atlanta-based singer"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -49,7 +58,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Self-released EP Room for Living, February 14, 2013.",
+   "ital": [
+    "Self-released EP Room for Living"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -65,7 +81,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Signs to Interscope",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -102,7 +123,14 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Her debut, months old",
+   "ital": [
+    "Her debut"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -117,7 +145,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First album"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -132,7 +167,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Jungle Is The Only Way Out made year-end lists at DJBooth",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -147,7 +187,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -163,7 +208,12 @@
    "dup_of": "",
    "copy_date": "Sep 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "She appears on Spillage Village's Spilligion",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -179,7 +229,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Breeze Grew a Fire",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -194,7 +249,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Breeze Grew A Fire on Secretly Canadian",
+   "ital": [
+    "Released The Breeze Grew A Fire"
+   ],
+   "show": false
   },
   {
    "date": "2025-08",
@@ -209,7 +271,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released God Does Like Ugly on Dreamville"
+   ],
+   "line": "Released God Does Like Ugly on Dreamville, Interscope",
+   "ital": [
+    "Released God Does Like Ugly"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -217,54 +288,31 @@
    "date": "2022-06-09",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Melkweg",
+   "label": "Now playing theaters",
+   "evidence_venue": "Melkweg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000813"
+   "kind": "room_step",
+   "art_id": "ART-000813",
+   "baseline": true
   },
   {
    "date": "2022-06-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Kulturkirche",
+   "label": "Now playing clubs",
+   "evidence_venue": "Kulturkirche",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000813"
-  },
-  {
-   "date": "2022-07-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lincoln Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000813"
   },
   {
    "date": "2023-07-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Crocodile",
+   "label": "Now playing halls",
+   "evidence_venue": "The Crocodile",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000813"
-  },
-  {
-   "date": "2023-07-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000813"
-  },
-  {
-   "date": "2026-07-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blue Note Jazz Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000813"
   }
  ]

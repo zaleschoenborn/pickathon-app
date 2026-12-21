@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000936",
  "name": "Phil Cook",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,13 +15,13 @@
  "counts": {
   "beats": 9,
   "repeats": 1,
-  "rooms": 12,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Phil Cook was born in Wisconsin and lives in North Carolina. He co-founded Megafaun with his brother Brad and drummer Joe Westerlund, after playing in DeYarmond Edison with Justin Vernon and in Gayngs.",
-  "p2": "Pickathon met him first in 2010 with Megafaun, then in 2015 with Hiss Golden Messenger, and in 2017 twice, with Hiss again and in William Tyler's band. In 2018 he came with a new band and People Are My Drug, produced by Brad, which had come out June 1 on Psychic Hotline and Thirty Tigers.",
+  "closed": "Phil Cook and his brother Brad started Megafaun with drummer Joe Westerlund, after Phil had played in DeYarmond Edison with Justin Vernon and in Gayngs. He was born in Wisconsin and lives in North Carolina.",
+  "p2": "He first came to the farm in 2010 with Megafaun, then in 2015 with Hiss Golden Messenger, and in 2017 twice, with Hiss again and in William Tyler's band. In 2018 he came with a new band and People Are My Drug, produced by Brad, which had come out June 1 on Psychic Hotline and Thirty Tigers.",
   "p3": "In 2021 he made All These Years, his first solo piano album, on a 100 year old Steinway at NorthStar Church of the Arts in Durham. It came out November 19, 2021.",
   "caption_2026": "A farm regular",
   "subject": "Phil Cook",
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "RET:00364",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Southland Mission made year-end lists at Uncut",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-09",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "Sep 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Southland Mission"
+   ],
+   "line": "Southland Mission, his solo debut",
+   "ital": [
+    "Southland Mission"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -89,7 +103,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "People Are My Drug just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -104,7 +123,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -119,7 +143,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-06",
@@ -135,7 +164,12 @@
    "dup_of": "",
    "copy_date": "Jun 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "People Are My Drug, produced by Brad Cook",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-11",
@@ -151,7 +185,12 @@
    "dup_of": "",
    "copy_date": "Nov 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "All These Years, solo piano",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -166,7 +205,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-03",
@@ -182,7 +226,16 @@
    "dup_of": "",
    "copy_date": "Mar 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Appalachia Borealis comes"
+   ],
+   "line": "Appalachia Borealis comes out on Psychic Hotline",
+   "ital": [
+    "Appalachia Borealis comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -190,108 +243,31 @@
    "date": "2011-06-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Kings Barcade",
+   "label": "Now playing clubs",
+   "evidence_venue": "Kings Barcade",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000936"
-  },
-  {
-   "date": "2011-06-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kings Barcade",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000936"
+   "kind": "room_step",
+   "art_id": "ART-000936",
+   "baseline": true
   },
   {
    "date": "2012-11-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Englert Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Englert Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000936"
-  },
-  {
-   "date": "2012-11-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Englert Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000936"
   },
   {
    "date": "2013-09-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Glasshouse International Centre for Music",
+   "label": "Now playing theaters",
+   "evidence_venue": "Glasshouse International Centre for Music",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000936"
-  },
-  {
-   "date": "2014-01-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kings",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000936"
-  },
-  {
-   "date": "2016-12-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "De Roma",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000936"
-  },
-  {
-   "date": "2018-10-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000936"
-  },
-  {
-   "date": "2023-11-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Pico Union Project",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000936"
-  },
-  {
-   "date": "2024-04-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Boettcher Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000936"
-  },
-  {
-   "date": "2025-04-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000936"
-  },
-  {
-   "date": "2026-04-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Shrine Social Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000936"
   }
  ]

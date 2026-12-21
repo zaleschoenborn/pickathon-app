@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000374",
  "name": "Dougie Poole",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -33,7 +33,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Wideass Highway",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -48,7 +53,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at Noisey",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-06",
@@ -63,7 +73,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Freelancer's Blues on Wharf Cat",
+   "ital": [
+    "Released The Freelancer's Blues"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -79,7 +96,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Rainbow Wheel of Death comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -94,7 +116,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-07",
@@ -110,7 +137,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "At Tubby's, a live record, comes out",
+   "ital": [
+    "At Tubby's"
+   ],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -126,7 +160,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Woodsist Festival",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -134,72 +173,41 @@
    "date": "2016-03-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "Black Cat",
+   "label": "Now playing halls",
+   "evidence_venue": "Black Cat",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000374"
+   "kind": "room_step",
+   "art_id": "ART-000374",
+   "baseline": true
   },
   {
    "date": "2016-10-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Johnny Brenda's",
+   "label": "Now playing clubs",
+   "evidence_venue": "Johnny Brenda's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000374"
-  },
-  {
-   "date": "2016-10-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Upstairs, The Middle East Restaurant and Nightclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000374"
-  },
-  {
-   "date": "2023-04-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paper Tiger",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000374"
-  },
-  {
-   "date": "2024-09-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Pappy And Harriet's Pioneertown Palace",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000374"
   },
   {
    "date": "2024-09-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Warehouse XI",
+   "label": "Now playing clubs",
+   "evidence_venue": "Warehouse XI",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000374"
-  },
-  {
-   "date": "2024-09-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Warehouse XI",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000374"
   },
   {
    "date": "2026-02-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000374"
   }
  ]

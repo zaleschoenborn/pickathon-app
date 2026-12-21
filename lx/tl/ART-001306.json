@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001306",
  "name": "VHÖL",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 2
  },
@@ -32,7 +32,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released VHÖL on Profound Lore",
+   "ital": [
+    "Released VHÖL"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -48,7 +55,14 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Deeper Than Sky, on Profound Lore",
+   "ital": [
+    "Deeper Than Sky"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -63,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "played the Treeline Stage and the Galaxy Barn.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -78,7 +97,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Metal band of Mike Scheidt (YOB)"
+   ],
+   "line": "",
+   "ital": [
+    "Metal band of Mike Scheidt (YOB)"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -94,7 +122,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Scheidt's YOB plays the farm",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -102,19 +135,12 @@
    "date": "2012-12-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Elbo Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "Elbo Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001306"
-  },
-  {
-   "date": "2012-12-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Elbo Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001306"
+   "kind": "room_step",
+   "art_id": "ART-001306",
+   "baseline": true
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000443",
  "name": "Foamboy",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -56,7 +56,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Galaxy Barn, Lucky Barn, the Pumphouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -72,7 +77,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Willamette Week names them a best new band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -88,7 +98,16 @@
    "dup_of": "",
    "copy_date": "Mar 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Eating Me Alive"
+   ],
+   "line": "Eating Me Alive, on their own",
+   "ital": [
+    "Eating Me Alive"
+   ],
+   "show": true
   },
   {
    "date": "2026-07",
@@ -104,7 +123,12 @@
    "dup_of": "",
    "copy_date": "Jul 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "STUPID HOT comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -112,27 +136,21 @@
    "date": "2022-07-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Doug Fir Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Doug Fir Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000443"
-  },
-  {
-   "date": "2022-07-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Doug Fir Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000443"
+   "kind": "room_step",
+   "art_id": "ART-000443",
+   "baseline": true
   },
   {
    "date": "2023-07-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "Revolution Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Revolution Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000443"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000928",
  "name": "Paul Cauthen",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born 1985 or 1986 in Tyler"
+   ],
+   "line": "",
+   "ital": [
+    "Born 1985 or 1986 in Tyler"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -58,7 +67,16 @@
    "dup_of": "",
    "copy_date": "Oct 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "My Gospel"
+   ],
+   "line": "My Gospel, Rolling Stone's top 40",
+   "ital": [
+    "My Gospel"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -73,7 +91,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "My Gospel made year-end lists at Noisey, Rolling Stone and Stereogum",
+   "ital": [
+    "My Gospel made year-end lists at Noisey"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -88,7 +113,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -125,7 +155,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Six weeks after the Opry",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-06",
@@ -141,7 +176,12 @@
    "dup_of": "",
    "copy_date": "Jun 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Opry debut the day Have Mercy comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -156,7 +196,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Room 41 made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-09",
@@ -172,7 +217,12 @@
    "dup_of": "",
    "copy_date": "Sep 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Room 41, on Lightning Rod",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -188,7 +238,14 @@
    "dup_of": "",
    "copy_date": "Apr 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Country Coming Down, on Thirty Tigers",
+   "ital": [
+    "Country Coming Down"
+   ],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -203,7 +260,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Book of Paul",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -211,72 +273,41 @@
    "date": "2014-07-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Cheatham Street Warehouse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Cheatham Street Warehouse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000928"
-  },
-  {
-   "date": "2014-12-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Cheatham Street Warehouse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000928"
+   "kind": "room_step",
+   "art_id": "ART-000928",
+   "baseline": true
   },
   {
    "date": "2014-12-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000928"
-  },
-  {
-   "date": "2015-02-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Minglewood Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000928"
   },
   {
    "date": "2015-02-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "George's Majestic Lounge",
+   "label": "Now playing halls",
+   "evidence_venue": "George's Majestic Lounge",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000928"
   },
   {
    "date": "2016-07-23",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Glen Helen Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Glen Helen Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000928"
-  },
-  {
-   "date": "2020-02-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000928"
-  },
-  {
-   "date": "2021-09-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Buckhead Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000928"
   }
  ]

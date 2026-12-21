@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000696",
  "name": "La Luz",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 1,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -57,7 +62,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Weirdo Shrine (Aug 7"
+   ],
+   "line": "",
+   "ital": [
+    "Weirdo Shrine (Aug 7"
+   ],
+   "show": false
   },
   {
    "date": "2014-03",
@@ -72,7 +86,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -88,7 +107,14 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Weirdo Shrine, produced by Ty Segall",
+   "ital": [
+    "Weirdo Shrine"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -125,7 +151,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Weirdo Shrine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -141,7 +172,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Floating Features comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -156,7 +192,14 @@
    "from": "career_points",
    "dup_of": "RET:01433",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Floating Features made year-end lists at Flavorwire"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -171,7 +214,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -186,7 +234,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -202,7 +255,14 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "News of the Universe, on Sub Pop",
+   "ital": [
+    "News of the Universe"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -210,90 +270,31 @@
    "date": "2013-03-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hemlock Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hemlock Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000696"
+   "kind": "room_step",
+   "art_id": "ART-000696",
+   "baseline": true
   },
   {
    "date": "2013-10-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Crocodile",
+   "label": "Now playing halls",
+   "evidence_venue": "The Crocodile",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000696"
-  },
-  {
-   "date": "2013-10-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000696"
   },
   {
    "date": "2014-10-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cirque Royal / Koninklijk Circus",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cirque Royal / Koninklijk Circus",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000696"
-  },
-  {
-   "date": "2015-04-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Capitol Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000696"
-  },
-  {
-   "date": "2016-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "El Rey Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000696"
-  },
-  {
-   "date": "2019-03-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sleeping Village",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000696"
-  },
-  {
-   "date": "2021-11-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neptune Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000696"
-  },
-  {
-   "date": "2023-06-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Club Dada",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000696"
-  },
-  {
-   "date": "2024-11-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wonder Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000696"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000041",
  "name": "Anaïs Mitchell",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Hymns for the Exiled on Righteous Babe",
+   "ital": [
+    "Released Hymns for the Exiled"
+   ],
+   "show": false
   },
   {
    "date": "2007-02",
@@ -57,7 +64,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Brightness on Righteous Babe",
+   "ital": [
+    "Released The Brightness"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -94,7 +108,14 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Hadestown, newly released",
+   "ital": [
+    "Hadestown"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -110,7 +131,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Hadestown, a folk opera on record",
+   "ital": [
+    "Hadestown"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -125,7 +153,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Grammy Award, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -140,7 +173,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -155,7 +193,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Recording Package, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -170,7 +213,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -185,7 +233,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Young Man in America made year-end lists at Uncut and musicOMH",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-02",
@@ -200,7 +253,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Child Ballads on Wilderland Records",
+   "ital": [
+    "Released Child Ballads"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -215,7 +275,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Won BBC Radio 2 Folk Award, BBC Folk Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -230,7 +295,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -246,7 +316,12 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Tony for Best Musical",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -261,7 +336,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -277,7 +357,12 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The cast album wins a Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-08",
@@ -292,7 +377,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -307,7 +397,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Anaïs Mitchell made year-end lists at MOJO and musicOMH",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -322,7 +417,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-07",
@@ -338,7 +438,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A film of the stage show reaches theaters",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -346,135 +451,41 @@
    "date": "2004-08-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Evening Muse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2004-08-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Evening Muse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000041"
+   "kind": "room_step",
+   "art_id": "ART-000041",
+   "baseline": true
   },
   {
    "date": "2005-10-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "La Coopérative de Mai",
+   "label": "Now playing theaters",
+   "evidence_venue": "La Coopérative de Mai",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000041"
   },
   {
    "date": "2007-01-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Calvin Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Calvin Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2007-08-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ballroom, Higher Ground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2009-12-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2010-12-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000041"
   },
   {
    "date": "2012-09-13",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Bank of America Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Bank of America Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2015-06-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight and Salvage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2016-03-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fox Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2017-04-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Chandler Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2018-12-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Carnegie Lecture Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2020-01-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Old Fruitmarket",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2022-11-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "KOKO",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000041"
-  },
-  {
-   "date": "2024-05-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rough Trade East",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000041"
   }
  ]

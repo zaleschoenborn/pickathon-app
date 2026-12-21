@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000249",
  "name": "Colter Wall",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born Jun 27"
+   ],
+   "line": "",
+   "ital": [
+    "Born Jun 27"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -58,7 +67,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Steve Earle's best singer-songwriter in years",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -73,7 +87,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Colter Wall made year-end lists at Rolling Stone and Stereogum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -116,7 +135,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A late set in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -131,7 +155,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -146,7 +175,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Songs of the Plains (Oct 12"
+   ],
+   "line": "",
+   "ital": [
+    "Songs of the Plains (Oct 12"
+   ],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -162,7 +200,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Songs of the Plains, cut at RCA Studio A",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-09",
@@ -178,7 +221,12 @@
    "dup_of": "",
    "copy_date": "Sep 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A 7-inch of cowboy covers",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-08",
@@ -193,7 +241,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -208,7 +261,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Majestic Detroit, Van Buren Phoenix, Ryman Nashville listed (tour later postponed)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-07",
@@ -223,7 +281,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Fourth album Little Songs came out Jul 14, 2023.",
+   "ital": [
+    "Fourth album Little Songs came out Jul 14"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -239,7 +304,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Now headlining amphitheaters, not rooms of hundreds",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -254,7 +324,18 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Memories and Empties debuted No. 136 Billboard 200",
+    "No. 136",
+    "No. 4"
+   ],
+   "line": "",
+   "ital": [
+    "Memories and Empties debuted No. 136 Billboard 200"
+   ],
+   "show": false
   },
   {
    "date": "2025-11",
@@ -269,7 +350,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Memories and Empties on La Honda Records"
+   ],
+   "line": "Released Memories and Empties on La Honda Records, RCA",
+   "ital": [
+    "Released Memories and Empties"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -277,108 +367,51 @@
    "date": "2016-04-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Adelphia Music Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Adelphia Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000249"
-  },
-  {
-   "date": "2016-12-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Exchange",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000249"
+   "kind": "room_step",
+   "art_id": "ART-000249",
+   "baseline": true
   },
   {
    "date": "2017-07-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Palace Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Palace Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000249"
   },
   {
    "date": "2017-09-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neighborhood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Neighborhood Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000249"
-  },
-  {
-   "date": "2017-11-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Rustic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000249"
-  },
-  {
-   "date": "2020-02-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Soul Kitchen",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000249"
-  },
-  {
-   "date": "2021-10-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Sylvee",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000249"
   },
   {
    "date": "2024-09-29",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "KettleHouse Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "KettleHouse Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000249"
-  },
-  {
-   "date": "2024-10-11",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "FirstBank Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000249"
   },
   {
    "date": "2025-01-17",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Moda Center, Rose Quarter",
+   "label": "Now playing arenas",
+   "evidence_venue": "Moda Center, Rose Quarter",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000249"
-  },
-  {
-   "date": "2025-01-17",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Moda Center, Rose Quarter",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000249"
-  },
-  {
-   "date": "2026-01-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "John T. Floore Country Store",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000249"
   }
  ]

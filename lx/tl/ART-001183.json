@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001183",
  "name": "the everybodyfields",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -33,7 +33,16 @@
    "dup_of": "",
    "copy_date": "2004",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Halfway There"
+   ],
+   "line": "Halfway There, their debut",
+   "ital": [
+    "Halfway There"
+   ],
+   "show": true
   },
   {
    "date": "2004",
@@ -48,7 +57,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007-08",
@@ -64,7 +78,16 @@
    "dup_of": "",
    "copy_date": "2007",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Nothing Is Okay"
+   ],
+   "line": "Nothing Is Okay, on Ramseur Records",
+   "ital": [
+    "Nothing Is Okay"
+   ],
+   "show": true
   },
   {
    "date": "2008-02",
@@ -80,7 +103,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "NPR's Song of the Day",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -88,54 +116,21 @@
    "date": "2004-05-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Evening Muse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001183"
-  },
-  {
-   "date": "2004-11-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Evening Muse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001183"
+   "kind": "room_step",
+   "art_id": "ART-001183",
+   "baseline": true
   },
   {
    "date": "2006-03-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001183"
-  },
-  {
-   "date": "2006-10-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001183"
-  },
-  {
-   "date": "2007-11-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001183"
-  },
-  {
-   "date": "2008-11-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Orange Peel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001183"
   }
  ]

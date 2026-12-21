@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000145",
  "name": "Bruce Molsky",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011,
   2012
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1976",
@@ -59,7 +64,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Moves south to learn from Tommy Jarrell",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1989",
@@ -74,7 +84,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Take Me As I Am",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003",
@@ -89,7 +104,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nomination, Best Traditional Folk Album, 45th Grammys for Fiddlers 4 with Darol Anger",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -132,7 +152,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -175,7 +200,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -190,7 +220,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -206,7 +241,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "On Mark Knopfler's Tracker",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-01",
@@ -221,7 +261,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released 1865 on Harmonia Mundi",
+   "ital": [
+    "Released 1865"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -237,7 +284,12 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Closing the Gap, with his Mountain Drifters",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -245,72 +297,31 @@
    "date": "2003-03-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Freight and Salvage",
+   "label": "Now playing clubs",
+   "evidence_venue": "Freight and Salvage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000145"
-  },
-  {
-   "date": "2003-03-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight and Salvage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000145"
+   "kind": "room_step",
+   "art_id": "ART-000145",
+   "baseline": true
   },
   {
    "date": "2006-09-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000145"
   },
   {
    "date": "2007-02-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Glasgow Royal Concert Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Glasgow Royal Concert Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000145"
-  },
-  {
-   "date": "2007-04-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sage Gateshead",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000145"
-  },
-  {
-   "date": "2008-06-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight and Salvage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000145"
-  },
-  {
-   "date": "2018-10-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Eden Court Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000145"
-  },
-  {
-   "date": "2020-10-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Caffe Lena",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000145"
   }
  ]

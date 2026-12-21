@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001084",
  "name": "Sir Richard Bishop",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1998",
@@ -50,7 +55,16 @@
    "dup_of": "",
    "copy_date": "1998",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Salvador Kali"
+   ],
+   "line": "Salvador Kali, on John Fahey's Revenant",
+   "ital": [
+    "Salvador Kali"
+   ],
+   "show": true
   },
   {
    "date": "2005",
@@ -65,7 +79,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -81,7 +100,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sun City Girls come to an end",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -96,7 +120,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Polytheistic Fragments made year-end lists at No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-05",
@@ -111,7 +140,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Freak of Araby on Drag City",
+   "ital": [
+    "Released The Freak of Araby"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -126,7 +162,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Intermezzo made year-end lists at The Quietus",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -142,7 +183,14 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Tangier Sessions, on Drag City",
+   "ital": [
+    "Tangier Sessions"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -173,7 +221,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Solo guitar on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-04",
@@ -189,7 +242,12 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Oneiric Formulary, on Drag City",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -204,7 +262,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Hillbilly Ragas on Drag City",
+   "ital": [
+    "Released Hillbilly Ragas"
+   ],
+   "show": false
   },
   {
    "date": "2026-07",
@@ -219,7 +284,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Hillbilly Erotica on Drag City",
+   "ital": [
+    "Released Hillbilly Erotica"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -227,108 +299,31 @@
    "date": "2005-03-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Forum Melbourne",
+   "label": "Now playing theaters",
+   "evidence_venue": "Forum Melbourne",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001084"
+   "kind": "room_step",
+   "art_id": "ART-001084",
+   "baseline": true
   },
   {
    "date": "2005-03-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Powerhouse Theatre",
+   "label": "Now playing clubs",
+   "evidence_venue": "Powerhouse Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001084"
-  },
-  {
-   "date": "2005-03-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Powerhouse Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001084"
   },
   {
    "date": "2007-03-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fabrik Hamburg",
+   "label": "Now playing halls",
+   "evidence_venue": "Fabrik Hamburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001084"
-  },
-  {
-   "date": "2007-03-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fabrik Hamburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001084"
-  },
-  {
-   "date": "2008-06-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Brattle Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001084"
-  },
-  {
-   "date": "2009-06-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001084"
-  },
-  {
-   "date": "2013-01-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001084"
-  },
-  {
-   "date": "2014-08-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Los Globos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001084"
-  },
-  {
-   "date": "2015-05-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Control Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001084"
-  },
-  {
-   "date": "2025-10-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Folken",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001084"
-  },
-  {
-   "date": "2026-06-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Shrine Social Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001084"
   }
  ]

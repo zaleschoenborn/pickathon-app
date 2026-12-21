@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000767",
  "name": "Lyrics Born",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 11,
   "repeats": 0,
-  "rooms": 20,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 2
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Blazing Arrow on MCA"
+   ],
+   "line": "Released Blazing Arrow on MCA, Universal, Quannum Projects, Geffen",
+   "ital": [
+    "Released Blazing Arrow"
+   ],
+   "show": false
   },
   {
    "date": "2003-10",
@@ -49,7 +58,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Later That Day on Quannum Projects",
+   "ital": [
+    "Released Later That Day"
+   ],
+   "show": false
   },
   {
    "date": "2005-04",
@@ -64,7 +80,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Same !@#$ Different Day on Quannum Projects",
+   "ital": [
+    "Released Same !@#$ Different Day"
+   ],
+   "show": false
   },
   {
    "date": "2008-03",
@@ -79,7 +102,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Everywhere at Once on Anti-",
+   "ital": [
+    "Released Everywhere at Once"
+   ],
+   "show": false
   },
   {
    "date": "2010-10",
@@ -94,7 +124,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released As U Were on Decon",
+   "ital": [
+    "Released As U Were"
+   ],
+   "show": false
   },
   {
    "date": "2015-05",
@@ -109,7 +146,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Real People",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-09",
@@ -124,7 +166,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Quite a Life",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -139,7 +186,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Vision Board made year-end lists at Albumism",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-04",
@@ -154,7 +206,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Mobile Homies Season 1",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-10",
@@ -170,7 +227,16 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Goodbye"
+   ],
+   "line": "Goodbye, Sticky Rice; Snoop Dogg cheers a single",
+   "ital": [
+    "Goodbye"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -207,7 +273,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A full band and horns",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -215,180 +286,51 @@
    "date": "2002-05-31",
    "tier": 1,
    "word": "Halls",
-   "venue": "Slim's",
+   "label": "Now playing halls",
+   "evidence_venue": "Slim's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2002-05-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Slim's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
+   "kind": "room_step",
+   "art_id": "ART-000767",
+   "baseline": true
   },
   {
    "date": "2003-10-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Common Grounds Coffee House",
+   "label": "Now playing clubs",
+   "evidence_venue": "Common Grounds Coffee House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2003-10-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Common Grounds Coffee House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2004-11-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Granada Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000767"
   },
   {
    "date": "2005-04-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Emo's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Emo's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2006-08-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Chicago",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2007-03-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2008-11-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Agora",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2009-08-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2015-10-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Cervantes' Other Side",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2016-03-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sessions Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000767"
   },
   {
    "date": "2016-08-22",
    "tier": 4,
    "word": "Arenas",
-   "venue": "MGM Grand Garden Arena, MGM Grand Hotel & Casino",
+   "label": "Now playing arenas",
+   "evidence_venue": "MGM Grand Garden Arena, MGM Grand Hotel & Casino",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2017-12-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2018-02-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Anaheim",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000767"
   },
   {
    "date": "2018-07-07",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2019-08-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Cabooze",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2020-02-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Night Cat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2022-12-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Box",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000767"
-  },
-  {
-   "date": "2024-10-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Nectar Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000767"
   }
  ]

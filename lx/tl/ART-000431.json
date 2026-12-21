@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000431",
  "name": "Feufollet",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nomination for En Couleurs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-03",
@@ -59,7 +64,16 @@
    "dup_of": "",
    "copy_date": "Mar 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Two Universes"
+   ],
+   "line": "Two Universes, their first in five years",
+   "ital": [
+    "Two Universes"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -75,7 +89,12 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Prends Courage gathers their unreleased recordings",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -112,7 +131,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Cajun dance party at 1 a.m.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -128,7 +152,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "World Cafe's Acadiana showcase",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -136,81 +165,21 @@
    "date": "2007-07-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Ark",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Ark",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000431"
-  },
-  {
-   "date": "2007-08-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Chelsea's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000431"
+   "kind": "room_step",
+   "art_id": "ART-000431",
+   "baseline": true
   },
   {
    "date": "2009-02-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Bomhard Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Bomhard Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000431"
-  },
-  {
-   "date": "2012-05-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Howlin' Wolf",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000431"
-  },
-  {
-   "date": "2014-08-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "One Eyed Jacks",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000431"
-  },
-  {
-   "date": "2015-03-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000431"
-  },
-  {
-   "date": "2016-06-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Continental Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000431"
-  },
-  {
-   "date": "2018-06-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000431"
-  },
-  {
-   "date": "2021-07-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hideaway on Lee",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000431"
   }
  ]

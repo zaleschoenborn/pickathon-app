@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001251",
  "name": "They Hate Change",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -34,7 +34,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Cycles on Deathbomb Arc",
+   "ital": [
+    "Released Cycles"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -50,7 +57,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Dre and Vonne sign to Jagjaguwar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -66,7 +78,14 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Finally, New, on Crack's year list",
+   "ital": [
+    "Finally"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -103,7 +122,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Pulling people in from the trees",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -119,7 +143,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Wish You Were Here... comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-02",
@@ -135,7 +164,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Touring Florida with Wednesday that February",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -143,27 +177,21 @@
    "date": "2022-04-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Baby's All Right",
+   "label": "Now playing clubs",
+   "evidence_venue": "Baby's All Right",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001251"
-  },
-  {
-   "date": "2022-11-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Grog Shop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001251"
+   "kind": "room_step",
+   "art_id": "ART-001251",
+   "baseline": true
   },
   {
    "date": "2022-11-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "Capitólio",
+   "label": "Now playing halls",
+   "evidence_venue": "Capitólio",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001251"
   }
  ]

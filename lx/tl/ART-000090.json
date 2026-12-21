@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000090",
  "name": "Billie Marten",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 1,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A first album, on Chess Club",
+   "ital": [
+    "A first album"
+   ],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -58,7 +65,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Writing of Blues and Yellows on Sony"
+   ],
+   "line": "Released Writing of Blues and Yellows on Sony, Sony UK",
+   "ital": [
+    "Released Writing of Blues and Yellows"
+   ],
+   "show": false
   },
   {
    "date": "2019-04",
@@ -73,7 +89,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Feeding Seahorses By Hand on Sony"
+   ],
+   "line": "Released Feeding Seahorses By Hand on Sony, Chess Club",
+   "ital": [
+    "Released Feeding Seahorses By Hand"
+   ],
+   "show": false
   },
   {
    "date": "2021",
@@ -88,7 +113,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Flora Fauna made year-end lists at God Is In The TV and The Independent",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -104,7 +134,14 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Drop Cherries, a love record, on Fiction",
+   "ital": [
+    "Drop Cherries"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -147,7 +184,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Curation brunch, Cherry Hill, the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -162,7 +204,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-10",
@@ -178,7 +225,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for Ben Howard at the Eventim Apollo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -194,7 +246,16 @@
    "dup_of": "",
    "copy_date": "Jul 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "Dog Eared, No. 1 on the UK folk chart",
+   "ital": [
+    "Dog Eared"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -209,7 +270,12 @@
    "from": "career_points",
    "dup_of": "RET:P15a-0006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Dog Eared made year-end lists at Business Insider and The Independent",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -217,81 +283,31 @@
    "date": "2015-10-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Waterfront",
+   "label": "Now playing halls",
+   "evidence_venue": "The Waterfront",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000090"
-  },
-  {
-   "date": "2015-10-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Waterfront",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000090"
+   "kind": "room_step",
+   "art_id": "ART-000090",
+   "baseline": true
   },
   {
    "date": "2016-02-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Institute of Contemporary Arts (ICA)",
+   "label": "Now playing clubs",
+   "evidence_venue": "Institute of Contemporary Arts (ICA)",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000090"
-  },
-  {
-   "date": "2016-02-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Institute of Contemporary Arts (ICA)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000090"
-  },
-  {
-   "date": "2018-03-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Grand Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000090"
   },
   {
    "date": "2019-05-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paramount Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paramount Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000090"
-  },
-  {
-   "date": "2022-12-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Troubadour",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000090"
-  },
-  {
-   "date": "2023-05-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Ritz Manchester",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000090"
-  },
-  {
-   "date": "2026-04-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Texas Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000090"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001359",
  "name": "Yemen Blues",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Kahalani and Avital found the band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -51,7 +56,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Insaniya comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -66,7 +76,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Yemen Blues (2011) and Insaniya; DownBeat review of Insaniya December 2016.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -103,7 +118,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Insaniya year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -119,7 +139,12 @@
    "dup_of": "",
    "copy_date": "Sep 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "In studio at WNYC Soundcheck",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -135,7 +160,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Club dates in Berlin and New York",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -143,81 +173,31 @@
    "date": "2011-02-27",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
+   "label": "Now playing clubs",
+   "evidence_venue": "Old Town School Of Folk Music",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001359"
+   "kind": "room_step",
+   "art_id": "ART-001359",
+   "baseline": true
   },
   {
    "date": "2011-03-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "Le Poisson Rouge",
+   "label": "Now playing halls",
+   "evidence_venue": "Le Poisson Rouge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001359"
-  },
-  {
-   "date": "2011-03-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001359"
   },
   {
    "date": "2012-11-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Royce Hall Auditorium",
+   "label": "Now playing theaters",
+   "evidence_venue": "Royce Hall Auditorium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001359"
-  },
-  {
-   "date": "2014-02-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Venue Nightclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001359"
-  },
-  {
-   "date": "2018-01-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Luckman Fine Arts Complex",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001359"
-  },
-  {
-   "date": "2020-03-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Joe's Pub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001359"
-  },
-  {
-   "date": "2024-09-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001359"
-  },
-  {
-   "date": "2026-11-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Zebulon",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001359"
   }
  ]

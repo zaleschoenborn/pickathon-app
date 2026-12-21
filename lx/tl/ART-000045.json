@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000045",
  "name": "Andrew Marlin",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -43,7 +43,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Buried in a Cape, an instrumental record",
+   "ital": [
+    "Buried in a Cape"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -74,7 +81,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Solo, the Watchhouse weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-11",
@@ -90,7 +102,12 @@
    "dup_of": "",
    "copy_date": "Nov 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "A Grammy nomination for Mighty Poplar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -106,7 +123,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Watchhouse releases Rituals, their eighth album",
+   "ital": [
+    "Watchhouse releases Rituals"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -114,54 +138,21 @@
    "date": "2018-12-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Evening Muse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000045"
-  },
-  {
-   "date": "2018-12-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Evening Muse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000045"
+   "kind": "room_step",
+   "art_id": "ART-000045",
+   "baseline": true
   },
   {
    "date": "2023-06-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Ramkat",
+   "label": "Now playing halls",
+   "evidence_venue": "The Ramkat",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000045"
-  },
-  {
-   "date": "2023-06-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Haw River Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000045"
-  },
-  {
-   "date": "2024-11-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Ark",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000045"
-  },
-  {
-   "date": "2026-05-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Bijou Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000045"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001032",
  "name": "Sam Evian",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Premium"
+   ],
+   "line": "Premium, on Saddle Creek",
+   "ital": [
+    "Premium"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -50,7 +59,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Sam Griffin Owens"
+   ],
+   "line": "",
+   "ital": [
+    "Sam Griffin Owens"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -66,7 +84,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "You, Forever, his most soul-baring record",
+   "ital": [
+    "You"
+   ],
+   "show": true
   },
   {
    "date": "2018",
@@ -81,7 +106,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "You, Forever made year-end lists at Digital Trends",
+   "ital": [
+    "You"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -112,7 +144,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "You, Forever, a year out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -127,7 +164,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Time to Melt made year-end lists at Under the Radar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-10",
@@ -142,7 +184,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -158,7 +205,14 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Produced on Big Thief's album",
+   "ital": [
+    "Produced"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -173,7 +227,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Plunge made year-end lists at Still Listening",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-03",
@@ -188,7 +247,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -196,81 +260,41 @@
    "date": "2016-10-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Lee's Palace",
+   "label": "Now playing clubs",
+   "evidence_venue": "Lee's Palace",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001032"
-  },
-  {
-   "date": "2016-10-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lee's Palace",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001032"
+   "kind": "room_step",
+   "art_id": "ART-001032",
+   "baseline": true
   },
   {
    "date": "2018-09-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001032"
-  },
-  {
-   "date": "2018-09-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001032"
   },
   {
    "date": "2018-09-25",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Limelight",
+   "label": "Now playing theaters",
+   "evidence_venue": "Limelight",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001032"
-  },
-  {
-   "date": "2019-08-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Lexington",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001032"
   },
   {
    "date": "2022-09-13",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Leader Bank Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Leader Bank Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001032"
-  },
-  {
-   "date": "2024-05-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wonder Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001032"
-  },
-  {
-   "date": "2025-09-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Empty Bottle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001032"
   }
  ]

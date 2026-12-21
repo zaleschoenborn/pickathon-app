@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000905",
  "name": "Operators",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 1,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -65,7 +70,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The EP1 year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -81,7 +91,16 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "EP1"
+   ],
+   "line": "EP1, on Last Gang",
+   "ital": [
+    "EP1"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -96,7 +115,12 @@
    "from": "career_points",
    "dup_of": "RET:01019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Blue Wave made year-end lists at Earbuddy",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -112,7 +136,14 @@
    "dup_of": "",
    "copy_date": "Apr 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Blue Wave, their first album",
+   "ital": [
+    "Blue Wave"
+   ],
+   "show": true
   },
   {
    "date": "2019-05",
@@ -128,7 +159,16 @@
    "dup_of": "",
    "copy_date": "May 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Radiant Dawn"
+   ],
+   "line": "Radiant Dawn, Stereogum's Album of the Week",
+   "ital": [
+    "Radiant Dawn"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -136,99 +176,31 @@
    "date": "2012-03-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Monarch",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Monarch",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000905"
-  },
-  {
-   "date": "2012-03-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Monarch",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000905"
+   "kind": "room_step",
+   "art_id": "ART-000905",
+   "baseline": true
   },
   {
    "date": "2013-02-02",
    "tier": 1,
    "word": "Halls",
-   "venue": "O2 Academy Liverpool",
+   "label": "Now playing halls",
+   "evidence_venue": "O2 Academy Liverpool",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000905"
-  },
-  {
-   "date": "2013-02-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "O2 Academy Liverpool",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000905"
-  },
-  {
-   "date": "2014-11-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Le Cercle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000905"
   },
   {
    "date": "2015-01-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Terminal 5",
+   "label": "Now playing theaters",
+   "evidence_venue": "Terminal 5",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000905"
-  },
-  {
-   "date": "2015-09-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Fox Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000905"
-  },
-  {
-   "date": "2016-10-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Meetfactory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000905"
-  },
-  {
-   "date": "2017-04-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Brighton Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000905"
-  },
-  {
-   "date": "2019-09-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Kino Šiška (Centre for Urban Culture)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000905"
-  },
-  {
-   "date": "2023-07-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "HI-FI, Murphy Arts Center",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000905"
   }
  ]

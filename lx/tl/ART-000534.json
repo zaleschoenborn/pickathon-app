@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000534",
  "name": "Hudson Freeman",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -43,7 +43,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Self-releasing his songs",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -58,7 +63,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released I Don't Know on Ope! Records",
+   "ital": [
+    "Released I Don't Know"
+   ],
+   "show": false
   },
   {
    "date": "2026",
@@ -95,7 +107,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Brooklyn folk from a missionary kid",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -110,7 +127,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Spring 2026 headline dates Komedia, Brussels, Cactus Club",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -125,7 +147,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -140,7 +167,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -156,7 +188,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mom + Pop signs him after a field video spreads",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -172,7 +209,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "End of the Road Festival",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -187,7 +229,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Doom Country on Mom+Pop",
+   "ital": [
+    "Released Doom Country"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -195,36 +244,21 @@
    "date": "2024-04-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Arlene's Grocery",
+   "label": "Now playing clubs",
+   "evidence_venue": "Arlene's Grocery",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000534"
-  },
-  {
-   "date": "2024-04-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Arlene's Grocery",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000534"
+   "kind": "room_step",
+   "art_id": "ART-000534",
+   "baseline": true
   },
   {
    "date": "2026-06-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neighborhood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Neighborhood Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000534"
-  },
-  {
-   "date": "2026-06-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000534"
   }
  ]

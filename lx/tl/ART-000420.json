@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000420",
  "name": "Ezra Furman",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016,
   2018
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 20,
   "repeats": 2,
-  "rooms": 16,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
@@ -43,7 +43,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Banging Down the Doors",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-10",
@@ -58,7 +63,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Inside the Human Body on Minty Fresh",
+   "ital": [
+    "Released Inside the Human Body"
+   ],
+   "show": false
   },
   {
    "date": "2011-04",
@@ -73,7 +85,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Mysterious Power",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-02",
@@ -88,7 +105,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Year of No Returning on Bar/None",
+   "ital": [
+    "Released The Year of No Returning"
+   ],
+   "show": false
   },
   {
    "date": "2013-10",
@@ -103,7 +127,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Day of the Dog on Bar/None",
+   "ital": [
+    "Released Day of the Dog"
+   ],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -118,7 +149,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sold-out London Scala Sept 2014",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -134,7 +170,12 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Perpetual Motion People",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -149,7 +190,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-07",
@@ -164,7 +210,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Perpetual Motion People (Jul 10"
+   ],
+   "line": "Perpetual Motion People (Jul 10, 2015 US, Bella Union) was her third solo album.",
+   "ital": [
+    "Perpetual Motion People (Jul 10"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -207,7 +262,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Her first weekend here",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -250,7 +310,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back by request",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -265,7 +330,12 @@
    "from": "career_points",
    "dup_of": "RET:01212",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Transangelic Exodus made year-end lists at Far Out Magazine, Gigwise and No Ripcord",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -280,7 +350,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Transangelic Exodus (Feb 9"
+   ],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -296,7 +373,16 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Transangelic Exodus"
+   ],
+   "line": "Transangelic Exodus, a half-true memoir, comes out",
+   "ital": [
+    "Transangelic Exodus"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -311,7 +397,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Twelve Nudes followed in 2019.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -326,7 +417,12 @@
    "from": "career_points",
    "dup_of": "RET:01214",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Twelve Nudes made year-end lists at Far Out Magazine, The Independent and Uncut",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -342,7 +438,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The Sex Education soundtrack album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-04",
@@ -357,7 +458,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Homecoming on Daemon T.V",
+   "ital": [
+    "Released Homecoming"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -372,7 +480,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -388,7 +501,14 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Goodbye Small Head, her next album, comes out",
+   "ital": [
+    "Goodbye Small Head"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -396,144 +516,31 @@
    "date": "2007-07-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Wilbert's Food & Music",
+   "label": "Now playing clubs",
+   "evidence_venue": "Wilbert's Food & Music",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2007-07-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wilbert's Food & Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
+   "kind": "room_step",
+   "art_id": "ART-000420",
+   "baseline": true
   },
   {
    "date": "2009-04-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "Bluebird Nightclub",
+   "label": "Now playing halls",
+   "evidence_venue": "Bluebird Nightclub",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000420"
   },
   {
    "date": "2009-09-29",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2009-10-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2010-11-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Der Rathskeller, Memorial Union, University of Wisconsin",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2011-11-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2012-04-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Der Rathskeller, Memorial Union, University of Wisconsin",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2014-09-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scala",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2015-10-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Limelight",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2017-04-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2018-06-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Jäähalli",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2019-11-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pustervik",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2022-11-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2023-08-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cambridge Junction",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2026-02-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Forum Kentish Town",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000420"
   }
  ]

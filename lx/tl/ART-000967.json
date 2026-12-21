@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000967",
  "name": "Promised Land Sound",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Nashville garage-psych band; members came from PUJOL"
+   ],
+   "line": "Nashville garage-psych band; members came from PUJOL, JEFF the Brotherhood and Those Darlins circles.",
+   "ital": [
+    "Nashville garage-psych band; members came from PUJOL"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -50,7 +59,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A live 7-inch on Third Man Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-09",
@@ -65,7 +79,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Promised Land Sound",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-09",
@@ -80,7 +99,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Self-titled debut on Paradise of Bachelors"
+   ],
+   "line": "",
+   "ital": [
+    "Self-titled debut"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -96,7 +124,12 @@
    "dup_of": "",
    "copy_date": "Oct 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "For Use and Delight comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -139,7 +172,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The summer after For Use",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-02",
@@ -154,7 +192,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -162,36 +205,21 @@
    "date": "2013-10-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Proud Larry's",
+   "label": "Now playing clubs",
+   "evidence_venue": "Proud Larry's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000967"
-  },
-  {
-   "date": "2013-10-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Proud Larry's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000967"
+   "kind": "room_step",
+   "art_id": "ART-000967",
+   "baseline": true
   },
   {
    "date": "2014-05-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
+   "label": "Now playing halls",
+   "evidence_venue": "Music Hall of Williamsburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000967"
-  },
-  {
-   "date": "2017-01-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mejeriet",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000967"
   }
  ]

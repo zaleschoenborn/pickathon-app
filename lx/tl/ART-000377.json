@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000377",
  "name": "Drive-By Truckers",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 30,
   "repeats": 1,
-  "rooms": 15,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -43,7 +43,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The band starts in the South",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1998-03",
@@ -58,7 +63,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Gangstabilly on Soul Dump Records",
+   "ital": [
+    "Released Gangstabilly"
+   ],
+   "show": false
   },
   {
    "date": "1999-05",
@@ -73,7 +85,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Pizza Deliverance on Soul Dump Records",
+   "ital": [
+    "Released Pizza Deliverance"
+   ],
+   "show": false
   },
   {
    "date": "2001",
@@ -88,7 +107,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Southern Rock Opera made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -103,7 +127,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Southern Rock Opera made year-end lists at SPIN",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -118,7 +147,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Decoration Day made year-end lists at SPIN",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -133,7 +167,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -148,7 +187,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-08",
@@ -163,7 +207,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Dirty South on New West",
+   "ital": [
+    "Released The Dirty South"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -178,7 +229,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006-04",
@@ -193,7 +249,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released A Blessing and a Curse on New West",
+   "ital": [
+    "Released A Blessing and a Curse"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -208,7 +271,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Brighter Than Creation's Dark made year-end lists at A.V. Club, MOJO and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -223,7 +291,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -238,7 +311,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Big To-Do made year-end lists at PopMatters and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-03",
@@ -253,7 +331,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -268,7 +351,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Go-Go Boots made year-end lists at American Songwriter, BBC Music Writers and MOJO",
+   "ital": [
+    "Go-Go Boots made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2011-03",
@@ -283,7 +373,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -298,7 +393,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "English Oceans made year-end lists at American Songwriter, Paste and Slant Magazine",
+   "ital": [
+    "English Oceans made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -313,7 +415,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -329,7 +436,14 @@
    "dup_of": "RET:02311",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "American Band, on ATO",
+   "ital": [
+    "American Band"
+   ],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -344,7 +458,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-11",
@@ -359,7 +478,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -390,7 +514,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The American Band tour",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -405,7 +534,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Album of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -420,7 +554,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -436,7 +575,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Unraveling comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -451,7 +595,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Unraveling made year-end lists at MOJO, Magnet and Sound Opinions",
+   "ital": [
+    "The Unraveling made year-end lists at MOJO"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -466,7 +617,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -481,7 +637,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -497,7 +658,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Three nights in Portland that November",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -505,135 +671,51 @@
    "date": "1998-05-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Local 506",
+   "label": "Now playing clubs",
+   "evidence_venue": "Local 506",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000377"
-  },
-  {
-   "date": "1998-11-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dan's Silverleaf",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000377"
+   "kind": "room_step",
+   "art_id": "ART-000377",
+   "baseline": true
   },
   {
    "date": "1999-11-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Howlin' Wolf",
+   "label": "Now playing halls",
+   "evidence_venue": "The Howlin' Wolf",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000377"
-  },
-  {
-   "date": "1999-11-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Georgia Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000377"
   },
   {
    "date": "2001-11-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Emo's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Emo's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000377"
-  },
-  {
-   "date": "2002-10-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Orpheum Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000377"
   },
   {
    "date": "2006-06-10",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "White River Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "White River Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000377"
-  },
-  {
-   "date": "2006-06-18",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Shoreline Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000377"
   },
   {
    "date": "2006-07-18",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Mohegan Sun Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Mohegan Sun Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000377"
-  },
-  {
-   "date": "2007-10-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cain's Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000377"
-  },
-  {
-   "date": "2015-08-22",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "The Wharf Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000377"
-  },
-  {
-   "date": "2016-09-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "CrossroadsKC",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000377"
-  },
-  {
-   "date": "2022-07-29",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Chesterfield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000377"
-  },
-  {
-   "date": "2023-09-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Palace Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000377"
-  },
-  {
-   "date": "2026-11-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000377"
   }
  ]

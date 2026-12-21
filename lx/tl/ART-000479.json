@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000479",
  "name": "Glorietta",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Nine-day session in Glorieta, New Mexico",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -80,7 +85,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Weeks before the album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -96,7 +106,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Their first show is at Newport Folk",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-08",
@@ -111,7 +126,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Self-titled debut came out August 2018.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-08",
@@ -127,7 +147,14 @@
    "dup_of": "",
    "copy_date": "Aug 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The album comes out, with Nathaniel Rateliff",
+   "ital": [
+    "The album comes out"
+   ],
+   "show": true
   },
   {
    "date": "2018-12",
@@ -143,7 +170,12 @@
    "dup_of": "",
    "copy_date": "Dec 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "World Cafe, and a new EP",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -151,45 +183,21 @@
    "date": "2018-07-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rockwood Music Hall Stage 2",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rockwood Music Hall Stage 2",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000479"
+   "kind": "room_step",
+   "art_id": "ART-000479",
+   "baseline": true
   },
   {
    "date": "2018-10-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "First Unitarian Church",
+   "label": "Now playing halls",
+   "evidence_venue": "First Unitarian Church",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000479"
-  },
-  {
-   "date": "2018-12-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scoot Inn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000479"
-  },
-  {
-   "date": "2020-02-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Antone's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000479"
-  },
-  {
-   "date": "2021-12-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Empire Control Room & Garage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000479"
   }
  ]

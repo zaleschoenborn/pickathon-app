@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000907",
  "name": "Orchestra Gold",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mariam Diakite and Erich Huffaker meet in Mali",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -78,7 +83,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A best new act of the weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -94,7 +104,12 @@
    "dup_of": "",
    "copy_date": "Jul 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Newport Folk, the week before",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -110,7 +125,14 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Dakan, their boldest record yet",
+   "ital": [
+    "Dakan"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,19 +140,12 @@
    "date": "2019-04-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Moe's Alley",
+   "label": "Now playing clubs",
+   "evidence_venue": "Moe's Alley",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000907"
-  },
-  {
-   "date": "2019-04-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Moe's Alley",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000907"
+   "kind": "room_step",
+   "art_id": "ART-000907",
+   "baseline": true
   }
  ]
 }

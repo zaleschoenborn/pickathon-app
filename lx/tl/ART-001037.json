@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001037",
  "name": "Samantha Crain",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008,
   2009
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -63,7 +63,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Her first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -100,7 +105,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -115,7 +125,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Native American Music Award, Folk Album of the Year, American Music Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -130,7 +145,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Native American Music Award, Songwriter of the Year, American Music Awards",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-06",
@@ -146,7 +166,12 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "You (Understood) comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -161,7 +186,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Kid Face made year-end lists at eMusic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-07",
@@ -176,7 +206,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Under Branch & Thorn & Tree on Ramseur",
+   "ital": [
+    "Released Under Branch & Thorn & Tree"
+   ],
+   "show": false
   },
   {
    "date": "2017-03",
@@ -191,7 +228,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released You Had Me at Goodbye on Ramseur",
+   "ital": [
+    "Released You Had Me at Goodbye"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -206,7 +250,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "A Small Death made year-end lists at NPR Music",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -222,7 +271,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "A Native American Music Award for a single",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -238,7 +292,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Gumshoe, her seventh album, comes out",
+   "ital": [
+    "Gumshoe"
+   ],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -253,7 +314,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Gumshoe on Real Kind",
+   "ital": [
+    "Released Gumshoe"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -261,144 +329,51 @@
    "date": "2008-06-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Evening Muse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2008-08-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hotel Cafe",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001037"
+   "kind": "room_step",
+   "art_id": "ART-001037",
+   "baseline": true
   },
   {
    "date": "2009-06-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Akron Civic Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Akron Civic Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2010-05-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cain's Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001037"
   },
   {
    "date": "2010-11-05",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Canada Life Centre",
+   "label": "Now playing arenas",
+   "evidence_venue": "Canada Life Centre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001037"
   },
   {
    "date": "2011-12-07",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2011-12-08",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2012-12-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wormy Dog Saloon",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001037"
   },
   {
    "date": "2014-01-29",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Ruby Lounge",
+   "label": "Now playing halls",
+   "evidence_venue": "The Ruby Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2014-11-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2015-11-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trix",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2017-05-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Isis Restaurant & Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2018-11-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Theatre, Mr. Smalls",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2020-07-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Courtyard Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2025-07-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001037"
-  },
-  {
-   "date": "2026-07-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Miracle Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001037"
   }
  ]

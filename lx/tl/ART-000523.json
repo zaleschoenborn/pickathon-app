@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000523",
  "name": "Hogslop String Band",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A pickup band for a square dance",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Down The Road",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -95,7 +105,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Grove set at half past two",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -111,7 +126,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Targhee Bluegrass Festival",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -119,27 +139,21 @@
    "date": "2011-06-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Basement",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Basement",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000523"
-  },
-  {
-   "date": "2011-06-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Basement",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000523"
+   "kind": "room_step",
+   "art_id": "ART-000523",
+   "baseline": true
   },
   {
    "date": "2019-11-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "XL Live",
+   "label": "Now playing halls",
+   "evidence_venue": "XL Live",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000523"
   }
  ]

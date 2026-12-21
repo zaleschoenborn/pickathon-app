@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000690",
  "name": "Kyle Glenn",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Starts writing and playing his own songs in Portland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -51,7 +56,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "As You Write This the Whistle Blows, an EP",
+   "ital": [
+    "As You Write This the Whistle Blows"
+   ],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -67,7 +79,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Everywhere Is Close to Somewhere Else, his first LP",
+   "ital": [
+    "Everywhere Is Close to Somewhere Else"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -92,7 +111,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Thursday at the Farmhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -108,7 +132,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mississippi Studios",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -116,19 +145,12 @@
    "date": "2024-12-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Showdown",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Showdown",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000690"
-  },
-  {
-   "date": "2024-12-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Showdown",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000690"
+   "kind": "room_step",
+   "art_id": "ART-000690",
+   "baseline": true
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001232",
  "name": "The War on Drugs",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 21,
   "repeats": 1,
-  "rooms": 20,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 2
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -47,7 +52,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Slave Ambient made year-end lists at Amazon, American Songwriter and Bigger Than The Sound",
+   "ital": [
+    "Slave Ambient made year-end lists at Amazon"
+   ],
+   "show": true
   },
   {
    "date": "2011-08",
@@ -63,7 +75,16 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Slave Ambient"
+   ],
+   "line": "Slave Ambient, on Secretly Canadian",
+   "ital": [
+    "Slave Ambient"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -78,7 +99,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-01",
@@ -93,7 +119,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -108,7 +139,12 @@
    "from": "career_points",
    "dup_of": "RET:01553",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Lost in the Dream made year-end lists at A.V. Club, Amazon and American Songwriter",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-03",
@@ -123,7 +159,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Lost in the Dream followed in March 2014.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-03",
@@ -138,7 +179,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Lost in the Dream (Mar 2014"
+   ],
+   "line": "",
+   "ital": [
+    "Lost in the Dream (Mar 2014"
+   ],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -153,7 +203,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -168,7 +223,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Libera Award for Record of the Year (for Lost in the Dream), Libera",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -183,7 +243,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-01",
@@ -198,7 +263,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -214,7 +284,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "A Grammy for A Deeper Understanding",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -229,7 +304,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -244,7 +324,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Best Rock Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-04",
@@ -259,7 +344,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -274,7 +364,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -289,7 +384,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -304,7 +404,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Rock Song, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -319,7 +424,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -334,7 +444,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Lost in the Dream made year-end lists at Consequence",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -342,180 +457,51 @@
    "date": "2006-12-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Johnny Brenda's",
+   "label": "Now playing clubs",
+   "evidence_venue": "Johnny Brenda's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2006-12-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Johnny Brenda's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
+   "kind": "room_step",
+   "art_id": "ART-001232",
+   "baseline": true
   },
   {
    "date": "2007-11-02",
    "tier": 1,
    "word": "Halls",
-   "venue": "First Unitarian Church",
+   "label": "Now playing halls",
+   "evidence_venue": "First Unitarian Church",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2007-11-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "First Unitarian Church",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2008-12-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Johnny Brenda's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001232"
   },
   {
    "date": "2009-02-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "L'Aéronef",
+   "label": "Now playing theaters",
+   "evidence_venue": "L'Aéronef",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2009-02-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "La Coopérative de Mai",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2010-08-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Knitting Factory Brooklyn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2011-10-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2013-12-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Northcote Social Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2014-11-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Roundhouse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001232"
   },
   {
    "date": "2017-09-23",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Leader Bank Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Leader Bank Pavilion",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001232"
   },
   {
    "date": "2018-12-08",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Ziggo Dome",
+   "label": "Now playing arenas",
+   "evidence_venue": "Ziggo Dome",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2019-12-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Union Transfer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2021-05-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Tabernacle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2022-01-29",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Madison Square Garden",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2023-06-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "OVO Hydro",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2024-08-02",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Hollywood Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2025-12-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Johnny Brenda's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001232"
-  },
-  {
-   "date": "2026-12-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Harrah's Cherokee Center",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001232"
   }
  ]

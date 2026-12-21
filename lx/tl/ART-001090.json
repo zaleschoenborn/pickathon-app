@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001090",
  "name": "Small Paul",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Formed in a COVID basement",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -72,7 +77,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Pumphouse, Galaxy Barn, the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -88,7 +98,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Zephyr Folk Festival in Liberty Lake",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -104,7 +119,16 @@
    "dup_of": "",
    "copy_date": "Jun 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "I Was Love"
+   ],
+   "line": "I Was Love, I Was Light",
+   "ital": [
+    "I Was Love"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -112,19 +136,12 @@
    "date": "2022-06-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Sunset Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Sunset Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001090"
-  },
-  {
-   "date": "2022-06-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Sunset Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001090"
+   "kind": "room_step",
+   "art_id": "ART-001090",
+   "baseline": true
   }
  ]
 }

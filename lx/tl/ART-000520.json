@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000520",
  "name": "Hillstomp",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2004,
   2009
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
@@ -44,7 +44,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Kammerer and Johnson meet",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -69,7 +74,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A year before the debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005-03",
@@ -85,7 +95,16 @@
    "dup_of": "",
    "copy_date": "Mar 2005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "One Word"
+   ],
+   "line": "One Word, their debut",
+   "ital": [
+    "One Word"
+   ],
+   "show": true
   },
   {
    "date": "2005-12",
@@ -100,7 +119,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -137,7 +161,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back five years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -153,7 +182,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Portland, Ore., on Fluff & Gravy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -169,7 +203,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Monster Receiver, their next record, comes out",
+   "ital": [
+    "Monster Receiver"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -177,135 +218,31 @@
    "date": "2004-02-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Sam Bond's Garage",
+   "label": "Now playing clubs",
+   "evidence_venue": "Sam Bond's Garage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2004-11-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Goodfoot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
+   "kind": "room_step",
+   "art_id": "ART-000520",
+   "baseline": true
   },
   {
    "date": "2006-07-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "McMenamins Crystal Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000520"
   },
   {
    "date": "2007-11-30",
    "tier": 1,
    "word": "Halls",
-   "venue": "Midtown",
+   "label": "Now playing halls",
+   "evidence_venue": "Midtown",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2007-11-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Midtown",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2008-07-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Bottleneck",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2011-04-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2012-11-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Sunset Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2013-04-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2016-11-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Star Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2017-10-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2020-01-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lucky You Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2021-11-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mcmenamins Spanish Ballroom At Elk Temple",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2022-12-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Neurolux",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000520"
-  },
-  {
-   "date": "2025-10-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aladdin Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000520"
   }
  ]

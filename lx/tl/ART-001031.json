@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001031",
  "name": "Sam Cohen",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "dup_of": "",
    "copy_date": "2001",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Founds Apollo Sunshine with friends from Berklee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -51,7 +56,16 @@
    "dup_of": "",
    "copy_date": "May 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Yellowbirds"
+   ],
+   "line": "Yellowbirds, Songs from the Vanished Frontier",
+   "ital": [
+    "Yellowbirds"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -100,7 +114,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Between Yellowbirds and a solo record",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -115,7 +134,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Debut solo album Cool It, self-released; reviewed in May 2015.",
+   "ital": [
+    "Debut solo album Cool It"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -131,7 +157,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Producing Kevin Morby's Singing Saw",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-05",
@@ -146,7 +177,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-05",
@@ -161,7 +197,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Future’s Still Ringing In My Ears",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -169,19 +210,12 @@
    "date": "2015-05-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mercury Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mercury Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001031"
-  },
-  {
-   "date": "2015-05-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mercury Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001031"
+   "kind": "room_step",
+   "art_id": "ART-001031",
+   "baseline": true
   }
  ]
 }

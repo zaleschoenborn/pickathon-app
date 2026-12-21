@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000527",
  "name": "Horse Feathers",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2009
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 11,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -44,7 +44,16 @@
    "dup_of": "",
    "copy_date": "2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Words Are Dead"
+   ],
+   "line": "Words Are Dead, their debut",
+   "ital": [
+    "Words Are Dead"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -75,7 +84,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-09",
@@ -91,7 +105,16 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "House with No Home"
+   ],
+   "line": "House with No Home, on Kill Rock Stars",
+   "ital": [
+    "House with No Home"
+   ],
+   "show": true
   },
   {
    "date": "2009",
@@ -128,7 +151,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -143,7 +171,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -158,7 +191,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010-04",
@@ -173,7 +211,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Thistled Spring on Kill Rock Stars",
+   "ital": [
+    "Released Thistled Spring"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -188,7 +233,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Cynic's New Year charted on Billboard",
+   "ital": [
+    "Cynic's New Year charted"
+   ],
+   "show": false
   },
   {
    "date": "2012-04",
@@ -203,7 +255,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Cynic's New Year on Kill Rock Stars",
+   "ital": [
+    "Released Cynic's New Year"
+   ],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -218,7 +277,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released So It Is With Us on Kill Rock Stars",
+   "ital": [
+    "Released So It Is With Us"
+   ],
+   "show": false
   },
   {
    "date": "2018-05",
@@ -234,7 +300,16 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Appreciation comes"
+   ],
+   "line": "Appreciation comes out on Kill Rock Stars",
+   "ital": [
+    "Appreciation comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -242,135 +317,41 @@
    "date": "2007-01-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mississippi Studios",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mississippi Studios",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2007-01-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000527"
+   "kind": "room_step",
+   "art_id": "ART-000527",
+   "baseline": true
   },
   {
    "date": "2008-10-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000527"
   },
   {
    "date": "2009-05-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Bell House",
+   "label": "Now playing halls",
+   "evidence_venue": "The Bell House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2009-05-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Black Cat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2013-10-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bunk Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2014-10-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2016-05-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Hamilton Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2018-10-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Columbus Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000527"
   },
   {
    "date": "2019-06-20",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Dayton",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Dayton",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2019-11-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Liberty Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2020-04-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2021-09-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Liberty Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2022-03-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sessions Music Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2023-08-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000527"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001293",
  "name": "Ultimate Painting",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Formed after their bands tour together",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-10",
@@ -50,7 +55,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Ultimate Painting on Trouble in Mind",
+   "ital": [
+    "Released Ultimate Painting"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -65,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Green Lanes made year-end lists at Gigwise",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -102,7 +119,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Dusk year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -118,7 +140,16 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Dusk"
+   ],
+   "line": "Dusk, on Trouble in Mind",
+   "ital": [
+    "Dusk"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -133,7 +164,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Dusk made year-end lists at Bandcamp Daily and Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -149,7 +185,12 @@
    "dup_of": "",
    "copy_date": "Feb 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Cooper announces the band is over",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -164,7 +205,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -172,45 +218,21 @@
    "date": "2014-08-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Castle Hotel",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Castle Hotel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001293"
-  },
-  {
-   "date": "2014-08-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Windmill",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001293"
+   "kind": "room_step",
+   "art_id": "ART-001293",
+   "baseline": true
   },
   {
    "date": "2015-01-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Loft.",
+   "label": "Now playing halls",
+   "evidence_venue": "The Loft.",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001293"
-  },
-  {
-   "date": "2016-11-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Barracuda",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001293"
-  },
-  {
-   "date": "2017-07-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "DC9 Nightclub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001293"
   }
  ]

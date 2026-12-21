@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001177",
  "name": "The Devil Makes Three",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -32,7 +32,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Devil Makes Three on Milan",
+   "ital": [
+    "Released The Devil Makes Three"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -47,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -62,7 +74,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -78,7 +95,14 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "I'm a Stranger Here, on New West",
+   "ital": [
+    "I'm a Stranger Here"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -93,7 +117,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Duo/Group of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -109,7 +138,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Redemption & Ruin comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -124,7 +158,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "Chains Are Broken No. 1 on one Billboard chart",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-08",
@@ -139,7 +180,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Chains Are Broken on New West",
+   "ital": [
+    "Released Chains Are Broken"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -154,7 +202,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 3"
+   ],
+   "line": "Live at Red Rocks charted No. 3 (category not clear)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-05",
@@ -169,7 +224,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -185,7 +245,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Spirits comes out, nine years after Redemption",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -200,7 +265,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Spirits made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -216,7 +286,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Bourbon & Beyond and the Holland Blues Festival",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -224,81 +299,41 @@
    "date": "2005-04-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Great American Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Great American Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001177"
+   "kind": "room_step",
+   "art_id": "ART-001177",
+   "baseline": true
   },
   {
    "date": "2005-05-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Tractor Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Tractor Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001177"
-  },
-  {
-   "date": "2005-12-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001177"
   },
   {
    "date": "2008-08-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001177"
-  },
-  {
-   "date": "2010-10-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ogden Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001177"
   },
   {
    "date": "2014-09-13",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Merriweather Post Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Merriweather Post Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001177"
-  },
-  {
-   "date": "2024-04-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Catalyst",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001177"
-  },
-  {
-   "date": "2025-05-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001177"
-  },
-  {
-   "date": "2026-09-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Orange Peel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001177"
   }
  ]

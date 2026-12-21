@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000645",
  "name": "Justin Townes Earle",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008,
   2009
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -71,7 +71,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -86,7 +91,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-03",
@@ -101,7 +111,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Good Life on Bloodshot",
+   "ital": [
+    "Released The Good Life"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -138,7 +155,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Midnight at the Movies year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -154,7 +176,12 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Americana's Emerging Act of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -169,7 +196,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Album of the Year and Artist of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-03",
@@ -184,7 +216,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Midnight at the Movies on Bloodshot",
+   "ital": [
+    "Released Midnight at the Movies"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -200,7 +239,12 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Harlem River Blues comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -215,7 +259,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -230,7 +279,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -245,7 +299,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 37"
+   ],
+   "line": "2012 album Nothing's Gonna Change... No. 37 of Rolling Stone's top 50 of 2012",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -260,7 +321,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -275,7 +341,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -290,7 +361,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Single Mothers made year-end lists at American Songwriter, Paste and PopMatters",
+   "ital": [
+    "Single Mothers made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2015-01",
@@ -305,7 +383,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Absent Fathers on Vagrant",
+   "ital": [
+    "Released Absent Fathers"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -320,7 +405,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Kids in the Street made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -335,7 +425,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Saint of Lost Causes made year-end lists at Paste and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -351,7 +446,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Justin Townes Earle dies, at 38",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-01",
@@ -366,7 +466,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Ryman tribute Jan 4 2023",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -374,126 +479,41 @@
    "date": "1999-08-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Recher Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Recher Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "1999-08-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Recher Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000645"
+   "kind": "room_step",
+   "art_id": "ART-000645",
+   "baseline": true
   },
   {
    "date": "2003-12-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
+   "label": "Now playing clubs",
+   "evidence_venue": "Old Town School Of Folk Music",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "2003-12-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000645"
   },
   {
    "date": "2008-06-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "2008-06-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Warehouse Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "2009-10-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kings Arms Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "2010-07-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Memorial Union Terrace @ UW",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000645"
   },
   {
    "date": "2012-09-28",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Huntington Bank Pavilion at Northerly Island",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Huntington Bank Pavilion at Northerly Island",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "2013-06-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mishawaka Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "2014-10-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Tivoli",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "2016-07-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The State Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "2017-05-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "2022-01-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ryman Auditorium",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000645"
   }
  ]

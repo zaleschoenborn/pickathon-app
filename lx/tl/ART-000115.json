@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000115",
  "name": "Bombino",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,16 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Agadez"
+   ],
+   "line": "Agadez, on Cumbancha",
+   "ital": [
+    "Agadez"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -86,7 +95,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His farm introduction",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -101,7 +115,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -116,7 +135,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Nomad made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -131,7 +155,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-04",
@@ -147,7 +176,12 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Nomad, produced by Dan Auerbach",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -162,7 +196,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Azel made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -177,7 +216,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -192,7 +236,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Azel"
+   ],
+   "line": "",
+   "ital": [
+    "Azel"
+   ],
+   "show": false
   },
   {
    "date": "2018-05",
@@ -207,7 +260,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Deran on Partisan",
+   "ital": [
+    "Released Deran"
+   ],
+   "show": false
   },
   {
    "date": "2019",
@@ -223,7 +283,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Deran draws a Grammy nomination for Bombino",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -238,7 +303,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -254,7 +324,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Sahel, his next record, comes out",
+   "ital": [
+    "Sahel"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -269,7 +346,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Sahel made year-end lists at Passion of the Weiss and PopMatters",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -277,126 +359,31 @@
    "date": "2011-07-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Cedar Cultural Center",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Cedar Cultural Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000115"
+   "kind": "room_step",
+   "art_id": "ART-000115",
+   "baseline": true
   },
   {
    "date": "2011-07-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Le Poisson Rouge",
+   "label": "Now playing halls",
+   "evidence_venue": "Le Poisson Rouge",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000115"
   },
   {
    "date": "2011-10-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Muziekcentrum Vredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "Muziekcentrum Vredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2011-12-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "El Plaza Condesa",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2015-06-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ampere / Muffatwerk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2016-05-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2017-01-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Columbus Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2018-10-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "OGR (Officine Grandi Riparazioni)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2020-04-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blå",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2021-07-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "hiroshima mon amour",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2023-11-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2024-06-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ampere / Muffatwerk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2025-10-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000115"
-  },
-  {
-   "date": "2027-05-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Village Underground",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000115"
   }
  ]

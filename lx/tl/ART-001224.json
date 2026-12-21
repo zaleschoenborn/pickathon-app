@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001224",
  "name": "The Takes",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -48,7 +53,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Lay Hold, an EP",
+   "ital": [
+    "Lay Hold"
+   ],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -64,7 +76,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Uprooting Roses, produced by David Baron",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -80,7 +97,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "AmericanaFest, Nashville",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -88,36 +110,21 @@
    "date": "2023-12-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mississippi Studios",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mississippi Studios",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001224"
-  },
-  {
-   "date": "2023-12-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001224"
+   "kind": "room_step",
+   "art_id": "ART-001224",
+   "baseline": true
   },
   {
    "date": "2024-12-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hawthorne Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Hawthorne Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001224"
-  },
-  {
-   "date": "2026-01-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aggie Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001224"
   }
  ]

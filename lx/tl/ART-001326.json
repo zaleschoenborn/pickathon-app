@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001326",
  "name": "Weinland",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-02",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released La Lamentor",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -65,7 +75,16 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Breaks in the Sun"
+   ],
+   "line": "Breaks in the Sun, heartbreakingly gorgeous",
+   "ital": [
+    "Breaks in the Sun"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -96,7 +115,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Breaks in the Sun",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -111,7 +135,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Shearer is also a member of Alialujah Choir.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-06",
@@ -127,7 +156,12 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Los Processaur comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -135,72 +169,31 @@
    "date": "2007-04-27",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Sunset Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Sunset Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001326"
-  },
-  {
-   "date": "2007-04-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Sunset Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001326"
+   "kind": "room_step",
+   "art_id": "ART-001326",
+   "baseline": true
   },
   {
    "date": "2008-06-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "Aladdin Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Aladdin Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001326"
   },
   {
    "date": "2009-04-23",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001326"
-  },
-  {
-   "date": "2009-10-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mesa Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001326"
-  },
-  {
-   "date": "2010-03-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Doug Fir Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001326"
-  },
-  {
-   "date": "2015-12-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wonder Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001326"
-  },
-  {
-   "date": "2019-10-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001326"
   }
  ]

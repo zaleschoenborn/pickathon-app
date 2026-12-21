@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000667",
  "name": "Kelly Joe Phelps",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2000,
   2006,
@@ -17,14 +17,14 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
  "story": {
-  "closed": "Kelly Joe Phelps was born in Sumner, Washington, a farming town, and began as a free-jazz bassist before turning to lap-style slide guitar. His debut, Lead Me On, came out in 1995.",
-  "p2": "He learned country and folk songs from his father. He played the farm in 2000, 2006 and 2008, and Tunesmith Retrofit, released in 2006, added bluegrass-style banjo to his guitar work.",
-  "p3": "He died at home in Iowa on May 31, 2022, at 62. His friend and producer Steve Dawson remembered him moving from lap-guitar bluesman to troubadour, improviser, flatpicker and banjo player.",
+  "closed": "In Sumner, Washington, a farming town, Kelly Joe Phelps learned country and folk songs from his father. Then he went off and played free-jazz bass, and only later turned to lap-style slide guitar. Lead Me On was his debut.",
+  "p2": "When Pickathon announced its first confirmed acts for 2006, his name sat beside the Avett Brothers. He had been to the farm in 2000, and by Tunesmith Retrofit that year, banjo had joined the guitar. He came back in 2008, still after the same thing: improvising like a jazz player inside folk forms.",
+  "p3": "He made eleven studio albums, the last in 2012. He died at home in Iowa on May 31, 2022, at 62, and the tributes came from people who had learned from him. Jason Isbell remembered a kind man, and producer Steve Dawson called him one of the deepest, most soulful improvisers he had ever heard.",
   "caption_2026": "Free-jazz bass to slide guitar",
   "subject": "Kelly Joe Phelps",
   "title": "Three visits",
@@ -44,7 +44,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born in Sumner"
+   ],
+   "line": "",
+   "ital": [
+    "Born in Sumner"
+   ],
+   "show": false
   },
   {
    "date": "1997",
@@ -60,7 +69,16 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 10"
+   ],
+   "line": "Roll Away the Stone, No. 10 blues",
+   "ital": [
+    "Roll Away the Stone"
+   ],
+   "show": true
   },
   {
    "date": "1999-07",
@@ -75,7 +93,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Shine Eyed Mister Zen",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000",
@@ -100,7 +123,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -116,7 +144,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sky Like a Broken Clock, on Rykodisc",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003-03",
@@ -131,7 +164,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Slingshot Professionals",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -147,7 +185,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Tap the Red Cane Whirlwind comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -172,7 +215,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back six years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -187,7 +235,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Tunesmith Retrofit (Rykodisc"
+   ],
+   "line": "",
+   "ital": [
+    "Tunesmith Retrofit (Rykodisc"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -224,7 +281,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-08",
@@ -239,7 +301,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Brother Sinner & The Whale",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-05",
@@ -254,7 +321,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -262,90 +334,31 @@
    "date": "1995-09-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Palms Playhouse",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Palms Playhouse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000667"
+   "kind": "room_step",
+   "art_id": "ART-000667",
+   "baseline": true
   },
   {
    "date": "1995-11-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Kiva Auditorium, Albuquerque Convention Center",
+   "label": "Now playing theaters",
+   "evidence_venue": "Kiva Auditorium, Albuquerque Convention Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000667"
-  },
-  {
-   "date": "1995-11-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Brady Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000667"
   },
   {
    "date": "1995-11-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "Orpheum Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Orpheum Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000667"
-  },
-  {
-   "date": "1996-02-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Maintenance Shop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000667"
-  },
-  {
-   "date": "2002-11-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000667"
-  },
-  {
-   "date": "2003-04-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000667"
-  },
-  {
-   "date": "2010-09-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Òran Mór",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000667"
-  },
-  {
-   "date": "2012-11-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brisbane Powerhouse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000667"
-  },
-  {
-   "date": "2013-01-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "St George's Bristol",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000667"
   }
  ]

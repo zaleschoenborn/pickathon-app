@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000246",
  "name": "Colby T. Helms",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 3,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "Jan 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Tales of Misfortune"
+   ],
+   "line": "Tales of Misfortune, no drums",
+   "ital": [
+    "Tales of Misfortune"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -66,7 +75,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Fronting the Virginia Creepers",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -82,7 +96,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "One for the Losers",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -90,27 +109,21 @@
    "date": "2024-02-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "5 Points Music Sanctuary",
+   "label": "Now playing clubs",
+   "evidence_venue": "5 Points Music Sanctuary",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000246"
-  },
-  {
-   "date": "2024-12-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "5 Points Music Sanctuary",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000246"
+   "kind": "room_step",
+   "art_id": "ART-000246",
+   "baseline": true
   },
   {
    "date": "2026-10-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Rex Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Rex Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000246"
   }
  ]

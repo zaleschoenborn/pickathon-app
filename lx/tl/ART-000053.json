@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000053",
  "name": "Anna Tivel",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Question on Fluff & Gravy Records",
+   "ital": [
+    "Released The Question"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -58,7 +65,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Outsiders, made with Shane Leonard",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-12",
@@ -73,7 +85,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "Outsiders was Ann Powers' No. 1 album of 2022 at NPR Music.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-05",
@@ -88,7 +107,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk Concert.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -131,7 +155,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "On the Farm and Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-05",
@@ -147,7 +176,16 @@
    "dup_of": "",
    "copy_date": "May 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Living Thing"
+   ],
+   "line": "Living Thing, recorded in Eau Claire",
+   "ital": [
+    "Living Thing"
+   ],
+   "show": true
   },
   {
    "date": "2025-08",
@@ -163,7 +201,12 @@
    "dup_of": "",
    "copy_date": "Aug 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Animal Poem comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-09",
@@ -179,7 +222,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for The Waterboys, Webster Hall",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -187,99 +235,31 @@
    "date": "2016-01-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "McMenamins White Eagle Saloon",
+   "label": "Now playing clubs",
+   "evidence_venue": "McMenamins White Eagle Saloon",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000053"
-  },
-  {
-   "date": "2016-05-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Bartlett",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000053"
+   "kind": "room_step",
+   "art_id": "ART-000053",
+   "baseline": true
   },
   {
    "date": "2018-06-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hafen 2",
+   "label": "Now playing halls",
+   "evidence_venue": "Hafen 2",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000053"
-  },
-  {
-   "date": "2018-06-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hafen 2",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000053"
   },
   {
    "date": "2019-09-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Mass MoCA",
+   "label": "Now playing theaters",
+   "evidence_venue": "Mass MoCA",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000053"
-  },
-  {
-   "date": "2019-10-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000053"
-  },
-  {
-   "date": "2020-02-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bunk Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000053"
-  },
-  {
-   "date": "2022-04-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "SLO Brew Rock",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000053"
-  },
-  {
-   "date": "2023-03-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wild Buffalo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000053"
-  },
-  {
-   "date": "2025-05-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000053"
-  },
-  {
-   "date": "2026-02-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "El Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000053"
   }
  ]

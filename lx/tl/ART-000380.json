@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000380",
  "name": "DUG",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "DUG is a Dublin folk duo of Lorkin O'Reilly and Jonny Pickett, formed in 2023. Their debut album, Have At It!, came out on September 19, 2025. In 2026 they came to the farm.",
-  "p2": "",
-  "p3": "",
+  "closed": "Standing at a merch table in Colorado with nothing left to sell, Jonny Pickett and Conor O'Reilly did what buskers do and improvised: they painted rocks. The Dublin duo sold them for a few dollars each, and the crowd wanted more.",
+  "p2": "Their following grew by word of mouth on Grafton Street, where they played resonator guitar and banjo for passersby. By early 2024, before a single song was released, they had filled their first shows at Whelan's, and I DIG DUG shirts followed.",
+  "p3": "Claddagh Records signed them, and their debut album, Have At It!, came out on September 19, 2025. They had already played a main stage at Telluride Bluegrass and performed for the Irish president. In 2026 they came to the farm. Pickett says Ireland has an appreciation for American music that barely exists in much of America.",
   "caption_2026": "Their first Pickathon, in 2026.",
   "subject": "DUG",
   "title": "A Dublin folk duo, formed in 2023.",
@@ -43,7 +43,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "DUG forms in Ireland",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy shortlist for Jubilee",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -73,7 +83,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "DUG"
+   ],
+   "show": false
   },
   {
    "date": "2025-10",
@@ -88,7 +105,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sold-out Ambassador Theatre and Academy Dublin headline (Oct 29 2025)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -119,7 +141,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Before Edmonton Folk Festival",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -135,7 +162,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A fall tour opening for Iron & Wine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -151,7 +183,12 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Two nights at Dublin's Button Factory",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -159,27 +196,21 @@
    "date": "2022-03-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Saturn",
+   "label": "Now playing clubs",
+   "evidence_venue": "Saturn",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000380"
-  },
-  {
-   "date": "2022-03-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Saturn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000380"
+   "kind": "room_step",
+   "art_id": "ART-000380",
+   "baseline": true
   },
   {
    "date": "2025-11-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Riviera Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Riviera Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000380"
   }
  ]

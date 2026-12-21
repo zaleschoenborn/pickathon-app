@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000315",
  "name": "DIIV",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,16 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Oshin"
+   ],
+   "line": "Oshin, on Captured Tracks",
+   "ital": [
+    "Oshin"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -58,7 +67,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Oshin made year-end lists at Beats Per Minute, DIY and FILTER",
+   "ital": [
+    "Oshin made year-end lists at Beats Per Minute"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -89,7 +105,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "One record in",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -104,7 +125,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Is the Is Are made year-end lists at BLARE, Exclaim and Les Inrocks",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -120,7 +146,16 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Is the Is Are"
+   ],
+   "line": "Is the Is Are, a double album",
+   "ital": [
+    "Is the Is Are"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -135,7 +170,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Deceiver made year-end lists at Far Out Magazine, Gaffa (Sweden) and Les Inrocks",
+   "ital": [
+    "Deceiver made year-end lists at Far Out Magazine"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -151,7 +193,12 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Frog in Boiling Water comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -167,7 +214,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "ZIRP!, then a tour with Interpol",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -182,7 +234,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Oshin made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -197,7 +254,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "ZIRP! made year-end lists at Rough Trade",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -205,135 +267,31 @@
    "date": "2012-06-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Glasslands Gallery",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Glasslands Gallery",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000315"
+   "kind": "room_step",
+   "art_id": "ART-000315",
+   "baseline": true
   },
   {
    "date": "2012-10-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "Echoplex",
+   "label": "Now playing halls",
+   "evidence_venue": "Echoplex",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000315"
   },
   {
    "date": "2012-11-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Palladium",
+   "label": "Now playing theaters",
+   "evidence_venue": "Palladium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2012-11-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Molotow Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2013-12-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Baby's All Right",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2014-07-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Black Cat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2016-09-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2017-05-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mezzanine",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2020-03-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2021-12-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lodge Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2022-08-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "KOKO",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2024-06-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Wiltern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2025-08-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dabadaba",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2026-10-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000315"
-  },
-  {
-   "date": "2027-06-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Huxleys Neue Welt",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000315"
   }
  ]

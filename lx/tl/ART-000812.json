@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000812",
  "name": "mercury",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 2
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -71,7 +76,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Three sets over the weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -86,7 +96,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -102,7 +117,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The single Mess, and a run with holywatr",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027-02",
@@ -117,7 +137,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -125,45 +150,31 @@
    "date": "2020-05-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "Playhouse, Whitley Bay",
+   "label": "Now playing halls",
+   "evidence_venue": "Playhouse, Whitley Bay",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000812"
-  },
-  {
-   "date": "2020-05-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Playhouse, Whitley Bay",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000812"
+   "kind": "room_step",
+   "art_id": "ART-000812",
+   "baseline": true
   },
   {
    "date": "2020-10-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Palace Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Palace Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000812"
   },
   {
    "date": "2022-07-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Baby's All Right",
+   "label": "Now playing clubs",
+   "evidence_venue": "Baby's All Right",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000812"
-  },
-  {
-   "date": "2022-07-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Baby's All Right",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000812"
   }
  ]

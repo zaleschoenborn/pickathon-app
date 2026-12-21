@@ -508,8 +508,19 @@
       var st = cd ? cd.querySelector('.ss-cx > span') : null;
       nw.classList.add('sw'); setTimeout(function () { nw.querySelector('small').textContent = cd ? (cd.dataset.g || '').split('|')[0] : ''; nw.querySelector('strong').textContent = nm.toUpperCase(); nw.querySelector('p').textContent = st ? st.textContent : ''; nw.classList.remove('sw'); }, nw._on ? 700 : 0); nw._on = 1; }
     fillNow(ph[c]);
-    if (ph.length > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))
-      iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on'); fillNow(ph[c]); var rg0 = op.querySelector('.ss-ring'); if (rg0) rg0.setAttribute('data-start', ph[c].dataset.n || '');
+    /* Dec 21 (ds-924, Zale 00:57): the hero swipes; Studio's 0014 drags the photo and calls op.__go(+1 | -1), which steps once and restarts the clock */
+    var per = op.classList.contains('o27') ? 4000 : 7000, still = !(ph.length > 1) || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function tick() { if (!op.isConnected) { clearInterval(iv); return; } if (!op.getClientRects().length || document.hidden) return;   /* Dec 20 22:06 (ds-885): a hidden or prebuilt page never advances, so the first photo seen is the first slide */
+      step(1); }
+    op.__go = function (d) { if (ph.length < 2) return; step(d < 0 ? -1 : 1); clearInterval(iv); if (!still) iv = setInterval(tick, per); };
+    if (!still) iv = setInterval(tick, per);
+    /* Dec 21 00:00 (Zale via ds-915): a name in the hero list opens the same card a grid tile opens, never the old artist page */
+    op.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.ssn'); if (!a) return; e.preventDefault(); e.stopPropagation();
+      var cn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }, k = cn(a.dataset.an);
+      var cd = Array.prototype.filter.call((op.closest('main') || document).querySelectorAll('.ss-q .ss-c[data-an], .ss-lu .ss-c[data-an]'), function (x) { return cn(x.dataset.an) === k; })[0];
+      if (cd) { var hd = cd.hidden; cd.hidden = false; cd.click(); cd.hidden = hd; } }, true);
+    function step(d) {
+        ph[c].classList.remove('on'); c = (c + d + ph.length) % ph.length; ph[c].classList.add('on'); fillNow(ph[c]); var rg0 = op.querySelector('.ss-ring'); if (rg0) rg0.setAttribute('data-start', ph[c].dataset.n || '');
         // Dec 13 (Zale): the 2027 opening names whoever is on the photo (style and name), every 4 s, and Play starts the lineup at that act
         if (op.classList.contains('o27')) { var cp = op.querySelector('.o27cap'), rg = op.querySelector('.o27v .ss-ring'), ds = op.querySelectorAll('.o27dots i');
           if (cp) { var pc = ph[c]; cp.classList.add('sw');   // the name lands with its photo (the photo fades over 1.6 s)
@@ -518,7 +529,7 @@
           if (rg) rg.setAttribute('data-start', ph[c].dataset.n || '');
           [].forEach.call(ds, function (d, i) { d.classList.toggle('on', i === c); });
           }
-      }, op.classList.contains('o27') ? 4000 : 7000);
+    }
     var r = op.querySelector('.ss-r'), trk = op.querySelector('.trk');
     if (!r || !trk) return;
     function set(now) { r.classList.toggle('now', !!now); trk.setAttribute('aria-valuenow', now ? '1' : '0'); }
@@ -887,7 +898,7 @@
       B.innerHTML = '<div class="lub1"><span class="lub-y">' + (bdg ? '<img src="' + bdg.getAttribute('src') + '" alt="">' : '') + '<b>' + yr + '</b></span>' +
         (y27 && vw ? '<div class="lub-sw" role="tablist" aria-label="View"><i class="lub-pl"></i><button type="button" role="tab" data-v="lu" aria-selected="true">' + IP + '<span>Lineup</span></button><button type="button" role="tab" data-v="sch" aria-selected="false">' + IC + '<span>Schedule</span></button></div>' : '') +
         '<button type="button" class="lub-f" aria-expanded="false" aria-label="Filter">' + IF + '<i class="lub-n"></i></button></div>' +
-        '<div class="lub2"><div class="lub-tw"><small class="lub-k"></small><span class="lub-tl"><button type="button" class="lub-t"></button><i class="lub-m"></i></span></div><span class="lub-c"></span></div><div class="lub-pr"><i></i></div>' +
+        '<div class="lub2"><div class="lub-tw"><small class="lub-k"></small><span class="lub-nm" hidden></span><span class="lub-tl"><button type="button" class="lub-t"></button><i class="lub-m"></i></span></div><span class="lub-c"></span></div><div class="lub-pr"><i></i></div>' +
         '<div class="lub-dd" hidden><p class="lub-h lub-hl"></p><div class="lub-g lub-l"></div><p class="lub-h lub-hs">Music styles &middot; pick any <button type="button" class="lub-clr">Clear</button></p><div class="lub-g lub-s"></div><button type="button" class="lub-go"></button></div>';
       lu.insertBefore(B, lu.firstChild); lu.classList.add('lubon');
       if (sgb) B.insertBefore(sgb, B.querySelector('.lub-dd'));   // Schedule's day line lives in the bar
@@ -951,7 +962,10 @@
         if (v === 'sch') { if (!y27 || on.length === all.length) t = 'Everything'; else { t = on.length ? nm(on[0]) : 'Music'; if (on.length > 1) more = '+ ' + (on.length - 1) + ' more'; } }
         else if (L === 'music' && S.length) { t = S[0];   /* Dec 20 (ds-801 #2): the whole style name, never cut to its first word */ if (S.length > 1) more = '+ ' + (S.length - 1) + ' more'; }
         else t = L === 'music' ? 'All music' : ln;
-        return { kicker: y27 ? (v === 'sch' ? '2027 Schedule' : '2027 Lineup') : 'Pickathon ' + yr, title: t, more: more };
+        /* Dec 21 (R031/R039 note 9, ds-964): the title names the filter, in words, ending in lineup: "2027 music lineup",
+           "2027 folk & songwriters lineup", "2024 music lineup"; the schedule is "2027 schedule" */
+        var base = v === 'sch' ? '' : (t === 'All music' || t === 'Music' ? 'music' : String(t).toLowerCase()), name = (y27 ? '2027' : yr) + (v === 'sch' ? ' schedule' : ' ' + base + ' lineup');
+        return { kicker: y27 ? (v === 'sch' ? '2027 Schedule' : '2027 Lineup') : 'Pickathon ' + yr, title: t, more: more, name: name };
       };
       me.count = function () {
         if (curV() === 'sch') { var w = lu.dataset.when || ''; return { text: w, i: 0, n: 0 }; }
@@ -970,7 +984,7 @@
       var fire = function () { try { window.dispatchEvent(new CustomEvent('lx-console', { detail: { key: y27 ? 'lu27' : 'lu' + yr } })); } catch (x) {} };
       /* Dec 19 (ds-709, Zale picked B): row 2 is a small gold kicker over a big title, '+ 2 more' smaller, and the count or the place in the weekend on the right */
       var kEl = B.querySelector('.lub-k'), mEl = B.querySelector('.lub-m');
-      var paint0 = paint; paint = function () { paint0(); var T = me.title(); if (kEl.textContent !== T.kicker) kEl.textContent = T.kicker; if (tx.textContent !== T.title) tx.textContent = T.title; if (mEl.textContent !== T.more) mEl.textContent = T.more;
+      var paint0 = paint; paint = function () { paint0(); var T = me.title(); if (lu.getAttribute('data-lname') !== T.name) lu.setAttribute('data-lname', T.name); var nmEl = (kEl.closest('.lub2') || kEl.parentNode).querySelector('.lub-nm'); if (nmEl && nmEl.textContent !== T.name) nmEl.textContent = T.name; if (kEl.textContent !== T.kicker) kEl.textContent = T.kicker; if (tx.textContent !== T.title) tx.textContent = T.title; if (mEl.textContent !== T.more) mEl.textContent = T.more;
         var C = me.count(); if (cnt.textContent !== C.text) cnt.textContent = C.text; fire(); };
       paint();
       lu.addEventListener('lx-when', function () { paint(); });
@@ -1093,7 +1107,10 @@
   function cn(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function sync(lu) {
     var op = lu.parentNode && lu.parentNode.querySelector('.ss-27'); if (!op) return;
-    var on = op.querySelector('.ss-ph.on'), n = cn(on && on.dataset.n), first = null;
+    /* Dec 20 23:24 (Zale via ds-905, R032 steadiness): the grid never moves on a timer. The act to keep out of the list is read once,
+       from the hero's first photo, and the big first tile is picked once per filter; a hero slide change no longer reflows the grid. */
+    if (lu._n0 == null) { var on0 = op.querySelector('.ss-ph.on') || op.querySelector('.ss-ph'); lu._n0 = cn(on0 && on0.dataset.n); }
+    var n = lu._n0, first = null;
     lu.querySelectorAll('.ss-c[data-an]').forEach(function (c) {
       var dup = !!n && cn(c.dataset.an) === n; c.classList.toggle('ss-dup', dup); c.classList.remove('ss-c1');
       if (!first && !dup && !c.hidden && c.dataset.lu === 'music') first = c;
@@ -1104,7 +1121,8 @@
     document.querySelectorAll('.ss-lu27').forEach(function (lu) {
       var op = lu.parentNode && lu.parentNode.querySelector('.ss-27'); if (!op) return;
       sync(lu);
-      try { new MutationObserver(function () { sync(lu); }).observe(op, { subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+      var sk = function () { var k = [].map.call(lu.querySelectorAll('.ss-c[data-an]'), function (c) { return c.hidden ? 0 : 1; }).join(''); if (k !== lu._k) { lu._k = k; sync(lu); } };
+      try { new MutationObserver(sk).observe(lu, { subtree: true, attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}   /* re-picks only when the filter changes */
     });
   }
   init();

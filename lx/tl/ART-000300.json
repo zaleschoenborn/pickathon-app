@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000300",
  "name": "Deer Tick",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 15,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 0
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Providence"
+   ],
+   "line": "Providence, Rhode Island band led by John McCauley, together since 2004.",
+   "ital": [
+    "Providence"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -57,7 +66,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "War Elephant made year-end lists at Cokemachineglow",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -72,7 +86,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -87,7 +106,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-06",
@@ -102,7 +126,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Born on Flag Day on Partisan",
+   "ital": [
+    "Released Born"
+   ],
+   "show": false
   },
   {
    "date": "2010-06",
@@ -117,7 +148,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Black Dirt Sessions on Partisan",
+   "ital": [
+    "Released The Black Dirt Sessions"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -132,7 +170,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Divine Providence made year-end lists at Amazon, American Songwriter and Paste",
+   "ital": [
+    "Divine Providence made year-end lists at Amazon"
+   ],
+   "show": true
   },
   {
    "date": "2011-12",
@@ -147,7 +192,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -162,7 +212,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Negativity made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-09",
@@ -177,7 +232,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Negativity (Sep 24"
+   ],
+   "line": "",
+   "ital": [
+    "Negativity (Sep 24"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -214,7 +278,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -229,7 +298,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Christgau gave Deer Tick's 2017 Vol. 2 an A-.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-09",
@@ -244,7 +318,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Deer Tick Vol. 1 on Partisan"
+   ],
+   "line": "Released Deer Tick Vol. 1 on Partisan, Knitting Factory",
+   "ital": [
+    "Released Deer Tick Vol. 1"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -259,7 +342,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Emotional Contracts made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -274,7 +362,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Coin-O-Matic on ATO",
+   "ital": [
+    "Released Coin-O-Matic"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -282,144 +377,41 @@
    "date": "2007-06-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Alex's Bar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Alex's Bar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2007-06-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alex's Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
+   "kind": "room_step",
+   "art_id": "ART-000300",
+   "baseline": true
   },
   {
    "date": "2008-07-01",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000300"
   },
   {
    "date": "2009-09-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "Bottom Lounge",
+   "label": "Now playing halls",
+   "evidence_venue": "Bottom Lounge",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000300"
   },
   {
    "date": "2009-09-27",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2009-10-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Strand",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2011-11-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2012-06-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2013-11-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2014-09-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Gas Monkey Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2015-12-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2021-11-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Newport Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2022-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "White Eagle Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2025-06-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Dillon Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2026-11-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000300"
-  },
-  {
-   "date": "2027-01-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Grand Social",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000300"
   }
  ]

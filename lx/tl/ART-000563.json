@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000563",
  "name": "Jackson Boone",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Starlit"
+   ],
+   "line": "Starlit, produced by Riley Geare",
+   "ital": [
+    "Starlit"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -101,7 +115,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A breakout set, says Vortex",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-09",
@@ -117,7 +136,12 @@
    "dup_of": "",
    "copy_date": "Sep 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Natural Changes, cut on the coast",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -125,27 +149,21 @@
    "date": "2014-08-22",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Alhambra Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Alhambra Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000563"
+   "kind": "room_step",
+   "art_id": "ART-000563",
+   "baseline": true
   },
   {
    "date": "2014-09-27",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Alberta Street Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Alberta Street Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000563"
-  },
-  {
-   "date": "2014-11-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Milk Bar",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000563"
   }
  ]

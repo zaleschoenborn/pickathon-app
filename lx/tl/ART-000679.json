@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000679",
  "name": "KING",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Steps In Time on CBS",
+   "ital": [
+    "Released Steps In Time"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -58,7 +65,16 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Story"
+   ],
+   "line": "The Story, their first EP, comes out",
+   "ital": [
+    "The Story"
+   ],
+   "show": true
   },
   {
    "date": "2011",
@@ -73,7 +89,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -88,7 +109,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "a record made year-end lists at Billboard, Exclaim! and God Is In The TV",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -104,7 +130,14 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "We Are KING, self-released",
+   "ital": [
+    "We Are KING"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -147,7 +180,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after We Are KING",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-02",
@@ -162,7 +200,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -177,7 +220,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -185,54 +233,31 @@
    "date": "2013-04-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bluebird Theater",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bluebird Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000679"
-  },
-  {
-   "date": "2013-04-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bluebird Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000679"
+   "kind": "room_step",
+   "art_id": "ART-000679",
+   "baseline": true
   },
   {
    "date": "2013-04-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fox Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Fox Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000679"
-  },
-  {
-   "date": "2016-10-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Center Stage Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000679"
   },
   {
    "date": "2024-11-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Metro Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Metro Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000679"
-  },
-  {
-   "date": "2026-11-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Button Factory",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000679"
   }
  ]

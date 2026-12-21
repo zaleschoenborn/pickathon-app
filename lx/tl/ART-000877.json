@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000877",
  "name": "Nathan Earle",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 2,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 2
  },
@@ -44,7 +44,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Thursday at the Farmhouse",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-04",
@@ -60,7 +65,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A set at Artichoke Music",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -68,19 +78,12 @@
    "date": "2018-01-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Alberta Street Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Alberta Street Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000877"
-  },
-  {
-   "date": "2018-04-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alberta Street Pub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000877"
+   "kind": "room_step",
+   "art_id": "ART-000877",
+   "baseline": true
   }
  ]
 }

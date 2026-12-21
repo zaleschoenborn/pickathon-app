@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001126",
  "name": "Sunflower Bean",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017,
   2018
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 13,
   "repeats": 2,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
@@ -36,7 +36,12 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The trio forms in Brooklyn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -51,7 +56,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Brooklyn trio of Nick Kivlen"
+   ],
+   "line": "",
+   "ital": [
+    "Brooklyn trio of Nick Kivlen"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -66,7 +80,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Human Ceremony made year-end lists at Dork, Entertainment Weekly and Esquire",
+   "ital": [
+    "Human Ceremony made year-end lists at Dork"
+   ],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -81,7 +102,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Human Ceremony (Feb 5"
+   ],
+   "line": "",
+   "ital": [
+    "Human Ceremony (Feb 5"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -124,7 +154,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -155,7 +190,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back with Twentytwo in Blue",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -170,7 +210,14 @@
    "from": "career_points",
    "dup_of": "RET:01113",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Twentytwo in Blue made year-end lists at BLARE"
+   ],
+   "show": false
   },
   {
    "date": "2018-03",
@@ -186,7 +233,12 @@
    "dup_of": "",
    "copy_date": "Mar 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Twentytwo in Blue, all three aged 22",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-03",
@@ -201,7 +253,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Twentytwo in Blue came out March 23"
+   ],
+   "line": "",
+   "ital": [
+    "Twentytwo in Blue came out March 23"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -216,7 +277,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Headful of Sugar made year-end lists at Rough Trade UK and Under the Radar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-05",
@@ -232,7 +298,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Headful of Sugar comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -248,7 +319,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mortal Primetime comes out, produced by the band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -263,7 +339,14 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Mortal Primetime made year-end lists at Dork, No Ripcord and Rolling Stone",
+   "ital": [
+    "Mortal Primetime made year-end lists at Dork"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -271,108 +354,41 @@
    "date": "2014-08-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Glasslands Gallery",
+   "label": "Now playing clubs",
+   "evidence_venue": "Glasslands Gallery",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001126"
-  },
-  {
-   "date": "2014-08-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Baby's All Right",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001126"
+   "kind": "room_step",
+   "art_id": "ART-001126",
+   "baseline": true
   },
   {
    "date": "2015-05-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "Molotow Club",
+   "label": "Now playing halls",
+   "evidence_venue": "Molotow Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001126"
-  },
-  {
-   "date": "2016-10-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Columbus Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001126"
-  },
-  {
-   "date": "2017-08-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Folkteatern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001126"
   },
   {
    "date": "2017-11-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "O2 Academy Leeds",
+   "label": "Now playing theaters",
+   "evidence_venue": "O2 Academy Leeds",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001126"
   },
   {
    "date": "2018-10-06",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001126"
-  },
-  {
-   "date": "2018-10-06",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001126"
-  },
-  {
-   "date": "2019-07-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Crescent",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001126"
-  },
-  {
-   "date": "2022-05-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001126"
-  },
-  {
-   "date": "2023-03-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hole In The Wall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001126"
-  },
-  {
-   "date": "2025-05-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Warsaw",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001126"
   }
  ]

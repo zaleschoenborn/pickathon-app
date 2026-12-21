@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001252",
  "name": "This Is Lorelei",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Started by singer"
+   ],
+   "line": "",
+   "ital": [
+    "Started by singer"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -71,7 +80,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Edge at one in the morning",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -87,7 +101,14 @@
    "dup_of": "",
    "copy_date": "Jun 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Box for Buddy, Box for Star",
+   "ital": [
+    "Box for Buddy"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -103,7 +124,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for MJ Lenderman at the 9:30 Club",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -118,7 +144,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Holo Boy made year-end lists at Uproxx",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-12",
@@ -133,7 +164,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Album Holo Boy"
+   ],
+   "line": "Album Holo Boy released on Double Double Whammy on December 12, 2025.",
+   "ital": [
+    "Album Holo Boy"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -149,7 +189,14 @@
    "dup_of": "",
    "copy_date": "Sep 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Singer in My Band, on Matador",
+   "ital": [
+    "The Singer in My Band"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -164,7 +211,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-11",
@@ -179,7 +231,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Webster Hall headline show (Nov 6 2026)",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -187,54 +244,31 @@
    "date": "2017-04-18",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Empty Bottle",
+   "label": "Now playing clubs",
+   "evidence_venue": "Empty Bottle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001252"
-  },
-  {
-   "date": "2017-04-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Empty Bottle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001252"
+   "kind": "room_step",
+   "art_id": "ART-001252",
+   "baseline": true
   },
   {
    "date": "2025-06-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cactus Club",
+   "label": "Now playing halls",
+   "evidence_venue": "Cactus Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001252"
-  },
-  {
-   "date": "2025-12-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001252"
   },
   {
    "date": "2026-10-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001252"
-  },
-  {
-   "date": "2026-10-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001252"
   }
  ]

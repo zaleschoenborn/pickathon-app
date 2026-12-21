@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001195",
  "name": "The Kernal",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 3,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 2
  },
@@ -32,7 +32,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Three albums form his run: Farewellhello"
+   ],
+   "line": "",
+   "ital": [
+    "Three albums form his run: Farewellhello"
+   ],
+   "show": false
   },
   {
    "date": "2022-01",
@@ -48,7 +57,16 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Listen To The Blood"
+   ],
+   "line": "Listen To The Blood, with Ben Tanner",
+   "ital": [
+    "Listen To The Blood"
+   ],
+   "show": true
   },
   {
    "date": "2025-01",
@@ -64,7 +82,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Ryman, with Paul Cauthen",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -72,81 +95,31 @@
    "date": "2012-10-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Bishop",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Bishop",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001195"
-  },
-  {
-   "date": "2012-11-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "McGonigel's Mucky Duck",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001195"
+   "kind": "room_step",
+   "art_id": "ART-001195",
+   "baseline": true
   },
   {
    "date": "2013-01-31",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Masquerade",
+   "label": "Now playing halls",
+   "evidence_venue": "The Masquerade",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001195"
-  },
-  {
-   "date": "2013-09-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Charleston Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001195"
-  },
-  {
-   "date": "2014-02-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "New Brookland Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001195"
   },
   {
    "date": "2014-05-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Rustic",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Rustic",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001195"
-  },
-  {
-   "date": "2018-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001195"
-  },
-  {
-   "date": "2019-03-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Radio Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001195"
-  },
-  {
-   "date": "2022-12-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Soul Kitchen",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001195"
   }
  ]

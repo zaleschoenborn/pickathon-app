@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001273",
  "name": "Town Mountain",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009,
   2010,
@@ -18,7 +18,7 @@
  "counts": {
   "beats": 22,
   "repeats": 1,
-  "rooms": 12,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 7
  },
@@ -38,7 +38,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Town Mountain starts in Asheville",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -53,7 +58,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Asheville"
+   ],
+   "line": "",
+   "ital": [
+    "Asheville"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -68,7 +82,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -83,7 +102,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -98,7 +122,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -113,7 +142,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Asheville"
+   ],
+   "line": "",
+   "ital": [
+    "Asheville"
+   ],
+   "show": false
   },
   {
    "date": "2009",
@@ -144,7 +182,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -175,7 +218,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Friday night in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-05",
@@ -190,7 +238,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Town Mountain's first label album"
+   ],
+   "line": "Town Mountain's first label album, Steady Operator, came out on Pinecastle Records.",
+   "ital": [
+    "Town Mountain's first label album"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -205,7 +262,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -220,7 +282,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -235,7 +302,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -250,7 +322,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Two IBMA Emerging Artist of the Year nominations (2014, 2017).",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -287,7 +364,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Southern Crescent that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -302,7 +384,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "2016 album Southern Crescent charted in the top ten; later signed to New West.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -317,7 +404,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Southern Crescent"
+   ],
+   "line": "",
+   "ital": [
+    "Southern Crescent"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -332,7 +428,12 @@
    "from": "career_points",
    "dup_of": "RET:00422",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Southern Crescent charted in the top ten; the band later signed with New West.",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-06",
@@ -347,7 +448,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -384,7 +490,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Made with Caleb Klauder",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -399,7 +510,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -415,7 +531,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Lines in the Levee comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-08",
@@ -431,7 +552,12 @@
    "dup_of": "",
    "copy_date": "Aug 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Announce they will stop touring",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -439,108 +565,31 @@
    "date": "2005-05-26",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001273"
-  },
-  {
-   "date": "2005-05-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001273"
+   "kind": "room_step",
+   "art_id": "ART-001273",
+   "baseline": true
   },
   {
    "date": "2007-02-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Freight",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Freight",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001273"
-  },
-  {
-   "date": "2007-02-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Freight",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001273"
-  },
-  {
-   "date": "2008-09-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001273"
-  },
-  {
-   "date": "2009-11-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Randy Wood Guitars",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001273"
-  },
-  {
-   "date": "2010-05-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Orange Peel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001273"
-  },
-  {
-   "date": "2011-06-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Bottleneck",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001273"
-  },
-  {
-   "date": "2013-07-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001273"
-  },
-  {
-   "date": "2014-12-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Isis Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001273"
-  },
-  {
-   "date": "2015-01-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Terminal West",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001273"
   },
   {
    "date": "2016-05-25",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Minglewood Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Minglewood Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001273"
   }
  ]

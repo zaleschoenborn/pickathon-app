@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000142",
  "name": "Broken Social Scene",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 22,
   "repeats": 1,
-  "rooms": 18,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 6
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Feel Good Lost on Noise Factory"
+   ],
+   "line": "Released Feel Good Lost on Noise Factory, Arts & Crafts",
+   "ital": [
+    "Released Feel Good Lost"
+   ],
+   "show": false
   },
   {
    "date": "2002-10",
@@ -57,7 +66,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released You Forgot It in People on Arts & Crafts, Paper Bag",
+   "ital": [
+    "Released You Forgot It in People"
+   ],
+   "show": false
   },
   {
    "date": "2003",
@@ -72,7 +88,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003",
@@ -87,7 +108,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Group of the Year (2003–present), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2003",
@@ -102,7 +128,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "You Forgot It in People made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -117,7 +148,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005-10",
@@ -132,7 +168,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Broken Social Scene on Arts & Crafts"
+   ],
+   "line": "Released Broken Social Scene on Arts & Crafts, City Slang",
+   "ital": [
+    "Released Broken Social Scene"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -148,7 +193,12 @@
    "dup_of": "",
    "copy_date": "2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Second Juno for Alternative Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -163,7 +213,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006-03",
@@ -178,7 +233,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released See You on the Moon!: Songs for Kids of All Ages",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -193,7 +253,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Forgiveness Rock Record made year-end lists at Consequence of Sound, NME and No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-06",
@@ -208,7 +273,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -224,7 +294,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The collective declares an open-ended hiatus",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -239,7 +314,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Recording Package of the Year (2010–2017), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -255,7 +335,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "All fifteen members return for Hug of Thunder",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -270,7 +355,14 @@
    "from": "career_points",
    "dup_of": "RET:01098",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Hug of Thunder made year-end lists at BrooklynVegan, Diffuser and Double J",
+   "ital": [
+    "Hug of Thunder made year-end lists at BrooklynVegan"
+   ],
+   "show": false
   },
   {
    "date": "2017-03",
@@ -285,7 +377,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-07",
@@ -300,7 +397,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Hug of Thunder"
+   ],
+   "line": "",
+   "ital": [
+    "Hug of Thunder"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -337,7 +443,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Headlining the twentieth",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -353,7 +464,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Two new EPs follow the farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-02",
@@ -368,7 +484,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-05",
@@ -384,7 +505,16 @@
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Remember the Humans"
+   ],
+   "line": "Remember the Humans, a new album",
+   "ital": [
+    "Remember the Humans"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -392,162 +522,51 @@
    "date": "2001-05-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Lee's Palace",
+   "label": "Now playing clubs",
+   "evidence_venue": "Lee's Palace",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2001-09-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "La Sala Rossa",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
+   "kind": "room_step",
+   "art_id": "ART-000142",
+   "baseline": true
   },
   {
    "date": "2003-02-03",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Phoenix Concert Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Phoenix Concert Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2003-12-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Phoenix Concert Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000142"
   },
   {
    "date": "2004-07-28",
    "tier": 2,
    "word": "Theaters",
-   "venue": "First Avenue",
+   "label": "Now playing theaters",
+   "evidence_venue": "First Avenue",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2004-07-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000142"
   },
   {
    "date": "2008-08-21",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Gallivan Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Gallivan Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2011-07-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wildhorse Saloon",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000142"
   },
   {
    "date": "2011-09-06",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Bank of America Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Bank of America Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2012-06-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Massey Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2016-07-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2017-09-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Fillmore Detroit",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2020-12-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Paradise Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2022-09-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Fox Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2024-09-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2025-10-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "London Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2026-11-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Golden State Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2027-03-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ex Theater Roppongi",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000142"
   }
  ]

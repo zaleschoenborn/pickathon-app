@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000463",
  "name": "Fust",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 1,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 5
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Evil Joy on Dear Life",
+   "ital": [
+    "Released Evil Joy"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -57,7 +64,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Genevieve made year-end lists at The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -73,7 +85,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Genevieve, on Dear Life",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -110,7 +127,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Windmill, the Slab, the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -126,7 +148,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Headlining Avondale Brewing, then Nelsonville that spring",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -141,7 +168,14 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Big Ugly made year-end lists at Paste, Slant Magazine and TIME",
+   "ital": [
+    "Big Ugly made year-end lists at Paste"
+   ],
+   "show": false
   },
   {
    "date": "2025-03",
@@ -157,7 +191,16 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 9"
+   ],
+   "line": "Big Ugly, No. 9 on TIME's best of 2025",
+   "ital": [
+    "Big Ugly"
+   ],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -172,7 +215,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Spangled on Paste's best songs of 2025 so far.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-12",
@@ -187,7 +235,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Spangled named on NPR Music's best songs of 2025.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -203,7 +256,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Treefort, Red Wing and the Green River Festival",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -211,19 +269,12 @@
    "date": "2023-07-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Camel",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Camel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000463"
-  },
-  {
-   "date": "2023-07-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Quarry House Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000463"
+   "kind": "room_step",
+   "art_id": "ART-000463",
+   "baseline": true
   }
  ]
 }

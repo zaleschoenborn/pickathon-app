@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001206",
  "name": "The Old Believers",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 2,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 1
  },
@@ -32,7 +32,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Old Lady Drivers on Earache",
+   "ital": [
+    "Released Old Lady Drivers"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -48,7 +55,16 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Eight Golden Greats"
+   ],
+   "line": "Eight Golden Greats, on Fine/Romantic",
+   "ital": [
+    "Eight Golden Greats"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -56,19 +72,12 @@
    "date": "2010-03-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Cedar Cultural Center",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Cedar Cultural Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001206"
-  },
-  {
-   "date": "2010-03-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Cedar Cultural Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001206"
+   "kind": "room_step",
+   "art_id": "ART-001206",
+   "baseline": true
   }
  ]
 }

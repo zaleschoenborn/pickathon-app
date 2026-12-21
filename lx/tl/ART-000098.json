@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000098",
  "name": "Black Mountain",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2011,
   2016
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 0
  },
@@ -43,7 +43,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Alternative Album of the Year (2003–present), Juno",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005-01",
@@ -58,7 +63,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Black Mountain on Jagjaguwar",
+   "ital": [
+    "Released Black Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2008",
@@ -73,7 +85,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -88,7 +105,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "In The Future made year-end lists at A.V. Club, PopMatters and Q",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -103,7 +125,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -118,7 +145,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Wilderness Heart made year-end lists at No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-08",
@@ -133,7 +165,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -164,7 +201,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -201,7 +243,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -216,7 +263,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "IV made year-end lists at Under the Radar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-04",
@@ -231,7 +283,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "IV (Apr 1"
+   ],
+   "line": "",
+   "ital": [
+    "IV (Apr 1"
+   ],
+   "show": false
   },
   {
    "date": "2019-05",
@@ -246,7 +307,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -254,144 +320,41 @@
    "date": "2004-02-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Independent",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Independent",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2004-02-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Independent",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
+   "kind": "room_step",
+   "art_id": "ART-000098",
+   "baseline": true
   },
   {
    "date": "2005-03-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Crocodile",
+   "label": "Now playing halls",
+   "evidence_venue": "The Crocodile",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000098"
   },
   {
    "date": "2005-08-02",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Air Canada Centre",
+   "label": "Now playing arenas",
+   "evidence_venue": "Air Canada Centre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000098"
   },
   {
    "date": "2005-11-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Feierwerk",
+   "label": "Now playing theaters",
+   "evidence_venue": "Feierwerk",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2005-11-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Feierwerk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2008-08-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Royal Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2010-10-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2011-04-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gagarin 205",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2012-08-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Starlite Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2015-06-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arena Wien",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2017-03-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2019-10-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cirque Royal / Koninklijk Circus",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2024-09-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2025-02-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rickshaw Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000098"
-  },
-  {
-   "date": "2026-07-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "dB’s",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000098"
   }
  ]

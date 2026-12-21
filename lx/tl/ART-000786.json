@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000786",
  "name": "Margo Cilker",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,12 +15,12 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Margo Cilker is an Eastern Oregon songwriter who came up around cowboys and ranches. Her debut, Pohorylle, came out November 5, 2021 on Portland's Fluff & Gravy, produced by Sera Cahoone.",
+  "closed": "Margo Cilker came up in Eastern Oregon around cowboys and ranches. Her debut, Pohorylle, came out November 5, 2021 on Portland's Fluff & Gravy, produced by Sera Cahoone.",
   "p2": "In 2022 she played the Paddock on Friday, the Woods on Saturday and the Lucky Barn on Sunday, and Curation paired her with Chef Deepak Saxena of DesiPDX. Pickathon also sat in while she recorded a session at the Pumphouse.",
   "p3": "Her 2023 album, Valley of Heart's Delight, made two year-end lists, MOJO and Rolling Stone among them. In 2026 Little White Cross landed on Uncut's list of the 80 best albums of the year.",
   "caption_2026": "Eastern Oregon songwriter",
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Pohorylle made year-end lists at Stereogum and The Observer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-11",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "Nov 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Pohorylle"
+   ],
+   "line": "Pohorylle, produced by Sera Cahoone",
+   "ital": [
+    "Pohorylle"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -107,7 +121,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Four sets in one weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -123,7 +142,16 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 5"
+   ],
+   "line": "No. 5 on Rolling Stone's country list",
+   "ital": [
+    "No. 5"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -139,7 +167,12 @@
    "dup_of": "",
    "copy_date": "Sep 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Valley of Heart's Delight",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -155,7 +188,14 @@
    "dup_of": "",
    "copy_date": "Oct 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Little White Cross comes out on Fossil",
+   "ital": [
+    "Little White Cross comes"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -163,54 +203,31 @@
    "date": "2017-01-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hotel Utah Saloon",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hotel Utah Saloon",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000786"
-  },
-  {
-   "date": "2017-01-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hotel Utah Saloon",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000786"
+   "kind": "room_step",
+   "art_id": "ART-000786",
+   "baseline": true
   },
   {
    "date": "2019-12-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Kafe Antzokia",
+   "label": "Now playing halls",
+   "evidence_venue": "Kafe Antzokia",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000786"
-  },
-  {
-   "date": "2022-09-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000786"
   },
   {
    "date": "2023-05-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Flavel House Museum",
+   "label": "Now playing theaters",
+   "evidence_venue": "Flavel House Museum",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000786"
-  },
-  {
-   "date": "2025-02-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000786"
   }
  ]

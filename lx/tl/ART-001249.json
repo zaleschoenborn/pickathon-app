@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001249",
  "name": "Theo Lawrence",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Fnac's find of the month, his first album",
+   "ital": [
+    "Fnac's find of the month"
+   ],
+   "show": true
   },
   {
    "date": "2019-10",
@@ -50,7 +57,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Sauce Piquante",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023-02",
@@ -66,7 +78,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Chérie, made in Austin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -103,7 +120,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Cherry Hill, the Edge, the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -118,7 +140,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -134,7 +161,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Louisville Palace and the Capitol Theatre",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -150,7 +182,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Havin' a Talk, duets with Melissa Carper",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -158,90 +195,31 @@
    "date": "2016-01-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The End",
+   "label": "Now playing clubs",
+   "evidence_venue": "The End",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001249"
-  },
-  {
-   "date": "2016-01-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The End",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001249"
+   "kind": "room_step",
+   "art_id": "ART-001249",
+   "baseline": true
   },
   {
    "date": "2019-04-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Podium Victorie",
+   "label": "Now playing halls",
+   "evidence_venue": "Podium Victorie",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001249"
-  },
-  {
-   "date": "2019-04-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Podium Victorie",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001249"
   },
   {
    "date": "2021-12-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "6MIC",
+   "label": "Now playing theaters",
+   "evidence_venue": "6MIC",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001249"
-  },
-  {
-   "date": "2022-07-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Dalhalla",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001249"
-  },
-  {
-   "date": "2023-05-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sala X",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001249"
-  },
-  {
-   "date": "2024-09-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001249"
-  },
-  {
-   "date": "2025-11-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Capitol Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001249"
-  },
-  {
-   "date": "2026-01-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sagebrush",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001249"
   }
  ]

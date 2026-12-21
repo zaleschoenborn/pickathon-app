@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000693",
  "name": "L'Rain",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -50,7 +55,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A self-titled debut on Astro Nautico",
+   "ital": [
+    "A self-titled debut"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -65,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "L'Rain made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -81,7 +98,14 @@
    "dup_of": "",
    "copy_date": "Jun 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Fatigue, The Wire's album of the year",
+   "ital": [
+    "Fatigue"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -118,7 +142,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Experimental loops at the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -134,7 +163,16 @@
    "dup_of": "",
    "copy_date": "Oct 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 7"
+   ],
+   "line": "I Killed Your Dog, Paste's No. 7",
+   "ital": [
+    "I Killed Your Dog"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -149,7 +187,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "fata morgana made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -165,7 +208,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "fata morgana comes out on Mexican Summer",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -173,54 +221,31 @@
    "date": "2023-04-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Sage Gateshead",
+   "label": "Now playing theaters",
+   "evidence_venue": "Sage Gateshead",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000693"
-  },
-  {
-   "date": "2023-04-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Usher Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000693"
+   "kind": "room_step",
+   "art_id": "ART-000693",
+   "baseline": true
   },
   {
    "date": "2023-10-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Johnny Brenda's",
+   "label": "Now playing clubs",
+   "evidence_venue": "Johnny Brenda's",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000693"
   },
   {
    "date": "2023-11-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Iron City",
+   "label": "Now playing halls",
+   "evidence_venue": "Iron City",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000693"
-  },
-  {
-   "date": "2024-05-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Columbus Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000693"
-  },
-  {
-   "date": "2025-07-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Union Pool",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000693"
   }
  ]

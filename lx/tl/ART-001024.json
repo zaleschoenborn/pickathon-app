@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001024",
  "name": "Rumbo Tumba",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -35,7 +35,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "His music picked for Apple TV's Long Way Up",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-09",
@@ -65,7 +75,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -102,7 +117,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Three sets in two days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -118,7 +138,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Berkeley's Freight and Salvage",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -135,7 +160,12 @@
    "dup_of": "",
    "url": "https://www.songkick.com/de/concerts/43297945-rumbo-tumba-at-icicle-creek-center-for-the-arts",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -143,36 +173,21 @@
    "date": "2019-03-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Le Hasard Ludique",
+   "label": "Now playing clubs",
+   "evidence_venue": "Le Hasard Ludique",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001024"
-  },
-  {
-   "date": "2019-03-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Le Hasard Ludique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001024"
+   "kind": "room_step",
+   "art_id": "ART-001024",
+   "baseline": true
   },
   {
    "date": "2022-04-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "La Gaité Lyrique",
+   "label": "Now playing halls",
+   "evidence_venue": "La Gaité Lyrique",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001024"
-  },
-  {
-   "date": "2025-11-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Niceto Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001024"
   }
  ]

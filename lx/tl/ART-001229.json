@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001229",
  "name": "The Two Man Gentlemen Band",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 6,
   "first_reach": 6,
   "with_copy_text": 3
  },
@@ -33,7 +33,16 @@
    "dup_of": "",
    "copy_date": "2005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Busking in Central Park"
+   ],
+   "line": "Busking in Central Park, a first record",
+   "ital": [
+    "Busking in Central Park"
+   ],
+   "show": true
   },
   {
    "date": "2005",
@@ -48,7 +57,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Duo of Andy Bean (banjo"
+   ],
+   "line": "",
+   "ital": [
+    "Duo of Andy Bean (banjo"
+   ],
+   "show": false
   },
   {
    "date": "2006",
@@ -63,7 +81,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Albums on Serious Business Records included Great Calamities"
+   ],
+   "line": "",
+   "ital": [
+    "Albums"
+   ],
+   "show": false
   },
   {
    "date": "2009-05",
@@ -79,7 +106,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Drip Dryin', on Serious Business Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-05",
@@ -94,7 +126,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [
+    "Two at a Time"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -110,7 +149,12 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The theme for Disney's Wander Over Yonder",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,144 +162,61 @@
    "date": "2007-07-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001229"
+   "kind": "room_step",
+   "art_id": "ART-001229",
+   "baseline": true
   },
   {
    "date": "2007-07-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001229"
   },
   {
    "date": "2007-11-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Southpaw Music & Entertainment",
+   "label": "Now playing clubs",
+   "evidence_venue": "Southpaw Music & Entertainment",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001229"
   },
   {
    "date": "2007-11-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Southpaw Music & Entertainment",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001229"
-  },
-  {
-   "date": "2007-11-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Southpaw Music & Entertainment",
+   "label": "Now playing clubs",
+   "evidence_venue": "Southpaw Music & Entertainment",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001229"
-  },
-  {
-   "date": "2007-11-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Southpaw Music & Entertainment",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001229"
   },
   {
    "date": "2009-08-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cumberland Caverns",
+   "label": "Now playing halls",
+   "evidence_venue": "Cumberland Caverns",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001229"
   },
   {
    "date": "2009-08-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cumberland Caverns",
+   "label": "Now playing halls",
+   "evidence_venue": "Cumberland Caverns",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001229"
-  },
-  {
-   "date": "2010-10-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001229"
-  },
-  {
-   "date": "2010-10-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001229"
-  },
-  {
-   "date": "2011-08-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001229"
-  },
-  {
-   "date": "2011-08-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001229"
-  },
-  {
-   "date": "2014-08-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Eden Court Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001229"
-  },
-  {
-   "date": "2014-08-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Eden Court Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001229"
-  },
-  {
-   "date": "2015-04-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Charleston Pour House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001229"
-  },
-  {
-   "date": "2015-04-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Charleston Pour House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001229"
   }
  ]

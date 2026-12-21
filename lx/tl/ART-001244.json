@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001244",
  "name": "Thee Oh Sees",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 30,
   "repeats": 2,
-  "rooms": 14,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 2
  },
@@ -32,7 +32,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released OCS on tUMULt",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004",
@@ -47,7 +52,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-04",
@@ -62,7 +72,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Master's Bedroom Is Worth Spending a Night In on Castle Face, Tomlab",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-04",
@@ -77,7 +92,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Help on In The Red",
+   "ital": [
+    "Released Help"
+   ],
+   "show": false
   },
   {
    "date": "2009-10",
@@ -92,7 +114,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Dog Poison on Castle Face",
+   "ital": [
+    "Released Dog Poison"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -107,7 +136,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Warm Slime made year-end lists at American Songwriter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -122,7 +156,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Castlemania made year-end lists at Tiny Mix Tapes",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -137,7 +176,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Carrion Crawler / The Dream made year-end lists at Amazon and Tiny Mix Tapes",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-11",
@@ -153,7 +197,16 @@
    "dup_of": "",
    "copy_date": "Nov 2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Carrion Crawler/The Dream"
+   ],
+   "line": "Carrion Crawler/The Dream, two drum sets",
+   "ital": [
+    "Carrion Crawler/The Dream"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -168,7 +221,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Carrion Crawler / The Dream made year-end lists at Time Out London",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -183,7 +241,14 @@
    "from": "career_points",
    "dup_of": "RET:00825",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Putrifiers II made year-end lists at Crack Magazine, Piccadilly Records and SPIN",
+   "ital": [
+    "Putrifiers II made year-end lists at Crack Magazine"
+   ],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -199,7 +264,16 @@
    "dup_of": "",
    "copy_date": "Sep 2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Putrifiers II comes"
+   ],
+   "line": "Putrifiers II comes out on In the Red",
+   "ital": [
+    "Putrifiers II comes"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -214,7 +288,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Floating Coffin made year-end lists at No Ripcord, PopMatters and Time Out London",
+   "ital": [
+    "Floating Coffin made year-end lists at No Ripcord"
+   ],
+   "show": true
   },
   {
    "date": "2014-04",
@@ -229,7 +310,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Drop on Castle Face",
+   "ital": [
+    "Released Drop"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -244,7 +332,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Mutilator Defeated at Last made year-end lists at FLOOD, Pretty Much Amazing and Reverb",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-05",
@@ -259,7 +352,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Mutilator Defeated At Last (May 18"
+   ],
+   "line": "",
+   "ital": [
+    "Mutilator Defeated At Last (May 18"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -274,7 +376,12 @@
    "from": "career_points",
    "dup_of": "RET:01496",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-08",
@@ -289,7 +396,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A Weird Exits followed in 2016 with two drummers, and Flood rated it 8/10.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-11",
@@ -304,7 +416,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released An Odd Entrances on Castle Face",
+   "ital": [
+    "Released An Odd Entrances"
+   ],
+   "show": false
   },
   {
    "date": "2017-08",
@@ -319,7 +438,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "Thee"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-11",
@@ -334,7 +460,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Memory of a Cut off Head on Castle Face",
+   "ital": [
+    "Released Memory of a Cut off Head"
+   ],
+   "show": false
   },
   {
    "date": "2018-08",
@@ -349,7 +482,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Smote Reverser on Castle Face",
+   "ital": [
+    "Released Smote Reverser"
+   ],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -364,7 +504,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Face Stabber on Castle Face",
+   "ital": [
+    "Released Face Stabber"
+   ],
+   "show": false
   },
   {
    "date": "2020-09",
@@ -379,7 +526,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Protean Threat on Castle Face",
+   "ital": [
+    "Released Protean Threat"
+   ],
+   "show": false
   },
   {
    "date": "2020-10",
@@ -394,7 +548,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Metamorphosed on Rock Is Hell",
+   "ital": [
+    "Released Metamorphosed"
+   ],
+   "show": false
   },
   {
    "date": "2022-08",
@@ -409,7 +570,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released A Foul Form on Castle Face",
+   "ital": [
+    "Released A Foul Form"
+   ],
+   "show": false
   },
   {
    "date": "2023-08",
@@ -424,7 +592,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Intercepted Message on In The Red",
+   "ital": [
+    "Released Intercepted Message"
+   ],
+   "show": false
   },
   {
    "date": "2024-08",
@@ -439,7 +614,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released SORCS 80 on Castle Face",
+   "ital": [
+    "Released SORCS 80"
+   ],
+   "show": false
   },
   {
    "date": "2025-08",
@@ -454,7 +636,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released ABOMINATION REVEALED AT LAST on Deathgod Corp",
+   "ital": [
+    "Released ABOMINATION REVEALED AT LAST"
+   ],
+   "show": false
   },
   {
    "date": "2026-06",
@@ -469,7 +658,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released OFF COURSE on Deathgod Corp",
+   "ital": [
+    "Released OFF COURSE"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -477,126 +673,41 @@
    "date": "2004-06-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hemlock Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hemlock Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2004-06-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hemlock Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
+   "kind": "room_step",
+   "art_id": "ART-001244",
+   "baseline": true
   },
   {
    "date": "2008-06-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Forum",
+   "label": "Now playing theaters",
+   "evidence_venue": "Forum",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001244"
   },
   {
    "date": "2008-06-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2008-06-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neumos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2009-10-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Earl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2010-05-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Butlins Minehead Resort",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2011-12-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Depot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2014-08-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001244"
   },
   {
    "date": "2015-08-23",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Los Angeles Memorial Sports Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Los Angeles Memorial Sports Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2017-09-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trocadero Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2018-07-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Academy Leeds",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2020-12-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Majestic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2021-11-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "L'Aéronef",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001244"
   }
  ]

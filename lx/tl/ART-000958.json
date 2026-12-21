@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000958",
  "name": "Portugal. The Man",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 0,
-  "rooms": 17,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-09",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -64,7 +74,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-06",
@@ -79,7 +94,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-07",
@@ -94,7 +114,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-11",
@@ -109,7 +134,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-01",
@@ -125,7 +155,12 @@
    "dup_of": "",
    "copy_date": "Jan 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy for Feel It Still",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -140,7 +175,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-09",
@@ -155,7 +195,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -170,7 +215,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -201,7 +251,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Saturday night on the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -217,7 +272,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A surprise EP on their own KNIK imprint",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -233,7 +293,14 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Shish, their tenth album, on KNIK",
+   "ital": [
+    "Shish"
+   ],
+   "show": true
   },
   {
    "date": "2025-12",
@@ -248,7 +315,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -256,153 +328,51 @@
    "date": "2004-10-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Blind Pig",
+   "label": "Now playing clubs",
+   "evidence_venue": "Blind Pig",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2004-10-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blind Pig",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000958"
+   "kind": "room_step",
+   "art_id": "ART-000958",
+   "baseline": true
   },
   {
    "date": "2006-10-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "Backstage",
+   "label": "Now playing halls",
+   "evidence_venue": "Backstage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2006-10-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Backstage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000958"
   },
   {
    "date": "2006-10-28",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Kulturzentrum Schlachthof Wiesbaden",
+   "label": "Now playing theaters",
+   "evidence_venue": "Kulturzentrum Schlachthof Wiesbaden",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2008-09-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Werkstätten- & Kulturhaus (WUK)",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000958"
   },
   {
    "date": "2013-07-05",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2014-08-11",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2015-05-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Masquerade",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2016-11-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2017-07-22",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2019-07-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Criterion",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000958"
   },
   {
    "date": "2019-09-03",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Bank of America Stadium",
+   "label": "Now playing arenas",
+   "evidence_venue": "Bank of America Stadium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2021-09-21",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Ogden Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2022-04-09",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Value City Arena, Schottenstein Center, Ohio State University",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2023-07-21",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000958"
-  },
-  {
-   "date": "2025-11-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mission Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000958"
   }
  ]

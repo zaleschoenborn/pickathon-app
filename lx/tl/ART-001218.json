@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001218",
  "name": "The Shivas",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -33,7 +33,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "High school best friends start the band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-04",
@@ -49,7 +54,16 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Whiteout!"
+   ],
+   "line": "Whiteout!, on K and Burger",
+   "ital": [
+    "Whiteout!"
+   ],
+   "show": true
   },
   {
    "date": "2016-05",
@@ -64,7 +78,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released A Tribute to Pet Sounds",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-09",
@@ -79,7 +98,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Feels So Good // Feels So Bad on Tender Loving Empire",
+   "ital": [
+    "Released Feels So Good // Feels So Bad"
+   ],
+   "show": false
   },
   {
    "date": "2024-07",
@@ -95,7 +121,12 @@
    "dup_of": "",
    "copy_date": "Jul 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Can't Stop Coming Around",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -111,7 +142,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Reeperbahn in Hamburg, then London's Moth Club",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -119,72 +155,31 @@
    "date": "2017-07-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "MusicBox",
+   "label": "Now playing halls",
+   "evidence_venue": "MusicBox",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001218"
+   "kind": "room_step",
+   "art_id": "ART-001218",
+   "baseline": true
   },
   {
    "date": "2017-08-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Neurolux",
+   "label": "Now playing clubs",
+   "evidence_venue": "Neurolux",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001218"
-  },
-  {
-   "date": "2017-12-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Foro independencia",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001218"
-  },
-  {
-   "date": "2019-04-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001218"
   },
   {
    "date": "2019-05-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Recinto Ferial de La Fica",
+   "label": "Now playing theaters",
+   "evidence_venue": "Recinto Ferial de La Fica",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001218"
-  },
-  {
-   "date": "2022-05-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001218"
-  },
-  {
-   "date": "2023-07-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001218"
-  },
-  {
-   "date": "2026-12-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Majestic Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001218"
   }
  ]

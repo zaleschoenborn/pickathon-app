@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000540",
  "name": "I'm With Her",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 16,
   "repeats": 1,
-  "rooms": 8,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Sara Watkins"
+   ],
+   "line": "",
+   "ital": [
+    "Sara Watkins"
+   ],
+   "show": false
   },
   {
    "date": "2015-01",
@@ -58,7 +67,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First trio show, Celtic Connections",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -73,7 +87,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -104,7 +123,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "See You Around, months old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -119,7 +143,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -134,7 +163,12 @@
    "from": "career_points",
    "dup_of": "RET:01807",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "See You Around made year-end lists at Paste and PopMatters",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-02",
@@ -150,7 +184,16 @@
    "dup_of": "",
    "copy_date": "Feb 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "See You Around"
+   ],
+   "line": "See You Around, made at Real World Studios",
+   "ital": [
+    "See You Around"
+   ],
+   "show": true
   },
   {
    "date": "2018-02",
@@ -165,7 +208,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -181,7 +229,12 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Americana Duo/Group of the Year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-01",
@@ -196,7 +249,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy win Best American Roots Song for 'Call My Name' (Jan 26 2020)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -212,7 +270,12 @@
    "dup_of": "",
    "copy_date": "May 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Wild and Clear and Blue, on Rounder",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -227,7 +290,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Wild and Clear and Blue made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-11",
@@ -242,7 +310,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -257,7 +330,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Song of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -272,7 +350,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Hen's Teeth on Sub Pop",
+   "ital": [
+    "Released Hen's Teeth"
+   ],
+   "show": false
   },
   {
    "date": "2026-02",
@@ -287,7 +372,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -295,72 +385,41 @@
    "date": "2017-08-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Atlanta Botanical Garden",
+   "label": "Now playing theaters",
+   "evidence_venue": "Atlanta Botanical Garden",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000540"
-  },
-  {
-   "date": "2017-08-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Atlanta Botanical Garden",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000540"
+   "kind": "room_step",
+   "art_id": "ART-000540",
+   "baseline": true
   },
   {
    "date": "2018-01-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bush Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bush Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000540"
   },
   {
    "date": "2018-03-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "Variety Playhouse",
+   "label": "Now playing halls",
+   "evidence_venue": "Variety Playhouse",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000540"
   },
   {
    "date": "2018-08-17",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000540"
-  },
-  {
-   "date": "2024-08-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Studio at the Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000540"
-  },
-  {
-   "date": "2025-09-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grand Ole Opry House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000540"
-  },
-  {
-   "date": "2026-06-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Castro Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000540"
   }
  ]

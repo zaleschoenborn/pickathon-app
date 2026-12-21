@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000521",
  "name": "Hiss Golden Messenger",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014,
   2015,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 27,
   "repeats": 4,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 7
  },
@@ -45,7 +45,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Hiss Golden Messenger starts in Durham",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -60,7 +65,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "M.C. Taylor and Scott Hirsch's project"
+   ],
+   "line": "",
+   "ital": [
+    "M.C. Taylor and Scott Hirsch's project"
+   ],
+   "show": false
   },
   {
    "date": "2009-05",
@@ -75,7 +89,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Country Hai East Cotton",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -90,7 +109,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-11",
@@ -105,7 +129,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Poor Moon on Tompkins Square",
+   "ital": [
+    "Released Poor Moon"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -120,7 +151,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Haw made year-end lists at Uncut, Urban Outfitters and eMusic",
+   "ital": [
+    "Haw made year-end lists at Uncut"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -163,7 +201,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "First visit to the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -178,7 +221,12 @@
    "from": "career_points",
    "dup_of": "RET:01137",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Lateness of Dancers made year-end lists at American Songwriter, Consequence of Sound and Grantland",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -193,7 +241,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Lateness of Dancers"
+   ],
+   "line": "",
+   "ital": [
+    "Lateness of Dancers"
+   ],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -208,7 +265,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Lateness of Dancers (Sep 9"
+   ],
+   "line": "",
+   "ital": [
+    "Lateness of Dancers (Sep 9"
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -239,7 +305,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -254,7 +325,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -270,7 +346,12 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Heart Like a Levee, the pull of family",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -285,7 +366,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -300,7 +386,12 @@
    "from": "career_points",
    "dup_of": "RET:01595",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -331,7 +422,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Hallelujah Anyhow year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -346,7 +442,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Hallelujah Anyhow made year-end lists at Classic Rock Magazine, Drift and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-12",
@@ -361,7 +462,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -376,7 +482,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nomination Best Americana Album for Terms of Surrender",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -391,7 +502,12 @@
    "from": "career_points",
    "dup_of": "RET:01264",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Terms of Surrender made year-end lists at MOJO and Magnet",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-09",
@@ -406,7 +522,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020-11",
@@ -421,7 +542,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -436,7 +562,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Quietly Blowing It came out in 2021.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -451,7 +582,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Terms of Surrender: Grammy nomination, Best Americana Album (2021 cycle)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -466,7 +602,12 @@
    "from": "career_points",
    "dup_of": "RET:01265",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Quietly Blowing It made year-end lists at MOJO",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -482,7 +623,14 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Jump for Joy, his most autobiographical record",
+   "ital": [
+    "Jump for Joy"
+   ],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -498,7 +646,16 @@
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "I'm People"
+   ],
+   "line": "I'm People, on Chrysalis",
+   "ital": [
+    "I'm People"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -506,108 +663,41 @@
    "date": "2007-05-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Tractor Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Tractor Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000521"
-  },
-  {
-   "date": "2007-07-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Cafe DuNord",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000521"
+   "kind": "room_step",
+   "art_id": "ART-000521",
+   "baseline": true
   },
   {
    "date": "2013-09-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Chop Shop",
+   "label": "Now playing halls",
+   "evidence_venue": "The Chop Shop",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000521"
-  },
-  {
-   "date": "2013-10-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Haw River Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000521"
   },
   {
    "date": "2014-12-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "O2 Apollo Manchester",
+   "label": "Now playing theaters",
+   "evidence_venue": "O2 Apollo Manchester",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000521"
-  },
-  {
-   "date": "2014-12-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Apollo Manchester",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000521"
-  },
-  {
-   "date": "2016-11-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Union Transfer",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000521"
   },
   {
    "date": "2017-05-24",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Merriweather Post Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Merriweather Post Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000521"
-  },
-  {
-   "date": "2018-10-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ryman Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000521"
-  },
-  {
-   "date": "2020-01-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "9:30 Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000521"
-  },
-  {
-   "date": "2022-06-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Electric Brixton",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000521"
-  },
-  {
-   "date": "2023-10-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000521"
   }
  ]

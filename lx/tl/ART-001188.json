@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001188",
  "name": "The Hackensaw Boys",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -32,7 +32,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Formed in Charlottesville"
+   ],
+   "line": "",
+   "ital": [
+    "Formed in Charlottesville"
+   ],
+   "show": false
   },
   {
    "date": "1999",
@@ -48,7 +57,12 @@
    "dup_of": "",
    "copy_date": "1999",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Street performing becomes a string band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2000",
@@ -63,7 +77,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Get Some"
+   ],
+   "line": "",
+   "ital": [
+    "Get Some"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -78,7 +101,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -94,7 +122,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Love What You Do, on Nettwerk",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",
@@ -109,7 +142,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 6"
+   ],
+   "line": "Look Out! No. 6 on Americana chart",
+   "ital": [
+    "Look Out! No. 6"
+   ],
+   "show": false
   },
   {
    "date": "2016",
@@ -125,7 +167,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Charismo, an NPR interview",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-04",
@@ -140,7 +187,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "First studio album in almost a decade"
+   ],
+   "show": false
   },
   {
    "date": "2016-04",
@@ -155,7 +209,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -163,99 +222,31 @@
    "date": "2002-02-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Ritz",
+   "label": "Now playing halls",
+   "evidence_venue": "The Ritz",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001188"
-  },
-  {
-   "date": "2002-02-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Ritz",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001188"
+   "kind": "room_step",
+   "art_id": "ART-001188",
+   "baseline": true
   },
   {
    "date": "2002-08-09",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Sacramento Memorial Auditorium",
+   "label": "Now playing theaters",
+   "evidence_venue": "Sacramento Memorial Auditorium",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001188"
   },
   {
    "date": "2004-03-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Dan's Silverleaf",
+   "label": "Now playing clubs",
+   "evidence_venue": "Dan's Silverleaf",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001188"
-  },
-  {
-   "date": "2005-12-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Warfield Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001188"
-  },
-  {
-   "date": "2006-09-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Orange Peel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001188"
-  },
-  {
-   "date": "2009-03-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Barley's Taproom & Pizzeria",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001188"
-  },
-  {
-   "date": "2011-04-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rex Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001188"
-  },
-  {
-   "date": "2013-07-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001188"
-  },
-  {
-   "date": "2022-12-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mezz",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001188"
-  },
-  {
-   "date": "2023-03-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Cedar Cultural Center",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001188"
   }
  ]

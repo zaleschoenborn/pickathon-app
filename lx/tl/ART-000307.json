@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000307",
  "name": "Derya Yıldırım",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Forms Grup Şimşek",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -72,7 +77,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Midnight on the Paddock",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -87,7 +97,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at Far Out Magazine and PopMatters",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-03",
@@ -103,7 +118,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Yarın Yoksa comes out on Big Crown",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-12",
@@ -119,7 +139,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Far Out's 50 best albums of 2025",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -127,19 +152,12 @@
    "date": "2025-05-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Galiläakirche",
+   "label": "Now playing clubs",
+   "evidence_venue": "Galiläakirche",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000307"
-  },
-  {
-   "date": "2025-05-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Galiläakirche",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000307"
+   "kind": "room_step",
+   "art_id": "ART-000307",
+   "baseline": true
   }
  ]
 }

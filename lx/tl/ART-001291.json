@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001291",
  "name": "Typhoon",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2010,
   2012
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 21,
   "repeats": 3,
-  "rooms": 16,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
@@ -35,7 +35,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Formed in 2005 by Kyle Morton"
+   ],
+   "line": "",
+   "ital": [
+    "Formed in 2005 by Kyle Morton"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -66,7 +75,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Hunger and Thirst year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -82,7 +96,12 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Hunger and Thirst, on Tender Loving Empire",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -97,7 +116,16 @@
    "from": "career_points",
    "dup_of": "RET:D11d-0125",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Hunger and Thirst"
+   ],
+   "line": "Hunger and Thirst, their first full-length on Tender Loving Empire.",
+   "ital": [
+    "Hunger and Thirst"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -112,7 +140,17 @@
    "from": "career_points",
    "dup_of": "RET:D11d-0125",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Hunger and Thirst (2010",
+    "No. 5"
+   ],
+   "line": "",
+   "ital": [
+    "Hunger and Thirst (2010"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -127,7 +165,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -142,7 +185,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Portland collective led by singer-songwriter Kyle Morton"
+   ],
+   "line": "",
+   "ital": [
+    "Portland collective led by singer-songwriter Kyle Morton"
+   ],
+   "show": false
   },
   {
    "date": "2011-08",
@@ -158,7 +210,12 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Their Letterman debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -195,7 +252,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -210,7 +272,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "NPR Best Albums of 2013 #28",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -225,7 +292,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Billboard 200 #105"
+   ],
+   "line": "Billboard 200 #105, 'Young Fathers' on NPR's best songs of 2013",
+   "ital": [
+    "Billboard 200 #105"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -240,7 +316,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -256,7 +337,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "White Lighter comes out on Roll Call",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -271,7 +357,14 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "White Lighter made year-end lists at Amazon, Paste and Slant Magazine",
+   "ital": [
+    "White Lighter made year-end lists at Amazon"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -286,7 +379,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -301,7 +399,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Offerings made year-end lists at God Is In The TV",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -316,7 +419,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at OOR",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-01",
@@ -331,7 +439,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Sympathetic Magic on Roll Call",
+   "ital": [
+    "Released Sympathetic Magic"
+   ],
+   "show": false
   },
   {
    "date": "2022-04",
@@ -346,7 +461,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ],
+   "line": "Released Underground Complex No. 1 on Roll Call",
+   "ital": [
+    "Released Underground Complex No. 1"
+   ],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -361,7 +485,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played two concerts in January 2026 for their 20th anniversary.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -377,7 +506,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A 20th-anniversary set on Sauvie Island",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -385,144 +519,41 @@
    "date": "2005-02-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Max, Melkweg",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Max, Melkweg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2005-02-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Max, Melkweg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
+   "kind": "room_step",
+   "art_id": "ART-001291",
+   "baseline": true
   },
   {
    "date": "2007-09-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mezz",
+   "label": "Now playing halls",
+   "evidence_venue": "Mezz",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2007-10-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Effenaar Grote Zaal",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001291"
   },
   {
    "date": "2008-01-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "ABClub, Ancienne Belgique",
+   "label": "Now playing clubs",
+   "evidence_venue": "ABClub, Ancienne Belgique",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2010-12-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Vera Project",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2011-08-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Riot Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2014-12-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2017-11-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2018-03-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2019-09-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Openluchttheater Caprera",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001291"
   },
   {
    "date": "2020-07-25",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Ziggo Dome",
+   "label": "Now playing arenas",
+   "evidence_venue": "Ziggo Dome",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2020-11-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2024-05-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Spot / De Oosterpoort",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2025-10-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2026-01-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001291"
   }
  ]

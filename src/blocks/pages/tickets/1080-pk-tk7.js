@@ -49,15 +49,16 @@
   };
   var DP = null; // the Days step's answer, shown in the right column on desktop
   var IMG = {
-    hero: 'i/ppl/hm-aug-woods.jpg',
+    hero: 'i/ppl/tk-j1-cherryhill.jpg' /* Dec 20 (Zale 21:30): PHO-0019062, Jaime Delacruz, Cherry Hill 2023, Zale 5 (photo_catalog-462 J1-1) */,
     who: 'i/xc/comedycrowd.webp',
     teen: 'i/ppl/teens-icecream.jpg',
     kid: 'i/ppl/kids-a.jpg',
     stay: 'i/xc/campwild.webp',
-    go: 'farmmap/h/farmhouse0.webp',
-    extras: 'i/xc/kidsmusic.webp',
-    plan: 'farmmap/h/willowcamp0.webp',
-    ckout: 'farmmap/h/market1.webp' /* Dec 17 (design_studio-497 e): Checkout's photo, the Market at golden hour */,
+    go: 'i/ppl/tk-j4-frontgate.jpg' /* PHO-0049452, Andy Meeks, Front Gate 2026, Zale 5 (J4-1) */,
+    extras: 'i/ppl/tk-j5-curation.jpg' /* PHO-0014175, Heather Binns, Curation 2022, Zale 5 (J5-1) */,
+    plan: 'farmmap/h/willowcamp0.webp' /* trip-plan door (nothing bought) */,
+    ckout: 'i/ppl/tk-j6-paddock-dusk.jpg' /* Review and the pay page: PHO-0028648, Justin Kent, Paddock at dusk 2024, Zale 5 (J6-1) */,
+    done: 'i/ppl/tk-j7-market.jpg' /* You're in: PHO-0044093, Jaime Delacruz, Market 2026, Zale 5 (J7-1) */,
     tent: 'farmmap/h/lushcamp0.webp',
     willow: 'farmmap/h/willowcamp1.webp',
     south: 'farmmap/h/southcamp1.webp',
@@ -68,7 +69,7 @@
     near: 'i/ppl/tk-near-bus.jpg',
     bike: 'i/ppl/tk-bike-arrive.jpg',
     /* Dec 10 (Zale): drop-off shows the Farmhouse entrance, drive shows the lot crew, the shuttle shows the bus, Curation a full table */
-    dropoff: 'farmmap/h/farmhouse3.webp',
+    dropoff: 'i/ppl/tk-j4-frontgate.jpg' /* Dec 20: the Front Gate at the Farmhouse, PHO-0049452, Andy Meeks 2026, Zale 5 (J4-1) */,
     lotcrew: 'farmmap/h/welcomelot2.webp',
     buswin: 'farmmap/h/welcomelot3.webp',
     table: 'farmmap/h/curation3.webp',
@@ -420,6 +421,12 @@
     );
   }
   var HPOS = {
+    /* Dec 20: Photo Catalog's focus points (draft6) */
+    'i/ppl/tk-j1-cherryhill.jpg': '63% 50%',
+    'i/ppl/tk-j4-frontgate.jpg': '20% 47%',
+    'i/ppl/tk-j5-curation.jpg': '59% 61%',
+    'i/ppl/tk-j6-paddock-dusk.jpg': '55% 54%',
+    'i/ppl/tk-j7-market.jpg': '49% 22%',
     'farmmap/h/welcomelot0.webp': '50% 42%',
     'i/ppl/kids-a.jpg': '50% 40%',
     'i/ppl/teens-icecream.jpg': '50% 30%',
@@ -869,6 +876,13 @@
           : DK.filter(function (d) {
               return on[d];
             })[0] || 'dsat';
+    /* Dec 20 (Zale 21:30): before any day is picked, Come this August shows its own photo (J1-1, the Cherry Hill crowd); a tapped day still shows that day */
+    var noPick =
+      !U.look &&
+      !on.w &&
+      !DK.some(function (d) {
+        return on[d];
+      });
     var cal = DK.map(function (d) {
       var L = DL[d],
         dis = U.pat || gone[d],
@@ -1020,7 +1034,7 @@
         (!on.w && !DK.some(function (d) {
           return on[d];
         })) /* Dec 14 (Zale): the press quote shows on Home's photo until a day is tapped in this visit; picks saved from an earlier visit don't hide it */,
-      img: DAYIMG[look] || IMG.hero,
+      img: (noPick ? IMG.hero : DAYIMG[look] || IMG.hero),
       cal: cal,
       dpanel: dpanel,
       res: res,
@@ -1162,8 +1176,8 @@
       if (t8on())
       return (
         (HM8
-          ? t8hero(DAYIMG[look] || IMG.hero, 'Come this August', 'Aug 5–8 · Happy Valley, Oregon', '')
-          : t8hero(DAYIMG[look] || IMG.hero, 'When are you coming?', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : DAYSTORY, '')) +
+          ? t8hero((noPick ? IMG.hero : DAYIMG[look] || IMG.hero), 'Come this August', 'Aug 5–8 · Happy Valley, Oregon', '')
+          : t8hero((noPick ? IMG.hero : DAYIMG[look] || IMG.hero), 'When are you coming?', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : DAYSTORY, '')) +
         '<div class="t8-body t8-dq">' +
         (back && t8on()
           ? '<div class="t8-wbx">Your order is saved. <button type="button" class="t8-link" data-a="restart">Start over</button></div>'
@@ -1186,7 +1200,7 @@
     return (
       hero(
         true,
-        DAYIMG[look] || IMG.hero,
+        (noPick ? IMG.hero : DAYIMG[look] || IMG.hero),
         U.door === 'trip' ? 'Plan your trip · nothing is bought' : DAYSTORY,
         'When are you coming?',
         '',
@@ -3585,7 +3599,7 @@
         toSec = function (a) {
           return a.map(function (x) {
             var ln = x[1].map(esc);
-            if (MAPQ[x[0]] && typeof window.__pkMapLayer === 'function')
+            if (MAPQ[x[0]])
               ln.push('<button type="button" class="t8-link t8-maplink" data-a="maplayer" data-id="' + esc(MAPQ[x[0]]) + '">See it on the map</button>');
             return ['', x[0], ln];
           });
@@ -3606,10 +3620,10 @@
       var
         stepNm = U.step === 'plan' ? 'Review' : NAMES[U.step] || 'Days',
         NEW = [
-          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.'],
-          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Most acts play more than once, so you can catch who you missed.'],
-          ['Camping is included', 'Weekend passes include a tent spot in the forest, a short walk from the music. Or sleep nearby and come in each day.'],
-          ['Getting in', 'Drive and park at the Welcome Lot, ride MAX and the shuttle, or bike in on the Springwater Corridor.'],
+          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.', 'i/ppl/tk-new-farm.jpg' /* PHO-0033815, the Woods by day 2025, Zale 5 (design_studio-875) */],
+          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Most acts play more than once, so you can catch who you missed.', 'i/ppl/tk-new-hoods.jpg' /* PHO-0026905, Windmill by day 2024, Zale 5 */],
+          ['Camping is included', 'Weekend passes include a tent spot in the forest, a short walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk-new-camp.jpg' /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
+          ['Getting in', 'Drive and park at the Welcome Lot, ride MAX and the shuttle, or bike in on the Springwater Corridor.', 'i/ppl/tk-new-in.jpg' /* PHO-0032784, the Farmhouse gate 2025, Zale 5 */],
         ];
       head = '<div class="t8-tabs"></div>';
       body =
@@ -3618,7 +3632,12 @@
         '</h2>' +
         '<details class="t8-new"><summary>New to Pickathon? Four things to know</summary><div class="t8-new-g">' +
         NEW.map(function (n) {
-          return '<div class="t8-new-c"><b>' + n[0] + '</b><div>' + n[1] + '</div></div>';
+          /* Dec 21 (Zale): one small photo per card, 4:3 */
+          return n[2]
+            ? '<div class="t8-new-c" style="display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start">' +
+                '<img src="' + n[2] + '" alt="" loading="lazy" width="640" height="480" style="display:block;width:96px;height:72px;object-fit:cover;border-radius:8px">' +
+                '<div><b>' + n[0] + '</b><div>' + n[1] + '</div></div></div>'
+            : '<div class="t8-new-c"><b>' + n[0] + '</b><div>' + n[1] + '</div></div>';
         }).join('') +
         '</div></details>' +
         '<div class="t8-qs t8-qmine">' +
@@ -4038,8 +4057,19 @@
     if (!sec || !he) return;
     if (window.innerWidth < 1024) {
       he.style.removeProperty('height');
-      sec.style.removeProperty('min-height');
-      sec.style.removeProperty('height');
+      /* Dec 21 (Zale 01:10, his PWA): on phones Come this August is exactly the scroller's height, not 100svh, so it locks flush
+         with the photo's top on screen and nothing scrolls past it, with or without the app's tab bar */
+      var sc = sec.closest('#pk-scroll-phone') || document.scrollingElement,
+        hv = sc && sc !== document.scrollingElement ? sc.clientHeight : window.innerHeight;
+      if (hv > 300) {
+        sec.style.setProperty('min-height', hv + 'px', 'important');
+        sec.style.setProperty('height', hv + 'px', 'important');
+        sec.style.setProperty('--h2tk-h', hv + 'px');
+      } else {
+        sec.style.removeProperty('min-height');
+        sec.style.removeProperty('height');
+        sec.style.removeProperty('--h2tk-h');
+      }
       return;
     }
     var hdr = document.querySelector('header'),
@@ -4074,7 +4104,10 @@
   function tkFrameSync() {
     var onPage = /^#\/tickets\/./.test(location.hash || '') && !!(root && root.isConnected && !root.classList.contains('t7-hm'));
     TKF.page = onPage ? 1 : 0;
+    var was = document.documentElement.classList.contains('pk-tkframe');
     document.documentElement.classList.toggle('pk-tkframe', !!(TKF.home || TKF.page));
+    /* the tab bar may hide with the frame, which changes the room; refit once it has */
+    if (was !== document.documentElement.classList.contains('pk-tkframe')) setTimeout(hm8FitSoon, 80);
   }
   function tkFrameWatch() {
     var R = root;
@@ -4084,8 +4117,21 @@
     if (TKIO) TKIO.disconnect();
     TKIO = new IntersectionObserver(
       function (es) {
+        /* Dec 21 (Zale 09:15, iPhone: "flickering between two pages"): hysteresis. The frame comes on at 85% visible and only goes
+           off below 50%, and never flips again within 700ms. Hiding the tab bar resizes the frame, which used to push the ratio back
+           under 85% and bring the bar back, over and over. */
+        var now = Date.now();
         es.forEach(function (e) {
-          TKF.home = e.intersectionRatio >= 0.85 ? 1 : 0;
+          var r = e.intersectionRatio;
+          if (TKF.home) {
+            if (r < 0.5 && now - (TKF.at || 0) > 700) {
+              TKF.home = 0;
+              TKF.at = now;
+            }
+          } else if (r >= 0.85 && now - (TKF.at || 0) > 700) {
+            TKF.home = 1;
+            TKF.at = now;
+          }
         });
         tkFrameSync();
       },
@@ -4093,6 +4139,26 @@
     );
     TKIO.observe(sec);
     sec._tkio = 1;
+    /* Dec 21 (Zale 01:10): on phones Come this August is the end of the page. Scrolling stops with its top flush at the top of the
+       screen, so nothing that sits below it (the cookie choice, the app's spacing) can push the photo up off the screen */
+    var sc = sec.closest('#pk-scroll-phone');
+    if (sc && !sc._tkcap) {
+      sc._tkcap = 1;
+      var capT = 0;
+      sc.addEventListener(
+        'scroll',
+        function () {
+          if (window.innerWidth >= 1024 || !sec.isConnected) return;
+          /* only once the scroll has come to rest: setting scrollTop during an iPhone fling makes the page jump */
+          clearTimeout(capT);
+          capT = setTimeout(function () {
+            var cap = sc.scrollTop + sec.getBoundingClientRect().top - sc.getBoundingClientRect().top;
+            if (sc.scrollTop > cap + 1) sc.scrollTop = cap;
+          }, 160);
+        },
+        { passive: true }
+      );
+    }
   }
   window.addEventListener('hashchange', function (e) {
     setTimeout(tkFrameSync, 0);
@@ -4112,6 +4178,45 @@
       }
       if (!/^#\/tickets/.test(n) && !/^#\/?$/.test(n)) window.__pkTkEntry = 0;
     } catch (x) {}
+  });
+  /* Dec 21 (Zale 02:09, picked "Open the Farm, Back returns"): until design_farm's map layer (window.__pkMapLayer) exists,
+     "See it on the map" opens the Farm itself. Camp answers open the Camping guide; the lot answers open the whole farm map.
+     The ticket step stays in history, so Back returns to the same step with the order kept. */
+  function mapStopgap(names) {
+    var camp = (names || []).some(function (n) {
+      return /Camp/.test(n);
+    });
+    try {
+      sessionStorage.setItem('pk_tkfrom', location.hash || '#/tickets');
+    } catch (x) {}
+    if (window.__pkGoFarm) window.__pkGoFarm();
+    else location.hash = '#/neighborhoods';
+    if (!camp) return;
+    (function w(n) {
+      var pb = [].slice.call(document.querySelectorAll('button[data-xp="Camping"]')).filter(function (e) {
+        return e.offsetParent;
+      })[0];
+      if (pb) {
+        try {
+          pb.click();
+          /* the guide adds its own history step; one Back from the guide should still land on the ticket step */
+          window.__pkMapHop = Date.now();
+        } catch (x) {}
+      } else if (n < 50)
+        setTimeout(function () {
+          w(n + 1);
+        }, 120);
+    })(0);
+  }
+  window.addEventListener('popstate', function (e) {
+    var t = window.__pkMapHop;
+    if (!t) return;
+    window.__pkMapHop = 0;
+    if (Date.now() - t < 30 * 60 * 1000 && /^#\/?neighborhoods/.test(location.hash || '') && !(e.state && e.state.pkplL)) {
+      try {
+        history.back();
+      } catch (x) {}
+    }
   });
   function t8st(html) {
     /* the shared stepper, drawn as the round 40px rings (own class and labels, so no older stepper layer reaches it) */
@@ -5105,7 +5210,7 @@
     }
     if (a === 'maplayer') {
       try {
-        window.__pkMapLayer(String(id || '').split('|'));
+        (window.__pkMapLayer || mapStopgap)(String(id || '').split('|'));
       } catch (x) {}
       return;
     }

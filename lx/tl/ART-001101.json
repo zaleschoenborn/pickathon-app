@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001101",
  "name": "Sons of Kemet",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,12 +15,12 @@
  "counts": {
   "beats": 11,
   "repeats": 1,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
  "story": {
-  "closed": "Sons of Kemet was a band of tenor sax, tuba and two drummers, led by saxophonist Shabaka Hutchings, with Theon Cross on tuba and Tom Skinner among the drummers, and it won a MOBO award.",
+  "closed": "Shabaka Hutchings led Sons of Kemet, a band of tenor sax, tuba and two drummers, with Theon Cross on tuba and Tom Skinner among the drummers, and it won a MOBO award.",
   "p2": "Your Queen Is a Reptile, in 2018, was shortlisted for the Mercury Prize and made 19 best of the year lists, and Black To The Future followed in 2021. In 2022 they played the Paddock on Friday and Cherry Hill on Sunday, in the middle of a farewell summer.",
   "p3": "After ten years together they had announced on June 1, 2022 that their scheduled shows that year would be their last, closing the chapter for the foreseeable future. Their final scheduled show was Pukkelpop in Hasselt, Belgium, on August 21, 2022, two weeks after the farm.",
   "caption_2026": "A band that ended",
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Burn made year-end lists at The Quietus",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015-09",
@@ -57,7 +62,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Lest We Forget What We Came Here To Do on Naim",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -73,7 +83,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mercury Prize shortlist",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -89,7 +104,14 @@
    "dup_of": "",
    "copy_date": "Mar 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Your Queen Is a Reptile, on Impulse!",
+   "ital": [
+    "Your Queen Is a Reptile"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -104,7 +126,12 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Black To The Future made year-end lists at BrooklynVegan, Far Out Magazine and Gigwise",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-05",
@@ -120,7 +147,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Black to the Future, Stereogum's top jazz album",
+   "ital": [
+    "Black to the Future"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -157,7 +191,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Esperanza Spalding sang with them",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-06",
@@ -172,7 +211,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-06",
@@ -188,7 +232,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Announce they are closing this chapter",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-06",
@@ -203,7 +252,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-08",
@@ -219,7 +273,12 @@
    "dup_of": "",
    "copy_date": "Aug 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Final show, at Pukkelpop",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -227,90 +286,31 @@
    "date": "2012-06-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Vortex Jazz Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "Vortex Jazz Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001101"
-  },
-  {
-   "date": "2012-06-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Vortex Jazz Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001101"
+   "kind": "room_step",
+   "art_id": "ART-001101",
+   "baseline": true
   },
   {
    "date": "2014-10-29",
    "tier": 1,
    "word": "Halls",
-   "venue": "XOYO",
+   "label": "Now playing halls",
+   "evidence_venue": "XOYO",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001101"
   },
   {
    "date": "2016-03-26",
    "tier": 2,
    "word": "Theaters",
-   "venue": "TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001101"
-  },
-  {
-   "date": "2016-03-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001101"
-  },
-  {
-   "date": "2017-05-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Village Underground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001101"
-  },
-  {
-   "date": "2018-07-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grand Théâtre de Québec",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001101"
-  },
-  {
-   "date": "2019-08-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Industry City",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001101"
-  },
-  {
-   "date": "2021-11-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "W2 Poppodium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001101"
-  },
-  {
-   "date": "2022-02-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Roundhouse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001101"
   }
  ]

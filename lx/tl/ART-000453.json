@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000453",
  "name": "Freakwater",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2005,
   2015
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 0
  },
@@ -43,7 +43,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Louisville"
+   ],
+   "line": "",
+   "ital": [
+    "Louisville"
+   ],
+   "show": false
   },
   {
    "date": "1993-04",
@@ -58,7 +67,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Feels Like the Third Time",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1995-10",
@@ -73,7 +87,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Old Paint on Thrill Jockey",
+   "ital": [
+    "Released Old Paint"
+   ],
+   "show": false
   },
   {
    "date": "1998-01",
@@ -88,7 +109,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Springtime",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999-09",
@@ -103,7 +129,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released End Time on Thrill Jockey",
+   "ital": [
+    "Released End Time"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -128,7 +161,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005-09",
@@ -143,7 +181,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Thinking of You... on Thrill Jockey",
+   "ital": [
+    "Released Thinking of You..."
+   ],
+   "show": false
   },
   {
    "date": "2015",
@@ -174,7 +219,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-02",
@@ -189,7 +239,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Scheherazade on Bloodshot",
+   "ital": [
+    "Released Scheherazade"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -197,135 +254,31 @@
    "date": "1994-01-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Upstairs, The Middle East Restaurant and Nightclub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Upstairs, The Middle East Restaurant and Nightclub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "1994-06-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Knust",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
+   "kind": "room_step",
+   "art_id": "ART-000453",
+   "baseline": true
   },
   {
    "date": "1995-12-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Huxleys Neue Welt",
+   "label": "Now playing theaters",
+   "evidence_venue": "Huxleys Neue Welt",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000453"
   },
   {
    "date": "1995-12-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Schauspielhaus Bochum",
+   "label": "Now playing halls",
+   "evidence_venue": "Schauspielhaus Bochum",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "1995-12-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Schauspielhaus Bochum",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "1996-12-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Knust",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "1997-04-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Loft",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "2000-07-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Horseshoe Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "2001-02-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Headliners Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "2002-12-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Abbey Pub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "2003-05-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Headliners Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "2004-05-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Empty Bottle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "2005-10-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "El Mocambo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "2007-09-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000453"
-  },
-  {
-   "date": "2011-01-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ballroom, Higher Ground",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000453"
   }
  ]

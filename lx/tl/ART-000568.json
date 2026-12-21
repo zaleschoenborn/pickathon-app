@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000568",
  "name": "Jake Kohn",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "An Opry debut and an Atlantic deal",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -72,7 +77,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Lucky Barn, a Pumphouse session, the Grove",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -88,7 +98,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for Sierra Ferrell, the Ritz to the 9:30 Club",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-06",
@@ -104,7 +119,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Where Do We Go From Here?, on Atlantic",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -112,36 +132,31 @@
    "date": "2023-08-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000568"
+   "kind": "room_step",
+   "art_id": "ART-000568",
+   "baseline": true
   },
   {
    "date": "2023-09-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "RiversEdge Amphitheater",
+   "label": "Now playing theaters",
+   "evidence_venue": "RiversEdge Amphitheater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000568"
   },
   {
    "date": "2023-11-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Richmond Music Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Richmond Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000568"
-  },
-  {
-   "date": "2023-12-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Caverns",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000568"
   }
  ]

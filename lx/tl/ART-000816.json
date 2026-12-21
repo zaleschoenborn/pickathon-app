@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000816",
  "name": "Mexican Institute of Sound",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 17,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Méjico Máxico",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -50,7 +55,16 @@
    "dup_of": "",
    "copy_date": "2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Méjico Máxico"
+   ],
+   "line": "Méjico Máxico, the debut",
+   "ital": [
+    "Méjico Máxico"
+   ],
+   "show": true
   },
   {
    "date": "2009-04",
@@ -65,7 +79,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Soy Sauce",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021-02",
@@ -80,7 +99,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Distrito Federal",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -117,7 +141,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A stage, a dinner, a shared set",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-05",
@@ -133,7 +162,12 @@
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Ruido Tovar comes out, made with Meridian Brothers",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -141,153 +175,31 @@
    "date": "2006-05-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Foro Sol",
+   "label": "Now playing theaters",
+   "evidence_venue": "Foro Sol",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2006-05-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Foro Sol",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
+   "kind": "room_step",
+   "art_id": "ART-000816",
+   "baseline": true
   },
   {
    "date": "2008-11-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Roxy Theatre",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Roxy Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2008-11-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Roxy Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2009-06-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Foro Sol",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2010-03-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Anthology",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2011-01-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Foro Corona",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000816"
   },
   {
    "date": "2011-04-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "KOKO",
+   "label": "Now playing halls",
+   "evidence_venue": "KOKO",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2013-09-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trees",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2015-07-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Harbourfront Centre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2017-07-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dabadaba",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2018-03-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Shepherd's Bush Empire",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2019-09-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Café Central",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2024-04-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Elsewhere",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2025-08-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sala Villanos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2026-10-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000816"
-  },
-  {
-   "date": "2027-05-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Jazz Cafe",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000816"
   }
  ]

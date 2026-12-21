@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001027",
  "name": "Sa-Roc",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Another Time",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -50,7 +55,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Signs with Rhymesayers",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -66,7 +76,14 @@
    "dup_of": "",
    "copy_date": "Oct 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Sharecropper's Daughter, produced by Sol Messiah",
+   "ital": [
+    "The Sharecropper's Daughter"
+   ],
+   "show": true
   },
   {
    "date": "2020-10",
@@ -81,7 +98,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Sa-Roc signed with Rhymesayers in May 2016"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -96,7 +120,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Headline tour dates 2023",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -133,7 +162,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Three sets across two days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-09",
@@ -148,7 +182,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released the single Power Bars.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -163,7 +202,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-12-31",
@@ -180,7 +224,12 @@
    "dup_of": "",
    "url": "https://rhymesayers.com/pages/sa-roc",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -188,72 +237,21 @@
    "date": "2018-06-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Mint",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Mint",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001027"
+   "kind": "room_step",
+   "art_id": "ART-001027",
+   "baseline": true
   },
   {
    "date": "2018-10-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Conne Island",
+   "label": "Now playing halls",
+   "evidence_venue": "Conne Island",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001027"
-  },
-  {
-   "date": "2018-10-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Conne Island",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001027"
-  },
-  {
-   "date": "2019-02-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Musik & Frieden",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001027"
-  },
-  {
-   "date": "2020-07-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001027"
-  },
-  {
-   "date": "2023-04-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The New Parish",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001027"
-  },
-  {
-   "date": "2024-12-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wisconsin union theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001027"
-  },
-  {
-   "date": "2025-05-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Nectar Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001027"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000501",
  "name": "Hannah Cohen",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Child Bride on Bella Union",
+   "ital": [
+    "Released Child Bride"
+   ],
+   "show": false
   },
   {
    "date": "2015-03",
@@ -57,7 +64,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Pleasure Boy on Bella Union",
+   "ital": [
+    "Released Pleasure Boy"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -73,7 +87,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Moves from New York City to the Catskills",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-04",
@@ -88,7 +107,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Welcome Home on Bella Union",
+   "ital": [
+    "Released Welcome Home"
+   ],
+   "show": false
   },
   {
    "date": "2025",
@@ -119,7 +145,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Friday night on Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -135,7 +166,12 @@
    "dup_of": "",
    "copy_date": "Mar 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Earthstar Mountain",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -150,7 +186,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-12",
@@ -166,7 +207,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "On The New Yorker's year-end list",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -174,45 +220,31 @@
    "date": "2012-05-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Vortex Jazz Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "Vortex Jazz Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000501"
-  },
-  {
-   "date": "2012-09-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bush Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000501"
+   "kind": "room_step",
+   "art_id": "ART-000501",
+   "baseline": true
   },
   {
    "date": "2012-09-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cirque Royal / Koninklijk Circus",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cirque Royal / Koninklijk Circus",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000501"
   },
   {
    "date": "2015-06-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Vic Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Vic Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000501"
-  },
-  {
-   "date": "2026-04-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rockefeller Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000501"
   }
  ]

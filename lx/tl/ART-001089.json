@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001089",
  "name": "Sluice",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for Indigo De Souza at Webster Hall",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-03",
@@ -51,7 +56,16 @@
    "dup_of": "",
    "copy_date": "Mar 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Radial Gate"
+   ],
+   "line": "Radial Gate, a Guardian midyear pick",
+   "ital": [
+    "Radial Gate"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -88,7 +102,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Grove, the Pumphouse, the Woods",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-01",
@@ -104,7 +123,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sharing a bill with Porridge Radio",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -119,7 +143,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Companion on Mtn Laurel Recording Co.",
+   "ital": [
+    "Released Companion"
+   ],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -135,7 +166,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Companion, on Paste's list",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -143,27 +179,21 @@
    "date": "2023-11-03",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Blue Room, Third Man Records",
+   "label": "Now playing clubs",
+   "evidence_venue": "Blue Room, Third Man Records",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001089"
-  },
-  {
-   "date": "2023-11-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blue Room, Third Man Records",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001089"
+   "kind": "room_step",
+   "art_id": "ART-001089",
+   "baseline": true
   },
   {
    "date": "2024-11-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001089"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001052",
  "name": "Sean Hayes",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008,
   2010
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 17,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -35,7 +35,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born in New York City on Aug 27"
+   ],
+   "line": "",
+   "ital": [
+    "Born in New York City"
+   ],
+   "show": false
   },
   {
    "date": "1999",
@@ -50,7 +59,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999",
@@ -65,7 +79,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Self-released albums: A Thousand Tiny Pieces (1999"
+   ],
+   "line": "",
+   "ital": [
+    "Self-released albums: A Thousand Tiny Pieces (1999"
+   ],
+   "show": false
   },
   {
    "date": "2000",
@@ -80,7 +103,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Saturday Night Live",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -95,7 +123,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "Flowering Spade was one of his self-released albums NPR profiled; later Be Like Water.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -138,7 +171,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-06",
@@ -153,7 +191,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released @#%&*! Smilers on SuperEgo",
+   "ital": [
+    "Released @#%&*! Smilers"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -184,7 +229,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -199,7 +249,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -214,7 +269,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Musical Theater Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -229,7 +289,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-04",
@@ -244,7 +309,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-05",
@@ -259,7 +329,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-12",
@@ -274,7 +349,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with James Corden",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-11",
@@ -289,7 +369,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -305,7 +390,14 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "His ninth album, from Sonoma County",
+   "ital": [
+    "His ninth album"
+   ],
+   "show": true
   },
   {
    "date": "2026",
@@ -321,7 +413,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Bright on Bright, his tenth album",
+   "ital": [
+    "Bright"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -329,90 +428,31 @@
    "date": "2004-04-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Evening Muse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001052"
-  },
-  {
-   "date": "2004-04-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Evening Muse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001052"
+   "kind": "room_step",
+   "art_id": "ART-001052",
+   "baseline": true
   },
   {
    "date": "2006-01-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "Great American Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Great American Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001052"
-  },
-  {
-   "date": "2010-04-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001052"
-  },
-  {
-   "date": "2011-11-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Independent",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001052"
-  },
-  {
-   "date": "2013-09-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001052"
-  },
-  {
-   "date": "2015-09-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mystic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001052"
-  },
-  {
-   "date": "2016-09-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Columbus Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001052"
-  },
-  {
-   "date": "2017-10-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Moe's Alley",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001052"
   },
   {
    "date": "2019-05-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001052"
   }
  ]

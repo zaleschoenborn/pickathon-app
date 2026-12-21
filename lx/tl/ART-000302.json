@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000302",
  "name": "Dehd",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 1,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Water on Fire Talk",
+   "ital": [
+    "Released Water"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -58,7 +65,14 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Flower of Devotion, Best New Music",
+   "ital": [
+    "Flower of Devotion"
+   ],
+   "show": true
   },
   {
    "date": "2022",
@@ -74,7 +88,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Blue Skies comes out on Fat Possum",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -89,7 +108,12 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -126,7 +150,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Kempf&#x27;s voice won the weekend over",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -142,7 +171,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Poetry, on the A.V. Club's midyear list",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -157,7 +191,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Poetry made year-end lists at PopMatters, Rough Trade UK and Sound Opinions",
+   "ital": [
+    "Poetry made year-end lists at PopMatters"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -165,72 +206,31 @@
    "date": "2017-01-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Comet",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Comet",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000302"
-  },
-  {
-   "date": "2017-12-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "El Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000302"
+   "kind": "room_step",
+   "art_id": "ART-000302",
+   "baseline": true
   },
   {
    "date": "2019-03-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "Barracuda",
+   "label": "Now playing halls",
+   "evidence_venue": "Barracuda",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000302"
   },
   {
    "date": "2022-08-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Tonhalle München, Werksviertel Mitte",
+   "label": "Now playing theaters",
+   "evidence_venue": "Tonhalle München, Werksviertel Mitte",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000302"
-  },
-  {
-   "date": "2022-08-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Tonhalle München, Werksviertel Mitte",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000302"
-  },
-  {
-   "date": "2023-10-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Underbelly",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000302"
-  },
-  {
-   "date": "2024-11-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "August Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000302"
-  },
-  {
-   "date": "2025-12-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Thalia Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000302"
   }
  ]

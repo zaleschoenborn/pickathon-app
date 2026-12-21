@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000681",
  "name": "King Tuff",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2015
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 15,
   "repeats": 1,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Vermont musician Kyle Thomas"
+   ],
+   "line": "",
+   "ital": [
+    "Vermont musician Kyle Thomas"
+   ],
+   "show": false
   },
   {
    "date": "2008-10",
@@ -58,7 +67,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Was Dead on Colonel Records",
+   "ital": [
+    "Released Was Dead"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -73,7 +89,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "King Tuff made year-end lists at Paste, SPIN and The Fly",
+   "ital": [
+    "King Tuff made year-end lists at Paste"
+   ],
+   "show": true
   },
   {
    "date": "2012-05",
@@ -88,7 +111,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The self-titled Sub Pop album came out 29 May 2012, produced by Bobby Harlow.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -125,7 +153,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -140,7 +173,12 @@
    "from": "career_points",
    "dup_of": "RET:01791",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Black Moon Spell made year-end lists at Paste",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-09",
@@ -156,7 +194,12 @@
    "dup_of": "",
    "copy_date": "Sep 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Black Moon Spell comes out on Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-09",
@@ -171,7 +214,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Black Moon Spell (Sep 23"
+   ],
+   "line": "",
+   "ital": [
+    "Black Moon Spell (Sep 23"
+   ],
+   "show": false
   },
   {
    "date": "2014-12",
@@ -186,7 +238,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -217,7 +274,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back after Black Moon Spell",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -232,7 +294,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Other followed in 2018.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -248,7 +315,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Other comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -263,7 +335,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Other made year-end lists at Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-01",
@@ -279,7 +356,16 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Smalltown Stardust"
+   ],
+   "line": "Smalltown Stardust, in gentler psych-folk textures",
+   "ital": [
+    "Smalltown Stardust"
+   ],
+   "show": true
   },
   {
    "date": "2026-03",
@@ -294,7 +380,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released MOO on Thirty Tigers",
+   "ital": [
+    "Released MOO"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -302,99 +395,31 @@
    "date": "2011-01-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000681"
+   "kind": "room_step",
+   "art_id": "ART-000681",
+   "baseline": true
   },
   {
    "date": "2011-04-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Wayfarer",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Wayfarer",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000681"
   },
   {
    "date": "2011-08-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Plan B",
+   "label": "Now playing halls",
+   "evidence_venue": "Plan B",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000681"
-  },
-  {
-   "date": "2011-08-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Plan B",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000681"
-  },
-  {
-   "date": "2013-05-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Connexion live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000681"
-  },
-  {
-   "date": "2014-11-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000681"
-  },
-  {
-   "date": "2015-03-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "9:30 Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000681"
-  },
-  {
-   "date": "2016-10-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Resident",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000681"
-  },
-  {
-   "date": "2018-05-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000681"
-  },
-  {
-   "date": "2024-10-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Stone Church",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000681"
-  },
-  {
-   "date": "2026-07-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Palais Montcalm",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000681"
   }
  ]

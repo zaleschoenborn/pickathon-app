@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000418",
  "name": "Ex Cult",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -43,7 +43,16 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Their debut"
+   ],
+   "line": "Their debut, produced by Ty Segall",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2014-04",
@@ -59,7 +68,16 @@
    "dup_of": "",
    "copy_date": "Apr 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Midnight Passenger"
+   ],
+   "line": "Midnight Passenger, on Goner",
+   "ital": [
+    "Midnight Passenger"
+   ],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -75,7 +93,16 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Negative Growth comes"
+   ],
+   "line": "Negative Growth comes out on In the Red",
+   "ital": [
+    "Negative Growth comes"
+   ],
+   "show": true
   },
   {
    "date": "2017",
@@ -112,7 +139,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Negative Growth",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-10",
@@ -127,7 +159,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "After Negative Growth they put"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -135,72 +174,31 @@
    "date": "2013-01-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "89th Street",
+   "label": "Now playing clubs",
+   "evidence_venue": "89th Street",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000418"
-  },
-  {
-   "date": "2013-01-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "89th Street",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000418"
+   "kind": "room_step",
+   "art_id": "ART-000418",
+   "baseline": true
   },
   {
    "date": "2014-05-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Underground Arts",
+   "label": "Now playing halls",
+   "evidence_venue": "Underground Arts",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000418"
-  },
-  {
-   "date": "2014-05-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Underground Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000418"
-  },
-  {
-   "date": "2015-08-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Proud Larry's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000418"
   },
   {
    "date": "2016-10-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Limelight",
+   "label": "Now playing theaters",
+   "evidence_venue": "Limelight",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000418"
-  },
-  {
-   "date": "2016-10-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Echoplex",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000418"
-  },
-  {
-   "date": "2017-07-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Metro Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000418"
   }
  ]

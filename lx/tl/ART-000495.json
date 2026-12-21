@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000495",
  "name": "GZA",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,16 @@
    "dup_of": "",
    "copy_date": "1991",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Words from the Genius"
+   ],
+   "line": "Words from the Genius, his first record",
+   "ital": [
+    "Words from the Genius"
+   ],
+   "show": true
   },
   {
    "date": "1995",
@@ -58,7 +67,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 9"
+   ],
+   "line": "Liquid Swords peaked No. 9 on the Billboard 200, certified Platinum 2015",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1995-11",
@@ -74,7 +90,16 @@
    "dup_of": "",
    "copy_date": "Nov 1995",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Liquid Swords"
+   ],
+   "line": "Liquid Swords, on Geffen",
+   "ital": [
+    "Liquid Swords"
+   ],
+   "show": true
   },
   {
    "date": "1999-06",
@@ -89,7 +114,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Beneath the Surface on MCA",
+   "ital": [
+    "Released Beneath the Surface"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -104,7 +136,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Legend of the Liquid Sword made year-end lists at Pitchfork",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005-10",
@@ -119,7 +156,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Grandmasters on Angeles",
+   "ital": [
+    "Released Grandmasters"
+   ],
+   "show": false
   },
   {
    "date": "2008-08",
@@ -134,7 +178,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Pro Tools on Babygrande",
+   "ital": [
+    "Released Pro Tools"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -165,7 +216,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The first year of Cherry Hill",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-05",
@@ -181,7 +237,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Added to the bill, touring with the Phunky Nomads",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-04",
@@ -197,7 +258,16 @@
    "dup_of": "",
    "copy_date": "Apr 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Black Samson"
+   ],
+   "line": "Black Samson, the Bastard Swordsman",
+   "ital": [
+    "Black Samson"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -205,144 +275,31 @@
    "date": "1997-06-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ancienne Belgique",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ancienne Belgique",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "1997-06-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
+   "kind": "room_step",
+   "art_id": "ART-000495",
+   "baseline": true
   },
   {
    "date": "1999-08-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "Aggie Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Aggie Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "1999-09-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Variety Playhouse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000495"
   },
   {
    "date": "2004-07-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Ottobar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Ottobar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2004-07-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ottobar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2005-05-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Toad's Place",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2007-01-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Anaheim",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2009-04-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Phoenix Concert Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2010-09-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Rams Head Live!",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2013-06-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Observatory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2015-09-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arena Wien",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2017-11-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Manning Bar, The University Of Sydney",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2019-04-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Shepherd's Bush Empire",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2022-08-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000495"
-  },
-  {
-   "date": "2023-04-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Strand",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000495"
   }
  ]

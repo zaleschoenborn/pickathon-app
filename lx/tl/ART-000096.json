@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000096",
  "name": "Black Belt Eagle Scout",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 2,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -57,7 +62,12 @@
    "from": "career_points",
    "dup_of": "RET:01911",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Mother of My Children made year-end lists at Digital Trends and Under the Radar",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018-09",
@@ -73,7 +83,16 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Mother of My Children"
+   ],
+   "line": "Mother of My Children, her debut",
+   "ital": [
+    "Mother of My Children"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -116,7 +135,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A month before her second album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -131,7 +155,12 @@
    "from": "career_points",
    "dup_of": "RET:02366",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -146,7 +175,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-08",
@@ -162,7 +196,16 @@
    "dup_of": "",
    "copy_date": "Aug 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "At the Party With My Brown Friends"
+   ],
+   "line": "At the Party With My Brown Friends, self-produced",
+   "ital": [
+    "At the Party With My Brown Friends"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -177,7 +220,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "The Land"
+   ],
+   "show": false
   },
   {
    "date": "2023-02",
@@ -193,7 +243,12 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The Land, the Water, the Sky",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-02",
@@ -208,7 +263,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Black Belt Eagle Scout"
+   ],
+   "line": "",
+   "ital": [
+    "Black Belt Eagle Scout"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -216,81 +280,31 @@
    "date": "2017-09-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mississippi Studios",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mississippi Studios",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000096"
-  },
-  {
-   "date": "2017-09-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000096"
+   "kind": "room_step",
+   "art_id": "ART-000096",
+   "baseline": true
   },
   {
    "date": "2018-10-27",
    "tier": 1,
    "word": "Halls",
-   "venue": "Revolution Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Revolution Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000096"
-  },
-  {
-   "date": "2019-05-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000096"
   },
   {
    "date": "2019-11-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Fergusons Downtown",
+   "label": "Now playing theaters",
+   "evidence_venue": "Fergusons Downtown",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000096"
-  },
-  {
-   "date": "2020-05-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Supersonic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000096"
-  },
-  {
-   "date": "2022-05-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Belly Up",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000096"
-  },
-  {
-   "date": "2024-03-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Globe Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000096"
-  },
-  {
-   "date": "2026-10-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000096"
   }
  ]

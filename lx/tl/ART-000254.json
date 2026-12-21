@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000254",
  "name": "Cory Hanson",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 1,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -34,7 +34,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Unborn Capitalist From Limbo on Drag City",
+   "ital": [
+    "Released The Unborn Capitalist From Limbo"
+   ],
+   "show": false
   },
   {
    "date": "2021-04",
@@ -50,7 +57,16 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Pale Horse Rider"
+   ],
+   "line": "Pale Horse Rider, cosmic country",
+   "ital": [
+    "Pale Horse Rider"
+   ],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -66,7 +82,16 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Western Cum"
+   ],
+   "line": "Western Cum, on Paste's best rock albums",
+   "ital": [
+    "Western Cum"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -103,7 +128,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A week after I Love People",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -118,7 +148,12 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "I Love People made year-end lists at Uproxx",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-07",
@@ -134,7 +169,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "I Love People comes out on Drag City",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -150,7 +190,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Reeperbahn Festival, Hamburg",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -158,36 +203,21 @@
    "date": "2017-02-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Chop Suey",
+   "label": "Now playing clubs",
+   "evidence_venue": "Chop Suey",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000254"
-  },
-  {
-   "date": "2017-02-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Chop Suey",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000254"
+   "kind": "room_step",
+   "art_id": "ART-000254",
+   "baseline": true
   },
   {
    "date": "2023-09-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Plan B",
+   "label": "Now playing halls",
+   "evidence_venue": "Plan B",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000254"
-  },
-  {
-   "date": "2026-09-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Tetris",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000254"
   }
  ]

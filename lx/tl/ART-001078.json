@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001078",
  "name": "Sierra Leon's Refugee Allstars",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Back home to Freetown from the camps",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006-09",
@@ -51,7 +56,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Living Like a Refugee, on Anti-",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -76,7 +86,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Radio Salone year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-04",
@@ -92,7 +107,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Radio Salone comes out on Cumbancha",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-03",
@@ -108,7 +128,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Libation comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -116,45 +141,21 @@
    "date": "2013-01-26",
    "tier": 0,
    "word": "Clubs",
-   "venue": "4AD Muziekclub",
+   "label": "Now playing clubs",
+   "evidence_venue": "4AD Muziekclub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001078"
-  },
-  {
-   "date": "2013-01-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "4AD Muziekclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001078"
+   "kind": "room_step",
+   "art_id": "ART-001078",
+   "baseline": true
   },
   {
    "date": "2013-01-30",
    "tier": 1,
    "word": "Halls",
-   "venue": "Savoy-teatteri",
+   "label": "Now playing halls",
+   "evidence_venue": "Savoy-teatteri",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001078"
-  },
-  {
-   "date": "2014-04-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Higher Ground Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001078"
-  },
-  {
-   "date": "2017-03-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "AMP by Strathmore",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001078"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000071",
  "name": "Bad Livers",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1992-08",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "1992",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Delusions of Banjer"
+   ],
+   "line": "Delusions of Banjer, on Quarterstick",
+   "ital": [
+    "Delusions of Banjer"
+   ],
+   "show": true
   },
   {
    "date": "1997-02",
@@ -73,7 +87,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Hogs on the Highway",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2000-02",
@@ -89,7 +108,16 @@
    "dup_of": "",
    "copy_date": "2000",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Blood and Mood"
+   ],
+   "line": "Blood and Mood, the original lineup's last",
+   "ital": [
+    "Blood and Mood"
+   ],
+   "show": true
   },
   {
    "date": "2008",
@@ -114,7 +142,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A reunion year on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -129,7 +162,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -145,7 +183,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "More reunion shows",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -153,81 +196,31 @@
    "date": "1991-02-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Saxon Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Saxon Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1991-02-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Saxon Pub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000071"
+   "kind": "room_step",
+   "art_id": "ART-000071",
+   "baseline": true
   },
   {
    "date": "1992-12-31",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Emo's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Emo's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1992-12-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000071"
   },
   {
    "date": "1993-04-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "Trees",
+   "label": "Now playing halls",
+   "evidence_venue": "Trees",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1993-04-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trees",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1995-11-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1996-05-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rockefeller's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1997-09-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Maintenance Shop",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000071"
   }
  ]

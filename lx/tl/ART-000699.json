@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000699",
  "name": "Laith",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -33,7 +33,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Lightning, on Fluff & Gravy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -49,7 +54,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A Willamette Week profile",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": []

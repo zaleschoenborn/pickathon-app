@@ -3351,7 +3351,7 @@ html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr
 
 /* ===== Dec 20: the phone Farm on the glass pattern (Studio -713/-720/-724/-726; spec glass_pattern_dec19_draft1). Phone only. */
 #pkgl{display:none}
-@media (max-width:899px){
+@media all{
 html.pkgl-on #pkgl{display:block;position:fixed;inset:0;z-index:2147482000;pointer-events:none;font-family:var(--ds-font,'Bricolage Grotesque',sans-serif)}
 html.pkgl-on.pkgl-sched #pkgl{display:none}
 html.pkgl-on:not(.pkgl-sched) #pkpl-top,html.pkgl-on:not(.pkgl-sched) .pkpl-ps,html.pkgl-on:not(.pkgl-sched) .pkpl-psh2,html.pkgl-on:not(.pkgl-sched) .pkpl-psht,html.pkgl-on:not(.pkgl-sched) .pkpv,html.pkgl-on:not(.pkgl-sched) .pkpl-gtop,html.pkgl-on:not(.pkgl-sched) .pkpl-gdots{visibility:hidden!important;pointer-events:none!important}
@@ -3398,7 +3398,7 @@ html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-ser{display:flex}
 }
 
 /* Dec 20 (Zale 21:42): the glass schedule, in the same page: scroll down from the card into the days and sets */
-@media (max-width:899px){
+@media all{
 #pkgl .pkgl-sc{position:absolute;inset:0;overflow:hidden;pointer-events:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #pkgl .pkgl-sc::-webkit-scrollbar{display:none}
 html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-sc{overflow-y:auto;pointer-events:auto}
@@ -3434,7 +3434,7 @@ html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-list{display:block}
 }
 
 /* Dec 19 22:10-22:23 (Studio -736/-738/-741/-743/-745/-749/-754): the compact panel, fixed at the bottom; scrolling shrinks it into the console */
-@media (max-width:899px){
+@media all{
 #pkgl .pkgl-scrim{position:absolute;top:0;left:0;right:0;height:110px;background:linear-gradient(180deg,rgba(20,17,18,.72),rgba(20,17,18,0));pointer-events:none;z-index:3;display:none}
 html.pkgl-full #pkgl .pkgl-scrim{display:block}
 #pkgl .pkgl-dots{z-index:4}
@@ -3487,7 +3487,7 @@ html.pkgl-con.pkgl-full #pkgl .pkgl-ser{display:flex;background:var(--ds-glass-b
 #pkgl .pkgl-front .pkgl-xp{height:58px;gap:5px}
 #pkgl .pkgl-front .pkgl-grid{gap:7px;margin-top:12px}
 }
-@media (max-width:899px){
+@media all{
 #pkgl .pkgl-embw{display:flex;align-items:center;gap:8px;margin-top:12px;min-width:0}
 #pkgl .pkgl-embw .pkgl-emb.is-compact{margin-top:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
 #pkgl .pkgl-embw .pkgl-emb.is-compact::-webkit-scrollbar{display:none}
@@ -3508,10 +3508,37 @@ html.pkgl-con.pkgl-full #pkgl .pkgl-ser{display:flex;background:var(--ds-glass-b
 #pkgl .pkgl-up{font-size:14px!important}#pkgl .pkgl-up b{font-size:14px!important}
 /* Dec 20 13:15 (Zale, R013; motion owned by Design: Sitewide Rules): the compact card and the console crossfade in the same place
    at the bottom (the card sinks and fades while the console rises and fades in), instead of the console popping in */
-@media (max-width:899px){
+@media all{
 #pkgl .pkgl-card{transition:transform var(--ds-dur,.26s) var(--ds-ease,ease-out),opacity var(--ds-dur,.26s) var(--ds-ease,ease-out)!important}
 html.pkgl-con #pkgl .pkgl-card{transform:translateY(16px)!important}
 html.pkgl-con.pkgl-full #pkgl .pkgl-ser{animation:pkRise var(--ds-dur,.26s) var(--ds-ease,ease-out)}
-html.pkgl-full #pkgl .pkgl-cap{animation:pkFade var(--ds-dur,.26s) var(--ds-ease,ease-out)}
+html.pkgl-full #pkgl .pkgl-cap{animation:pkFade var(--ds-dur,.26s) var(--ds-ease,ease-out)}}
+@media all{#pkgl .pkgl-r1 .ds-gt.pkgl-gtl{font-size:18px;white-space:normal;line-height:1.1}}
+@media all{#pkgl .pkgl-cap{white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;left:64px;right:64px}}
+
+/* Dec 20 (Zale 22:59): Find turns on several amenities; picked ones show a gold ring; a Show button sits at the foot of the box */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-find [data-ft="m"][aria-pressed="true"]{box-shadow:inset 0 0 0 2px #F2CF62;background:rgba(242,207,98,.12)}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-find [data-ft="m"][aria-pressed="true"] .pkpl-fi{color:#F2CF62}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#1C1816;border-top:1px solid #3A3335}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow[hidden]{display:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow .pk-cta{flex:1;min-height:48px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow .pk-cta.pri{flex:2}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map:not(.pkpl-camps) .pkpl-cn{display:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map .pkpl-ics{opacity:1!important}
+@media all{
+#pkgl .pkgl-day h3 span{font:600 13px/1 var(--ds-font,'Bricolage Grotesque');color:#A89F92;margin-left:10px;letter-spacing:0;text-transform:none}
+#pkgl .pkgl-a27{display:block;width:100%;text-align:left;margin:4px 0 8px;padding:18px 16px;border:1px solid rgba(242,207,98,.45);border-radius:18px;background:rgba(242,207,98,.08);color:#F2EDE3;cursor:pointer}
+#pkgl .pkgl-a27 b{display:block;font:400 20px/1.15 var(--ds-font-display,'Pickathon 2014')!important;color:#F2CF62;margin-bottom:8px}
+#pkgl .pkgl-a27 span{display:block;font:500 15px/1.45 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6}
+#pkgl .pkgl-a27 i{display:inline-block;margin-top:12px;font:800 14px/1 var(--ds-font,'Bricolage Grotesque');font-style:normal;color:#F2CF62;min-height:24px}
+#pkgl .pkgl-arow{cursor:default}
 }
-@media (max-width:899px){#pkgl .pkgl-r1 .ds-gt.pkgl-gtl{font-size:18px;white-space:normal;line-height:1.1}}
+@media all{#pkgl .pkgl-arow .pkgl-rt{flex:1;min-width:0;overflow-wrap:anywhere}#pkgl .pkgl-arow .pkgl-rt small{white-space:normal}}
+@media all{#pkgl .pkgl-arow{box-sizing:border-box;width:100%}}
+@media all{
+#pkgl .pkgl-none .pkgl-nol{margin:12px 0 4px;font:600 15px/1.4 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6}
+#pkgl .pkgl-here{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#pkgl .pkgl-here .pkgl-xp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;border:0;border-radius:14px;background:var(--ds-glass-well,rgba(242,237,227,.08));color:#F2EDE3;font:800 11.5px/1.1 var(--ds-font,'Bricolage Grotesque');letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+#pkgl .pkgl-here .pkgl-xp svg{width:22px;height:22px}
+}
+@media all{#pkgl .pkgl-pickp{margin:0;padding:22px 20px 40px;font:600 16px/1.4 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6;text-align:center}}

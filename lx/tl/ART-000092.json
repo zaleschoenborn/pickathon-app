@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000092",
  "name": "Billy Strings",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2017
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 43,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -43,7 +43,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "William Lee Apostol"
+   ],
+   "line": "William Lee Apostol, born 3 Oct 1992, raised in Michigan and based in Nashville.",
+   "ital": [
+    "William Lee Apostol"
+   ],
+   "show": true
   },
   {
    "date": "2014-10",
@@ -58,7 +67,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Fiddle Tune X",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -107,7 +121,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A duo with Don Julin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -122,7 +141,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Michigan flatpicker William Apostol"
+   ],
+   "line": "",
+   "ital": [
+    "Michigan flatpicker William Apostol"
+   ],
+   "show": false
   },
   {
    "date": "2015-08",
@@ -137,7 +165,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Played the Hoxeyville Music Festival in Wellston"
+   ],
+   "line": "Played the Hoxeyville Music Festival in Wellston, Michigan with Don Julin.",
+   "ital": [
+    "Played the Hoxeyville Music Festival in Wellston"
+   ],
+   "show": true
   },
   {
    "date": "2016",
@@ -153,7 +190,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "The IBMA Momentum Award",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -190,7 +232,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -205,7 +252,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -220,7 +272,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won New Artist of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -235,7 +292,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won New Artist of the Year (formerly Emerging Artist of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -250,7 +312,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won IBMA Guitar Player of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -265,7 +332,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won IBMA New Artist of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -280,7 +352,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -295,7 +372,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-09",
@@ -310,7 +392,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Home on Rounder",
+   "ital": [
+    "Released Home"
+   ],
+   "show": false
   },
   {
    "date": "2020",
@@ -325,7 +414,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -340,7 +434,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Guitar Player of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -355,7 +454,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won IBMA Entertainer of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -370,7 +474,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -385,7 +494,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy wins for Home, Live Vol",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -400,7 +514,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Artist of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-03",
@@ -416,7 +535,12 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Home wins the Grammy for Best Bluegrass Album",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-09",
@@ -431,7 +555,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Renewal on Rounder",
+   "ital": [
+    "Released Renewal"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -446,7 +577,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won IBMA Song of the Year, IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -461,7 +597,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Bluegrass Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -476,7 +617,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Me / And / Dad made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-03",
@@ -491,7 +637,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-04",
@@ -506,7 +657,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Crooked Tree on Nonesuch",
+   "ital": [
+    "Released Crooked Tree"
+   ],
+   "show": false
   },
   {
    "date": "2022-06",
@@ -521,7 +679,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -536,7 +699,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -551,7 +719,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -566,7 +739,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -581,7 +759,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Country Duo/Group Performance and Best American Roots Song, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -596,7 +779,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at Uproxx",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-09",
@@ -611,7 +799,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Highway Prayers on Reprise",
+   "ital": [
+    "Released Highway Prayers"
+   ],
+   "show": false
   },
   {
    "date": "2024-11",
@@ -626,7 +821,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -641,7 +841,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -656,7 +861,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -671,7 +881,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -686,7 +901,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -701,7 +921,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "So Much For Goodbyes made year-end lists at MOJO",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-02",
@@ -717,7 +942,12 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Highway Prayers wins the Grammy again",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027",
@@ -732,7 +962,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Americana Performance, Grammy",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -740,99 +975,51 @@
    "date": "2016-06-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Charleston Pour House",
+   "label": "Now playing clubs",
+   "evidence_venue": "Charleston Pour House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000092"
+   "kind": "room_step",
+   "art_id": "ART-000092",
+   "baseline": true
   },
   {
    "date": "2016-06-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2016-12-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rex Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000092"
   },
   {
    "date": "2017-07-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "F.M. Kirby Center For Perf. Arts",
+   "label": "Now playing theaters",
+   "evidence_venue": "F.M. Kirby Center For Perf. Arts",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2017-07-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Pine Creek Lodge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000092"
   },
   {
    "date": "2019-09-01",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Howelsen Hill Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Howelsen Hill Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2019-09-01",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Howelsen Hill Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000092"
   },
   {
    "date": "2020-09-11",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Mohegan Sun Arena at Casey Plaza",
+   "label": "Now playing arenas",
+   "evidence_venue": "Mohegan Sun Arena at Casey Plaza",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2020-09-12",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Mohegan Sun Arena at Casey Plaza",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2021-07-31",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Bank of New Hampshire Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2022-11-05",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Petersen Events Center, University of Pittsburgh",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000092"
   }
  ]

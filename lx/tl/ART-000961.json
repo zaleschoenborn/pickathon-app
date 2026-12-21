@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000961",
  "name": "Preservation Hall Jazz Band",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 18,
   "repeats": 0,
-  "rooms": 32,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1966",
@@ -49,7 +54,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -64,7 +74,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -79,7 +94,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at American Songwriter and Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011-04",
@@ -94,7 +114,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released American Legacies",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-09",
@@ -109,7 +134,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released St Peter & 57th St on Rounder",
+   "ital": [
+    "Released St Peter & 57th St"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -124,7 +156,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -139,7 +176,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "That's It! made year-end lists at Obscure Sound",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-07",
@@ -154,7 +196,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -170,7 +217,12 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A tuba trip to Cuba",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017-04",
@@ -185,7 +237,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released So It Is on Sony"
+   ],
+   "line": "Released So It Is on Sony, Sub Pop",
+   "ital": [
+    "Released So It Is"
+   ],
+   "show": false
   },
   {
    "date": "2017-04",
@@ -200,7 +261,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -231,7 +297,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A Tuba to Cuba, just out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-06",
@@ -247,7 +318,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A Tuba to Cuba comes out on Sub Pop",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -262,7 +338,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Saturday Night Live",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025",
@@ -277,7 +358,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "In 2025 the band released For Fat Man with Preservation Brass.",
+   "ital": [
+    "In 2025 the band"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -292,7 +380,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "For Fat Man (Sub Pop, 2025) Grammy nominee, Best Regional Roots Music Album",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
@@ -308,7 +401,12 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy nominee, Regional Roots",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -316,288 +414,51 @@
    "date": "1963-07-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Guthrie Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Guthrie Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1963-07-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Guthrie Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
+   "kind": "room_step",
+   "art_id": "ART-000961",
+   "baseline": true
   },
   {
    "date": "1969-03-09",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Atlanta Symphony Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Atlanta Symphony Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1969-03-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Atlanta Symphony Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000961"
   },
   {
    "date": "1973-06-23",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Hollywood Bowl",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Hollywood Bowl",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000961"
   },
   {
    "date": "1974-06-27",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Blossom Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Blossom Music Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000961"
   },
   {
    "date": "1975-12-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Preservation Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Preservation Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1975-12-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Preservation Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1976-04-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grand Théâtre de Québec",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1982-07-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Campbell Hall, UC Santa Barbara",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1983-03-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Auditorium Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1985-07-04",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Laurence Frost Amphitheater, Stanford University",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1986-03-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Grand Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1988-03-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Symphony Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1989-02-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boulder Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1991-08-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Preservation Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1993-06-19",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Shoreline Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1994-11-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Joseph Meyerhoff Symphony Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1995-02-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paramount Center for the Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "1998-09-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Preservation Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2001-03-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Whitaker Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2003-12-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Atlanta Symphony Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2012-12-31",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Agganis Arena",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2013-12-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Massey Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2016-09-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2017-07-11",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2018-10-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Bold Sphere Music at Champions Square",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2020-05-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl Nashville",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2021-08-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "North Carolina Museum of Art",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2024-03-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "La Mirada Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2025-12-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Taft Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000961"
-  },
-  {
-   "date": "2027-03-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000961"
   }
  ]

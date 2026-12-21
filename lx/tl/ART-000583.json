@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000583",
  "name": "Jeff Tweedy",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 19,
   "repeats": 1,
-  "rooms": 20,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -43,7 +43,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "A Ghost Is Born, a Grammy winner",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Wilco's A Ghost Is Born won the Grammy for Best Alternative Album",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009-10",
@@ -73,7 +83,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The List on Manhattan",
+   "ital": [
+    "Released The List"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -88,7 +105,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-10",
@@ -103,7 +125,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Tonight Show Starring Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015-07",
@@ -118,7 +145,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -155,7 +187,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Wilco&#x27;s leader, on his own",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-02",
@@ -170,7 +207,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-07",
@@ -185,7 +227,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Wilco announced Schmilco"
+   ],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -200,7 +249,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Together at Last on dBpm",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-06",
@@ -215,7 +269,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -230,7 +289,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "WARM made year-end lists at American Songwriter, Consequence of Sound and Digital Trends",
+   "ital": [
+    "WARM made year-end lists at American Songwriter"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -245,7 +311,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best American Roots Song, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-04",
@@ -260,7 +331,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released WARMER on dBpm",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2020",
@@ -275,7 +351,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Love Is The King made year-end lists at Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021",
@@ -290,7 +371,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -306,7 +392,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "A Grammy for the Yankee Hotel Foxtrot reissue",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -322,7 +413,14 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Twilight Override, a 30-song triple album",
+   "ital": [
+    "Twilight Override"
+   ],
+   "show": true
   },
   {
    "date": "2025",
@@ -337,7 +435,14 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Twilight Override made year-end lists at MAGNET, PopMatters and Sound Opinions",
+   "ital": [
+    "Twilight Override made year-end lists at MAGNET"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -345,180 +450,51 @@
    "date": "1994-12-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Lounge Ax",
+   "label": "Now playing clubs",
+   "evidence_venue": "Lounge Ax",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "1994-12-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lounge Ax",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
+   "kind": "room_step",
+   "art_id": "ART-000583",
+   "baseline": true
   },
   {
    "date": "2001-02-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "9:30 Club",
+   "label": "Now playing halls",
+   "evidence_venue": "9:30 Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2001-02-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Irving Plaza",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000583"
   },
   {
    "date": "2001-03-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2002-02-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blå",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2003-01-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Vic Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000583"
   },
   {
    "date": "2005-06-11",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2005-11-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Shepherd's Bush Empire",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2008-01-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Vic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2010-06-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mass MoCA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2012-03-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Vic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2013-12-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paramount Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2016-05-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Vic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2018-09-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2020-05-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Vic Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000583"
   },
   {
    "date": "2021-06-04",
    "tier": 4,
    "word": "Arenas",
-   "venue": "SeatGeek Stadium",
+   "label": "Now playing arenas",
+   "evidence_venue": "SeatGeek Stadium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2021-07-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mass MoCA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2023-05-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Vic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000583"
-  },
-  {
-   "date": "2025-12-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "McCaw Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000583"
   }
  ]

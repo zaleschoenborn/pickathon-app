@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001318",
  "name": "Wand",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015,
   2018
@@ -16,12 +16,12 @@
  "counts": {
   "beats": 15,
   "repeats": 2,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
  "story": {
-  "closed": "Wand formed in Los Angeles in 2013 around Cory Hanson, who had played with Mikal Cronin, PANGEA and Meatbodies, and Ty Segall handpicked them for his God? label at Drag City. Their first three albums arrived within 14 months.",
+  "closed": "Cory Hanson had played with Mikal Cronin, PANGEA and Meatbodies before he built Wand around himself in Los Angeles in 2013, and Ty Segall handpicked them for his God? label at Drag City. Their first three albums arrived within 14 months.",
   "p2": "They came to the farm in 2015, to the Galaxy Barn on Friday and the Treeline Stage on Saturday, and Pickathon filmed Hanson for a Slab Session in an overgrown pocket of the farm. Plum, their fourth LP, came out in 2017, their first new album in two years.",
   "p3": "The day the Plum tour ended, Hanson announced the Perfume EP, recorded between tours and fire seasons in Grass Valley, and Drag City released it May 25, 2018. That August they played Treeline, the Mt Hood Stage and the Luna. Vertigo came out July 26, 2024 on Drag City and made three best of 2024 lists.",
   "caption_2026": "Los Angeles psych, five years in",
@@ -43,7 +43,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -58,7 +63,12 @@
    "from": "career_points",
    "dup_of": "RET:00399",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -73,7 +83,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Five albums in five years: Ganglion Reef"
+   ],
+   "line": "",
+   "ital": [
+    "Five albums in five years: Ganglion Reef"
+   ],
+   "show": false
   },
   {
    "date": "2014",
@@ -89,7 +108,16 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Ganglion Reef"
+   ],
+   "line": "Ganglion Reef, on Ty Segall's God?",
+   "ital": [
+    "Ganglion Reef"
+   ],
+   "show": true
   },
   {
    "date": "2015",
@@ -126,7 +154,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Three albums in fourteen months",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -141,7 +174,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "1000 Days made year-end lists at Loud and Quiet",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -156,7 +194,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at Consequence of Sound and Piccadilly Records",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -193,7 +236,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back with Perfume",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-05",
@@ -209,7 +257,14 @@
    "dup_of": "",
    "copy_date": "May 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Perfume EP, made between tours and fire seasons",
+   "ital": [
+    "Perfume EP"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -224,7 +279,12 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Laughing Matter made year-end lists at Noisey and Paste",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019-04",
@@ -240,7 +300,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Laughing Matter, their next album, comes out",
+   "ital": [
+    "Laughing Matter"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -255,7 +322,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Vertigo and Help Desk/Goldfish EP",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -271,7 +343,14 @@
    "dup_of": "",
    "copy_date": "Jul 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Vertigo, Stereogum's Album of the Week",
+   "ital": [
+    "Vertigo"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -286,7 +365,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "a record made year-end lists at No Ripcord, Treble and Uproxx",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -301,7 +385,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Stereogum made Vertigo (Drag City"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -309,72 +400,31 @@
    "date": "2014-09-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Earl",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Earl",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001318"
+   "kind": "room_step",
+   "art_id": "ART-001318",
+   "baseline": true
   },
   {
    "date": "2014-09-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "9:30 Club",
+   "label": "Now playing halls",
+   "evidence_venue": "9:30 Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001318"
-  },
-  {
-   "date": "2014-09-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Stage 112",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001318"
-  },
-  {
-   "date": "2015-06-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Kino Šiška",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001318"
   },
   {
    "date": "2019-08-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Arena Wien",
+   "label": "Now playing theaters",
+   "evidence_venue": "Arena Wien",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001318"
-  },
-  {
-   "date": "2021-12-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "WOW Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001318"
-  },
-  {
-   "date": "2024-09-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aladdin Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001318"
-  },
-  {
-   "date": "2025-09-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Starlite Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001318"
   }
  ]

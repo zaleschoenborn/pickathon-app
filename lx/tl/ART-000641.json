@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000641",
  "name": "Julianna Barwick",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "The Magic Place made year-end lists at BBC Music Writers, Cokemachineglow and FACT Magazine",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -58,7 +63,16 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Magic Place"
+   ],
+   "line": "The Magic Place, her first record, comes out",
+   "ital": [
+    "The Magic Place"
+   ],
+   "show": true
   },
   {
    "date": "2011-06",
@@ -73,7 +87,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released FRKWYS Vol. 6 on RVNG",
+   "ital": [
+    "Released FRKWYS Vol. 6"
+   ],
+   "show": false
   },
   {
    "date": "2013",
@@ -88,7 +109,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Nepenthe made year-end lists at Cokemachineglow, Crack Magazine and Drowned in Sound",
+   "ital": [
+    "Nepenthe made year-end lists at Cokemachineglow"
+   ],
+   "show": true
   },
   {
    "date": "2013-08",
@@ -104,7 +132,16 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Nepenthe"
+   ],
+   "line": "Nepenthe, recorded in Iceland",
+   "ital": [
+    "Nepenthe"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -135,7 +172,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A year after Nepenthe",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -150,7 +192,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Will followed in 2016 on Dead Oceans.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -166,7 +213,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Will comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -181,7 +233,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Will made year-end lists at Crack Magazine, Earbuddy and Gorilla vs. Bear",
+   "ital": [
+    "Will made year-end lists at Crack Magazine"
+   ],
+   "show": true
   },
   {
    "date": "2020",
@@ -197,7 +256,12 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Healing Is a Miracle comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -212,7 +276,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Disiniblud on Smugglers Way",
+   "ital": [
+    "Released Disiniblud"
+   ],
+   "show": false
   },
   {
    "date": "2026-01",
@@ -227,7 +298,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Tragic Magic on InFiné",
+   "ital": [
+    "Released Tragic Magic"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -235,126 +313,51 @@
    "date": "2007-10-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Zé dos Bois (ZDB) Gallery",
+   "label": "Now playing clubs",
+   "evidence_venue": "Zé dos Bois (ZDB) Gallery",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000641"
-  },
-  {
-   "date": "2007-10-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Zé dos Bois (ZDB) Gallery",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000641"
+   "kind": "room_step",
+   "art_id": "ART-000641",
+   "baseline": true
   },
   {
    "date": "2009-11-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Santos Party House",
+   "label": "Now playing halls",
+   "evidence_venue": "Santos Party House",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000641"
   },
   {
    "date": "2013-09-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stage AE",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stage AE",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000641"
   },
   {
    "date": "2013-09-21",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Hat Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Hat Amphitheater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000641"
   },
   {
    "date": "2013-09-23",
    "tier": 4,
    "word": "Arenas",
-   "venue": "John Paul Jones Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "John Paul Jones Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000641"
-  },
-  {
-   "date": "2013-09-23",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "John Paul Jones Arena",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000641"
-  },
-  {
-   "date": "2014-10-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knockdown Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000641"
-  },
-  {
-   "date": "2015-02-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Der Rathskeller, Memorial Union, University of Wisconsin",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000641"
-  },
-  {
-   "date": "2016-09-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Palác Akropolis",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000641"
-  },
-  {
-   "date": "2017-08-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Zebulon",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000641"
-  },
-  {
-   "date": "2018-09-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Harrisburg Midtown Arts Center (H·MAC)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000641"
-  },
-  {
-   "date": "2023-09-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "National Sawdust",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000641"
-  },
-  {
-   "date": "2026-02-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000641"
   }
  ]

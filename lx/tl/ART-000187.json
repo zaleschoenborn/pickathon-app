@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000187",
  "name": "Chanti Darling",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -43,7 +43,12 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Chanticleer Tru starts the project after Magic Mouth",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",
@@ -74,7 +79,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Months after the poll win",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016-03",
@@ -90,7 +100,12 @@
    "dup_of": "",
    "copy_date": "Mar 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Willamette Week's Best New Band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018-08",
@@ -106,7 +121,16 @@
    "dup_of": "",
    "copy_date": "Aug 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "RNB Vol. 1"
+   ],
+   "line": "RNB Vol. 1, on Tender Loving Empire",
+   "ital": [
+    "RNB Vol. 1"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -114,19 +138,12 @@
    "date": "2016-03-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mississippi Studios",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mississippi Studios",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000187"
-  },
-  {
-   "date": "2016-12-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000187"
+   "kind": "room_step",
+   "art_id": "ART-000187",
+   "baseline": true
   }
  ]
 }

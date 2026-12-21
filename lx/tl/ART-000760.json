@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000760",
  "name": "Lucius",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "dup_of": "",
    "copy_date": "2005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Wolfe and Laessig meet as Berklee students",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -50,7 +55,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -66,7 +76,16 @@
    "dup_of": "",
    "copy_date": "Oct 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Wildewoman"
+   ],
+   "line": "Wildewoman, their debut",
+   "ital": [
+    "Wildewoman"
+   ],
+   "show": true
   },
   {
    "date": "2013",
@@ -81,7 +100,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Wildewoman made year-end lists at Paste and eMusic",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",
@@ -96,7 +120,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -111,7 +140,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-03",
@@ -126,7 +160,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-12",
@@ -141,7 +180,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sold out Terminal 5, New York, Dec 6 2014",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016",
@@ -157,7 +201,14 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Good Grief, made with Shawn Everett",
+   "ital": [
+    "Good Grief"
+   ],
+   "show": true
   },
   {
    "date": "2016-03",
@@ -172,7 +223,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Show with Stephen Colbert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-10",
@@ -187,7 +243,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Seth Meyers",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -224,7 +285,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Saturday evening on Mt Hood",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2021-10",
@@ -239,7 +305,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released I Don't Live Here Anymore on Atlantic",
+   "ital": [
+    "Released I Don't Live Here Anymore"
+   ],
+   "show": false
   },
   {
    "date": "2021-10",
@@ -254,7 +327,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released In These Silent Days on Columbia"
+   ],
+   "line": "Released In These Silent Days on Columbia, Low Country Sound / Elektra",
+   "ital": [
+    "Released In These Silent Days"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -269,7 +351,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Second Nature made year-end lists at Variety",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-04",
@@ -285,7 +372,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Second Nature",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-05",
@@ -300,7 +392,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Gold Rush Tour began May 6 2025",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -315,7 +412,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Newest: the self-titled Lucius (Fantasy"
+   ],
+   "line": "",
+   "ital": [
+    "Newest: the self-titled Lucius (Fantasy"
+   ],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -330,7 +436,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Lucius on Fantasy",
+   "ital": [
+    "Released Lucius"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -338,144 +451,41 @@
    "date": "2006-05-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "SOHO RESTAURANT & MUSIC CLUB",
+   "label": "Now playing clubs",
+   "evidence_venue": "SOHO RESTAURANT & MUSIC CLUB",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2006-05-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "SOHO RESTAURANT & MUSIC CLUB",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000760"
+   "kind": "room_step",
+   "art_id": "ART-000760",
+   "baseline": true
   },
   {
    "date": "2011-05-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2011-05-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2012-05-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Cameo Gallery",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000760"
   },
   {
    "date": "2013-04-30",
    "tier": 1,
    "word": "Halls",
-   "venue": "Pabst Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Pabst Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2013-11-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "La Cigale",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000760"
   },
   {
    "date": "2015-07-28",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Hat Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Hat Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2015-07-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Bold Sphere Music at Champions Square",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2017-12-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Independent",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2018-03-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Town Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2019-07-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arizona Financial Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2023-05-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Uptown Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2024-02-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "State Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2026-12-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Castro Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000760"
-  },
-  {
-   "date": "2027-02-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Center For The Arts",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000760"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000611",
  "name": "Joe Rainey",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -35,7 +35,16 @@
    "dup_of": "",
    "copy_date": "May 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Niineta"
+   ],
+   "line": "Niineta, on 37d03d",
+   "ital": [
+    "Niineta"
+   ],
+   "show": true
   },
   {
    "date": "2023",
@@ -78,7 +87,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "On the Farm, the Grove, Lucky Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -94,7 +108,12 @@
    "dup_of": "",
    "copy_date": "Jul 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Bizhiki's Unbound, on Jagjaguwar",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-06",
@@ -110,7 +129,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "With Kronos Quartet at the Dakota, Minneapolis",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,19 +142,12 @@
    "date": "2022-10-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Cat's Cradle Back Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "Cat's Cradle Back Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000611"
-  },
-  {
-   "date": "2022-11-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Hook and Ladder Theater & Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000611"
+   "kind": "room_step",
+   "art_id": "ART-000611",
+   "baseline": true
   }
  ]
 }

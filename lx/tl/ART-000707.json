@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000707",
  "name": "Larry & Joe",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -50,7 +55,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Larry Bellorín and Joe Troop meet",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -87,7 +97,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A best set of the weekend",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-03",
@@ -103,7 +118,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Nuevo South Train comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-08",
@@ -119,7 +139,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Headlining the Blue Ridge Music Center",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -127,45 +152,31 @@
    "date": "2023-03-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Evening Muse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000707"
+   "kind": "room_step",
+   "art_id": "ART-000707",
+   "baseline": true
   },
   {
    "date": "2023-08-26",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Blue Ridge Music Center",
+   "label": "Now playing theaters",
+   "evidence_venue": "Blue Ridge Music Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000707"
   },
   {
    "date": "2023-11-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Colonial Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Colonial Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000707"
-  },
-  {
-   "date": "2023-11-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Colonial Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000707"
-  },
-  {
-   "date": "2024-05-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight and Salvage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000707"
   }
  ]

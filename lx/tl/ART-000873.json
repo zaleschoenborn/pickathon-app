@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000873",
  "name": "Nat Myers",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -62,7 +62,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The farm, then the Grand Ole Opry",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -78,7 +83,12 @@
    "dup_of": "",
    "copy_date": "Jun 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Yellow Peril, produced by Dan Auerbach",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -93,7 +103,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "PBS NewsHour Canvas featured his fight with a rare cancer.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -109,7 +124,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Still playing, still booking shows",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-02",
@@ -125,7 +145,12 @@
    "dup_of": "",
    "copy_date": "Feb 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "He announces he is fighting sarcoma",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -140,7 +165,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -148,63 +178,31 @@
    "date": "2020-02-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Jalopy Theatre",
+   "label": "Now playing clubs",
+   "evidence_venue": "Jalopy Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000873"
-  },
-  {
-   "date": "2020-02-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jalopy Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000873"
+   "kind": "room_step",
+   "art_id": "ART-000873",
+   "baseline": true
   },
   {
    "date": "2023-02-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Jannus Live",
+   "label": "Now playing theaters",
+   "evidence_venue": "Jannus Live",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000873"
-  },
-  {
-   "date": "2023-02-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Jannus Live",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000873"
   },
   {
    "date": "2023-03-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "George's Majestic Lounge",
+   "label": "Now playing halls",
+   "evidence_venue": "George's Majestic Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000873"
-  },
-  {
-   "date": "2024-11-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Upstairs at The Garage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000873"
-  },
-  {
-   "date": "2025-05-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "ABClub, Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000873"
   }
  ]

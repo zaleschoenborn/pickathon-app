@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000792",
  "name": "Mark Tegio",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 3,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 2
  },
@@ -44,7 +44,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Barroom poetry at the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -60,7 +65,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Shares the Showdown bill with Jackstraw",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12-31",
@@ -77,7 +87,12 @@
    "dup_of": "",
    "url": "https://dopdx.com/events/2026/10/30/jackstraw-and-the-last-wild-buffalo-and-mark-tegio-tickets",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played The Showdown in Portland with Jackstraw and The Last Wild Buffalo.",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -85,19 +100,12 @@
    "date": "2025-12-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Churchill School",
+   "label": "Now playing clubs",
+   "evidence_venue": "Churchill School",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000792"
-  },
-  {
-   "date": "2025-12-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Churchill School",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000792"
+   "kind": "room_step",
+   "art_id": "ART-000792",
+   "baseline": true
   }
  ]
 }

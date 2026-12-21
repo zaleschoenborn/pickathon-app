@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001161",
  "name": "The Blind Boys of Alabama",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,13 +13,13 @@
  "counts": {
   "beats": 32,
   "repeats": 1,
-  "rooms": 16,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
  "story": {
   "closed": "In 1939 a group of students at the Alabama Institute for the Negro Blind in Talladega kept sneaking off campus to sing. One of them, Jimmy Carter, had arrived there at seven. They became the Blind Boys of Alabama, and he still sings lead.",
-  "p2": "They made their Pickathon debut in 2018, on the Treeline Stage Saturday and the Woods Stage Sunday. Pickathon introduced them as a group that helped define the gospel tradition instead of borrowing from it, and one still innovating.",
+  "p2": "They made their Pickathon debut in 2018, on the Treeline Stage Saturday and the Woods Stage Sunday, nearly eighty years after those first songs off campus.",
   "p3": "They had won Grammys in 2002, 2003 and 2004. In 2019 Carter, at 87, was the lone surviving original member and still on the road, saying they had never chased fame or awards, only wanted to sing gospel and touch lives. In 2024 they won another Grammy, for Best Roots Gospel Album.",
   "caption_2026": "Gospel since 1939",
   "subject": "The Blind Boys of Alabama",
@@ -41,7 +41,12 @@
    "dup_of": "",
    "copy_date": "1939",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First sing together in the Talladega school choir",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1939",
@@ -56,7 +61,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Gospel group founded in 1939 in Talladega"
+   ],
+   "line": "",
+   "ital": [
+    "Gospel group founded in 1939 in Talladega"
+   ],
+   "show": false
   },
   {
    "date": "1972",
@@ -71,7 +85,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Soul Gospel Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "1994",
@@ -86,7 +105,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Traditional Gospel Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001-04",
@@ -101,7 +125,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Spirit Of The Century on Real World",
+   "ital": [
+    "Released Spirit Of The Century"
+   ],
+   "show": false
   },
   {
    "date": "2002",
@@ -116,7 +147,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Best Traditional Gospel Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -131,7 +167,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Best Traditional Soul Gospel Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2002",
@@ -146,7 +187,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Taped Austin City Limits for PBS",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -161,7 +207,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -176,7 +227,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Five competitive Grammys (2002, 2003, 2004, 2005, 2009) and Lifetime Achievement Grammy 2009",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -191,7 +247,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002-08",
@@ -206,7 +267,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Higher Ground",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2003-09",
@@ -221,7 +287,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Go Tell It on the Mountain on Real World",
+   "ital": [
+    "Released Go Tell It on the Mountain"
+   ],
+   "show": false
   },
   {
    "date": "2004",
@@ -236,7 +309,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Traditional Soul Gospel Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2004",
@@ -251,7 +329,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2004-09",
@@ -266,7 +349,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released There Will Be a Light",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005",
@@ -281,7 +369,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Gospel/Contemporary Christian Music Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005-03",
@@ -296,7 +389,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Atom Bomb",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-01",
@@ -311,7 +409,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Down in New Orleans",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -327,7 +430,12 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Grammy Lifetime Achievement Award",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -342,7 +450,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011",
@@ -357,7 +470,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2011-05",
@@ -372,7 +490,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Take The High Road",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-09",
@@ -387,7 +510,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released I'll Find a Way on Sony",
+   "ital": [
+    "Released I'll Find a Way"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -402,7 +532,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -418,7 +553,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Jimmy Carter, 87, still on the road",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019-08",
@@ -433,7 +573,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Work to Do on BMG",
+   "ital": [
+    "Released Work to Do"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -448,7 +595,12 @@
    "from": "career_points",
    "dup_of": "ALB-004664",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Echoes of the South earned three Grammy nominations (recorded 2023)",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -463,7 +615,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Best Americana Performance, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-09",
@@ -478,7 +635,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Echoes of the South",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024",
@@ -493,7 +655,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won Best Roots Gospel Album, Grammy",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-04",
@@ -509,7 +676,16 @@
    "dup_of": "",
    "copy_date": "Apr 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Owls"
+   ],
+   "line": "Owls, Omens and Oracles",
+   "ital": [
+    "Owls"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -517,144 +693,51 @@
    "date": "1990-09-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "McCabe's Guitar Shop",
+   "label": "Now playing clubs",
+   "evidence_venue": "McCabe's Guitar Shop",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "1990-09-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "McCabe's Guitar Shop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001161"
+   "kind": "room_step",
+   "art_id": "ART-001161",
+   "baseline": true
   },
   {
    "date": "1993-02-03",
    "tier": 1,
    "word": "Halls",
-   "venue": "Commodore Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Commodore Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "1994-07-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Toad's Place",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001161"
   },
   {
    "date": "1995-01-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "House of Blues Anaheim",
+   "label": "Now playing theaters",
+   "evidence_venue": "House of Blues Anaheim",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "1995-05-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Anaheim",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001161"
   },
   {
    "date": "1995-06-16",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Shoreline Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Shoreline Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "2000-12-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Melkweg Oude Zaal",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "2002-05-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cambridge Corn Exchange",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001161"
   },
   {
    "date": "2002-11-21",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Madison Square Garden",
+   "label": "Now playing arenas",
+   "evidence_venue": "Madison Square Garden",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "2020-03-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Theatre Royal",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "2021-09-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Westgate Las Vegas Resort & Casino",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "2022-03-18",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Malmö Arena",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "2023-12-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knight Concert Hall the Arsht Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "2026-12-10",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "A&B Amphitheater, Maui Arts & Cultural Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001161"
-  },
-  {
-   "date": "2027-02-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Center for Arts at the Armory",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001161"
   }
  ]

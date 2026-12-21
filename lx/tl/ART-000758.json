@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000758",
  "name": "Love As Laughter",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "1999-09",
@@ -49,7 +54,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Destination 2000 on Sub Pop",
+   "ital": [
+    "Released Destination 2000"
+   ],
+   "show": false
   },
   {
    "date": "2005",
@@ -65,7 +77,12 @@
    "dup_of": "",
    "copy_date": "2005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Laughter's Fifth comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2005",
@@ -80,7 +97,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Laughter's Fifth made year-end lists at No Ripcord",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-06",
@@ -96,7 +118,16 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Holy"
+   ],
+   "line": "Holy, on Isaac Brock's Glacial Pace label",
+   "ital": [
+    "Holy"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -127,7 +158,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Sam Jayne on the farm",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020-12",
@@ -143,7 +179,12 @@
    "dup_of": "",
    "copy_date": "Dec 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Sam Jayne dies, at 46",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -151,81 +192,41 @@
    "date": "1997-10-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bottom of the Hill",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bottom of the Hill",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000758"
-  },
-  {
-   "date": "1997-10-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bottom of the Hill",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000758"
+   "kind": "room_step",
+   "art_id": "ART-000758",
+   "baseline": true
   },
   {
    "date": "2005-02-07",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Wiltern",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Wiltern",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000758"
   },
   {
    "date": "2005-06-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000758"
-  },
-  {
-   "date": "2005-12-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Irving Plaza",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000758"
-  },
-  {
-   "date": "2006-02-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Knitting Factory Brooklyn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000758"
-  },
-  {
-   "date": "2007-04-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Auditorium Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000758"
   },
   {
    "date": "2007-08-01",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000758"
-  },
-  {
-   "date": "2008-10-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Southpaw",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000758"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001340",
  "name": "Wild Pink",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Wild Pink made year-end lists at The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",
@@ -50,7 +55,14 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Yolk in the Fur on Stereogum's best",
+   "ital": [
+    "Yolk in the Fur"
+   ],
+   "show": true
   },
   {
    "date": "2021",
@@ -65,7 +77,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "A Billion Little Lights made year-end lists at Chorus.fm, Our Culture and The Alternative",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -80,7 +97,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -95,7 +117,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "ILYSM made year-end lists at Consequence of Sound"
+   ],
+   "show": false
   },
   {
    "date": "2024",
@@ -110,7 +139,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Strawberry Eraser made year-end lists at Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -126,7 +160,12 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Dulling the Horns",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -157,7 +196,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Sunday evening in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-08",
@@ -173,7 +217,16 @@
    "dup_of": "",
    "copy_date": "Aug 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Still Coming Down"
+   ],
+   "line": "Still Coming Down, on Fire Talk",
+   "ital": [
+    "Still Coming Down"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -181,72 +234,31 @@
    "date": "2015-01-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Pianos",
+   "label": "Now playing clubs",
+   "evidence_venue": "Pianos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001340"
-  },
-  {
-   "date": "2015-01-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Pianos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001340"
+   "kind": "room_step",
+   "art_id": "ART-001340",
+   "baseline": true
   },
   {
    "date": "2022-11-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Konzerthaus Schüür",
+   "label": "Now playing halls",
+   "evidence_venue": "Konzerthaus Schüür",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001340"
-  },
-  {
-   "date": "2024-12-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ardmore Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001340"
-  },
-  {
-   "date": "2025-02-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Shrine Social Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001340"
-  },
-  {
-   "date": "2026-09-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Botanique",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001340"
   },
   {
    "date": "2026-09-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001340"
-  },
-  {
-   "date": "2027-04-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Empty Bottle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001340"
   }
  ]

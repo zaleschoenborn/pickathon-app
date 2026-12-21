@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000598",
  "name": "Jessica Lea Mayfield",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2008
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 18,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -70,7 +70,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A teenager with her debut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-09",
@@ -86,7 +91,12 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "With Blasphemy So Heartfelt",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2011",
@@ -102,7 +112,14 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Tell Me, on Nonesuch",
+   "ital": [
+    "Tell Me"
+   ],
+   "show": true
   },
   {
    "date": "2014",
@@ -117,7 +134,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -133,7 +155,14 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Make My Head Sing comes out on ATO",
+   "ital": [
+    "Make My Head Sing comes"
+   ],
+   "show": true
   },
   {
    "date": "2015-03",
@@ -148,7 +177,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Seth Avett & Jessica Lea Mayfield Sing Elliott Smith on Ramseur",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -164,7 +198,14 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Sorry Is Gone, praised by Paste",
+   "ital": [
+    "Sorry Is Gone"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -172,162 +213,51 @@
    "date": "2008-04-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "McMenamins Crystal Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000598"
+   "kind": "room_step",
+   "art_id": "ART-000598",
+   "baseline": true
   },
   {
    "date": "2008-07-18",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Launchpad",
+   "label": "Now playing clubs",
+   "evidence_venue": "Launchpad",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2008-09-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2009-07-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000598"
   },
   {
    "date": "2009-07-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Loft",
+   "label": "Now playing halls",
+   "evidence_venue": "The Loft",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2010-06-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2011-07-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Fox Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000598"
   },
   {
    "date": "2011-10-27",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Rupp Arena at Central Bank Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Rupp Arena at Central Bank Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2012-08-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "recordBar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2014-06-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Anderson Japanese Gardens",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2016-06-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "HI-FI, Murphy Arts Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2017-05-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Theatre, Mr. Smalls",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2019-12-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2020-03-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Hard Rock Hotel & Casino",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2021-11-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ruins",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000598"
   },
   {
    "date": "2022-07-14",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2022-08-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Goldfield Trading Post",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000598"
-  },
-  {
-   "date": "2023-04-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Resident",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000598"
   }
  ]

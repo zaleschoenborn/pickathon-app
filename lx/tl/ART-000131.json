@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000131",
  "name": "Brent Cobb",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 2,
-  "rooms": 14,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -43,7 +43,12 @@
    "dup_of": "RET:01884",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Shine On Rainy Day, a Grammy nominee",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-10",
@@ -58,7 +63,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Shine On Rainy Day"
+   ],
+   "line": "",
+   "ital": [
+    "Shine On Rainy Day"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -95,7 +109,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "An Americana emerging-act nominee",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -110,7 +129,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017",
@@ -125,7 +149,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Shine on Rainy Day made year-end lists at The Independent",
+   "ital": [
+    "Shine"
+   ],
+   "show": true
   },
   {
    "date": "2017-06",
@@ -140,7 +171,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -155,7 +191,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -170,7 +211,14 @@
    "from": "career_points",
    "dup_of": "RET:01887",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Providence Canyon made year-end lists at PopMatters, Rolling Stone and The Independent",
+   "ital": [
+    "Providence Canyon made year-end lists at PopMatters"
+   ],
+   "show": false
   },
   {
    "date": "2018-05",
@@ -186,7 +234,12 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Providence Canyon comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",
@@ -201,7 +254,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Keep ‘Em on They Toes made year-end lists at Rolling Stone",
+   "ital": [
+    "Keep ‘Em"
+   ],
+   "show": true
   },
   {
    "date": "2022-01",
@@ -216,7 +276,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released And Now"
+   ],
+   "line": "Released And Now, Let's Turn to Page… on Ol' Buddy Records",
+   "ital": [
+    "Released And Now"
+   ],
+   "show": false
   },
   {
    "date": "2023",
@@ -231,7 +300,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Southern Star made year-end lists at PopMatters and Rolling Stone",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025-07",
@@ -247,7 +321,12 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Ain't Rocked In A While comes out",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -255,126 +334,41 @@
    "date": "2010-10-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Lyric Oxford",
+   "label": "Now playing halls",
+   "evidence_venue": "The Lyric Oxford",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000131"
-  },
-  {
-   "date": "2010-10-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Lyric Oxford",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000131"
+   "kind": "room_step",
+   "art_id": "ART-000131",
+   "baseline": true
   },
   {
    "date": "2012-06-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Exit/In",
+   "label": "Now playing clubs",
+   "evidence_venue": "Exit/In",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000131"
-  },
-  {
-   "date": "2012-06-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Exit/In",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000131"
-  },
-  {
-   "date": "2017-06-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Terminal West",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000131"
   },
   {
    "date": "2017-09-07",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Nationwide Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Nationwide Arena",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000131"
   },
   {
    "date": "2018-05-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000131"
-  },
-  {
-   "date": "2018-10-26",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Thompson-Boling Arena, University of Tennessee",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000131"
-  },
-  {
-   "date": "2019-09-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000131"
-  },
-  {
-   "date": "2021-05-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cain's Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000131"
-  },
-  {
-   "date": "2022-10-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Infinity Hall Hartford",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000131"
-  },
-  {
-   "date": "2023-08-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000131"
-  },
-  {
-   "date": "2024-08-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000131"
-  },
-  {
-   "date": "2026-03-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Grog Shop",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000131"
   }
  ]

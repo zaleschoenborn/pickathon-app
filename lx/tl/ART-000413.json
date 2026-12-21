@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000413",
  "name": "Erin Rae",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -43,7 +43,14 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Putting On Airs, on Single Lock",
+   "ital": [
+    "Putting On Airs"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -58,7 +65,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2019",
@@ -73,7 +85,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for Emerging Act of the Year, Americana Music Association",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -88,7 +105,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -103,7 +125,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022",
@@ -119,7 +146,14 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Lighten Up, made with Jonathan Wilson",
+   "ital": [
+    "Lighten Up"
+   ],
+   "show": true
   },
   {
    "date": "2024",
@@ -156,7 +190,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Cherry Hill at one in the morning",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024",
@@ -172,7 +211,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Opening for Ray LaMontagne that fall",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-11",
@@ -188,7 +232,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Banquet Rock announced, made in four days",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2027-02",
@@ -203,7 +252,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Banquet Rock"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -211,45 +267,21 @@
    "date": "2013-02-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Basement",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Basement",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000413"
-  },
-  {
-   "date": "2013-02-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Basement",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000413"
+   "kind": "room_step",
+   "art_id": "ART-000413",
+   "baseline": true
   },
   {
    "date": "2018-07-30",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000413"
-  },
-  {
-   "date": "2018-07-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000413"
-  },
-  {
-   "date": "2019-11-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Lexington",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000413"
   }
  ]

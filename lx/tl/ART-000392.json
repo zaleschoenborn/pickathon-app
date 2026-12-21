@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000392",
  "name": "Edna Vazquez",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -91,7 +96,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Championed by Y La Bamba&#x27;s singer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -106,7 +116,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born in Jalisco"
+   ],
+   "line": "",
+   "ital": [
+    "Born in Jalisco"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -122,7 +141,12 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Touring as Pink Martini's guest singer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -138,7 +162,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Te Esperaba, her own album, comes out",
+   "ital": [
+    "Te Esperaba"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -146,54 +177,21 @@
    "date": "2013-02-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Alberta Rose Theatre",
+   "label": "Now playing clubs",
+   "evidence_venue": "Alberta Rose Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000392"
-  },
-  {
-   "date": "2013-02-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alberta Rose Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000392"
+   "kind": "room_step",
+   "art_id": "ART-000392",
+   "baseline": true
   },
   {
    "date": "2022-06-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Walt Disney Concert Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Walt Disney Concert Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000392"
-  },
-  {
-   "date": "2022-06-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Walt Disney Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000392"
-  },
-  {
-   "date": "2023-04-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jack London Revue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000392"
-  },
-  {
-   "date": "2025-11-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Chandler Center for the Arts",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000392"
   }
  ]

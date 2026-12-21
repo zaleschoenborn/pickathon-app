@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000945",
  "name": "PISS",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -35,7 +35,12 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Three demos",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-04",
@@ -51,7 +56,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "First show at Red Gate, Vancouver",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -82,7 +92,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Thursday night in the Galaxy Barn",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -97,7 +112,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-04",
@@ -112,7 +132,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-09",
@@ -128,7 +153,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "An international tour begins in Margate",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-10",
@@ -144,7 +174,12 @@
    "dup_of": "",
    "copy_date": "Oct 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "you made me / skin on linen, on Sub Pop",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -152,36 +187,21 @@
    "date": "2005-07-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Common Grounds Coffee House",
+   "label": "Now playing clubs",
+   "evidence_venue": "Common Grounds Coffee House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000945"
-  },
-  {
-   "date": "2005-07-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Common Grounds Coffee House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000945"
+   "kind": "room_step",
+   "art_id": "ART-000945",
+   "baseline": true
   },
   {
    "date": "2027-01-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "Rickshaw Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Rickshaw Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000945"
-  },
-  {
-   "date": "2027-01-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rickshaw Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000945"
   }
  ]

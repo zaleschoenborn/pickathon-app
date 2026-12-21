@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000841",
  "name": "Miya Folick",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Raised in Santa Ana"
+   ],
+   "line": "",
+   "ital": [
+    "Raised in Santa Ana"
+   ],
+   "show": false
   },
   {
    "date": "2018",
@@ -49,7 +58,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Premonitions made year-end lists at Louder Than War"
+   ],
+   "show": false
   },
   {
    "date": "2018-10",
@@ -65,7 +81,16 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Premonitions"
+   ],
+   "line": "Premonitions, her Interscope debut",
+   "ital": [
+    "Premonitions"
+   ],
+   "show": true
   },
   {
    "date": "2019",
@@ -96,7 +121,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Premonitions, months old",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -111,7 +141,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2023",
@@ -126,7 +161,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "ROACH (Nettwerk, 2023) and Erotica Veronica (DIY, 4 stars, Feb 2025).",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -142,7 +182,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "ROACH comes out on Nettwerk that year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -157,7 +202,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Roach made year-end lists at God Is In The TV and The Forty-Five",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023",
@@ -172,7 +222,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-02",
@@ -188,7 +243,12 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Erotica Veronica",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -196,90 +256,31 @@
    "date": "2015-11-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Echo",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Echo",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000841"
-  },
-  {
-   "date": "2015-12-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bootleg Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000841"
+   "kind": "room_step",
+   "art_id": "ART-000841",
+   "baseline": true
   },
   {
    "date": "2016-06-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Fonda Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Fonda Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000841"
   },
   {
    "date": "2017-06-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stage AE",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stage AE",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000841"
-  },
-  {
-   "date": "2017-06-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "College Street Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000841"
-  },
-  {
-   "date": "2018-11-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Union Transfer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000841"
-  },
-  {
-   "date": "2020-01-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Echo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000841"
-  },
-  {
-   "date": "2022-09-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Teragram Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000841"
-  },
-  {
-   "date": "2024-03-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lodge Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000841"
-  },
-  {
-   "date": "2025-04-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Elsewhere Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000841"
   }
  ]

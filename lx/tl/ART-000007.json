@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000007",
  "name": "79ers Gang",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 6,
   "first_reach": 6,
   "with_copy_text": 4
  },
@@ -41,7 +41,12 @@
    "dup_of": "",
    "copy_date": "May 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Expect the Unexpected",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022",
@@ -57,7 +62,12 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "A KEXP-filmed set at Trans Musicales, Rennes",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2022-05",
@@ -73,7 +83,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "A recent collaboration with Win Butler",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-06",
@@ -89,7 +104,12 @@
    "dup_of": "",
    "copy_date": "Jun 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mardi Gras Indian funk in Paris",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -97,99 +117,61 @@
    "date": "2022-03-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "Tennessee Amphitheater",
+   "label": "Now playing halls",
+   "evidence_venue": "Tennessee Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000007"
+   "kind": "room_step",
+   "art_id": "ART-000007",
+   "baseline": true
   },
   {
-   "date": "2022-03-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Mill & Mine",
-   "first": false,
-   "kind": "year_tier",
+   "date": "2022-12-03",
+   "tier": 0,
+   "word": "Clubs",
+   "label": "Now playing clubs",
+   "evidence_venue": "Théâtre Claude Lévi-Strauss",
+   "first": true,
+   "kind": "room_step",
    "art_id": "ART-000007"
   },
   {
    "date": "2022-12-03",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Théâtre Claude Lévi-Strauss",
+   "label": "Now playing clubs",
+   "evidence_venue": "Théâtre Claude Lévi-Strauss",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000007"
-  },
-  {
-   "date": "2022-12-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Théâtre Claude Lévi-Strauss",
-   "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000007"
-  },
-  {
-   "date": "2022-12-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Théâtre Claude Lévi-Strauss",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000007"
   },
   {
    "date": "2022-12-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Parc Expo Rennes Aéroport",
+   "label": "Now playing theaters",
+   "evidence_venue": "Parc Expo Rennes Aéroport",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000007"
   },
   {
    "date": "2022-12-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Parc Expo Rennes Aéroport",
+   "label": "Now playing theaters",
+   "evidence_venue": "Parc Expo Rennes Aéroport",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000007"
-  },
-  {
-   "date": "2023-10-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Toulouse Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000007"
   },
   {
    "date": "2023-10-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "Casa Da Música",
+   "label": "Now playing halls",
+   "evidence_venue": "Casa Da Música",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000007"
-  },
-  {
-   "date": "2025-03-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000007"
-  },
-  {
-   "date": "2025-03-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000007"
   }
  ]

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001234",
  "name": "The Weary Boys",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 3
  },
@@ -33,7 +33,12 @@
    "dup_of": "",
    "copy_date": "2000",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "From Humboldt County to Austin",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2001",
@@ -48,7 +53,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -63,7 +73,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -78,7 +93,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -94,7 +114,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The members reunite for shows",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026",
@@ -110,7 +135,14 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "DARKHORSE, a new album, and Texas dates",
+   "ital": [
+    "DARKHORSE"
+   ],
+   "show": true
   }
  ],
  "rooms": [
@@ -118,72 +150,51 @@
    "date": "2001-11-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Poor David's Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Poor David's Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001234"
-  },
-  {
-   "date": "2001-11-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Poor David's Pub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001234"
+   "kind": "room_step",
+   "art_id": "ART-001234",
+   "baseline": true
   },
   {
    "date": "2002-05-25",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "The Cynthia Woods Mitchell Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "The Cynthia Woods Mitchell Pavilion",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001234"
   },
   {
    "date": "2004-11-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Asbury Lanes",
+   "label": "Now playing halls",
+   "evidence_venue": "Asbury Lanes",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001234"
   },
   {
    "date": "2005-10-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001234"
-  },
-  {
-   "date": "2005-10-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gruene Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001234"
   },
   {
    "date": "2007-03-22",
    "tier": 4,
    "word": "Arenas",
-   "venue": "The Travis County Expo Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "The Travis County Expo Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001234"
-  },
-  {
-   "date": "2012-09-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Antone's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001234"
   }
  ]

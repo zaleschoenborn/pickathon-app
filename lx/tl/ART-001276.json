@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001276",
  "name": "Trampled by Turtles",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2007,
   2008
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 20,
   "repeats": 0,
-  "rooms": 18,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -35,7 +35,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Songs from a Ghost Town on Banjodad Records",
+   "ital": [
+    "Released Songs from a Ghost Town"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -72,7 +79,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008",
@@ -109,7 +121,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2008-10",
@@ -124,7 +141,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Duluth on Banjodad Records",
+   "ital": [
+    "Released Duluth"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -139,7 +163,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Palomino #1 Bluegrass and #11 Alt",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -155,7 +184,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Palomino comes out",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010-04",
@@ -170,7 +204,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Palomino on Banjodad Records",
+   "ital": [
+    "Released Palomino"
+   ],
+   "show": false
   },
   {
    "date": "2011",
@@ -185,7 +226,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -200,7 +246,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Coachella, Bonnaroo, Outside Lands, Lollapalooza, Newport Folk",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012",
@@ -215,7 +266,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-04",
@@ -230,7 +286,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Stars and Satellites on Banjodad Records",
+   "ital": [
+    "Released Stars and Satellites"
+   ],
+   "show": false
   },
   {
    "date": "2012-04",
@@ -245,7 +308,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Letterman debut Apr 24 2012",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-07",
@@ -260,7 +328,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013-01",
@@ -275,7 +348,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014",
@@ -290,7 +368,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2014-07",
@@ -305,7 +388,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Wild Animals on Banjodad Records",
+   "ital": [
+    "Released Wild Animals"
+   ],
+   "show": false
   },
   {
    "date": "2018-05",
@@ -320,7 +410,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Life is Good on the Open Road on Banjodad Records",
+   "ital": [
+    "Released Life is Good on the Open Road"
+   ],
+   "show": false
   },
   {
    "date": "2022",
@@ -335,7 +432,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "500-cap Red Rocks, eighth appearance",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2022-10",
@@ -350,7 +452,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Alpenglow on Banjodad Records"
+   ],
+   "line": "Released Alpenglow on Banjodad Records, Thirty Tigers",
+   "ital": [
+    "Released Alpenglow"
+   ],
+   "show": false
   },
   {
    "date": "2025-05",
@@ -366,7 +477,12 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Backing Alan Sparhawk on a Sub Pop album",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -374,162 +490,51 @@
    "date": "2004-11-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cabooze",
+   "label": "Now playing halls",
+   "evidence_venue": "Cabooze",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2004-12-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "NorShor Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001276"
+   "kind": "room_step",
+   "art_id": "ART-001276",
+   "baseline": true
   },
   {
    "date": "2005-11-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "First Avenue",
+   "label": "Now playing theaters",
+   "evidence_venue": "First Avenue",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2005-11-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001276"
   },
   {
    "date": "2006-02-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Cervantes' Other Side",
+   "label": "Now playing clubs",
+   "evidence_venue": "Cervantes' Other Side",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2009-04-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Cabooze",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2010-05-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ogden Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001276"
   },
   {
    "date": "2012-07-13",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Howelsen Hill Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Howelsen Hill Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2014-08-16",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2015-10-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Radio City Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2018-07-21",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "KettleHouse Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2020-01-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Sylvee",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2021-07-14",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001276"
   },
   {
    "date": "2022-12-03",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Andrew J. Brady Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Andrew J. Brady Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2022-12-03",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Andrew J. Brady Music Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2023-07-20",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "KettleHouse Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2025-04-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Rabbit Rabbit",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001276"
-  },
-  {
-   "date": "2027-05-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Caverns",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001276"
   }
  ]

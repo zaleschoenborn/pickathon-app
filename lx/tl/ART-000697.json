@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000697",
  "name": "Lady",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Duo of R&B singers Nicole Wray"
+   ],
+   "line": "",
+   "ital": [
+    "Duo of R&B singers Nicole Wray"
+   ],
+   "show": false
   },
   {
    "date": "2012",
@@ -58,7 +67,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Backing vocals on tour for Lee Fields",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -89,7 +103,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "The debut year",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -104,7 +123,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Self-titled first album"
+   ],
+   "show": false
   },
   {
    "date": "2013-03",
@@ -120,7 +146,16 @@
    "dup_of": "",
    "copy_date": "Mar 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Their debut"
+   ],
+   "line": "Their debut, on Truth & Soul",
+   "ital": [
+    "Their debut"
+   ],
+   "show": true
   },
   {
    "date": "2016-09",
@@ -136,7 +171,12 @@
    "dup_of": "",
    "copy_date": "Sep 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Queen Alone, as Lady Wray",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -152,7 +192,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Cover Girl comes out, from Lady Wray",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -160,27 +205,21 @@
    "date": "2012-03-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Milkboy Philly",
+   "label": "Now playing clubs",
+   "evidence_venue": "Milkboy Philly",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000697"
-  },
-  {
-   "date": "2012-03-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Milkboy Philly",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000697"
+   "kind": "room_step",
+   "art_id": "ART-000697",
+   "baseline": true
   },
   {
    "date": "2013-11-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Howard Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Howard Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000697"
   }
  ]

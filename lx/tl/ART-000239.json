@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000239",
  "name": "CJ Chenier & the Red Hot Louisiana Band",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2006
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 25,
+  "rooms": 8,
   "first_reach": 8,
   "with_copy_text": 0
  },
@@ -42,7 +42,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born in Port Arthur"
+   ],
+   "line": "",
+   "ital": [
+    "Born in Port Arthur"
+   ],
+   "show": false
   },
   {
    "date": "1992",
@@ -57,7 +66,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2006",
@@ -82,7 +96,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -97,7 +116,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -105,225 +129,81 @@
    "date": "1988-07-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "FitzGerald's Nightclub",
+   "label": "Now playing clubs",
+   "evidence_venue": "FitzGerald's Nightclub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000239"
+   "kind": "room_step",
+   "art_id": "ART-000239",
+   "baseline": true
   },
   {
-   "date": "1988-07-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "FitzGerald's Nightclub",
-   "first": false,
-   "kind": "year_tier",
+   "date": "1989-05-04",
+   "tier": 1,
+   "word": "Halls",
+   "label": "Now playing halls",
+   "evidence_venue": "Tipitina's",
+   "first": true,
+   "kind": "room_step",
    "art_id": "ART-000239"
   },
   {
    "date": "1989-05-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Tipitina's",
+   "label": "Now playing halls",
+   "evidence_venue": "Tipitina's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "1989-05-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "1989-05-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "1990-09-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Majestic Ventura Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000239"
   },
   {
    "date": "1992-06-06",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Shoreline Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Shoreline Amphitheatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000239"
   },
   {
    "date": "1992-06-06",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Shoreline Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "1992-06-06",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Shoreline Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Shoreline Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "1992-06-06",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Shoreline Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000239"
   },
   {
    "date": "1995-03-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Blind Pig",
+   "label": "Now playing clubs",
+   "evidence_venue": "Blind Pig",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "1995-03-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blind Pig",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "1995-03-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blind Pig",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000239"
   },
   {
    "date": "2014-03-26",
    "tier": 2,
    "word": "Theaters",
-   "venue": "La Coopérative de Mai",
+   "label": "Now playing theaters",
+   "evidence_venue": "La Coopérative de Mai",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000239"
   },
   {
    "date": "2014-03-26",
    "tier": 2,
    "word": "Theaters",
-   "venue": "La Coopérative de Mai",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "2014-03-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "La Coopérative de Mai",
+   "label": "Now playing theaters",
+   "evidence_venue": "La Coopérative de Mai",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "2014-03-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "La Coopérative de Mai",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "2015-05-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "SPACE",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "2015-05-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "SPACE",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "2016-04-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rock'n'Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "2016-04-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rock'n'Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "2019-02-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Antone's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "2019-02-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Antone's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "2026-02-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Castle Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000239"
-  },
-  {
-   "date": "2026-02-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Castle Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000239"
   }
  ]

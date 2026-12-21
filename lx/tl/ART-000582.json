@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000582",
  "name": "JD McPherson",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2013,
   2015
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 13,
   "repeats": 1,
-  "rooms": 17,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -43,7 +43,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Signs & Signifiers on Rounder",
+   "ital": [
+    "Released Signs & Signifiers"
+   ],
+   "show": false
   },
   {
    "date": "2012-06",
@@ -58,7 +65,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -95,7 +107,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "His first farm visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -111,7 +128,12 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "An Americana emerging-act nomination",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013",
@@ -126,7 +148,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -141,7 +168,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2015",
@@ -178,7 +210,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back with Let the Good Times Roll",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -193,7 +230,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Let the Good Times Roll made year-end lists at Paste and Uncut",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2017",
@@ -208,7 +250,12 @@
    "from": "career_points",
    "dup_of": "RET:02079",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Undivided Heart & Soul made year-end lists at American Songwriter, Paste and Rolling Stone",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2017-10",
@@ -223,7 +270,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 5"
+   ],
+   "line": "",
+   "ital": [
+    "Undivided Heart & Soul (October 6"
+   ],
+   "show": false
   },
   {
    "date": "2024-09",
@@ -238,7 +294,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Nite Owls on New West",
+   "ital": [
+    "Released Nite Owls"
+   ],
+   "show": false
   },
   {
    "date": "2026-03",
@@ -254,7 +317,12 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Scoring the film The Lowdown",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2026-12",
@@ -270,7 +338,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Touring with Melissa Carper, the Aladdin to the Tractor",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -278,153 +351,51 @@
    "date": "2010-10-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "FitzGerald's",
+   "label": "Now playing clubs",
+   "evidence_venue": "FitzGerald's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2010-10-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "FitzGerald's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000582"
+   "kind": "room_step",
+   "art_id": "ART-000582",
+   "baseline": true
   },
   {
    "date": "2011-07-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Orange Peel",
+   "label": "Now playing halls",
+   "evidence_venue": "Orange Peel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2011-11-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Kafe Antzokia",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000582"
   },
   {
    "date": "2012-06-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cain's Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cain's Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2012-06-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cain's Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000582"
   },
   {
    "date": "2013-06-01",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Blossom Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Blossom Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2014-09-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Metro",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2015-04-23",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Lenovo Center",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000582"
   },
   {
    "date": "2015-09-23",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Huntington Bank Pavilion at Northerly Island",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Huntington Bank Pavilion at Northerly Island",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2016-03-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2019-10-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "XL Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2021-12-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cain's Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2022-12-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Pappy And Harriet's Pioneertown Palace",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2023-12-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fine Line",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2024-10-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000582"
-  },
-  {
-   "date": "2026-12-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Commonwealth Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000582"
   }
  ]

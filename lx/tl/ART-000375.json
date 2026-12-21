@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000375",
  "name": "Dr. Dog",
- "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "built": "2026-12-21",
+ "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2009,
   2010,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 28,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 7
  },
@@ -44,7 +44,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2002",
@@ -59,7 +64,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Toothbrush",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2005-03",
@@ -74,7 +84,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Easy Beat on Park The Van",
+   "ital": [
+    "Released Easy Beat"
+   ],
+   "show": false
   },
   {
    "date": "2007",
@@ -89,7 +106,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Conan O'Brien",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2007",
@@ -105,7 +127,14 @@
    "dup_of": "",
    "copy_date": "2007",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "We All Belong, truly inviting",
+   "ital": [
+    "We All Belong"
+   ],
+   "show": true
   },
   {
    "date": "2007",
@@ -120,7 +149,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Austin City Limits Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008",
@@ -135,7 +169,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "Played an NPR Tiny Desk concert",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2008-07",
@@ -150,7 +189,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released Fate on Park The Van",
+   "ital": [
+    "Released Fate"
+   ],
+   "show": false
   },
   {
    "date": "2008-09",
@@ -165,7 +211,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On The Late Late Show with Craig Ferguson",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2009",
@@ -202,7 +253,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Filmed for the Live at Pickathon CD",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009-04",
@@ -217,7 +273,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Late Night with Jimmy Fallon",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2010",
@@ -254,7 +315,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back with Shame, Shame",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2010",
@@ -269,7 +335,18 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Albums",
+    "No. 44",
+    "No. 45"
+   ],
+   "line": "",
+   "ital": [
+    "Albums"
+   ],
+   "show": false
   },
   {
    "date": "2010",
@@ -285,7 +362,16 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Shame"
+   ],
+   "line": "Shame, Shame, on Anti-",
+   "ital": [
+    "Shame"
+   ],
+   "show": true
   },
   {
    "date": "2010",
@@ -300,7 +386,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Shame, Shame made year-end lists at American Songwriter, Consequence of Sound and MAGNET",
+   "ital": [
+    "Shame"
+   ],
+   "show": true
   },
   {
    "date": "2012",
@@ -343,7 +436,12 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -358,7 +456,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-02",
@@ -373,7 +476,16 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Be the Void (Feb 7 2012)"
+   ],
+   "line": "Be the Void (Feb 7 2012) reached Billboard 200 No",
+   "ital": [
+    "Be the Void (Feb 7 2012)"
+   ],
+   "show": false
   },
   {
    "date": "2012-02",
@@ -388,7 +500,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "On Conan",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2012-02",
@@ -403,7 +520,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Crystal Ballroom Portland Feb 13 2012 headline, 'over 1,800 capacity', nearly sold out",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2013",
@@ -418,7 +540,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "B-Room made year-end lists at MAGNET and Paste",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014-01",
@@ -433,7 +560,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Terminal 5 (New York) Jan 25 2014 headline, sold out",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2016-02",
@@ -448,7 +580,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released The Psychedelic Swamp on Anti-",
+   "ital": [
+    "Released The Psychedelic Swamp"
+   ],
+   "show": false
   },
   {
    "date": "2017",
@@ -463,7 +602,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2018",
@@ -478,7 +622,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2021",
@@ -494,7 +643,12 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "The band steps back from full-time touring",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -510,7 +664,16 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Back with a self-titled album"
+   ],
+   "line": "Back with a self-titled album, then festivals",
+   "ital": [
+    "Back with a self-titled album"
+   ],
+   "show": true
   },
   {
    "date": "2024-07",
@@ -525,7 +688,14 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Released Dr. Dog on We Buy Gold Records",
+   "ital": [
+    "Released Dr. Dog"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -533,126 +703,51 @@
    "date": "2004-01-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000375"
-  },
-  {
-   "date": "2004-01-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000375"
+   "kind": "room_step",
+   "art_id": "ART-000375",
+   "baseline": true
   },
   {
    "date": "2004-03-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Fire",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Fire",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000375"
   },
   {
    "date": "2004-11-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000375"
   },
   {
    "date": "2007-07-26",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Gallivan Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Gallivan Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000375"
-  },
-  {
-   "date": "2007-09-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palladium Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000375"
-  },
-  {
-   "date": "2008-11-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Debaser Medis",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000375"
-  },
-  {
-   "date": "2009-10-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mass MoCA",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000375"
   },
   {
    "date": "2013-10-09",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Tuscaloosa Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Tuscaloosa Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000375"
-  },
-  {
-   "date": "2017-06-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "London Oslo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000375"
-  },
-  {
-   "date": "2018-06-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arlene Schnitzer Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000375"
-  },
-  {
-   "date": "2020-02-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Wilma",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000375"
-  },
-  {
-   "date": "2021-11-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Union Event Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000375"
-  },
-  {
-   "date": "2024-07-18",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000375"
   }
  ]
