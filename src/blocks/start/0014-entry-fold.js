@@ -36,6 +36,11 @@
     '.ds-fold-op{overflow-anchor:none}',
     /* Zale 15:58: pinned means locked to the very top, no margin; the bar's first row leaves room for the back button (44 at left 12, top safe+8) */
     '.lub.ds-fold.ds-fold-on .lub2{padding-left:52px!important}',
+    /* Zale 00:57: the pinned title stays clear of the back arrow and the right edge; a long one scrolls slowly like Spotify, with soft edges */
+    '.lub.ds-fold.ds-fold-on .lub2 .lub-fy{min-width:0;max-width:100%}.lub.ds-fold.ds-fold-on .lub-ser,.ds-wser{min-width:0;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}',
+    '.ds-mq{-webkit-mask:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent);mask:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent);animation:ds-mq var(--mqt,9s) linear infinite}',
+    '@keyframes ds-mq{0%,18%{text-indent:0}82%,100%{text-indent:var(--mqd,0px)}}',
+    '.lub.ds-fold.ds-fold-on.ds-stuck{transition:opacity .22s ease}',
     '.lub.ds-fold.ds-fold-on{top:0!important;margin:0 0 18px!important;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 14px!important;border-radius:0 0 22px 22px;background:var(--ds-glass-bg,rgba(40,35,37,.72))!important;-webkit-backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.22)),0 10px 30px rgba(0,0,0,.4)!important}',
     /* schedule view: the time row must line up with the grid edge to edge, so the pinned bar goes full width there and the row closes its bottom */
     '.sch .lub.ds-fold.ds-fold-on{margin:0 calc(-1*clamp(16px,3vw,40px))!important;border-radius:0!important;padding:calc(env(safe-area-inset-top,0px) + 16px) clamp(16px,3vw,40px) 0!important}',
@@ -141,6 +146,112 @@
     if (f && f2 && f2.className !== f.className) f2.className = f.className;
     var s1 = B.querySelector('.lub-sel'), s3 = row.parentNode.querySelector('.lub-sel'); if (s1 && s3 && s3.innerHTML !== s1.innerHTML) s3.innerHTML = s1.innerHTML;
   }
+  /* Zale 00:57 (phone hero): swipe left or right through the hero's bands with give: the photo and its name follow the finger, the next
+     band peeks in from the side, and a real pull or a flick moves on (Lineup & Watch's rotation steps through op.__go). */
+  function heroSwipe(op) {
+    if (op._dsw || !matchMedia('(max-width:899px)').matches) return; op._dsw = 1;
+    var sx = 0, sy = 0, dx = 0, lock = 0, t0 = 0, on = null, nx = null, dir = 0, ON = null;
+    var phs = function () { return [].slice.call(op.querySelectorAll('.ss-ph')); };
+    var clr = function (el) { if (el) { el.style.transform = ''; el.style.opacity = ''; el.style.transition = ''; } };
+    op.addEventListener('touchstart', function (e) {
+      var t = e.target; if (t.closest && t.closest('.gl-card,.ds-gcard,button,a,.lub')) { lock = -1; return; }
+      var p = e.touches[0]; sx = p.clientX; sy = p.clientY; dx = 0; lock = 0; t0 = Date.now(); on = op.querySelector('.ss-ph.on'); nx = null; ON = op.querySelector('.gl-on');
+    }, { passive: true });
+    op.addEventListener('touchmove', function (e) {
+      if (lock < 0 || !on) return;
+      var p = e.touches[0], ddx = p.clientX - sx, ddy = p.clientY - sy;
+      if (!lock) { if (Math.abs(ddx) > 10 && Math.abs(ddx) > Math.abs(ddy) * 1.2) lock = 1; else if (Math.abs(ddy) > 10) { lock = -1; return; } else return; }
+      if (e.cancelable) e.preventDefault();
+      var L = phs(), n = L.length; if (n < 2) return;
+      dx = ddx; dir = dx < 0 ? 1 : -1;
+      var k = L.indexOf(on), nk = (k + dir + n) % n;
+      if (nx && nx !== L[nk]) clr(nx);
+      nx = L[nk];
+      var W = op.clientWidth, g = dx * 0.55;
+      on.style.transition = 'none'; on.style.transform = 'translate3d(' + g.toFixed(1) + 'px,0,0)';
+      nx.style.transition = 'none'; nx.style.opacity = '1'; nx.style.transform = 'translate3d(' + ((dir > 0 ? W : -W) + g).toFixed(1) + 'px,0,0)';
+      if (ON) { ON.style.transition = 'none'; ON.style.transform = 'translate3d(' + g.toFixed(1) + 'px,0,0)'; ON.style.opacity = String(Math.max(0, 1 - Math.abs(g) / 160).toFixed(3)); }
+    }, { passive: false });
+    var end = function () {
+      if (lock !== 1 || !on || !nx) { lock = 0; return; }
+      lock = 0;
+      var v = Math.abs(dx) / Math.max(1, Date.now() - t0), go = typeof op.__go === 'function' && (Math.abs(dx) > 90 || (v > 0.5 && Math.abs(dx) > 30));
+      var W = op.clientWidth, ez = 'transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s ease', a = on, b = nx, o = ON;
+      if (go) {
+        a.style.transition = ez; a.style.transform = 'translate3d(' + (dir > 0 ? -W : W) + 'px,0,0)';
+        b.style.transition = ez; b.style.transform = 'translate3d(0,0,0)';
+        if (o) { o.style.transition = 'opacity .2s ease'; o.style.opacity = '0'; }
+        setTimeout(function () {
+          a.style.transition = 'none'; b.style.transition = 'none'; a.style.opacity = '0';
+          try { op.__go(dir); } catch (x) {}
+          requestAnimationFrame(function () { a.style.transform = ''; b.style.transform = ''; b.style.opacity = ''; a.style.opacity = '';
+            setTimeout(function () { a.style.transition = ''; b.style.transition = ''; if (o) { o.style.transition = 'opacity .3s ease'; o.style.transform = ''; o.style.opacity = ''; setTimeout(function () { clr(o); }, 320); } }, 60); });
+        }, 330);
+      } else {
+        a.style.transition = ez; a.style.transform = '';
+        b.style.transition = ez; b.style.transform = 'translate3d(' + (dir > 0 ? W : -W) + 'px,0,0)';
+        if (o) { o.style.transition = ez; o.style.transform = ''; o.style.opacity = ''; }
+        setTimeout(function () { clr(a); clr(b); clr(o); }, 340);
+      }
+    };
+    op.addEventListener('touchend', end); op.addEventListener('touchcancel', end);
+  }
+  setInterval(function () { try { var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) [].forEach.call(lh.shadowRoot.querySelectorAll('.ss-op.gl'), heroSwipe); } catch (x) {} }, 1000);
+  /* Zale 01:37: the page's own silent clips (Watch hero, Lineup hero) pause while a player card is open over them, and pick up again after */
+  setInterval(function () {
+    try {
+      var open = !!document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)');
+      var vs = [].slice.call(document.querySelectorAll('video')); var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) vs = vs.concat([].slice.call(lh.shadowRoot.querySelectorAll('video')));
+      vs.forEach(function (v) {
+        if (v.closest && v.closest('.pk-vo')) return;
+        if (open && !v.paused) { v._dsPz = 1; v.pause(); }
+        else if (!open && v._dsPz) { v._dsPz = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      });
+    } catch (x) {}
+  }, 400);
+  /* Zale Dec 21 01:55-02:37 (R046 desktop): on a laptop the Farm runs the phone's glass flow inside one floating glass panel on the
+     left, with a margin above and below, and the map living underneath it (Farm's __pkGlassDesk opt-in, design_farm-400) */
+  /* desktop only: tablets and phones stay phone-style in both orientations (rulebook); follows the window if it is resized */
+  try {
+    var dmq = matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
+    window.__pkGlassDesk = dmq.matches;
+    var dset = function () { window.__pkGlassDesk = dmq.matches; try { if (window.__pkGlass && window.__pkGlass.desk) window.__pkGlass.desk(dmq.matches); } catch (x) {} };
+    if (dmq.addEventListener) dmq.addEventListener('change', dset); else if (dmq.addListener) dmq.addListener(dset);
+  } catch (x) {}
+  (function () {
+    var st = document.createElement('style'); st.id = 'ds-farm-desk';
+    st.textContent = '@media (min-width:900px) and (hover:hover) and (pointer:fine){' +
+      'html.pkgl-on #pkgl:not(#pkz){left:24px!important;top:88px!important;bottom:24px!important;right:auto!important;width:452px!important;height:auto!important;border-radius:30px;overflow:hidden;pointer-events:auto;' +
+        'background:rgba(30,26,28,.46);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3),0 30px 80px rgba(0,0,0,.45);transform:translateZ(0)}' +
+      'html.pkgl-on #pkgl .pkgl-ph:not(#pkz){position:absolute!important;left:10px!important;right:10px!important;top:10px!important;height:min(330px,42%)!important;bottom:auto!important;border-radius:22px;overflow:hidden}' +
+      'html.pkgl-on #pkgl .pkgl-card:not(#pkz){position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:calc(min(330px,42%) + 10px)!important;max-height:none!important;overflow:auto;overscroll-behavior:contain;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}' +
+      'html.pkgl-on .pkpl-gl,html.pkgl-on .pkpl-guide,html.pkgl-on .pkpl-side{visibility:hidden!important}' +
+      /* the guide's neighborhood picker: generous buttons in a row that scrolls sideways, kept apart from the experience pill */
+      'html.pkgl-on #pkgl .pkgl-embw:not(#pkz){display:block!important;overflow:visible!important;margin:10px 0 0!important}' +
+      'html.pkgl-on #pkgl .pkgl-embw .pkgl-pill:not(#pkz){display:inline-flex!important;margin:0 0 10px!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb:not(#pkz){overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;margin:0 -16px!important;padding:4px 16px 6px!important;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}html.pkgl-on #pkgl .pkgl-emb::-webkit-scrollbar{display:none}' +
+      'html.pkgl-on #pkgl .pkgl-emb .pkgl-em:not(#pkz){width:44px!important;height:44px!important;background:#F2EDE3!important}html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"] .pkgl-em:not(#pkz){background:#F2CF62!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb:not(#pkz){display:flex!important;flex-wrap:nowrap!important;gap:10px!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz){flex:none!important;width:96px!important;height:96px!important;border-radius:20px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz) img,html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz) svg{width:44px!important;height:44px!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz)::after{content:attr(aria-label);font:700 12.5px/1.1 var(--ds-font,"Bricolage Grotesque",sans-serif);color:#F2EDE3;white-space:nowrap}' +
+      'html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"]:not(#pkz){box-shadow:inset 0 0 0 2px #F2CF62!important;background:rgba(242,207,98,.12)!important}html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"]:not(#pkz)::after{color:#F2CF62}' +
+    '}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
+  setInterval(function () {   /* Zale 00:57: any pinned title too long for its room scrolls like Spotify */
+    try {
+      var roots = [document]; var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) roots.push(lh.shadowRoot);
+      roots.forEach(function (r) {
+        [].forEach.call(r.querySelectorAll('.lub.ds-fold.ds-fold-on .lub-ser,.ds-wser'), function (el) {
+          var over = el.scrollWidth - el.clientWidth;
+          if (el.classList.contains('ds-mq')) { el.style.textIndent = '0'; over = el.scrollWidth - el.clientWidth; el.style.textIndent = ''; }
+          if (over > 4 && el.clientWidth > 0) { el.style.setProperty('--mqd', -(over + 28) + 'px'); el.style.setProperty('--mqt', Math.max(6, (over + 28) / 22 + 4).toFixed(1) + 's'); el.classList.add('ds-mq'); }
+          else el.classList.remove('ds-mq');
+        });
+      });
+    } catch (x) {}
+  }, 1500);
   setInterval(function () {   /* the open filter panel always ends inside the window (Farm 396) */
     document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return;
       R.querySelectorAll('.lub.dd .lub-dd').forEach(function (d) { var t = d.getBoundingClientRect().top, m = Math.max(220, Math.floor(innerHeight - t - 16)); if (d._mh !== m) { d._mh = m; d.style.setProperty('max-height', m + 'px', 'important'); } }); });
@@ -289,7 +400,10 @@
       C.style.left = (f.l0 + (f.l1 - f.l0) * w).toFixed(1) + 'px'; C.style.right = (f.r0 + (f.r1 - f.r0) * w).toFixed(1) + 'px';
       var rr = (22 * (1 - w)).toFixed(1) + 'px'; C.style.borderTopLeftRadius = rr; C.style.borderTopRightRadius = rr;
       C.style.paddingTop = (f.pt0 + f.dy * w).toFixed(1) + 'px';
-      if (f.g) f.g.style.paddingLeft = Math.max(0, f.dx * w).toFixed(1) + 'px';
+      /* Zale 00:57: the title no longer slides right under the back arrow and icons; it stays put and fades out as it nears the top,
+         and the pinned bar fades in at the lock */
+      if (f.g) { f.g.style.paddingLeft = '0px'; f.g.style.opacity = String((1 - w).toFixed(3)); }
+      f.p = p;
       /* the card's own height follows what it holds; at the top it ends exactly as tall as the pinned bar */
       C.style.paddingBottom = Math.max(0, f.pb0 + (f.hb - f.endH) * w).toFixed(1) + 'px';
       h = C.offsetHeight;
@@ -298,7 +412,7 @@
     } else {
       C.style.paddingBottom = ''; f.fx.forEach(function (k) { k.style.opacity = ''; });
       C.classList.remove('ds-folding'); C.style.height = ''; C.style.left = ''; C.style.right = ''; C.style.borderTopLeftRadius = ''; C.style.borderTopRightRadius = ''; C.style.paddingTop = '';
-      if (f.g) f.g.style.paddingLeft = '';
+      if (f.g) { f.g.style.paddingLeft = ''; f.g.style.opacity = ''; } f.p = 0;
       if (f.sh) { f.sh.style.maxHeight = ''; f.sh.style.opacity = ''; }
       if (f.lr) { f.lr.style.maxHeight = ''; f.lr.style.opacity = ''; }
       if (f.row) { f.row.style.maxHeight = ''; f.row.style.marginTop = ''; f.row.style.opacity = ''; f.row.style.transform = ''; f.row.style.pointerEvents = ''; }
@@ -326,6 +440,12 @@
     });
     /* the floating back button stays over the pinned bar's first row (the bar leaves it room) */
     document.documentElement.classList.toggle('pk-dsfold', any);
+    /* Zale 00:57: search and tickets bow out early as the card rises, so the title never passes under them */
+    try {
+      var pm = 0; F.forEach(function (f) { if (f.op.isConnected) pm = Math.max(pm, f.B.classList.contains('ds-stuck') ? 1 : (f.p || 0)); });
+      var rg = document.querySelector('#pk-apptop .g:last-child');
+      if (rg) { var ro = Math.max(0, 1 - pm * 3); rg.style.opacity = ro < 1 ? ro.toFixed(3) : ''; rg.style.pointerEvents = ro < .5 ? 'none' : ''; }
+    } catch (x) {}
   }
 
   /* Farm guide (Zale 15:56-15:58, R020): the same fold on the Farm's guide view. The page's own glass card rides up with the photo and locks
@@ -498,7 +618,7 @@
     var d = C.querySelector('.ds-fdays'); if (d) { d.style.display = p > 0 ? 'flex' : ''; d.style.overflow = 'hidden'; d.style.maxHeight = p > 0 ? (54 * p).toFixed(1) + 'px' : ''; d.style.marginTop = p > 0 ? (10 * p).toFixed(1) + 'px' : ''; d.style.opacity = p > 0 ? String(Math.max(0, p * 1.6 - .6)) : ''; }
     C.style.left = p > 0 ? (f.l0 * (1 - p)).toFixed(1) + 'px' : ''; C.style.right = p > 0 ? (f.r0 * (1 - p)).toFixed(1) + 'px' : '';
     var rr = p > 0 ? (22 * (1 - p)).toFixed(1) + 'px' : ''; C.style.borderTopLeftRadius = rr; C.style.borderTopRightRadius = rr;
-    var r1 = C.querySelector('.pkgl-r1'); if (r1) r1.style.paddingLeft = r1.style.paddingRight = p > 0 ? (52 * p).toFixed(1) + 'px' : '';
+    var r1 = C.querySelector('.pkgl-r1'); if (r1) { r1.style.paddingLeft = p > 0 ? (52 * p).toFixed(1) + 'px' : ''; r1.style.paddingRight = p > 0 ? (66 * p).toFixed(1) + 'px' : ''; }   /* Zale 03:03: the pinned title and its ring stay clear of the share button */
     C.style.paddingTop = p > 0 ? (f.pt0 + (16 - f.pt0) * p).toFixed(1) + 'px' : '';
   }
   function farmMeasure() {

@@ -20,7 +20,9 @@
     s.textContent =
       '.ds-round,.pk-tkbk{width:44px!important;height:44px!important;min-width:44px;border-radius:50%!important;border:0!important;padding:0!important;display:grid;place-items:center;' +
         'background:rgba(30,26,27,.5)!important;color:#F2EDE3!important;-webkit-backdrop-filter:blur(14px) saturate(1.4)!important;backdrop-filter:blur(14px) saturate(1.4)!important;' +
-        'box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.28)!important;cursor:pointer;font-size:20px;line-height:1}' +
+        'box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.5),0 4px 14px rgba(0,0,0,.35)!important;cursor:pointer;font-size:20px;line-height:1}' +
+      /* Zale 01:05 (back arrow weak on dark): every round control carries a light ring and a firmer stroke, sitewide */
+      '.ds-round svg path,.pk-tkbk svg path{stroke-width:2.6!important}' +
       '.ds-round svg,.pk-tkbk svg{width:22px!important;height:22px!important}' +
       '.ds-round:focus-visible,.pk-tkbk:focus-visible{outline:2px solid #F2CF62!important;outline-offset:2px}' +
       '@media (hover:hover){.ds-round:hover,.pk-tkbk:hover{background:rgba(30,26,27,.68)!important}}' +
@@ -46,8 +48,8 @@
     '#pk-apptop .g{display:flex;gap:8px;pointer-events:auto}' +
     '#pk-apptop button{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0;border:0;border-radius:999px;' +
     'background:rgba(35,30,32,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);' +
-    'box-shadow:0 4px 14px rgba(0,0,0,.3),inset 0 .5px 0 rgba(255,255,255,.22);color:#F2EDE3;cursor:pointer}' +
-    '#pk-apptop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    'box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(242,237,227,.5);color:#F2EDE3;cursor:pointer}' +
+    '#pk-apptop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}' +
     '#pk-apptop .tk.w{padding:0 16px 0 13px;font:700 15px/1 var(--ds-font,"Bricolage Grotesque",system-ui,sans-serif)}' +
     '#pk-apptop .tk.w svg{color:#F2CF62}' +
     '#pk-apptop button[hidden]{display:none!important}' +

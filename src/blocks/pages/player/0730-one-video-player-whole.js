@@ -272,7 +272,7 @@
   function covShow(th) {
     if (!covEl) return;
     clearTimeout(covT);
-    covEl._lift = 0;
+    covEl._lift = 0; covEl._t = null; covEl._t0 = Date.now();
     if (th) covEl.style.backgroundImage = 'url("' + String(th).replace(/"/g, '%22') + '")';
     covEl.classList.remove('pz', 'off');
     covEl.classList.add('on');
@@ -280,6 +280,15 @@
     covT = setTimeout(function () {
       if (!started && covEl.classList.contains('on')) covEl.classList.add('pz');
     }, 3000);
+  }
+  /* Zale 00:51 (iPhone, after swipes the Womack Sisters photo never came off): a swiped-in video reuses the engine, which stays in
+     "playing" and so never reports playing again; its clock moving forward is proof enough that the picture can go */
+  function covClock(d) {
+    if (!(d.event === 'infoDelivery' && d.info && typeof d.info.currentTime === 'number')) return false;
+    if (!covEl || !covEl.classList.contains('on') || (typeof PH !== 'undefined' && PH.paused) || Date.now() - (covEl._t0 || 0) < 700) return false;
+    var t = d.info.currentTime, p = covEl._t;
+    covEl._t = t;
+    return p != null && t > p + 0.2 && t < p + 5;
   }
   function covOff() {
     if (!covEl || !covEl.classList.contains('on') || (box && box.classList.contains('pk-vo-still'))) return;
@@ -292,16 +301,19 @@
       covEl.classList.remove('on', 'pz');
     }, 400);
   }
-  var ldT = 0;
+  var ldT = 0, ldV = 0;
+  /* Zale Dec 21 01:47: moving to the next video crossfades into its picture; the spinner only shows if loading runs past 2.2 s */
   function ldOn() {
     if (!box) return;
     box.classList.add('pk-vo-ld');
-    clearTimeout(ldT);
+    box.classList.remove('pk-vo-ldv');
+    clearTimeout(ldT); clearTimeout(ldV);
+    var b0 = box; ldV = setTimeout(function () { if (b0.classList.contains('pk-vo-ld')) b0.classList.add('pk-vo-ldv'); }, 2200);
     ldT = setTimeout(ldOff, 15000);   /* never spin forever */
   }
   function ldOff() {
-    clearTimeout(ldT);
-    if (box) box.classList.remove('pk-vo-ld');
+    clearTimeout(ldT); clearTimeout(ldV);
+    if (box) box.classList.remove('pk-vo-ld', 'pk-vo-ldv');
   }
   function covPause() {
     if (!covEl || !fr) return;
@@ -430,7 +442,8 @@
       (d.event === 'onStateChange' && d.info === 1) ||
       d.event === 'play' ||
       (d.method === 'getPaused' && d.value === false) ||
-      (d.event === 'infoDelivery' && d.info && d.info.playerState === 1)
+      (d.event === 'infoDelivery' && d.info && d.info.playerState === 1) ||
+      covClock(d)
     ) {
       started = true;
       er = 0;
@@ -2374,6 +2387,7 @@
   }
   function close(viaPop) {
     if (!o || o.classList.contains('pk-vo-idle')) return;
+    PH.dcStk = [];
     try { document.documentElement.classList.remove('pk-dcblur'); o.classList.remove('pk-vo-xonly'); } catch (x) {}
     try { (PH.bgv || []).forEach(function (v0) { if (v0.isConnected) { var p0 = v0.play(); if (p0 && p0.catch) p0.catch(function () {}); } }); PH.bgv = null; } catch (x) {}
     if (viaPop !== true && VD > 0) {
@@ -2432,6 +2446,13 @@
     return '';
   }
   function show(list, label, nm, yr, ctx, i0) {
+    /* Zale Dec 21 01:37-01:45: every card has a Back arrow that returns to the card you came from (the episode you were on), so
+       remember the card that is open before another one replaces it */
+    try {
+      if (!PH._dcBackGo && dcOn() && o && o.isConnected && !o.classList.contains('pk-vo-idle') && !o.classList.contains('pk-vo-dock') && Q && Q.length && Q[i] && list && list.length && !(list[i0 || 0] && Q[i] && list[i0 || 0].u === Q[i].u)) {
+        PH.dcStk = (PH.dcStk || []).slice(-7); PH.dcStk.push({ Q: Q.slice(), i: i, lab: curLab, yr: curYr, ctx: shm });
+      }
+    } catch (x) {}
     /* Dec 16 19:45 (Zale: "it brings up the old player that's not even used anymore"): every play opens the one player. A list with no
        series of its own (A Concert A Day, a reel, a single clip) becomes a one-season series named by its label */
     if (!ctx && list && list.length) {
@@ -2764,7 +2785,9 @@
     o.classList.toggle('pk-vo-xonly', !!(ctx && ctx.xonly));
     /* Dec 19 (Zale): on the 2027 Lineup the band's page opens straight away under the video (no pull-up step) */
     if (ctx && (ctx.key === 'lu27' || /^lu\d{4}$/.test(ctx.key || '')) && phOn() && !dcOn() && !gbOn()) setTimeout(function () { try { if (PH.ln && !PH.ln.classList.contains('open') && PH.k) { phLiner(true); phBar(); } } catch (x) {} }, 600);
-    if (ctx && ctx.cover && ctx.cover.length && !phMob() && (!(i0 > 0) || ctx.xonly)) phCover(ctx);
+    /* Zale 01:21 (Woods 2022 opened on the summer's poster): only a place's photo set is a cover; a series' one poster never stands in
+       for the episode, which opens on its own picture */
+    if (ctx && Array.isArray(ctx.cover) && ctx.cover.length && !phMob() && (!(i0 > 0) || ctx.xonly)) phCover(ctx);
     /* Dec 20 audit: on a phone a Watch series already had its glass card (Lineup & Watch's series page), so its play goes straight to the
        glass band card, playing, never the old cued player (the series' play disc is the visitor's tap) */
     /* Dec 20 11:53 (Zale: "you clicked on the series to watch it and that's the first tap"): a Watch series episode works like the
@@ -3783,6 +3806,15 @@
       R + ' .pk-vo-col:has(>.pk-dc-pb) .pk-dc-ov .now{display:none!important}',   /* the series line is said once, in the bar under the video */   /* Zale 01:55: the season covers row is the season picker; no second series bar */
       R + '.pk-dc-one .pk-dc-pb .nx span{display:none}' + R + '.pk-dc-one .pk-dc-pb .r1>b{font-size:19px!important}',
       /* once the card has narrowed, the words and controls live in the pinned bar, so the video itself stays clean */
+      R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-pb{display:none!important}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-ov{z-index:21}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-vo-col .pk-dc-ov .k{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-vo-col .pk-dc-ov .n{display:block!important}',
+      /* one pattern (Zale Dec 21 01:41): the series says itself once (its story, then one season picker); episode tiles carry their words on the photo over a soft gradient */
+      R + ' .pk-dc-1p > .pk-dc-eps:not(.pk-dc-s1) .pk-vo-cb,' + R + ' .pk-dc-1p > .pk-dc-eps:not(.pk-dc-s1) .th,' + R + ' .pk-dc-1p .pk-dc-s1 .pk-dcsl{display:none!important}',
+      R + ' .pk-dc-1p .pk-dc-s1 .pk-vo-up button.one .ov:not(#pkz){display:flex!important;flex-direction:column;justify-content:flex-end;position:absolute;inset:0;padding:12px;background:linear-gradient(transparent 45%,rgba(12,10,11,.72) 78%,rgba(12,10,11,.9));pointer-events:none}' + R + ' .pk-dc-1p .pk-dc-s1 .pk-vo-up button.one .ut:not(#pkz){display:none!important}' + R + ' .pk-dc-1p .pk-dc-s1 .pk-vo-up button.one .tb{position:relative}',
+      R + ' .pk-dc-1p .pk-dc-s1 button.one .pk-vo-epr:not(#pkz),' + R + ' .pk-dc-ke .ds-card-play:not(#pkz){display:none!important}',   /* R033: no play rings on grid tiles */
+      '.pk-vo .pk-vo-fr.pk-vo-ld:not(.pk-vo-ldv)>.pk-vo-spn:not(#pkz#pkz){opacity:0!important;transition:opacity .3s}',
+      R + ' .pk-dc-ov .gn{display:none}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one) .pk-dc-ov .gn:not(:empty){display:block;margin:14px 0 -8px;font:800 14px/1.2 ' + B + ';letter-spacing:.16em;text-transform:uppercase;color:var(--dcGt)}',
+      R + ' .pk-dc-ov .k.pk-hk img{width:42px;height:42px;border-radius:8px;background:#000}' + R + ' .pk-dc-ov .k.pk-hk img[hidden]{display:none}' + R + ' .pk-dc-ov .k.pk-hk b{font:400 30px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}' + R + ' .pk-dc-ov .k.pk-hk i{font:800 14px/1 ' + B + ';font-style:normal;letter-spacing:.06em;color:var(--dcGt)}' + R + ' .pk-dc-ov .k.pk-hk u{text-decoration:none;font:600 13px/1 ' + B + ';letter-spacing:0;text-transform:none;color:rgba(242,237,227,.7)}' + R + ' .pk-dc-ov .k.pk-hk u[hidden]{display:none}',
+      R + ' .pk-dc-ovs{display:none!important}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-ovs:not([hidden]){display:grid!important;position:absolute;top:22px;right:22px;pointer-events:auto}' + R + '.pk-dc-idle .pk-dc-ovs{pointer-events:none!important}',
       R + '.pk-dc-mid .pk-dc-ov .k,' + R + '.pk-dc-mid .pk-dc-ov .n,' + R + '.pk-dc-one .pk-dc-ov .k,' + R + '.pk-dc-one .pk-dc-ov .n,' + R + '.pk-dc-mid .pk-dc-ov .now,' + R + '.pk-dc-one .pk-dc-ov .now{display:none!important}',
       R + '.pk-dc-mid .pk-dc-ov::before,' + R + '.pk-dc-one .pk-dc-ov::before{height:34%!important}' + R + '.pk-dc-mid .pk-dc-ov .in,' + R + '.pk-dc-one .pk-dc-ov .in{left:20px;right:20px;bottom:18px}' + R + '.pk-dc-mid .pk-vo-fr.pk-vo-yt .pk-dc-ov .in,' + R + '.pk-dc-one .pk-vo-fr.pk-vo-yt .pk-dc-ov .in{bottom:58px}',
       R + '.pk-dc-mid .pk-dc-mid,' + R + '.pk-dc-one .pk-dc-mid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important;padding:28px var(--dcPX,48px) 24px!important}',
@@ -3799,7 +3831,7 @@
       R + ' .pk-dc-ov{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:1;transition:opacity .35s}',
       R + '.pk-dc-idle .pk-dc-ov{opacity:0}',
       R + ' .pk-dc-ov :focus:not(:focus-visible),' + R + ' .pk-vo-fr:focus:not(:focus-visible),' + R + ' .pk-vo-fr :focus:not(:focus-visible){outline:none!important;box-shadow:none}',
-      R + ' .pk-dc-ov::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(21,17,15,.92))}',
+      R + ' .pk-dc-ov::before{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(transparent,rgba(12,10,11,.7) 45%,rgba(12,10,11,.96))}',
       R + ' .pk-dc-ov .in{position:absolute;left:36px;right:36px;bottom:30px;display:flex;align-items:flex-end;gap:12px}',
       R + ' .pk-dc-ov .tt{flex:1;min-width:0}',
       R + ' .pk-dc-ov .k{display:block;font:700 14px/1.2 ' + B + ';letter-spacing:.14em;text-transform:uppercase;color:var(--dcGt)}',
@@ -3816,7 +3848,7 @@
          that comes down over the top of the video with the controls, so the title space reads and YouTube's own top buttons (which
          we don't use) sit under it out of reach */
       R + ' .pk-dc-pr:not(#pkz){opacity:1!important;height:4px!important}',
-      R + ' .pk-dc-tg{position:absolute;left:0;right:0;top:0;height:120px;z-index:20;background:linear-gradient(rgba(12,10,11,.82),rgba(12,10,11,.45) 55%,rgba(12,10,11,0));transition:opacity .35s;pointer-events:auto}',
+      R + ' .pk-dc-tg{position:absolute;left:0;right:0;top:0;height:190px;z-index:20;background:linear-gradient(rgba(10,8,9,.92),rgba(10,8,9,.6) 50%,rgba(10,8,9,0));transition:opacity .35s;pointer-events:auto}',
       R + '.pk-dc-idle .pk-dc-tg{opacity:0;pointer-events:none}',   /* Zale 03:21: when the controls hide, a thin line inside the bottom of the frame says how far along (YouTube's own red bar shows while hovering) */
       R + ' .pk-dc-pr{transition:opacity .35s,height .35s}' + R + '.pk-dc-idle .pk-dc-pr{height:3px}',   /* our full screen stays on YouTube too (Zale 01:45): it takes our bar along */
       R + ' .pk-dc-ov .now{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;white-space:nowrap}',
@@ -3929,8 +3961,7 @@
       R + ' .pk-dc-eps .pk-vo-up.pk-vo-eps{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px!important;overflow:visible!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;flex-flow:unset!important}',
       R + ' .pk-dc-eps .pk-vo-up.pk-vo-eps>button{width:auto!important;height:auto!important;max-height:none!important;aspect-ratio:4/5!important;border-radius:10px!important;margin:0!important}',
       R + ' .pk-dc-eps .pk-vo-up.pk-vo-eps>.pk-vo-ym{display:none!important}',
-      R + '.pk-vo-art .pk-dc-eps .pk-vo-up.pk-vo-eps{grid-template-columns:repeat(3,minmax(0,1fr))!important}',
-      R + '.pk-vo-art .pk-dc-eps .pk-vo-up.pk-vo-eps>button{aspect-ratio:16/9!important}',
+      /* Zale Dec 21 01:45: an artist's own series (Lake Street Dive at Pickathon) uses the same episode tiles as every other series */
       R + ' .pk-dc-rm{margin:0 0 22px}',
       R + ' .pk-dc-rm .k{display:block;font:700 13px/1 ' + B + ';letter-spacing:.16em;color:var(--dcGt);text-transform:uppercase}',
       R + ' .pk-dc-rm b{display:block;margin:8px 0 10px;font:400 40px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}',
@@ -4124,7 +4155,7 @@
       if (b.kind === 'pickathon') {
         var fb = F.beats.filter(function (x) { return x.kind === 'pk' && x.y === y; })[0] || { ph: [] };
         var ph = b.photo ? [{ s: b.photo, p: '' }].concat(fb.ph.filter(function (x) { return x.s !== b.photo; })) : fb.ph;
-        all.push({ d: y + '-08', o: 0, b: { kind: 'pk',   /* the festival is in early August: a year-only visit sorts there (Zale 12:18) */ y: y, logo: fb.logo || 'i/y' + y.slice(2) + '-lockup.webp', wm: '', cap: b.copy_text || b.text || fb.cap, ph: ph, u: b.play ? dcU(b.play) : fb.u } });
+        all.push({ d: y + '-08', o: 0, b: { kind: 'pk',   /* the festival is in early August: a year-only visit sorts there (Zale 12:18) */ y: y, logo: (fb.logo && !/-lockup\./.test(fb.logo)) ? fb.logo : 'i/ytile/y' + y + '.png',   /* Zale 01:41 (Pickathon icons broken): the visit ring carries that year's square tile, never the wide lockup squeezed into a circle */ wm: '', cap: b.copy_text || b.text || fb.cap, ph: ph, u: b.play ? dcU(b.play) : fb.u } });
         return;
       }
       var kk = dcKindOf(b), keep = b.kind === 'origin' || /^(rec|win|nom|rank)$/.test(kk);   /* records, awards and charts always stay (Zale 12:01) */
@@ -4158,7 +4189,8 @@
         '<button type="button" class="pk-dc-c pk-dc-nxe" data-dc="next" aria-label="Next episode"><img alt=""><span>Next episode</span></button>' +
         '<button type="button" class="pk-dc-c" data-dc="snd" aria-label="Sound">' + dcSvg('snd') + '</button>' +
         '<button type="button" class="pk-dc-c pk-cast" data-dc="cast" aria-label="Play on TV (AirPlay or Cast)" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button>' +
-        '<button type="button" class="pk-dc-c" data-dc="fs" aria-label="Full screen">' + dcSvg('fs') + '</button></div>';
+        '<button type="button" class="pk-dc-c" data-dc="fs" aria-label="Full screen">' + dcSvg('fs') + '</button></div>' +
+        '<button type="button" class="pk-dc-c pk-dc-ovs" data-dc="share" aria-label="Share this episode" hidden>' + dcSvg('sh') + '</button>';
       PH.dcAct = function (e) {
         var b = e.target.closest && e.target.closest('[data-dc]');
         /* Dec 18 23:33 (Zale: "this whole video is not clickable"): a click anywhere on the picture plays it, and on the playing video
@@ -4196,7 +4228,7 @@
       box.addEventListener('mouseleave', function () {
         DC.in = false;
         clearTimeout(DC.hov);
-        DC.hov = setTimeout(function () { if (o && !PH.paused && !DC.in) o.classList.add('pk-dc-idle'); }, 1000);
+        DC.hov = setTimeout(function () { if (o && !PH.paused && !DC.in) o.classList.add('pk-dc-idle'); }, 2500);
       });
       if (!box.querySelector('.pk-dc-tg')) box.appendChild(phEl('div', 'pk-dc-tg'));
       var pr = phEl('div', 'pk-dc-pr');
@@ -4215,8 +4247,10 @@
       bk0.onclick = function (e) {
         e.stopPropagation();
         /* back goes one step: to the player this one came from (an artist's set back to the series), else the page underneath */
+        var st = PH.dcStk || [];
+        if (st.length) { var p = st.pop(); PH._dcBackGo = 1; try { show(p.Q, p.lab, true, p.yr, p.ctx, p.i); dcTop(); } finally { PH._dcBackGo = 0; } return; }
         var pb = PH.dc && PH.dc.querySelector('.pk-dc-back');
-        if (PH.dcPrev && pb) pb.click(); else phBack();
+        if (PH.dcPrev && pb) pb.click(); else close();
       };
       box.insertBefore(bk0, x);
       /* Dec 17 20:25 (Zale, sitewide: back and close always there, not just at the top): they sit in a zero-height strip that sticks
@@ -4514,7 +4548,7 @@
     clearTimeout(DC.hov);
     /* Zale Dec 21 00:32: the title and controls fade while the video plays even with the mouse resting on the video (the frame keeps
        its moves, so we can't see them); a hover on our own controls keeps them up; moving out and back over the video wakes them */
-    DC.hov = setTimeout(function () { var hc = box && box.querySelector('.pk-dc-c:hover,.pk-dc-ov .row:hover,.pk-dc-pr:hover'); if (o && !PH.paused && !hc) o.classList.add('pk-dc-idle'); else if (hc) dcWake(); }, 3000);
+    DC.hov = setTimeout(function () { var hc = box && box.querySelector('.pk-dc-c:hover,.pk-dc-ov .row:hover,.pk-dc-pr:hover'); if (o && !PH.paused && !hc) o.classList.add('pk-dc-idle'); else if (hc) dcWake(); }, 5000);   /* Zale 01:41: the words stay a couple of seconds longer before they fade */
   }
   /* the gold line follows the clock; the pause button and the sound button follow the video */
   /* Dec 18 12:16 (Zale, iPhone: "I don't see the progress bar on the bottom edge"): the phone player gets the same thin gold line
@@ -4630,6 +4664,12 @@
         }
         /* partner credit (KEXP, Live and Breathing, Natural Beardy) sits quietly after the season, never on a tile (Zale 03:21) */
         var shr0 = pb.querySelector('.pk-dc-shr'); if (shr0) shr0.hidden = !epLink();
+        var ovs = box.querySelector('.pk-dc-ovs'); if (ovs) ovs.hidden = !epLink();
+        /* Zale Dec 21 01:00 (picked "back on the video"): on the full-size card the name sits on the video, low and big, with the series line
+           (Pickathon 2024 · 18 of 28) above it and Share on the video; it all fades while playing. The header under the video folds away. */
+        try { var kE3 = ov && ov.querySelector('.k'); if (kE3) { kE3.innerHTML = hk.innerHTML; kE3.classList.remove('pk-lk'); kE3.classList.add('pk-hk'); } } catch (x) {}
+        /* Zale 01:41: the style sits above the band's name on the video (series line, style, then the name) */
+        try { var gE = ov && (ov.querySelector('.gn') || (function () { var e = phEl('span', 'gn'); var n0 = ov.querySelector('.n'); n0.parentNode.insertBefore(e, n0); return e; })()); if (gE) gE.textContent = plG || q.g || ''; } catch (x) {}
         var crE = hk.querySelector('u.cr') || hk.appendChild(phEl('u', 'cr')); crE.textContent = ser && shm.cr ? shm.cr : ''; crE.hidden = !crE.textContent;
         pb.querySelector('.hb').textContent = nm;
         pb.querySelector('.hs u').textContent = plG || q.g || '';
@@ -4669,10 +4709,16 @@
         if (ke1) DD.insertBefore(ep1, ke1);
         /* Dec 19 (Zale 10:48): a summer or the 2027 Lineup is about the band: its notes come right under the video, the lineup after them.
            A Watch series stays Netflix-like (episodes first). */
-        if (luNP() && mid1) {
+        /* Zale Dec 21 01:41 ("one pattern, over and over"): every card is the same: the video, the episode's or band's liner notes
+           (story, Read more, timeline), then the series (its story and season picker), then its episodes, then Keep exploring. A Watch
+           series no longer puts episodes first. */
+        if (mid1) {
           var tg1 = DD.querySelector(':scope > .pk-dc-tog'), aft = (tg1 && tg1.offsetParent !== null) ? tg1 : mid1;
           DD.insertBefore(ah, DD.firstChild); DD.insertBefore(mid1, ah.nextSibling); if (tg1) DD.insertBefore(tg1, mid1.nextSibling);
-          DD.insertBefore(s1, (tg1 || mid1).nextSibling);
+          var tlx = DD.querySelector(':scope > .pk-dc-tl'); if (tlx && tg1) DD.insertBefore(tlx, tg1.nextSibling);
+          if (!luNP() && ep1) DD.insertBefore(ep1, ((tlx && tg1) ? tlx : (tg1 || mid1)).nextSibling);
+          DD.classList.add('pk-dc-1p');
+          DD.insertBefore(s1, ((!luNP() && ep1) || (tlx && tg1 ? tlx : null) || tg1 || mid1).nextSibling);
           var s2b = DD.querySelector(':scope > .pk-dc-s2'); if (s2b) DD.insertBefore(s2b, s1.nextSibling);
         }
       }
@@ -4710,6 +4756,8 @@
       tog.hidden = !F.beats.length;
       dcTL(F, nm);
       dcMore(F, nm, WD);
+      /* Zale Dec 21 01:41: the band's timeline stands open under its story on every card (R036) */
+      if (F.beats.length) { try { var tl0 = PH.dc.querySelector('.pk-dc-tl'), tg0 = PH.dc.querySelector(':scope > .pk-dc-tog'); if (tl0 && tg0 && tg0.parentNode) tg0.parentNode.insertBefore(tl0, tg0.nextSibling); dcNotes(true, true); } catch (x) {} }
     }).catch(function (e) { try { console.warn('pk-dc', e); } catch (x) {} });
   }
   function dcNotes(on, quiet) {
@@ -5772,7 +5820,7 @@
       P + ' .pk-dcsm .it:hover{background:rgba(242,237,227,.06)}',
       P + ' .pk-dcsm .it b{display:block;font:700 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif}',
       P + ' .pk-dcsm .it.on b{color:#F2CF62}',
-      '.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-nxe{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-cast[hidden]{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-bk{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-x:not(.pk-dc-bk){left:16px!important;right:auto!important}',
+      '.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-nxe{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-cast[hidden]{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-x:not(.pk-dc-bk){display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-bk{display:grid!important;left:16px!important;right:auto!important}',   /* Zale Dec 21 01:45: a Back arrow on every pop-up instead of an X: it steps back one card, and from the first card back to the page */
       '.pk-vo.pk-vo-cue:not(#pkz#pkz) .pk-vo-spn{display:none!important}',
       '.pk-vo.pk-vo-dc:not(#pkz#pkz) .pk-vo-cv{cursor:pointer}',
       '.pk-vo:not(#pkz#pkz) .k.pk-lk{display:flex!important;align-items:center;gap:10px;text-transform:none!important;letter-spacing:0!important;margin-bottom:8px}',
@@ -7073,6 +7121,12 @@
       /* Dec 20 (Zale phone test: the video sat too high with a black gap under it): playing, the video starts below the phone's status
          area, and the card meets the video's bottom edge with no dark band between them */
       'html body .pk-vo.pk-vo-ph.pk-gb:not(.pk-vo-dock) .pk-vo-fr:not(#pkz#pkz#pkz#pkz){margin-top:env(safe-area-inset-top,0px)!important}',
+      /* Zale 01:02 (the thin black strip above the video): the year hero's old .pk-one card style (10px top margin, rounded top) also
+         matched the player, which carries pk-one; the open player starts right at the top, edge to edge */
+      'html body .pk-vo.pk-one:not(.pk-vo-dock):not(#pkz#pkz#pkz){margin-top:0!important;border-radius:0!important;border-top-width:0!important}',
+      /* Zale 01:05 (iPhone turned sideways): full screen runs edge to edge, no strip of the page above the video */
+      '@media (orientation:landscape) and (max-height:520px){html body .pk-vo:not(.pk-vo-dock) .pk-gbc:not(#pkz#pkz#pkz),html body .pk-gbm:not(#pkz#pkz#pkz),html body .pk-gbq:not(#pkz#pkz#pkz){display:none!important}}',
+      '@media (orientation:landscape) and (max-height:520px){html body .pk-vo.pk-vo-ph:not(.pk-vo-dock):not(#pkz#pkz#pkz#pkz#pkz){inset:0!important;top:0!important;margin:0!important;transform:none!important;border-radius:0!important}html body .pk-vo.pk-vo-ph:not(.pk-vo-dock) .pk-vo-fr:not(#pkz#pkz#pkz#pkz#pkz){margin-top:0!important}}',
       '.pk-gbc.is-play .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
       '.pk-gbc .kk{display:flex;align-items:center;gap:8px;min-height:24px;margin:0 0 10px;padding:0;border:0;background:none;color:var(--ds-text);font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;max-width:100%}',
       '.pk-gbc .kk img{width:30px;height:30px;flex:none;border-radius:6px;background:var(--ds-text);object-fit:contain;padding:2px;box-sizing:border-box}',
@@ -7129,9 +7183,14 @@
          above the video so it is clear the player pulls down */
       '.pk-gbc .top:not(#pkz){position:fixed;top:0;left:0;right:0;z-index:30}',
       '.pk-gbc.is-play .top .hdl:not(#pkz#pkz){display:none}',
-      '.pk-gbc .top .hdl:not(#pkz){display:block;top:max(6px,calc(env(safe-area-inset-top,0px) - 13px));width:40px;height:5px;background:rgba(255,255,255,.6)}',
-      '.pk-gbc .top .gc:not(#pkz){top:calc(env(safe-area-inset-top,0px) + 12px);background:rgba(20,17,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
-      'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',   /* Zale 22:06: one play button in the mini (the ring beside the name), none on its picture */
+      '.pk-gbc.ds-nov .gplay:not(#pkz#pkz),.pk-gbc.ds-nov .gdk .pp:not(#pkz#pkz),.pk-gbc.ds-nov .gsl .pp:not(#pkz#pkz),.pk-gbc.ds-nov .gpin .pp:not(#pkz#pkz),.pk-gbm.ds-nov .pp:not(#pkz#pkz){visibility:hidden!important;pointer-events:none!important}',
+      '.pk-gbc.is-play.ds-tch .top .hdl:not(#pkz#pkz#pkz),.pk-gbc.is-play.ds-pz .top .hdl:not(#pkz#pkz#pkz){display:block}',
+      /* Zale 01:00: a play button on the video's picture too (not only the one in the bar); either one plays */
+      '.pk-gbc:not(.is-play) .gplay:not(#pkz#pkz) svg{display:block!important;position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;padding:24px 22px 24px 26px;box-sizing:border-box;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(18,22,15,.35);color:#fff;fill:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}',
+      '.pk-gbc .top .hdl:not(#pkz){display:block;top:calc(env(safe-area-inset-top,0px) + 8px);width:40px;height:5px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.45)}',   /* Zale 01:02: the handle sits on the picture itself (the universal pull-down mark), not in a strip above it */
+      '.pk-gbc .top .gc:not(#pkz){top:calc(env(safe-area-inset-top,0px) + 12px);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.5),0 4px 14px rgba(0,0,0,.35);background:rgba(20,17,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
+      'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',
+      '.pk-vo .pk-vo-fr.pk-vo-ld:not(.pk-vo-ldv)>.pk-vo-spn:not(#pkz#pkz){opacity:0!important;transition:opacity .3s}',   /* Zale 22:06: one play button in the mini (the ring beside the name), none on its picture */
       '.pk-gbc .gpin:not(#pkz){top:calc(var(--gb-vh,220px) + 6px)}',   /* R026: scrolled past the card, the band's row locks right under the video, never over it */
       '.pk-gbc:not(.is-play) .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
       '.pk-gbc .ctl button.pp:not(#pkz#pkz#pkz),.pk-gbc .gsl button.pp:not(#pkz#pkz#pkz),.pk-gbm button.pp:not(#pkz#pkz#pkz){border:2px solid rgba(255,255,255,.92)!important;background:rgba(18,22,15,.35)!important;color:#fff!important;box-shadow:none!important}',
@@ -7287,10 +7346,53 @@
     g.insertBefore(gp, g.querySelector('.sc'));
     var tp0 = g.querySelector('.stg > .top'); if (tp0) g.appendChild(tp0);   /* Zale 22:11: the down arrow, share and handle live on the player itself, above the video, never inside the scrolling story */   /* R026: the tap area is the video's thumbnail, which no longer scrolls */
     gbSwipe(gp); gbSwipe(g.querySelector('.sc'));
-    /* pull down on the video's picture (not playing) = down to the bar, like the story and the video itself */
-    (function () { var y0 = 0, x0 = 0, d = 0, on = false; gp.addEventListener('touchstart', function (e) { on = e.touches.length === 1; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; }, { passive: true });
-      gp.addEventListener('touchmove', function (e) { if (!on) return; var dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0; if (d === 0 && (Math.abs(dx) > Math.abs(dy) || dy < 8)) { if (Math.abs(dx) > 10 || dy < -8) on = false; return; } d = Math.max(0, dy); g.style.transition = 'none'; g.style.transform = 'translateY(' + Math.round(d * 0.85) + 'px)'; if (e.cancelable) e.preventDefault(); }, { passive: false });
-      gp.addEventListener('touchend', function () { if (!on || !d) { on = false; return; } on = false; gp._pkSwT = Date.now(); g.style.transition = 'transform .28s cubic-bezier(.2,.7,.3,1)'; if (d > 110) { g.style.transform = ''; gbDown(); } else g.style.transform = ''; }, { passive: true }); })();
+    /* Zale 01:00: pull the band page down from anywhere on it (photo, name, card, story at its top) and the WHOLE player moves as one
+       piece, with real weight: it follows at about half the finger, a light touch eases back, and only a real pull or a firm flick takes
+       it down. While touched or paused, the handle shows on the picture. */
+    (function () {
+      var y0 = 0, x0 = 0, d = 0, t0 = 0, st = 0, tT = 0;
+      var tch = function () { g.classList.add('ds-tch'); clearTimeout(tT); tT = setTimeout(function () { g.classList.remove('ds-tch'); }, 2500); };
+      g.addEventListener('touchstart', function (e) {
+        tch();
+        st = 0; d = 0;
+        if (e.touches.length !== 1) return;
+        var t = e.target; if (t.closest && t.closest('.pk-gq,.gq,.ds-sheet,input,textarea,.hsc')) return;
+        var sc = g.querySelector('.sc'); if (sc && sc.scrollTop > 0) return;
+        if (o.classList.contains('pk-vo-dock')) return;
+        st = 1; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now();
+      }, { passive: true, capture: true });
+      g.addEventListener('touchmove', function (e) {
+        if (!st) return;
+        var dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
+        if (st === 1) {
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { st = 0; return; }
+          if (dy < -6) { st = 0; return; }
+          if (dy < 10) return;
+          var sc = g.querySelector('.sc'); if (sc && sc.scrollTop > 0) { st = 0; return; }
+          st = 2; y0 = e.touches[0].clientY; t0 = Date.now();
+          dy = 0;
+        }
+        d = Math.max(0, dy);
+        var m = d * 0.5 + Math.min(d, 40) * 0.1;   /* half the finger, a touch firmer at first */
+        o.style.transition = 'none'; o.style.transform = 'translate3d(0,' + m.toFixed(1) + 'px,0)';
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false, capture: true });
+      var end = function () {
+        if (st !== 2) { st = 0; return; }
+        st = 0; gp._pkSwT = Date.now();
+        var v = d / Math.max(1, Date.now() - t0);
+        if (d > 170 || (v > 0.8 && d > 60)) {
+          o.style.transition = 'transform .24s cubic-bezier(.4,0,.9,.6)'; o.style.transform = 'translate3d(0,' + innerHeight + 'px,0)';
+          setTimeout(function () { gbDown(); requestAnimationFrame(function () { o.style.transition = 'none'; o.style.transform = ''; setTimeout(function () { o.style.transition = ''; }, 50); }); }, 240);
+        } else {
+          o.style.transition = 'transform .42s cubic-bezier(.2,.8,.2,1)'; o.style.transform = '';
+          setTimeout(function () { o.style.transition = ''; }, 440);
+        }
+        d = 0;
+      };
+      g.addEventListener('touchend', end, { passive: true, capture: true }); g.addEventListener('touchcancel', end, { passive: true, capture: true });
+      setInterval(function () { if (g.isConnected) g.classList.toggle('ds-pz', !!PH.paused); }, 500);
+    })();
     var pin = document.createElement('div'); pin.className = 'gpin';
     pin.innerHTML = '<img alt="" aria-hidden="true"><div class="t"><small></small><b></b></div><button type="button" aria-label="Play">' + GBI.pl + '</button>';
     pin.querySelector('button').onclick = function (e) { e.stopPropagation(); gbPP(); };
@@ -7419,6 +7521,8 @@
     if (!g) return;
     var t = Q[i] || {}, E = meta(t), a = E.a || t.a || '', n = Q.length;
     GB.ri = i;
+    /* Zale 01:02 (Acid King "won't play"): a band with no video on file shows no play button anywhere on its page or bar */
+    var nov = !!t.still || !(t.u || t.id || t.v); g.classList.toggle('ds-nov', nov); if (GB.mini) GB.mini.classList.toggle('ds-nov', nov);
     var lab = (shm && (shm.show || shm.label)) || '';
     if (shm && /^ser:/.test(shm.key || '') && shm.y && lab.indexOf(String(shm.y)) < 0) lab += ' ' + shm.y;
     /* Dec 20 14:55 (Zale: ripple the bar to every page that plays): the bar's top line is always one short line, the same shape
@@ -7789,6 +7893,9 @@
   }
   /* keeps the card true to the player: auto-advance to the next band, the host's own pause, the progress line, the photos turning */
   function gbTick() {
+    /* Zale 02:00 (turned the phone sideways and back: the band page came back mangled): sideways full screen is not a reason to drop
+       the band page; it waits under the video and is there again when the phone turns back */
+    if (o && !o.classList.contains('pk-vo-idle') && !dcOn() && matchMedia('(orientation:landscape) and (max-height:520px)').matches) return;
     if (!o || o.classList.contains('pk-vo-idle') || !gbOn()) {
       gbOff();
       return;
@@ -8116,9 +8223,13 @@
   try {
     window.addEventListener('hashchange', function () { setTimeout(sbSync, 60); });
     /* Zale Dec 21 00:23 (phone): the band page stayed up after leaving the Lineup. Going to another page closes it */
-    var rt0 = String(location.hash).split('?')[0];
+    /* only a move to another page counts (#/lineup to #/watch); the player's own address steps, the router tidying the address and a
+       return to the app never close it (Zale 00:53: coming back to the app reset the band page) */
+    var seg = function () { return (String(location.hash).replace(/^#\/?/, '').split(/[\/?&]/)[0] || 'home').toLowerCase(); };
+    var rt0 = seg();
     window.addEventListener('hashchange', function () {
-      var rt = String(location.hash).split('?')[0]; if (rt === rt0) return; rt0 = rt;
+      var rt = seg(); if (rt === rt0) return; rt0 = rt;
+      if (document.visibilityState === 'hidden') return;
       try {
         /* Zale 00:31: a mini player on other pages would cover their buttons, so leaving the page stops the music and closes the player
            (a small now-playing mark in the header comes later) */
