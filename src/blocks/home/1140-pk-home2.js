@@ -5357,11 +5357,28 @@ window.pkClimbRank = function (C, dd) {
         return;
       }
       if (xc.xe) {
-        XPF = xc.xe;
-        window.__pkXPF = xc.xe;
-        window.__pkMapXP = xc.xe;
-        homeOpenHood(xc.k);
-        XPF = '__mix';
+        /* R022 (Zale Dec 20 18:12, design_studio-866; Zale Dec 20 22:43 "none of these guides go to the right spot on the farm"):
+           a Summer camp card opens its own Farm guide (window.__pkGlass.xp with the card's experience key, exactly as written) */
+        var xe = xc.xe;
+        if (window.__pkGoFarm) window.__pkGoFarm();
+        else go('hoods');
+        (function w(n) {
+          /* the Farm's own guide picker button for this experience (data-xp), so it opens exactly as a tap there does */
+          var pb = [].slice.call(document.querySelectorAll('button[data-xp]')).filter(function (e) {
+            return e.getAttribute('data-xp') === xe && e.offsetParent;
+          })[0];
+          if (pb) {
+            try {
+              pb.click();
+            } catch (x) {}
+          } else if (n < 50) setTimeout(function () {
+            w(n + 1);
+          }, 120);
+          else if (window.__pkGlass && window.__pkGlass.xp)
+            try {
+              window.__pkGlass.xp(xe);
+            } catch (x) {}
+        })(0);
         return;
       }
       homeOpenHood(xc.k);

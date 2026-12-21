@@ -3599,7 +3599,7 @@
         toSec = function (a) {
           return a.map(function (x) {
             var ln = x[1].map(esc);
-            if (MAPQ[x[0]] && typeof window.__pkMapLayer === 'function')
+            if (MAPQ[x[0]])
               ln.push('<button type="button" class="t8-link t8-maplink" data-a="maplayer" data-id="' + esc(MAPQ[x[0]]) + '">See it on the map</button>');
             return ['', x[0], ln];
           });
@@ -3620,10 +3620,10 @@
       var
         stepNm = U.step === 'plan' ? 'Review' : NAMES[U.step] || 'Days',
         NEW = [
-          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.'],
-          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Most acts play more than once, so you can catch who you missed.'],
-          ['Camping is included', 'Weekend passes include a tent spot in the forest, a short walk from the music. Or sleep nearby and come in each day.'],
-          ['Getting in', 'Drive and park at the Welcome Lot, ride MAX and the shuttle, or bike in on the Springwater Corridor.'],
+          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.', 'i/ppl/tk-new-farm.jpg' /* PHO-0033815, the Woods by day 2025, Zale 5 (design_studio-875) */],
+          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Most acts play more than once, so you can catch who you missed.', 'i/ppl/tk-new-hoods.jpg' /* PHO-0026905, Windmill by day 2024, Zale 5 */],
+          ['Camping is included', 'Weekend passes include a tent spot in the forest, a short walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk-new-camp.jpg' /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
+          ['Getting in', 'Drive and park at the Welcome Lot, ride MAX and the shuttle, or bike in on the Springwater Corridor.', 'i/ppl/tk-new-in.jpg' /* PHO-0032784, the Farmhouse gate 2025, Zale 5 */],
         ];
       head = '<div class="t8-tabs"></div>';
       body =
@@ -3632,7 +3632,12 @@
         '</h2>' +
         '<details class="t8-new"><summary>New to Pickathon? Four things to know</summary><div class="t8-new-g">' +
         NEW.map(function (n) {
-          return '<div class="t8-new-c"><b>' + n[0] + '</b><div>' + n[1] + '</div></div>';
+          /* Dec 21 (Zale): one small photo per card, 4:3 */
+          return n[2]
+            ? '<div class="t8-new-c" style="display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start">' +
+                '<img src="' + n[2] + '" alt="" loading="lazy" width="640" height="480" style="display:block;width:96px;height:72px;object-fit:cover;border-radius:8px">' +
+                '<div><b>' + n[0] + '</b><div>' + n[1] + '</div></div></div>'
+            : '<div class="t8-new-c"><b>' + n[0] + '</b><div>' + n[1] + '</div></div>';
         }).join('') +
         '</div></details>' +
         '<div class="t8-qs t8-qmine">' +
@@ -4155,6 +4160,45 @@
       }
       if (!/^#\/tickets/.test(n) && !/^#\/?$/.test(n)) window.__pkTkEntry = 0;
     } catch (x) {}
+  });
+  /* Dec 21 (Zale 02:09, picked "Open the Farm, Back returns"): until design_farm's map layer (window.__pkMapLayer) exists,
+     "See it on the map" opens the Farm itself. Camp answers open the Camping guide; the lot answers open the whole farm map.
+     The ticket step stays in history, so Back returns to the same step with the order kept. */
+  function mapStopgap(names) {
+    var camp = (names || []).some(function (n) {
+      return /Camp/.test(n);
+    });
+    try {
+      sessionStorage.setItem('pk_tkfrom', location.hash || '#/tickets');
+    } catch (x) {}
+    if (window.__pkGoFarm) window.__pkGoFarm();
+    else location.hash = '#/neighborhoods';
+    if (!camp) return;
+    (function w(n) {
+      var pb = [].slice.call(document.querySelectorAll('button[data-xp="Camping"]')).filter(function (e) {
+        return e.offsetParent;
+      })[0];
+      if (pb) {
+        try {
+          pb.click();
+          /* the guide adds its own history step; one Back from the guide should still land on the ticket step */
+          window.__pkMapHop = Date.now();
+        } catch (x) {}
+      } else if (n < 50)
+        setTimeout(function () {
+          w(n + 1);
+        }, 120);
+    })(0);
+  }
+  window.addEventListener('popstate', function (e) {
+    var t = window.__pkMapHop;
+    if (!t) return;
+    window.__pkMapHop = 0;
+    if (Date.now() - t < 30 * 60 * 1000 && /^#\/?neighborhoods/.test(location.hash || '') && !(e.state && e.state.pkplL)) {
+      try {
+        history.back();
+      } catch (x) {}
+    }
   });
   function t8st(html) {
     /* the shared stepper, drawn as the round 40px rings (own class and labels, so no older stepper layer reaches it) */
@@ -5148,7 +5192,7 @@
     }
     if (a === 'maplayer') {
       try {
-        window.__pkMapLayer(String(id || '').split('|'));
+        (window.__pkMapLayer || mapStopgap)(String(id || '').split('|'));
       } catch (x) {}
       return;
     }
