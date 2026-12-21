@@ -2,7 +2,7 @@
  "art_id": "ART-000111",
  "name": "Bodega",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
@@ -152,12 +152,6 @@
      "when": "Shiny New Model",
      "photo": "https://i.ytimg.com/vi/I_M0ET5xYqM/maxres3.jpg",
      "play": "YI_M0ET5xYqM"
-    },
-    {
-     "stage": "Luna Sessions",
-     "when": "Name Escape",
-     "photo": "https://i.ytimg.com/vi/qW6_A3CgsYE/maxres2.jpg",
-     "play": "YqW6_A3CgsYE"
     }
    ],
    "when": "pickathon",
@@ -205,9 +199,9 @@
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "Broken Equipment made year-end lists at Piccadilly Records",
+   "line": "",
    "ital": [],
-   "show": true
+   "show": false
   },
   {
    "date": "2022-03",

@@ -2,7 +2,7 @@
  "art_id": "ART-000446",
  "name": "Forty Feet Tall",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2025,
   2026
@@ -42,13 +42,13 @@
    "source": "lineup:fortyfeettall:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/1d706329355e.jpg",
+   "photo": "https://i.ytimg.com/vi/VAe5SvE62XE/maxres2.jpg",
    "play": "V1158990823/c173732c7b",
    "sets": [
     {
      "stage": "Slab",
      "when": "Fri 3 pm",
-     "photo": "",
+     "photo": "https://i.ytimg.com/vi/VAe5SvE62XE/maxres2.jpg",
      "play": "V1158990823/c173732c7b"
     },
     {

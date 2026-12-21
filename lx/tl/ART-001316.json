@@ -2,7 +2,7 @@
  "art_id": "ART-001316",
  "name": "W.I.T.C.H.",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2023
  ],
@@ -154,7 +154,7 @@
    "future": false,
    "glyph": "record",
    "bold": [],
-   "line": "a record made year-end lists at Far Out Magazine, KCRW and Norman Records",
+   "line": "a record made year-end lists at Far Out Magazine and KCRW",
    "ital": [],
    "show": true
   },

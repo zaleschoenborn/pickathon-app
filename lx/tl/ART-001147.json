@@ -2,7 +2,7 @@
  "art_id": "ART-001147",
  "name": "Terror/Cactus",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2026
  ],
@@ -66,7 +66,7 @@
     {
      "stage": "Pumphouse",
      "when": "Sun 1:30 pm",
-     "photo": "tools/lineup_2027_r1/img/b3e491cf6bd1.jpg",
+     "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
      "play": "V1245573225/50a80be1b2"
     },
     {

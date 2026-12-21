@@ -2,7 +2,7 @@
  "art_id": "ART-001008",
  "name": "Robbie Fulks",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014
  ],
@@ -167,7 +167,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/56332e7af87b.jpg",
-   "play": "YX2AHgV1w_ec",
+   "play": "V128497039/0f886e92d1",
    "sets": [
     {
      "stage": "Mountain View Stage",
@@ -185,12 +185,6 @@
      "stage": "Lucky Barn",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/4921dc06ea5e.jpg",
-     "play": "YX2AHgV1w_ec"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/0cbf9f0bcf53.jpg",
      "play": "V128497039/0f886e92d1"
     }
    ],

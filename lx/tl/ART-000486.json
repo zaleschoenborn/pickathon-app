@@ -2,7 +2,7 @@
  "art_id": "ART-000486",
  "name": "Grandparents",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -63,7 +63,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/1f425e6ac6b5.jpg",
-   "play": "Yg3Al_646xss",
+   "play": "YL5TnMXNVYFk",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -74,8 +74,8 @@
     {
      "stage": "Treeline Stage",
      "when": "Fri 3:30 pm",
-     "photo": "tools/lineup_2027_r1/img/37066a16ae4b.jpg",
-     "play": "Yg3Al_646xss"
+     "photo": "tools/lineup_2027_r1/img/a7602e199817.jpg",
+     "play": ""
     },
     {
      "stage": "Slab Sessions",

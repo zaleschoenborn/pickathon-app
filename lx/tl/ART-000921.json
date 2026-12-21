@@ -2,7 +2,7 @@
  "art_id": "ART-000921",
  "name": "Palehound",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -154,9 +154,9 @@
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "Dry Food made year-end lists at Piccadilly Records",
+   "line": "",
    "ital": [],
-   "show": true
+   "show": false
   },
   {
    "date": "2017",

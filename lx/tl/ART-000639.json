@@ -2,7 +2,7 @@
  "art_id": "ART-000639",
  "name": "Julia Jacklin",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017,
   2019
@@ -136,13 +136,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/9b60bd9aec15.jpg",
-   "play": "Y5CRp7XGeEhE",
+   "play": "V274818268/f63dc5124c",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Sat 2:40 pm",
      "photo": "tools/lineup_2027_r1/img/9b60bd9aec15.jpg",
-     "play": "Y5CRp7XGeEhE"
+     "play": "V274818268/f63dc5124c"
     },
     {
      "stage": "Galaxy Barn",

@@ -26,6 +26,24 @@ MON = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct n
 SMALL = {'of', 'the', 'a', 'an', 'and', 'to', 'in', 'on', 'for', 'my', 'i', 'or', 'at', 'his', 'her', 'with', 'was', 'is', 'as', 'by', 'from'}
 
 
+# Dec 21 (Zale 14:27, after design_studio-983): a year-end list from a record shop prints only when the shop's list is a major one
+# (Rough Trade). Shop names drop out of "made year-end lists at A, B and C"; a line left with no list hides.
+ANDNAMES = ('Loud and Quiet', 'Rhythm and Booze', 'Mojo and Uncut', 'Rock and Folk', 'Under the Radar and', 'Pitchfork and')[:4]
+SHOPS = ('Norman Records', 'Piccadilly Records', 'Piccadilly', 'Bleep', 'Juno', 'Banquet Records', 'Resident Music', 'Amoeba')
+def no_shops(line):
+    import re as _r
+    m = _r.match(r'^(.*? made year-end lists at )(.+?)(\.?)$', line)
+    if not m:
+        return '' if any(line.rstrip('.').endswith(' at ' + x) for x in SHOPS) else line
+    body0 = m.group(2)
+    for k_, nm_ in enumerate(ANDNAMES): body0 = body0.replace(nm_, '\x00%d\x00' % k_)   # names with 'and' in them stay whole
+    parts = [_r.sub(r'\x00(\d+)\x00', lambda q: ANDNAMES[int(q.group(1))], x).strip() for x in _r.split(r',\s*|\s+and\s+', body0) if x.strip()]
+    keep = [x for x in parts if x not in SHOPS]
+    if not keep: return ''
+    if len(keep) == len(parts): return line
+    body = keep[0] if len(keep) == 1 else ', '.join(keep[:-1]) + ' and ' + keep[-1]
+    return m.group(1).replace('lists', 'lists' if len(keep) > 1 else 'lists') + body + m.group(3)
+
 def nk(s): return re.sub(r'[^a-z0-9]', '', (s or '').lower())
 
 
@@ -233,12 +251,13 @@ def build(art, name, slug, pts, rooms, copy):
     for b in beats:
         b['glyph'] = glyph_of(b); b['bold'] = bold_of(b)
         b['line'] = line_of(b); b['ital'] = ital_of(b)
+        if b['kind'] == 'list' and b['line'] and not b.get('copy_text'): b['line'] = no_shops(b['line'])   # Dec 21 (Zale 14:27): no local record-store lists unless it's a major one
         # show: what the painter prints. The master prints Copy's short lines; a raw fact prints only when it is checked, dated,
         # not a repeat and short enough to read as one beat. Future beats print only when a second source confirmed them.
         b['show'] = bool(b['line']) and not b['dup_of'] and b.get('printable', True) is not False and (b['kind'] == 'pickathon' or bool(b['copy_text']) or b['checked'] == 'yes')
     # the first room tier is where the line starts: no step is drawn for it (the master opens on the first color, then "Now playing theaters")
     if rm: rm[0]['baseline'] = True
-    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)', 'pickathon': sorted(int(y) for y in visits),
+    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)', 'pickathon': sorted(int(y) for y in visits),
             'sources': {'career_points': 'sha ' + sha(CP), 'room_steps': os.path.basename(RS) + ' sha ' + sha(RS),
                         'shelf_copy': os.path.basename(SC) + ' sha ' + sha(SC), 'shelf_page': 'lx/a/%s.html' % slug if slug else ''},
             'counts': {'beats': len(beats), 'repeats': sum(1 for b in beats if b['dup_of']), 'rooms': len(rm), 'first_reach': sum(1 for r in rm if r['first']),

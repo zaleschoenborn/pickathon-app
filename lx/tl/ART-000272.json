@@ -2,7 +2,7 @@
  "art_id": "ART-000272",
  "name": "D.K. Harrell",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2026
  ],
@@ -162,7 +162,7 @@
     {
      "stage": "Edge",
      "when": "Sat 11 pm",
-     "photo": "tools/lineup_2027_r1/img/eefe2499ed08.jpg",
+     "photo": "tools/lineup_2027_r1/img/bffbf16fd449.jpg",
      "play": "V1245305215/baeffa33cf"
     },
     {

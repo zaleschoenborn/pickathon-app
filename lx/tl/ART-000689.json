@@ -2,7 +2,7 @@
  "art_id": "ART-000689",
  "name": "Kurt Vile",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
@@ -154,12 +154,6 @@
      "when": "Sun 6:20 pm",
      "photo": "",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "",
-     "play": "Y1X_cfNtvGhc"
     }
    ],
    "when": "pickathon",
@@ -455,7 +449,7 @@
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "(watch my moves) made year-end lists at Les Inrocks, MOJO and Piccadilly Records",
+   "line": "(watch my moves) made year-end lists at Les Inrocks and MOJO",
    "ital": [],
    "show": true
   },

@@ -2,7 +2,7 @@
  "art_id": "ART-000477",
  "name": "Ginny Hawker",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
@@ -123,12 +123,6 @@
      "when": "Sat 5 pm",
      "photo": "tools/lineup_2027_r1/img/73a0fd5b31ac.jpg",
      "play": "V86705013/7032c54a54"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "",
-     "play": "YNdxg_NkGXso"
     }
    ],
    "when": "pickathon",

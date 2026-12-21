@@ -2,7 +2,7 @@
  "art_id": "ART-001284",
  "name": "Tune-Yards",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -225,12 +225,6 @@
      "when": "Sun 7:40 pm",
      "photo": "tools/lineup_2027_r1/img/c2be9cf2e9d2.jpg",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/ba737b8b9f0b.jpg",
-     "play": "Y6Ex51uBLkI8"
     }
    ],
    "when": "pickathon",

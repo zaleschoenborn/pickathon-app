@@ -2,7 +2,7 @@
  "art_id": "ART-000493",
  "name": "Guerilla Toss",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
@@ -228,7 +228,7 @@
     {
      "stage": "Slab Sessions",
      "when": "Excitable Girls",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/0affc06e6281.jpg",
      "play": "V767067830/1f2ea6e656"
     }
    ],

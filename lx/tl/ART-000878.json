@@ -2,7 +2,7 @@
  "art_id": "ART-000878",
  "name": "Nathaniel Rateliff & The Night Sweats",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
@@ -302,9 +302,9 @@
     },
     {
      "stage": "On The Farm Sessions",
-     "when": "All or Nothing",
-     "photo": "tools/lineup_2027_r1/img/f1983f5549c7.jpg",
-     "play": "Yb0vx-SLeBVY"
+     "when": "And It&#x27;s Still Alright",
+     "photo": "https://i.ytimg.com/vi/PZ2zFF-I7e0/maxresdefault.jpg",
+     "play": "YPZ2zFF-I7e0"
     }
    ],
    "when": "pickathon",
