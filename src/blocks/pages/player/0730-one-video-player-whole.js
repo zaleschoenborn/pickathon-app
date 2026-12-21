@@ -7590,6 +7590,65 @@
       } catch (x) {}
     }
     g.querySelector('.sc').scrollTop = 0;
+    gbSer(g);
+  }
+  /* Zale 01:21-01:45 and 03:24 (R032 one pattern): on the phone a series (Watch, a stage series, an artist series like
+     'Lake Street Dive at Pickathon') carries the same parts as the desktop card after the band's notes: the series and this
+     season's theme, then the season's episodes as 4:5 tiles with the words on the photo (Episode N, band, song), tap to play */
+  function gbSer(g) {
+    var sc = g.querySelector('.sc'); if (!sc) return;
+    var isS = !!(shm && /^ser:/.test(shm.key || '')), isA = !!(shm && shm.artist);
+    var w = sc.querySelector(':scope > .gser');
+    if (!(isS || isA) || Q.length < 2) { if (w) w.remove(); return; }
+    var key = (shm.key || '') + '|' + (shm.y || '') + '|' + Q.length;
+    if (!w || w._k !== key) {
+      if (w) w.remove();
+      w = phEl('div', 'gser'); w._k = key; sc.appendChild(w);
+      var nm = isS ? (shm.show || '') : ((Q[0] && (Q[0].a || meta(Q[0]).a)) || shm.label || '') + ' at Pickathon';
+      var hd = phEl('div', 'gsh'), mk = document.createElement('img'); mk.alt = ''; mk.src = gbMark();
+      var tx = phEl('span', 'gsn'); tx.appendChild(phEl('b', '', nm));
+      tx.appendChild(phEl('em', '', isS ? (shm.y ? 'Season ' + shm.y : '') : Q.length + ' videos'));
+      hd.appendChild(mk); hd.appendChild(tx); w.appendChild(hd);
+      var rd = phEl('div', 'grd'); w.appendChild(rd);
+      if (isS) try { wep().then(function (D) {
+        var S = ((D && D.sh) || []).filter(function (x) { return x.t === shm.show; })[0]; if (!S) return;
+        var se = (S.sea || {})[String(shm.y || '')] || {};
+        if (se.h) rd.appendChild(phEl('p', 'th', se.h));
+        if (S.ln) rd.appendChild(phEl('p', 'ln', S.ln));
+      }); } catch (x) {}
+      var gr = phEl('div', 'ggr'); w.appendChild(gr);
+      Q.forEach(function (t, j) {
+        var E = meta(t), b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-j', j);
+        var P = gbPhotos(t), im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = P[0] || ''; if (t.po) im.style.objectPosition = t.po;
+        b.appendChild(im);
+        var sp = phEl('span', 'gtx');
+        sp.appendChild(phEl('small', '', isS ? 'Episode ' + (j + 1) : (t.y ? 'Pickathon ' + t.y : '')));
+        sp.appendChild(phEl('b', '', t.a || E.a || ''));
+        var sg = String(E.song || '').trim(); if (sg && !/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(sg)) sp.appendChild(phEl('em', '', '\u201c' + sg + '\u201d'));
+        b.appendChild(sp); b.appendChild(phEl('i', 'gnp', 'Now playing'));
+        b.onclick = function () { if (j === i) { sc.scrollTop = 0; return; } i = j; gbPaint(); GB.wt = 0; GB.loaded = -1; gbPlayGo(); sc.scrollTop = 0; };
+        gr.appendChild(b);
+      });
+    }
+    [].forEach.call(w.querySelectorAll('.ggr>button'), function (b) { b.classList.toggle('on', +b.getAttribute('data-j') === i); });
+    if (!document.getElementById('ds-gser')) {
+      var st = document.createElement('style'); st.id = 'ds-gser';
+      st.textContent = '.pk-gbc .gser{padding:26px 20px 40px;border-top:1px solid rgba(255,255,255,.1)}' +
+        '.pk-gbc .gsh{display:flex;align-items:center;gap:12px}.pk-gbc .gsh img{flex:none;width:44px!important;height:44px!important;border-radius:10px!important;background:#F2EDE3!important;padding:5px!important;object-fit:contain!important;box-sizing:border-box!important}' +
+        '.pk-gbc .gsn{display:flex;flex-direction:column;gap:5px;min-width:0}html body .pk-gbc .gsn b:not(#pkz#pkz#pkz){font:400 22px/1.02 "Pickathon 2014",sans-serif!important;text-transform:uppercase;color:#F2EDE3!important}html body .pk-gbc .gsn em:not(#pkz#pkz#pkz){font:800 12px/1 var(--ds-font)!important;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#F2CF62}' +
+        'html body .pk-gbc .grd .th:not(#pkz#pkz#pkz){margin:14px 0 0;font:700 17px/1.35 var(--ds-font)!important;color:#F2EDE3!important}html body .pk-gbc .grd .ln:not(#pkz#pkz#pkz){margin:8px 0 0;font:500 15px/1.45 var(--ds-font)!important;color:#C9C2B5}' +
+        '.pk-gbc .ggr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}' +
+        '.pk-gbc .ggr>button{position:relative;aspect-ratio:4/5;border:0;padding:0;border-radius:14px;overflow:hidden;background:#2a2527;cursor:pointer;text-align:left;color:#F2EDE3!important}' +
+        '.pk-gbc .ggr>button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}' +
+        '.pk-gbc .ggr>button::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(12,10,11,.92))}' +
+        '.pk-gbc .ggr .gtx{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;flex-direction:column;gap:4px}' +
+        'html body .pk-gbc .ggr .gtx small:not(#pkz#pkz#pkz){font:800 10.5px/1 var(--ds-font)!important;letter-spacing:.14em;text-transform:uppercase;color:#F2CF62}' +
+        'html body .pk-gbc .ggr .gtx b:not(#pkz#pkz#pkz){font:400 16px/1.02 "Pickathon 2014",sans-serif!important;text-transform:uppercase}' +
+        'html body .pk-gbc .ggr .gtx em:not(#pkz#pkz#pkz){font:600 12.5px/1.25 var(--ds-font)!important;font-style:normal;color:#D9D2C6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+        '.pk-gbc .ggr .gnp{display:none;position:absolute;left:10px;top:10px;z-index:2;font:800 10.5px/1 var(--ds-font)!important;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#1E1A1C;background:#F2CF62;padding:5px 8px;border-radius:6px}' +
+        '.pk-gbc .ggr>button.on{box-shadow:inset 0 0 0 2.5px #F2CF62}.pk-gbc .ggr>button.on .gnp{display:block}';
+      document.head.appendChild(st);
+    }
   }
   /* both play buttons (the card's and the slim row's) always show the same thing */
   function gbIcons(pl) {
