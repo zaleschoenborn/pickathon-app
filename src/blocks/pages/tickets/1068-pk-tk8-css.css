@@ -1990,7 +1990,7 @@ html .t8-sheet .t8-cundo button {
     transform: none;
   }
   /* design_studio-862 #6: Home's step one wears the same pane color as steps 2-6 */
-  #tk7.t7-hm .t8-2p .t8-dkr {
+  #tk7.t7-hm .t8-2p .t8-dk {
     background: var(--ds-bg);
   }
 }
