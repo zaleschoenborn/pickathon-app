@@ -8683,6 +8683,27 @@
         } catch (x) {}
       }, 900);
   };
+  /* Dec 21 15:39 (Zale, lock screen): the phone's lock screen and Control Center name what plays our way: the song, the band, the
+     series and summer, our photo; its skip buttons walk our list. A YouTube frame may still show its own title where iOS lets it. */
+  (function () {
+    if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+    var MK = '';
+    try {
+      navigator.mediaSession.setActionHandler('nexttrack', function () { try { if (Q && Q.length > 1) step(1); } catch (x) {} });
+      navigator.mediaSession.setActionHandler('previoustrack', function () { try { if (Q && Q.length > 1) step(-1); } catch (x) {} });
+    } catch (x) {}
+    setInterval(function () {
+      try {
+        if (!o || !o.isConnected || o.classList.contains('pk-vo-idle') || !Q || !Q[i]) return;
+        var t = Q[i], M = meta(t) || {}, a = M.a || t.a || '', sg = M.song || t.s || '', y = M.y || t.y || curYr || '';
+        var ser = (shm && shm.show) || curLab || '', al = [ser, y && String(ser).indexOf(String(y)) < 0 ? 'Pickathon ' + y : ''].filter(Boolean).join(' \u00b7 ');
+        var img = t.img || t.ph || M.th || '';
+        var k = [a, sg, al, img].join('|'); if (k === MK) return; MK = k;
+        var art = img ? [{ src: new URL(img, location.href).href, sizes: '512x512', type: /\.png/i.test(img) ? 'image/png' : 'image/jpeg' }] : [];
+        navigator.mediaSession.metadata = new MediaMetadata({ title: sg || a, artist: sg ? a : 'Pickathon', album: al || 'Pickathon', artwork: art });
+      } catch (x) {}
+    }, 1500);
+  })();
   window.__pkVideo = show;
   /* Dec 18 17:09-17:25 (Zale, design_farm -350/-351): the Farm place card BECOMES the player. Inline mode: the one player plays inside a
      host element the page owns (the photo spot of the place card). The video frame follows the host's box every frame (the frame is never
