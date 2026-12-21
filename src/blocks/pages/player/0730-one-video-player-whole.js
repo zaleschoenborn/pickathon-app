@@ -7711,6 +7711,7 @@
       Q0('.ggr>button::before{content:"";position:absolute;inset:0;z-index:3;border-radius:14px;pointer-events:none}') +
       Q0('.ggr>button.on::before{box-shadow:inset 0 0 0 3px #F2CF62}') +
       Q0('.ggr .gtx{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;flex-direction:column;gap:4px}') +
+      Q0('.ggr .gtx small{display:flex!important;align-items:center;gap:6px}') + Q0('.ggr .gtx small img.gsi{position:static!important;inset:auto!important;flex:none;width:16px!important;height:16px!important;object-fit:contain!important}') +
       Q0('.ggr .gtx small{font:800 10.5px/1 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#F2CF62!important}') +
       Q0('.ggr .gtx b{font:400 16px/1.02 "Pickathon 2014",sans-serif!important;text-transform:uppercase!important;color:#F2EDE3!important;letter-spacing:0!important}') +
       Q0('.ggr .gtx em{font:600 12.5px/1.25 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;color:#D9D2C6!important}') +
@@ -7760,6 +7761,21 @@
         gr.appendChild(b);
       });
     }
+    /* Zale 08:54 + label standard: an artist's own series mixes series, so every tile's top line is that video's series (mark and
+       name: Galaxy Barn, Slab Sessions...), and each tile shows that video's own still, never the band photo twice */
+    if (isA && !w._sr) { w._sr = 1; try { wep().then(function (D) {
+      var M = {}, src = function (f) { return f.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + f.slice(2) + (f.indexOf('/', 2) > 0 ? '.jpg' : '/maxresdefault.jpg') : f.indexOf('/') >= 0 ? f : 'tools/lineup_2027_r1/img/' + f; };
+      ((D && D.e) || []).forEach(function (x) { var S = (D.sh || [])[x[3]]; M[x[0]] = { t: S && S.t, si: S && S.si, im: x[5] ? src(x[5]) : '', po: x[6] || '' }; });
+      [].forEach.call(w.querySelectorAll('.ggr>button'), function (b) {
+        var t = Q[+b.getAttribute('data-j')] || {}, u = String(t.u || ''), m = u.match(/[?&]v=([\w-]{11})/) || u.match(/youtu\.be\/([\w-]{11})/) || u.match(/\/embed\/([\w-]{11})/), vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+        var k = m ? 'Y' + m[1] : vm ? 'V' + vm[1] + (vm[2] ? '/' + vm[2] : '') : '', r = M[k] || (vm && Object.keys(M).filter(function (z) { return z.indexOf('V' + vm[1]) === 0; }).map(function (z) { return M[z]; })[0]);
+        var sm = b.querySelector('.gtx small'); if (!sm) return;
+        var nm = (r && r.t) || meta(t).vn || '';
+        if (nm) { sm.textContent = ''; if (r && r.si) { var mk = document.createElement('img'); mk.alt = ''; mk.src = r.si; mk.className = 'gsi'; sm.appendChild(mk); } sm.appendChild(document.createTextNode(nm)); }
+        var still = (r && r.im) || (m ? 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg' : '');
+        var im = b.querySelector('img:not(.gsi)'); if (still && im) { if (m && !(r && r.im)) im.onload = function () { if (im.naturalWidth <= 120) im.src = 'https://i.ytimg.com/vi/' + m[1] + '/sddefault.jpg'; }; im.src = still; if (r && r.po) im.style.objectPosition = r.po; }
+      });
+    }); } catch (x) {} }
     [].forEach.call(w.querySelectorAll('.ggr>button'), function (b) { b.classList.toggle('on', +b.getAttribute('data-j') === i); });
     /* one card order (rubric A1): the series section sits after the band's notes and timeline and before If you like, which lives in
        the liner's shadow root, so the section moves in there (with its own copy of the styles) once the liner has drawn */
