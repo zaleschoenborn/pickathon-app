@@ -5734,6 +5734,58 @@
   /* the series view: series lockup and line, one picture card per season, then "Also playing this" */
   /* Dec 18 23:27-23:30 (Zale): on the desktop card the season choice sits right above the episodes: "Season 2024 ▾" with the season's
      headline and episode count beside it; the button opens a menu of every season (year, headline, episodes). */
+  /* Zale 08:40 (Dec 21): the season picker is posters, the same as the Watch front page's season cards: 4:5, a photo from that season,
+     the series mark and name, then the season's own name big (or "Season 2019" big) with "Season 2019" in gold under it, and the count */
+  function seaDress(items) {
+    var show = (shm && shm.show) || '';
+    var sic = (shm && shm.icon) || '';
+    var paint = function (D) {
+      var S = ((D && D.sh) || []).filter(function (x) { return x.t === show; })[0] || { sea: {} };
+      var si = (D && D.sh || []).indexOf(S), TH = {};
+      ((D && D.e) || []).forEach(function (e) { if (e[3] === si && e[5] && !TH[e[2]]) TH[e[2]] = [e[5], e[6] || '']; });
+      var src = function (f) { return f.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + f.slice(2) + '/maxres2.jpg' : f.indexOf('/') >= 0 ? f : 'tools/lineup_2027_r1/img/' + f; };
+      items.forEach(function (it) {
+        var se = (S.sea || {})[it.y] || {}, b = se.build || {};
+        var c = se.p ? [src(se.p[0]), se.p[1] || '50% 40%'] : se.cover ? [src(se.cover[0]), se.cover[1] || '50% 40%'] : b.photo ? [src(b.photo[0]), b.photo[1] || '50% 40%'] : TH[it.y] ? [src(TH[it.y][0]), TH[it.y][1] || '50% 40%'] : null;
+        var el = it.el; el.innerHTML = ''; el.classList.add('sp');
+        var ph = phEl('span', 'ph'); if (c) { var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.style.objectPosition = c[1];
+          /* a film still YouTube never made at full size comes back as its gray 120px placeholder: step down to the sizes it does make */
+          var alt = /i\.ytimg\.com\/vi\/([^/]+)\//.exec(c[0]), tries = alt ? ['hq720.jpg', 'sddefault.jpg', 'hqdefault.jpg'] : [];
+          im.onload = function () { if (im.naturalWidth <= 120 && tries.length) im.src = 'https://i.ytimg.com/vi/' + alt[1] + '/' + tries.shift(); };
+          im.onerror = function () { if (tries.length) im.src = 'https://i.ytimg.com/vi/' + alt[1] + '/' + tries.shift(); };
+          im.src = c[0]; ph.appendChild(im); }
+        el.appendChild(ph);
+        if (it.cur) el.appendChild(phEl('span', 'np', 'Now playing'));
+        var ov = phEl('span', 'ov'), k = phEl('i');
+        if (sic) { var mk = document.createElement('img'); mk.className = 'si'; mk.alt = ''; mk.src = sic; k.appendChild(mk); }
+        k.appendChild(document.createTextNode(show)); ov.appendChild(k);
+        var nm = b.concept_name || se.n || '';
+        ov.appendChild(phEl('b', '', nm || 'Season ' + it.y));
+        if (nm) ov.appendChild(phEl('em', '', 'Season ' + it.y));
+        if (it.n) ov.appendChild(phEl('small', '', it.n + (it.n === 1 ? ' episode' : ' episodes')));
+        el.appendChild(ov);
+        el.setAttribute('aria-label', show + ', ' + (nm ? nm + ', ' : '') + 'Season ' + it.y + (it.cur ? ', now playing' : ''));
+      });
+    };
+    try { wep().then(paint, function () { paint(null); }); } catch (x) { paint(null); }
+    if (!document.getElementById('ds-sea-poster')) {
+      var st = document.createElement('style'); st.id = 'ds-sea-poster';
+      var T = ':is(.pk-dcsm,#ds-gsea .gr)>button.sp:not(#pkz#pkz)';
+      st.textContent = T + '{position:relative!important;display:block!important;aspect-ratio:4/5!important;min-height:0!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden!important;background:#2a2527!important;box-shadow:none!important;text-align:left!important;color:#F2EDE3!important}' +
+        T + ' .ph{position:absolute;inset:0}' + T + ' .ph img{width:100%;height:100%;object-fit:cover;display:block}' +
+        T + '::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 30%,rgba(12,10,11,.55) 55%,rgba(12,10,11,.96))}' +
+        T + '::before{content:"";position:absolute;inset:0;z-index:3;border-radius:16px;pointer-events:none}' + T + '.on::before{box-shadow:inset 0 0 0 3px #F2CF62}' +
+        T + ' .ov{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:5px}' +
+        T + ' .ov i{display:flex;align-items:center;gap:6px;font:800 11px/1 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.14em;text-transform:uppercase;color:#F2CF62!important}' +
+        T + ' .ov i .si{width:20px;height:20px;border-radius:5px;background:#1E1A1C;padding:2px;box-sizing:border-box}' +
+        T + ' .ov b{font:400 22px/1.02 "Pickathon 2014",sans-serif!important;text-transform:uppercase;color:#F2EDE3!important;margin:0!important}' +
+        T + ' .ov em{font:800 12px/1 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62!important}' +
+        T + ' .ov small{font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;color:#D9D2C6!important;margin:0!important}' +
+        T + ' .np{position:absolute;left:10px;top:10px;z-index:2;font:800 11px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F2CF62;background:rgba(20,17,18,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(242,207,98,.55);padding:6px 9px;border-radius:999px}' +
+        '.pk-dcsm:not(#pkz#pkz){grid-template-columns:repeat(4,minmax(0,1fr))!important;width:min(760px,92vw)!important;max-height:min(560px,70vh)!important}';
+      document.head.appendChild(st);
+    }
+  }
   function phDcSea(uw) {
     var old = uw && uw.querySelector('.pk-dcsr');
     if (!uw || !dcOn() || !shm || shm.artist || shm.place || !curYr || !curYr.ys || curYr.ys.length < 2) { if (old) old.remove(); return; }
@@ -5788,6 +5840,7 @@
       var n = cur ? Q.length : pk && pk.n;
       var hl = (cur ? shm.h : pk && pk.h) || '';
       it.appendChild(phEl('small', '', [n ? n + (n === 1 ? ' episode' : ' episodes') : '', hl].filter(Boolean).join(' \u00b7 ')));
+      (m._it || (m._it = [])).push({ el: it, y: y, cur: cur, n: n });
       it.onclick = function (e) {
         e.stopPropagation();
         m.remove();
@@ -5799,6 +5852,7 @@
       m.appendChild(it);
     });
     r.appendChild(m);
+    seaDress(m._it || []);
     b.setAttribute('aria-expanded', 'true');
     setTimeout(function () {
       document.addEventListener('click', function cl(ev) { if (!m.contains(ev.target)) { m.remove(); b.setAttribute('aria-expanded', 'false'); } document.removeEventListener('click', cl, true); }, true);
@@ -7612,7 +7666,7 @@
     var ov = phEl('div'); ov.id = 'ds-gsea';
     var sh = phEl('div', 'sh'); ov.appendChild(sh);
     sh.appendChild(phEl('i', 'hd'));
-    sh.appendChild(phEl('p', 'k', (shm && shm.show) || 'Seasons'));
+    sh.appendChild(phEl('p', 'k', 'Seasons'));
     var gr = phEl('div', 'gr'); sh.appendChild(gr);
     curYr.ys.map(String).slice().sort(function (a, c) { return +c - +a; }).forEach(function (y) {
       var pk = null; try { pk = curYr.peek ? curYr.peek(y) : null; } catch (x) {}
@@ -7622,8 +7676,9 @@
       it.appendChild(phEl('small', '', n ? n + (n === 1 ? ' episode' : ' episodes') : ''));
       if (hl) it.appendChild(phEl('em', '', hl));
       it.onclick = function (e) { e.stopPropagation(); ov.remove(); if (cur) return; var rr = null; try { rr = curYr.pick(y); } catch (x) {} if (rr && rr.list && rr.list.length) show(rr.list, rr.label, true, rr.yr, rr.ctx); };
-      gr.appendChild(it);
+      gr.appendChild(it); (gr._it || (gr._it = [])).push({ el: it, y: y, cur: cur, n: n });
     });
+    seaDress(gr._it || []);
     ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
     if (!document.getElementById('ds-gsea-css')) {
       var st = document.createElement('style'); st.id = 'ds-gsea-css';
