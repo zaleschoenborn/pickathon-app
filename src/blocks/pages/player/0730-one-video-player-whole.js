@@ -3793,6 +3793,9 @@
       R + ' .pk-vo-col:has(>.pk-dc-pb) .pk-dc-ov .now{display:none!important}',   /* the series line is said once, in the bar under the video */   /* Zale 01:55: the season covers row is the season picker; no second series bar */
       R + '.pk-dc-one .pk-dc-pb .nx span{display:none}' + R + '.pk-dc-one .pk-dc-pb .r1>b{font-size:19px!important}',
       /* once the card has narrowed, the words and controls live in the pinned bar, so the video itself stays clean */
+      R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-pb{display:none!important}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-ov{z-index:21}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-vo-col .pk-dc-ov .k{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-vo-col .pk-dc-ov .n{display:block!important}',
+      R + ' .pk-dc-ov .k.pk-hk img{width:30px;height:30px;border-radius:6px;background:#000}' + R + ' .pk-dc-ov .k.pk-hk img[hidden]{display:none}' + R + ' .pk-dc-ov .k.pk-hk b{font:400 20px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}' + R + ' .pk-dc-ov .k.pk-hk i{font:800 14px/1 ' + B + ';font-style:normal;letter-spacing:.06em;color:var(--dcGt)}' + R + ' .pk-dc-ov .k.pk-hk u{text-decoration:none;font:600 13px/1 ' + B + ';letter-spacing:0;text-transform:none;color:rgba(242,237,227,.7)}' + R + ' .pk-dc-ov .k.pk-hk u[hidden]{display:none}',
+      R + ' .pk-dc-ovs{display:none!important}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-ovs:not([hidden]){display:grid!important;position:absolute;top:22px;right:22px;pointer-events:auto}' + R + '.pk-dc-idle .pk-dc-ovs{pointer-events:none!important}',
       R + '.pk-dc-mid .pk-dc-ov .k,' + R + '.pk-dc-mid .pk-dc-ov .n,' + R + '.pk-dc-one .pk-dc-ov .k,' + R + '.pk-dc-one .pk-dc-ov .n,' + R + '.pk-dc-mid .pk-dc-ov .now,' + R + '.pk-dc-one .pk-dc-ov .now{display:none!important}',
       R + '.pk-dc-mid .pk-dc-ov::before,' + R + '.pk-dc-one .pk-dc-ov::before{height:34%!important}' + R + '.pk-dc-mid .pk-dc-ov .in,' + R + '.pk-dc-one .pk-dc-ov .in{left:20px;right:20px;bottom:18px}' + R + '.pk-dc-mid .pk-vo-fr.pk-vo-yt .pk-dc-ov .in,' + R + '.pk-dc-one .pk-vo-fr.pk-vo-yt .pk-dc-ov .in{bottom:58px}',
       R + '.pk-dc-mid .pk-dc-mid,' + R + '.pk-dc-one .pk-dc-mid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important;padding:28px var(--dcPX,48px) 24px!important}',
@@ -4168,7 +4171,8 @@
         '<button type="button" class="pk-dc-c pk-dc-nxe" data-dc="next" aria-label="Next episode"><img alt=""><span>Next episode</span></button>' +
         '<button type="button" class="pk-dc-c" data-dc="snd" aria-label="Sound">' + dcSvg('snd') + '</button>' +
         '<button type="button" class="pk-dc-c pk-cast" data-dc="cast" aria-label="Play on TV (AirPlay or Cast)" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button>' +
-        '<button type="button" class="pk-dc-c" data-dc="fs" aria-label="Full screen">' + dcSvg('fs') + '</button></div>';
+        '<button type="button" class="pk-dc-c" data-dc="fs" aria-label="Full screen">' + dcSvg('fs') + '</button></div>' +
+        '<button type="button" class="pk-dc-c pk-dc-ovs" data-dc="share" aria-label="Share this episode" hidden>' + dcSvg('sh') + '</button>';
       PH.dcAct = function (e) {
         var b = e.target.closest && e.target.closest('[data-dc]');
         /* Dec 18 23:33 (Zale: "this whole video is not clickable"): a click anywhere on the picture plays it, and on the playing video
@@ -4640,6 +4644,10 @@
         }
         /* partner credit (KEXP, Live and Breathing, Natural Beardy) sits quietly after the season, never on a tile (Zale 03:21) */
         var shr0 = pb.querySelector('.pk-dc-shr'); if (shr0) shr0.hidden = !epLink();
+        var ovs = box.querySelector('.pk-dc-ovs'); if (ovs) ovs.hidden = !epLink();
+        /* Zale Dec 21 01:00 (picked "back on the video"): on the full-size card the name sits on the video, low and big, with the series line
+           (Pickathon 2024 · 18 of 28) above it and Share on the video; it all fades while playing. The header under the video folds away. */
+        try { var kE3 = ov && ov.querySelector('.k'); if (kE3) { kE3.innerHTML = hk.innerHTML; kE3.classList.remove('pk-lk'); kE3.classList.add('pk-hk'); } } catch (x) {}
         var crE = hk.querySelector('u.cr') || hk.appendChild(phEl('u', 'cr')); crE.textContent = ser && shm.cr ? shm.cr : ''; crE.hidden = !crE.textContent;
         pb.querySelector('.hb').textContent = nm;
         pb.querySelector('.hs u').textContent = plG || q.g || '';
