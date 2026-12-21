@@ -3494,3 +3494,13 @@ html.pkgl-con.pkgl-full #pkgl .pkgl-ser{display:flex;background:var(--ds-glass-b
 }
 @media (max-width:899px){#pkgl .pkgl-r1 .ds-gt.pkgl-gtl{font-size:18px;white-space:normal;line-height:1.1}}
 @media (max-width:899px){#pkgl .pkgl-cap{white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;left:64px;right:64px}}
+
+/* Dec 20 (Zale 22:59): Find turns on several amenities; picked ones show a gold ring; a Show button sits at the foot of the box */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-find [data-ft="m"][aria-pressed="true"]{box-shadow:inset 0 0 0 2px #F2CF62;background:rgba(242,207,98,.12)}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-find [data-ft="m"][aria-pressed="true"] .pkpl-fi{color:#F2CF62}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#1C1816;border-top:1px solid #3A3335}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow[hidden]{display:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow .pk-cta{flex:1;min-height:48px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow .pk-cta.pri{flex:2}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map:not(.pkpl-camps) .pkpl-cn{display:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map .pkpl-ics{opacity:1!important}
