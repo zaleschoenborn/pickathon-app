@@ -35,9 +35,55 @@
       /* Zale 01:10 (design_home-307, R011): on a phone the ticket frame is a clean app screen: no bottom tabs and no top Search or
          Tickets buttons while html.pk-tkframe is set; they come back as soon as the visitor scrolls up out of the frame */
       '@media (max-width:899px){html.pk-tkframe{--pk-navh:0px!important}html.pk-tkframe #root nav[aria-label="App"]{display:none!important}' +
-        'html.pk-tkframe #pk-apptop{opacity:0!important;pointer-events:none!important;transition:opacity .2s ease}}';
+        'html.pk-tkframe #pk-apptop{opacity:0!important;pointer-events:none!important;transition:opacity .2s ease}}' +
+      /* Dec 21 header rules (Zale 09:09): the page Back disc is solid enough to read on any photo, and full pages get a soft shade
+         behind the header so its discs and the words scrolling under them stay readable */
+      'html body .pk-fpbk{background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
+      '@media (max-width:899px){html.pk-fullpg body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 84px);z-index:59;pointer-events:none;background:linear-gradient(rgba(20,16,17,.78),rgba(20,16,17,0))}' +
+        'html.pk-apptop-off body::after,html:has(.pk-vo:not(.pk-vo-dock):not([hidden])) body::after{display:none}}';
     (document.head || document.documentElement).appendChild(s);
   })();
+  /* Back always goes one step (Zale 09:09): inside Watch or the Lineup a view has its own history (channel, series, artist, search),
+     so the page Back steps back through that first and only then leaves the page */
+  function lxBack() {
+    var hs = document.querySelectorAll('.lx-host');
+    for (var k = 0; k < hs.length; k++) {
+      var r = hs[k].shadowRoot, a = r && r.querySelector('#arc[data-view] .sx-back');
+      if (a && hs[k].getClientRects().length) return a;
+    }
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('.pk-fpbk:not(#ds-fpsr),#pk-apptop .bk');
+    if (!t) return;
+    var a = lxBack();
+    if (!a) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    a.click();
+  }, true);
+  /* in a browser tab too: one Back (the page disc), and no play ring on a card's words */
+  var V = '#arc[data-view]:not([data-view=search])';
+  var SHB = '@media (max-width:899px){' + V + ' .sx-bk{display:none!important}' +
+    V + ' .sx-top{display:none!important}' +
+    '}#arc .sx-tb .sx-ring{top:36%!important}';
+  setInterval(function () {
+    [].forEach.call(document.querySelectorAll('.lx-host'), function (h) {
+      var r = h.shadowRoot;
+      if (!r || r.getElementById('ds-hdr-sh')) return;
+      var st = document.createElement('style'); st.id = 'ds-hdr-sh'; st.textContent = SHB; r.appendChild(st);
+    });
+    /* a browser tab has no app header: inside a view, search is a solid disc top right that opens the site search */
+    var inView = !!lxBack() && window.innerWidth < 900;
+    H.classList.toggle('ds-lxview', inView);
+    if (inView && !document.getElementById('ds-fpsr') && document.body) {
+      var b = document.createElement('button'); b.type = 'button'; b.id = 'ds-fpsr'; b.className = 'pk-fpbk'; b.setAttribute('aria-label', 'Search the site');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+      b.onclick = function () { var h = document.querySelector('#root header button[aria-label="Search the site"]'); if (h) h.click(); else location.hash = '#/search'; };
+      document.body.appendChild(b);
+      var c = document.createElement('style'); c.textContent = '#ds-fpsr{left:auto!important;right:calc(12px + env(safe-area-inset-right,0px));display:none!important}html.ds-lxview:not(.pk-apptop) #ds-fpsr{display:grid!important}';
+      document.head.appendChild(c);
+    }
+  }, 700);
   if (!isApp()) return;
   var SV = {
     s: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
@@ -57,12 +103,20 @@
     '#pk-apptop .tk.w{padding:0 16px 0 13px;font:700 15px/1 var(--ds-font,"Bricolage Grotesque",system-ui,sans-serif)}' +
     '#pk-apptop .tk.w svg{color:#F2CF62}' +
     '#pk-apptop button[hidden]{display:none!important}' +
+    /* Dec 21 header rules: every header disc is solid enough to read on any photo, and a soft shade sits behind the header on full pages */
+    '#pk-apptop button{background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important}' +
     'html.pk-apptop.pk-apptop-off #pk-apptop{display:none}' +
     /* Farm (Dec 20 05:15, Zale: "fix it if they can't"): the map's own Tickets goes; its Listen stays, just left of the shared pair */
     'html.pk-apptop .pkpl-fbb[aria-label="Tickets"]{display:none!important}' +
     'html.pk-apptop .pkpl-fbr{margin-right:104px!important}';
   /* Watch draws in a shadow root: its search field is the search, so it ends short of the shared tickets button */
-  var SH = '.sx-top .sx-sf{margin-right:52px!important}';
+  var SH = '.sx-top .sx-sf{margin-right:52px!important}' +
+    /* Zale Dec 21 09:09 (header rules, "build all four"): on a page inside Watch or the Lineup (a series, channel, artist or search
+       view) the picture runs up under the header. The view's own grey search band and its "Home" back bar go: the one solid Back disc
+       (top left) steps back inside the view, and search is the disc on the right. The full search bar stays only on Watch's front page. */
+    '@media (max-width:899px){#arc[data-view]:not([data-view=search]) .sx-top,#arc[data-view]:not([data-view=search]) .sx-bk{display:none!important}}' +
+    /* a play ring never sits on a card's words: on stage and series cards it rides above them */
+    '#arc .sx-tb .sx-ring{top:36%!important}';
   function shadowFix() {
     [].forEach.call(document.querySelectorAll('.lx-host'), function (h) {
       var r = h.shadowRoot;
