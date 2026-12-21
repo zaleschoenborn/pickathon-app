@@ -222,8 +222,10 @@
   } catch (x) {}
   (function () {
     var st = document.createElement('style'); st.id = 'ds-farm-desk';
-    st.textContent = '@media (orientation:landscape) and (max-height:600px){html.pkgl-on #pkgl:not(#pkz){left:12px!important;top:10px!important;bottom:10px!important;right:auto!important;width:min(400px,48vw)!important;height:auto!important;border-radius:24px;overflow:hidden;background:#1E1A1C;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 60px rgba(0,0,0,.5);transform:translateZ(0);contain:layout paint}}' +
+    st.textContent = '@media (orientation:landscape) and (max-height:600px){html.pkgl-on #pkgl:not(#pkz){left:12px!important;top:10px!important;bottom:10px!important;right:auto!important;width:min(400px,48vw)!important;height:auto!important;border-radius:24px;overflow:hidden;background:#1E1A1C;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 60px rgba(0,0,0,.5);transform:translateZ(0);contain:layout paint}html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero:not(#pkz){height:calc(100vh - 84px)!important;min-height:0!important}}' +
       '@media (min-width:900px){' +
+      /* the frame is shorter than the window: the photo is sized to the frame so the card sits where it does on a phone */
+      'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero:not(#pkz){height:calc(100vh - 250px)!important;min-height:0!important}' +
       /* Zale 03:18 + 03:40 (draft 6, D): the desktop panel is the phone screen in proportion, not an all-glass panel: the same photo,
          glass card and sheet as the phone, scrolling inside one phone-shaped frame that floats on the map, so it is one pattern everywhere */
       'html.pkgl-on #pkgl:not(#pkz){left:28px!important;top:88px!important;bottom:28px!important;right:auto!important;width:min(430px,34vw)!important;height:auto!important;border-radius:30px;overflow:hidden;pointer-events:auto;' +
@@ -461,7 +463,7 @@
   /* Farm guide (Zale 15:56-15:58, R020): the same fold on the Farm's guide view. The page's own glass card rides up with the photo and locks
      flush to the top as the pinned bar; the bottom bar steps aside (the bottom is only for the player). Guide and neighborhood both change in
      place: the guide pill, then every neighborhood spelled out by name; pinned, the days join the bar. Controls press the page's own buttons. */
-  var FCSS = '@media (max-width:899px){' +
+  var FCSS = '@media all{' +   /* Dec 21 night (Zale 03:40): the Farm card is one pattern; the desktop and tablet frame shows the phone card */
     /* Zale 22:23: the place card says less, so the photo can be taller: no play ring or "Up first" in the card (play lives in the
        videos and the bar), the line runs to two lines instead of cutting off, and the flat "Paddock 15 sets" and "Schedule" rows give
        way to a real header at the top of the list ("Paddock schedule") */
@@ -523,7 +525,7 @@
   var FM = null;
   function farm() {
     var g = document.querySelector('.pkgl'), C = g && g.querySelector('.pkgl-card'), sc = g && g.querySelector('.pkgl-sc'), hero = sc && sc.querySelector('.pkgl-hero');
-    if (!C || !hero || !matchMedia('(max-width:899px)').matches) { if (FM) { FM = null; document.documentElement.classList.remove('ds-fpin'); } return; }
+    if (!C || !hero) { if (FM) { FM = null; document.documentElement.classList.remove('ds-fpin'); } return; }
     if (!document.getElementById('ds-farm-css')) { var st = document.createElement('style'); st.id = 'ds-farm-css'; st.textContent = FCSS; document.head.appendChild(st); }
     C.classList.add('ds-farm');   /* the named neighborhoods and the selection line hold everywhere the card shows */
     var half = document.documentElement.classList.contains('pkgl-half');   /* the map half view keeps its own place: no fold there */
