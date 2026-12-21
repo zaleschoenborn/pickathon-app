@@ -68,6 +68,7 @@
       return Promise.resolve(window.pkStripe.collect())
         .then(function (c) {
           if (c.incomplete) return { ok: false, incomplete: true };
+          if (c.needAddress) return { ok: false, address: true };
           var body = {
             buyer: { email: request.buyer.email, first: c.first, last: c.last, address: c.address },
             paymentMethodId: c.paymentMethodId || null,
@@ -89,8 +90,10 @@
         })
         .then(function (r) {
           /* Dec 21 (design_home): every answer the FMS gives gets its own meaning, not "declined" for all */
-          if (r.incomplete || r.auth) return r;
+          if (r.incomplete || r.address) return r;
           if (r.ok) return { ok: true, orderNumber: r.orderNumber };
+          if (window.pkStripe.reset) window.pkStripe.reset(); // a wallet payment method that failed is not reused
+          if (r.auth) return r;
           if (r._status >= 500 || !r._status) throw new Error(r.error || 'server');
           if (r._status === 409 && r.expired) return { ok: false, expired: true };
           if (/sold out/i.test(r.error || '')) return { ok: false, soldOut: true, error: r.error };
@@ -103,12 +106,20 @@
   };
 
   /* ---------- 2. Stripe's fields ---------- */
+  /* Dec 21 (Zale: "the address needs to always be there ... a core part of every fill out", and from Apple and Google too):
+     - Card: Stripe's Address Element (billing, first and last name, street with Stripe's own address autocomplete, which is on
+       because it shares one Elements group with the Payment Element). Pay waits until the address is complete.
+     - Apple Pay / Google Pay: Stripe's Express Checkout Element with billingAddressRequired and emailRequired, so the wallet sheet
+       hands back the full billing address. A wallet that still leaves part of it out opens the address form instead of paying.
+     - Every paid order sends the FMS one full address { line1, line2, city, state, postal_code, country } plus first and last. */
   var stripe = null,
     elements = null,
     address = null,
     card = null,
+    express = null,
+    elementsX = null, // the wallet buttons' own group, so a wallet payment never waits on the empty card and address boxes
     amount = 0,
-    wallet = false,
+    W = null, // the wallet's payment method and billing details, waiting for Pay
     gotKey,
     keyP = new Promise(function (res) {
       gotKey = res;
@@ -119,10 +130,12 @@
   }
   function total(cents) {
     amount = cents;
-    if (elements && cents > 0)
-      try {
-        elements.update({ amount: cents });
-      } catch (e) {}
+    [elements, elementsX].forEach(function (g) {
+      if (g && cents > 0)
+        try {
+          g.update({ amount: cents });
+        } catch (e) {}
+    });
   }
   var jsP = null;
   function stripeJs() {
@@ -156,15 +169,44 @@
     el.className = 'co-stripe-live';
     el.style.cssText = 'display:block;width:100%;margin-top:10px';
   }
+  /* one address shape for the FMS, from either source */
+  function addr(ad) {
+    ad = ad || {};
+    return {
+      line1: ad.line1 || '',
+      line2: ad.line2 || '',
+      city: ad.city || '',
+      state: ad.state || '',
+      postal_code: ad.postal_code || '',
+      country: ad.country || 'US',
+    };
+  }
+  /* a full billing address: street, city, postal code and country, and a state where the country has them (US, CA) */
+  function full(a) {
+    return !!(a && a.line1 && a.city && a.postal_code && a.country && (!/^(US|CA)$/.test(a.country) || a.state));
+  }
+  function names(v) {
+    v = v || {};
+    if (v.firstName || v.lastName) return { first: v.firstName || '', last: v.lastName || v.firstName || '' };
+    var nm = String(v.name || '').trim().split(/\s+/);
+    return { first: nm[0] || '', last: nm.slice(1).join(' ') || nm[0] || '' };
+  }
+  function addrShown(on, root) {
+    var a = (root || document).querySelector('#pk-stripe-address'),
+      sec = a && (a.closest('section') || a);
+    if (sec) sec.hidden = !on;
+  }
   window.pkStripe = {
     mount: function (root) {
       var a = root.querySelector('#pk-stripe-address'),
-        p = root.querySelector('#pk-stripe-payment');
-      ['#pk-stripe-express', '#co-or'].forEach(function (s) {
-        var e = root.querySelector(s);
-        if (e) e.hidden = true;
-      });
-      var h = root.querySelector('#co-h-p');
+        p = root.querySelector('#pk-stripe-payment'),
+        x = root.querySelector('#pk-stripe-express'),
+        or = root.querySelector('#co-or'),
+        h = root.querySelector('#co-h-p');
+      W = null;
+      // the wallet row and "or pay by card" show only once Stripe says this device has a wallet
+      if (x) x.hidden = true;
+      if (or) or.hidden = true;
       if (h && !/Nothing/.test(h.textContent)) h.hidden = true;
       var n = root.querySelector('.co-prev');
       if (n)
@@ -173,6 +215,7 @@
       if (!a || !p) return;
       plain(a);
       plain(p);
+      if (x) plain(x);
       a.textContent = p.textContent = 'Loading Stripe…';
       Promise.all([keyP, stripeJs()]).then(
         function (v) {
@@ -183,79 +226,121 @@
             amount: Math.max(amount, 50),
             currency: 'usd',
             paymentMethodCreation: 'manual',
-            paymentMethodTypes: ['card'],
+            paymentMethodTypes: ['card'], // card only: the dashboard's Cash App, Klarna and Affirm stay off this form (seen Dec 21)
             appearance: LOOK,
           });
-          wallet = false;
-          address = elements.create('address', { mode: 'billing', allowedCountries: ['US', 'CA'] });
-          /* Dec 12 (Zale): Apple Pay and Google Pay on (they show where the device has them and the domain is registered with Stripe); Link off, so the form is card and wallets only, no Bank or Klarna tabs */
-          card = elements.create('payment', { layout: 'tabs', wallets: { applePay: 'auto', googlePay: 'auto', link: 'never' } });
+          address = elements.create('address', {
+            mode: 'billing',
+            allowedCountries: ['US', 'CA'],
+            autocomplete: { mode: 'automatic' }, // Stripe's own Google address search; on because the card field shares this group
+            display: { name: 'split' }, // first and last name in their own boxes
+            fields: { phone: 'never' },
+          });
+          // the card field is card only: Apple Pay and Google Pay live on the wallet buttons, which can require the full address
+          card = elements.create('payment', {
+            layout: 'tabs',
+            wallets: { applePay: 'never', googlePay: 'never', link: 'never' },
+            fields: { billingDetails: { name: 'never', email: 'never', phone: 'never', address: 'never' } }, // the Address Element has them
+          });
           a.textContent = p.textContent = '';
           address.mount(a);
           card.mount(p);
-          /* Dec 12 (Zale): Apple Pay and Google Pay already hold the billing address, so picking one hides and drops our address form */
-          var aSec = a.closest('section') || a;
-          card.on('change', function (e) {
-            var w = !!(e && e.value && /^(apple_pay|google_pay)$/.test(e.value.type));
-            if (w === wallet) return;
-            wallet = w;
-            aSec.hidden = w;
-            if (w) address.unmount();
-            else address.mount(a);
-          });
+          if (x) {
+            elementsX = stripe.elements({
+              mode: 'payment',
+              amount: Math.max(amount, 50),
+              currency: 'usd',
+              paymentMethodCreation: 'manual',
+              paymentMethodTypes: ['card'],
+              appearance: LOOK,
+            });
+            express = elementsX.create('expressCheckout', {
+              billingAddressRequired: true,
+              emailRequired: true,
+              paymentMethods: { applePay: 'always', googlePay: 'always', link: 'never', paypal: 'never', amazonPay: 'never', klarna: 'never' },
+              buttonType: { applePay: 'buy', googlePay: 'buy' },
+              buttonHeight: 48,
+              layout: { maxColumns: 2, maxRows: 1, overflow: 'never' },
+            });
+            express.on('ready', function (e) {
+              var any = !!(e && e.availablePaymentMethods && (e.availablePaymentMethods.applePay || e.availablePaymentMethods.googlePay));
+              x.hidden = !any;
+              if (or) or.hidden = !any;
+              if (h && !/Nothing/.test(h.textContent)) h.hidden = !any;
+            });
+            express.on('click', function (e) {
+              e.resolve({ billingAddressRequired: true, emailRequired: true });
+            });
+            express.on('confirm', function (e) {
+              var bd = e.billingDetails || {},
+                fail = function () {
+                  try {
+                    e.paymentFailed({ reason: 'fail' });
+                  } catch (z) {}
+                };
+              elementsX.submit().then(function (sub) {
+                if (sub.error) return fail();
+                return stripe.createPaymentMethod({ elements: elementsX, params: { billing_details: bd } }).then(function (pm) {
+                  if (pm.error) return fail();
+                  W = { id: pm.paymentMethod.id, bd: bd, type: e.expressPaymentType || '' };
+                  // the wallet's email fills ours when it is empty, then Checkout pays as if Pay was tapped
+                  var em = root.querySelector('#co-email');
+                  if (em && !em.value && bd.email) {
+                    em.value = bd.email;
+                    em.dispatchEvent(new Event('input', { bubbles: true }));
+                  }
+                  var f = (em && em.form) || root.querySelector('form');
+                  if (f && f.requestSubmit) f.requestSubmit();
+                });
+              }, fail);
+            });
+            express.mount(x);
+          }
         },
         function () {
           a.textContent = p.textContent = 'Stripe didn’t load. Check your connection and reload.';
         }
       );
     },
-    /* -> { paymentMethodId, first, last, address } or { incomplete: true } (Stripe shows what to fix in its own fields) */
+    /* -> { paymentMethodId, first, last, address } or { incomplete: true } (Stripe shows what to fix in its own fields)
+          or { needAddress: true } (a wallet left part of the address out: Checkout shows the address form, the wallet stays the payment) */
     collect: function () {
       if (!amount) return { paymentMethodId: null, first: '', last: '', address: null }; // a $0 order: nothing to pay
       if (!elements) return { incomplete: true };
+      if (W) {
+        var wa = addr(W.bd.address),
+          wn = names({ name: W.bd.name });
+        if (full(wa) && wn.first) return { paymentMethodId: W.id, first: wn.first, last: wn.last, address: wa, wallet: W.type };
+        // the wallet's address is short: the buyer finishes it in the address form, then taps Pay
+        addrShown(true);
+        return address.getValue().then(function (v) {
+          var fa = addr((v.value || {}).address),
+            fn = names(v.value);
+          if (v.complete && full(fa)) return { paymentMethodId: W.id, first: fn.first || wn.first, last: fn.last || wn.last, address: fa, wallet: W.type };
+          return { needAddress: true };
+        });
+      }
       return elements.submit().then(function (s) {
         if (s.error) return { incomplete: true };
-        if (wallet)
-          return stripe.createPaymentMethod({ elements: elements }).then(function (pm) {
-            if (pm.error) return { incomplete: true };
-            var bd = pm.paymentMethod.billing_details || {},
-              ad = bd.address || {},
-              nm = String(bd.name || '').trim().split(/\s+/);
-            return {
-              paymentMethodId: pm.paymentMethod.id,
-              first: nm[0] || '',
-              last: nm.slice(1).join(' ') || nm[0] || '',
-              address: {
-                line1: ad.line1 || '',
-                line2: ad.line2 || '',
-                city: ad.city || '',
-                state: ad.state || '',
-                postal_code: ad.postal_code || '',
-                country: ad.country || 'US',
-              },
-            };
-          });
         return address.getValue().then(function (v) {
-          var nm = String((v.value || {}).name || '').trim().split(/\s+/),
-            ad = (v.value || {}).address || {};
-          return stripe.createPaymentMethod({ elements: elements }).then(function (pm) {
-            if (pm.error) return { incomplete: true };
-            return {
-              paymentMethodId: pm.paymentMethod.id,
-              first: nm[0] || '',
-              last: nm.slice(1).join(' ') || nm[0] || '',
-              address: {
-                line1: ad.line1 || '',
-                line2: ad.line2 || '',
-                city: ad.city || '',
-                state: ad.state || '',
-                postal_code: ad.postal_code || '',
-                country: ad.country || 'US',
-              },
-            };
-          });
+          var ad = addr((v.value || {}).address),
+            nm = names(v.value);
+          if (!v.complete || !full(ad) || !nm.first) return { incomplete: true }; // Stripe marks the empty boxes
+          return stripe
+            .createPaymentMethod({
+              elements: elements,
+              params: { billing_details: { name: (nm.first + ' ' + nm.last).trim(), address: ad } },
+            })
+            .then(function (pm) {
+              if (pm.error) return { incomplete: true };
+              return { paymentMethodId: pm.paymentMethod.id, first: nm.first, last: nm.last, address: ad };
+            });
         });
       });
+    },
+    /* after a decline the wallet's payment method is spent: the next try starts fresh */
+    reset: function () {
+      W = null;
     },
     next: function (clientSecret) {
       return stripe.handleNextAction({ clientSecret: clientSecret }).then(
@@ -268,4 +353,5 @@
       );
     },
   };
+  window.pkStripe._t = { addr: addr, full: full, names: names }; // for the checkout tests
 })();

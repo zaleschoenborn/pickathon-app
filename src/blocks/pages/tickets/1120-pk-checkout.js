@@ -385,7 +385,7 @@ if (!window.pkOrders)
     if (!O.free)
       h +=
         '<section aria-labelledby="co-h-a" style="margin-top:22px"><h2 class="tk-d tk-d-label co-h2" id="co-h-a">Billing address <i>As your bank has it</i></h2>' +
-        '<div class="co-alert" id="co-walletaddr" hidden role="alert" tabindex="-1" style="margin-bottom:12px"><b>Your wallet didn\u2019t share a full billing address.</b>Nothing was charged. Finish it here, then pay by card or try your wallet again.</div>' +
+        '<div class="co-alert" id="co-walletaddr" hidden role="alert" tabindex="-1" style="margin-bottom:12px"><b>Your wallet didn\u2019t share a full billing address.</b>Nothing was charged. Finish it below, then tap Pay: your wallet stays your payment.</div>' +
         (window.pkTestMode
           ? '<div class="co-tf"><input aria-label="Full name" value="Pat Picker"><input aria-label="Street address" value="16581 SE Hagen Rd"><span class="co-tf3"><input aria-label="City" value="Happy Valley"><input aria-label="State" value="OR"><input aria-label="ZIP" value="97086"></span></div>'
           : '') +
