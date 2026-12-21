@@ -7092,6 +7092,11 @@
       '.pk-gbc .bgs .gth em:empty{display:none}',
       '.pk-gbc > .gplay:not(#pkz#pkz){position:absolute;left:0;top:0;width:100%;height:var(--gb-vh,220px);margin:0;z-index:3;border-radius:0;background:transparent!important;box-shadow:none!important}',
       '.pk-gbc .top .dots{display:none}',
+      /* Zale 22:11: the down arrow and share always show over the video's top corners, playing or not, and a handle sits in the strip
+         above the video so it is clear the player pulls down */
+      '.pk-gbc .top:not(#pkz){position:fixed;top:0;left:0;right:0;z-index:30}',
+      '.pk-gbc .top .hdl:not(#pkz){display:block;top:max(6px,calc(env(safe-area-inset-top,0px) - 13px));width:40px;height:5px;background:rgba(255,255,255,.6)}',
+      '.pk-gbc .top .gc:not(#pkz){top:calc(env(safe-area-inset-top,0px) + 12px);background:rgba(20,17,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
       'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',   /* Zale 22:06: one play button in the mini (the ring beside the name), none on its picture */
       '.pk-gbc .gpin:not(#pkz){top:calc(var(--gb-vh,220px) + 6px)}',   /* R026: scrolled past the card, the band's row locks right under the video, never over it */
       '.pk-gbc:not(.is-play) .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
@@ -7245,8 +7250,13 @@
     g.insertBefore(dk, g.querySelector('.gsl'));
     var gp = document.createElement('button'); gp.type = 'button'; gp.className = 'gplay'; gp.setAttribute('aria-label', 'Play'); gp.innerHTML = GBI.pl;
     gp.onclick = function (e) { e.stopPropagation(); gbPP(); };
-    g.insertBefore(gp, g.querySelector('.sc'));   /* R026: the tap area is the video's thumbnail, which no longer scrolls */
+    g.insertBefore(gp, g.querySelector('.sc'));
+    var tp0 = g.querySelector('.stg > .top'); if (tp0) g.appendChild(tp0);   /* Zale 22:11: the down arrow, share and handle live on the player itself, above the video, never inside the scrolling story */   /* R026: the tap area is the video's thumbnail, which no longer scrolls */
     gbSwipe(gp); gbSwipe(g.querySelector('.sc'));
+    /* pull down on the video's picture (not playing) = down to the bar, like the story and the video itself */
+    (function () { var y0 = 0, x0 = 0, d = 0, on = false; gp.addEventListener('touchstart', function (e) { on = e.touches.length === 1; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; }, { passive: true });
+      gp.addEventListener('touchmove', function (e) { if (!on) return; var dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0; if (d === 0 && (Math.abs(dx) > Math.abs(dy) || dy < 8)) { if (Math.abs(dx) > 10 || dy < -8) on = false; return; } d = Math.max(0, dy); g.style.transition = 'none'; g.style.transform = 'translateY(' + Math.round(d * 0.85) + 'px)'; if (e.cancelable) e.preventDefault(); }, { passive: false });
+      gp.addEventListener('touchend', function () { if (!on || !d) { on = false; return; } on = false; gp._pkSwT = Date.now(); g.style.transition = 'transform .28s cubic-bezier(.2,.7,.3,1)'; if (d > 110) { g.style.transform = ''; gbDown(); } else g.style.transform = ''; }, { passive: true }); })();
     var pin = document.createElement('div'); pin.className = 'gpin';
     pin.innerHTML = '<img alt="" aria-hidden="true"><div class="t"><small></small><b></b></div><button type="button" aria-label="Play">' + GBI.pl + '</button>';
     pin.querySelector('button').onclick = function (e) { e.stopPropagation(); gbPP(); };
