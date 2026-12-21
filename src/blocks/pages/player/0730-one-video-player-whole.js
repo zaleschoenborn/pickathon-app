@@ -735,6 +735,8 @@
       var w0 = fr.contentWindow,
         cur = fr;
       try {
+        /* the last band stops first, so it can never keep playing under the new one */
+        if (S.y && cur._has && cur._has !== String(S.id)) w0.postMessage(JSON.stringify({ event: 'command', func: 'stopVideo', args: [] }), '*');
         if (S.y) {
           w0.postMessage(
             JSON.stringify({
@@ -780,10 +782,13 @@
         }
       }, IOS ? 12000 : 6500);
       /* the reused frame still reports the old video after the switch: build a fresh one with the new video (iPhone: ask again first) */
-      [2600, 4200, 7000].forEach(function (ms, n) {
+      /* Zale Dec 20 20:17 (iPhone): Next showed the next band but the old frame kept the last band (Shakey Graves) and its photo never
+         cleared. The right video beats a kept sound permission: on iPhone, a frame that still reports the old video after 1.2 s is
+         rebuilt with the new one (one resend first at 0.6 s) */
+      (IOS ? [600, 1200, 4200] : [2600, 4200, 7000]).forEach(function (ms, n) {
         setTimeout(function () {
           if (fr !== cur || cur._want !== want || !cur._has || cur._has === want) return;
-          if (IOS && n < 2) return resend();
+          if (IOS && n < 1) return resend();
           if (!IOS && n > 1) return;
           cur._k = '';
           cur._has = '';
@@ -7053,7 +7058,7 @@
       '.pk-gbc .ctl{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:0 2px}',
       '.pk-gbc .ctl button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ds-text);cursor:pointer}',
       '.pk-gbc .ctl .sf[aria-pressed=true]{color:var(--ds-gold)}',
-      '.pk-gbc .ctl .pp{width:64px;height:64px;background:var(--ds-text);color:var(--ds-text-on-gold)}',
+      '.pk-gbc .ctl .pp{width:64px;height:64px;border:2px solid rgba(255,255,255,.92)!important;background:rgba(18,22,15,.35)!important;color:#fff!important}',   /* the one transparent play ring (Zale 20:11) */
       /* R014 dock */
       '.pk-gbc .gdk{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:14;padding:8px 14px 10px;border-radius:24px;pointer-events:auto;animation:pkRise var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
       '.pk-gbc .gdk:not(#pkz){background:rgba(30,26,28,.95)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22)}',
@@ -7073,6 +7078,24 @@
       /* play sits on the photo before anything plays */
       '.pk-gbc .gplay{position:absolute;left:50%;top:40%;z-index:12;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:var(--ds-text,#F2EDE3);color:#1E1A1C;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;transition:opacity var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
       '.pk-gbc .gplay::after{content:"";position:absolute;inset:-10px}',
+      /* Zale 20:11: play lives in the bar below; the photo shows no button but stays tappable to play (on iPhone the tap that starts sound) */
+      /* R026 (Zale Dec 20 20:33, "come in short"): every band opens on the video frame. The photo is the video's thumbnail in the
+         same rectangle, with the band, its style and its set on it; play starts the picture in place, nothing grows or shrinks */
+      '.pk-gbc:not(.is-play) .bgs:not(#pkz){top:env(safe-area-inset-top,0px);bottom:auto;height:calc(var(--gb-vh,220px) - env(safe-area-inset-top,0px))}',
+      '.pk-gbc:not(.is-play) .bgb:not(#pkz){top:var(--gb-vh,220px)}',
+      '.pk-gbc:not(.is-play) .sc:not(#pkz){top:var(--gb-vh,220px)}',
+      '.pk-gbc:not(.is-play){background:#141112}',
+      '.pk-gbc .bgs .gth{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;margin:0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}',
+      '.pk-gbc .bgs .gth b:not(#pkz#pkz){display:block;font-family:var(--ds-font-display)!important;font-size:24px;line-height:1.05;font-weight:400;text-transform:uppercase;letter-spacing:.02em}',
+      '.pk-gbc .bgs .gth span{display:block;margin-top:5px;font:600 14px/1.25 var(--ds-font)}',
+      '.pk-gbc .bgs .gth em{display:block;margin-top:4px;font:800 12px/1.2 var(--ds-font);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--ds-gold)}',
+      '.pk-gbc .bgs .gth em:empty{display:none}',
+      '.pk-gbc > .gplay:not(#pkz#pkz){position:absolute;left:0;top:0;width:100%;height:var(--gb-vh,220px);margin:0;z-index:3;border-radius:0;background:transparent!important;box-shadow:none!important}',
+      '.pk-gbc .top .dots{display:none}',
+      '.pk-gbc .gpin:not(#pkz){top:calc(var(--gb-vh,220px) + 6px)}',   /* R026: scrolled past the card, the band's row locks right under the video, never over it */
+      '.pk-gbc:not(.is-play) .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
+      '.pk-gbc .ctl button.pp:not(#pkz#pkz#pkz),.pk-gbc .gsl button.pp:not(#pkz#pkz#pkz),.pk-gbm button.pp:not(#pkz#pkz#pkz){border:2px solid rgba(255,255,255,.92)!important;background:rgba(18,22,15,.35)!important;color:#fff!important;box-shadow:none!important}',
+      '.pk-gbc .gplay:not(#pkz){left:0;top:110px;width:100%;height:42%;margin:0;border-radius:0;background:transparent!important;box-shadow:none!important;color:transparent}.pk-gbc .gplay svg{display:none}',
       '.pk-gbc.is-play .gplay{opacity:0;pointer-events:none}',
       /* the band card pins at the top as a slim glass strip once you scroll past it (before playing), so you always know the band */
       '.pk-gbc .gpin{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:13;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:20px;background:var(--ds-glass-bg);-webkit-backdrop-filter:var(--ds-glass-filter);backdrop-filter:var(--ds-glass-filter);box-shadow:var(--ds-glass-edge),0 10px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity var(--ds-dur,.26s) var(--ds-ease,ease-out),transform var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
@@ -7082,7 +7105,7 @@
       '.pk-gbc .gpin .t{flex:1;min-width:0}',
       '.pk-gbc .gpin small{display:block;font:800 12px/1 var(--ds-font);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2);white-space:nowrap;overflow:hidden;margin-bottom:4px}',
       '.pk-gbc .gpin b:not(#pkz#pkz){display:block;font-family:var(--ds-font-display)!important;font-size:20px;line-height:1.05;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--ds-text)}',
-      '.pk-gbc .gpin button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ds-text,#F2EDE3);color:#1E1A1C;display:grid;place-items:center;cursor:pointer}',
+      '.pk-gbc .gpin button{flex:none;width:44px;height:44px;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(18,22,15,.35);color:#fff;display:grid;place-items:center;cursor:pointer}',
       '.pk-gbc .gdk .pr{margin:4px 2px 0}',
       /* Dec 20 13:56 (Zale): the dock and the mini are one object, so the dock always carries the mini's line (kicker over the band)
          above its controls; minimizing just drops the control row */
@@ -7095,7 +7118,7 @@
       '.pk-gbc .gdk .dn b:not(#pkz){font-family:var(--ds-font-display)!important;font-size:16px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}',
       '.pk-gbc .gsl{display:none!important}',
       '.pk-gbc .sc .nts{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}',
-      '.pk-gbc:not(.is-play) .stg:not(#pkz){height:calc(100svh - 104px - env(safe-area-inset-bottom,0px))}',
+      '.pk-gbc:not(.is-play) .stg:not(#pkz){height:var(--gb-h,240px)}'   /* R026: the card state is short too; the story starts right under the card */,
       '.pk-vo.pk-vo-dock .pk-gbc .gdk{display:none}',
       /* Dec 20 13:01 (Zale phone test): controls answer the first tap (no double-tap zoom wait, a larger hit area), the song shows,
          the band under the video is dark (no colored band between video and controls), and taps over the playing video reach the
@@ -7131,7 +7154,7 @@
       '.pk-gbc .kk{position:relative}.pk-gbc .kk::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}',
       '.pk-gbc .gsl .ds-gt:not(#pkz){font-size:20px;font-family:var(--ds-font-display)!important}',
       '.pk-gbc .gsl button.c{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ds-text);cursor:pointer}',
-      '.pk-gbc .gsl button.pp{background:var(--ds-text);color:var(--ds-text-on-gold)}',
+      '.pk-gbc .gsl button.pp{border:2px solid rgba(255,255,255,.92);background:rgba(18,22,15,.35);color:#fff}',
       '.pk-gbc .gsl .pr{display:block;margin:6px 2px 0}',
       /* the band\'s liner notes, below the card */
       '.pk-gbc .nts{position:relative;min-height:70vh;padding:4px 0 calc(40px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:linear-gradient(rgba(36,31,33,.5),rgba(36,31,33,.5) 56px,#231E20 150px);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 .5px 0 rgba(255,255,255,.22)}',
@@ -7152,7 +7175,7 @@
       '.pk-vo .pk-gbc .kk img[src*="series_svg/"]:not(#pkz#pkz){background:#F2EDE3!important;border-radius:12px!important;padding:7px!important;box-sizing:border-box}',
       '.pk-gbm .stb{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}',
       '.pk-gbm .stb svg{fill:none;stroke:var(--ds-text)}.pk-gbm .stb[aria-pressed=true] svg{fill:var(--ds-gold);stroke:var(--ds-gold)}',
-      '.pk-gbm .pp{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--ds-text);color:var(--ds-text-on-gold);cursor:pointer}',
+      '.pk-gbm .pp{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:2px solid rgba(255,255,255,.92);background:rgba(18,22,15,.35);color:#fff;border-radius:50%;cursor:pointer}',
       '@media (prefers-reduced-motion:reduce){.pk-gbc .ds-gcard,.pk-gbc .stg,.pk-gbc .bgs,.pk-gbc .bgs img{transition:none}}'
     ].join('');
     document.head.appendChild(s);
@@ -7221,7 +7244,11 @@
     g.insertBefore(dk, g.querySelector('.gsl'));
     var gp = document.createElement('button'); gp.type = 'button'; gp.className = 'gplay'; gp.setAttribute('aria-label', 'Play'); gp.innerHTML = GBI.pl;
     gp.onclick = function (e) { e.stopPropagation(); gbPP(); };
-    (g.querySelector('.stg') || g).appendChild(gp);   /* scrolls with the photo */
+    g.insertBefore(gp, g.querySelector('.sc'));   /* R026: the tap area is the video's thumbnail, which no longer scrolls */
+    /* swipe sideways on the thumbnail: the next or previous band, playing (Zale 20:37) */
+    (function () { var x0 = 0, y0 = 0, sw = false; gp.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; sw = false; }, { passive: true });
+      gp.addEventListener('touchend', function (e) { var c = e.changedTouches[0], dx = c.clientX - x0, dy = c.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { sw = true; gbGo(dx < 0 ? 1 : -1); } }, { passive: true });
+      gp.addEventListener('click', function (e) { if (sw) { sw = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true); })();
     var pin = document.createElement('div'); pin.className = 'gpin';
     pin.innerHTML = '<img alt="" aria-hidden="true"><div class="t"><small></small><b></b></div><button type="button" aria-label="Play">' + GBI.pl + '</button>';
     pin.querySelector('button').onclick = function (e) { e.stopPropagation(); gbPP(); };
@@ -7393,6 +7420,10 @@
       if (P.length > 1) P.forEach(function (u, j) { dt.appendChild(phEl('i', j ? '' : 'on')); });
       GB.pi = 0;
     }
+    /* R026: the thumbnail carries the band, its style and its 2027 set (day, time, stage) */
+    var th = bs.querySelector('.gth') || bs.appendChild(phEl('p', 'gth'));
+    th.innerHTML = ''; th.appendChild(phEl('b', '', a)); if (t.g) th.appendChild(phEl('span', '', t.g)); th.appendChild(phEl('em', '', t.kick || ''));
+    if (GB.st !== 'play') { g.style.setProperty('--gb-vh', gbVH() + 'px'); var cu = g.querySelector('.ds-gcard'); cu.classList.add('up'); requestAnimationFrame(function () { g.style.setProperty('--gb-h', (cu.offsetHeight + 24) + 'px'); }); }
     /* the band's liner notes */
     var lh = g.querySelector('.gbn');
     g.querySelector('.nts .k').textContent = a ? 'The story of ' + a : 'Liner notes';
@@ -7433,8 +7464,10 @@
       c.classList.add('up');
       g.style.setProperty('--gb-h', (c.offsetHeight + 24) + 'px');
     } else {
-      c.classList.remove('up');
-      g.style.removeProperty('--gb-h');
+      /* R026: the card state keeps the same short shape: the frame on top, the card right under it */
+      g.style.setProperty('--gb-vh', gbVH() + 'px');
+      c.classList.add('up');
+      g.style.setProperty('--gb-h', (c.offsetHeight + 24) + 'px');
     }
     gbIcons(pl);
     if (anim) {
@@ -7535,8 +7568,8 @@
     else i = (i + d + Q.length) % Q.length;
     gbPaint();
     GB.wt = 0;
-    if (was) { GB.loaded = -1; gbPlayGo(); }
-    else if (GB.st === 'play') gbState('card', false);
+    /* Zale Dec 20 20:17 (replaces R014's "just move the card"): Next and back are play controls: the next band plays at once */
+    GB.loaded = -1; gbPlayGo();
   }
   /* Dec 20 14:10 (Zale picked "Pull the dock up"): Up next. The dock's handle (or its list button) pulls up one sheet with the band
      on now and the ones after it, photo, name and style line each; tap one to jump there (it keeps playing if something plays);
@@ -7972,7 +8005,8 @@
        the console takes over once that card has faded (gl-gone), or while something plays docked */
     var gc = null; try { var hh = document.querySelector('.lx-host'); gc = hh && hh.shadowRoot && hh.shadowRoot.querySelector('.gl-card'); } catch (x) {}
     var opv = !!(gc && gc.isConnected && !gc.classList.contains('gl-gone') && gc.getClientRects().length);
-    var on = !!k && phMQ() && !dskMQ() && !pOpen && SB.off !== true && !opv;   /* Dec 20 14:24 (Zale): Lineup/Schedule lives at the top; the bottom is only the player */
+    var fop = !!(gc && gc.closest && gc.closest('.ds-fold-op'));   /* Zale 20:11: with the entry fold, Lineup/Schedule live only in the pinned top bar; no bottom console */
+    var on = !!k && phMQ() && !dskMQ() && !pOpen && SB.off !== true && !opv && !fop;   /* Dec 20 14:24 (Zale): Lineup/Schedule lives at the top; the bottom is only the player */
     if (on) { sbMake(); SB.key = k; sbPaintBar(); }
     if (SB.el) { SB.el.hidden = !on; SB.el.classList.toggle('np', on && dock); }
     /* the mini player sits in the top of the console, so the two read as one panel */
