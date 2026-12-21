@@ -2774,7 +2774,9 @@
     o.classList.toggle('pk-vo-xonly', !!(ctx && ctx.xonly));
     /* Dec 19 (Zale): on the 2027 Lineup the band's page opens straight away under the video (no pull-up step) */
     if (ctx && (ctx.key === 'lu27' || /^lu\d{4}$/.test(ctx.key || '')) && phOn() && !dcOn() && !gbOn()) setTimeout(function () { try { if (PH.ln && !PH.ln.classList.contains('open') && PH.k) { phLiner(true); phBar(); } } catch (x) {} }, 600);
-    if (ctx && ctx.cover && ctx.cover.length && !phMob() && (!(i0 > 0) || ctx.xonly)) phCover(ctx);
+    /* Zale 01:21 (Woods 2022 opened on the summer's poster): only a place's photo set is a cover; a series' one poster never stands in
+       for the episode, which opens on its own picture */
+    if (ctx && Array.isArray(ctx.cover) && ctx.cover.length && !phMob() && (!(i0 > 0) || ctx.xonly)) phCover(ctx);
     /* Dec 20 audit: on a phone a Watch series already had its glass card (Lineup & Watch's series page), so its play goes straight to the
        glass band card, playing, never the old cued player (the series' play disc is the visitor's tap) */
     /* Dec 20 11:53 (Zale: "you clicked on the series to watch it and that's the first tap"): a Watch series episode works like the
