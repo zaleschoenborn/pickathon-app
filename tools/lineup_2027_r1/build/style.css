@@ -2788,3 +2788,6 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .gl-card .gl-lr{display:flex;align-items:stretch;gap:6px;margin-top:12px;border-top:1px solid rgba(255,255,255,.12)}
 .gl-card .gl-lr .gl-ln:not(#pkz){flex:1;margin:0;border-top:0}
 .gl-card .gl-sh2{flex:none;width:44px;height:44px;align-self:flex-end;display:grid;place-items:center;padding:0;border:0;background:none;color:#F2EDE3;cursor:pointer}
+/* Dec 20 23:38 (Zale, R033 via ds-909): nothing plays until you are inside the card and press its play button, so no play rings on any
+   grid tile (2027 Lineup, past summers). The one ring outside a card is the hero poster's. */
+.ss-lu .ss-c[data-u]::after,.ss-lu .ss-c::after{content:none!important;display:none!important}
