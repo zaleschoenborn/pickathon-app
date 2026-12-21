@@ -262,8 +262,10 @@ function chanPick(id, n, keepHero) {
 }
 /* Dec 14 (design_home-140): Home's Before they were big plays into Discoveries. The Discoveries order (biggest first, series and styles
    mixed, the opening's act kept) is published for other pages: window.__pkDiscList here, and lx/discoveries_list.json written at build */
-function discList(n) { var ix = chanPick('disc', n || 40, true); return toL(ix).map(function (q, k) { q.ep = 0; q.vid = E[ix[k]][11] || ''; return q; }); }
-try { window.__pkDiscList = function () { return discList(40); }; } catch (x) {}
+/* Zale Dec 21 (10:27): Discoveries lists the whole channel, not the first 40 */
+function discAll() { var c = chanOf('disc'); return (c && c.top && c.top.length) || 40; }
+function discList(n) { var ix = chanPick('disc', n || discAll(), true); return toL(ix).map(function (q, k) { q.ep = 0; q.vid = E[ix[k]][11] || ''; return q; }); }
+try { window.__pkDiscList = function () { return discList(discAll()); }; } catch (x) {}
 function chanRow(id) { var c = chanOf(id), ix = chanPick(id, 14); if (!ix.length) return '';
   return '<section class="sx-sec">' + rowHead(c.t, c.sub ? c.sub.split(/[:.]/)[0] : '', '<button type="button" class="sx-btn sx-all" data-ch="' + id + '">See all</button>') + rail(ix.map(epTile)) + '</section>'; }
 function firstLine(t) { var m = String(t || '').match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : String(t || ''); }
