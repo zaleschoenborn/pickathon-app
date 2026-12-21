@@ -2385,8 +2385,91 @@
       }
     }
   }
+
+  function dbSeg() { return (String(location.hash).replace(/^#\/?/, '').split(/[\/?&]/)[0] || 'home').toLowerCase(); }
+  /* only a visitor's own close (the card's X, a click behind it, Escape) turns into the bar; closes the code makes itself do not */
+  try {
+    document.addEventListener('click', function (e) { if (!o || !dskMQ()) return; if ((e.target.closest && e.target.closest('.pk-dc-x:not(.pk-dc-bk),.pk-vo-x')) || e.target === o) { PH._dbarUser = 1; setTimeout(function () { PH._dbarUser = 0; }, 0); } }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o && dskMQ()) { PH._dbarUser = 1; setTimeout(function () { PH._dbarUser = 0; }, 0); } }, true);
+  } catch (x) {}
+  function dbCss() {
+    if (document.getElementById('ds-dbar-css')) return;
+    var B = '.pk-vo.pk-vo-dc.ds-dbar:not(#pkz#pkz#pkz#pkz#pkz#pkz)', st = document.createElement('style'); st.id = 'ds-dbar-css';
+    st.textContent = B + '{inset:auto 0 18px 0!important;height:76px!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important;overflow:visible!important;padding:0!important}' +
+      B + ' .pk-vo-col{position:fixed!important;left:calc(50% - 410px)!important;bottom:18px!important;top:auto!important;width:820px!important;max-width:calc(100vw - 32px)!important;height:76px!important;margin:0!important;padding:0!important;overflow:hidden!important;border-radius:20px!important;pointer-events:auto!important;background:rgba(36,31,33,.72)!important;-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(242,237,227,.14)!important;transform:none!important}' +
+      B + ' .pk-vo-col>*:not(.pk-vo-fr):not(.ds-dbc):not(.ds-dbth){display:none!important}' +
+      B + ' .pk-vo-fr{position:absolute!important;left:10px!important;top:10px!important;width:100px!important;height:56px!important;min-height:0!important;margin:0!important;border-radius:10px!important;overflow:hidden!important;box-shadow:none!important;aspect-ratio:auto!important}' +
+      B + ' .pk-vo-fr>*:not(iframe):not(video){display:none!important}' + B + ' .pk-vo-fr iframe,' + B + ' .pk-vo-fr video{pointer-events:none!important;width:100%!important;height:100%!important}' +
+      '.ds-dbth{display:none}' + B + ' .ds-dbth{display:block!important;position:absolute;left:10px;top:10px;width:100px;height:56px;border-radius:10px;background:#1E1A1C center 30%/cover no-repeat;pointer-events:none;z-index:40}' + B + ' .ds-dbth:not([style*=url]){display:none!important}' +
+      '.ds-dbc{display:none}' + B + ' .ds-dbc{display:flex!important;position:absolute;left:122px;right:12px;top:0;bottom:0;align-items:center;gap:6px;color:#F2EDE3}' +
+      '.ds-dbc .t{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit}' +
+      '.ds-dbc .k{font:800 11px/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F2CF62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-dbc .k span{color:#C9C2B5;letter-spacing:0;text-transform:none;font-weight:600;margin-left:6px}' +
+      '.ds-dbc .n{font:400 18px/1.05 var(--ds-font-display,"Pickathon 2014"),sans-serif!important;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.ds-dbc .s{font:500 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#C9C2B5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.ds-dbc button.b{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:#F2EDE3;cursor:pointer;border-radius:50%}.ds-dbc button.b:hover{background:rgba(242,237,227,.1)}.ds-dbc button.b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
+      '.ds-dbc button.pp{width:50px;height:50px;box-shadow:inset 0 0 0 2px #F2EDE3}.ds-dbc button.b[aria-pressed=true]{color:#F2CF62}.ds-dbc i.sep{width:1px;height:32px;background:rgba(242,237,227,.18);margin:0 4px}' +
+      B + ' .ds-dbc .n{font-family:"Pickathon 2014","Bricolage Grotesque",Impact,sans-serif!important;font-size:19px!important}' +
+      '.ds-dbc .pr{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(242,237,227,.12)}.ds-dbc .pr u{position:absolute;left:0;top:0;bottom:0;background:#F2CF62}';
+    document.head.appendChild(st);
+  }
+  var DBI = { sh: '<path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M17 4l3 3-3 3M17 14l3 3-3 3"/>', pv: '<path d="M7 5v14M18 6l-8 6 8 6z"/>', nx: '<path d="M17 5v14M6 6l8 6-8 6z"/>', pa: '<path d="M9 6v12M15 6v12"/>', pl: '<path d="M8 5.5v13l10.5-6.5z"/>', q: '<path d="M4 6h12M4 12h12M4 18h8M19 15v6M16 18h6"/>', up: '<path d="M6 15l6-6 6 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
+  function dbB(k, lab, cls) { return '<button type="button" class="b ' + (cls || k) + '" aria-label="' + lab + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + DBI[k] + '</svg></button>'; }
+  function dbarOn() {
+    dbCss();
+    var col = o.querySelector('.pk-vo-col'); if (!col) return;
+    var bc = col.querySelector('.ds-dbc');
+    if (!bc) {
+      bc = document.createElement('div'); bc.className = 'ds-dbc';
+      bc.innerHTML = '<button type="button" class="t" aria-label="Open the player"><span class="k"></span><span class="n"></span><span class="s"></span></button>' +
+        dbB('sh', 'Shuffle', 'sh') + dbB('pv', 'Back', 'pv') + dbB('pa', 'Pause', 'pp') + dbB('nx', 'Next', 'nx') + dbB('q', 'Up next', 'q') + '<i class="sep"></i>' + dbB('up', 'Open the player', 'up') + dbB('x', 'Stop and close', 'x') + '<i class="pr"><u></u></i>';
+      col.appendChild(bc); var thb = document.createElement('i'); thb.className = 'ds-dbth'; col.appendChild(thb);
+      var open = function () { dbarOff(); };
+      bc.querySelector('.t').onclick = open; bc.querySelector('.up').onclick = open;
+      bc.querySelector('.q').onclick = function () { dbarOff(); setTimeout(function () { try { var ep = o.querySelector('.pk-dc-eps'); if (ep) ep.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} }, 400); };
+      bc.querySelector('.sh').onclick = function () { GB.shuf = !GB.shuf; this.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false'); };
+      bc.querySelector('.pv').onclick = function () { step(-1); };
+      bc.querySelector('.nx').onclick = function () { if (GB.shuf && Q.length > 2) { var j = i; while (j === i) j = Math.floor(Math.random() * Q.length); i = j; play(); } else step(1); };
+      bc.querySelector('.pp').onclick = function () { try { phPP(); } catch (x) {} };
+      bc.querySelector('.x').onclick = function () { PH._dbarX = 1; try { close(true); } catch (x) {} PH._dbarX = 0; };
+    }
+    try { col.scrollTop = 0; } catch (x) {}
+    o.classList.add('ds-dbar');
+    try { document.documentElement.classList.remove('pk-dcblur'); document.documentElement.classList.add('ds-dbar-on'); } catch (x) {}
+    dbPaint();
+  }
+  function dbarOff() {
+    if (!o) return;
+    o.classList.remove('ds-dbar');
+    try { document.documentElement.classList.add('pk-dcblur'); document.documentElement.classList.remove('ds-dbar-on'); } catch (x) {}
+  }
+  /* the bar's first line is the list exactly as the page names it: on the Lineup the filtered title ("Country & Americana", count),
+     on Watch the series and episode, on the Farm the place's list */
+  function dbPaint() {
+    var bc = o && o.querySelector('.ds-dbc'); if (!bc || !o.classList.contains('ds-dbar')) { try { document.documentElement.classList.remove('ds-dbar-on'); } catch (x) {} return; }
+    var t = Q[i] || {}, rt = dbSeg(), k = '', cnt = (i + 1) + ' of ' + Q.length;
+    if (rt === 'lineup') { try { var R = document.querySelector('.lx-host').shadowRoot, lt = R && R.querySelector('.lub .lub-t'); k = lt ? lt.textContent.trim() : ''; } catch (x) {} }
+    if (!k) k = (shm && shm.show) || curLab || 'Now playing';
+    if (/^ser:/.test((shm && shm.key) || '') && shm.y) cnt = 'S' + shm.y + ' \u00b7 E' + (i + 1);
+    var kk = bc.querySelector('.k'); var kt = k + '|' + cnt; if (kk._t !== kt) { kk._t = kt; kk.textContent = k; var sp = document.createElement('span'); sp.textContent = cnt; kk.appendChild(sp); }
+    var nm = t.a || t.artist || ''; if (bc.querySelector('.n').textContent !== nm) bc.querySelector('.n').textContent = nm;
+    var M = {}; try { M = meta(t) || {}; } catch (x) {}
+    /* a 2027 act's line is its set ("Fri 10 pm · Paddock"), plain; a filmed song is in quotes */
+    var so = String(M.song || t.s || t.kick || '').replace(/^["\u201c]|["\u201d]$/g, '').trim();
+    if (so && !/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b/i.test(so)) so = '\u201c' + so + '\u201d';
+    if (bc.querySelector('.s').textContent !== so) bc.querySelector('.s').textContent = so;
+    /* the small picture is our photo of the band, not the video host's frame */
+    var th = t.img || t.ph || M.th || '', tb = o.querySelector('.ds-dbth'); if (tb && tb._u !== th) { tb._u = th; tb.style.backgroundImage = th ? 'url("' + String(th).replace(/"/g, '%22') + '")' : ''; tb.style.backgroundPosition = t.po || ''; }
+    var pz = !!PH.paused, pb = bc.querySelector('.pp'); if (pb._pz !== pz) { pb._pz = pz; pb.querySelector('svg').innerHTML = pz ? DBI.pl : DBI.pa; pb.setAttribute('aria-label', pz ? 'Play' : 'Pause'); }
+    try { var T = nowT(), D0 = (nvEl && nvEl.duration) || dur || 0; bc.querySelector('.pr u').style.width = D0 > 0 ? Math.min(100, T / D0 * 100).toFixed(2) + '%' : '0'; } catch (x) {}
+  }
+  setInterval(function () { try { if (o && o.classList.contains('ds-dbar')) { if (!dskMQ()) dbarOff(); else dbPaint(); } } catch (x) {} }, 500);
   function close(viaPop) {
     if (!o || o.classList.contains('pk-vo-idle')) return;
+    /* Zale Dec 21 11:20-11:52 (desktop bar, mock draft 2): on Watch, the Lineup and the Farm, closing the card while it plays keeps the
+       music going in a bar at the bottom of the page; the bar's X (or leaving the page) stops it */
+    if (PH._dbarUser && !PH._dbarX && dskMQ() && dcOn() && !PH.paused && /^(watch|lineup|neighborhoods|farm|places)$/.test(dbSeg())) { PH._dbarUser = 0; dbarOn(); return; }
+    PH._dbarUser = 0;
+    try { o.classList.remove('ds-dbar'); } catch (x) {}
     PH.dcStk = [];
     try { document.documentElement.classList.remove('pk-dcblur'); o.classList.remove('pk-vo-xonly'); } catch (x) {}
     try { (PH.bgv || []).forEach(function (v0) { if (v0.isConnected) { var p0 = v0.play(); if (p0 && p0.catch) p0.catch(function () {}); } }); PH.bgv = null; } catch (x) {}
@@ -8544,6 +8627,7 @@
       try {
         /* Zale 00:31: a mini player on other pages would cover their buttons, so leaving the page stops the music and closes the player
            (a small now-playing mark in the header comes later) */
+        if (dskMQ() && o && o.classList.contains('ds-dbar')) { PH._dbarX = 1; try { close(true); } catch (x) {} PH._dbarX = 0; return; }
         if (!o || !o.isConnected || o.classList.contains('pk-vo-idle') || dskMQ()) { if (!dskMQ() && PH.live && PH.live.rt === rtOld && Date.now() - PH.live.at < 2500) PH.park = PH.live; parkBack(rt); return; }
         /* Zale Dec 21 11:20-11:52: leaving a page stops the music, but what you were playing is kept for that page; coming back puts
            it back where you were, paused, as the mini bar with an X to clear it. Same on every page. */
