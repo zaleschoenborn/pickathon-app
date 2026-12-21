@@ -3493,3 +3493,4 @@ html.pkgl-con.pkgl-full #pkgl .pkgl-ser{display:flex;background:var(--ds-glass-b
 #pkgl .pkgl-embw .pkgl-emb.is-compact::-webkit-scrollbar{display:none}
 }
 @media (max-width:899px){#pkgl .pkgl-r1 .ds-gt.pkgl-gtl{font-size:18px;white-space:normal;line-height:1.1}}
+@media (max-width:899px){#pkgl .pkgl-cap{white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;left:64px;right:64px}}

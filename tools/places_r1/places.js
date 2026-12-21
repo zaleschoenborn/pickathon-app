@@ -2104,7 +2104,8 @@
     var cur = sl.firstChild; if (!cur || cur.getAttribute('data-src') !== z.i) { var im = document.createElement('img'); im.className = 'pkgl-im'; im.alt = ''; im.setAttribute('data-src', z.i); im.src = z.i; im.style.objectPosition = z.p || '50% 50%'; sl.insertBefore(im, sl.firstChild); [].slice.call(sl.children, 1).forEach(function (o) { o.classList.add('out'); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 450); }); }
     $('.pkgl-dots', GL.el).innerHTML = S.length > 1 ? S.map(function (q, j) { return '<i' + (j === GL.i ? ' class="on"' : '') + '></i>'; }).join('') : '';
     var cap = $('.pkgl-cap', GL.el);
-    cap.textContent = GL.mode === 'xp' ? [glNm(z.k), z.y].filter(Boolean).join(' \u00b7 ') : [z.who, z.y].filter(Boolean).join(' \u00b7 ');   /* Studio -741: one small line under the dots, never above the card */
+    var pY = [glNm(z.k).replace(/^The /, ''), z.y].filter(Boolean).join(' ');   /* Dec 20 (Zale via Studio -886): name the act when the photo has one, then place and year: "Thundercat \u00b7 Woods 2015"; wraps to two lines, never cut off */
+    cap.textContent = z.who ? z.who + ' \u00b7 ' + pY : pY;   /* Studio -741: one small line under the dots, never above the card */
   }
   var GLWD = { Wed: ['Wed', 4], Thu: ['Thu', 5], Fri: ['Fri', 6], Sat: ['Sat', 7], Sun: ['Sun', 8] };
   function glDayOf(f) { var w = String(f || '').slice(0, 3); return GLWD[w] || [w, '']; }
@@ -2153,13 +2154,27 @@
     if (want === !!GL.on) { if (want) glPaint(); return; }
     GL.on = want ? 1 : 0; HT9().classList.toggle('pkgl-on', !!want);
     if (!want) { HT9().classList.remove('pkgl-half', 'pkgl-full', 'pkgl-front', 'pkgl-sched'); return; }
-    GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; glPaint();   /* Zale 19:57: the Farm opens at half, every visit */
+    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; glPaint();   /* Zale 19:57: the Farm opens at half, every visit */
   }
   function glXp(e) { GL.mode = 'xp'; GL.e = e; GL.i = 0; GL.k = ''; GL.half = 0; GL.from = ''; glPaint(); }
   function glPlace(k, e) { var x = e || GL.e; if (!x || glGal(x, k).length === 0) { x = (GLX.filter(function (q) { return glGal(q[0], k).length; })[0] || [])[0]; } if (!x) return false; GL.from = GL.mode === 'xp' ? 'xp' : GL.from || 'front'; GL.mode = 'place'; GL.e = x; GL.k = k; GL.i = 0; glPaint(); return true; }
   function glBack() {
     if (GL.mode === 'place') { if (GL.from === 'xp') { var L = glPlaces(GL.e); GL.mode = 'xp'; GL.i = Math.max(0, L.indexOf(GL.k)); GL.k = ''; glPaint(); return; } GL.mode = 'front'; GL.k = ''; GL.half = 1; glPaint(); return; }
     if (GL.mode === 'xp') { GL.mode = 'front'; GL.e = ''; GL.half = 1; if (M) home(); glPaint(); return; }
+  }
+  /* Dec 20 (Zale via Studio -886): the hero photos rotate gently on their own, same 5.2 s as the Farm hero; a swipe or tap holds it 9 s;
+     it stops while the schedule is open, when the tab is hidden, while a video plays, and for reduced motion */
+  var GLR = { t: 0, hold: 0 };
+  function glHold() { GLR.hold = Date.now() + 9000; }
+  function glRot() {
+    clearInterval(GLR.t); if (calm()) return;
+    GLR.t = setInterval(function () {
+      if (!GL.on || !GL.el || !document.body.contains(GL.el)) { clearInterval(GLR.t); return; }
+      var H = document.documentElement;
+      if (document.hidden || window.__pkFarmHeld || Date.now() < GLR.hold || H.classList.contains('pkgl-con') || GL.mode === 'front') return;
+      if (document.querySelector('.pk-gbc, .pkpv.on')) return;
+      glStep(1);
+    }, 5200);
   }
   function glStep(d) { var S = glSlides(); if (S.length < 2) return; GL.i = (GL.i + d + S.length) % S.length; glPhoto(); glSer(); if (GL.mode === 'xp') glCard(); }
   function glSched() {   /* the schedule: the place card (0731) at full height, on this experience; closing it comes back here */
@@ -2186,11 +2201,12 @@
     var ph = $('.pkgl-hero', el), sc = $('.pkgl-sc', el), sx = 0, sy = 0, st = 0;
     sc.addEventListener('scroll', function () { if (sc._q) return; sc._q = 1; requestAnimationFrame(function () { sc._q = 0; var secs = $$('.pkgl-day', el), cur = ''; secs.forEach(function (x) { if (x.getBoundingClientRect().top < window.innerHeight * 0.5) cur = x.getAttribute('data-gld'); }); GL.dayOn = cur; glSer(); }); }, { passive: true });
     ph.addEventListener('touchstart', function (e) { var p = e.touches[0]; sx = p.clientX; sy = p.clientY; st = Date.now(); }, { passive: true });
-    ph.addEventListener('touchend', function (e) { var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { glStep(dx < 0 ? 1 : -1); return; } if (dy > 70 && Math.abs(dy) > Math.abs(dx) && sc.scrollTop <= 2) { GL.half = 1; glPaint(); } }, { passive: true });
-    ph.addEventListener('click', function (e) { if (e.target.closest('.pkgl-card')) return; var r = ph.getBoundingClientRect(); glStep(e.clientX < r.left + r.width / 3 ? -1 : 1); });
-    var cd = $('.pkgl-card', el), cy = 0;
-    cd.addEventListener('touchstart', function (e) { cy = e.touches[0].clientY; }, { passive: true });
-    cd.addEventListener('touchend', function (e) { var dy = e.changedTouches[0].clientY - cy; if (GL.mode !== 'front' && GL.half && dy < -50) { GL.half = 0; glPaint(); } else if (GL.mode !== 'front' && !GL.half && dy > 60) { GL.half = 1; glPaint(); } }, { passive: true });
+    ph.addEventListener('touchend', function (e) { var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { glStep(dx < 0 ? 1 : -1); glHold(); return; } if (dy > 70 && Math.abs(dy) > Math.abs(dx) && sc.scrollTop <= 2) { GL.half = 1; glPaint(); } }, { passive: true });
+    ph.addEventListener('click', function (e) { if (e.target.closest('.pkgl-card')) return; var r = ph.getBoundingClientRect(); glStep(e.clientX < r.left + r.width / 3 ? -1 : 1); glHold(); });
+    var cd = $('.pkgl-card', el), cy = 0, cx = 0, cRow = false;
+    cd.addEventListener('touchstart', function (e) { cy = e.touches[0].clientY; cx = e.touches[0].clientX; cRow = !!(e.target.closest && e.target.closest('.pkgl-embw, .pkgl-emb, .pkgl-xpk, .pkgl-grid')); }, { passive: true });
+    cd.addEventListener('touchend', function (e) { var dy = e.changedTouches[0].clientY - cy, dx = e.changedTouches[0].clientX - cx;
+      if (!cRow && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { glStep(dx < 0 ? 1 : -1); glHold(); return; }   /* Dec 20 (Studio -886): a sideways swipe on the glass card moves the photos too; the scrolling emblem row keeps its own swipe */ if (GL.mode !== 'front' && GL.half && dy < -50) { GL.half = 0; glPaint(); } else if (GL.mode !== 'front' && !GL.half && dy > 60) { GL.half = 1; glPaint(); } }, { passive: true });
   }
   window.addEventListener('hashchange', function () { setTimeout(glOn, 0); });
   window.addEventListener('resize', function () { glOn(); });
