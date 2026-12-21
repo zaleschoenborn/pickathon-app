@@ -4117,8 +4117,21 @@
     if (TKIO) TKIO.disconnect();
     TKIO = new IntersectionObserver(
       function (es) {
+        /* Dec 21 (Zale 09:15, iPhone: "flickering between two pages"): hysteresis. The frame comes on at 85% visible and only goes
+           off below 50%, and never flips again within 700ms. Hiding the tab bar resizes the frame, which used to push the ratio back
+           under 85% and bring the bar back, over and over. */
+        var now = Date.now();
         es.forEach(function (e) {
-          TKF.home = e.intersectionRatio >= 0.85 ? 1 : 0;
+          var r = e.intersectionRatio;
+          if (TKF.home) {
+            if (r < 0.5 && now - (TKF.at || 0) > 700) {
+              TKF.home = 0;
+              TKF.at = now;
+            }
+          } else if (r >= 0.85 && now - (TKF.at || 0) > 700) {
+            TKF.home = 1;
+            TKF.at = now;
+          }
         });
         tkFrameSync();
       },
@@ -4131,12 +4144,17 @@
     var sc = sec.closest('#pk-scroll-phone');
     if (sc && !sc._tkcap) {
       sc._tkcap = 1;
+      var capT = 0;
       sc.addEventListener(
         'scroll',
         function () {
           if (window.innerWidth >= 1024 || !sec.isConnected) return;
-          var cap = sc.scrollTop + sec.getBoundingClientRect().top - sc.getBoundingClientRect().top;
-          if (sc.scrollTop > cap + 1) sc.scrollTop = cap;
+          /* only once the scroll has come to rest: setting scrollTop during an iPhone fling makes the page jump */
+          clearTimeout(capT);
+          capT = setTimeout(function () {
+            var cap = sc.scrollTop + sec.getBoundingClientRect().top - sc.getBoundingClientRect().top;
+            if (sc.scrollTop > cap + 1) sc.scrollTop = cap;
+          }, 160);
         },
         { passive: true }
       );
