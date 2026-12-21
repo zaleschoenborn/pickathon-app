@@ -4087,8 +4087,18 @@ window.pkClimbRank = function (C, dd) {
     var nt = t.getBoundingClientRect().top - cb.top,
       st = Math.round(nt - 42);
     c.style.setProperty('--h2-wh', Math.max(0, st - 2) + 'px');
+    var bt = k.getBoundingClientRect().top - cb.top,
+      bb = t.getBoundingClientRect().bottom - cb.top,
+      mid = Math.round((bt + bb) / 2);
+    var rg = c.querySelector('.h2-ring'); /* R035: ring level with the name block, right side (inline, to beat the older top rules) */
+    if (rg) rg.style.setProperty('top', mid - 26 + 'px', 'important');
+    if (rg && !t._pr) {
+      t._pr = 1; /* the words keep clear of the ring (inline: the older padding rules win otherwise); refit once with the new wrap */
+      t.style.setProperty('padding-right', '78px', 'important');
+      return ccFit(c);
+    }
     var m = c.querySelector('.h2-cc-snd');
-    if (m) m.style.top = st + 'px';
+    if (m) m.style.top = mid - 20 + 'px';
   }
   function sndPlace(c) {
     ccFit(c);
@@ -4141,7 +4151,8 @@ window.pkClimbRank = function (C, dd) {
           return;
         }
         var ph = c.querySelector('.h2-cc-ph'),
-          bi = ph && +ph.getAttribute('data-i'),
+          wi = c.querySelector('[data-i]'), /* Dec 21: the card's index lives on its Watch button (Dec 20 change), not on the photo; reading the photo gave every card the first act's loop */
+          bi = wi ? +wi.getAttribute('data-i') : -1,
           a = L[bi],
           pv = a && PV[a.n + '|' + a.y],
           src = pv ? 'v/pv/' + pv + '.mp4' : '';

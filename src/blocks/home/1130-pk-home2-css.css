@@ -1661,7 +1661,7 @@
   height: 64px;
   border-radius: 50%;
   border: 2px solid rgba(255,255,255,.92);
-  background: rgba(18,22,15,.35);
+  background: rgba(21,17,15,.35);
   transition: background-color .2s linear;
 }
 
@@ -1674,7 +1674,7 @@
 
 .pkh2 .h2-cc-ph:hover .h2-ring,
 .pkh2 .h2-cc-w:hover ~ .h2-cc-ph .h2-ring {
-  background: rgba(18,22,15,.55);
+  background: rgba(21,17,15,.55);
 }
 
 /* Dec 20 (design_studio-821): the Watch control covers only the photo above the words (height set per card by ccFit) */
@@ -3216,6 +3216,20 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
+
+/* Dec 21 (R035, Zale 15:11): the ring never sits on a face. On a Before they were big card it sits at the right of the name block,
+   level with it (top set by ccFit); the words keep clear of it. The sound button takes the same spot only while the preview plays. */
+#pkh2#pkh2 .h2-s5 .h2-ccw .h2-cc .h2-ring {
+  left: auto;
+  right: 12px;
+  top: var(--h2-rt, 70%) !important;
+  transform: none;
+  width: 52px;
+  height: 52px;
+}
+#pkh2#pkh2 .h2-s5 .h2-ccw .h2-cc .h2-ring svg { width: 22px; height: 22px; }
+#pkh2 .h2-s5 .h2-cc:not(.h2-cc-live) .h2-cc-snd,
+#pkh2 .h2-s5 .h2-cc.h2-cc-done .h2-cc-snd { display: none; }
 
 #pkh2 .h2-s5 .h2-cc .h2-cc-snd:hover {
   background: rgba(20,17,18,.8);
