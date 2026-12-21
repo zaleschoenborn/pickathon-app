@@ -13,7 +13,14 @@
     'html body #pkh2 .h2-xcb2 .ds-dl .ds-dk:not(#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d){display:block;font:700 12px/1.1 "Bricolage Grotesque",sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#F2CF62}' +
     'html body #pkh2 .h2-xcb2 .ds-dl .ds-dn:not(#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d){display:block;margin-top:3px;font:400 24px/1 "Pickathon 2014",sans-serif!important;text-transform:uppercase;letter-spacing:.02em;color:#F2EDE3}' +
     'html body #pkh2 .h2-xcb2.ds-door .h2-xt:not(#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d#d){display:none!important}' +
-    '#pkh2 .h2-xcb2 .h2-xb2{font-size:16px!important;line-height:1.4!important}';
+    '#pkh2 .h2-xcb2 .h2-xb2{font-size:16px!important;line-height:1.4!important}' +
+    /* Zale 22:42 (R032): the preview video card is a standard template, moving or still: series line (Discoveries · year), the band
+       name, the one line, and the play ring. On iPhone a playing <video> paints over its neighbors, so the words and the ring get
+       their own layer above it; the ring no longer hides while the clip moves */
+    'html body #pkh2 .h2-s5 .h2-cc .h2-cc-t:not(#d#d#d#d#d#d#d#d#d#d){z-index:4!important;-webkit-transform:translateZ(0);transform:translateZ(0)}' +
+    'html body #pkh2 .h2-s5 .h2-cc .h2-ring:not(#d#d#d#d#d#d#d#d#d#d){z-index:4!important;-webkit-transform:translateZ(0);transform:translateZ(0)}' +
+    'html body #pkh2 .h2-s5 .h2-ccw .h2-cc.h2-cc-live .h2-ring:not(#d#d#d#d#d#d#d#d#d#d){opacity:1!important}' +
+    '#pkh2 .h2-s5 .h2-cc .h2-cc-ph video.h2-cc-pv{z-index:0!important}';
   function tick() {
     var root = document.getElementById('pkh2'); if (!root) return;
     if (!document.getElementById('ds-doors-css')) { var s = document.createElement('style'); s.id = 'ds-doors-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -22,6 +29,8 @@
     try { if (typeof W === 'function') W = W(); } catch (e) { W = null; }
     var n = W && W.length ? W.filter(function (v) { return v && v.u; }).length : 0;
     [].forEach.call(wd, function (b) { var t = n ? 'Watch all ' + n + ' discoveries' : 'Watch all discoveries'; if (b.textContent !== t) b.textContent = t; });
+    /* the series line names the series: Discoveries · 2015 */
+    [].forEach.call(root.querySelectorAll('.h2-s5 .h2-cc-cls'), function (k) { var t = k.textContent; if (/^Discovery \u00b7 /.test(t)) k.textContent = t.replace(/^Discovery /, 'Discoveries '); });
     /* experience cards: the Farm guide lockup */
     [].forEach.call(root.querySelectorAll('.h2-xcb2'), function (b) {
       if (b.querySelector('.ds-dl')) return;
