@@ -4,6 +4,9 @@
    shadow root without changing their data or handlers: the card's controls press the bar's own buttons. */
 (function () {
   var CSS = [
+    /* Zale 23:17 (laptop): the hero words don't sit static on the photos forever. On a wide screen they fade after 5 s without the
+       mouse moving and come back on any move, scroll or key */
+    '@media (min-width:900px){.ss-op .ss-l,.ss-op .ss-r,.ss-op .ss-ring{transition:opacity .9s ease}.ss-op.ds-idle .ss-l,.ss-op.ds-idle .ss-r,.ss-op.ds-idle .ss-ring{opacity:0!important;pointer-events:none}}',
     /* pinned bar: series first and big, then the switch row, then the selection small */
     '.lub.ds-fold{display:flex;flex-direction:column}',
     '.lub.ds-fold .lub2{order:-1;margin:0 0 10px!important;align-items:center!important}',
@@ -133,6 +136,16 @@
     if (f && f2 && f2.className !== f.className) f2.className = f.className;
     var s1 = B.querySelector('.lub-sel'), s3 = row.parentNode.querySelector('.lub-sel'); if (s1 && s3 && s3.innerHTML !== s1.innerHTML) s3.innerHTML = s1.innerHTML;
   }
+  var idleT = 0;
+  function heroWake() {
+    clearTimeout(idleT);
+    var ops = []; document.querySelectorAll('.lx-host').forEach(function (h) { if (h.shadowRoot) [].push.apply(ops, h.shadowRoot.querySelectorAll('.ss-op')); });
+    ops.forEach(function (op) { op.classList.remove('ds-idle'); });
+    if (window.innerWidth < 900 || !ops.length) return;
+    idleT = setTimeout(function () { ops.forEach(function (op) { var b = op.getBoundingClientRect(); if (b.bottom > innerHeight * .5) op.classList.add('ds-idle'); }); }, 5000);
+  }
+  ['mousemove', 'keydown', 'wheel', 'pointerdown', 'hashchange'].forEach(function (ev) { window.addEventListener(ev, heroWake, { passive: true }); });
+  setTimeout(heroWake, 3000);
   function run() {
     var hosts = [document]; document.querySelectorAll('.lx-host').forEach(function (h) { if (h.shadowRoot) hosts.push(h.shadowRoot); });
     hosts.forEach(function (R) {
@@ -405,7 +418,7 @@
     if (sbl) { var cnt = (((C.querySelector('.pkgl-schrow span') || {}).textContent || '').match(/\d+\s+(sets|acts|events|classes|things)/) || [''])[0]; var gd2 = st0.e || ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim(); var kk2 = gd2 + '|' + cnt; kk2 += '|' + place; if (sbl._k !== kk2) { sbl._k = kk2; sbl.textContent = place ? place : 'The whole farm'; if (cnt) { var cs2 = document.createElement('span'); cs2.textContent = cnt; sbl.appendChild(cs2); } } }
     /* Zale 22:55: builds and art are never zoomed in. On the Art, Mission and Sustainability guides a wide photo shows whole, full
        width in the upper hero, over a dimmed, blurred copy of itself */
-    var whole = /^(art|mission|sustainability|architecture)$/i.test(st0.e || '');
+    var whole = false;   /* Zale 23:22: shown whole looked terrible; photos fill the full height. No zoom is solved by picking pulled-back photos, not by shrinking them */
     g.classList.toggle('ds-whole', whole);
     if (whole) [].forEach.call(g.querySelectorAll('.pkgl-ph .pkgl-sl'), function (sl) { var im = sl.querySelector('img.pkgl-im'); var u = im && (im.currentSrc || im.src); if (u && sl._u !== u) { sl._u = u; sl.style.setProperty('--ds-bg', 'url("' + u + '")'); } });
     var lst = g.querySelector('.pkgl-list'), pr2 = C.querySelector('.pkgl-emb [aria-pressed="true"]'), gd = ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim();
