@@ -509,7 +509,8 @@
       nw.classList.add('sw'); setTimeout(function () { nw.querySelector('small').textContent = cd ? (cd.dataset.g || '').split('|')[0] : ''; nw.querySelector('strong').textContent = nm.toUpperCase(); nw.querySelector('p').textContent = st ? st.textContent : ''; nw.classList.remove('sw'); }, nw._on ? 700 : 0); nw._on = 1; }
     fillNow(ph[c]);
     if (ph.length > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))
-      iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on'); fillNow(ph[c]); var rg0 = op.querySelector('.ss-ring'); if (rg0) rg0.setAttribute('data-start', ph[c].dataset.n || '');
+      iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } if (!op.getClientRects().length || document.hidden) return;   /* Dec 20 22:06 (ds-885): a hidden or prebuilt page never advances, so the first photo seen is the first slide */
+        ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on'); fillNow(ph[c]); var rg0 = op.querySelector('.ss-ring'); if (rg0) rg0.setAttribute('data-start', ph[c].dataset.n || '');
         // Dec 13 (Zale): the 2027 opening names whoever is on the photo (style and name), every 4 s, and Play starts the lineup at that act
         if (op.classList.contains('o27')) { var cp = op.querySelector('.o27cap'), rg = op.querySelector('.o27v .ss-ring'), ds = op.querySelectorAll('.o27dots i');
           if (cp) { var pc = ph[c]; cp.classList.add('sw');   // the name lands with its photo (the photo fades over 1.6 s)
@@ -1093,7 +1094,10 @@
   function cn(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function sync(lu) {
     var op = lu.parentNode && lu.parentNode.querySelector('.ss-27'); if (!op) return;
-    var on = op.querySelector('.ss-ph.on'), n = cn(on && on.dataset.n), first = null;
+    /* Dec 20 23:24 (Zale via ds-905, R032 steadiness): the grid never moves on a timer. The act to keep out of the list is read once,
+       from the hero's first photo, and the big first tile is picked once per filter; a hero slide change no longer reflows the grid. */
+    if (lu._n0 == null) { var on0 = op.querySelector('.ss-ph.on') || op.querySelector('.ss-ph'); lu._n0 = cn(on0 && on0.dataset.n); }
+    var n = lu._n0, first = null;
     lu.querySelectorAll('.ss-c[data-an]').forEach(function (c) {
       var dup = !!n && cn(c.dataset.an) === n; c.classList.toggle('ss-dup', dup); c.classList.remove('ss-c1');
       if (!first && !dup && !c.hidden && c.dataset.lu === 'music') first = c;
@@ -1104,7 +1108,8 @@
     document.querySelectorAll('.ss-lu27').forEach(function (lu) {
       var op = lu.parentNode && lu.parentNode.querySelector('.ss-27'); if (!op) return;
       sync(lu);
-      try { new MutationObserver(function () { sync(lu); }).observe(op, { subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+      var sk = function () { var k = [].map.call(lu.querySelectorAll('.ss-c[data-an]'), function (c) { return c.hidden ? 0 : 1; }).join(''); if (k !== lu._k) { lu._k = k; sync(lu); } };
+      try { new MutationObserver(sk).observe(lu, { subtree: true, attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}   /* re-picks only when the filter changes */
     });
   }
   init();
