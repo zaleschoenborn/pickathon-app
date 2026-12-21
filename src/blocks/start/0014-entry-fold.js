@@ -261,7 +261,10 @@
       /* review (Dec 21 night): one count, under the title; under the rail, a cue until a place is picked (Zale 03:18 'pick a neighborhood') */
       '#pkgl .pkgl-card.ds-farm:has(.pkgl-emb button[aria-pressed="true"]) .ds-fsel:not(#pkz){display:none!important}' +
       '#pkgl .pkgl-card.ds-farm:not(:has(.pkgl-emb button[aria-pressed="true"])) .ds-fsel:not(#pkz){display:block!important;font-size:0!important;margin:12px 0 0!important}' +
-      '#pkgl .pkgl-card.ds-farm .ds-fsel:not(#pkz)::before{content:"Pick a neighborhood  \\2192";font:700 14px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.02em;text-transform:none;color:#C9C2B5}' +
+      /* Zale Dec 21 13:58: the "pick a neighborhood" prompt lives under the card (the Farm's list line), never inside the glass */
+      '#pkgl .pkgl-card.ds-farm .ds-fsel:not(#pkz#pkz){display:none!important}' +
+      '#pkgl .pkgl-card.ds-front .ds-tsub:not(#pkz),#pkgl .pkgl-card.ds-front .ds-tbtn:not(#pkz){display:none!important}' +
+      '#pkgl .pkgl-card.ds-farm .ds-fsel:not(#pkz)::before{content:"";font:700 14px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.02em;text-transform:none;color:#C9C2B5}' +
       '#pkgl .pkgl-card.ds-farm .ds-tbtn:not(#pkz){width:44px!important;height:44px!important}#pkgl .pkgl-card.ds-farm .ds-tbtn svg:not(#pkz){width:18px!important;height:18px!important;stroke-width:2.2!important}' +
       /* review: one way out on a laptop: the card's back (to the guide) stays, the header's back disc steps aside while the Farm card is open */
       '@media (min-width:900px){html.pkgl-on .pk-dbk:not(#pkz){visibility:hidden!important}}' +
@@ -644,7 +647,10 @@
        the count sits small under it */
     var gnm = st0.e || ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim() || 'Music';
     var gl = { Architecture: ['Art & design', 'art'], Art: ['Art & design', 'art'], Mission: ['The mission', 'mission'], Sustainability: ['Sustainability', 'sustainability'] }[gnm];
-    if (gt) { var want = gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + dsGw(gnm) + ' lineup' : gnm + ' lineup'); if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
+    /* Zale Dec 21 13:53 (picked): before anything is picked the card is the guide's opening card, not "Music lineup" */
+    var front = st0.mode === 'front' && !st0.e;
+    C.classList.toggle('ds-front', !!front);
+    if (gt) { var want = front ? 'Pickathon Neighborhood Guide' : gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + dsGw(gnm) + ' lineup' : gnm + ' lineup'); if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
     if (tt && gt && !tt.querySelector('.ds-tbtn')) {
       var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
       /* Zale 03:18: the chevron didn't read as changeable; the title carries the site's filter control (sliders, like Lineup's) */
