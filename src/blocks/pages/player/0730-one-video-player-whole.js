@@ -7009,7 +7009,7 @@
       '.pk-gbc.is-play .bgs{opacity:0}',
       /* while playing, the top (the video) is the player underneath, seen through */
       '.pk-gbc.is-play{background:none}',
-      '.pk-gbc.is-play .bgb{top:var(--gb-vh,220px)}',
+      '.pk-gbc.is-play .bgb{top:var(--gb-vh,220px);overflow:hidden}'   /* Zale 19:08 (Lyrics Born): while playing, the blend starts at the video's bottom edge and never washes over the video */,
       '.pk-gbc .sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}',
       '.pk-gbc .sc::-webkit-scrollbar{display:none}',
       '.pk-gbc.is-play .sc{top:var(--gb-vh,220px)}',

@@ -36,6 +36,8 @@
     '.ds-sheet::before{content:"";position:absolute;left:0;right:0;top:calc(var(--ds-sheet-top,0px) - 22px);height:22px;border-radius:22px 22px 0 0;background:var(--ds-sheet-bg);pointer-events:none}',
     '.ds-fold-op .gl-card,.ds-fold-op .ds-gcard{z-index:7!important}',
     '.ds-fold-op{overflow:visible!important}',
+    /* R017 (Zale 15:16, again 19:07): ahead tiles have no play ring; the 2027 Lineup tile opens the band on its photo with play there */
+    '.ss-lu27 .ss-q .ss-c[data-u]::after{display:none!important}',
     '.lub.ds-fold.ds-fold-on:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
     '.gl-card.ds-folding,.ds-gcard.ds-folding{overflow:hidden;will-change:height}',
     /* Watch series (R019, season picker): same fold; hero 3/4, card carries the seasons, the pinned bar is series big, seasons, selection small */
