@@ -222,9 +222,9 @@
      flush to the top as the pinned bar; the bottom bar steps aside (the bottom is only for the player). Guide and neighborhood both change in
      place: the guide pill, then every neighborhood spelled out by name; pinned, the days join the bar. Controls press the page's own buttons. */
   var FCSS = '@media (max-width:899px){' +
-    'html.pkgl-on #pkgl .pkgl-hero{height:calc(100svh - 64px)!important;min-height:520px}' +
-    'html.pkgl-on .pkgl-ser{display:none!important}' +
-    'html.pkgl-on .pkgl-card.ds-farm{position:absolute!important;bottom:auto!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:none!important;box-sizing:border-box}' +
+    'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 64px)!important;min-height:520px}' +
+    'html.pkgl-on:not(.pkgl-half) .pkgl-ser{display:none!important}' +
+    'html.pkgl-on .pkgl-card.ds-farm.ds-ffold{position:absolute!important;bottom:auto!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:none!important;box-sizing:border-box}' +
     '#pkgl .pkgl-card.ds-farm.ds-folding{overflow:hidden}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-embw{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-embw .pkgl-pill{flex:0 0 auto;box-shadow:inset 0 0 0 1.5px #F2CF62!important;color:#F2CF62!important}' +
@@ -239,7 +239,7 @@
     '#pkgl .pkgl-card.ds-farm .pkgl-emb button[aria-pressed="true"] .pkgl-em{background:#2B2628!important}' +
     '#pkgl .pkgl-card.ds-farm .ds-fdays{display:none}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-schrow span{display:none!important}' +
-        '#pkgl .pkgl-card.ds-farm.ds-pin{left:0!important;right:0!important;top:0!important;border-radius:0 0 22px 22px!important;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 12px!important;background:rgba(36,31,33,.92)!important}' +
+        '#pkgl .pkgl-card.ds-farm.ds-ffold.ds-pin{left:0!important;right:0!important;top:0!important;border-radius:0 0 22px 22px!important;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 12px!important;background:rgba(36,31,33,.92)!important}' +
     '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-r1{padding:0 52px}' +
     '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-hk,.pkgl-card.ds-farm.ds-pin .pkgl-schrow,.pkgl-card.ds-farm.ds-pin .ds-fsel{display:none!important}' +
     '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-embw{flex-wrap:nowrap!important;margin-top:10px}' +
@@ -257,8 +257,11 @@
     var g = document.querySelector('.pkgl'), C = g && g.querySelector('.pkgl-card'), sc = g && g.querySelector('.pkgl-sc'), hero = sc && sc.querySelector('.pkgl-hero');
     if (!C || !hero || !matchMedia('(max-width:899px)').matches) { if (FM) { FM = null; document.documentElement.classList.remove('ds-fpin'); } return; }
     if (!document.getElementById('ds-farm-css')) { var st = document.createElement('style'); st.id = 'ds-farm-css'; st.textContent = FCSS; document.head.appendChild(st); }
-    var fresh = !FM || FM.C !== C;
-    C.classList.add('ds-farm');
+    C.classList.add('ds-farm');   /* the named neighborhoods and the selection line hold everywhere the card shows */
+    var half = document.documentElement.classList.contains('pkgl-half');   /* the map half view keeps its own place: no fold there */
+    if (half) { if (FM && FM.C === C) { C.classList.remove('ds-ffold', 'ds-pin'); farmP(FM, 0); C.style.top = ''; document.documentElement.classList.remove('ds-fpin'); } FM = null; }
+    else C.classList.add('ds-ffold');
+    var fresh = !half && (!FM || FM.C !== C);
     var ew = C.querySelector('.pkgl-embw'), emb = ew && ew.querySelector('.pkgl-emb');
     if (ew && emb && !C.querySelector('.ds-fsel')) { var sl = document.createElement('p'); sl.className = 'ds-fsel'; ew.parentNode.insertBefore(sl, ew.nextSibling); }
     var sr = C.querySelector('.pkgl-schrow span'), fs = C.querySelector('.ds-fsel');
@@ -273,6 +276,7 @@
       var key = real.innerHTML; if (dd._k !== key) { dd._k = key; dd.innerHTML = '';
         [].forEach.call(real.querySelectorAll('.pkgl-dd'), function (r) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = r.dataset.gldj; b.className = r.classList.contains('on') ? 'on' : ''; b.setAttribute('aria-selected', r.classList.contains('on') ? 'true' : 'false'); b.innerHTML = '<i style="font-style:normal">' + (r.querySelector('i') || {}).textContent + '</i><b>' + (r.querySelector('b') || {}).textContent + '</b>'; dd.appendChild(b); }); }
     }
+    if (half) return;
     if (fresh) { FM = { g: g, C: C, sc: sc, hero: hero }; farmMeasure(); }
     else if (!C.classList.contains('ds-pin') && FM.p0 && C.offsetHeight) farmMeasure();   /* re-measure at rest: content and fonts settle after the card opens */
     farmFold();
