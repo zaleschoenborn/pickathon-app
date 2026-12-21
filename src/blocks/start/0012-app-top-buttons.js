@@ -279,3 +279,18 @@
   } catch (e) {}
   if (document.readyState !== 'loading') sync();
 })();
+/* Zale Dec 21 11:52 ("let's make that a smooth transition between pages"): moving to another page fades the new page in quickly
+   (about 220ms, no slide, no zoom). A change inside the same page (a filter, a season, a query) does not fade. Reduced motion: none. */
+(function () {
+  var H = document.documentElement;
+  var st = document.createElement('style');
+  st.textContent = '@keyframes dsXf{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:no-preference){html.ds-xf #root{animation:dsXf .22s ease-out both}}';
+  (document.head || H).appendChild(st);
+  var seg = function () { return (String(location.hash).replace(/^#\/?/, '').split(/[\/?&]/)[0] || 'home').toLowerCase(); };
+  var s0 = seg(), tm = 0;
+  addEventListener('hashchange', function () {
+    var s1 = seg(); if (s1 === s0) return; s0 = s1;
+    H.classList.remove('ds-xf'); void H.offsetWidth; H.classList.add('ds-xf');
+    clearTimeout(tm); tm = setTimeout(function () { H.classList.remove('ds-xf'); }, 320);
+  });
+})();

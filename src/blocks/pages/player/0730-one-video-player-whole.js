@@ -7468,6 +7468,11 @@
     m.innerHTML = '<i class="mh" aria-hidden="true"></i><button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Up next">' + GBI.q + '</button><div class="pr" aria-hidden="true"><i></i></div>';
     o.appendChild(m);
     m.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
+    /* the X that clears a kept player (shown only when you came back to it paused); pressing play keeps it and the X goes away */
+    var px = document.createElement('button'); px.type = 'button'; px.className = 'ds-px'; px.setAttribute('aria-label', 'Clear the player');
+    px.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    px.onclick = function (e) { e.stopPropagation(); PH.park = null; PH.live = null; try { close(true); } catch (x) {} PH.live = null; };
+    m.appendChild(px);
     m.querySelector('.qu').onclick = function (e) { e.stopPropagation(); gbQ(true); };
     /* Dec 20 13:56 (Zale): the mini has a handle, so it can be pulled up, not only tapped: it follows the finger and, past 40px or a
        flick, rises into the full player */
@@ -8300,6 +8305,8 @@
       '.pk-vo.pk-gb.pk-vo-dock .pk-vo-x:not(#pkz#pkz){display:none!important}',
       /* Dec 20 14:33 (Zale): minimized, the bar turns to glass and shows a bigger handle */
       '.pk-gbm .qu{width:40px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}',
+      '.pk-gbm .ds-px{display:none;width:40px;height:44px;flex:none;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}.pk-gbm .ds-px svg{width:22px;height:22px}',
+      '.pk-vo.ds-parked .pk-gbm .ds-px{display:grid}.pk-vo.ds-parked .pk-gbm .qu:not(#pkz#pkz){display:none!important}',
       '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){background:rgba(44,38,40,.86)!important;-webkit-backdrop-filter:blur(24px) saturate(1.4)!important;backdrop-filter:blur(24px) saturate(1.4)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.25),0 12px 34px rgba(0,0,0,.45)!important}',
       '.pk-gbm .ds-gk:not(#pkz),.pk-gbc .gdk .dn .dk{white-space:nowrap;overflow:hidden}',
       '.pk-gbm .mh{position:absolute;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.5);pointer-events:none}',
@@ -8516,15 +8523,39 @@
     var seg = function () { return (String(location.hash).replace(/^#\/?/, '').split(/[\/?&]/)[0] || 'home').toLowerCase(); };
     var rt0 = seg();
     window.addEventListener('hashchange', function () {
-      var rt = seg(); if (rt === rt0) return; rt0 = rt;
+      var rt = seg(); if (rt === rt0) return; var rtOld = rt0; rt0 = rt;
       if (document.visibilityState === 'hidden') return;
       try {
         /* Zale 00:31: a mini player on other pages would cover their buttons, so leaving the page stops the music and closes the player
            (a small now-playing mark in the header comes later) */
-        if (!o || !o.isConnected || o.classList.contains('pk-vo-idle') || dskMQ()) return;
+        if (!o || !o.isConnected || o.classList.contains('pk-vo-idle') || dskMQ()) { if (!dskMQ() && PH.live && PH.live.rt === rtOld && Date.now() - PH.live.at < 2500) PH.park = PH.live; parkBack(rt); return; }
+        /* Zale Dec 21 11:20-11:52: leaving a page stops the music, but what you were playing is kept for that page; coming back puts
+           it back where you were, paused, as the mini bar with an X to clear it. Same on every page. */
+        try { if (Q && Q.length) PH.park = { rt: rtOld, Q: Q.slice(), i: i, lab: curLab, yr: curYr, ctx: shm, t: nowT() }; } catch (x) {}
         close(true);
       } catch (x) {}
+      parkBack(rt);
     });
+    /* what is playing right now, kept fresh, so a page change that closes the player anywhere still knows what to keep */
+    setInterval(function () { try { if (o && o.isConnected && !o.classList.contains('pk-vo-idle') && Q && Q.length && !PH._parking) PH.live = { rt: seg(), Q: Q, i: i, lab: curLab, yr: curYr, ctx: shm, t: nowT(), at: Date.now() }; } catch (x) {} }, 500);
+    setInterval(function () { try { if (o && o.classList.contains('ds-parked') && (!o.classList.contains('pk-vo-dock') || (GB.el && GB.el.classList.contains('is-play')))) o.classList.remove('ds-parked'); } catch (x) {} }, 400);
+    function parkBack(rt) {
+      var P = PH.park; if (!P || P.rt !== rt || dskMQ()) return;
+      setTimeout(function () {
+        if (PH.park !== P || seg() !== rt || (o && o.isConnected && !o.classList.contains('pk-vo-idle'))) return;
+        PH.park = null;
+        try {
+          PH._parking = 1; show(P.Q, P.lab, undefined, P.yr, P.ctx, P.i);
+          setTimeout(function () {
+            try { if (!PH.paused) phPP(); } catch (x) {}
+            try { phDock(true); } catch (x) {}
+            try { if (P.t > 3) seekTo(P.t); } catch (x) {}
+            try { if (o) o.classList.add('ds-parked'); } catch (x) {}
+            PH._parking = 0;
+          }, 700);
+        } catch (x) { PH._parking = 0; }
+      }, 900);
+    }
     window.addEventListener('pk-vo-close', function () { SB.off = false; setTimeout(sbSync, 60); });
     window.addEventListener('scroll', function () { if (SB.el && !SB.el.hidden && !SB.rq) { SB.rq = 1; requestAnimationFrame(function () { SB.rq = 0; conSync(); }); } }, { passive: true });
     setInterval(function () { if (!document.hidden) sbSync(); }, 700);
