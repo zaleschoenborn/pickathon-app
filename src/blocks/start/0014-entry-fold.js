@@ -21,10 +21,13 @@
        notes row tuck away, the title steps down) and becomes the pinned bar exactly as it reaches the top; the photo darkens a little */
     '@media (max-width:899px){',
     '.ss-op.gl.ds-fold-op{height:calc(100svh - 64px)!important;min-height:520px}',
-    '.lub.ds-fold.ds-fold-on{top:calc(64px + env(safe-area-inset-top,0px))!important;margin:0 12px 18px!important;padding:14px!important;border-radius:22px;background:var(--ds-glass-bg,rgba(40,35,37,.72))!important;-webkit-backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.22)),0 10px 30px rgba(0,0,0,.4)!important}',
+    /* Zale 15:58: pinned means locked to the very top, no margin; the bar's first row leaves room for the back button (44 at left 12, top safe+8) */
+    '.lub.ds-fold.ds-fold-on .lub2{padding-left:52px!important}',
+    '.lub.ds-fold.ds-fold-on{top:0!important;margin:0 0 18px!important;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 14px!important;border-radius:0 0 22px 22px;background:var(--ds-glass-bg,rgba(40,35,37,.72))!important;-webkit-backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.22)),0 10px 30px rgba(0,0,0,.4)!important}',
     /* schedule view: the time row must line up with the grid edge to edge, so the pinned bar goes full width there and the row closes its bottom */
-    '.sch .lub.ds-fold.ds-fold-on{margin:0 calc(-1*clamp(16px,3vw,40px))!important;border-radius:0!important;padding:14px clamp(16px,3vw,40px) 0!important}',
-    '.sch .lub.ds-fold .lub2 .lub-c{display:none!important}',
+    '.sch .lub.ds-fold.ds-fold-on{margin:0 calc(-1*clamp(16px,3vw,40px))!important;border-radius:0!important;padding:calc(env(safe-area-inset-top,0px) + 16px) clamp(16px,3vw,40px) 0!important}',
+    '.lub.ds-fold .lub2 .lub-c{display:none!important}',
+    '.lub.ds-fold .lu27bk{display:none!important}',
     '.sch .lub.ds-fold.ds-fold-on .sgb{margin-bottom:0!important}',
     '.lub.ds-fold.ds-fold-on:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
     '.gl-card.ds-folding{overflow:hidden;will-change:height}',
@@ -63,7 +66,7 @@
     var tx = (t.textContent || '').trim() + (m && m.textContent ? ' ' + m.textContent.trim() : ''), kk = (k && k.textContent || '').trim();
     var v = /schedule/i.test(kk) ? 'Schedule \u00b7 ' : '';
     /* schedule view: the day and time of day ride on the selection line (gray), not beside the series name where it would not fit */
-    var c = B.querySelector('.lub2 .lub-c'), day = v && c ? (c.textContent || '').trim() : '';
+    var c = B.querySelector('.lub2 .lub-c'), day = c ? (c.textContent || '').trim() : '';
     var key = v + tx + '|' + day;
     if (sel._t !== key) { sel._t = key; sel.textContent = v + tx; if (day) { var sp = document.createElement('span'); sp.textContent = day; sel.appendChild(sp); } }
   }
@@ -116,9 +119,13 @@
     if (f.B.classList.contains('ds-stuck')) return;
     f.shift = Math.round(cb - bb); f.lu.style.marginTop = f.shift + 'px';
     f.h0 = f.C.offsetHeight; f.hb = f.B.offsetHeight;
+    f.C.style.left = ''; f.C.style.right = ''; var cs = getComputedStyle(f.C); f.l0 = parseFloat(cs.left) || 0; f.r0 = parseFloat(cs.right) || 0;
+    f.g = f.C.querySelector('.ds-grow');
     f.shH = f.sh ? f.sh.offsetHeight : 0; f.lrH = f.lr ? f.lr.offsetHeight : 0;
   }
   function fold() {
+    if (!document.getElementById('ds-fold-top')) { var t = document.createElement('style'); t.id = 'ds-fold-top'; t.textContent = 'html.pk-dsfold.pk-dsfold .pk-fpbk{display:grid!important}'; document.head.appendChild(t); }
+    var any = false;
     F.forEach(function (f) {
       if (!f.op.isConnected) return;
       var top = parseFloat(getComputedStyle(f.B).top) || 0;
@@ -131,16 +138,24 @@
         if (f.sh) { f.sh.style.maxHeight = Math.round(f.shH * (1 - p)) + 'px'; f.sh.style.opacity = String(Math.max(0, 1 - p * 1.6)); f.sh.style.overflow = 'hidden'; }
         if (f.lr) f.lr.style.opacity = String(Math.max(0, 1 - p * 1.6));
         if (f.t) f.t.style.setProperty('font-size', (30 - 4 * p).toFixed(1) + 'px', 'important');
+        /* the card widens to the screen edges and squares its top corners as it reaches the top, and its title row slides right to clear the back button */
+        f.C.style.left = (f.l0 * (1 - p)).toFixed(1) + 'px'; f.C.style.right = (f.r0 * (1 - p)).toFixed(1) + 'px';
+        var rr = (22 * (1 - p)).toFixed(1) + 'px'; f.C.style.borderTopLeftRadius = rr; f.C.style.borderTopRightRadius = rr;
+        if (f.g) f.g.style.paddingLeft = (38 * p).toFixed(1) + 'px';
       } else if (!stuck) {
+        f.C.style.left = ''; f.C.style.right = ''; f.C.style.borderTopLeftRadius = ''; f.C.style.borderTopRightRadius = '';
+        if (f.g) f.g.style.paddingLeft = '';
         f.C.classList.remove('ds-folding'); f.C.style.height = '';
         if (f.sh) { f.sh.style.maxHeight = ''; f.sh.style.opacity = ''; }
         if (f.lr) f.lr.style.opacity = '';
         if (f.t) f.t.style.removeProperty('font-size');
       }
-      f.B.classList.toggle('ds-stuck', stuck);
+      f.B.classList.toggle('ds-stuck', stuck); if (stuck && f.op.isConnected) any = true;
       f.C.classList.toggle('ds-gone', stuck);
       f.dim.style.opacity = String((p * 0.35).toFixed(3));
     });
+    /* the floating back button stays over the pinned bar's first row (the bar leaves it room) */
+    document.documentElement.classList.toggle('pk-dsfold', any);
   }
   var raf = 0;
   function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; fold(); }); }
