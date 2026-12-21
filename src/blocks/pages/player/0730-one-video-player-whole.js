@@ -5817,16 +5817,18 @@
       P + ' .pk-dcsr>.h{font:600 15px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#CFC7B8;flex:1;min-width:240px}',
       /* Zale 01:21 + R034: the season choice is a glass pop-up of tiles (shaped like the day chips), not a list */
       P + ' .pk-dcsm{position:absolute;left:0;top:54px;z-index:20;width:min(680px,92vw);max-height:460px;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;border-radius:24px;background:rgba(36,31,33,.66);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.28),0 30px 80px rgba(0,0,0,.55)}',
-      P + ' .pk-dcsm .it:not(#pkz){display:flex;flex-direction:column;justify-content:flex-start;min-height:104px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.18)}',
+      P + ' .pk-dcsm .it:not(#pkz){border:0!important;margin:0!important;display:flex;flex-direction:column;justify-content:flex-start;min-height:104px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.18)}',
       P + ' .pk-dcsm .it.on:not(#pkz){background:rgba(242,207,98,.13);box-shadow:inset 0 0 0 2px #F2CF62}',
       P + ' .pk-dcsm .it b:not(#pkz){font:400 26px/1 "Pickathon 2014",sans-serif!important;letter-spacing:.01em}',
-      P + ' .pk-dcsm .it small:not(#pkz){display:block;margin-top:6px}',
+      P + ' .pk-dcsm .it small:not(#pkz){display:block;margin-top:6px;font-size:14px!important;line-height:1.4!important}', P + ' .pk-dcsm{align-items:start}', P + ' .pk-dcsr>.h:not(#pkz){min-width:0!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere}',
       P + ' .pk-dcsm .it{display:block;width:100%;text-align:left;padding:11px 20px;background:none;border:0;color:#F2EDE3;cursor:pointer}',
       P + ' .pk-dcsm .it:hover{background:rgba(242,237,227,.06)}',
       P + ' .pk-dcsm .it b{display:block;font:700 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif}',
       P + ' .pk-dcsm .it.on b{color:#F2CF62}',
       '.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-nxe{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-cast[hidden]{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-x:not(.pk-dc-bk){display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-bk{display:grid!important;left:16px!important;right:auto!important}',   /* Zale Dec 21 01:45: a Back arrow on every pop-up instead of an X: it steps back one card, and from the first card back to the page */
       '.pk-vo.pk-vo-cue:not(#pkz#pkz) .pk-vo-spn{display:none!important}',
+      /* label standard: the song on an episode tile is in curly quotes, as on the phone */
+      P + ' .pk-dc-eps .ov s:not(:empty)::before{content:"\\201C"}', P + ' .pk-dc-eps .ov s:not(:empty)::after{content:"\\201D"}',
       /* review A11/A12 (one tile per card): Keep exploring tiles carry their words on the photo, like the episodes */
       P + ' .pk-dc-ke .kt{position:relative!important}', P + ' .pk-dc-ke .kt .ph{position:relative!important;display:block!important;overflow:hidden}',
       P + ' .pk-dc-ke .kt .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 34%,rgba(12,10,11,.55) 58%,rgba(12,10,11,.95));pointer-events:none}',
@@ -7629,7 +7631,7 @@
         '#ds-gsea .sh{width:100%;max-height:82svh;overflow:auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;background:rgba(36,31,33,.72);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3)}' +
         '#ds-gsea .hd{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.4);margin:0 auto 14px}' +
         '#ds-gsea .k{margin:0 0 12px;font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C9C2B5}' +
-        '#ds-gsea .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}' +
+        '#ds-gsea .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}' +
         '#ds-gsea .it{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:96px;padding:12px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.18);color:#F2EDE3;text-align:left;cursor:pointer}' +
         '#ds-gsea .it.on{background:rgba(242,207,98,.13);box-shadow:inset 0 0 0 2px #F2CF62}#ds-gsea .it.on b{color:#F2CF62}' +
         '#ds-gsea .it b{font:400 24px/1 "Pickathon 2014",sans-serif!important}#ds-gsea .it small{font:700 13px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#C9C2B5}' +

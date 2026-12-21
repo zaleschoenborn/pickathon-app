@@ -1998,3 +1998,7 @@ html .t8-sheet .t8-cundo button {
 /* Dec 21 night (Studio, R011 review): on Home's frame the strip spans the top; the step name sits centered with X Leave top right */
 html body .t8-hm .t8-strip:not(#pkz#pkz) { left: 16px !important; right: 16px !important; }
 html body .t8-hm .t8-strip .t8-where:not(#pkz#pkz) { position: absolute !important; left: 56px !important; right: 56px !important; text-align: center !important; margin: 0 !important; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+
+/* review: Home's frame controls (step name, X Leave) show only while the frame holds the screen */
+html:not(.pk-tkframe) body .t8-hm .t8-strip:not(#pkz#pkz) { opacity: 0 !important; pointer-events: none !important; }
+html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
