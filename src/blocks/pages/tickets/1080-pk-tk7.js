@@ -3673,9 +3673,9 @@
         stepNm = U.step === 'plan' ? 'Review' : NAMES[U.step] || 'Days',
         NEW = [
           ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.', 'i/ppl/tk-new-farm.jpg' /* PHO-0033815, the Woods by day 2025, Zale 5 (design_studio-875) */],
-          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Almost every act plays two sets on two stages, so you can catch who you missed.', 'i/ppl/tk-new-hoods.jpg' /* PHO-0026905, Windmill by day 2024, Zale 5 */],
-          ['Camping is included', 'Weekend passes include a tent spot in the forest, a short walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk-new-camp.jpg' /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
-          ['Getting in', 'Drive and park at the Welcome Lot, ride MAX and the shuttle, or bike in on the Springwater Corridor.', 'i/ppl/tk-new-in.jpg' /* PHO-0032784, the Farmhouse gate 2025, Zale 5 */],
+          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, with stages, bars and hideouts spread among them. Almost every act plays two sets, on two stages, so you can catch who you missed.', 'i/ppl/tk-new-hoods.jpg' /* PHO-0026905, Windmill by day 2024, Zale 5 */],
+          ['Camping is included', 'The 3-Day and 4-Day passes include a tent spot in the forest, a walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk-new-camp.jpg' /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
+          ['Getting in', 'Park at the Welcome Lot and take the shuttle to the gate, ride MAX to the shuttle stop, or bike in on the Springwater Corridor.', 'i/ppl/tk-new-in.jpg' /* PHO-0032784, the Farmhouse gate 2025, Zale 5 */],
         ];
       head = '<div class="t8-tabs"></div>';
       body =
