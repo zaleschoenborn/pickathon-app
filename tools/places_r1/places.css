@@ -3515,3 +3515,24 @@ html.pkgl-con.pkgl-full #pkgl .pkgl-ser{animation:pkRise var(--ds-dur,.26s) var(
 html.pkgl-full #pkgl .pkgl-cap{animation:pkFade var(--ds-dur,.26s) var(--ds-ease,ease-out)}
 }
 @media (max-width:899px){#pkgl .pkgl-r1 .ds-gt.pkgl-gtl{font-size:18px;white-space:normal;line-height:1.1}}
+@media (max-width:899px){#pkgl .pkgl-cap{white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;left:64px;right:64px}}
+
+/* Dec 20 (Zale 22:59): Find turns on several amenities; picked ones show a gold ring; a Show button sits at the foot of the box */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-find [data-ft="m"][aria-pressed="true"]{box-shadow:inset 0 0 0 2px #F2CF62;background:rgba(242,207,98,.12)}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-find [data-ft="m"][aria-pressed="true"] .pkpl-fi{color:#F2CF62}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#1C1816;border-top:1px solid #3A3335}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow[hidden]{display:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow .pk-cta{flex:1;min-height:48px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow .pk-cta.pri{flex:2}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map:not(.pkpl-camps) .pkpl-cn{display:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map .pkpl-ics{opacity:1!important}
+@media (max-width:899px){
+#pkgl .pkgl-day h3 span{font:600 13px/1 var(--ds-font,'Bricolage Grotesque');color:#A89F92;margin-left:10px;letter-spacing:0;text-transform:none}
+#pkgl .pkgl-a27{display:block;width:100%;text-align:left;margin:4px 0 8px;padding:18px 16px;border:1px solid rgba(242,207,98,.45);border-radius:18px;background:rgba(242,207,98,.08);color:#F2EDE3;cursor:pointer}
+#pkgl .pkgl-a27 b{display:block;font:400 20px/1.15 var(--ds-font-display,'Pickathon 2014')!important;color:#F2CF62;margin-bottom:8px}
+#pkgl .pkgl-a27 span{display:block;font:500 15px/1.45 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6}
+#pkgl .pkgl-a27 i{display:inline-block;margin-top:12px;font:800 14px/1 var(--ds-font,'Bricolage Grotesque');font-style:normal;color:#F2CF62;min-height:24px}
+#pkgl .pkgl-arow{cursor:default}
+}
+@media (max-width:899px){#pkgl .pkgl-arow .pkgl-rt{flex:1;min-width:0;overflow-wrap:anywhere}#pkgl .pkgl-arow .pkgl-rt small{white-space:normal}}
+@media (max-width:899px){#pkgl .pkgl-arow{box-sizing:border-box;width:100%}}
