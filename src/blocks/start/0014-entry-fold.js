@@ -18,6 +18,8 @@
     '.lub.ds-fold .lub-sel{display:flex;align-items:baseline;gap:8px;margin:10px 0 0;font:700 15px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.08em}',
     '.gl-card .lub.ds-fold-in .lub-sel span{margin-left:8px;color:#C9C2B5;letter-spacing:0;text-transform:none;font-weight:600}',
     '.lub.ds-fold .lub-sel span{color:#C9C2B5;letter-spacing:0;text-transform:none}',
+    '.lub.ds-fold .lub-sel{white-space:nowrap;min-width:0;overflow:hidden}.lub.ds-fold .lub-sel .ds-snm{font:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis}.lub.ds-fold .lub-sel .ds-smo,.lub.ds-fold .lub-sel span{flex:none}',
+    '.lub.ds-fold .lub-sel .ds-smo{font-style:normal;font-size:.8em;letter-spacing:.04em;color:#F2CF62;opacity:.85}',
     '.lub.ds-fold .lub-c{margin-left:auto}',
     '.lub.ds-fold .lub-y{display:none!important}',
     /* entry card: the same control row under the title */
@@ -125,12 +127,17 @@
   function syncSel(B) {
     var t = B.querySelector('.lub-t'), m = B.querySelector('.lub-m'), k = B.querySelector('.lub-k'), sel = B.querySelector('.lub-sel');
     if (!sel || !t) return;
-    var tx = (t.textContent || '').trim() + (m && m.textContent ? ' ' + m.textContent.trim() : ''), kk = (k && k.textContent || '').trim();
+    var tx = (t.textContent || '').trim(), mo = (m && m.textContent || '').trim(), kk = (k && k.textContent || '').trim();
     var v = /schedule/i.test(kk) ? 'Schedule \u00b7 ' : '';
     /* schedule view: the day and time of day ride on the selection line (gray), not beside the series name where it would not fit */
     var c = B.querySelector('.lub2 .lub-c'), day = c ? (c.textContent || '').trim() : '';
-    var key = v + tx + '|' + day;
-    if (sel._t !== key) { sel._t = key; sel.textContent = v + tx; if (day) { var sp = document.createElement('span'); sp.textContent = day; sel.appendChild(sp); } }
+    var key = v + tx + '|' + mo + '|' + day;
+    /* Zale Dec 21 13:02 (picked "First pick + count"): this line never scrolls. The first pick gives way (it ends in "..." if it must),
+       while "+ 2 more" and the count always show in full; tapping the bar's filter spells every pick out */
+    if (sel._t !== key) { sel._t = key; sel.textContent = '';
+      var nm = document.createElement('b'); nm.className = 'ds-snm'; nm.textContent = v + tx; sel.appendChild(nm);
+      if (mo) { var em = document.createElement('em'); em.className = 'ds-smo'; em.textContent = mo; sel.appendChild(em); }
+      if (day) { var sp = document.createElement('span'); sp.textContent = day; sel.appendChild(sp); } }
   }
   function foldCard(C, B) {
     if (C.querySelector('.ds-fold-in')) return;
