@@ -209,6 +209,36 @@
       });
     } catch (x) {}
   }, 400);
+  /* Zale Dec 21 01:55-02:37 (R046 desktop): on a laptop the Farm runs the phone's glass flow inside one floating glass panel on the
+     left, with a margin above and below, and the map living underneath it (Farm's __pkGlassDesk opt-in, design_farm-400) */
+  /* desktop only: tablets and phones stay phone-style in both orientations (rulebook); follows the window if it is resized */
+  try {
+    var dmq = matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
+    window.__pkGlassDesk = dmq.matches;
+    var dset = function () { window.__pkGlassDesk = dmq.matches; try { if (window.__pkGlass && window.__pkGlass.desk) window.__pkGlass.desk(dmq.matches); } catch (x) {} };
+    if (dmq.addEventListener) dmq.addEventListener('change', dset); else if (dmq.addListener) dmq.addListener(dset);
+  } catch (x) {}
+  (function () {
+    var st = document.createElement('style'); st.id = 'ds-farm-desk';
+    st.textContent = '@media (min-width:900px) and (hover:hover) and (pointer:fine){' +
+      'html.pkgl-on #pkgl:not(#pkz){left:24px!important;top:88px!important;bottom:24px!important;right:auto!important;width:452px!important;height:auto!important;border-radius:30px;overflow:hidden;pointer-events:auto;' +
+        'background:rgba(30,26,28,.46);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3),0 30px 80px rgba(0,0,0,.45);transform:translateZ(0)}' +
+      'html.pkgl-on #pkgl .pkgl-ph:not(#pkz){position:absolute!important;left:10px!important;right:10px!important;top:10px!important;height:min(330px,42%)!important;bottom:auto!important;border-radius:22px;overflow:hidden}' +
+      'html.pkgl-on #pkgl .pkgl-card:not(#pkz){position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:calc(min(330px,42%) + 10px)!important;max-height:none!important;overflow:auto;overscroll-behavior:contain;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}' +
+      'html.pkgl-on .pkpl-gl,html.pkgl-on .pkpl-guide,html.pkgl-on .pkpl-side{visibility:hidden!important}' +
+      /* the guide's neighborhood picker: generous buttons in a row that scrolls sideways, kept apart from the experience pill */
+      'html.pkgl-on #pkgl .pkgl-embw:not(#pkz){display:block!important;overflow:visible!important;margin:10px 0 0!important}' +
+      'html.pkgl-on #pkgl .pkgl-embw .pkgl-pill:not(#pkz){display:inline-flex!important;margin:0 0 10px!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb:not(#pkz){overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;margin:0 -16px!important;padding:4px 16px 6px!important;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}html.pkgl-on #pkgl .pkgl-emb::-webkit-scrollbar{display:none}' +
+      'html.pkgl-on #pkgl .pkgl-emb .pkgl-em:not(#pkz){width:44px!important;height:44px!important;background:#F2EDE3!important}html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"] .pkgl-em:not(#pkz){background:#F2CF62!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb:not(#pkz){display:flex!important;flex-wrap:nowrap!important;gap:10px!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz){flex:none!important;width:96px!important;height:96px!important;border-radius:20px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz) img,html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz) svg{width:44px!important;height:44px!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz)::after{content:attr(aria-label);font:700 12.5px/1.1 var(--ds-font,"Bricolage Grotesque",sans-serif);color:#F2EDE3;white-space:nowrap}' +
+      'html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"]:not(#pkz){box-shadow:inset 0 0 0 2px #F2CF62!important;background:rgba(242,207,98,.12)!important}html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"]:not(#pkz)::after{color:#F2CF62}' +
+    '}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
   setInterval(function () {   /* Zale 00:57: any pinned title too long for its room scrolls like Spotify */
     try {
       var roots = [document]; var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) roots.push(lh.shadowRoot);
