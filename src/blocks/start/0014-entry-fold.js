@@ -36,6 +36,11 @@
     '.ds-sheet::before{content:"";position:absolute;left:0;right:0;top:calc(var(--ds-sheet-top,0px) - 22px);height:22px;border-radius:22px 22px 0 0;background:var(--ds-sheet-bg);pointer-events:none}',
     '.ds-fold-op .gl-card,.ds-fold-op .ds-gcard{z-index:7!important}',
     '.ds-fold-op{overflow:visible!important}',
+    /* R023 (Zale 19:16): the opening card is the cover (series, line, Liner notes); its controls unfold in the last part of the fold,
+       so they are there as the card locks into the pinned bar */
+    '.gl-card .lub.ds-fold-in,.ds-gcard .ds-wch.ds-fold-in{max-height:0;opacity:0;overflow:hidden;margin-top:0!important;margin-bottom:0!important;pointer-events:none}',
+    /* R017 (Zale 15:16, again 19:07): ahead tiles have no play ring; the 2027 Lineup tile opens the band on its photo with play there */
+    '.ss-lu27 .ss-q .ss-c[data-u]::after{display:none!important}',
     '.lub.ds-fold.ds-fold-on:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
     '.gl-card.ds-folding,.ds-gcard.ds-folding{overflow:hidden;will-change:height}',
     /* Watch series (R019, season picker): same fold; hero 3/4, card carries the seasons, the pinned bar is series big, seasons, selection small */
@@ -197,12 +202,16 @@
     f.h0 = f.C.offsetHeight; f.hb = f.B.offsetHeight;
     f.C.style.left = ''; f.C.style.right = ''; var cs = getComputedStyle(f.C); f.l0 = parseFloat(cs.left) || 0; f.r0 = parseFloat(cs.right) || 0;
     f.g = f.C.querySelector('.ds-grow'); if (f.t) { f.t.style.removeProperty('font-size'); f.t0 = parseFloat(getComputedStyle(f.t).fontSize) || 30; }
+    f.row = f.C.querySelector('.ds-fold-in');
+    if (f.row) { f.row.style.maxHeight = 'none'; f.row.style.opacity = '1'; f.rowH = f.row.offsetHeight; f.rowM = 12; f.row.style.maxHeight = ''; f.row.style.opacity = ''; f.h0 = f.C.offsetHeight; }
     f.shH = f.sh ? f.sh.offsetHeight : 0; f.lrH = f.lr ? f.lr.offsetHeight : 0;
     var lr = f.lu.getBoundingClientRect(), br = f.B.getBoundingClientRect();
     f.lu.style.setProperty('--ds-sheet-top', Math.round(br.bottom - lr.top + 12) + 'px');
   }
   function fold() {
-    if (!document.getElementById('ds-fold-top')) { var t = document.createElement('style'); t.id = 'ds-fold-top'; t.textContent = 'html.pk-dsfold.pk-dsfold .pk-fpbk{display:grid!important}'; document.head.appendChild(t); }
+    if (!document.getElementById('ds-fold-top')) { var t = document.createElement('style'); t.id = 'ds-fold-top'; t.textContent = 'html.pk-dsfold.pk-dsfold .pk-fpbk{display:grid!important}' +
+      /* Zale 19:10: in the installed app, search and tickets step aside while a bar is pinned (they return at the photo); the bar stays the card's own row */
+      '#pk-apptop .g:last-child{transition:opacity .2s ease}html.pk-apptop.pk-dsfold #pk-apptop .g:last-child,html.pk-apptop.ds-fpin #pk-apptop .g:last-child{opacity:0;pointer-events:none}'; document.head.appendChild(t); }
     var any = false;
     F.forEach(function (f) {
       if (!f.op.isConnected) return;
@@ -217,6 +226,7 @@
         f.C.style.height = Math.round(f.h0 + (f.hb - f.h0) * p) + 'px';
         if (f.sh) { f.sh.style.maxHeight = Math.round(f.shH * (1 - p)) + 'px'; f.sh.style.opacity = String(Math.max(0, 1 - p * 1.6)); f.sh.style.overflow = 'hidden'; }
         if (f.lr) f.lr.style.opacity = String(Math.max(0, 1 - p * 1.6));
+        if (f.row) { var q = Math.max(0, Math.min(1, (p - .35) / .65)); f.row.style.maxHeight = (f.rowH * q).toFixed(1) + 'px'; f.row.style.marginTop = (f.rowM * q).toFixed(1) + 'px'; f.row.style.opacity = String(q); f.row.style.pointerEvents = q > .9 ? 'auto' : 'none'; }
         /* Zale 16:38: the title keeps its size all the way up, so the pinned row is the card's own row */
         /* the card widens to the screen edges and squares its top corners as it reaches the top, and its title row slides right to clear the back button */
         f.C.style.left = (f.l0 * (1 - p)).toFixed(1) + 'px'; f.C.style.right = (f.r0 * (1 - p)).toFixed(1) + 'px';
@@ -228,6 +238,7 @@
         f.C.classList.remove('ds-folding'); f.C.style.height = '';
         if (f.sh) { f.sh.style.maxHeight = ''; f.sh.style.opacity = ''; }
         if (f.lr) f.lr.style.opacity = '';
+        if (f.row) { f.row.style.maxHeight = ''; f.row.style.marginTop = ''; f.row.style.opacity = ''; f.row.style.pointerEvents = ''; }
         if (f.t) f.t.style.removeProperty('font-size');
       }
       f.B.classList.toggle('ds-stuck', stuck); if (stuck && f.op.isConnected) any = true;

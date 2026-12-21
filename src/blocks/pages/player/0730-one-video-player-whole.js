@@ -2422,6 +2422,7 @@
       var ay = String(yr || '').match(/\d{4}/) || String(label || '').match(/(?:19|20)\d\d/) || String((list[0] && list[0].y) || '').match(/\d{4}/);
       ctx = { key: 'q:' + (label || (list[0] && list[0].u) || ''), show: label || (list[0] && list[0].a) || 'Pickathon', y: ay ? ay[0] : '', episodes: list.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, auto: 1 };
     }
+    if (ctx && !ctx.key) ctx.key = (ctx.chan ? 'ch:' : 'q:') + (ctx.show || label || '');   /* a list passed without a key (Home's Discoveries) still gets one, so it joins the one bar */
     curLab = label || '';
     curYr = yr || null;
     warm();
@@ -2746,7 +2747,7 @@
     /* Dec 20 15:16-15:20 (Zale, R017): Watch and past summers are archive: you came to watch, so the tile's tap opens the band and
        starts the video right away (pause brings back the full photo to read). The 2027 Lineup and the Farm are what's ahead: the tap
        opens the band on its photo, nothing plays, no player bar; play is on the photo. */
-    else if (ctx && (/^ser:/.test(ctx.key || '') || /^lu\d{4}$/.test(ctx.key || '')) && gbOn()) { gbOpen(); gbPlayGo(); }
+    else if (ctx && ctx.key !== 'lu27' && !/^(plc|place|placeyr):/.test(ctx.key || '') && gbOn()) { gbOpen(); gbPlayGo(); }   /* archive plays on tap (R017): every list but the 2027 Lineup and the Farm */
     else if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
     /* Dec 19 (glass pattern): a band from a lineup opens on its glass card; nothing plays until the card's play is tapped */
     else if (gbOn()) gbOpen();
@@ -6966,7 +6967,8 @@
      Nothing starts on the tap of a tile: the first play is the visitor's own tap on the card, so sound comes with it. */
   var GB = { el: null, ri: -1, loaded: -1, st: 'card', shuf: false, t: 0, hk: {}, bg: '' };
   /* lineups (2027, past summers) and, since Dec 19 21:48 (design_farm-379), a place's sets on the Farm (key plc:<id>) */
-  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && (luNP() || /^(plc|ser):/.test(shm.key || '')); }
+  /* Dec 20 18:01 (Zale: "make sure all of them match up"): every way into the player on phone gets the one bar (lineups, Watch series, Discoveries and other channels, artist pages, reels, single clips, the Farm) */
+  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && !!(shm.key || shm.chan); }
   var GBI = {
     dn: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     sh: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
@@ -6992,12 +6994,14 @@
          over the video so no tap ever reaches the host's own page; Tap for sound sits above the shield */
       '.pk-vo.pk-gb .pk-vo-fr::after{content:"";position:absolute;inset:0;z-index:20;background:transparent}',
       '.pk-vo.pk-gb .pk-vo-snd:not(#pkz#pkz#pkz#pkz){z-index:40!important;pointer-events:auto!important}',
-      '.pk-vo.pk-gb:not(.pk-vo-dock) .pk-bar,.pk-vo.pk-gb:not(.pk-vo-dock) .pk-vo-ln,.pk-vo.pk-gb .pk-vo-shr{display:none!important}',
+      '.pk-vo.pk-gb:not(.pk-vo-dock) .pk-bar,.pk-vo.pk-gb:not(.pk-vo-dock) .pk-vo-ln,.pk-vo.pk-gb .pk-vo-shr{display:none!important}' +
+      /* Dec 20 18:01: with the one card on, the older lockup (series name, season picker) and episode strip under the video never show through (Watch series) */
+      '.pk-vo.pk-gb:not(.pk-vo-dock) .pk-vo-cb:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb:not(.pk-vo-dock) .pk-vo-upw:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){display:none!important}',
       '.pk-vo.pk-gb.pk-gb-card:not(.pk-vo-dock) .pk-vo-bk{visibility:hidden}',
       '.pk-gbc{position:absolute;inset:0;z-index:300;overflow:hidden;background:#141112;color:var(--ds-text);font-family:var(--ds-font);touch-action:pan-y;overscroll-behavior:contain}',
       '.pk-vo-dock .pk-gbc,.pk-vo-idle .pk-gbc,.pk-gbc[hidden]{display:none!important}',
       /* the picture layers: the sharp photo (paused), the blurred photo (always under) */
-      '.pk-gbc .bgb,.pk-gbc .bgs{position:absolute;inset:0;pointer-events:none}',
+      '.pk-gbc .bgb,.pk-gbc .bgs{position:absolute;inset:0;pointer-events:none}.pk-gbc .bgb{overflow:hidden}'   /* Zale 19:16: the blend stays inside its own frame in every state (it washed over the video after a swipe to the next band) */,
       '.pk-gbc .bgb img{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(34px) saturate(1.4) brightness(.62);transform:scale(1.1)}',
       '.pk-gbc .bgs{transition:opacity .45s ease}',
       '.pk-gbc .bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}',
@@ -7005,7 +7009,7 @@
       '.pk-gbc.is-play .bgs{opacity:0}',
       /* while playing, the top (the video) is the player underneath, seen through */
       '.pk-gbc.is-play{background:none}',
-      '.pk-gbc.is-play .bgb{top:var(--gb-vh,220px)}',
+      '.pk-gbc.is-play .bgb{top:var(--gb-vh,220px);overflow:hidden}'   /* Zale 19:08 (Lyrics Born): while playing, the blend starts at the video's bottom edge and never washes over the video */,
       '.pk-gbc .sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}',
       '.pk-gbc .sc::-webkit-scrollbar{display:none}',
       '.pk-gbc.is-play .sc{top:var(--gb-vh,220px)}',
@@ -7358,7 +7362,9 @@
     g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
     g.querySelector('.gsl .ds-gt').textContent = a;
     var pn0 = g.querySelector('.gpin'); if (pn0) { var mk0 = g.querySelector('.kk img'); pn0.querySelector('img').src = (mk0 && mk0.src) || ''; pn0.querySelector('small').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : ''); pn0.querySelector('b').textContent = a; }
-    var tb = g.querySelector('.gdk .tb'); if (tb) { var P1 = gbPhotos(t); if (tb.getAttribute('src') !== (P1[0] || '')) tb.src = P1[0] || ''; if (t.po) tb.style.objectPosition = t.po; }
+    var tb = g.querySelector('.gdk .tb'); if (tb) { var P1 = gbPhotos(t), yv = (String(t.u || '').match(/[?&]v=([\w-]{11})/) || String(t.u || '').match(/youtu\.be\/([\w-]{11})/) || String(t.u || '').match(/\/embed\/([\w-]{11})/) || [])[1], src1 = P1[0] || (yv ? 'https://i.ytimg.com/vi/' + yv + '/mqdefault.jpg' : '');   /* no photo: the video's own frame (Watch episodes) */
+      if (!tb._dsErr) { tb._dsErr = 1; tb.addEventListener('error', function () { tb.style.visibility = 'hidden'; }); tb.addEventListener('load', function () { tb.style.visibility = ''; }); }
+      if (tb.getAttribute('src') !== src1) { tb.style.visibility = src1 ? '' : 'hidden'; tb.src = src1; } if (t.po) tb.style.objectPosition = t.po; }
     var dn = g.querySelector('.gdk .dn'); if (dn) { dn.querySelector('.dk').textContent = barK; dn.querySelector('b').textContent = a; }
     /* long names step the type down so they fit two lines, never an ellipsis (label standard) */
     function barFit(el) { if (!el) return; el.style.fontSize = ''; requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(el).fontSize) || 16; el.style.setProperty('-webkit-line-clamp', 'unset'); el.style.display = 'block'; var lh = fs * 1.1, rows = 2; while (el.scrollHeight > lh * rows + 2 && fs > 13) { if (fs <= 14 && rows === 2) { rows = 3; continue; } fs -= 1; lh = fs * 1.1; el.style.setProperty('font-size', fs + 'px', 'important'); }   /* two lines down to 14px, then a third line, floor 13px (text floor) */ } catch (x) {} }); }
