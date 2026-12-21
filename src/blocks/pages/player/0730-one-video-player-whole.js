@@ -7147,7 +7147,7 @@
          above the video so it is clear the player pulls down */
       '.pk-gbc .top:not(#pkz){position:fixed;top:0;left:0;right:0;z-index:30}',
       '.pk-gbc.is-play .top .hdl:not(#pkz#pkz){display:none}',
-      '.pk-gbc .top .hdl:not(#pkz){display:block;top:max(6px,calc(env(safe-area-inset-top,0px) - 13px));width:40px;height:5px;background:rgba(255,255,255,.6)}',
+      '.pk-gbc .top .hdl:not(#pkz){display:block;top:calc(env(safe-area-inset-top,0px) + 8px);width:40px;height:5px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.45)}',   /* Zale 01:02: the handle sits on the picture itself (the universal pull-down mark), not in a strip above it */
       '.pk-gbc .top .gc:not(#pkz){top:calc(env(safe-area-inset-top,0px) + 12px);background:rgba(20,17,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
       'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',   /* Zale 22:06: one play button in the mini (the ring beside the name), none on its picture */
       '.pk-gbc .gpin:not(#pkz){top:calc(var(--gb-vh,220px) + 6px)}',   /* R026: scrolled past the card, the band's row locks right under the video, never over it */
