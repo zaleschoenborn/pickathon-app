@@ -94,16 +94,19 @@
        full page; it hides only in the ticket steps and the full-size player. If the page already draws its own ticket there, ours stays away. */
     var tkr = /^#\/(tickets|checkout)/.test(location.hash || ''), full = H.classList.contains('pk-fullpg') || inView || H.classList.contains('pkgl-on');
     var vo = document.querySelector('.pk-vo:not(.pk-vo-dock):not([hidden])');
-    var own = false; [].forEach.call(document.querySelectorAll('.pkpl-tixd,[aria-label="Tickets"]'), function (e) { if (e.id === 'ds-fptk') return; var b = e.getBoundingClientRect(); if (b.width && b.top < 70 && b.left > innerWidth - 120 && getComputedStyle(e).visibility !== 'hidden') own = true; });
+    /* the page's own ticket counts only if it is really on top in that spot (the Farm's sits under its full page) */
+    var own = false; try { var hs = document.elementsFromPoint(innerWidth - 34, 34); for (var hi = 0; hi < hs.length; hi++) { var hn = hs[hi]; if (hn.id === 'ds-fptk' || (hn.closest && hn.closest('#ds-fptk'))) continue; own = !!(hn.closest && hn.closest('.pkpl-tixd,[aria-label="Tickets"]')); break; } } catch (x) {}
     var ft = document.getElementById('ds-fptk');
     if (!ft && document.body) {
       ft = document.createElement('button'); ft.type = 'button'; ft.id = 'ds-fptk'; ft.className = 'pk-fpbk'; ft.setAttribute('aria-label', 'Tickets');
       ft.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>';   /* the app's own ticket mark, same look */
       ft.onclick = function () { location.hash = (window.__pkTkSt && window.__pkTkSt.href) || '#/tickets'; };
       document.body.appendChild(ft);
-      var c2 = document.createElement('style'); c2.textContent = '#ds-fptk{left:auto!important;right:calc(12px + env(safe-area-inset-right,0px));display:none!important}html.ds-fptk-on:not(.pk-apptop) #ds-fptk{display:grid!important}' +
+      var c2 = document.createElement('style'); c2.textContent = '#ds-fptk{position:fixed!important;top:calc(12px + env(safe-area-inset-top,0px))!important;left:auto!important;right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:auto!important;width:44px!important;height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;place-items:center;color:#F2EDE3!important;background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;z-index:60;cursor:pointer;display:none!important}#ds-fptk svg{width:20px;height:20px}html.ds-fptk-on:not(.pk-apptop) #ds-fptk{display:grid!important}html.pkgl-on #ds-fptk{z-index:2147482000!important}' +
         /* the Farm's own share disc moves left of the ticket (one extra, never in the ticket's spot) */
         '#pkgl .pkgl-top .pkgl-sh{margin-right:52px}' +
+        /* Dec 21 09:09: the top discs are solid everywhere, the Farm's too, so Back, share and the ticket read as one set */
+        '#pkgl .pkgl-top .ds-gicon:not(#pkz){background:rgba(30,26,28,.93)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important}' +
         /* the app's right-hand buttons sit on the same line as the full page's Back (12px), so the pinned row reads as one row */
         'html.pk-apptop.pk-fullpg #pk-apptop .g:last-child{transform:translateY(4px)}';
       document.head.appendChild(c2);

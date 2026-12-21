@@ -7637,7 +7637,9 @@
     try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
     if (GB.mini) {
       GB.mini.querySelector('.ds-gt').textContent = a;
-      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = barK; barFit(GB.mini.querySelector('.ds-gt'));   /* mini is narrow: a lineup reads '3 of 85 · 2027' (bare year rule, Dec 14) */   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
+      /* Zale Dec 21 12:14-12:26 (Farm one glass unit): on the Farm the row inside the place card names the list it plays,
+         "PADDOCK MUSIC 3 of 15", so it reads right after the visitor moves on to another neighborhood */
+      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) { mk.textContent = barK; var ul = GB.mini.querySelector('.ds-gk .ds-ul'); if (!ul) { ul = document.createElement('b'); ul.className = 'ds-ul'; mk.parentNode.insertBefore(ul, mk); } ul.textContent = /^ser:/.test((shm && shm.key) || '') ? '' : (mlab || ''); } barFit(GB.mini.querySelector('.ds-gt'));   /* mini is narrow: a lineup reads '3 of 85 · 2027' (bare year rule, Dec 14) */   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
       var ms = GB.mini.querySelector('.stb');
       ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
     }

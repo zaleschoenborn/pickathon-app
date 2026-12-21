@@ -754,4 +754,58 @@
   document.addEventListener('scroll', onScroll, true);
   addEventListener('resize', function () { F.forEach(align); fold(); if (FM) { farmMeasure(); farmFold(); } });
   setInterval(function () { run(); farm(); }, 400);
+
+  /* Farm one glass unit (Zale Dec 21 12:14-12:26, mock farm_one_glass_unit_dec21_draft3; Design: Sitewide Rules builds it, the Farm
+     only provides its card). While something plays on the phone Farm:
+     - half view: the place card carries a handle and the player row lives inside the same glass at its bottom, under a hairline;
+     - full page: the player is the same glass bar at the bottom;
+     - pulled all the way down: the card folds to its title row resting on the player; pull up (or tap) to bring it back.
+     Music never switches by itself: moving to another neighborhood changes the card only; the row keeps naming its own list. */
+  (function () {
+    var H = document.documentElement;
+    var st = document.createElement('style'); st.id = 'ds-unit-css';
+    var D = '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz#pkz)';
+    st.textContent = '@media (max-width:899px){' +
+      /* the handle shows on every half card, playing or not: it says "pull me up" */
+      'html.pkgl-half #pkgl .pkgl-card::after{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(242,237,227,.55);pointer-events:none}' +
+      'html.ds-unit.pkgl-half #pkgl .pkgl-card{top:auto!important;bottom:8px!important;padding-bottom:98px!important}' +
+      'html.ds-unit.ds-ufold #pkgl#pkgl .pkgl-card.pkgl-card>:not(.pkgl-r1){display:none!important}' +
+      'html.ds-unit.ds-ufold #pkgl .pkgl-card{padding-top:20px!important}' +
+      /* the row: inside the card's glass, no box of its own */
+      'html.ds-unit.pkgl-half ' + D + '{left:12px!important;right:13px!important;bottom:8px!important;width:auto!important;height:86px!important;background:transparent!important;box-shadow:none!important;border-radius:0 0 26px 26px!important;border-top:1px solid rgba(242,237,227,.16)!important;overflow:hidden!important}' +
+      'html.ds-unit.pkgl-half ' + D + ' .pk-gbm .mh{display:none!important}' +
+      /* a smaller picture, so the list name and the band fit beside it */
+      'html.ds-unit ' + D + ' .pk-vo-fr{left:12px!important;top:20px!important;width:62px!important;height:44px!important;border-radius:9px!important}' +
+      'html.ds-unit ' + D + ' .pk-gbm.pk-gbm{left:84px!important;padding-left:0!important}html.ds-unit ' + D + ' .pk-gbm .pp{margin-left:4px!important}' +
+      'html.ds-unit ' + D + ' .pk-gbm .ds-gk{gap:6px}html.ds-unit ' + D + ' .pk-gbm .ds-gk svg{display:none}html.ds-unit ' + D + ' .pk-gbm .ds-gk .ds-ul{flex:0 1 auto;letter-spacing:.05em}html.ds-unit ' + D + ' .pk-gbm .ds-gk .mk:not(#pkz#pkz){flex:none;text-transform:none!important;letter-spacing:0!important;color:#C9C2B5!important;font-weight:600!important}' +
+      /* the full page: the same glass, as a bar */
+      'html.ds-unit:not(.pkgl-half) ' + D + '{left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;border-radius:24px!important;background:rgba(36,31,33,.55)!important;-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(242,237,227,.14)!important;overflow:hidden!important}' +
+      /* the list name leads the row's small line: gold caps, then the count */
+      '.pk-gbm .ds-gk .ds-ul{font:800 11px/1 var(--ds-font,"Bricolage Grotesque"),sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}' +
+      '.pk-gbm .ds-gk .ds-ul:empty{display:none}html:not(.pkgl-on) .pk-gbm .ds-gk .ds-ul{display:none}' +
+      '}';
+    document.head.appendChild(st);
+    setInterval(function () {
+      var dock = document.querySelector('.pk-vo.pk-gb.pk-vo-dock');
+      var on = innerWidth < 900 && H.classList.contains('pkgl-on') && !!dock && !!document.querySelector('#pkgl .pkgl-card');
+      H.classList.toggle('ds-unit', on);
+      if (!on || !H.classList.contains('pkgl-half')) H.classList.remove('ds-ufold');
+    }, 250);
+    /* pulling the half card down folds it onto the player; pulling up (or a tap) brings it back to half, not to the full page */
+    var y0 = null, onCard = false;
+    addEventListener('touchstart', function (e) {
+      if (!H.classList.contains('ds-unit') || !H.classList.contains('pkgl-half')) { y0 = null; return; }
+      var c = e.target.closest && e.target.closest('#pkgl .pkgl-card'); onCard = !!c;
+      y0 = c ? e.touches[0].clientY : null;
+    }, { capture: true, passive: true });
+    addEventListener('touchend', function (e) {
+      if (y0 == null) return;
+      var dy = e.changedTouches[0].clientY - y0; y0 = null;
+      if (H.classList.contains('ds-ufold')) {
+        if (dy < -40 || Math.abs(dy) < 8) { H.classList.remove('ds-ufold'); e.stopPropagation(); }
+        return;
+      }
+      if (dy > 60 && onCard && !(e.target.closest && e.target.closest('.pkgl-embw,.pkgl-emb'))) { H.classList.add('ds-ufold'); e.stopPropagation(); }
+    }, { capture: true, passive: true });
+  })();
 })();
