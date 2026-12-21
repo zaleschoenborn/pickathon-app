@@ -318,6 +318,9 @@
     '#pkgl .pkgl-card.ds-farm .pkgl-r1{display:flex!important;align-items:center;gap:12px}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-r1 .pkgl-tt{flex:1;min-width:0;display:flex!important;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:4px}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-gk{flex:0 0 100%}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-tt{display:block!important}#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-gt{display:inline!important;margin-right:8px!important}#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-tbtn{display:inline-grid!important;vertical-align:-4px}#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-tsub{display:block}' +
+    '#pkgl .pkgl-list.ds-lempty{display:none!important}' +
+    '#pkgl .pkgl-card.ds-farm .ds-tlw{white-space:nowrap}#pkgl .pkgl-card.ds-farm .ds-tlw .ds-tbtn{margin-left:10px}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-gt{flex:0 1 auto;min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;cursor:pointer}' +
     '#pkgl .pkgl-card.ds-farm .ds-tbtn{flex:none;width:30px;height:30px;padding:0;border:1.5px solid #F2CF62;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer}' +
     '#pkgl .pkgl-card.ds-farm .ds-tbtn svg{width:16px;height:16px;fill:none;stroke:#F2CF62;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}' +
@@ -332,8 +335,8 @@
     '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-r1{padding:0 46px!important}' +
     '#pkgl .pkgl-card .pkgl-embw{display:none!important}' +
     '#pkgl.ds-whole .pkgl-ph .pkgl-sl{position:relative;overflow:hidden}' +
-    '#pkgl.ds-whole .pkgl-ph .pkgl-sl::before{content:"";position:absolute;inset:-40px;background:var(--ds-bg) center/cover no-repeat;filter:blur(28px) brightness(.5) saturate(1.2);z-index:0}' +
-    '#pkgl.ds-whole .pkgl-ph .pkgl-sl img.pkgl-im{position:relative;z-index:1;object-fit:contain!important;object-position:50% 30%!important}' +
+    '#pkgl.ds-whole .pkgl-ph .pkgl-sl::before{content:"";position:absolute;inset:-40px;background:var(--ds-bg) center/cover no-repeat;filter:blur(30px) brightness(.72) saturate(1.15);z-index:0}' +
+    '#pkgl.ds-whole .pkgl-ph .pkgl-sl img.pkgl-im{position:relative;z-index:1;object-fit:contain!important;object-position:50% 36%!important}' +
     '#pkgl .pkgl-list[data-dsh]::before{content:attr(data-dsh);display:block;padding:24px 20px 6px;font:400 26px/1.05 "Pickathon 2014",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3}' +
     'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 64px)!important;min-height:520px}' +
     'html.pkgl-on:not(.pkgl-half) .pkgl-ser{display:none!important}' +
@@ -385,16 +388,16 @@
        taught; pinned, the card is just the title line and the days. */
     var tt = C.querySelector('.pkgl-tt'), gt = C.querySelector('.pkgl-tt .ds-gt') || C.querySelector('.ds-gt'), st0 = {};
     try { st0 = window.__pkGlass ? window.__pkGlass.state() : {}; } catch (x) {}
-    var pp = C.querySelector('.pkgl-emb [aria-pressed="true"]'), place = pp ? pp.getAttribute('aria-label') : '';
+    var pp = C.querySelector('.pkgl-emb [aria-pressed="true"]'), place = pp ? dsPlace(pp.getAttribute('aria-label')) : '';
     /* Zale 22:38 (R031): the title names the filter in words, big: "Paddock music lineup", "Music lineup" for the whole farm;
        the count sits small under it */
     var gnm = st0.e || ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim() || 'Music';
     var gl = { Architecture: ['Art & design', 'art'], Art: ['Art & design', 'art'], Mission: ['The mission', 'mission'], Sustainability: ['Sustainability', 'sustainability'] }[gnm];
-    if (gt) { var want = gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + gnm.toLowerCase() + ' lineup' : gnm + ' lineup'); if (gt.textContent !== want) gt.textContent = want; }
+    if (gt) { var want = gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + dsGw(gnm) + ' lineup' : gnm + ' lineup'); if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
     if (tt && gt && !tt.querySelector('.ds-tbtn')) {
       var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
       tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-      gt.parentNode.insertBefore(tb, gt.nextSibling);
+      (gt.querySelector('.ds-tlw') || gt).appendChild(tb);
       var sb = document.createElement('p'); sb.className = 'ds-tsub'; tt.appendChild(sb);
       [tb, gt, sb].forEach(function (el) { el.addEventListener('click', function (e) { e.stopPropagation(); fSheet(true, C); }); });
     }
@@ -406,7 +409,10 @@
     g.classList.toggle('ds-whole', whole);
     if (whole) [].forEach.call(g.querySelectorAll('.pkgl-ph .pkgl-sl'), function (sl) { var im = sl.querySelector('img.pkgl-im'); var u = im && (im.currentSrc || im.src); if (u && sl._u !== u) { sl._u = u; sl.style.setProperty('--ds-bg', 'url("' + u + '")'); } });
     var lst = g.querySelector('.pkgl-list'), pr2 = C.querySelector('.pkgl-emb [aria-pressed="true"]'), gd = ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim();
-    if (lst) { var hh = (pr2 ? pr2.getAttribute('aria-label') + ' ' + (gd ? gd.toLowerCase() + ' ' : '') : (gd || 'The farm') + ' ') + 'schedule'; if (lst.getAttribute('data-dsh') !== hh) lst.setAttribute('data-dsh', hh); }
+    /* the list header says what the list is; an empty list (no schedule for this guide or place) shows nothing, never "Nothing on ... yet" */
+    if (lst) { var gw = gl ? '' : dsGw(gnm) + ' ', hh = (pr2 ? dsPlace(pr2.getAttribute('aria-label')) + ' ' + gw : (gl ? gl[0] : gnm) + ' ') + 'schedule'; if (gl) hh = (pr2 ? dsPlace(pr2.getAttribute('aria-label')) + ' ' : '') + gl[0];
+      if (lst.getAttribute('data-dsh') !== hh) lst.setAttribute('data-dsh', hh);
+      var emp = /^\s*Nothing on /i.test(lst.textContent || ''); lst.classList.toggle('ds-lempty', emp); g.classList.toggle('ds-noList', emp); }
     var real = g.querySelector('.pkgl-ser .pkgl-cdays'), dd = C.querySelector('.ds-fdays');
     if (real && !dd) {
       dd = document.createElement('div'); dd.className = 'ds-fdays'; dd.setAttribute('role', 'tablist'); dd.setAttribute('aria-label', 'Days');
@@ -442,6 +448,8 @@
     if (!on) { FS.classList.remove('on'); FS._dim.classList.remove('on'); return; }
     FS._C = C; fFill(); FS._dim.classList.add('on'); void FS.offsetWidth; FS.classList.add('on');
   }
+  function dsPlace(n) { return n === 'Lucky' ? 'Lucky Barn' : n; }
+  function dsGw(g) { return g === 'DJs' ? 'DJ' : String(g).toLowerCase(); }
   function fFill() {
     var C = document.querySelector('#pkgl .pkgl-card') || FS._C; if (!C) return; FS._C = C;
     var st = {}; try { st = window.__pkGlass.state(); } catch (x) {}
