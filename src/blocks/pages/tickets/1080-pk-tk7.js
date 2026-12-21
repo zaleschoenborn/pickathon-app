@@ -4301,7 +4301,7 @@
       .join('');
     return (
       '<nav class="t8-strip" aria-label="Ticket steps">' +
-      (HM8 ? '' : '<button type="button" class="t8-leave ds-round" data-a="exit" aria-label="Leave tickets. Your order is kept."><span aria-hidden="true">✕</span></button>') +
+      (HM8 ? '<button type="button" class="t8-leave ds-round" data-a="hmexit" aria-label="Leave tickets. Your order is kept."><span aria-hidden="true">✕</span></button>' : '<button type="button" class="t8-leave ds-round" data-a="exit" aria-label="Leave tickets. Your order is kept."><span aria-hidden="true">✕</span></button>') +
       '<p class="t8-where"><b>' +
       nm(U.step) +
       '</b> · ' +
@@ -5326,6 +5326,15 @@
     }
     if (a === 'exit') {
       exit();
+      return;
+    }
+    /* Zale 01:10 + R011 (Studio, Dec 21 night): on Home the frame has X Leave too; it keeps the order and scrolls Home back up out of the frame */
+    if (a === 'hmexit') {
+      try {
+        var fr0 = document.querySelector('.t7-hm'), sc0 = fr0 && fr0.parentElement;
+        while (sc0 && sc0 !== document.body && !(sc0.scrollHeight > sc0.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(sc0).overflowY))) sc0 = sc0.parentElement;
+        (sc0 && sc0 !== document.body ? sc0 : document.scrollingElement).scrollBy({ top: -Math.round(window.innerHeight * 0.9), behavior: 'smooth' });
+      } catch (x) {}
       return;
     }
     if (a === 'haspass') {
