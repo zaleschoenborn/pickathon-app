@@ -102,7 +102,9 @@
       ft.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>';   /* the app's own ticket mark, same look */
       ft.onclick = function () { location.hash = (window.__pkTkSt && window.__pkTkSt.href) || '#/tickets'; };
       document.body.appendChild(ft);
-      var c2 = document.createElement('style'); c2.textContent = '#ds-fptk{position:fixed!important;top:calc(12px + env(safe-area-inset-top,0px))!important;left:auto!important;right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:auto!important;width:44px!important;height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;place-items:center;color:#F2EDE3!important;background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;z-index:60;cursor:pointer;display:none!important}#ds-fptk svg{width:20px;height:20px}html.ds-fptk-on:not(.pk-apptop) #ds-fptk{display:grid!important}html.pkgl-on #ds-fptk{z-index:2147482000!important}' +
+      var c2 = document.createElement('style'); c2.textContent = '#ds-fptk{position:fixed!important;top:calc(12px + env(safe-area-inset-top,0px))!important;left:auto!important;right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:auto!important;width:44px!important;height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;place-items:center;color:#F2EDE3!important;background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;z-index:60;cursor:pointer;display:none!important}#ds-fptk svg{width:20px;height:20px}' +
+        /* Zale Dec 21 (picked "Dark disc, gold mark"): one ticket disc sitewide, dark like Back, its mark gold; the Farm's own too */
+        '#ds-fptk svg,#pk-apptop .tk svg{color:#F2CF62!important;stroke:#F2CF62!important}html.ds-fptk-on:not(.pk-apptop) #ds-fptk{display:grid!important}html.pkgl-on #ds-fptk{z-index:2147482000!important}' +
         /* the Farm's own share disc moves left of the ticket (one extra, never in the ticket's spot) */
         '#pkgl .pkgl-top .pkgl-sh{margin-right:52px}' +
         /* Dec 21 09:09: the top discs are solid everywhere, the Farm's too, so Back, share and the ticket read as one set */
@@ -111,6 +113,9 @@
         'html.pk-apptop.pk-fullpg #pk-apptop .g:last-child{transform:translateY(4px)}';
       document.head.appendChild(c2);
     }
+    /* the Farm draws its own ticket disc with very strong rules; inline !important brings it to the one sitewide look (dark, gold mark) */
+    [].forEach.call(document.querySelectorAll('.pkpl-tixd'), function (e) { if (e._dsTk) return; e._dsTk = 1;
+      [['background', 'rgba(30,26,28,.93)'], ['color', '#F2CF62'], ['box-shadow', '0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)'], ['-webkit-backdrop-filter', 'none'], ['backdrop-filter', 'none'], ['width', '44px'], ['height', '44px']].forEach(function (p) { e.style.setProperty(p[0], p[1], 'important'); }); });
     H.classList.toggle('ds-fptk-on', full && !tkr && !vo && !own && window.innerWidth < 900);
   }, 700);
   /* Zale 01:32 (design_home-310): when a player opens over a page, everything playing behind it stops (preview loops on Home,
