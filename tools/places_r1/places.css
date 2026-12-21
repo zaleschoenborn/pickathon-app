@@ -3514,3 +3514,4 @@ html.pkgl-con #pkgl .pkgl-card{transform:translateY(16px)!important}
 html.pkgl-con.pkgl-full #pkgl .pkgl-ser{animation:pkRise var(--ds-dur,.26s) var(--ds-ease,ease-out)}
 html.pkgl-full #pkgl .pkgl-cap{animation:pkFade var(--ds-dur,.26s) var(--ds-ease,ease-out)}
 }
+@media (max-width:899px){#pkgl .pkgl-r1 .ds-gt.pkgl-gtl{font-size:18px;white-space:normal;line-height:1.1}}
