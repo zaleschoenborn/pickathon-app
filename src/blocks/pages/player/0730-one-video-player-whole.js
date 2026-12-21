@@ -3332,8 +3332,10 @@
       '.pk-vo-ln .pk-vo-sb{padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}',
       '.pk-vo-ln.open~.pk-vo-shf,.pk-vo-ss.open~.pk-vo-shf{display:none}',
       /* Dec 15 00:08: the cover over the frame (see covShow). Fades out .45s; appears fast (.18s) so a switch reads as one cut */
-      '.pk-vo-cov{position:absolute;inset:0;z-index:2;background:#000 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .3s ease}',
-      '.pk-vo-cov.on{opacity:1;transition:opacity .18s ease}',
+      /* Zale Dec 21 00:36: one band to the next is a crossfade, not a cut: the next band's picture dissolves in over the last frame, then
+         dissolves away into the new video */
+      '.pk-vo-cov{position:absolute;inset:0;z-index:2;background:#000 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .9s ease}',
+      '.pk-vo-cov.on{opacity:1;transition:opacity .7s ease}',
       '.pk-vo-vtap,.pk-vo-scr{display:none}.pk-vo-vm .pk-vo-vtap{display:block;position:absolute;inset:0 0 22px;z-index:1}',
       '.pk-vo-vm .pk-vo-scr{display:block;position:absolute;left:0;right:0;bottom:0;height:22px;z-index:3;cursor:pointer;touch-action:none;outline:0}',
       '.pk-vo-scr:before,.pk-vo-scr i{content:"";position:absolute;left:0;bottom:0;height:3px;transition:height .15s}.pk-vo-scr:before{right:0;background:rgba(242,237,227,.22)}',
@@ -3810,7 +3812,12 @@
          our gold line steps aside for YouTube's red one; our full-screen button stays */
       R + ' .pk-vo-fr.pk-vo-yt:not(.pk-vo-ld) .pk-dc-ov .in{bottom:66px}',
       R + ' .pk-vo-fr.pk-vo-yt .pk-dc-ov::before{height:62%}',
-      R + ':not(.pk-dc-idle) .pk-vo-fr.pk-vo-yt .pk-dc-pr{opacity:0}',   /* Zale 03:21: when the controls hide, a thin line inside the bottom of the frame says how far along (YouTube's own red bar shows while hovering) */
+      /* Zale Dec 21 00:35: a gold progress line along the bottom edge of the video at all times (YouTube too), and a soft dark band
+         that comes down over the top of the video with the controls, so the title space reads and YouTube's own top buttons (which
+         we don't use) sit under it out of reach */
+      R + ' .pk-dc-pr:not(#pkz){opacity:1!important;height:4px!important}',
+      R + ' .pk-dc-tg{position:absolute;left:0;right:0;top:0;height:120px;z-index:20;background:linear-gradient(rgba(12,10,11,.82),rgba(12,10,11,.45) 55%,rgba(12,10,11,0));transition:opacity .35s;pointer-events:auto}',
+      R + '.pk-dc-idle .pk-dc-tg{opacity:0;pointer-events:none}',   /* Zale 03:21: when the controls hide, a thin line inside the bottom of the frame says how far along (YouTube's own red bar shows while hovering) */
       R + ' .pk-dc-pr{transition:opacity .35s,height .35s}' + R + '.pk-dc-idle .pk-dc-pr{height:3px}',   /* our full screen stays on YouTube too (Zale 01:45): it takes our bar along */
       R + ' .pk-dc-ov .now{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;white-space:nowrap}',
       R + ' .pk-dc-ov .now .si{width:26px;height:26px;border-radius:5px;flex:none}',
@@ -4191,6 +4198,7 @@
         clearTimeout(DC.hov);
         DC.hov = setTimeout(function () { if (o && !PH.paused && !DC.in) o.classList.add('pk-dc-idle'); }, 1000);
       });
+      if (!box.querySelector('.pk-dc-tg')) box.appendChild(phEl('div', 'pk-dc-tg'));
       var pr = phEl('div', 'pk-dc-pr');
       pr.appendChild(phEl('i'));
       box.appendChild(pr);
