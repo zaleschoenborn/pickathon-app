@@ -2119,7 +2119,7 @@
       + '<button type="button" class="ds-ghook pkgl-hk">' + esc(GL.mode === 'place' ? (glLine(GL.e, GL.k) || glHook(GL.e)) : glHook(GL.e)) + '</button>'
       + (F ? '<button type="button" class="pkgl-up"><i>\u25b6</i> Up first: <b>' + esc(F.n) + '</b> \u00b7 ' + esc(F.w) + '</button>' : '')
       + '<div class="pkgl-embw"><button type="button" class="pkgl-pill" aria-haspopup="true">' + xpIcon(GL.e) + '<span>' + esc(XN(GL.e)) + '</span> \u25be</button><div class="ds-gemb pkgl-emb is-compact">' + L.map(function (k) { var on = k === cur; return '<button type="button" data-glk="' + k + '" aria-pressed="' + on + '" aria-label="' + esc(glNm(k)) + '"' + (k === shw ? ' class="pkgl-at"' : '') + '>' + glEmb(k, on) + '</button>'; }).join('') + '</div></div>'
-      + '<button type="button" class="pkgl-schrow"><b>Schedule \u2303</b><span>' + esc((GL.mode === 'place' ? 'Thu \u2013 Sun' : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + ' sets' : '')) + '</span></button>'
+      + '<button type="button" class="pkgl-schrow"><b>Schedule \u2303</b><span>' + esc((GL.mode === 'place' ? 'Thu \u2013 Sun' : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + (glLk(GL.e) === 'art' ? (GL.n === 1 ? ' build' : ' builds') : ' sets') : '')) + '</span></button>'
       + '<div class="pkgl-xpk" hidden>' + GLX.filter(function (x) { return glPlaces(x[0]).length; }).map(function (x) { var ok = GL.mode !== 'place' || glGal(x[0], GL.k).length; return '<button type="button" data-glx="' + x[0] + '"' + (x[0] === GL.e ? ' aria-pressed="true"' : '') + (ok ? '' : ' class="pkgl-off"') + '>' + xpIcon(x[0]) + '<span>' + XN(x[0]) + '</span></button>'; }).join('') + '</div>';
     var at = $('[data-glk="' + (cur || shw) + '"]', c); if (at) { var row = at.parentNode; row.scrollLeft = Math.max(0, at.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 2); }
   }
@@ -2134,9 +2134,18 @@
   }
   var GLWD = { Wed: ['Wed', 4], Thu: ['Thu', 5], Fri: ['Fri', 6], Sat: ['Sat', 7], Sun: ['Sun', 8] };
   function glDayOf(f) { var w = String(f || '').slice(0, 3); return GLWD[w] || [w, '']; }
+  function glArt(box, ks) {
+    var Y = {}; ks.forEach(function (k) { var b = BC && BC[k]; if (!b) return; (b.years || []).forEach(function (y) { var wl = (b.wl || {})[y[0]] || []; (Y[y[0]] = Y[y[0]] || []).push({ k: k, y: y[0], t: wl[0] || y[1] || '', d: wl[1] || '', i: y[2], p: y[3] || '50% 50%', c: ((b.csl || {})[y[0]] || [])[0] }); }); });
+    var yrs = Object.keys(Y).sort().reverse(), one = GL.mode === 'place', n = 0;
+    var h = '<section class="pkgl-day pkgl-art27"><h3>2027 <span>Next summer</span></h3><button type="button" class="pkgl-a27" data-pl="bwp"><b>' + esc(one ? 'What gets built at ' + glNm(ks[0]) + ' next?' : 'What gets built next?') + '</b><span>Every summer, architects and builders design something new on the farm, then it moves on to a home in the community. Build the 2027 one with us.</span><i>Build with us</i></button></section>';
+    yrs.forEach(function (y) { h += '<section class="pkgl-day" data-gld="a' + y + '"><h3>' + y + '</h3>' + Y[y].map(function (z) { n++; return '<div class="pkgl-row pkgl-arow"><span class="pkgl-th"><img src="' + esc(z.i) + '" alt="" loading="lazy" style="object-position:' + esc(z.p) + '"></span><span class="pkgl-rt"><b>' + esc(z.t || (glNm(z.k) + ' ' + y)) + '</b>' + (one ? '' : '<em>' + esc(glNm(z.k)) + '</em>') + (z.d ? '<small>' + esc(z.d) + '</small>' : '') + '</span></div>'; }).join('') + '</section>'; });
+    box.innerHTML = h; GL.n = n; GL.first = null; glCard(); glSer();
+  }
   function glList() {   /* Dec 20 (Zale 21:42): the schedule lives in the glass page: scroll down from the card into the days and sets */
     var box = $('.pkgl-list', GL.el); if (!box) return; var e = GL.e, chip = glLk(e), ks = GL.mode === 'place' ? [GL.k] : glPlaces(e), tok = GL.mode + '|' + e + '|' + ks.join(',');
-    if (box._tok === tok) return; box._tok = tok; box.innerHTML = '<p class="pkgl-ld">Loading the schedule…</p>'; GL.days = [];
+    if (box._tok === tok) return; box._tok = tok; GL.days = [];
+    if (chip === 'art') { glArt(box, ks); return; }   /* Dec 20 23:41 (Zale): Art has no schedule; it lists the builds by year, 2027 first as the way into Build with us */
+    box.innerHTML = '<p class="pkgl-ld">Loading the schedule…</p>';
     var go9 = function () { Promise.all(ks.map(function (k) { return window.__pkPlaceRows(k, { chip: chip }).then(function (R) { return { k: k, R: R }; }, function () { return { k: k, R: null }; }); })).then(function (A) {
       if (box._tok !== tok) return; var days = {}, order = [];
       A.forEach(function (x) { if (!x.R) return; x.R.days.forEach(function (d) { if (!days[d.id]) { days[d.id] = { f: d.f, hours: d.hours, rows: [] }; order.push(d.id); } }); });
@@ -2159,10 +2168,10 @@
     b.classList.toggle('pkgl-dayst', !!inL);
     if (inL) {   /* Zale 21:48 + Studio's console mock #4: scrolled into the schedule, the card is a slim glass console at the bottom: what's showing, the count, the days */
       var cur = GL.dayOn || (GL.days[0] || {}).id, ek = GL.mode === 'place' ? GL.k : '';
-      b.innerHTML = '<span class="pkgl-crow"><span class="ds-glogo pkgl-clogo">' + (ek ? glEmb(ek, 0) : xpIcon(GL.e)) + '</span><span class="pkgl-ctt"><span class="ds-gk">The Farm \u00b7 2027</span><span class="pkgl-cti">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : XN(GL.e)) + '</span></span><span class="ds-gcount"><b>' + (GL.n || 0) + '</b> sets</span></span>'
+      b.innerHTML = '<span class="pkgl-crow"><span class="ds-glogo pkgl-clogo">' + (ek ? glEmb(ek, 0) : xpIcon(GL.e)) + '</span><span class="pkgl-ctt"><span class="ds-gk">The Farm \u00b7 2027</span><span class="pkgl-cti">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : XN(GL.e)) + '</span></span><span class="ds-gcount"><b>' + (GL.n || 0) + '</b> ' + (glLk(GL.e) === 'art' ? (GL.n === 1 ? 'build' : 'builds') : 'sets') + '</span></span>'
         + '<span class="pkgl-cdays">' + GL.days.map(function (d) { return '<span class="pkgl-dd' + (d.id === cur ? ' on' : '') + '" data-gldj="' + d.id + '"><i>' + esc(d.w[0]) + '</i><b>' + esc(String(d.w[1])) + '</b></span>'; }).join('') + '</span>';
       b.setAttribute('aria-label', 'Days'); return; }
-    b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + ' sets' : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
+    b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + (glLk(GL.e) === 'art' ? (GL.n === 1 ? ' build' : ' builds') : ' sets') : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
     b.setAttribute('aria-label', 'Open the schedule');
   }
   function glPaint() {
@@ -2216,6 +2225,7 @@
       if (t.classList.contains('pkgl-bk')) { glBack(); return; }
       if (t.classList.contains('pkgl-sh')) { var u = location.href; try { if (navigator.share) navigator.share({ title: 'Pickathon \u00b7 The Farm', url: u }); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (e9) { } return; }
       if (t.classList.contains('pkgl-ser')) { var sc9 = $('.pkgl-sc', el); var dj = ev.target.closest('[data-gldj]'); if (dj) { var sec = $('[data-gld="' + dj.getAttribute('data-gldj') + '"]', el); if (sec) sc9.scrollTo({ top: $('.pkgl-list', el).offsetTop + sec.offsetTop - 74, behavior: calm() ? 'auto' : 'smooth' }); return; } sc9.scrollTo({ top: $('.pkgl-list', el).offsetTop - 70, behavior: calm() ? 'auto' : 'smooth' }); return; }
+      if (t.getAttribute('data-pl') === 'bwp') { go('build'); return; }
       if (t.classList.contains('pkgl-pill')) { var pk = $('.pkgl-xpk', el); pk.hidden = !pk.hidden; return; }
       if (t.classList.contains('pkgl-hk')) { t.classList.toggle('open'); return; }
       if (t.classList.contains('pkgl-schrow')) { var sc7 = $('.pkgl-sc', el); sc7.scrollTo({ top: Math.round(window.innerHeight * 0.55), behavior: calm() ? 'auto' : 'smooth' }); return; }

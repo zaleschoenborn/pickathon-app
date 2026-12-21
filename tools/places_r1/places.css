@@ -3504,3 +3504,13 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fshow .pk-cta.pri{flex:2}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map:not(.pkpl-camps) .pkpl-cn{display:none}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map .pkpl-ics{opacity:1!important}
+@media (max-width:899px){
+#pkgl .pkgl-day h3 span{font:600 13px/1 var(--ds-font,'Bricolage Grotesque');color:#A89F92;margin-left:10px;letter-spacing:0;text-transform:none}
+#pkgl .pkgl-a27{display:block;width:100%;text-align:left;margin:4px 0 8px;padding:18px 16px;border:1px solid rgba(242,207,98,.45);border-radius:18px;background:rgba(242,207,98,.08);color:#F2EDE3;cursor:pointer}
+#pkgl .pkgl-a27 b{display:block;font:400 20px/1.15 var(--ds-font-display,'Pickathon 2014')!important;color:#F2CF62;margin-bottom:8px}
+#pkgl .pkgl-a27 span{display:block;font:500 15px/1.45 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6}
+#pkgl .pkgl-a27 i{display:inline-block;margin-top:12px;font:800 14px/1 var(--ds-font,'Bricolage Grotesque');font-style:normal;color:#F2CF62;min-height:24px}
+#pkgl .pkgl-arow{cursor:default}
+}
+@media (max-width:899px){#pkgl .pkgl-arow .pkgl-rt{flex:1;min-width:0;overflow-wrap:anywhere}#pkgl .pkgl-arow .pkgl-rt small{white-space:normal}}
+@media (max-width:899px){#pkgl .pkgl-arow{box-sizing:border-box;width:100%}}
