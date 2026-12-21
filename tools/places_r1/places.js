@@ -2089,7 +2089,7 @@
     /* Dec 19 22:10-22:23 (Zale via Studio -738/-741/-743/-745/-749/-754): the compact panel. Row 1: cream logo tile, kicker over title, gold play (places);
        the hook on one line; "Up first"; the emblem row led by the experience pill; last row inside the card: SCHEDULE and the count. Never a second bar. */
     c.className = 'ds-glass ds-gcard pkgl-card pkgl-pick is-compact';
-    c.innerHTML = '<div class="pkgl-r1"><span class="ds-glogo pkgl-lt">' + (GL.mode === 'place' ? glEmb(GL.k, 0) : xpIcon(GL.e)) + '</span><div class="pkgl-tt"><p class="ds-gk">The Farm \u00b7 2027</p><h2 class="ds-gt' + (GL.mode === 'place' ? ' pkgl-gtp' : '') + '">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : XN(GL.e)) + '</h2></div>'
+    c.innerHTML = '<div class="pkgl-r1"><span class="ds-glogo pkgl-lt">' + (GL.mode === 'place' ? glEmb(GL.k, 0) : xpIcon(GL.e)) + '</span><div class="pkgl-tt"><p class="ds-gk">The Farm \u00b7 2027</p><h2 class="ds-gt' + (GL.mode === 'place' ? ' pkgl-gtp' + ((glNm(GL.k) + ' ' + XN(GL.e)).length > 15 ? ' pkgl-gtl' : '') : '') + '">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : XN(GL.e)) + '</h2></div>'
       + (F ? '<button type="button" class="ds-gplay pkgl-play" aria-label="Play ' + esc(glNm(GL.k) + ' ' + XN(GL.e)) + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>' : '') + '</div>'
       + '<button type="button" class="ds-ghook pkgl-hk">' + esc(GL.mode === 'place' ? (glLine(GL.e, GL.k) || glHook(GL.e)) : glHook(GL.e)) + '</button>'
       + (F ? '<button type="button" class="pkgl-up"><i>\u25b6</i> Up first: <b>' + esc(F.n) + '</b> \u00b7 ' + esc(F.w) + '</button>' : '')
