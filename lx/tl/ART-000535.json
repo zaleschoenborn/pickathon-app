@@ -2,7 +2,7 @@
  "art_id": "ART-000535",
  "name": "Humbird",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -43,7 +43,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019-08",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021-10",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024-04",
@@ -88,7 +94,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024-04",
@@ -104,7 +112,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -135,7 +145,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-09",
@@ -151,7 +163,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -159,27 +173,20 @@
    "date": "2017-07-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hook & Ladder Theater",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hook & Ladder Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000535"
-  },
-  {
-   "date": "2017-07-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hook & Ladder Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000535"
   },
   {
    "date": "2023-04-27",
    "tier": 1,
    "word": "Halls",
-   "venue": "Pablo Center at The Confluence",
+   "label": "Now playing halls",
+   "evidence_venue": "Pablo Center at The Confluence",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000535"
   }
  ]

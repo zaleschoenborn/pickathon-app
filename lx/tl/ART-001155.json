@@ -2,7 +2,7 @@
  "art_id": "ART-001155",
  "name": "The Barbaras",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 5
  },
@@ -35,7 +35,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2022",
@@ -51,7 +53,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024",
@@ -88,7 +92,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025-09",
@@ -104,7 +110,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-07",
@@ -120,7 +128,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -128,18 +138,10 @@
    "date": "2013-02-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hi-Tone",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hi-Tone",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001155"
-  },
-  {
-   "date": "2013-02-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hi-Tone",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001155"
   }
  ]

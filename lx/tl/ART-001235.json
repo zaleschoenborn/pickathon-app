@@ -2,7 +2,7 @@
  "art_id": "ART-001235",
  "name": "The Weather Station",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,12 +13,12 @@
  "counts": {
   "beats": 14,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
  "story": {
-  "closed": "Tamara Lindeman was a child actor in Toronto before she was a songwriter, and she has made music as The Weather Station since 2006. Pickathon spotlighted her in June 2015 as a Canadian folk songwriter who had sung with Field Report and Doug Paisley, making her Pendarvis Farm debut.",
+  "closed": "Tamara Lindeman was a child actor in Toronto before she was a songwriter, and she has made music as The Weather Station since 2006. In 2015 she made her Pendarvis Farm debut, a Canadian folk songwriter who had sung with Field Report and Doug Paisley.",
   "p2": "She played the Treeline Stage and the Lucky Barn that summer with Loyalty. Her self-titled fourth, self-produced and moving toward a fuller band sound, came out in October 2017, and she brought it back in 2018 after touring with The War On Drugs, The Mountain Goats and Damien Jurado.",
   "p3": "Ignorance came out February 5, 2021 and made 31 best of 2021 lists, from The Guardian to Pitchfork, and it was shortlisted for the Polaris Music Prize. Lindeman has said the title describes moving through denial into understanding. Her next album, How Is It That I Should Look At The Stars, followed in 2022 and made The Guardian's list again.",
   "caption_2026": "Folk songs, then Ignorance",
@@ -40,7 +40,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011-08",
@@ -55,7 +57,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -71,7 +75,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -86,7 +92,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017",
@@ -102,7 +110,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017",
@@ -117,7 +127,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-10",
@@ -132,7 +144,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The self-titled fourth album came out Oct 6"
+   ]
   },
   {
    "date": "2018",
@@ -147,7 +163,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2018",
@@ -162,7 +180,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -177,7 +197,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2021",
@@ -193,7 +215,9 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2021-09",
@@ -208,7 +232,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2022",
@@ -223,7 +249,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025",
@@ -238,7 +266,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -246,90 +276,30 @@
    "date": "2011-12-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Gordon Best Theatre",
+   "label": "Now playing clubs",
+   "evidence_venue": "Gordon Best Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001235"
-  },
-  {
-   "date": "2011-12-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Gordon Best Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001235"
   },
   {
    "date": "2015-10-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Burl's Creek Event Grounds",
+   "label": "Now playing theaters",
+   "evidence_venue": "Burl's Creek Event Grounds",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001235"
-  },
-  {
-   "date": "2015-10-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Massey Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001235"
   },
   {
    "date": "2016-10-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Corona Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Corona Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001235"
-  },
-  {
-   "date": "2017-12-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Le Cercle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001235"
-  },
-  {
-   "date": "2018-04-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pustervik",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001235"
-  },
-  {
-   "date": "2020-01-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dominion Telegraph Event Centre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001235"
-  },
-  {
-   "date": "2021-11-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Capital Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001235"
-  },
-  {
-   "date": "2026-10-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sonic Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001235"
   }
  ]

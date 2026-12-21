@@ -2,7 +2,7 @@
  "art_id": "ART-000564",
  "name": "Jackstraw",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2001,
   2003,
@@ -21,7 +21,7 @@
  "counts": {
   "beats": 14,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 10
  },
@@ -49,7 +49,9 @@
    "dup_of": "",
    "copy_date": "1997",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1997",
@@ -64,7 +66,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Portland"
+   ]
   },
   {
    "date": "2001",
@@ -89,7 +95,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2003",
@@ -114,7 +122,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2003-02",
@@ -130,7 +140,9 @@
    "dup_of": "",
    "copy_date": "Feb 2003",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005",
@@ -155,7 +167,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2007",
@@ -192,7 +206,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2009",
@@ -223,7 +239,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2012",
@@ -238,7 +256,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Portland bluegrass quartet who"
+   ]
   },
   {
    "date": "2012-04",
@@ -254,7 +276,9 @@
    "dup_of": "",
    "copy_date": "Apr 2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -285,7 +309,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2022",
@@ -316,7 +342,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2022",
@@ -331,7 +359,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-10",
@@ -347,7 +377,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -355,54 +387,30 @@
    "date": "2001-11-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Vogue",
+   "label": "Now playing halls",
+   "evidence_venue": "The Vogue",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000564"
-  },
-  {
-   "date": "2001-11-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Vogue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000564"
   },
   {
    "date": "2003-05-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "McMenamins Crystal Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000564"
-  },
-  {
-   "date": "2003-05-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000564"
   },
   {
    "date": "2006-12-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Sam Bond's Garage",
+   "label": "Now playing clubs",
+   "evidence_venue": "Sam Bond's Garage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000564"
-  },
-  {
-   "date": "2006-12-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sam Bond's Garage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000564"
   }
  ]

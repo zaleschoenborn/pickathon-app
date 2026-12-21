@@ -2,7 +2,7 @@
  "art_id": "ART-000420",
  "name": "Ezra Furman",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2016,
   2018
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 20,
   "repeats": 2,
-  "rooms": 16,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
@@ -43,7 +43,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2008-10",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011-04",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012-02",
@@ -88,7 +94,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013-10",
@@ -103,7 +111,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014-09",
@@ -118,7 +128,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015",
@@ -134,7 +146,9 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015",
@@ -149,7 +163,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015-07",
@@ -164,7 +180,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Perpetual Motion People (Jul 10"
+   ]
   },
   {
    "date": "2016",
@@ -207,7 +227,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018",
@@ -250,7 +272,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018",
@@ -265,7 +289,9 @@
    "from": "career_points",
    "dup_of": "RET:01212",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-02",
@@ -280,7 +306,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018-02",
@@ -296,7 +324,11 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Transangelic Exodus"
+   ]
   },
   {
    "date": "2019",
@@ -311,7 +343,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -326,7 +360,9 @@
    "from": "career_points",
    "dup_of": "RET:01214",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -342,7 +378,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021-04",
@@ -357,7 +395,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -372,7 +412,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025",
@@ -388,7 +430,9 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -396,144 +440,30 @@
    "date": "2007-07-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Wilbert's Food & Music",
+   "label": "Now playing clubs",
+   "evidence_venue": "Wilbert's Food & Music",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2007-07-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wilbert's Food & Music",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000420"
   },
   {
    "date": "2009-04-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "Bluebird Nightclub",
+   "label": "Now playing halls",
+   "evidence_venue": "Bluebird Nightclub",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000420"
   },
   {
    "date": "2009-09-29",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2009-10-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2010-11-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Der Rathskeller, Memorial Union, University of Wisconsin",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2011-11-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2012-04-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Der Rathskeller, Memorial Union, University of Wisconsin",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2014-09-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scala",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2015-10-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Limelight",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2017-04-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2018-06-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Jäähalli",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2019-11-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pustervik",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2022-11-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2023-08-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cambridge Junction",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000420"
-  },
-  {
-   "date": "2026-02-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Forum Kentish Town",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000420"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000030",
  "name": "Alice Gerrard",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "1966",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "1975",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1995",
@@ -88,7 +94,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2001",
@@ -103,7 +111,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2013",
@@ -118,7 +128,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014-09",
@@ -133,7 +145,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -164,7 +178,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2015",
@@ -179,7 +195,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2017",
@@ -195,7 +213,9 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2018-09",
@@ -210,7 +230,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Sing Me Back Home: The D.C. Tapes"
+   ]
   },
   {
    "date": "2025",
@@ -226,7 +250,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-03",
@@ -242,7 +268,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -250,63 +278,30 @@
    "date": "1998-06-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Freight & Salvage",
+   "label": "Now playing clubs",
+   "evidence_venue": "Freight & Salvage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000030"
-  },
-  {
-   "date": "1998-06-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight & Salvage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000030"
   },
   {
    "date": "2015-09-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Blue Ridge Music Center",
+   "label": "Now playing theaters",
+   "evidence_venue": "Blue Ridge Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000030"
-  },
-  {
-   "date": "2015-09-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Blue Ridge Music Center",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000030"
   },
   {
    "date": "2018-04-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000030"
-  },
-  {
-   "date": "2018-04-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000030"
-  },
-  {
-   "date": "2019-10-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sweetwater Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000030"
   }
  ]

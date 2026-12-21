@@ -2,7 +2,7 @@
  "art_id": "ART-001054",
  "name": "Searows",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,11 @@
    "dup_of": "",
    "copy_date": "Sep 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Guard Dog"
+   ]
   },
   {
    "date": "2023",
@@ -51,7 +55,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -88,7 +94,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2024",
@@ -104,7 +112,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-01",
@@ -120,7 +130,9 @@
    "dup_of": "",
    "copy_date": "Jan 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -128,63 +140,30 @@
    "date": "2023-11-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Old Church Concert Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Old Church Concert Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001054"
-  },
-  {
-   "date": "2023-11-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Old Church Concert Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001054"
   },
   {
    "date": "2024-06-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hollywood Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Hollywood Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001054"
-  },
-  {
-   "date": "2024-09-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Village Underground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001054"
-  },
-  {
-   "date": "2025-10-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hoxton Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001054"
   },
   {
    "date": "2026-04-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Vicar Street",
+   "label": "Now playing theaters",
+   "evidence_venue": "Vicar Street",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001054"
-  },
-  {
-   "date": "2026-05-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Danforth Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001054"
   }
  ]

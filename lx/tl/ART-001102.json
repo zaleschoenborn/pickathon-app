@@ -2,7 +2,7 @@
  "art_id": "ART-001102",
  "name": "Soul Glo",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2022
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 11,
   "repeats": 1,
-  "rooms": 7,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Soul Glo is a Philadelphia hardcore band that had just signed to Epitaph when Pickathon added them to the 2022 lineup in May. Songs to Yeet at the Sun had made two year-end lists in 2020.",
-  "p2": "They played Cherry Hill on Saturday and the Galaxy Barn on Sunday. Pickathon's wrap of the last day counted them among the rock and roll that carried it, and Diaspora Problems ended 2022 on 31 year-end lists.",
-  "p3": "Pickathon's 2022 video series came back in March 2023 with their set, along with Margo Cilker and Gabe Lee. Diaspora Problems was still on a 2026 year-end list, ranked by user score.",
+  "closed": "In March 2022, two weeks before Diaspora Problems came out on Epitaph, Soul Glo sat in a North Philadelphia rehearsal room of chipped instruments and a heater that could not hold off winter, laughing about how rough the two months had been.",
+  "p2": "Singer Pierce Jordan, guitarist GG Guerra and drummer TJ Stevenson had just seen guitarist Ruben Polo leave after playing on the album. Part of its sound traced to pandemic nights spent on dembow. They played Pickathon that year.",
+  "p3": "Rolling Stone ranked Diaspora Problems 71st on its 2026 list of the 100 greatest punk albums. In September 2026 Soul Glo announced NA I'M GON GRAB ALLAT for Epitaph on January 15, with guests including Tunde Adebimpe of TV on the Radio, MIKE and Eugene Robinson. Jordan said the lyrics are largely about failures in his relationships with other men.",
   "caption_2026": "Philly hardcore",
   "subject": "Soul Glo",
   "title": "Diaspora Problems, on 31 lists in 2022",
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -88,7 +92,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2022",
@@ -104,7 +110,9 @@
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022-03",
@@ -120,7 +128,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023",
@@ -135,7 +145,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023",
@@ -150,7 +162,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024-03",
@@ -165,7 +179,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2024-03",
@@ -180,7 +196,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2026-05",
@@ -196,7 +214,11 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 71"
+   ]
   },
   {
    "date": "2026-09",
@@ -212,7 +234,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -220,63 +244,20 @@
    "date": "2014-07-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mojo's",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mojo's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001102"
-  },
-  {
-   "date": "2014-07-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mojo's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001102"
   },
   {
    "date": "2015-03-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Blue Note",
+   "label": "Now playing halls",
+   "evidence_venue": "The Blue Note",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001102"
-  },
-  {
-   "date": "2016-12-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Majestic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001102"
-  },
-  {
-   "date": "2018-11-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kung Fu Necktie",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001102"
-  },
-  {
-   "date": "2022-09-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Key Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001102"
-  },
-  {
-   "date": "2024-07-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The 27 Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001102"
   }
  ]

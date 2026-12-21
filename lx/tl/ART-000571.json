@@ -2,7 +2,7 @@
  "art_id": "ART-000571",
  "name": "Jalen Ngonda",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 12,
   "repeats": 3,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017",
@@ -91,7 +93,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -106,7 +110,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023",
@@ -122,7 +128,9 @@
    "dup_of": "EV:RM0048448",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023",
@@ -137,7 +145,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023",
@@ -152,7 +162,9 @@
    "from": "career_points",
    "dup_of": "EV:RM0048448",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023",
@@ -167,7 +179,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born near Washington"
+   ]
   },
   {
    "date": "2023-09",
@@ -182,7 +198,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Come Around and Love Me"
+   ]
   },
   {
    "date": "2024-08",
@@ -197,7 +217,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025-01",
@@ -212,7 +234,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2026",
@@ -227,7 +251,9 @@
    "from": "career_points",
    "dup_of": "RET:02315",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -243,7 +269,9 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -251,54 +279,30 @@
    "date": "2016-07-18",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Servant Jazz Quarters (SJQ)",
+   "label": "Now playing clubs",
+   "evidence_venue": "Servant Jazz Quarters (SJQ)",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000571"
-  },
-  {
-   "date": "2016-07-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Servant Jazz Quarters (SJQ)",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000571"
   },
   {
    "date": "2019-05-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "Boiler Shop",
+   "label": "Now playing halls",
+   "evidence_venue": "Boiler Shop",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000571"
-  },
-  {
-   "date": "2019-05-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boiler Shop",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000571"
   },
   {
    "date": "2024-06-28",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Théâtre Antique de Vienne",
+   "label": "Now playing theaters",
+   "evidence_venue": "Théâtre Antique de Vienne",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000571"
-  },
-  {
-   "date": "2025-10-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Apollo Manchester",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000571"
   }
  ]

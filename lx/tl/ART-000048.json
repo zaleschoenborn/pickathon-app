@@ -2,7 +2,7 @@
  "art_id": "ART-000048",
  "name": "Angel Olsen",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 18,
   "repeats": 2,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014",
@@ -73,7 +75,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014",
@@ -88,7 +92,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2014",
@@ -103,7 +109,9 @@
    "from": "career_points",
    "dup_of": "RET:02056",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014-06",
@@ -119,7 +127,9 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015",
@@ -134,7 +144,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016",
@@ -150,7 +162,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016",
@@ -165,7 +179,9 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-08",
@@ -180,7 +196,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017",
@@ -195,7 +213,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017",
@@ -210,7 +230,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017-02",
@@ -225,7 +247,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017-12",
@@ -240,7 +264,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -255,7 +281,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019-10",
@@ -270,7 +298,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2020",
@@ -285,7 +315,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -301,7 +333,9 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023",
@@ -316,7 +350,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -324,108 +360,40 @@
    "date": "2010-09-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Schubas Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Schubas Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2010-09-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Schubas Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000048"
   },
   {
    "date": "2012-09-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Muziekgebouw Frits Philips",
+   "label": "Now playing halls",
+   "evidence_venue": "Muziekgebouw Frits Philips",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000048"
   },
   {
    "date": "2014-04-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2014-10-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Feierwerk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2015-10-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2017-12-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Riviera Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2021-06-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Gov",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000048"
   },
   {
    "date": "2022-08-02",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2022-08-18",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Leader Bank Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2023-02-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "College Street Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000048"
-  },
-  {
-   "date": "2024-09-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Libbey Bowl",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000048"
   }
  ]

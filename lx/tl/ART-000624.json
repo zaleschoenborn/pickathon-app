@@ -2,7 +2,7 @@
  "art_id": "ART-000624",
  "name": "Jonny's Day Out",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2025,
   2026
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -59,7 +59,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026",
@@ -96,7 +98,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -111,7 +115,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -127,7 +133,11 @@
    "dup_of": "",
    "copy_date": "Jun 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "JDO"
+   ]
   },
   {
    "date": "2026-09",
@@ -143,7 +153,9 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-12-31",
@@ -160,7 +172,9 @@
    "dup_of": "",
    "url": "https://www.livewireradio.org/episodes/737",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -168,27 +182,20 @@
    "date": "2026-06-27",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hawthorne Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Hawthorne Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000624"
   },
   {
    "date": "2026-07-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Kilby Court",
+   "label": "Now playing clubs",
+   "evidence_venue": "Kilby Court",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000624"
-  },
-  {
-   "date": "2026-07-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kilby Court",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000624"
   }
  ]

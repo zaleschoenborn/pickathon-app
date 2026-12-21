@@ -2,7 +2,7 @@
  "art_id": "ART-000129",
  "name": "Breathe Owl Breathe",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2009,
   2010,
@@ -18,7 +18,7 @@
  "counts": {
   "beats": 11,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 7
  },
@@ -45,7 +45,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004",
@@ -61,7 +63,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2004",
@@ -76,7 +80,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Trio of Micah Middaugh"
+   ]
   },
   {
    "date": "2009",
@@ -125,7 +133,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2010",
@@ -156,7 +166,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2010-09",
@@ -171,7 +183,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011",
@@ -208,7 +222,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2013",
@@ -257,7 +273,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2013-01",
@@ -273,7 +291,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2013-10",
@@ -289,7 +309,9 @@
    "dup_of": "",
    "copy_date": "Oct 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-12-22",
@@ -306,7 +328,9 @@
    "dup_of": "",
    "url": "https://www.thealluvion.org/tickets/alluvion-presents-breathe-owl-breathe",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -314,27 +338,20 @@
    "date": "2010-06-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Ark",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Ark",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000129"
-  },
-  {
-   "date": "2010-07-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Cedar Cultural Center",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000129"
   },
   {
    "date": "2013-08-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "City Opera House",
+   "label": "Now playing halls",
+   "evidence_venue": "City Opera House",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000129"
   }
  ]

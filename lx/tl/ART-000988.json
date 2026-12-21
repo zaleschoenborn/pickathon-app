@@ -2,7 +2,7 @@
  "art_id": "ART-000988",
  "name": "Reb & the Good News",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 3
  },
@@ -35,7 +35,11 @@
    "dup_of": "",
    "copy_date": "May 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Wings"
+   ]
   },
   {
    "date": "2025-07",
@@ -50,7 +54,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Reb & the Good News"
+   ]
   },
   {
    "date": "2026",
@@ -75,7 +83,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-09",
@@ -91,7 +101,9 @@
    "dup_of": "",
    "copy_date": "Sep 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -99,18 +111,10 @@
    "date": "2024-08-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Shrine Basement, Shrine Social Club",
+   "label": "Now playing halls",
+   "evidence_venue": "Shrine Basement, Shrine Social Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000988"
-  },
-  {
-   "date": "2024-08-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Shrine Basement, Shrine Social Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000988"
   }
  ]

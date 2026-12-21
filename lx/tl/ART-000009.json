@@ -2,7 +2,7 @@
  "art_id": "ART-000009",
  "name": "A Giant Dog",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,11 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Ellis"
+   ]
   },
   {
    "date": "2012",
@@ -58,7 +62,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012",
@@ -73,7 +79,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -89,7 +97,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -126,7 +136,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2016-05",
@@ -142,7 +154,11 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "A Merge deal"
+   ]
   },
   {
    "date": "2017",
@@ -157,7 +173,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019-09",
@@ -172,7 +190,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023",
@@ -188,7 +208,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023-08",
@@ -203,7 +225,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -211,108 +235,30 @@
    "date": "2010-01-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Emo's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Emo's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000009"
-  },
-  {
-   "date": "2010-01-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000009"
   },
   {
    "date": "2010-08-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Saturn Bar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Saturn Bar",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000009"
   },
   {
    "date": "2011-07-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000009"
-  },
-  {
-   "date": "2011-11-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000009"
-  },
-  {
-   "date": "2013-02-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hotel Vegas",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000009"
-  },
-  {
-   "date": "2014-12-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Marquee Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000009"
-  },
-  {
-   "date": "2015-02-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Grand",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000009"
-  },
-  {
-   "date": "2016-02-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paper Tiger",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000009"
-  },
-  {
-   "date": "2021-09-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Launchpad",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000009"
-  },
-  {
-   "date": "2022-07-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Outdoor, Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000009"
-  },
-  {
-   "date": "2024-08-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Launchpad",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000009"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000726",
  "name": "Lido Pimienta",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2019
  ],
@@ -15,17 +15,17 @@
  "counts": {
   "beats": 13,
   "repeats": 2,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Lido Pimienta was born in Barranquilla, Colombia, and has been based in Toronto since 2005. Her album La Papessa, from 2016, won the 2017 Polaris Music Prize, the first non-English or French album to win.",
-  "p2": "She played the farm in 2019. That year a song featuring her, Magic, was also nominated in the Polaris Prize's Performances category.",
-  "p3": "",
-  "caption_2026": "Barranquilla to Toronto",
+  "closed": "Lido Pimienta, born in Barranquilla, Colombia, has been based in Toronto since 2005. In 2017 her album La Papessa won the Polaris Music Prize, the first non-English or French album to win.",
+  "p2": "She played the farm in 2019, the Curation on Friday, the Woods Stage on Saturday and the Lucky Barn on Sunday. Her third album, Miss Colombia, came out in April 2020 on Anti-, and she calls it a cynical love letter to her home country.",
+  "p3": "It made nine year-end lists in 2020, was shortlisted for the Polaris Prize and nominated for a Latin Grammy, and in 2021 earned a Grammy nomination in the Latin rock, urban or alternative category and a Juno nomination for recording package of the year.",
+  "caption_2026": "Polaris winner, Colombia to Toronto",
   "subject": "Lido Pimienta",
-  "title": "La Papessa",
+  "title": "La Papessa to Miss Colombia",
   "file": "shelf_story_live.csv"
  },
  "beats": [
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born in Barranquilla"
+   ]
   },
   {
    "date": "2016-10",
@@ -57,7 +61,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -73,7 +79,9 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2019",
@@ -116,7 +124,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2020",
@@ -131,7 +141,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2020",
@@ -146,7 +158,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2020",
@@ -161,7 +175,9 @@
    "from": "career_points",
    "dup_of": "EV:RM0060003",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020-04",
@@ -177,7 +193,11 @@
    "dup_of": "EV:RM0060003",
    "copy_date": "Apr 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Miss Colombia"
+   ]
   },
   {
    "date": "2021",
@@ -192,7 +212,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2021",
@@ -208,7 +230,9 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2022",
@@ -223,7 +247,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025-05",
@@ -238,7 +264,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-07",
@@ -253,7 +281,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -261,108 +291,40 @@
    "date": "2013-11-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Garrison",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Garrison",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000726"
-  },
-  {
-   "date": "2013-11-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Garrison",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000726"
   },
   {
    "date": "2014-05-03",
    "tier": 1,
    "word": "Halls",
-   "venue": "Trinity-St. Paul's United Church",
+   "label": "Now playing halls",
+   "evidence_venue": "Trinity-St. Paul's United Church",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000726"
-  },
-  {
-   "date": "2014-05-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trinity-St. Paul's United Church",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000726"
   },
   {
    "date": "2016-09-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Yonge-Dundas Square",
+   "label": "Now playing theaters",
+   "evidence_venue": "Yonge-Dundas Square",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000726"
-  },
-  {
-   "date": "2016-09-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Yonge-Dundas Square",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000726"
-  },
-  {
-   "date": "2018-10-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Crescent Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000726"
-  },
-  {
-   "date": "2021-12-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Centro de Eventos Multiparque",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000726"
   },
   {
    "date": "2023-09-29",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000726"
-  },
-  {
-   "date": "2024-05-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Paradise",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000726"
-  },
-  {
-   "date": "2025-10-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sesc 14 Bis",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000726"
-  },
-  {
-   "date": "2026-11-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Metropolitan United Church",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000726"
   }
  ]

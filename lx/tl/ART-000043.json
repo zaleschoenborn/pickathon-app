@@ -2,7 +2,7 @@
  "art_id": "ART-000043",
  "name": "Andrew Bird",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 33,
   "repeats": 0,
-  "rooms": 20,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1997",
@@ -58,7 +60,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2003-04",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005",
@@ -88,7 +94,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2006",
@@ -103,7 +111,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2007",
@@ -118,7 +128,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2007",
@@ -133,7 +145,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2009",
@@ -148,7 +162,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2009",
@@ -163,7 +179,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2009-03",
@@ -178,7 +196,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2009-10",
@@ -193,7 +213,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2010",
@@ -208,7 +230,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2010-10",
@@ -223,7 +247,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012",
@@ -238,7 +264,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012-10",
@@ -253,7 +281,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -290,7 +320,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014-06",
@@ -305,7 +337,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Things Are Really Great Here"
+   ]
   },
   {
    "date": "2015-02",
@@ -320,7 +356,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2016",
@@ -335,7 +373,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2016",
@@ -350,7 +390,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-02",
@@ -365,7 +407,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017",
@@ -380,7 +424,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2017",
@@ -395,7 +441,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019",
@@ -410,7 +458,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -425,7 +475,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021-03",
@@ -440,7 +492,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -456,7 +510,9 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023-07",
@@ -471,7 +527,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024-05",
@@ -486,7 +544,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024-07",
@@ -501,7 +561,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2026",
@@ -517,7 +579,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -532,7 +596,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2027",
@@ -547,7 +613,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   }
  ],
  "rooms": [
@@ -555,180 +623,50 @@
    "date": "1997-11-03",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Schubas Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Schubas Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "1997-11-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Schubas Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000043"
   },
   {
    "date": "2003-06-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "First Avenue",
+   "label": "Now playing theaters",
+   "evidence_venue": "First Avenue",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000043"
   },
   {
    "date": "2004-03-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "Berklee Performance Center",
+   "label": "Now playing halls",
+   "evidence_venue": "Berklee Performance Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2005-05-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000043"
   },
   {
    "date": "2008-07-17",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Gallivan Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Gallivan Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000043"
   },
   {
    "date": "2009-06-19",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Leader Bank Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Leader Bank Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2009-06-19",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Leader Bank Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2010-01-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Esplanade Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2013-12-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Congregation Sherith Israel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2014-08-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Chicago Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2015-12-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Largo at the Coronet",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2016-05-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "SF Masonic Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2017-01-31",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "U.S. Bank Arena",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2018-03-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Capitol Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2021-04-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Beacham",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2022-08-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Beak & Skiff Apple Orchards",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2023-07-22",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Laurence Frost Amphitheater, Stanford University",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2025-09-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arlene Schnitzer Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000043"
-  },
-  {
-   "date": "2027-03-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Glee Club - Birmingham",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000043"
   }
  ]

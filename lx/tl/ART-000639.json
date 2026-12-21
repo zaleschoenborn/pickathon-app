@@ -2,7 +2,7 @@
  "art_id": "ART-000639",
  "name": "Julia Jacklin",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2017,
   2019
@@ -16,14 +16,14 @@
  "counts": {
   "beats": 16,
   "repeats": 1,
-  "rooms": 13,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
  "story": {
-  "closed": "Julia Jacklin was born in 1990 in the Blue Mountains of New South Wales and quit a job at an essential-oil factory to focus on music. Her debut, Don't Let the Kids Win, came out on October 7, 2016.",
-  "p2": "Ben Edwards produced it, and it reached number 42 on the Australian albums chart. The Guardian called it an impressive indie-country debut. She played the farm in 2017 and again in 2019.",
-  "p3": "",
+  "closed": "Julia Jacklin grew up in the Blue Mountains of New South Wales and quit a job at an essential-oil factory to make music. Her debut, Don't Let the Kids Win, came out in October 2016.",
+  "p2": "She played the farm in 2017, and that November Pickathon and Doug Fir Lounge welcomed her back to Portland for a Sunday show. She returned in 2019, five months after her second album, Crushing, came out.",
+  "p3": "Then she stepped off the treadmill. She left her label, and a record she thought would take two weeks took close to a year, made in Melbourne in a room above a Collingwood pub called The Gem. On the last day everyone got a matching gem tattoo. The record came out September 25, 2026, her first for 4AD, and made nine best of 2026 lists, up to number two on Double J's. A tour through North America, the UK and Europe runs into 2027.",
   "caption_2026": "Quit the oil factory",
   "subject": "Julia Jacklin",
   "title": "Debut in 2016",
@@ -43,7 +43,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born August 30 1990 in the Blue Mountains"
+   ]
   },
   {
    "date": "1990-08",
@@ -58,7 +62,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Australian singer-songwriter born Aug 30"
+   ]
   },
   {
    "date": "2016",
@@ -73,7 +81,9 @@
    "from": "career_points",
    "dup_of": "RET:01090",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-10",
@@ -89,7 +99,11 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Her debut"
+   ]
   },
   {
    "date": "2017",
@@ -126,7 +140,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -141,7 +157,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017",
@@ -156,7 +174,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -187,7 +207,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -202,7 +224,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -217,7 +241,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019",
@@ -232,7 +258,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019-02",
@@ -247,7 +275,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Crushing"
+   ]
   },
   {
    "date": "2019-02",
@@ -263,7 +295,11 @@
    "dup_of": "",
    "copy_date": "Feb 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Crushing"
+   ]
   },
   {
    "date": "2022",
@@ -278,7 +314,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022-08",
@@ -294,7 +332,11 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Pre Pleasure"
+   ]
   },
   {
    "date": "2026",
@@ -310,7 +352,9 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -318,117 +362,40 @@
    "date": "2014-09-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Northcote Social Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "Northcote Social Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000639"
-  },
-  {
-   "date": "2014-09-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Northcote Social Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000639"
   },
   {
    "date": "2017-05-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "Corner Hotel",
+   "label": "Now playing halls",
+   "evidence_venue": "Corner Hotel",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000639"
   },
   {
    "date": "2017-05-25",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Metro Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Metro Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000639"
-  },
-  {
-   "date": "2017-05-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Metro Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000639"
-  },
-  {
-   "date": "2018-11-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Omeara",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000639"
-  },
-  {
-   "date": "2019-12-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Forum",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000639"
-  },
-  {
-   "date": "2020-12-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Vanguard",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000639"
-  },
-  {
-   "date": "2022-11-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Roundhouse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000639"
-  },
-  {
-   "date": "2023-03-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Powerstation",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000639"
   },
   {
    "date": "2025-08-08",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000639"
-  },
-  {
-   "date": "2025-08-08",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000639"
-  },
-  {
-   "date": "2026-11-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Riviera Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000639"
   }
  ]

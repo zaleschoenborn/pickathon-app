@@ -2,7 +2,7 @@
  "art_id": "ART-001314",
  "name": "Vivian Leva & Riley Calcagno",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2019,
   2022
@@ -36,7 +36,11 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Time Is Everything"
+   ]
   },
   {
    "date": "2019",
@@ -85,7 +89,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021-03",
@@ -100,7 +106,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Portland duo's self-titled album"
+   ]
   },
   {
    "date": "2022",
@@ -137,7 +147,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023-09",
@@ -153,7 +165,9 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -169,7 +183,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": []

@@ -2,7 +2,7 @@
  "art_id": "ART-000175",
  "name": "Cassandra Jenkins",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 1,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021",
@@ -58,7 +60,9 @@
    "dup_of": "",
    "copy_date": "Feb 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -101,7 +105,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2022",
@@ -116,7 +122,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2022",
@@ -131,7 +139,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2022-03",
@@ -147,7 +157,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -163,7 +175,11 @@
    "dup_of": "",
    "copy_date": "Jul 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "My Light"
+   ]
   },
   {
    "date": "2024",
@@ -179,7 +195,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -194,7 +212,9 @@
    "from": "career_points",
    "dup_of": "EV:RM0063563",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025-08",
@@ -209,7 +229,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released My Light"
+   ]
   }
  ],
  "rooms": [
@@ -217,72 +241,30 @@
    "date": "2013-04-18",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Glasslands Gallery",
+   "label": "Now playing clubs",
+   "evidence_venue": "Glasslands Gallery",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000175"
-  },
-  {
-   "date": "2013-04-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Glasslands Gallery",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000175"
   },
   {
    "date": "2022-05-01",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knockdown Center",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knockdown Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000175"
-  },
-  {
-   "date": "2022-05-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knockdown Center",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000175"
   },
   {
    "date": "2022-06-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "Volksbühne",
+   "label": "Now playing halls",
+   "evidence_venue": "Volksbühne",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000175"
-  },
-  {
-   "date": "2023-06-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Owl Music Parlor",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000175"
-  },
-  {
-   "date": "2024-11-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "EartH",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000175"
-  },
-  {
-   "date": "2026-06-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "La Sala Rossa",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000175"
   }
  ]

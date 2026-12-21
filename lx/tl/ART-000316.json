@@ -2,7 +2,7 @@
  "art_id": "ART-000316",
  "name": "Dinosaur Jr.",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 23,
   "repeats": 2,
-  "rooms": 21,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Amherst"
+   ]
   },
   {
    "date": "1985-07",
@@ -57,7 +61,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1987-12",
@@ -72,7 +78,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1991-02",
@@ -87,7 +95,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1993-02",
@@ -102,7 +112,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Where You Been on Sire"
+   ]
   },
   {
    "date": "1994-08",
@@ -117,7 +131,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Without a Sound on Sire"
+   ]
   },
   {
    "date": "1997-03",
@@ -132,7 +150,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Hand It Over on Blanco y Negro"
+   ]
   },
   {
    "date": "2005",
@@ -148,7 +170,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2005-04",
@@ -163,7 +187,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2007",
@@ -178,7 +204,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2007",
@@ -193,7 +221,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2009",
@@ -208,7 +238,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2009-06",
@@ -223,7 +255,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2012",
@@ -238,7 +272,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016",
@@ -254,7 +290,9 @@
    "dup_of": "RET:01032",
    "copy_date": "Aug 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-08",
@@ -269,7 +307,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2016-12",
@@ -284,7 +324,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017",
@@ -321,7 +363,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2021",
@@ -336,7 +380,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2021",
@@ -352,7 +398,9 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -367,7 +415,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -382,7 +432,9 @@
    "from": "career_points",
    "dup_of": "RET:02308",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026-08",
@@ -398,7 +450,9 @@
    "dup_of": "",
    "copy_date": "Aug 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -406,189 +460,50 @@
    "date": "1987-07-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Metro",
+   "label": "Now playing halls",
+   "evidence_venue": "Metro",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000316"
   },
   {
    "date": "1987-09-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Blind Pig",
+   "label": "Now playing clubs",
+   "evidence_venue": "Blind Pig",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1987-10-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Effenaar Grote Zaal",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000316"
   },
   {
    "date": "1988-10-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1988-10-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1989-05-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "John Anson Ford Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000316"
   },
   {
    "date": "1991-06-14",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Hollywood Palladium",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Hollywood Palladium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1991-10-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Forum Kentish Town",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1996-06-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boulder Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "1997-10-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palace Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2004-11-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Amos' Southend",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2005-08-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Las Vegas, Mandalay Bay Resort and Casino",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2013-07-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Theaterfabrik",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2015-07-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The National",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2018-09-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Grog Shop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2019-11-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fonda Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2020-05-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Indoor, Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2021-09-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Athenaeum Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2023-09-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000316"
-  },
-  {
-   "date": "2024-12-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Bellwether",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000316"
   },
   {
    "date": "2025-07-25",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Andrew J. Brady Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Andrew J. Brady Music Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000316"
   }
  ]

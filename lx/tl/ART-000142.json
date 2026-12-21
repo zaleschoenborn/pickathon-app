@@ -2,7 +2,7 @@
  "art_id": "ART-000142",
  "name": "Broken Social Scene",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 22,
   "repeats": 1,
-  "rooms": 18,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 6
  },
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Feel Good Lost on Noise Factory"
+   ]
   },
   {
    "date": "2002-10",
@@ -57,7 +61,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2003",
@@ -72,7 +78,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2003",
@@ -87,7 +95,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2003",
@@ -102,7 +112,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2004",
@@ -117,7 +129,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2005-10",
@@ -132,7 +146,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Broken Social Scene on Arts & Crafts"
+   ]
   },
   {
    "date": "2006",
@@ -148,7 +166,9 @@
    "dup_of": "",
    "copy_date": "2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2006",
@@ -163,7 +183,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2006-03",
@@ -178,7 +200,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010",
@@ -193,7 +217,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010-06",
@@ -208,7 +234,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2011",
@@ -224,7 +252,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2011",
@@ -239,7 +269,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2017",
@@ -255,7 +287,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017",
@@ -270,7 +304,9 @@
    "from": "career_points",
    "dup_of": "RET:01098",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-03",
@@ -285,7 +321,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017-07",
@@ -300,7 +338,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Hug of Thunder"
+   ]
   },
   {
    "date": "2018",
@@ -337,7 +379,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -353,7 +397,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019-02",
@@ -368,7 +414,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-05",
@@ -384,7 +432,11 @@
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Remember the Humans"
+   ]
   }
  ],
  "rooms": [
@@ -392,162 +444,50 @@
    "date": "2001-05-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Lee's Palace",
+   "label": "Now playing clubs",
+   "evidence_venue": "Lee's Palace",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2001-09-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "La Sala Rossa",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000142"
   },
   {
    "date": "2003-02-03",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Phoenix Concert Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Phoenix Concert Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2003-12-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Phoenix Concert Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000142"
   },
   {
    "date": "2004-07-28",
    "tier": 2,
    "word": "Theaters",
-   "venue": "First Avenue",
+   "label": "Now playing theaters",
+   "evidence_venue": "First Avenue",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2004-07-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000142"
   },
   {
    "date": "2008-08-21",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Gallivan Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Gallivan Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2011-07-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Wildhorse Saloon",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000142"
   },
   {
    "date": "2011-09-06",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Bank of America Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Bank of America Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2012-06-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Massey Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2016-07-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2017-09-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Fillmore Detroit",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2020-12-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Paradise Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2022-09-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Fox Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2024-09-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2025-10-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "London Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2026-11-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Golden State Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000142"
-  },
-  {
-   "date": "2027-03-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ex Theater Roppongi",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000142"
   }
  ]

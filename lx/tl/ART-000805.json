@@ -2,7 +2,7 @@
  "art_id": "ART-000805",
  "name": "Mdou Moctar",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 1,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -49,7 +51,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019",
@@ -80,7 +84,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -96,7 +102,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2019",
@@ -112,7 +120,9 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -127,7 +137,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2021",
@@ -142,7 +154,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2021",
@@ -158,7 +172,9 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023",
@@ -173,7 +189,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -188,7 +206,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2024",
@@ -203,7 +223,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -218,7 +240,9 @@
    "from": "career_points",
    "dup_of": "RET:00362",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025",
@@ -233,7 +257,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -241,72 +267,30 @@
    "date": "2014-07-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Stadtgarten",
+   "label": "Now playing clubs",
+   "evidence_venue": "Stadtgarten",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000805"
   },
   {
    "date": "2014-11-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "Trix Club",
+   "label": "Now playing halls",
+   "evidence_venue": "Trix Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000805"
-  },
-  {
-   "date": "2014-11-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trix Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000805"
   },
   {
    "date": "2014-11-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ronda, TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ronda, TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000805"
-  },
-  {
-   "date": "2016-07-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Paradiso Bovenzaal (Upstairs Hall)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000805"
-  },
-  {
-   "date": "2018-03-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "MusicBox",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000805"
-  },
-  {
-   "date": "2024-07-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Electric Brixton",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000805"
-  },
-  {
-   "date": "2025-12-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000805"
   }
  ]

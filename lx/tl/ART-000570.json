@@ -2,7 +2,7 @@
  "art_id": "ART-000570",
  "name": "Jake Xerxes Fussell",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -43,7 +43,9 @@
    "dup_of": "",
    "copy_date": "Jan 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -104,7 +110,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2022",
@@ -119,7 +127,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2022",
@@ -135,7 +145,9 @@
    "dup_of": "",
    "copy_date": "Jan 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2024",
@@ -151,7 +163,9 @@
    "dup_of": "",
    "copy_date": "Jul 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -167,7 +181,9 @@
    "dup_of": "",
    "copy_date": "Sep 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -175,81 +191,40 @@
    "date": "2015-05-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Union Pool",
+   "label": "Now playing clubs",
+   "evidence_venue": "Union Pool",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000570"
-  },
-  {
-   "date": "2015-05-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Union Pool",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000570"
   },
   {
    "date": "2017-06-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Mass MoCA",
+   "label": "Now playing theaters",
+   "evidence_venue": "Mass MoCA",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000570"
   },
   {
    "date": "2019-03-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Terminal West",
+   "label": "Now playing halls",
+   "evidence_venue": "Terminal West",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000570"
   },
   {
    "date": "2022-08-11",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Gallivan Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Gallivan Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000570"
-  },
-  {
-   "date": "2022-08-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grinders KC",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000570"
-  },
-  {
-   "date": "2023-04-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Independent",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000570"
-  },
-  {
-   "date": "2024-05-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Grey Eagle at The Outpost",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000570"
-  },
-  {
-   "date": "2027-03-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Miracle Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000570"
   }
  ]

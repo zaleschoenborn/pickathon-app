@@ -2,7 +2,7 @@
  "art_id": "ART-001196",
  "name": "The Last Artful, Dodgr",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -32,7 +32,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Alana Chenevert"
+   ]
   },
   {
    "date": "2016-11",
@@ -48,7 +52,11 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": [
+    "Caroline"
+   ]
   },
   {
    "date": "2017",
@@ -63,7 +71,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017-02",
@@ -79,7 +89,11 @@
    "dup_of": "",
    "copy_date": "Feb 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Bone Music"
+   ]
   },
   {
    "date": "2018-11",
@@ -94,7 +108,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Oxnard on Aftermath"
+   ]
   },
   {
    "date": "2020-10",
@@ -109,7 +127,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2022-08",
@@ -125,7 +145,9 @@
    "dup_of": "",
    "copy_date": "Aug 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -141,7 +163,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -149,18 +173,10 @@
    "date": "2016-12-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Holocene",
+   "label": "Now playing clubs",
+   "evidence_venue": "Holocene",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001196"
-  },
-  {
-   "date": "2016-12-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Holocene",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001196"
   }
  ]

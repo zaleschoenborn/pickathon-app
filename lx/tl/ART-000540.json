@@ -2,7 +2,7 @@
  "art_id": "ART-000540",
  "name": "I'm With Her",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 16,
   "repeats": 1,
-  "rooms": 8,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Sara Watkins"
+   ]
   },
   {
    "date": "2015-01",
@@ -58,7 +62,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017",
@@ -73,7 +79,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018",
@@ -104,7 +112,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018",
@@ -119,7 +129,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2018",
@@ -134,7 +146,9 @@
    "from": "career_points",
    "dup_of": "RET:01807",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-02",
@@ -150,7 +164,11 @@
    "dup_of": "",
    "copy_date": "Feb 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "See You Around"
+   ]
   },
   {
    "date": "2018-02",
@@ -165,7 +183,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -181,7 +201,9 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2020-01",
@@ -196,7 +218,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2025",
@@ -212,7 +236,9 @@
    "dup_of": "",
    "copy_date": "May 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -227,7 +253,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025-11",
@@ -242,7 +270,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2026",
@@ -257,7 +287,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2026-02",
@@ -272,7 +304,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-02",
@@ -287,7 +321,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   }
  ],
  "rooms": [
@@ -295,72 +331,40 @@
    "date": "2017-08-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Atlanta Botanical Garden",
+   "label": "Now playing theaters",
+   "evidence_venue": "Atlanta Botanical Garden",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000540"
-  },
-  {
-   "date": "2017-08-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Atlanta Botanical Garden",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000540"
   },
   {
    "date": "2018-01-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bush Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bush Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000540"
   },
   {
    "date": "2018-03-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "Variety Playhouse",
+   "label": "Now playing halls",
+   "evidence_venue": "Variety Playhouse",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000540"
   },
   {
    "date": "2018-08-17",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000540"
-  },
-  {
-   "date": "2024-08-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Studio at the Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000540"
-  },
-  {
-   "date": "2025-09-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grand Ole Opry House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000540"
-  },
-  {
-   "date": "2026-06-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Castro Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000540"
   }
  ]

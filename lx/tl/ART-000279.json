@@ -2,7 +2,7 @@
  "art_id": "ART-000279",
  "name": "Dan Mangan",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 12,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-08",
@@ -57,7 +59,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Nice"
+   ]
   },
   {
    "date": "2011-09",
@@ -72,7 +78,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012",
@@ -87,7 +95,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2012",
@@ -102,7 +112,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012",
@@ -118,7 +130,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2012",
@@ -133,7 +147,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2015-01",
@@ -148,7 +164,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018-11",
@@ -164,7 +182,11 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "More or Less"
+   ]
   },
   {
    "date": "2019",
@@ -195,7 +217,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2022-10",
@@ -210,7 +234,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025-05",
@@ -225,7 +251,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -233,135 +261,30 @@
    "date": "2006-07-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Media Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Media Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2006-07-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Media Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000279"
   },
   {
    "date": "2007-07-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cambridge Junction",
+   "label": "Now playing halls",
+   "evidence_venue": "Cambridge Junction",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2010-11-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Vogue Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000279"
   },
   {
    "date": "2011-06-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2011-10-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Queen Elizabeth Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2013-11-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Privatclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2014-12-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Axis Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2015-02-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Massey Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2016-01-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rebecca Cohn Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2018-10-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Voodoo Lounge at Harrah's Casino North Kansas City",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2024-02-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Orpheum",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2025-10-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Danforth Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2026-09-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Port Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000279"
-  },
-  {
-   "date": "2027-04-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Orpheum Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000279"
   }
  ]

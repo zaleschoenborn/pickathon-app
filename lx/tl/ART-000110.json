@@ -2,7 +2,7 @@
  "art_id": "ART-000110",
  "name": "Bobby Patterson",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 3
  },
@@ -42,7 +42,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born March 13",
+    "T.C.B. or T.Y.A."
+   ]
   },
   {
    "date": "2014",
@@ -85,7 +90,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014-03",
@@ -101,7 +108,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014-07",
@@ -117,7 +126,11 @@
    "dup_of": "",
    "copy_date": "Jul 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "I Got More Soul!"
+   ]
   },
   {
    "date": "2015",
@@ -132,7 +145,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -140,18 +155,10 @@
    "date": "2010-12-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Kessler",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Kessler",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000110"
-  },
-  {
-   "date": "2010-12-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Kessler",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000110"
   }
  ]

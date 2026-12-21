@@ -2,7 +2,7 @@
  "art_id": "ART-000483",
  "name": "Goth Babe",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Solo project of Griff Washburn"
+   ]
   },
   {
    "date": "2018",
@@ -57,7 +61,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018",
@@ -73,7 +79,9 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -89,7 +97,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -120,7 +130,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2022",
@@ -135,7 +147,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-04",
@@ -151,7 +165,9 @@
    "dup_of": "",
    "copy_date": "Apr 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -167,7 +183,9 @@
    "dup_of": "",
    "copy_date": "Jan 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024",
@@ -183,7 +201,9 @@
    "dup_of": "",
    "copy_date": "Oct 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -198,7 +218,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -206,81 +228,40 @@
    "date": "2016-01-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The End",
+   "label": "Now playing clubs",
+   "evidence_venue": "The End",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000483"
-  },
-  {
-   "date": "2016-01-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The End",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000483"
   },
   {
    "date": "2019-08-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Mission Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "Mission Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000483"
   },
   {
    "date": "2019-08-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Great American Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Great American Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000483"
-  },
-  {
-   "date": "2019-09-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Elsewhere",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000483"
   },
   {
    "date": "2023-07-22",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000483"
-  },
-  {
-   "date": "2023-07-22",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000483"
-  },
-  {
-   "date": "2024-10-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Auditorio Nacional",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000483"
-  },
-  {
-   "date": "2026-08-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mishawaka Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000483"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001131",
  "name": "SUSTO",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,9 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -78,7 +80,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2017",
@@ -94,7 +98,9 @@
    "dup_of": "",
    "copy_date": "Jan 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -109,7 +115,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -124,7 +132,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-07",
@@ -140,7 +150,11 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "My Entire Life"
+   ]
   },
   {
    "date": "2026",
@@ -156,7 +170,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -164,54 +180,30 @@
    "date": "2014-06-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Axe & Fiddle",
+   "label": "Now playing clubs",
+   "evidence_venue": "Axe & Fiddle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001131"
-  },
-  {
-   "date": "2014-07-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Elbo Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001131"
   },
   {
    "date": "2015-11-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Gas Monkey Live",
+   "label": "Now playing theaters",
+   "evidence_venue": "Gas Monkey Live",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001131"
   },
   {
    "date": "2016-04-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "Scoot Inn",
+   "label": "Now playing halls",
+   "evidence_venue": "Scoot Inn",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001131"
-  },
-  {
-   "date": "2016-11-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Southland Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001131"
-  },
-  {
-   "date": "2026-11-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Venice West",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001131"
   }
  ]

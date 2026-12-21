@@ -2,7 +2,7 @@
  "art_id": "ART-000771",
  "name": "Madison Cunningham",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 21,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -49,7 +51,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021-02",
@@ -64,7 +68,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2022",
@@ -79,7 +85,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2022",
@@ -94,7 +102,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2022",
@@ -109,7 +119,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023",
@@ -146,7 +158,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2023",
@@ -162,7 +176,9 @@
    "dup_of": "",
    "copy_date": "Feb 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2023",
@@ -177,7 +193,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2023",
@@ -192,7 +210,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023",
@@ -207,7 +227,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-01",
@@ -222,7 +244,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2023-11",
@@ -237,7 +261,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2024",
@@ -252,7 +278,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2024",
@@ -267,7 +295,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [
+    "Inventing the Wheel"
+   ]
   },
   {
    "date": "2024-10",
@@ -283,7 +315,11 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Cunningham Bird"
+   ]
   },
   {
    "date": "2025",
@@ -298,7 +334,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2025-10",
@@ -313,7 +351,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Ace (Oct 10 2025)",
+    "No. 25"
+   ]
   },
   {
    "date": "2025-10",
@@ -328,7 +371,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026",
@@ -344,7 +389,9 @@
    "dup_of": "",
    "copy_date": "Nov 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2027",
@@ -359,7 +406,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   }
  ],
  "rooms": [
@@ -367,81 +416,30 @@
    "date": "2016-11-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Largo at the Coronet",
+   "label": "Now playing clubs",
+   "evidence_venue": "Largo at the Coronet",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2016-11-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Largo at the Coronet",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000771"
   },
   {
    "date": "2018-08-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Commonwealth Room",
+   "label": "Now playing halls",
+   "evidence_venue": "The Commonwealth Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2018-08-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Commonwealth Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000771"
   },
   {
    "date": "2019-03-07",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Rustic",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Rustic",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2019-03-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Rustic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2020-01-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2025-12-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Largo at the Coronet",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000771"
-  },
-  {
-   "date": "2026-02-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "De Roma",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000771"
   }
  ]

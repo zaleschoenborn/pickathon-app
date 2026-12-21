@@ -2,7 +2,7 @@
  "art_id": "ART-001138",
  "name": "Taj Mahal",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 46,
   "repeats": 0,
-  "rooms": 34,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1968",
@@ -50,7 +52,9 @@
    "dup_of": "",
    "copy_date": "1968",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "1969-07",
@@ -65,7 +69,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1971",
@@ -80,7 +86,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1972",
@@ -95,7 +103,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1973",
@@ -110,7 +120,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1974",
@@ -125,7 +137,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1975",
@@ -140,7 +154,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1976",
@@ -155,7 +171,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1977",
@@ -170,7 +188,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1978",
@@ -185,7 +205,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1979",
@@ -200,7 +222,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "1988",
@@ -215,7 +239,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1991",
@@ -230,7 +256,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1991-03",
@@ -245,7 +273,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1992",
@@ -260,7 +290,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1993-09",
@@ -275,7 +307,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1994",
@@ -290,7 +324,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "1995-06",
@@ -305,7 +341,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1996",
@@ -320,7 +358,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1997",
@@ -335,7 +375,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1997",
@@ -350,7 +392,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "1997",
@@ -365,7 +409,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1997-06",
@@ -380,7 +426,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1998",
@@ -395,7 +443,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1998",
@@ -410,7 +460,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1998-04",
@@ -425,7 +477,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2003",
@@ -440,7 +494,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2003",
@@ -455,7 +511,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2008-09",
@@ -470,7 +528,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-05",
@@ -485,7 +545,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2009-08",
@@ -500,7 +562,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2010-05",
@@ -515,7 +579,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2014",
@@ -530,7 +596,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2014",
@@ -545,7 +613,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2015",
@@ -560,7 +630,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2017-04",
@@ -575,7 +647,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017-05",
@@ -590,7 +664,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022-04",
@@ -605,7 +681,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023",
@@ -620,7 +698,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2025",
@@ -651,7 +731,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025",
@@ -667,7 +749,9 @@
    "dup_of": "",
    "copy_date": "Feb 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2025-05",
@@ -683,7 +767,11 @@
    "dup_of": "",
    "copy_date": "May 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Room on the Porch"
+   ]
   },
   {
    "date": "2026",
@@ -698,7 +786,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2026",
@@ -714,7 +804,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2026-05",
@@ -729,7 +821,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Time"
+   ]
   }
  ],
  "rooms": [
@@ -737,306 +833,40 @@
    "date": "1968-05-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Shrine Exposition Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Shrine Exposition Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001138"
   },
   {
    "date": "1968-07-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Whisky a Go Go",
+   "label": "Now playing clubs",
+   "evidence_venue": "Whisky a Go Go",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1968-10-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Shrine Exposition Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1970-02-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ludlow Garage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001138"
   },
   {
    "date": "1972-11-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "Guthrie Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Guthrie Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1972-11-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Guthrie Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1973-01-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Memorial Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1974-09-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Troubadour",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1975-10-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Beacon Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1980-01-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Guthrie Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001138"
   },
   {
    "date": "1982-06-06",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Rose Bowl",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Rose Bowl",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1987-01-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palace Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1989-11-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boulder Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1991-09-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1992-02-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boulder Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1993-11-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Warner Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1994-09-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mystic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1995-06-10",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Hollywood Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1996-04-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Fillmore Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1997-09-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1998-06-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Glasgow Royal Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "1999-08-08",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Santa Barbara Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2000-08-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2007-11-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "UAB's Alys Stephens Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2008-05-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Jack Singer Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2012-05-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Greenfield Lake Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2013-11-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mainstage Theatre, University of Buffalo Center For The Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2015-07-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Roseland Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2016-07-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "L'Olympia",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2017-09-09",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Fraze Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2018-08-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Taft Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2019-06-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hoyt Sherman Place",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2021-10-02",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Hollywood Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001138"
-  },
-  {
-   "date": "2022-09-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mass MoCA",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001138"
   }
  ]

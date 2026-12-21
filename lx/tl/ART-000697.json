@@ -2,7 +2,7 @@
  "art_id": "ART-000697",
  "name": "Lady",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Duo of R&B singers Nicole Wray"
+   ]
   },
   {
    "date": "2012",
@@ -58,7 +62,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2013",
@@ -89,7 +95,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -104,7 +112,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013-03",
@@ -120,7 +130,11 @@
    "dup_of": "",
    "copy_date": "Mar 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Their debut"
+   ]
   },
   {
    "date": "2016-09",
@@ -136,7 +150,9 @@
    "dup_of": "",
    "copy_date": "Sep 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -152,7 +168,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -160,27 +178,20 @@
    "date": "2012-03-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Milkboy Philly",
+   "label": "Now playing clubs",
+   "evidence_venue": "Milkboy Philly",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000697"
-  },
-  {
-   "date": "2012-03-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Milkboy Philly",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000697"
   },
   {
    "date": "2013-11-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Howard Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "The Howard Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000697"
   }
  ]

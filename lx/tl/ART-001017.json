@@ -2,7 +2,7 @@
  "art_id": "ART-001017",
  "name": "Rosali",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2022,
   2025
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
@@ -35,7 +35,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021",
@@ -51,7 +53,9 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -88,7 +92,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2023",
@@ -104,7 +110,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024",
@@ -120,7 +128,9 @@
    "dup_of": "",
    "copy_date": "Mar 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2024-12",
@@ -135,7 +145,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -172,7 +184,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-04",
@@ -188,7 +202,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -196,72 +212,30 @@
    "date": "2016-09-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Union Pool",
+   "label": "Now playing clubs",
+   "evidence_venue": "Union Pool",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001017"
-  },
-  {
-   "date": "2016-09-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Union Pool",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001017"
   },
   {
    "date": "2019-05-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "Islington Assembly Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Islington Assembly Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001017"
-  },
-  {
-   "date": "2019-05-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Islington Assembly Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001017"
-  },
-  {
-   "date": "2020-03-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Johnny Brenda's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001017"
-  },
-  {
-   "date": "2021-12-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Senate",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001017"
-  },
-  {
-   "date": "2024-04-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Eulogy",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001017"
   },
   {
    "date": "2024-08-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Majestic Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Majestic Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001017"
   }
  ]

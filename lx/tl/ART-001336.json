@@ -2,7 +2,7 @@
  "art_id": "ART-001336",
  "name": "Widowspeak",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2026
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Molly Hamilton and Robert Earl Thomas have been making hazy, warm dream pop as Widowspeak for about a decade. The Jacket, their 2022 album, made four year-end lists, Piccadilly Records' Top 100 among them.",
-  "p2": "Roses came out on June 5, 2026.",
-  "p3": "They played the farm that summer for the first time, and KEXP released a four-song studio session from Roses. In November and December they toured the UK, Ireland and Europe, including London's Scala on November 17.",
+  "closed": "For the video to \"If You Change,\" Molly Hamilton and Robert Earl Thomas cast their daughter, Peggy, as a girl who loses a toy dog on a Los Angeles street, with Thomas inside the dog costume.",
+  "p2": "Hamilton and Thomas, a married couple from New York, have made hazy dream pop as Widowspeak for more than a decade. Roses, their seventh album and first in four years, came out June 5, 2026 on Captured Tracks, after The Jacket in 2022 and the birth of their first child.",
+  "p3": "They made it in winter on the Greek island of Hydra, at the Old Carpet Factory, with longtime touring players, when the tourist season was quiet. For Consequence they matched each song to a spice or herb, from black pepper to salt. They played the farm in summer 2026 and toured the UK, Ireland and Europe that November and December.",
   "caption_2026": "After Roses, their first summer on the farm.",
   "subject": "Widowspeak",
   "title": "Molly Hamilton and Robert Earl Thomas, a decade of hazy, warm dream pop.",
@@ -43,7 +43,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2011-08",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013-01",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015-09",
@@ -88,7 +94,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017-08",
@@ -103,7 +111,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020-08",
@@ -118,7 +128,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -134,7 +146,9 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -171,7 +185,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -187,7 +203,9 @@
    "dup_of": "",
    "copy_date": "Jun 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-09",
@@ -202,7 +220,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2026-11",
@@ -218,7 +238,9 @@
    "dup_of": "",
    "copy_date": "Nov 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-12-31",
@@ -235,7 +257,9 @@
    "dup_of": "",
    "url": "https://consequence.net/2026/03/widowspeak-roses-new-album-2026-tour-if-you-change-stream/",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-12-31",
@@ -252,7 +276,9 @@
    "dup_of": "",
    "url": "https://www.bandsintown.com/a/1128590",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -260,99 +286,30 @@
    "date": "2010-10-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Death By Audio",
+   "label": "Now playing clubs",
+   "evidence_venue": "Death By Audio",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001336"
-  },
-  {
-   "date": "2010-10-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Death By Audio",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001336"
   },
   {
    "date": "2011-11-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Webster Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Webster Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001336"
-  },
-  {
-   "date": "2012-09-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001336"
   },
   {
    "date": "2013-10-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001336"
-  },
-  {
-   "date": "2014-08-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Club Helsinki",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001336"
-  },
-  {
-   "date": "2015-12-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Meetfactory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001336"
-  },
-  {
-   "date": "2018-07-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Colony Cafe",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001336"
-  },
-  {
-   "date": "2022-08-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Columbus Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001336"
-  },
-  {
-   "date": "2023-07-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Elsewhere - Rooftop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001336"
-  },
-  {
-   "date": "2024-04-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pustervik",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001336"
   }
  ]

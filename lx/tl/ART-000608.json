@@ -2,7 +2,7 @@
  "art_id": "ART-000608",
  "name": "Joanna Sternberg",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -43,7 +43,11 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Then I Try Some More"
+   ]
   },
   {
    "date": "2023",
@@ -59,7 +63,9 @@
    "dup_of": "",
    "copy_date": "Jun 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2024",
@@ -96,7 +102,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2024-08",
@@ -112,7 +120,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025-04",
@@ -128,7 +138,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -136,54 +148,30 @@
    "date": "2015-11-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rockwood Music Hall Stage 3",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rockwood Music Hall Stage 3",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000608"
-  },
-  {
-   "date": "2015-11-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rockwood Music Hall Stage 3",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000608"
   },
   {
    "date": "2022-03-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000608"
-  },
-  {
-   "date": "2022-03-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000608"
-  },
-  {
-   "date": "2023-11-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kings Place",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000608"
   },
   {
    "date": "2024-04-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Catalyst",
+   "label": "Now playing halls",
+   "evidence_venue": "The Catalyst",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000608"
   }
  ]

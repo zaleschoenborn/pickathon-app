@@ -2,7 +2,7 @@
  "art_id": "ART-000140",
  "name": "Briscoe",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 3
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023-09",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -72,7 +76,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -87,7 +93,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -102,7 +110,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -133,7 +143,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026",
@@ -149,7 +161,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-10",
@@ -165,7 +179,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -173,81 +189,40 @@
    "date": "2021-11-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "29th Street Ballroom",
+   "label": "Now playing clubs",
+   "evidence_venue": "29th Street Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000140"
-  },
-  {
-   "date": "2021-11-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "29th Street Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000140"
   },
   {
    "date": "2022-12-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hico Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Hico Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000140"
-  },
-  {
-   "date": "2023-09-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scoot Inn",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000140"
   },
   {
    "date": "2023-10-12",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Purdue University",
+   "label": "Now playing theaters",
+   "evidence_venue": "Purdue University",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000140"
   },
   {
    "date": "2024-04-06",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Lakefront Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Lakefront Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000140"
-  },
-  {
-   "date": "2024-04-06",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Lakefront Arena",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000140"
-  },
-  {
-   "date": "2025-11-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Van Buren",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000140"
-  },
-  {
-   "date": "2026-12-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Gruene Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000140"
   }
  ]

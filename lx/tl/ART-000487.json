@@ -2,7 +2,7 @@
  "art_id": "ART-000487",
  "name": "Greensky Bluegrass",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -43,7 +43,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2000",
@@ -58,7 +60,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Formed in Kalamazoo"
+   ]
   },
   {
    "date": "2013",
@@ -73,7 +79,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014-09",
@@ -88,7 +96,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2016-09",
@@ -103,7 +113,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Shouted"
+   ]
   },
   {
    "date": "2019-01",
@@ -118,7 +132,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -155,7 +171,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025-09",
@@ -171,7 +189,9 @@
    "dup_of": "",
    "copy_date": "Sep 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025-10",
@@ -187,7 +207,12 @@
    "dup_of": "",
    "copy_date": "Oct 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "XXV",
+    "No. 1"
+   ]
   }
  ],
  "rooms": [
@@ -195,144 +220,50 @@
    "date": "2006-08-18",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Purple Fiddle",
+   "label": "Now playing clubs",
+   "evidence_venue": "Purple Fiddle",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000487"
   },
   {
    "date": "2006-09-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "City Opera House",
+   "label": "Now playing halls",
+   "evidence_venue": "City Opera House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2006-11-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wild Buffalo House Of Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2007-11-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000487"
   },
   {
    "date": "2009-09-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Riviera Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Riviera Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2009-09-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Riviera Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2010-11-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Cabooze",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2013-05-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Minglewood Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000487"
   },
   {
    "date": "2016-07-23",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2017-09-23",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2018-08-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Red Butte Garden Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2019-09-14",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2020-01-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Anthem",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2021-09-18",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000487"
   },
   {
    "date": "2023-07-01",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Andrew J. Brady Music Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Andrew J. Brady Music Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000487"
-  },
-  {
-   "date": "2025-02-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Anthem",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000487"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001363",
  "name": "Young Jesus",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 1,
-  "rooms": 7,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -35,7 +35,9 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017-09",
@@ -51,7 +53,9 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -66,7 +70,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-10",
@@ -81,7 +87,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Gulf."
+   ]
   },
   {
    "date": "2019",
@@ -124,7 +134,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2020",
@@ -139,7 +151,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020",
@@ -154,7 +168,9 @@
    "from": "career_points",
    "dup_of": "RET:01010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020-08",
@@ -169,7 +185,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Young Jesus"
+   ]
   },
   {
    "date": "2022-09",
@@ -184,7 +204,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024",
@@ -199,7 +221,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -207,63 +231,20 @@
    "date": "2010-05-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Elbo Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "Elbo Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001363"
-  },
-  {
-   "date": "2010-05-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Elbo Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001363"
   },
   {
    "date": "2017-09-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Echoplex",
+   "label": "Now playing halls",
+   "evidence_venue": "Echoplex",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001363"
-  },
-  {
-   "date": "2017-09-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Echoplex",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001363"
-  },
-  {
-   "date": "2018-08-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Zebulon",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001363"
-  },
-  {
-   "date": "2022-11-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001363"
-  },
-  {
-   "date": "2023-03-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Permanent Records Roadhouse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001363"
   }
  ]

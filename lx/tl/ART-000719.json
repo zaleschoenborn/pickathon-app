@@ -2,7 +2,7 @@
  "art_id": "ART-000719",
  "name": "Leo Rondeau",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 1,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -35,7 +35,11 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Down at the End of the Bar"
+   ]
   },
   {
    "date": "2013",
@@ -84,7 +88,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2013-03",
@@ -100,7 +106,9 @@
    "from": "copy_before",
    "dup_of": "ALB-002982",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2013-06",
@@ -115,7 +123,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019-03",
@@ -130,7 +140,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-11",
@@ -146,7 +158,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -154,45 +168,20 @@
    "date": "2009-10-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Sam's Burger Joint Music Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Sam's Burger Joint Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000719"
-  },
-  {
-   "date": "2009-11-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Purple Fiddle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000719"
   },
   {
    "date": "2015-06-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Scoot Inn",
+   "label": "Now playing halls",
+   "evidence_venue": "Scoot Inn",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000719"
-  },
-  {
-   "date": "2015-06-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scoot Inn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000719"
-  },
-  {
-   "date": "2016-07-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Hi Hat",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000719"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000900",
  "name": "Olive Klug",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -65,7 +67,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025-04",
@@ -81,7 +85,11 @@
    "dup_of": "",
    "copy_date": "Apr 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Lost Dog"
+   ]
   },
   {
    "date": "2026",
@@ -97,7 +105,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -105,72 +115,30 @@
    "date": "2019-10-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Alberta Street Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Alberta Street Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000900"
-  },
-  {
-   "date": "2019-10-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alberta Street Pub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000900"
   },
   {
    "date": "2021-12-09",
    "tier": 2,
    "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "McMenamins Crystal Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000900"
   },
   {
    "date": "2022-03-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Theatre, Mr. Smalls",
+   "label": "Now playing halls",
+   "evidence_venue": "The Theatre, Mr. Smalls",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000900"
-  },
-  {
-   "date": "2022-03-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Theatre, Mr. Smalls",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000900"
-  },
-  {
-   "date": "2023-05-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Antone's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000900"
-  },
-  {
-   "date": "2024-12-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paper Tiger",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000900"
-  },
-  {
-   "date": "2025-04-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Atlantis",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000900"
   }
  ]

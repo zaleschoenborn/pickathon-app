@@ -2,7 +2,7 @@
  "art_id": "ART-000502",
  "name": "Hannah Frances",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024",
@@ -58,7 +60,9 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025-10",
@@ -88,7 +94,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026",
@@ -119,7 +127,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026",
@@ -135,7 +145,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-10",
@@ -150,7 +162,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-10",
@@ -166,7 +180,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-10",
@@ -181,7 +197,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-12-31",
@@ -198,7 +216,9 @@
    "dup_of": "",
    "url": "https://www.eventworld.com/hannah-frances-tickets/performer/39352",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -206,45 +226,20 @@
    "date": "2022-06-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Gasa Gasa",
+   "label": "Now playing clubs",
+   "evidence_venue": "Gasa Gasa",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000502"
-  },
-  {
-   "date": "2022-12-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Golden Dagger",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000502"
   },
   {
    "date": "2025-09-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fri-Son",
+   "label": "Now playing halls",
+   "evidence_venue": "Fri-Son",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000502"
-  },
-  {
-   "date": "2025-11-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Higher Ground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000502"
-  },
-  {
-   "date": "2026-05-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000502"
   }
  ]

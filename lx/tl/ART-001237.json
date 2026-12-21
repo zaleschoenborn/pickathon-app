@@ -2,7 +2,7 @@
  "art_id": "ART-001237",
  "name": "The Wilders",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 2
  },
@@ -32,7 +32,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Cornbread"
+   ]
   },
   {
    "date": "2002",
@@ -47,7 +51,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005",
@@ -63,7 +69,11 @@
    "dup_of": "",
    "copy_date": "2005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Throw Down"
+   ]
   },
   {
    "date": "2006",
@@ -78,7 +88,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2007",
@@ -93,7 +105,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Spring a Leak came"
+   ]
   },
   {
    "date": "2011",
@@ -109,7 +125,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -117,63 +135,30 @@
    "date": "2005-02-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cain's Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cain's Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001237"
   },
   {
    "date": "2005-03-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Noe Valley Ministry",
+   "label": "Now playing clubs",
+   "evidence_venue": "Noe Valley Ministry",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001237"
   },
   {
    "date": "2005-11-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001237"
-  },
-  {
-   "date": "2005-11-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001237"
-  },
-  {
-   "date": "2009-01-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Luminaire",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001237"
-  },
-  {
-   "date": "2010-09-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Portalen",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001237"
-  },
-  {
-   "date": "2011-10-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Off Broadway Nightclub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001237"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000747",
  "name": "Logan Ledger",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -35,7 +35,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020-04",
@@ -50,7 +52,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023",
@@ -87,7 +91,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2023-09",
@@ -103,7 +109,9 @@
    "dup_of": "",
    "copy_date": "Sep 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023-12",
@@ -119,7 +127,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -127,72 +137,30 @@
    "date": "2018-07-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Basement",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Basement",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000747"
-  },
-  {
-   "date": "2018-07-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Basement",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000747"
   },
   {
    "date": "2018-10-01",
    "tier": 1,
    "word": "Halls",
-   "venue": "Variety Playhouse",
+   "label": "Now playing halls",
+   "evidence_venue": "Variety Playhouse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000747"
-  },
-  {
-   "date": "2019-08-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Washington's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000747"
-  },
-  {
-   "date": "2022-11-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "20 Front Street",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000747"
-  },
-  {
-   "date": "2023-07-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tipitina's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000747"
   },
   {
    "date": "2023-09-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ryman Auditorium",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ryman Auditorium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000747"
-  },
-  {
-   "date": "2024-08-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Turf Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000747"
   }
  ]

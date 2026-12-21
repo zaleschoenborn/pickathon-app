@@ -2,7 +2,7 @@
  "art_id": "ART-000714",
  "name": "Laurie Lewis",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2001
  ],
@@ -15,17 +15,17 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Laurie Lewis won the IBMA's Female Vocalist of the Year in 1992 and again in 1994. In 1994 her song Who Will Watch the Home Place also won Song of the Year.",
-  "p2": "She played the farm in 2001. In 1996 she and Tom Rozum were nominated for a Grammy for The Oak and the Laurel, and Laurie Lewis and Her Bluegrass Pals came out on Rounder in 1999, recorded in Menlo Park.",
-  "p3": "",
-  "caption_2026": "Bluegrass voice of 1992",
+  "closed": "Laurie Lewis won the IBMA's Female Vocalist of the Year in 1992 and again in 1994, the year her song Who Will Watch the Home Place also won Song of the Year.",
+  "p2": "In 1996 she and Tom Rozum were nominated for a Grammy for The Oak and the Laurel, and in 1997 she shared the IBMA's collaborative recording award for True Life Blues, the songs of Bill Monroe. She played the farm in 2001, the year she won that award again, for Follow Me Back to the Fold, a tribute to women in bluegrass.",
+  "p3": "In 2017 Laurie Lewis & The Right Hands were nominated for a Grammy for Best Bluegrass Album. The Barber's Fiddle won collaborative recording of the year in 2020, and in 2024 the IBMA gave her its Distinguished Achievement Award.",
+  "caption_2026": "IBMA winner, 2001 visit",
   "subject": "Laurie Lewis",
-  "title": "Two IBMA years",
+  "title": "Bluegrass honors across four decades",
   "file": "shelf_story_live.csv"
  },
  "beats": [
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1992",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1994",
@@ -73,7 +77,9 @@
    "dup_of": "",
    "copy_date": "1994",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1994",
@@ -88,7 +94,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1995",
@@ -103,7 +111,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1996",
@@ -118,7 +128,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1997",
@@ -133,7 +145,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1997",
@@ -148,7 +162,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1997",
@@ -163,7 +179,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1999",
@@ -178,7 +196,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Laurie Lewis and Her Bluegrass Pals came"
+   ]
   },
   {
    "date": "2001",
@@ -203,7 +225,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2002",
@@ -218,7 +242,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017",
@@ -234,7 +260,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2017",
@@ -249,7 +277,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2020",
@@ -264,7 +294,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2024",
@@ -279,7 +311,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2024",
@@ -294,7 +328,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2026-02",
@@ -310,7 +346,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-12-31",
@@ -327,7 +365,9 @@
    "dup_of": "",
    "url": "https://laurielewis.com/discography/skippin-and-flyin/",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -335,108 +375,40 @@
    "date": "1990-04-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "Great American Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Great American Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000714"
-  },
-  {
-   "date": "1990-04-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000714"
   },
   {
    "date": "1995-10-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Birchmere",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Birchmere",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000714"
-  },
-  {
-   "date": "1995-10-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Birchmere",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000714"
-  },
-  {
-   "date": "1999-02-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neighborhood Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000714"
-  },
-  {
-   "date": "2000-06-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight and Salvage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000714"
   },
   {
    "date": "2005-08-21",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Hayden Homes Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Hayden Homes Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000714"
-  },
-  {
-   "date": "2005-12-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Depot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000714"
-  },
-  {
-   "date": "2006-11-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight and Salvage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000714"
   },
   {
    "date": "2007-02-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Laxson Auditorium",
+   "label": "Now playing theaters",
+   "evidence_venue": "Laxson Auditorium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000714"
-  },
-  {
-   "date": "2008-12-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Grand Opera House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000714"
-  },
-  {
-   "date": "2009-11-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight and Salvage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000714"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001345",
  "name": "Willie Watson",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born September 23 1979 in Watkins Glen"
+   ]
   },
   {
    "date": "2014",
@@ -65,7 +69,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014",
@@ -80,7 +86,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -95,7 +103,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014",
@@ -110,7 +120,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014-05",
@@ -126,7 +138,11 @@
    "dup_of": "",
    "copy_date": "May 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Folk Singer Vol. 1"
+   ]
   },
   {
    "date": "2017",
@@ -142,7 +158,9 @@
    "dup_of": "",
    "copy_date": "Sep 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -158,7 +176,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024-09",
@@ -173,7 +193,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Willie Watson on Little Operation Records"
+   ]
   }
  ],
  "rooms": [
@@ -181,117 +205,30 @@
    "date": "2013-03-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bootleg Bar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bootleg Bar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001345"
-  },
-  {
-   "date": "2013-03-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bootleg Bar",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001345"
   },
   {
    "date": "2014-07-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001345"
-  },
-  {
-   "date": "2014-07-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001345"
   },
   {
    "date": "2015-07-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Weesner Amphitheater, Minnesota Zoo",
+   "label": "Now playing theaters",
+   "evidence_venue": "Weesner Amphitheater, Minnesota Zoo",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001345"
-  },
-  {
-   "date": "2015-07-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Weesner Amphitheater, Minnesota Zoo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001345"
-  },
-  {
-   "date": "2016-10-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Jefferson Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001345"
-  },
-  {
-   "date": "2019-12-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Felton Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001345"
-  },
-  {
-   "date": "2020-10-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ardmore Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001345"
-  },
-  {
-   "date": "2023-12-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ryman Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001345"
-  },
-  {
-   "date": "2024-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ardmore Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001345"
-  },
-  {
-   "date": "2025-11-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bluebird Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001345"
-  },
-  {
-   "date": "2026-08-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ventura Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001345"
   }
  ]

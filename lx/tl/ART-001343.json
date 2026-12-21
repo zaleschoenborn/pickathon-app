@@ -2,7 +2,7 @@
  "art_id": "ART-001343",
  "name": "Will Paquin",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -35,7 +35,11 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "Chandelier,"
+   ]
   },
   {
    "date": "2024",
@@ -72,7 +76,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025",
@@ -88,7 +94,9 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025-05",
@@ -104,7 +112,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025-11",
@@ -120,7 +130,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -128,27 +140,20 @@
    "date": "2023-08-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "PhilaMOCA",
+   "label": "Now playing clubs",
+   "evidence_venue": "PhilaMOCA",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001343"
-  },
-  {
-   "date": "2023-08-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "DC9 Nightclub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001343"
   },
   {
    "date": "2025-10-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001343"
   }
  ]

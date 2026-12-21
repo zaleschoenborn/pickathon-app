@@ -2,7 +2,7 @@
  "art_id": "ART-000068",
  "name": "B Boys",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -43,7 +43,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014",
@@ -58,7 +60,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Brooklyn post-punk trio formed in 2014 (Britton Walker"
+   ]
   },
   {
    "date": "2015",
@@ -74,7 +80,9 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -89,7 +97,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019",
@@ -126,7 +136,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -141,7 +153,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019-10",
@@ -157,7 +171,9 @@
    "dup_of": "",
    "copy_date": "Oct 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -165,36 +181,20 @@
    "date": "2016-04-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Union Pool",
+   "label": "Now playing clubs",
+   "evidence_venue": "Union Pool",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000068"
   },
   {
    "date": "2016-05-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Union Transfer",
+   "label": "Now playing halls",
+   "evidence_venue": "Union Transfer",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000068"
-  },
-  {
-   "date": "2016-05-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Union Transfer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000068"
-  },
-  {
-   "date": "2018-02-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "El Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000068"
   }
  ]

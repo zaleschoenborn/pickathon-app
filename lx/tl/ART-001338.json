@@ -2,7 +2,7 @@
  "art_id": "ART-001338",
  "name": "Wild Child",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Wild Child formed in Austin in 2010 around Kelsey Wilson and Alexander Beggins, who had met as backing musicians for a Danish act. Pillow Talk came in 2011, The Runaround in 2013 and Fools, on Dualtone, in 2015.",
-  "p2": "In 2018 they closed the Starlight Stage on Thursday, the first night of the festival, an abbreviated glimpse that left Pickathon wanting more. It brought them back to Portland for a show at the Aladdin Theater on January 24.",
-  "p3": "After the 2018 Expectations tour the duo went their own ways. They regrouped during the pandemic and released End of the World on March 31, 2023.",
+  "closed": "Kelsey Wilson and Alexander Beggins wrote Wild Child's first record while on tour backing someone else, and when they wrote End of the World they said it felt like that first record again.",
+  "p2": "They formed Wild Child in Austin in 2010, and Pillow Talk came in 2011, The Runaround in 2013 and Fools in 2015. In 2018 they came to the farm, and after the Expectations tour the duo went separate ways: Wilson joined the supergroup Glorietta and started her solo project Sir Woman, and Beggins made music as CoCo Zandi.",
+  "p3": "The pandemic pulled them back together, and End of the World came out March 31, 2023 on their own Reba's Ranch Records, with John Calvin Abney the first outside songwriter to co-write a Wild Child album. In January 2024 they played the UK and Europe for the first time in five years, as a trio instead of an eight-piece, and in November 2024 they toured North America.",
   "caption_2026": "Austin pop, a first night",
   "subject": "Wild Child",
   "title": "End of the World in 2023",
@@ -43,7 +43,9 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011",
@@ -58,7 +60,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Pillow Talk"
+   ]
   },
   {
    "date": "2012",
@@ -73,7 +79,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2012-05",
@@ -88,7 +96,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2013-10",
@@ -103,7 +113,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015-04",
@@ -118,7 +130,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015-10",
@@ -134,7 +148,11 @@
    "dup_of": "",
    "copy_date": "Oct 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Fools"
+   ]
   },
   {
    "date": "2018",
@@ -171,7 +189,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018",
@@ -186,7 +206,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Hype Machine #1 singles ('Crazy Bird'"
+   ]
   },
   {
    "date": "2018",
@@ -201,7 +225,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2018-02",
@@ -217,7 +243,11 @@
    "dup_of": "",
    "copy_date": "Feb 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Expectations"
+   ]
   },
   {
    "date": "2023",
@@ -232,7 +262,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2023-03",
@@ -248,7 +280,9 @@
    "dup_of": "",
    "copy_date": "Mar 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -256,117 +290,30 @@
    "date": "2012-01-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Whisky a Go Go",
+   "label": "Now playing clubs",
+   "evidence_venue": "Whisky a Go Go",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001338"
   },
   {
    "date": "2012-02-03",
    "tier": 2,
    "word": "Theaters",
-   "venue": "House of Blues Anaheim",
+   "label": "Now playing theaters",
+   "evidence_venue": "House of Blues Anaheim",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001338"
   },
   {
    "date": "2012-05-11",
    "tier": 1,
    "word": "Halls",
-   "venue": "Belly Up Tavern",
+   "label": "Now playing halls",
+   "evidence_venue": "Belly Up Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001338"
-  },
-  {
-   "date": "2012-06-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Anaheim",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001338"
-  },
-  {
-   "date": "2013-07-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Howlin' Wolf",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001338"
-  },
-  {
-   "date": "2014-07-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Vega",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001338"
-  },
-  {
-   "date": "2016-09-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ballroom, Higher Ground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001338"
-  },
-  {
-   "date": "2017-11-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Rustic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001338"
-  },
-  {
-   "date": "2019-06-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Washington's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001338"
-  },
-  {
-   "date": "2020-01-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Club Fox",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001338"
-  },
-  {
-   "date": "2021-08-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Belly Up Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001338"
-  },
-  {
-   "date": "2024-04-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues San Diego",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001338"
-  },
-  {
-   "date": "2027-04-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Canyon Agoura Hills",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001338"
   }
  ]

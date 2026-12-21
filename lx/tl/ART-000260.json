@@ -2,7 +2,7 @@
  "art_id": "ART-000260",
  "name": "Courtney Barnett",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2014,
   2024
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 21,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 6
  },
@@ -43,7 +43,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -59,7 +61,9 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -74,7 +78,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -105,7 +111,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -120,7 +128,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2014",
@@ -135,7 +145,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014-04",
@@ -150,7 +162,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015",
@@ -166,7 +180,9 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015",
@@ -181,7 +197,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015",
@@ -196,7 +214,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015-06",
@@ -211,7 +231,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015-12",
@@ -226,7 +248,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2016-02",
@@ -241,7 +265,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2016-02",
@@ -256,7 +282,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018",
@@ -271,7 +299,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-10",
@@ -286,7 +316,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2021",
@@ -301,7 +333,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2024",
@@ -326,7 +360,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026",
@@ -341,7 +377,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026-03",
@@ -357,7 +395,9 @@
    "dup_of": "",
    "copy_date": "Mar 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-11",
@@ -373,7 +413,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -381,144 +423,50 @@
    "date": "2012-12-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Holy Trinity Church",
+   "label": "Now playing halls",
+   "evidence_venue": "Holy Trinity Church",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2012-12-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Holy Trinity Church",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000260"
   },
   {
    "date": "2013-03-21",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Black Bear Lodge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Black Bear Lodge",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000260"
   },
   {
    "date": "2013-06-14",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Forum Melbourne",
+   "label": "Now playing theaters",
+   "evidence_venue": "Forum Melbourne",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2013-06-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Republic Bar & Café",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2014-11-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2015-11-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Forum Kentish Town",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000260"
   },
   {
    "date": "2019-06-17",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "St. Augustine Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "St. Augustine Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2019-06-17",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "St. Augustine Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000260"
   },
   {
    "date": "2019-08-15",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Gallivan Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Gallivan Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2020-01-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Queen",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2021-12-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Fox Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2023-11-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ventura Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2024-02-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Odeon Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2025-09-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Levon Helm Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000260"
-  },
-  {
-   "date": "2026-08-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "MegaCorp Pavillion",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000260"
   }
  ]

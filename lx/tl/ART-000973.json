@@ -2,7 +2,7 @@
  "art_id": "ART-000973",
  "name": "Quantic",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2022
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 17,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004-06",
@@ -50,7 +52,11 @@
    "dup_of": "",
    "copy_date": "Jun 2004",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Mishaps Happening comes"
+   ]
   },
   {
    "date": "2006-07",
@@ -65,7 +71,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014-05",
@@ -81,7 +89,11 @@
    "dup_of": "",
    "copy_date": "May 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Magnetica"
+   ]
   },
   {
    "date": "2019-06",
@@ -97,7 +109,9 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -128,7 +142,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2023-11",
@@ -144,7 +160,11 @@
    "dup_of": "",
    "copy_date": "Nov 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Dancing While Falling"
+   ]
   }
  ],
  "rooms": [
@@ -152,153 +172,40 @@
    "date": "2002-09-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Jazz Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "Jazz Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2002-09-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jazz Cafe",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000973"
   },
   {
    "date": "2003-05-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "Rust",
+   "label": "Now playing halls",
+   "evidence_venue": "Rust",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2003-05-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rust",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000973"
   },
   {
    "date": "2005-11-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Metro Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Metro Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2006-05-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2007-02-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sala Apolo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2010-09-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Le Cercle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2011-09-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Showbox",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2017-08-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Nectar Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2018-07-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Electric Brixton",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000973"
   },
   {
    "date": "2018-10-12",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Merriweather Post Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Merriweather Post Pavilion",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2021-12-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Phonox",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2023-07-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "EartH",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2024-09-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bambalan",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2025-05-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Fronton Bucareli",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000973"
-  },
-  {
-   "date": "2026-11-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "La Paloma",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000973"
   }
  ]

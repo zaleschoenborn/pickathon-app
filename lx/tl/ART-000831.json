@@ -2,7 +2,7 @@
  "art_id": "ART-000831",
  "name": "Milo",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -57,7 +59,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Rapper Rory Ferreira"
+   ]
   },
   {
    "date": "2013-11",
@@ -72,7 +78,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -87,7 +95,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015-09",
@@ -102,7 +112,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -118,7 +130,9 @@
    "dup_of": "",
    "copy_date": "Aug 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-08",
@@ -133,7 +147,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -164,7 +180,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018",
@@ -179,7 +197,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-09",
@@ -195,7 +215,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018-10",
@@ -211,7 +233,9 @@
    "dup_of": "",
    "copy_date": "Oct 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020",
@@ -227,7 +251,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020",
@@ -242,7 +268,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025-10",
@@ -257,7 +285,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -265,108 +295,40 @@
    "date": "2012-05-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Shitty Barn",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Shitty Barn",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000831"
-  },
-  {
-   "date": "2012-05-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Shitty Barn",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000831"
   },
   {
    "date": "2013-08-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Riot Room",
+   "label": "Now playing halls",
+   "evidence_venue": "The Riot Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000831"
-  },
-  {
-   "date": "2013-09-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "B.B. King Blues Club & Grill",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000831"
-  },
-  {
-   "date": "2015-11-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Stage 112",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000831"
   },
   {
    "date": "2017-06-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Riviera Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Riviera Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000831"
-  },
-  {
-   "date": "2017-06-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Egyptian Room at Old National Centre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000831"
-  },
-  {
-   "date": "2018-11-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Jewel's Catch One",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000831"
-  },
-  {
-   "date": "2019-10-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Chop Suey",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000831"
   },
   {
    "date": "2025-05-03",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Royal Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Royal Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000831"
-  },
-  {
-   "date": "2025-11-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Messehalle Basel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000831"
-  },
-  {
-   "date": "2026-11-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Train",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000831"
   }
  ]

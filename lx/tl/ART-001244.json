@@ -2,7 +2,7 @@
  "art_id": "ART-001244",
  "name": "Thee Oh Sees",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 30,
   "repeats": 2,
-  "rooms": 14,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 2
  },
@@ -32,7 +32,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004",
@@ -47,7 +49,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2008-04",
@@ -62,7 +66,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-04",
@@ -77,7 +83,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-10",
@@ -92,7 +100,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010",
@@ -107,7 +117,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -122,7 +134,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -137,7 +151,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011-11",
@@ -153,7 +169,11 @@
    "dup_of": "",
    "copy_date": "Nov 2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Carrion Crawler/The Dream"
+   ]
   },
   {
    "date": "2012",
@@ -168,7 +188,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012",
@@ -183,7 +205,9 @@
    "from": "career_points",
    "dup_of": "RET:00825",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012-09",
@@ -199,7 +223,11 @@
    "dup_of": "",
    "copy_date": "Sep 2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Putrifiers II comes"
+   ]
   },
   {
    "date": "2013",
@@ -214,7 +242,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014-04",
@@ -229,7 +259,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -244,7 +276,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015-05",
@@ -259,7 +293,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Mutilator Defeated At Last (May 18"
+   ]
   },
   {
    "date": "2016",
@@ -274,7 +312,9 @@
    "from": "career_points",
    "dup_of": "RET:01496",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-08",
@@ -289,7 +329,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016-11",
@@ -304,7 +346,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017-08",
@@ -319,7 +363,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "Thee"
+   ]
   },
   {
    "date": "2017-11",
@@ -334,7 +382,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018-08",
@@ -349,7 +399,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019-08",
@@ -364,7 +416,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020-09",
@@ -379,7 +433,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020-10",
@@ -394,7 +450,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022-08",
@@ -409,7 +467,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023-08",
@@ -424,7 +484,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024-08",
@@ -439,7 +501,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025-08",
@@ -454,7 +518,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -469,7 +535,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -477,126 +545,40 @@
    "date": "2004-06-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hemlock Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hemlock Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2004-06-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hemlock Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001244"
   },
   {
    "date": "2008-06-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Forum",
+   "label": "Now playing theaters",
+   "evidence_venue": "Forum",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001244"
   },
   {
    "date": "2008-06-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2008-06-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neumos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2009-10-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Earl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2010-05-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Butlins Minehead Resort",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2011-12-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Depot",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2014-08-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001244"
   },
   {
    "date": "2015-08-23",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Los Angeles Memorial Sports Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Los Angeles Memorial Sports Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2017-09-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trocadero Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2018-07-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Academy Leeds",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2020-12-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Majestic Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001244"
-  },
-  {
-   "date": "2021-11-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "L'Aéronef",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001244"
   }
  ]

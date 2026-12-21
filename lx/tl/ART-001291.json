@@ -2,7 +2,7 @@
  "art_id": "ART-001291",
  "name": "Typhoon",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2010,
   2012
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 21,
   "repeats": 3,
-  "rooms": 16,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
@@ -35,7 +35,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Formed in 2005 by Kyle Morton"
+   ]
   },
   {
    "date": "2010",
@@ -66,7 +70,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2010",
@@ -82,7 +88,9 @@
    "dup_of": "",
    "copy_date": "2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2010",
@@ -97,7 +105,11 @@
    "from": "career_points",
    "dup_of": "RET:D11d-0125",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Hunger and Thirst"
+   ]
   },
   {
    "date": "2010",
@@ -112,7 +124,12 @@
    "from": "career_points",
    "dup_of": "RET:D11d-0125",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Hunger and Thirst (2010",
+    "No. 5"
+   ]
   },
   {
    "date": "2011",
@@ -127,7 +144,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2011",
@@ -142,7 +161,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Portland collective led by singer-songwriter Kyle Morton"
+   ]
   },
   {
    "date": "2011-08",
@@ -158,7 +181,9 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2012",
@@ -195,7 +220,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2013",
@@ -210,7 +237,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2013",
@@ -225,7 +254,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Billboard 200 #105"
+   ]
   },
   {
    "date": "2013",
@@ -240,7 +273,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2013",
@@ -256,7 +291,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2013",
@@ -271,7 +308,9 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018",
@@ -286,7 +325,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018",
@@ -301,7 +342,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -316,7 +359,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021-01",
@@ -331,7 +376,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022-04",
@@ -346,7 +393,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ]
   },
   {
    "date": "2026-01",
@@ -361,7 +412,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-09",
@@ -377,7 +430,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -385,144 +440,40 @@
    "date": "2005-02-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Max, Melkweg",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Max, Melkweg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2005-02-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Max, Melkweg",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001291"
   },
   {
    "date": "2007-09-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mezz",
+   "label": "Now playing halls",
+   "evidence_venue": "Mezz",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2007-10-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Effenaar Grote Zaal",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001291"
   },
   {
    "date": "2008-01-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "ABClub, Ancienne Belgique",
+   "label": "Now playing clubs",
+   "evidence_venue": "ABClub, Ancienne Belgique",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2010-12-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Vera Project",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2011-08-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Riot Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2014-12-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2017-11-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2018-03-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2019-09-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Openluchttheater Caprera",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001291"
   },
   {
    "date": "2020-07-25",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Ziggo Dome",
+   "label": "Now playing arenas",
+   "evidence_venue": "Ziggo Dome",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2020-11-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2024-05-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Spot / De Oosterpoort",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2025-10-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001291"
-  },
-  {
-   "date": "2026-01-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Revolution Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001291"
   }
  ]

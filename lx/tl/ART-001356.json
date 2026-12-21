@@ -2,7 +2,7 @@
  "art_id": "ART-001356",
  "name": "Y La Bamba",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2012,
   2017
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 16,
   "repeats": 3,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -36,7 +36,9 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2008",
@@ -51,7 +53,11 @@
    "from": "career_points",
    "dup_of": "RET:00439",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Luz Elena Mendoza"
+   ]
   },
   {
    "date": "2011",
@@ -66,7 +72,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2012",
@@ -109,7 +117,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2012",
@@ -124,7 +134,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2012",
@@ -139,7 +151,11 @@
    "from": "career_points",
    "dup_of": "RET:D11d-0137",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Court the Storm"
+   ]
   },
   {
    "date": "2013",
@@ -154,7 +170,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016",
@@ -169,7 +187,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2016",
@@ -184,7 +204,9 @@
    "from": "career_points",
    "dup_of": "EV:RM0020421",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2017",
@@ -221,7 +243,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -236,7 +260,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Mujeres (Tender Loving Empire"
+   ]
   },
   {
    "date": "2019-02",
@@ -251,7 +279,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019-02",
@@ -267,7 +297,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019-09",
@@ -282,7 +314,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2023",
@@ -298,7 +332,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023-04",
@@ -313,7 +349,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -321,108 +359,40 @@
    "date": "2009-05-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Doug Fir Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Doug Fir Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001356"
-  },
-  {
-   "date": "2009-05-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Doug Fir Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001356"
   },
   {
    "date": "2010-06-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "Wonder Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Wonder Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001356"
   },
   {
    "date": "2011-02-18",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "McMenamins Edgefield Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001356"
-  },
-  {
-   "date": "2011-07-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Bing Crosby Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001356"
   },
   {
    "date": "2012-08-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Oregon Zoo Amphitheatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Oregon Zoo Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001356"
-  },
-  {
-   "date": "2012-08-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Oregon Zoo Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001356"
-  },
-  {
-   "date": "2016-09-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "SOHO RESTAURANT & MUSIC CLUB",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001356"
-  },
-  {
-   "date": "2017-09-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "SLO Brew Rock",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001356"
-  },
-  {
-   "date": "2020-03-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Seasons Performance Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001356"
-  },
-  {
-   "date": "2022-08-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Washington's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001356"
-  },
-  {
-   "date": "2026-10-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001356"
   }
  ]

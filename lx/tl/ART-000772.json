@@ -2,7 +2,7 @@
  "art_id": "ART-000772",
  "name": "Madison McFerrin",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -56,7 +56,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023",
@@ -71,7 +73,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-05",
@@ -87,7 +91,9 @@
    "dup_of": "",
    "copy_date": "May 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -102,7 +108,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2025",
@@ -118,7 +126,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -134,7 +144,9 @@
    "dup_of": "",
    "copy_date": "Jun 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -142,90 +154,40 @@
    "date": "2017-04-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Joe's Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Joe's Pub",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000772"
   },
   {
    "date": "2017-06-25",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Rose Bowl",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Rose Bowl",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000772"
-  },
-  {
-   "date": "2017-12-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rough Trade NYC",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000772"
   },
   {
    "date": "2018-11-04",
    "tier": 1,
    "word": "Halls",
-   "venue": "Muziekgebouw Eindhoven",
+   "label": "Now playing halls",
+   "evidence_venue": "Muziekgebouw Eindhoven",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000772"
   },
   {
    "date": "2019-10-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000772"
-  },
-  {
-   "date": "2019-11-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "EartH",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000772"
-  },
-  {
-   "date": "2020-05-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The New Parish",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000772"
-  },
-  {
-   "date": "2023-05-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Union Transfer",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000772"
-  },
-  {
-   "date": "2026-11-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blue Note Jazz Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000772"
-  },
-  {
-   "date": "2027-02-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Blue Note",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000772"
   }
  ]

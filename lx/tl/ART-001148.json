@@ -2,7 +2,7 @@
  "art_id": "ART-001148",
  "name": "Terry Robb",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2001,
   2002
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -35,7 +35,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2000-06",
@@ -51,7 +53,11 @@
    "dup_of": "",
    "copy_date": "Jun 2000",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Heart Made of Steel"
+   ]
   },
   {
    "date": "2001",
@@ -76,7 +82,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2002",
@@ -94,7 +102,9 @@
    "play": "",
    "sets": [],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2002",
@@ -110,7 +120,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -126,7 +138,9 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -134,27 +148,20 @@
    "date": "2008-02-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "McMenamins White Eagle Saloon",
+   "label": "Now playing clubs",
+   "evidence_venue": "McMenamins White Eagle Saloon",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001148"
-  },
-  {
-   "date": "2008-02-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "McMenamins White Eagle Saloon",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001148"
   },
   {
    "date": "2019-11-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "Roseland Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Roseland Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001148"
   }
  ]

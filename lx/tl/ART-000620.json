@@ -2,7 +2,7 @@
  "art_id": "ART-000620",
  "name": "Jolie Holland",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2005,
   2008,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
@@ -45,7 +45,11 @@
    "dup_of": "",
    "copy_date": "2003",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Catalpa"
+   ]
   },
   {
    "date": "2004-04",
@@ -60,7 +64,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005",
@@ -85,7 +91,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2006-05",
@@ -100,7 +108,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Springtime Can Kill You on Anti-"
+   ]
   },
   {
    "date": "2008",
@@ -131,7 +143,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2008-10",
@@ -146,7 +160,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011-06",
@@ -161,7 +177,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012",
@@ -176,7 +194,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2014",
@@ -219,7 +239,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014-05",
@@ -234,7 +256,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Wine Dark Sea (May 20"
+   ]
   },
   {
    "date": "2017",
@@ -250,7 +276,9 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-10",
@@ -265,7 +293,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026",
@@ -281,7 +311,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -289,144 +321,30 @@
    "date": "2003-08-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Largo",
+   "label": "Now playing clubs",
+   "evidence_venue": "Largo",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2003-08-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Largo",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000620"
   },
   {
    "date": "2004-05-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "Aladdin Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Aladdin Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2004-11-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Kulturbolaget",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000620"
   },
   {
    "date": "2005-10-12",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Chicago Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Chicago Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2006-08-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Forum Melbourne",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2007-01-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fine Line Music Cafe",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2010-03-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "92nd Street Y Tribeca",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2011-07-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Englert Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2012-11-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alberta Rose Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2014-06-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2015-02-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Eventim Apollo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2016-12-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cité de la Musique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2018-04-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Ark",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2024-09-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Asbury Hall, Babeville",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000620"
-  },
-  {
-   "date": "2025-03-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Cedar Cultural Center",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000620"
   }
  ]

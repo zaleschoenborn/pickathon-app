@@ -2,7 +2,7 @@
  "art_id": "ART-001285",
  "name": "Turnpike Troubadours",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 17,
   "repeats": 0,
-  "rooms": 14,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010-04",
@@ -49,7 +51,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012-05",
@@ -64,7 +68,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014",
@@ -80,7 +86,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -95,7 +103,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015",
@@ -132,7 +142,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -147,7 +159,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017",
@@ -162,7 +176,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019",
@@ -177,7 +193,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2022",
@@ -192,7 +210,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2022",
@@ -208,7 +228,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2022-05",
@@ -223,7 +245,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2022-11",
@@ -238,7 +262,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023",
@@ -253,7 +279,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023",
@@ -268,7 +296,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -283,7 +313,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2025",
@@ -299,7 +331,9 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -307,126 +341,50 @@
    "date": "2007-01-31",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Waiting Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Waiting Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001285"
-  },
-  {
-   "date": "2007-01-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Waiting Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001285"
   },
   {
    "date": "2010-09-17",
    "tier": 4,
    "word": "Arenas",
-   "venue": "BOK Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "BOK Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001285"
   },
   {
    "date": "2010-10-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "John T. Floore's Country Store",
+   "label": "Now playing theaters",
+   "evidence_venue": "John T. Floore's Country Store",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001285"
-  },
-  {
-   "date": "2010-10-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "John T. Floore's Country Store",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001285"
   },
   {
    "date": "2010-11-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "Old Coupland Inn & Dancehall",
+   "label": "Now playing halls",
+   "evidence_venue": "Old Coupland Inn & Dancehall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001285"
   },
   {
    "date": "2011-06-11",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Arlington",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Arlington",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001285"
-  },
-  {
-   "date": "2012-05-09",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Nutty Brown Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001285"
-  },
-  {
-   "date": "2013-07-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Billy Bob's Texas",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001285"
-  },
-  {
-   "date": "2014-08-02",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "The Zoo Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001285"
-  },
-  {
-   "date": "2016-07-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Billy Bob's Texas",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001285"
-  },
-  {
-   "date": "2019-06-18",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001285"
-  },
-  {
-   "date": "2023-09-15",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Enterprise Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001285"
-  },
-  {
-   "date": "2026-06-12",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Huntington Bank Pavilion at Northerly Island",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001285"
   }
  ]

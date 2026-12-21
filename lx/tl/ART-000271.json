@@ -2,7 +2,7 @@
  "art_id": "ART-000271",
  "name": "Cut Worms",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 11,
   "repeats": 1,
-  "rooms": 13,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Max Clarke's project"
+   ]
   },
   {
    "date": "2017",
@@ -58,7 +62,9 @@
    "dup_of": "",
    "copy_date": "Oct 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -95,7 +101,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018",
@@ -110,7 +118,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -126,7 +136,11 @@
    "dup_of": "",
    "copy_date": "May 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Hollow Ground"
+   ]
   },
   {
    "date": "2020",
@@ -141,7 +155,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -156,7 +172,9 @@
    "from": "career_points",
    "dup_of": "RET:00947",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023",
@@ -171,7 +189,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023-07",
@@ -187,7 +207,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-03",
@@ -202,7 +224,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-03",
@@ -218,7 +242,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -226,117 +252,40 @@
    "date": "2016-05-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Berlin Under A",
+   "label": "Now playing clubs",
+   "evidence_venue": "Berlin Under A",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000271"
-  },
-  {
-   "date": "2016-05-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Berlin Under A",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000271"
   },
   {
    "date": "2017-08-02",
    "tier": 1,
    "word": "Halls",
-   "venue": "Turner Hall Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Turner Hall Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000271"
-  },
-  {
-   "date": "2017-08-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Turner Hall Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000271"
   },
   {
    "date": "2017-08-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Guggenheim Bandshell",
+   "label": "Now playing theaters",
+   "evidence_venue": "Guggenheim Bandshell",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000271"
-  },
-  {
-   "date": "2019-08-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Sultan Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000271"
   },
   {
    "date": "2021-08-06",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Avenue of the Saints Amphitheater and Event Center",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Avenue of the Saints Amphitheater and Event Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000271"
-  },
-  {
-   "date": "2021-08-06",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Avenue of the Saints Amphitheater and Event Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000271"
-  },
-  {
-   "date": "2022-06-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000271"
-  },
-  {
-   "date": "2023-09-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000271"
-  },
-  {
-   "date": "2024-05-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Broadcast",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000271"
-  },
-  {
-   "date": "2026-04-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000271"
-  },
-  {
-   "date": "2027-01-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sleeping Village",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000271"
   }
  ]

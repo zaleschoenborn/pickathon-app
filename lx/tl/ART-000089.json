@@ -2,7 +2,7 @@
  "art_id": "ART-000089",
  "name": "Bill Callahan",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2011
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 20,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 0
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2009",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2009",
@@ -72,7 +76,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -109,7 +115,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2011",
@@ -124,7 +132,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2013",
@@ -139,7 +149,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019",
@@ -154,7 +166,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -169,7 +183,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -184,7 +200,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023-01",
@@ -199,7 +217,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024",
@@ -214,7 +234,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026-02",
@@ -229,7 +251,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-10",
@@ -244,7 +268,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Synonym on Universal USA"
+   ]
   }
  ],
  "rooms": [
@@ -252,180 +280,30 @@
    "date": "1999-08-26",
    "tier": 1,
    "word": "Halls",
-   "venue": "Union Chapel",
+   "label": "Now playing halls",
+   "evidence_venue": "Union Chapel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "1999-08-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Union Chapel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000089"
   },
   {
    "date": "2005-08-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mohawk Place",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mohawk Place",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2005-08-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mohawk Place",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000089"
   },
   {
    "date": "2007-04-29",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Butlins Minehead Resort",
+   "label": "Now playing theaters",
+   "evidence_venue": "Butlins Minehead Resort",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2007-05-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "O2 ABC Glasgow",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2010-02-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Café de la Danse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2011-11-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Palladium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2012-09-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hollywood Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2013-10-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2014-02-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Barcelona Arts On Stage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2015-08-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Live Oak Music Hall & Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2018-09-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Vogue Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2019-10-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Usher Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2020-05-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Convento São Francisco",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2021-12-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2022-10-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Far Out Lounge & Stage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2024-09-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Button Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2025-07-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Anfiteatro Del Vittoriale",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000089"
-  },
-  {
-   "date": "2027-01-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "West End Cultural Centre (WECC)",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000089"
   }
  ]

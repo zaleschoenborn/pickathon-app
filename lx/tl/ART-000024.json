@@ -2,7 +2,7 @@
  "art_id": "ART-000024",
  "name": "Aldous Harding",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014-04",
@@ -57,7 +59,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Aldous Harding on Lyttelton"
+   ]
   },
   {
    "date": "2017",
@@ -94,7 +100,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2017",
@@ -109,7 +117,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017",
@@ -124,7 +134,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-05",
@@ -140,7 +152,11 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Party"
+   ]
   },
   {
    "date": "2019",
@@ -156,7 +172,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -171,7 +189,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019-06",
@@ -186,7 +206,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2022",
@@ -201,7 +223,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025",
@@ -217,7 +241,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025-03",
@@ -232,7 +258,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-05",
@@ -248,7 +276,11 @@
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Train on the Island"
+   ]
   }
  ],
  "rooms": [
@@ -256,54 +288,30 @@
    "date": "2015-05-18",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Gullivers",
+   "label": "Now playing clubs",
+   "evidence_venue": "Gullivers",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000024"
-  },
-  {
-   "date": "2015-05-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rough Trade East",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000024"
   },
   {
    "date": "2016-03-30",
    "tier": 1,
    "word": "Halls",
-   "venue": "Le Moloco",
+   "label": "Now playing halls",
+   "evidence_venue": "Le Moloco",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000024"
-  },
-  {
-   "date": "2017-06-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000024"
   },
   {
    "date": "2017-12-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Civic, Auckland",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Civic, Auckland",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000024"
-  },
-  {
-   "date": "2019-12-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Roundhouse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000024"
   }
  ]

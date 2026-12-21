@@ -2,7 +2,7 @@
  "art_id": "ART-000740",
  "name": "Little Sue & Lynn Conover",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   1999,
   2000,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 7
  },
@@ -36,7 +36,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Susannah Weaver"
+   ]
   },
   {
    "date": "1997",
@@ -51,7 +55,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Susannah Jean Weaver"
+   ]
   },
   {
    "date": "1999",
@@ -69,7 +77,9 @@
    "play": "",
    "sets": [],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "1999",
@@ -85,7 +95,11 @@
    "dup_of": "",
    "copy_date": "1999",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Crow"
+   ]
   },
   {
    "date": "2000",
@@ -110,7 +124,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2003",
@@ -135,7 +151,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2008",
@@ -151,7 +169,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2013",
@@ -167,7 +187,9 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -183,7 +205,11 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Gold"
+   ]
   }
  ],
  "rooms": [
@@ -191,36 +217,20 @@
    "date": "2008-11-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "McMenamins Mission Theater",
+   "label": "Now playing clubs",
+   "evidence_venue": "McMenamins Mission Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000740"
-  },
-  {
-   "date": "2008-11-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "McMenamins Mission Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000740"
   },
   {
    "date": "2019-01-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Laurelthirst Public House",
+   "label": "Now playing clubs",
+   "evidence_venue": "Laurelthirst Public House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000740"
-  },
-  {
-   "date": "2019-01-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Laurelthirst Public House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000740"
   }
  ]

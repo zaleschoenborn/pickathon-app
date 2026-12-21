@@ -2,7 +2,7 @@
  "art_id": "ART-000701",
  "name": "Lambchop",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 24,
   "repeats": 0,
-  "rooms": 22,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1996-01",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1997-09",
@@ -72,7 +76,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1998-09",
@@ -87,7 +93,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1999",
@@ -102,7 +110,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2000-02",
@@ -117,7 +127,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2002-02",
@@ -132,7 +144,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Is A Woman on Merge"
+   ]
   },
   {
    "date": "2004-02",
@@ -147,7 +163,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2006-08",
@@ -162,7 +180,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2008",
@@ -177,7 +197,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2008-10",
@@ -192,7 +214,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012",
@@ -208,7 +232,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2012",
@@ -223,7 +249,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012-05",
@@ -238,7 +266,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2016",
@@ -253,7 +283,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016",
@@ -268,7 +300,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2016-11",
@@ -284,7 +318,9 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -315,7 +351,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -330,7 +368,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020-11",
@@ -345,7 +385,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021",
@@ -360,7 +402,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -375,7 +419,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2022",
@@ -390,7 +436,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -405,7 +453,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -413,198 +463,30 @@
    "date": "1995-05-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "1995-05-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000701"
   },
   {
    "date": "1996-04-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Arge Nonntal",
+   "label": "Now playing clubs",
+   "evidence_venue": "Arge Nonntal",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "1996-04-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Arge Nonntal",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "1997-05-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Metro",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000701"
   },
   {
    "date": "1998-10-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "VEGA",
+   "label": "Now playing theaters",
+   "evidence_venue": "VEGA",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "1998-10-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "1999-04-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pearl Street",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2000-12-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Vicar Street",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2003-04-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Castro Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2004-08-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "De Montfort Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2005-03-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Corner Hotel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2006-10-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2007-07-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Kulturzentrum Tollhaus",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2008-10-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2009-11-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tripod",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2010-11-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cirque Royal",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2013-06-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Warsaw",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2014-07-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Old Town School Of Folk Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2015-07-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Barcelona Arts on Stage (BARTS)",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2022-12-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "World Cafe Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000701"
-  },
-  {
-   "date": "2023-11-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "De Warande",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000701"
   }
  ]

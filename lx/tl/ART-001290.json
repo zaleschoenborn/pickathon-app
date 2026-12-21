@@ -2,7 +2,7 @@
  "art_id": "ART-001290",
  "name": "Tyler Childers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 30,
   "repeats": 3,
-  "rooms": 14,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 3
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2018",
@@ -73,7 +77,9 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2018",
@@ -88,7 +94,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2019",
@@ -125,7 +133,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -140,7 +150,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -155,7 +167,9 @@
    "from": "career_points",
    "dup_of": "RET:02389",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019",
@@ -170,7 +184,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019-08",
@@ -185,7 +201,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2019-08",
@@ -201,7 +219,9 @@
    "dup_of": "",
    "copy_date": "Aug 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019-09",
@@ -216,7 +236,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019-12",
@@ -231,7 +253,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2020",
@@ -246,7 +270,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2020",
@@ -261,7 +287,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020-02",
@@ -276,7 +304,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020-02",
@@ -291,7 +321,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2021",
@@ -306,7 +338,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2022",
@@ -321,7 +355,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 8"
+   ]
   },
   {
    "date": "2022",
@@ -336,7 +374,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2022-09",
@@ -351,7 +391,9 @@
    "from": "career_points",
    "dup_of": "EV:RM0062172",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023",
@@ -366,7 +408,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2024",
@@ -381,7 +425,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -396,7 +442,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -411,7 +459,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2024",
@@ -426,7 +476,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2025",
@@ -441,7 +493,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -456,7 +510,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2026",
@@ -471,7 +527,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2026-09",
@@ -486,7 +544,9 @@
    "from": "career_points",
    "dup_of": "RET:D14e-0009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-09",
@@ -501,7 +561,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -509,126 +571,50 @@
    "date": "2013-10-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The 8x10",
+   "label": "Now playing clubs",
+   "evidence_venue": "The 8x10",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2013-11-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The V Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001290"
   },
   {
    "date": "2016-03-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Peoples Bank Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Peoples Bank Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001290"
   },
   {
    "date": "2017-07-26",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2017-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2018-06-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "RiversEdge Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001290"
   },
   {
    "date": "2019-09-30",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001290"
   },
   {
    "date": "2020-05-24",
    "tier": 4,
    "word": "Arenas",
-   "venue": "KFC Yum! Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "KFC Yum! Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2021-09-29",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2023-12-30",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Rupp Arena at Central Bank Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2024-08-23",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "The Gorge Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2025-07-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Alpine Valley Music Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2026-08-13",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Darien Lake Amphitheater, Six Flags Darien Lake",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001290"
-  },
-  {
-   "date": "2027-01-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Evening Muse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001290"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000855",
  "name": "Mount Moriah",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -35,7 +35,9 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011-04",
@@ -50,7 +52,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -65,7 +69,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2013-02",
@@ -81,7 +87,11 @@
    "dup_of": "",
    "copy_date": "Feb 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Miracle Temple"
+   ]
   },
   {
    "date": "2016",
@@ -124,7 +134,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2016",
@@ -139,7 +151,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018",
@@ -154,7 +168,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -162,45 +178,20 @@
    "date": "2010-04-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Duke Coffeehouse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Duke Coffeehouse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000855"
-  },
-  {
-   "date": "2010-12-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Local 506",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000855"
   },
   {
    "date": "2011-04-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000855"
-  },
-  {
-   "date": "2016-04-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Riot Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000855"
-  },
-  {
-   "date": "2017-09-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Pinhook",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000855"
   }
  ]

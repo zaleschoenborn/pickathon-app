@@ -2,7 +2,7 @@
  "art_id": "ART-000559",
  "name": "J.D. Simo",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 12,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020-08",
@@ -50,7 +52,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023",
@@ -66,7 +70,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -84,7 +90,9 @@
    "play": "",
    "sets": [],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2024-09",
@@ -100,7 +108,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -116,7 +126,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -124,108 +136,30 @@
    "date": "2001-10-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Saxon Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Saxon Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000559"
-  },
-  {
-   "date": "2001-10-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Saxon Pub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000559"
   },
   {
    "date": "2016-08-27",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Egyptian Room at Old National Centre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Egyptian Room at Old National Centre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000559"
   },
   {
    "date": "2016-12-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "Tavastia",
+   "label": "Now playing halls",
+   "evidence_venue": "Tavastia",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000559"
-  },
-  {
-   "date": "2016-12-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Tavastia",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000559"
-  },
-  {
-   "date": "2017-09-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Basement East",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000559"
-  },
-  {
-   "date": "2018-10-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boondocks",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000559"
-  },
-  {
-   "date": "2022-09-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000559"
-  },
-  {
-   "date": "2023-05-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Ramkat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000559"
-  },
-  {
-   "date": "2024-05-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Hackensack Meridian Health Theatre, Count Basie Center for the Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000559"
-  },
-  {
-   "date": "2025-10-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pantages Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000559"
-  },
-  {
-   "date": "2026-11-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Heights Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000559"
   }
  ]

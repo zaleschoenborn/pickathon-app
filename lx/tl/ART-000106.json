@@ -2,7 +2,7 @@
  "art_id": "ART-000106",
  "name": "Blu & Exile",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -43,7 +43,9 @@
    "dup_of": "",
    "copy_date": "2007",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2009-04",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012-09",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -89,7 +95,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -104,7 +112,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2024",
@@ -119,7 +129,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025",
@@ -156,7 +168,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-04",
@@ -172,7 +186,11 @@
    "dup_of": "",
    "copy_date": "Apr 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Time Heals Everything"
+   ]
   }
  ],
  "rooms": [
@@ -180,54 +198,20 @@
    "date": "2010-03-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Subterranean",
+   "label": "Now playing clubs",
+   "evidence_venue": "Subterranean",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000106"
-  },
-  {
-   "date": "2010-03-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Subterranean",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000106"
   },
   {
    "date": "2014-04-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Scala",
+   "label": "Now playing halls",
+   "evidence_venue": "Scala",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000106"
-  },
-  {
-   "date": "2017-08-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Observatory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000106"
-  },
-  {
-   "date": "2019-11-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Simplon",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000106"
-  },
-  {
-   "date": "2025-03-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hollywood Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000106"
   }
  ]

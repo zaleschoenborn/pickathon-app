@@ -2,7 +2,7 @@
  "art_id": "ART-000677",
  "name": "Kikagaku Moyo",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 12,
   "repeats": 1,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
  "story": {
-  "closed": "Kikagaku Moyo began as a Tokyo psychedelic band busking on the street in the summer of 2012. Its members started the Guruguru Brain label in 2015, and the band played the farm in 2018.",
-  "p2": "Masana Temples, their fourth album, came out on October 5, 2018, on Guruguru Brain, recorded in Lisbon with Bruno Pernadas. The band played its last show on December 3, 2022, at Meguro Persimmon Hall in Tokyo.",
-  "p3": "",
+  "closed": "Kikagaku Moyo means Geometric Patterns in Japanese. Go Kurosawa on drums and Tomo Katsurada on guitar formed the band in 2012 as a free artists' collective, recorded their first EP in a day and posted it to Bandcamp. That summer they were busking on the street in Tokyo.",
+  "p2": "They played Pickathon in 2018, the year Masana Temples came out on their own Guruguru Brain label, recorded in Lisbon with Bruno Pernadas. Pickathon's end-of-year favorites post thanked them because an 18-year-old was forever changed.",
+  "p3": "The last album, Kumoyo Island, came out in May 2022 and landed on year-end lists at KCRW and elsewhere. The farewell run took them to Glastonbury, where they were told their record sales topped anything that stage had seen. The last show was December 3, 2022, in Tokyo, where it all started. Guruguru Brain kept going. Kurosawa moved home to Japan, made a solo album alone in Rotterdam, soft shakes, and in 2026 took it on a US tour.",
   "caption_2026": "Busking in Tokyo",
   "subject": "Kikagaku Moyo",
   "title": "Masana Temples",
@@ -43,7 +43,9 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014-05",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -89,7 +95,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016-05",
@@ -104,7 +112,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -141,7 +151,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018",
@@ -156,7 +168,9 @@
    "from": "career_points",
    "dup_of": "RET:01155",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-10",
@@ -172,7 +186,11 @@
    "dup_of": "",
    "copy_date": "Oct 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Masana Temples"
+   ]
   },
   {
    "date": "2022",
@@ -187,7 +205,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -202,7 +222,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022-01",
@@ -218,7 +240,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2022-12",
@@ -234,7 +258,9 @@
    "dup_of": "",
    "copy_date": "Dec 2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -242,54 +268,30 @@
    "date": "2016-11-06",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Pinhook",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Pinhook",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000677"
-  },
-  {
-   "date": "2016-11-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Pinhook",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000677"
   },
   {
    "date": "2018-12-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000677"
-  },
-  {
-   "date": "2020-10-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000677"
   },
   {
    "date": "2022-09-23",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Observatory",
+   "label": "Now playing halls",
+   "evidence_venue": "The Observatory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000677"
-  },
-  {
-   "date": "2022-09-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Observatory",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000677"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000848",
  "name": "Moon Duo",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 11,
   "repeats": 1,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -35,7 +35,9 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010-02",
@@ -50,7 +52,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011-03",
@@ -65,7 +69,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Mazes on Sacred Bones"
+   ]
   },
   {
    "date": "2012",
@@ -80,7 +88,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015-02",
@@ -96,7 +106,11 @@
    "dup_of": "",
    "copy_date": "Feb 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Shadow of the Sun"
+   ]
   },
   {
    "date": "2016",
@@ -127,7 +141,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2017",
@@ -142,7 +158,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017",
@@ -157,7 +175,9 @@
    "from": "career_points",
    "dup_of": "ALB-001443",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-05",
@@ -173,7 +193,9 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -188,7 +210,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -204,7 +228,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -212,99 +238,30 @@
    "date": "2010-06-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
+   "label": "Now playing halls",
+   "evidence_venue": "Music Hall of Williamsburg",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000848"
   },
   {
    "date": "2010-07-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Prince Albert",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Prince Albert",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2010-07-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Corsica Studios",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2011-06-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Temps Machine",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000848"
   },
   {
    "date": "2012-10-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2013-07-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2014-11-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2016-06-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "An Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2017-06-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rockstore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2022-11-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000848"
-  },
-  {
-   "date": "2023-07-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Van Buren",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000848"
   }
  ]

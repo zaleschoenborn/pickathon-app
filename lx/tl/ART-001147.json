@@ -2,7 +2,7 @@
  "art_id": "ART-001147",
  "name": "Terror/Cactus",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 4,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -35,7 +35,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -72,7 +74,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -87,7 +91,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -103,7 +109,11 @@
    "dup_of": "",
    "copy_date": "Jun 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Colapso comes"
+   ]
   }
  ],
  "rooms": [
@@ -111,36 +121,20 @@
    "date": "2018-06-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Barboza",
+   "label": "Now playing clubs",
+   "evidence_venue": "Barboza",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001147"
-  },
-  {
-   "date": "2018-06-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Barboza",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001147"
   },
   {
    "date": "2024-03-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Crocodile",
+   "label": "Now playing halls",
+   "evidence_venue": "The Crocodile",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001147"
-  },
-  {
-   "date": "2026-04-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hotel Crocodile",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001147"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000071",
  "name": "Bad Livers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2008
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1992-08",
@@ -58,7 +60,11 @@
    "dup_of": "",
    "copy_date": "1992",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Delusions of Banjer"
+   ]
   },
   {
    "date": "1997-02",
@@ -73,7 +79,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2000-02",
@@ -89,7 +97,11 @@
    "dup_of": "",
    "copy_date": "2000",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Blood and Mood"
+   ]
   },
   {
    "date": "2008",
@@ -114,7 +126,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2008",
@@ -129,7 +143,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2009",
@@ -145,7 +161,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -153,81 +171,30 @@
    "date": "1991-02-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Saxon Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Saxon Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1991-02-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Saxon Pub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000071"
   },
   {
    "date": "1992-12-31",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Emo's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Emo's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1992-12-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000071"
   },
   {
    "date": "1993-04-24",
    "tier": 1,
    "word": "Halls",
-   "venue": "Trees",
+   "label": "Now playing halls",
+   "evidence_venue": "Trees",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1993-04-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trees",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1995-11-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1996-05-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rockefeller's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000071"
-  },
-  {
-   "date": "1997-09-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Maintenance Shop",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000071"
   }
  ]

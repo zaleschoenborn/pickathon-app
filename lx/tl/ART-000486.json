@@ -2,7 +2,7 @@
  "art_id": "ART-000486",
  "name": "Grandparents",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -43,7 +43,9 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -92,7 +94,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2015-03",
@@ -108,7 +112,11 @@
    "dup_of": "",
    "copy_date": "Mar 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Kids in the Alley"
+   ]
   },
   {
    "date": "2015-10",
@@ -123,7 +131,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015-12",
@@ -139,7 +149,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -147,18 +159,10 @@
    "date": "2012-04-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rontoms",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rontoms",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000486"
-  },
-  {
-   "date": "2012-04-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rontoms",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000486"
   }
  ]

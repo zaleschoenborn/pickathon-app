@@ -2,7 +2,7 @@
  "art_id": "ART-000781",
  "name": "Mapache",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 8,
   "repeats": 1,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
   "closed": "Sam Blasucci and Clay Finch grew up in Glendale and La Canada Flintridge near Los Angeles, met in a high school music class and began as a duo playing coffee shops. Both rose through the Los Angeles Grateful Dead cover band Grateful Shred.",
-  "p2": "Their self-titled debut came out October 6, 2017 on Spiritual Pajamas, and Pickathon's bio asked visitors to imagine the Everly Brothers in tie dyed Nudie suits. They were barely in their 20s when they played the Pumphouse, the Starlight Stage and the Galaxy Barn in 2018.",
-  "p3": "The Lonesome LA Cowboy EP followed in 2019. From Liberty Street, their Yep Roc debut produced by Dan Horne, came out March 20, 2020, recorded at the Los Angeles house it is named for. Roscoe's Dream arrived June 10, 2022 on Innovative Leisure and made Double J's best of 2022.",
+  "p2": "Their self-titled debut came out in October 2017 on Spiritual Pajamas, and they were barely in their 20s when they played the Pumphouse, the Starlight Stage and the Galaxy Barn in 2018.",
+  "p3": "The Lonesome LA Cowboy EP followed in 2019. From Liberty Street, their Yep Roc debut produced by Dan Horne, came out March 20, 2020, recorded at the Los Angeles house it is named for. Roscoe's Dream arrived June 10, 2022 on Innovative Leisure and made Double J's best of 2022, and Swinging Stars followed on August 18, 2023, recorded at Panoramic Studios in Stinson Beach.",
   "caption_2026": "Cosmic Americana from LA",
   "subject": "Mapache",
   "title": "From Liberty Street in 2020",
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Mapache on Innovative Leisure"
+   ]
   },
   {
    "date": "2017-10",
@@ -58,7 +62,9 @@
    "dup_of": "",
    "copy_date": "Oct 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -95,7 +101,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -111,7 +119,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -127,7 +137,9 @@
    "dup_of": "",
    "copy_date": "Mar 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2022",
@@ -142,7 +154,9 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022-06",
@@ -158,7 +172,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-08",
@@ -173,7 +189,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -181,72 +199,30 @@
    "date": "2017-10-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Duffy's Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Duffy's Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000781"
-  },
-  {
-   "date": "2017-10-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "SOHO RESTAURANT & MUSIC CLUB",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000781"
   },
   {
    "date": "2018-12-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "Great American Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Great American Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000781"
-  },
-  {
-   "date": "2018-12-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000781"
-  },
-  {
-   "date": "2019-07-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Showcase Lounge, Higher Ground",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000781"
-  },
-  {
-   "date": "2022-07-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Washington's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000781"
   },
   {
    "date": "2022-10-07",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Memorial Union Terrace, UW Madison",
+   "label": "Now playing theaters",
+   "evidence_venue": "Memorial Union Terrace, UW Madison",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000781"
-  },
-  {
-   "date": "2024-06-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bowery Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000781"
   }
  ]

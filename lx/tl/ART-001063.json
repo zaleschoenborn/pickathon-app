@@ -2,7 +2,7 @@
  "art_id": "ART-001063",
  "name": "Shakey Graves",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2013,
   2014,
@@ -18,7 +18,7 @@
  "counts": {
   "beats": 29,
   "repeats": 1,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 9
  },
@@ -46,7 +46,11 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Roll the Bones"
+   ]
   },
   {
    "date": "2012",
@@ -61,7 +65,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2012-02",
@@ -76,7 +82,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2013",
@@ -137,7 +145,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2013",
@@ -152,7 +162,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014",
@@ -195,7 +207,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014",
@@ -210,7 +224,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014-03",
@@ -225,7 +241,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2014-03",
@@ -240,7 +258,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014-10",
@@ -255,7 +275,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2014-10",
@@ -271,7 +293,12 @@
    "dup_of": "",
    "copy_date": "Oct 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "And the War Came",
+    "No. 44"
+   ]
   },
   {
    "date": "2015",
@@ -286,7 +313,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Dearly Departed"
+   ]
   },
   {
    "date": "2015",
@@ -302,7 +333,9 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015",
@@ -317,7 +350,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2015-04",
@@ -332,7 +367,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015-05",
@@ -347,7 +384,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015-09",
@@ -363,7 +402,9 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018",
@@ -406,7 +447,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018-05",
@@ -421,7 +464,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -436,7 +481,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-09",
@@ -452,7 +499,12 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Ready or Not",
+    "No. 15"
+   ]
   },
   {
    "date": "2023-09",
@@ -467,7 +519,9 @@
    "from": "career_points",
    "dup_of": "EV:RM0029557",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-09",
@@ -482,7 +536,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025-09",
@@ -497,7 +553,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -540,7 +598,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-03",
@@ -555,7 +615,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-05",
@@ -570,7 +632,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -585,7 +649,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2027-07-03",
@@ -602,7 +668,9 @@
    "dup_of": "",
    "url": "https://concertful.com/tour/shakey-graves",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -610,108 +678,40 @@
    "date": "2009-05-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Troubadour",
+   "label": "Now playing clubs",
+   "evidence_venue": "Troubadour",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001063"
-  },
-  {
-   "date": "2009-05-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Troubadour",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001063"
   },
   {
    "date": "2013-12-27",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fitzgerald's",
+   "label": "Now playing halls",
+   "evidence_venue": "Fitzgerald's",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001063"
   },
   {
    "date": "2014-06-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Newport Music Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Newport Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001063"
-  },
-  {
-   "date": "2014-07-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001063"
   },
   {
    "date": "2016-05-27",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001063"
-  },
-  {
-   "date": "2016-09-30",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Santa Barbara Bowl",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001063"
-  },
-  {
-   "date": "2017-12-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Rustic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001063"
-  },
-  {
-   "date": "2019-08-15",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001063"
-  },
-  {
-   "date": "2020-02-29",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Hard Rock Hotel & Casino",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001063"
-  },
-  {
-   "date": "2022-09-29",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Meadow Brook Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001063"
-  },
-  {
-   "date": "2023-12-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Factory in Deep Ellum",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001063"
   }
  ]

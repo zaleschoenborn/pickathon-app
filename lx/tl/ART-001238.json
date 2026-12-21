@@ -2,7 +2,7 @@
  "art_id": "ART-001238",
  "name": "The Wiyos",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 2
  },
@@ -32,7 +32,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009",
@@ -48,7 +50,9 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010",
@@ -63,7 +67,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012",
@@ -79,7 +85,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -87,72 +95,30 @@
    "date": "2004-02-11",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Evening Muse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001238"
-  },
-  {
-   "date": "2004-02-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Evening Muse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001238"
   },
   {
    "date": "2007-06-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001238"
-  },
-  {
-   "date": "2009-11-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Detroit Institute Of Art",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001238"
-  },
-  {
-   "date": "2011-05-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001238"
   },
   {
    "date": "2012-02-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Old Fruitmarket",
+   "label": "Now playing theaters",
+   "evidence_venue": "Old Fruitmarket",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001238"
-  },
-  {
-   "date": "2012-05-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stern Auditorium, Carnegie Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001238"
-  },
-  {
-   "date": "2013-02-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Swyer Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001238"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000910",
  "name": "Orquestra Pacífico Tropical",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 3,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -33,7 +33,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -49,7 +51,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-08",
@@ -65,7 +69,9 @@
    "dup_of": "",
    "copy_date": "Aug 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -73,45 +79,30 @@
    "date": "2014-05-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Holocene",
+   "label": "Now playing clubs",
+   "evidence_venue": "Holocene",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000910"
-  },
-  {
-   "date": "2014-05-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Holocene",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000910"
   },
   {
    "date": "2014-11-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
+   "label": "Now playing theaters",
+   "evidence_venue": "McMenamins Crystal Ballroom",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000910"
   },
   {
    "date": "2019-11-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Revolution Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Revolution Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000910"
-  },
-  {
-   "date": "2026-08-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Den",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000910"
   }
  ]

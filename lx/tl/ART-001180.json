@@ -2,7 +2,7 @@
  "art_id": "ART-001180",
  "name": "The Earl Brothers",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 2,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 1
  },
@@ -33,7 +33,9 @@
    "dup_of": "",
    "copy_date": "2004",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004",
@@ -48,7 +50,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -56,18 +60,10 @@
    "date": "2005-10-26",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Plough & Stars",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Plough & Stars",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001180"
-  },
-  {
-   "date": "2005-12-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hotel Utah Saloon",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001180"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001258",
  "name": "Tinariwen",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2015,
   2018
@@ -16,14 +16,14 @@
  "counts": {
   "beats": 21,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
   "closed": "Tinariwen, a Tuareg collective from northern Mali, left home ground to make their sixth album, Emmaar, in the California desert, with guests including Josh Klinghoffer. It came out in February 2014, two years after Tassili won them the Grammy for Best World Music Album.",
-  "p2": "They came to the farm in 2015, and Pickathon filmed a twilight set on the Woods Stage and a full moon set on Starlight. In 2018 they were back for two nights, with Elwan, an album Pickathon's own bio said could have been called Exile on Main Street.",
-  "p3": "Elwan came out in 2017 and earned a Grammy nomination, and Amadjar earned another in 2021. Their tenth album, Hoggar, arrived March 13, 2026 on their own Wedge label with José González among the guests, and it made the best of 2026 lists at MOJO and Uncut. A 2027 tour of Australia, with two shows at WOMADelaide, has been announced.",
+  "p2": "They came to the farm in 2015 for a twilight set on the Woods Stage and a full moon set on Starlight, both filmed. In 2018 they were back for two nights, the year after Elwan came out.",
+  "p3": "Elwan earned a Grammy nomination, and Amadjar earned another in 2021. Their tenth album, Hoggar, arrived March 13, 2026 on their own Wedge label with José González among the guests, and it made the best of 2026 lists at MOJO and Uncut. A 2027 tour of Australia, with two shows at WOMADelaide, has been announced.",
   "caption_2026": "Desert blues after a Grammy",
   "subject": "Tinariwen",
   "title": "Grammy winners, then Hoggar in 2026",
@@ -43,7 +43,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2001-08",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004-10",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2007",
@@ -88,7 +94,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2009",
@@ -103,7 +111,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -118,7 +128,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012",
@@ -134,7 +146,9 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2012",
@@ -149,7 +163,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2014",
@@ -164,7 +180,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014-02",
@@ -180,7 +198,11 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Emmaar"
+   ]
   },
   {
    "date": "2015",
@@ -211,7 +233,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2015",
@@ -226,7 +250,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017",
@@ -241,7 +267,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-02",
@@ -256,7 +284,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Elwan"
+   ]
   },
   {
    "date": "2018",
@@ -287,7 +319,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -302,7 +336,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -317,7 +353,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2023",
@@ -332,7 +370,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -347,7 +387,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026-03",
@@ -363,7 +405,9 @@
    "dup_of": "",
    "copy_date": "Mar 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2027-02",
@@ -378,7 +422,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -386,117 +432,30 @@
    "date": "2004-03-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Band on the Wall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Band on the Wall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001258"
-  },
-  {
-   "date": "2004-03-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Band on the Wall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001258"
   },
   {
    "date": "2004-11-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "L’Orangerie du Botanique",
+   "label": "Now playing halls",
+   "evidence_venue": "L’Orangerie du Botanique",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001258"
   },
   {
    "date": "2005-02-17",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Colston Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Colston Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001258"
-  },
-  {
-   "date": "2005-02-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Colston Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001258"
-  },
-  {
-   "date": "2006-04-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Martyrs'",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001258"
-  },
-  {
-   "date": "2007-10-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001258"
-  },
-  {
-   "date": "2013-04-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001258"
-  },
-  {
-   "date": "2014-12-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Le Transbordeur",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001258"
-  },
-  {
-   "date": "2016-11-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Kaserne",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001258"
-  },
-  {
-   "date": "2017-03-22",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Zorlu PSM",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001258"
-  },
-  {
-   "date": "2021-11-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001258"
-  },
-  {
-   "date": "2023-07-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "O2 Academy Birmingham",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001258"
   }
  ]

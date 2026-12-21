@@ -2,7 +2,7 @@
  "art_id": "ART-001288",
  "name": "Ty Segall",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2013,
   2015,
@@ -18,7 +18,7 @@
  "counts": {
   "beats": 42,
   "repeats": 1,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 7
  },
@@ -37,7 +37,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born Jun 8"
+   ]
   },
   {
    "date": "2007",
@@ -52,7 +56,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2008",
@@ -68,7 +74,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2008-12",
@@ -83,7 +91,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-07",
@@ -98,7 +108,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010",
@@ -113,7 +125,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -128,7 +142,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012",
@@ -143,7 +159,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012-04",
@@ -158,7 +176,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012-10",
@@ -173,7 +193,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2013",
@@ -210,7 +232,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2013",
@@ -225,7 +249,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2013",
@@ -240,7 +266,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2013-08",
@@ -255,7 +283,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Sleeper (Aug 20"
+   ]
   },
   {
    "date": "2014",
@@ -270,7 +302,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014",
@@ -285,7 +319,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014-08",
@@ -300,7 +336,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Manipulator"
+   ]
   },
   {
    "date": "2014-08",
@@ -315,7 +355,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Manipulator"
+   ]
   },
   {
    "date": "2014-08",
@@ -330,7 +374,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Manipulator"
+   ]
   },
   {
    "date": "2015",
@@ -367,7 +415,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2015",
@@ -382,7 +432,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Ty Rex"
+   ]
   },
   {
    "date": "2016",
@@ -413,7 +467,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2016",
@@ -428,7 +484,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-02",
@@ -443,7 +501,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017",
@@ -480,7 +540,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2017",
@@ -495,7 +557,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-02",
@@ -510,7 +574,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2018",
@@ -525,7 +591,9 @@
    "from": "career_points",
    "dup_of": "RET:01260",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-01",
@@ -540,7 +608,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018-10",
@@ -555,7 +625,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -570,7 +642,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2021-08",
@@ -585,7 +659,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -600,7 +676,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Hello, Hi"
+   ]
   },
   {
    "date": "2024-01",
@@ -615,7 +695,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024-09",
@@ -630,7 +712,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -645,7 +729,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2025",
@@ -661,7 +747,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -676,7 +764,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025-05",
@@ -691,7 +781,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2025-05",
@@ -706,7 +798,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026",
@@ -722,7 +816,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -737,7 +833,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -745,108 +843,40 @@
    "date": "2008-11-14",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hemlock Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hemlock Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001288"
-  },
-  {
-   "date": "2008-11-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hemlock Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001288"
   },
   {
    "date": "2009-08-31",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Fox Theater",
+   "label": "Now playing theaters",
+   "evidence_venue": "Fox Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001288"
   },
   {
    "date": "2010-09-10",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mezzanine",
+   "label": "Now playing halls",
+   "evidence_venue": "Mezzanine",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001288"
-  },
-  {
-   "date": "2010-12-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "LA VAPEUR",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001288"
-  },
-  {
-   "date": "2014-11-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001288"
-  },
-  {
-   "date": "2015-02-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neptune Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001288"
-  },
-  {
-   "date": "2017-08-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Capitol Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001288"
-  },
-  {
-   "date": "2019-10-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "La Cigale",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001288"
-  },
-  {
-   "date": "2022-07-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Mission Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001288"
   },
   {
    "date": "2025-06-18",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Michigan Lottery Amphitheatre at Freedom Hill",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Michigan Lottery Amphitheatre at Freedom Hill",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001288"
-  },
-  {
-   "date": "2027-01-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Chapel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001288"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001259",
  "name": "Tobacco City",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2022
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Tobacco City is a Chicago band that serves up urban country sway. Lexi Goddard and Chris Coleslaw started as diner co-workers, playing Neil Young cover sets and writing their first EP.",
-  "p2": "In 2022 they played Cherry Hill on Thursday and the Galaxy Barn on Friday, on the lineup that marked the festival's return after the pandemic.",
-  "p3": "Their album Horses made Paste's list of the 50 best albums of 2025.",
+  "closed": "Lexi Goddard and Chris Coleslaw met working together in Chicago's Logan Square, and the first thing they made as Tobacco City was an EP called LSD, four songs about stumbling through basements, bars and love.",
+  "p2": "In 2021 came the album Tobacco City, USA, and in summer 2023 two singles, America and Motorcade, written around the Fourth of July and a dystopic America. In 2022 they played the farm, on the lineup that marked the festival's return after the pandemic.",
+  "p3": "Horses came out in 2025, an album about the ghosts of high school and small-town youth, with pedal steel, short ambient interludes, and guests Matthew J Rolin on guitar and Jen Powers on hammered dulcimer. KLOF Mag heard Gram Parsons, Emmylou Harris and the Flying Burrito Brothers in it, and it made Paste's list of the 50 best albums of 2025.",
   "caption_2026": "Chicago country",
   "subject": "Tobacco City",
   "title": "Horses, on Paste's 2025 list",
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021-07",
@@ -58,7 +60,11 @@
    "dup_of": "",
    "copy_date": "Jul 2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Tobacco City"
+   ]
   },
   {
    "date": "2022",
@@ -101,7 +107,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2022",
@@ -117,7 +125,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -132,7 +142,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -148,7 +160,9 @@
    "dup_of": "",
    "copy_date": "Mar 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -156,18 +170,10 @@
    "date": "2019-01-09",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Hideout",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Hideout",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001259"
-  },
-  {
-   "date": "2019-01-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Hideout",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001259"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000794",
  "name": "Martha Scanlan",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2006,
   2007,
@@ -19,7 +19,7 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 7
  },
@@ -39,7 +39,9 @@
    "dup_of": "",
    "copy_date": "2003",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2006",
@@ -70,7 +72,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2007",
@@ -107,7 +111,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2007",
@@ -122,7 +128,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2007-02",
@@ -138,7 +146,9 @@
    "dup_of": "",
    "copy_date": "2007",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2008",
@@ -175,7 +185,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2010",
@@ -206,7 +218,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -249,7 +263,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   }
  ],
  "rooms": [
@@ -257,72 +273,20 @@
    "date": "2006-04-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Catalyst",
+   "label": "Now playing halls",
+   "evidence_venue": "The Catalyst",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000794"
   },
   {
    "date": "2006-05-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Eddie's Attic",
+   "label": "Now playing clubs",
+   "evidence_venue": "Eddie's Attic",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000794"
-  },
-  {
-   "date": "2006-05-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000794"
-  },
-  {
-   "date": "2008-09-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Eddie's Attic",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000794"
-  },
-  {
-   "date": "2014-03-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000794"
-  },
-  {
-   "date": "2016-03-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "World Cafe Live - Upstairs",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000794"
-  },
-  {
-   "date": "2017-08-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000794"
-  },
-  {
-   "date": "2018-11-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mississippi Studios",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000794"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001201",
  "name": "The Men",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 11,
   "repeats": 1,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -33,7 +33,9 @@
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011",
@@ -48,7 +50,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012",
@@ -63,7 +67,9 @@
    "from": "career_points",
    "dup_of": "RET:01673",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012-03",
@@ -79,7 +85,11 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Open Your Heart"
+   ]
   },
   {
    "date": "2013",
@@ -94,7 +104,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014",
@@ -109,7 +121,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-11",
@@ -124,7 +138,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018-03",
@@ -139,7 +155,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020-02",
@@ -154,7 +172,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023-02",
@@ -170,7 +190,11 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "New York City"
+   ]
   },
   {
    "date": "2025-02",
@@ -186,7 +210,11 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Buyer Beware comes"
+   ]
   }
  ],
  "rooms": [
@@ -194,90 +222,30 @@
    "date": "2008-02-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Neurolux",
+   "label": "Now playing clubs",
+   "evidence_venue": "Neurolux",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2008-02-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Grog Shop",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001201"
   },
   {
    "date": "2008-03-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "Black Cat",
+   "label": "Now playing halls",
+   "evidence_venue": "Black Cat",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2010-04-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Conne Island",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001201"
   },
   {
    "date": "2011-06-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Sala Razzmatazz",
+   "label": "Now playing theaters",
+   "evidence_venue": "Sala Razzmatazz",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2011-09-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Emo's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2012-06-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Scala",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2013-03-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2014-04-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mohawk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001201"
-  },
-  {
-   "date": "2016-04-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Union Pool",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001201"
   }
  ]

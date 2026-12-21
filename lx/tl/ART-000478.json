@@ -2,7 +2,7 @@
  "art_id": "ART-000478",
  "name": "Glitterfox",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2025
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -35,7 +35,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -72,7 +74,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025-08",
@@ -88,7 +92,9 @@
    "dup_of": "",
    "copy_date": "Aug 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-08",
@@ -104,7 +110,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -112,54 +120,30 @@
    "date": "2021-04-16",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Alberta Street Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Alberta Street Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000478"
-  },
-  {
-   "date": "2021-06-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alberta Street Pub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000478"
   },
   {
    "date": "2024-03-27",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mcmenamins Spanish Ballroom At Elk Temple",
+   "label": "Now playing halls",
+   "evidence_venue": "Mcmenamins Spanish Ballroom At Elk Temple",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000478"
   },
   {
    "date": "2025-05-29",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Levitt Pavilion SteelStacks",
+   "label": "Now playing theaters",
+   "evidence_venue": "Levitt Pavilion SteelStacks",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000478"
-  },
-  {
-   "date": "2025-10-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aladdin Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000478"
-  },
-  {
-   "date": "2026-01-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wild Buffalo House Of Music",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000478"
   }
  ]

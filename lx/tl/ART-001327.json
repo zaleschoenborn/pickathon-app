@@ -2,7 +2,7 @@
  "art_id": "ART-001327",
  "name": "Western Centuries",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 3
  },
@@ -62,7 +62,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2016",
@@ -78,7 +80,11 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Weight of the World"
+   ]
   },
   {
    "date": "2018",
@@ -93,7 +99,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -109,7 +117,9 @@
    "dup_of": "",
    "copy_date": "Apr 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -117,45 +127,20 @@
    "date": "2016-04-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "Sessions Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Sessions Music Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001327"
   },
   {
    "date": "2016-05-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Bartlett",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Bartlett",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001327"
-  },
-  {
-   "date": "2016-06-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Neurolux",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001327"
-  },
-  {
-   "date": "2017-04-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hill Country Barbecue Market",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001327"
-  },
-  {
-   "date": "2018-01-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Culture Center Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001327"
   }
  ]

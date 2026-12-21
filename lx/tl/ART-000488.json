@@ -2,7 +2,7 @@
  "art_id": "ART-000488",
  "name": "Greg Brown",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2006
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Iowa folk singer-songwriter born in Ottumwa"
+   ]
   },
   {
    "date": "1974",
@@ -58,7 +62,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1982-01",
@@ -73,7 +79,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1985",
@@ -88,7 +96,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "1985-01",
@@ -103,7 +113,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1992-03",
@@ -118,7 +130,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1994",
@@ -133,7 +147,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1994-10",
@@ -148,7 +164,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1996",
@@ -163,7 +181,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2002-03",
@@ -178,7 +198,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004-01",
@@ -193,7 +215,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2006",
@@ -218,7 +242,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2006-08",
@@ -233,7 +259,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2007-09",
@@ -248,7 +276,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010",
@@ -264,7 +294,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2011-05",
@@ -279,7 +311,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012",
@@ -294,7 +328,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -310,7 +346,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024-04",
@@ -326,7 +364,9 @@
    "dup_of": "",
    "copy_date": "Apr 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -334,144 +374,40 @@
    "date": "1984-11-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Towne Crier Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "Towne Crier Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "1984-11-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Towne Crier Cafe",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000488"
   },
   {
    "date": "1995-10-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Somerville Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Somerville Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "1997-05-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "1998-12-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Sebastopol Community Cultural Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "1999-11-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lobero Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "2001-03-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Maintenance Shop",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "2002-04-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Irving Plaza",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000488"
   },
   {
    "date": "2003-06-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Minnesota Zoo Amphitheater",
+   "label": "Now playing theaters",
+   "evidence_venue": "Minnesota Zoo Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "2003-07-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Val Air Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "2004-11-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Calvin Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "2006-10-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Capitol Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000488"
   },
   {
    "date": "2007-08-07",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Gallivan Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Gallivan Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "2008-05-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Fitzgerald Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "2021-03-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Parlor Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000488"
-  },
-  {
-   "date": "2023-02-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Englert Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000488"
   }
  ]

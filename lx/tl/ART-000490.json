@@ -2,7 +2,7 @@
  "art_id": "ART-000490",
  "name": "Gregory Alan Isakov",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 1,
-  "rooms": 11,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-11",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013-07",
@@ -72,7 +76,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Weatherman"
+   ]
   },
   {
    "date": "2013-07",
@@ -88,7 +96,9 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -131,7 +141,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014",
@@ -146,7 +158,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018",
@@ -162,7 +176,9 @@
    "dup_of": "RET:01845",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2018-10",
@@ -177,7 +193,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020-01",
@@ -192,7 +210,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2023",
@@ -208,7 +228,9 @@
    "dup_of": "",
    "copy_date": "2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -223,7 +245,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -238,7 +262,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025-09",
@@ -253,7 +279,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -261,99 +289,50 @@
    "date": "2007-04-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "World Cafe Live - Upstairs",
+   "label": "Now playing clubs",
+   "evidence_venue": "World Cafe Live - Upstairs",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000490"
-  },
-  {
-   "date": "2007-04-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Stone Church Music Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000490"
   },
   {
    "date": "2008-04-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Boulder Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Boulder Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000490"
-  },
-  {
-   "date": "2008-04-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Boulder Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000490"
   },
   {
    "date": "2014-07-17",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000490"
   },
   {
    "date": "2015-03-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Ogden Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Ogden Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000490"
-  },
-  {
-   "date": "2015-03-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ogden Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000490"
-  },
-  {
-   "date": "2020-02-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Strings Music Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000490"
-  },
-  {
-   "date": "2021-12-03",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Arlene Schnitzer Concert Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000490"
   },
   {
    "date": "2022-07-17",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Rogers Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Rogers Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000490"
-  },
-  {
-   "date": "2023-08-20",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "McMenamins Edgefield Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000490"
   }
  ]

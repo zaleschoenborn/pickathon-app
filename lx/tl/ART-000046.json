@@ -2,7 +2,7 @@
  "art_id": "ART-000046",
  "name": "Andy Shauf",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2017
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 15,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
   "closed": "Andy Shauf grew up in small-town Saskatchewan and is based in Regina; he made his first record the summer before Grade 12. The Party, in 2016, was his Anti- debut, and he wrote, performed, engineered and produced it himself, with outside string arrangements.",
   "p2": "NPR reviewed it as connected vignettes from a single party night. It made six year-end lists and was shortlisted for the 2016 Polaris Prize, and in 2017 he came to the farm.",
-  "p3": "That year he was nominated for the Juno for Breakthrough Artist of the Year, and for Recording Engineer of the Year for The Magician and To You.",
+  "p3": "That year he was nominated for the Juno for Breakthrough Artist of the Year, and for Recording Engineer of the Year for The Magician and To You. A decade after The Party, in 2026, he is returning to it with an expanded anniversary edition due October 16, adding nine tracks, three of them unheard.",
   "caption_2026": "The year after The Party.",
   "subject": "Andy Shauf",
   "title": "A Saskatchewan songwriter who produced his own party.",
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2016",
@@ -72,7 +76,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2016",
@@ -88,7 +94,9 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016",
@@ -103,7 +111,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-05",
@@ -118,7 +128,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Party was his Anti- debut; he wrote"
+   ]
   },
   {
    "date": "2017",
@@ -155,7 +169,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2017",
@@ -171,7 +187,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017-03",
@@ -186,7 +204,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2020",
@@ -201,7 +221,13 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "The Neon Skyline No.91 Canada",
+    "No.91",
+    "No.23"
+   ]
   },
   {
    "date": "2020",
@@ -216,7 +242,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020",
@@ -232,7 +260,9 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2021-09",
@@ -247,7 +277,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Wilds on Anti-"
+   ]
   },
   {
    "date": "2023",
@@ -262,7 +296,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -278,7 +314,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -286,72 +324,30 @@
    "date": "2010-03-01",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Drake Hotel - Underground",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Drake Hotel - Underground",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000046"
-  },
-  {
-   "date": "2010-03-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Drake Hotel - Underground",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000046"
   },
   {
    "date": "2015-07-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Waller Creek Amphitheater",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Waller Creek Amphitheater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000046"
   },
   {
    "date": "2016-10-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "Capital Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "Capital Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000046"
-  },
-  {
-   "date": "2016-10-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Echoplex",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000046"
-  },
-  {
-   "date": "2017-06-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "La Coopérative de Mai",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000046"
-  },
-  {
-   "date": "2018-11-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trinity-St. Paul's United Church",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000046"
-  },
-  {
-   "date": "2022-03-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Walt Disney Concert Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000046"
   }
  ]

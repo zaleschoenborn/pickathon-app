@@ -2,7 +2,7 @@
  "art_id": "ART-001252",
  "name": "This Is Lorelei",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Started by singer"
+   ]
   },
   {
    "date": "2024",
@@ -71,7 +75,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2024",
@@ -87,7 +93,9 @@
    "dup_of": "",
    "copy_date": "Jun 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025",
@@ -103,7 +111,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -118,7 +128,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025-12",
@@ -133,7 +145,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Album Holo Boy"
+   ]
   },
   {
    "date": "2026",
@@ -149,7 +165,9 @@
    "dup_of": "",
    "copy_date": "Sep 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -164,7 +182,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-11",
@@ -179,7 +199,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -187,54 +209,30 @@
    "date": "2017-04-18",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Empty Bottle",
+   "label": "Now playing clubs",
+   "evidence_venue": "Empty Bottle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001252"
-  },
-  {
-   "date": "2017-04-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Empty Bottle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001252"
   },
   {
    "date": "2025-06-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cactus Club",
+   "label": "Now playing halls",
+   "evidence_venue": "Cactus Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001252"
-  },
-  {
-   "date": "2025-12-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001252"
   },
   {
    "date": "2026-10-02",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001252"
-  },
-  {
-   "date": "2026-10-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001252"
   }
  ]

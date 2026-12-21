@@ -2,7 +2,7 @@
  "art_id": "ART-001311",
  "name": "Virginia Wing",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -35,7 +35,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014",
@@ -50,7 +52,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016",
@@ -65,7 +69,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018",
@@ -80,7 +86,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-06",
@@ -95,7 +103,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018-06",
@@ -111,7 +121,11 @@
    "dup_of": "",
    "copy_date": "Jun 2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Ecstatic Arrow"
+   ]
   },
   {
    "date": "2019",
@@ -142,7 +156,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2021",
@@ -157,7 +173,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2021-02",
@@ -173,7 +191,9 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -181,45 +201,20 @@
    "date": "2012-04-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Waiting Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Waiting Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001311"
-  },
-  {
-   "date": "2012-04-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Waiting Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001311"
   },
   {
    "date": "2015-04-02",
    "tier": 1,
    "word": "Halls",
-   "venue": "Palace",
+   "label": "Now playing halls",
+   "evidence_venue": "Palace",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001311"
-  },
-  {
-   "date": "2015-04-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rotterdamse Schouwburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001311"
-  },
-  {
-   "date": "2016-08-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wharf Chambers",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001311"
   }
  ]

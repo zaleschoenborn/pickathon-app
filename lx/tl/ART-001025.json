@@ -2,7 +2,7 @@
  "art_id": "ART-001025",
  "name": "Ryley Walker",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 13,
   "repeats": 1,
-  "rooms": 14,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "His debut album"
+   ]
   },
   {
    "date": "2015",
@@ -65,7 +69,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2015",
@@ -80,7 +86,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015-03",
@@ -96,7 +104,9 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016",
@@ -112,7 +122,9 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-10",
@@ -127,7 +139,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -142,7 +156,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-11",
@@ -157,7 +173,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019-11",
@@ -172,7 +190,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021",
@@ -188,7 +208,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2021",
@@ -203,7 +225,9 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2021-09",
@@ -218,7 +242,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -233,7 +259,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -241,126 +269,30 @@
    "date": "2010-11-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Beauty Bar",
+   "label": "Now playing clubs",
+   "evidence_venue": "Beauty Bar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2010-11-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beauty Bar",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001025"
   },
   {
    "date": "2011-07-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Ballroom",
+   "label": "Now playing halls",
+   "evidence_venue": "The Ballroom",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2011-07-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2012-11-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Burlington",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2014-04-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Black Cat (Main Stage)",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001025"
   },
   {
    "date": "2014-06-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Massey Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Massey Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2015-09-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Kulturzentrum Schlachthof Wiesbaden",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2016-12-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Barby Club / בארבי",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2021-07-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Gaslight",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2022-05-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "EartH",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2023-05-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Kuumbwa Jazz Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2024-11-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Plan B",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001025"
-  },
-  {
-   "date": "2026-01-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Soda Bar",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001025"
   }
  ]

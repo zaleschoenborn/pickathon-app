@@ -2,7 +2,7 @@
  "art_id": "ART-000659",
  "name": "Kassi Valazza",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2022,
   2025
@@ -16,14 +16,14 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 8,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
  "story": {
-  "closed": "Kassi Valazza played the farm in 2022 and again in 2025. In 2025 she released From Newman Street on Loose Music on May 2, then toured Europe in June and July, including Roskilde Festival.",
-  "p2": "",
-  "p3": "",
+  "closed": "Kassi Valazza spent a decade in Portland, and by the time she wrote From Newman Street her life, her love and her living quarters were all going stale, so she forced a change.",
+  "p2": "She made two records there, including 2023's psych-laced Kassi Valazza Knows Nothing, and played the farm in 2022. From Newman Street, a tribute to Portland gloom and a former apartment, came out May 2, 2025 on Loose Music, with half its songs written in Portland and half after her move to New Orleans.",
+  "p3": "The band mixes players from the earlier record with new ones, and the sound turns from spaced-out psych toward folky country, with Erik Clampitt on pedal steel. Americana Highways called it a recognition of the power of moving on. She came back to the farm in 2025, then toured Europe in June and July, including Roskilde Festival.",
   "caption_2026": "Back in 2025",
   "subject": "Kassi Valazza",
   "title": "From Newman Street",
@@ -44,7 +44,9 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -81,7 +83,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2023",
@@ -96,7 +100,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2024-02",
@@ -112,7 +118,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -143,7 +151,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -159,7 +169,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -175,7 +187,9 @@
    "dup_of": "",
    "copy_date": "May 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -183,72 +197,40 @@
    "date": "2019-01-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Alberta Street Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "Alberta Street Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000659"
-  },
-  {
-   "date": "2019-03-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alberta Street Pub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000659"
   },
   {
    "date": "2023-05-30",
    "tier": 1,
    "word": "Halls",
-   "venue": "Goldfield Trading Post",
+   "label": "Now playing halls",
+   "evidence_venue": "Goldfield Trading Post",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000659"
   },
   {
    "date": "2023-10-30",
    "tier": 4,
    "word": "Arenas",
-   "venue": "London Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "London Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000659"
-  },
-  {
-   "date": "2023-11-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Patronaat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000659"
-  },
-  {
-   "date": "2024-06-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Shank Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000659"
   },
   {
    "date": "2025-06-28",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Poppodium 013",
+   "label": "Now playing theaters",
+   "evidence_venue": "Poppodium 013",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000659"
-  },
-  {
-   "date": "2025-06-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "De Oosterpoort",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000659"
   }
  ]

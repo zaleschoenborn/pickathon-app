@@ -2,7 +2,7 @@
  "art_id": "ART-000801",
  "name": "Mavis Staples",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2011
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 40,
   "repeats": 0,
-  "rooms": 23,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1970-10",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1989-05",
@@ -72,7 +76,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1992",
@@ -87,7 +93,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "1993-08",
@@ -102,7 +110,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2003",
@@ -117,7 +127,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2004",
@@ -132,7 +144,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2004",
@@ -147,7 +161,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2004-08",
@@ -162,7 +178,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005",
@@ -177,7 +195,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2005",
@@ -192,7 +212,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2005",
@@ -207,7 +229,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2007",
@@ -222,7 +246,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2007",
@@ -237,7 +263,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": [
+    "Spirit of Americana"
+   ]
   },
   {
    "date": "2007",
@@ -252,7 +282,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2009",
@@ -267,7 +299,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2010",
@@ -282,7 +316,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2010",
@@ -297,7 +333,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2010",
@@ -312,7 +350,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2010",
@@ -327,7 +367,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -364,7 +406,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2011",
@@ -379,7 +423,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2011-02",
@@ -395,7 +441,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2011-03",
@@ -410,7 +458,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2013",
@@ -426,7 +476,9 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014",
@@ -441,7 +493,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2015-09",
@@ -456,7 +510,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2016",
@@ -472,7 +528,9 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2016",
@@ -487,7 +545,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017",
@@ -502,7 +562,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-10",
@@ -517,7 +579,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2019",
@@ -532,7 +596,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2019",
@@ -547,7 +613,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -562,7 +630,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021",
@@ -577,7 +647,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021",
@@ -592,7 +664,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2025",
@@ -608,7 +682,9 @@
    "dup_of": "",
    "copy_date": "Nov 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -623,7 +699,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2026",
@@ -638,7 +716,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2027",
@@ -653,7 +733,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   }
  ],
  "rooms": [
@@ -661,207 +743,50 @@
    "date": "1994-06-03",
    "tier": 1,
    "word": "Halls",
-   "venue": "Great American Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Great American Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "1994-06-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Great American Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000801"
   },
   {
    "date": "1995-02-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Jazz Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "Jazz Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "1995-02-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Jazz Cafe",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000801"
   },
   {
    "date": "1998-07-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Théâtre Antique de Vienne",
+   "label": "Now playing theaters",
+   "evidence_venue": "Théâtre Antique de Vienne",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "1998-07-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Théâtre Antique de Vienne",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000801"
   },
   {
    "date": "2002-11-16",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Mid-South Coliseum",
+   "label": "Now playing arenas",
+   "evidence_venue": "Mid-South Coliseum",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2002-11-16",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Mid-South Coliseum",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2003-07-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Peoria Civic Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2004-04-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Prince of Wales",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2005-07-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sage Gateshead",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2006-06-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "UAB's Alys Stephens Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2007-03-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Shrine Auditorium and Expo Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000801"
   },
   {
    "date": "2007-06-30",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2013-06-28",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Susquehanna Bank Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2014-04-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Symphony Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2017-11-16",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Agganis Arena",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2018-12-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Moore Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2021-10-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2022-06-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Usher Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2023-12-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cahn Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2024-12-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Auditorium Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000801"
-  },
-  {
-   "date": "2027-03-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Weill Hall, Green Music Center, Sonoma State University",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000801"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000737",
  "name": "Little Freddie King",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2015
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 4
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1969",
@@ -50,7 +52,9 @@
    "dup_of": "",
    "copy_date": "1969",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -93,7 +97,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2020",
@@ -109,7 +115,9 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2022",
@@ -125,7 +133,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -133,18 +143,10 @@
    "date": "2008-04-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Parish",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Parish",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000737"
-  },
-  {
-   "date": "2008-04-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Parish",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000737"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001368",
  "name": "Zephaniah OHora",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Zephaniah OHora is a New Hampshire native based in Brooklyn who booked Skinny Dennis, the country bar, in 2013 and sang for the Honeyfingers before fronting the 18 Wheelers.",
-  "p2": "His debut, This Highway, came out in 2017, and Pickathon's bio called him a pillar of the burgeoning country western scene in New York City. He played the Galaxy Barn on Friday and the Lucky Barn on Saturday in 2018.",
-  "p3": "Listening to the Music followed in 2020 on Last Roundup, announced with the lead single All American Singer.",
+  "closed": "Zephaniah OHora, a New Hampshire native based in Brooklyn, booked the country bar Skinny Dennis in 2013 and sang for the Honeyfingers before fronting the 18 Wheelers.",
+  "p2": "His debut, This Highway, came out in 2017. He played the Galaxy Barn on Friday and the Lucky Barn on Saturday in 2018.",
+  "p3": "Listening to the Music followed in 2020 on Last Roundup, announced with the lead single All American Singer. He made his Texas debut in Austin in September 2024, and a second Skinny Dennis, the Brooklyn honky tonk he once booked, opened in East Nashville on March 1, 2025.",
   "caption_2026": "Brooklyn country",
   "subject": "Zephaniah OHora",
   "title": "Listening to the Music in 2020",
@@ -43,7 +43,11 @@
    "dup_of": "",
    "copy_date": "2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Books Skinny Dennis"
+   ]
   },
   {
    "date": "2017",
@@ -59,7 +63,11 @@
    "dup_of": "",
    "copy_date": "Jun 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "This Highway"
+   ]
   },
   {
    "date": "2018",
@@ -102,7 +110,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2020-08",
@@ -118,7 +128,11 @@
    "dup_of": "",
    "copy_date": "Aug 2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Listening to the Music"
+   ]
   }
  ],
  "rooms": [
@@ -126,63 +140,30 @@
    "date": "2015-05-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Living Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Living Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001368"
-  },
-  {
-   "date": "2015-05-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Living Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001368"
   },
   {
    "date": "2019-04-10",
    "tier": 2,
    "word": "Theaters",
-   "venue": "TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001368"
   },
   {
    "date": "2019-05-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "Lincoln Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Lincoln Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001368"
-  },
-  {
-   "date": "2019-09-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Capitol Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001368"
-  },
-  {
-   "date": "2020-02-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ardmore Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001368"
-  },
-  {
-   "date": "2022-09-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Purple Fiddle",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001368"
   }
  ]

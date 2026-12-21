@@ -2,7 +2,7 @@
  "art_id": "ART-001361",
  "name": "Yob",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2019
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 15,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -35,7 +35,9 @@
    "dup_of": "",
    "copy_date": "1996",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2001",
@@ -50,7 +52,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2003-11",
@@ -65,7 +69,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004-10",
@@ -80,7 +86,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005-09",
@@ -95,7 +103,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-07",
@@ -110,7 +120,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011",
@@ -125,7 +137,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014",
@@ -141,7 +155,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014",
@@ -156,7 +172,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018",
@@ -171,7 +189,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-06",
@@ -186,7 +206,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Our Raw Heart (Relapse"
+   ]
   },
   {
    "date": "2018-06",
@@ -201,7 +225,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Eugene doom trio Yob"
+   ]
   },
   {
    "date": "2019",
@@ -232,7 +260,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2021-11",
@@ -248,7 +278,9 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023",
@@ -264,7 +296,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -272,135 +306,40 @@
    "date": "2003-09-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Dante's",
+   "label": "Now playing clubs",
+   "evidence_venue": "Dante's",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2003-09-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dante's",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001361"
   },
   {
    "date": "2011-07-12",
    "tier": 1,
    "word": "Halls",
-   "venue": "Le Poisson Rouge",
+   "label": "Now playing halls",
+   "evidence_venue": "Le Poisson Rouge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2011-08-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Echoplex",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001361"
   },
   {
    "date": "2012-01-29",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Susquehanna Bank Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Susquehanna Bank Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2012-02-04",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Bojangles Coliseum",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2013-02-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Saint Vitus Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2014-09-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "FZW",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001361"
   },
   {
    "date": "2014-09-24",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Arena Wien",
+   "label": "Now playing theaters",
+   "evidence_venue": "Arena Wien",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2017-06-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Saint Vitus Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2018-10-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2019-07-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sala Apolo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2021-12-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Doug Fir Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2022-05-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Kulturfabrik",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001361"
-  },
-  {
-   "date": "2026-02-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rosemount Hotel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001361"
   }
  ]

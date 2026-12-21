@@ -2,7 +2,7 @@
  "art_id": "ART-000025",
  "name": "Alela Diane",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2007,
   2009,
@@ -20,7 +20,7 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 9
  },
@@ -47,7 +47,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born April 20"
+   ]
   },
   {
    "date": "1983",
@@ -62,7 +66,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born Apr 20"
+   ]
   },
   {
    "date": "2004",
@@ -77,7 +85,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Pirate's Gospel was self-released in 2004"
+   ]
   },
   {
    "date": "2004",
@@ -92,7 +104,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2006-10",
@@ -107,7 +121,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2007",
@@ -150,7 +166,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2009",
@@ -181,7 +199,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2009",
@@ -197,7 +217,9 @@
    "dup_of": "",
    "copy_date": "2009",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2009",
@@ -212,7 +234,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2011",
@@ -237,7 +261,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2011",
@@ -252,7 +278,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 158"
+   ]
   },
   {
    "date": "2012",
@@ -283,7 +313,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2013-06",
@@ -298,7 +330,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -313,7 +347,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018",
@@ -350,7 +386,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018-02",
@@ -366,7 +404,9 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022-10",
@@ -381,7 +421,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026",
@@ -418,7 +460,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026",
@@ -434,7 +478,9 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -442,117 +488,30 @@
    "date": "2007-05-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Mint",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Mint",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000025"
   },
   {
    "date": "2007-11-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Emo's",
+   "label": "Now playing theaters",
+   "evidence_venue": "Emo's",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000025"
   },
   {
    "date": "2007-12-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Doornroosje",
+   "label": "Now playing halls",
+   "evidence_venue": "Doornroosje",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2007-12-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Doornroosje",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2009-04-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2010-12-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Town Hall Seattle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2011-10-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Le Bikini",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2012-07-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "OLT Rivierenhof",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2018-04-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Elbphilharmonie",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2020-02-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Old Church",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2022-10-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aladdin Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2026-10-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "De Roma",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000025"
-  },
-  {
-   "date": "2027-01-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "High Noon Saloon",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000025"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000783",
  "name": "Marcos Valle",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 2
  },
@@ -34,7 +34,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Demais"
+   ]
   },
   {
    "date": "1965",
@@ -49,7 +53,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1968",
@@ -64,7 +70,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1968",
@@ -79,7 +87,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1970",
@@ -94,7 +104,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1971-01",
@@ -109,7 +121,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1972",
@@ -124,7 +138,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1973",
@@ -139,7 +155,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1983",
@@ -154,7 +172,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2001-08",
@@ -169,7 +189,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010-09",
@@ -184,7 +206,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019-06",
@@ -199,7 +223,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020-01",
@@ -214,7 +240,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020-08",
@@ -230,7 +258,9 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024-09",
@@ -245,7 +275,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Marcos Valle"
+   ]
   },
   {
    "date": "2026",
@@ -270,7 +304,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-07",
@@ -285,7 +321,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-12-31",
@@ -302,7 +340,9 @@
    "dup_of": "",
    "url": "https://www.concertarchives.org/bands/marcos-valle",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-12-31",
@@ -319,7 +359,9 @@
    "dup_of": "",
    "url": "https://www.eventworld.com/marcos-valle-tickets/performer/20036",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -327,135 +369,30 @@
    "date": "2001-10-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "VEGA",
+   "label": "Now playing theaters",
+   "evidence_venue": "VEGA",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2001-10-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000783"
   },
   {
    "date": "2006-10-27",
    "tier": 1,
    "word": "Halls",
-   "venue": "Handelsbeurs",
+   "label": "Now playing halls",
+   "evidence_venue": "Handelsbeurs",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2006-10-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Handelsbeurs",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000783"
   },
   {
    "date": "2010-11-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Voodoo Rooms",
+   "label": "Now playing clubs",
+   "evidence_venue": "Voodoo Rooms",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2010-11-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Band on the Wall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2013-07-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mojo Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2014-04-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Théâtre d'Arras",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2015-11-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Bowl London",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2017-08-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Porgy & Bess",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2021-12-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "SESC Pompéia",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2022-10-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Gretchen",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2023-08-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "EartH",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2025-06-24",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Knust",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000783"
-  },
-  {
-   "date": "2026-07-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The UC Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000783"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000884",
  "name": "Nickel Creek",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 22,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -35,7 +35,9 @@
    "dup_of": "",
    "copy_date": "2000",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2000-03",
@@ -50,7 +52,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2001",
@@ -65,7 +69,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2001",
@@ -80,7 +86,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2001",
@@ -95,7 +103,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2002",
@@ -110,7 +120,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2002-08",
@@ -125,7 +137,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2003",
@@ -140,7 +154,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2003-02",
@@ -156,7 +172,9 @@
    "dup_of": "",
    "copy_date": "2003",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2005",
@@ -171,7 +189,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2005-08",
@@ -186,7 +206,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005-09",
@@ -201,7 +223,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2006",
@@ -216,7 +240,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2014",
@@ -247,7 +273,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014",
@@ -262,7 +290,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2014",
@@ -277,7 +307,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014-04",
@@ -292,7 +324,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015-02",
@@ -307,7 +341,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023",
@@ -323,7 +359,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-03",
@@ -338,7 +376,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2023-09",
@@ -353,7 +393,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2024",
@@ -368,7 +410,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   }
  ],
  "rooms": [
@@ -376,135 +420,50 @@
    "date": "1998-08-08",
    "tier": 1,
    "word": "Halls",
-   "venue": "John Anson Ford Amphitheatre",
+   "label": "Now playing halls",
+   "evidence_venue": "John Anson Ford Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000884"
-  },
-  {
-   "date": "1998-08-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "John Anson Ford Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000884"
   },
   {
    "date": "2000-11-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Largo",
+   "label": "Now playing clubs",
+   "evidence_venue": "Largo",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000884"
-  },
-  {
-   "date": "2000-11-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Freight and Salvage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000884"
   },
   {
    "date": "2001-10-11",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Murat Egyptian Room at Old National Centre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Murat Egyptian Room at Old National Centre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000884"
-  },
-  {
-   "date": "2001-10-11",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Murat Egyptian Room at Old National Centre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000884"
   },
   {
    "date": "2001-12-01",
    "tier": 4,
    "word": "Arenas",
-   "venue": "American Airlines Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "American Airlines Center",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000884"
   },
   {
    "date": "2002-10-03",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Koka Booth Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Koka Booth Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000884"
-  },
-  {
-   "date": "2003-09-26",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Koka Booth Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000884"
-  },
-  {
-   "date": "2005-10-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ting Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000884"
-  },
-  {
-   "date": "2013-03-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Meyer Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000884"
-  },
-  {
-   "date": "2014-08-15",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Atlantic Union Bank Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000884"
-  },
-  {
-   "date": "2019-05-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall of Williamsburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000884"
-  },
-  {
-   "date": "2023-07-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Beak & Skiff Apple Orchards",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000884"
-  },
-  {
-   "date": "2024-07-06",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Hayden Homes Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000884"
   }
  ]

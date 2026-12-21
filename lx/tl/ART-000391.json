@@ -2,7 +2,7 @@
  "art_id": "ART-000391",
  "name": "EDJ",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 2,
+  "rooms": 1,
   "first_reach": 1,
   "with_copy_text": 5
  },
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Eric D. Johnson"
+   ]
   },
   {
    "date": "2013-11",
@@ -58,7 +62,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014",
@@ -95,7 +101,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014",
@@ -111,7 +119,9 @@
    "dup_of": "",
    "copy_date": "Aug 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015",
@@ -127,7 +137,9 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -143,7 +155,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2021",
@@ -158,7 +172,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   }
  ],
  "rooms": [
@@ -166,18 +182,10 @@
    "date": "2014-07-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Federal Bar",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Federal Bar",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000391"
-  },
-  {
-   "date": "2014-07-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Federal Bar",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000391"
   }
  ]

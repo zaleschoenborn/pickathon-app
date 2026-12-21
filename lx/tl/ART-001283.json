@@ -2,7 +2,7 @@
  "art_id": "ART-001283",
  "name": "True Loves",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2024
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014",
@@ -50,7 +52,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018",
@@ -66,7 +70,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2020",
@@ -82,7 +88,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -125,7 +133,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025",
@@ -141,7 +151,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -149,81 +161,30 @@
    "date": "2017-11-10",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Tractor Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Tractor Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001283"
-  },
-  {
-   "date": "2017-11-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001283"
   },
   {
    "date": "2018-10-31",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001283"
-  },
-  {
-   "date": "2018-10-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neumos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001283"
-  },
-  {
-   "date": "2020-02-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001283"
-  },
-  {
-   "date": "2021-11-24",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neumos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001283"
-  },
-  {
-   "date": "2022-03-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Star Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001283"
-  },
-  {
-   "date": "2025-10-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "De Oosterpoort",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001283"
   },
   {
    "date": "2025-10-12",
    "tier": 2,
    "word": "Theaters",
-   "venue": "TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001283"
   }
  ]

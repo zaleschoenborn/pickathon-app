@@ -2,7 +2,7 @@
  "art_id": "ART-001322",
  "name": "Wayne Graham",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -56,7 +56,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2023",
@@ -72,7 +74,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-09",
@@ -88,7 +92,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024-09",
@@ -104,7 +110,11 @@
    "dup_of": "",
    "copy_date": "Sep 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Bastion"
+   ]
   }
  ],
  "rooms": [
@@ -112,45 +122,30 @@
    "date": "2014-12-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Pour House Music Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Pour House Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001322"
-  },
-  {
-   "date": "2014-12-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Pour House Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001322"
   },
   {
    "date": "2019-06-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Z-Bau",
+   "label": "Now playing halls",
+   "evidence_venue": "Z-Bau",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001322"
   },
   {
    "date": "2024-06-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Summit Bechtel Reserve",
+   "label": "Now playing theaters",
+   "evidence_venue": "Summit Bechtel Reserve",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001322"
-  },
-  {
-   "date": "2024-10-12",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Appalachian Wireless Arena",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001322"
   }
  ]

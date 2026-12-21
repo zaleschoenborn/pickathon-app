@@ -2,7 +2,7 @@
  "art_id": "ART-001119",
  "name": "Sturgill Simpson",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 32,
   "repeats": 1,
-  "rooms": 12,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -79,7 +81,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2013",
@@ -94,7 +98,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -109,7 +115,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2014",
@@ -124,7 +132,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014",
@@ -140,7 +150,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014",
@@ -155,7 +167,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014-09",
@@ -170,7 +184,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2014-10",
@@ -185,7 +201,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2014-12",
@@ -200,7 +218,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015",
@@ -215,7 +235,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2015",
@@ -230,7 +252,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2015",
@@ -245,7 +269,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2015",
@@ -260,7 +286,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2015",
@@ -275,7 +303,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015",
@@ -290,7 +320,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016",
@@ -305,7 +337,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2016",
@@ -321,7 +355,9 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2016-04",
@@ -336,7 +372,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017",
@@ -351,7 +389,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2017",
@@ -366,7 +406,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2017",
@@ -381,7 +423,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2017",
@@ -396,7 +440,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2019",
@@ -411,7 +457,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -426,7 +474,9 @@
    "from": "career_points",
    "dup_of": "ALB-002959",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020-12",
@@ -441,7 +491,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021",
@@ -456,7 +508,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021",
@@ -471,7 +525,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2021",
@@ -486,7 +542,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -501,7 +559,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2025-08",
@@ -516,7 +576,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026-03",
@@ -532,7 +594,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -540,108 +604,50 @@
    "date": "2012-12-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Basement",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Basement",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001119"
-  },
-  {
-   "date": "2012-12-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Basement",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001119"
   },
   {
    "date": "2014-08-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Ardmore Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Ardmore Music Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001119"
   },
   {
    "date": "2014-08-16",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Bank of New Hampshire Pavilion",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Bank of New Hampshire Pavilion",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001119"
   },
   {
    "date": "2014-10-06",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Sage Gateshead",
+   "label": "Now playing theaters",
+   "evidence_venue": "Sage Gateshead",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001119"
-  },
-  {
-   "date": "2014-10-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sage Gateshead",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001119"
-  },
-  {
-   "date": "2017-09-15",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Merriweather Post Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001119"
-  },
-  {
-   "date": "2019-10-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Black Cat",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001119"
   },
   {
    "date": "2020-02-21",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Legacy Arena, Birmingham-Jefferson Convention Complex",
+   "label": "Now playing arenas",
+   "evidence_venue": "Legacy Arena, Birmingham-Jefferson Convention Complex",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001119"
-  },
-  {
-   "date": "2020-02-21",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Legacy Arena, Birmingham-Jefferson Convention Complex",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001119"
-  },
-  {
-   "date": "2025-05-24",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Merriweather Post Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001119"
-  },
-  {
-   "date": "2026-09-23",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Ball Arena",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001119"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000193",
  "name": "Chatham County Line",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2007,
   2008,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 17,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 6
  },
@@ -36,7 +36,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005-02",
@@ -51,7 +53,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2006-05",
@@ -66,7 +70,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2007",
@@ -103,7 +109,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2008",
@@ -140,7 +148,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2008-03",
@@ -155,7 +165,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010",
@@ -192,7 +204,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2010",
@@ -207,7 +221,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2010",
@@ -223,7 +239,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010-07",
@@ -238,7 +256,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -254,7 +274,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014-05",
@@ -269,7 +291,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2016",
@@ -284,7 +308,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 1"
+   ]
   },
   {
    "date": "2016-09",
@@ -299,7 +327,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020-04",
@@ -314,7 +344,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024",
@@ -330,7 +362,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024-01",
@@ -345,7 +379,12 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Hiyo",
+    "No. 1"
+   ]
   },
   {
    "date": "2024-01",
@@ -360,7 +399,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Four No. 1s on Top Bluegrass Albums (Autumn"
+   ]
   },
   {
    "date": "2024-01",
@@ -375,7 +418,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -383,153 +428,40 @@
    "date": "2003-06-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Visulite Theatre",
+   "label": "Now playing clubs",
+   "evidence_venue": "Visulite Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2003-06-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Visulite Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000193"
   },
   {
    "date": "2005-02-26",
    "tier": 1,
    "word": "Halls",
-   "venue": "Lincoln Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Lincoln Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2005-09-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000193"
   },
   {
    "date": "2005-09-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Muziekcentrum Vredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "Muziekcentrum Vredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2010-09-19",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2012-12-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Variety Playhouse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000193"
   },
   {
    "date": "2014-10-03",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Hat Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Hat Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2014-11-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2015-02-07",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Mesa Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2016-05-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Brooklyn Arts Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2017-09-30",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Red Hat Amphitheater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2018-10-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Patronaat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2019-03-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ruth Eckerd Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2020-01-18",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "McCelvey Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2021-05-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Lincoln Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000193"
-  },
-  {
-   "date": "2027-03-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Richmond Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000193"
   }
  ]

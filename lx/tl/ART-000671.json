@@ -2,7 +2,7 @@
  "art_id": "ART-000671",
  "name": "Kendall Lujan",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2026
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Kendall Lujan is a Portland singer-songwriter who mixes folk, rock, jazz and bossa nova. Willamette Week put her on its Best New Bands list in 2024, at number four, the year before her debut album.",
-  "p2": "Lucky Penny came out on February 21, 2025, and within about a year and a half she had toured Europe four times. She played the farm in 2026.",
-  "p3": "",
+  "closed": "At about 11, Kendall Lujan was pushed by her father to introduce herself to a man in a San Francisco shop, who turned out to be Carlos Santana, and he told her to listen to Etta James and turn charcoal into diamonds with her voice.",
+  "p2": "She grew up in Vancouver, Washington, and worked days as a Portland florist. In 2023 she toured Europe twice and played the Blue Bird Festival in Vienna. Willamette Week ranked her fourth on its 2024 Best New Bands list, and Lucky Penny, her debut, came out February 21, 2025.",
+  "p3": "Lucky Penny moves from bossa nova to folk to indie rock. She says jazz is her favorite music, but the yodel in her voice fits indie, country and folk better. She played the farm in 2026, and her own site announces a second album, My Heart Needs Love, due February 2027.",
   "caption_2026": "Portland songwriter",
   "subject": "Kendall Lujan",
   "title": "Lucky Penny",
@@ -43,7 +43,9 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025-02",
@@ -59,7 +61,9 @@
    "dup_of": "",
    "copy_date": "Feb 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026",
@@ -96,7 +100,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-09",
@@ -112,7 +118,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2027-12-31",
@@ -129,7 +137,9 @@
    "dup_of": "",
    "url": "https://www.eventim.de/en/eventseries/live-at-lost-kendall-lujan-4249248/",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -137,27 +147,20 @@
    "date": "2023-05-28",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Al's Den, McMenamin's Crystal Hotel",
+   "label": "Now playing clubs",
+   "evidence_venue": "Al's Den, McMenamin's Crystal Hotel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000671"
-  },
-  {
-   "date": "2023-05-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Al's Den, McMenamin's Crystal Hotel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000671"
   },
   {
    "date": "2025-03-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Blue Note",
+   "label": "Now playing halls",
+   "evidence_venue": "Blue Note",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000671"
   }
  ]

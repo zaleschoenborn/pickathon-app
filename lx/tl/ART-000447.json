@@ -2,7 +2,7 @@
  "art_id": "ART-000447",
  "name": "Foxygen",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2013,
   2014
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 12,
   "repeats": 1,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
@@ -44,7 +44,9 @@
    "dup_of": "",
    "copy_date": "2005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2007-03",
@@ -59,7 +61,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011-10",
@@ -74,7 +78,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Take the Kids Off Broadway on Jagjaguwar"
+   ]
   },
   {
    "date": "2013",
@@ -111,7 +119,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2013",
@@ -126,7 +136,9 @@
    "from": "career_points",
    "dup_of": "RET:01787",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2013-01",
@@ -142,7 +154,9 @@
    "dup_of": "",
    "copy_date": "Jan 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -173,7 +187,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014",
@@ -188,7 +204,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014-10",
@@ -203,7 +221,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -219,7 +239,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017",
@@ -234,7 +256,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019-04",
@@ -250,7 +274,11 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Seeing Other People"
+   ]
   }
  ],
  "rooms": [
@@ -258,81 +286,30 @@
    "date": "2011-07-27",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Silverlake Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Silverlake Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000447"
-  },
-  {
-   "date": "2011-07-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Silverlake Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000447"
   },
   {
    "date": "2012-12-01",
    "tier": 2,
    "word": "Theaters",
-   "venue": "TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000447"
-  },
-  {
-   "date": "2013-05-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000447"
   },
   {
    "date": "2013-06-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Scala",
+   "label": "Now playing halls",
+   "evidence_venue": "Scala",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000447"
-  },
-  {
-   "date": "2015-04-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rock & Roll Hall of Fame and Museum",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000447"
-  },
-  {
-   "date": "2016-12-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rough Trade NYC",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000447"
-  },
-  {
-   "date": "2017-10-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Hackney Church",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000447"
-  },
-  {
-   "date": "2023-03-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000447"
   }
  ]

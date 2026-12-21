@@ -2,7 +2,7 @@
  "art_id": "ART-001295",
  "name": "Unknown Mortal Orchestra",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2014
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 18,
   "repeats": 0,
-  "rooms": 16,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -49,7 +51,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Ruban Nielson"
+   ]
   },
   {
    "date": "2012",
@@ -65,7 +71,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -80,7 +88,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2013-02",
@@ -95,7 +105,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2013-02",
@@ -111,7 +123,11 @@
    "dup_of": "",
    "copy_date": "Feb 2013",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "II"
+   ]
   },
   {
    "date": "2014",
@@ -148,7 +164,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2015",
@@ -164,7 +182,9 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015",
@@ -179,7 +199,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015-08",
@@ -194,7 +216,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015-08",
@@ -209,7 +233,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2018",
@@ -224,7 +250,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-10",
@@ -239,7 +267,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019-12",
@@ -254,7 +284,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Free Nationals on OBE"
+   ]
   },
   {
    "date": "2023",
@@ -269,7 +303,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2023",
@@ -284,7 +320,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025-03",
@@ -299,7 +337,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026",
@@ -315,7 +355,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -323,144 +365,50 @@
    "date": "2011-06-04",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Glasslands Gallery",
+   "label": "Now playing clubs",
+   "evidence_venue": "Glasslands Gallery",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001295"
   },
   {
    "date": "2011-06-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Rams Head Live!",
+   "label": "Now playing theaters",
+   "evidence_venue": "Rams Head Live!",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001295"
   },
   {
    "date": "2011-06-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Orange Peel",
+   "label": "Now playing halls",
+   "evidence_venue": "The Orange Peel",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2011-11-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sala Apolo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2013-11-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Electric Ballroom Camden",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2014-02-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Republic Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2015-09-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "TivoliVredenburg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2016-07-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crofoot Ballroom, The Crofoot",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001295"
   },
   {
    "date": "2018-10-27",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Bilbao Exhibition Centre",
+   "label": "Now playing arenas",
+   "evidence_venue": "Bilbao Exhibition Centre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2018-11-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Royal Albert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2019-06-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Variety Playhouse",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2022-03-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Vinnie's Dive Bar",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001295"
   },
   {
    "date": "2023-04-01",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Hollywood Palladium",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Hollywood Palladium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2023-10-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Factory in Deep Ellum",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2024-08-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Outset",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2025-07-05",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Phillips Backyard",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001295"
   }
  ]

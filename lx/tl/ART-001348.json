@@ -2,7 +2,7 @@
  "art_id": "ART-001348",
  "name": "Wolf Parade",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 0,
-  "rooms": 18,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -35,7 +35,9 @@
    "dup_of": "",
    "copy_date": "2003",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005",
@@ -50,7 +52,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2006",
@@ -65,7 +69,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2008",
@@ -80,7 +86,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2010",
@@ -95,7 +103,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016",
@@ -126,7 +136,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2016-05",
@@ -141,7 +153,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2016-05",
@@ -157,7 +171,11 @@
    "dup_of": "",
    "copy_date": "May 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "EP 4"
+   ]
   },
   {
    "date": "2016-08",
@@ -172,7 +190,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017",
@@ -187,7 +207,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-10",
@@ -203,7 +225,9 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020-01",
@@ -218,7 +242,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -233,7 +259,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -249,7 +277,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -257,162 +287,40 @@
    "date": "2003-09-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rivoli",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rivoli",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2003-09-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rivoli",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001348"
   },
   {
    "date": "2005-09-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Warfield Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Warfield Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2005-09-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Warfield Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001348"
   },
   {
    "date": "2005-09-22",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Crocodile",
+   "label": "Now playing halls",
+   "evidence_venue": "The Crocodile",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2007-09-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Glass House Concert Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2008-07-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Terminal 5",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2011-05-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Commodore Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2016-07-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "LeBreton Flats",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001348"
   },
   {
    "date": "2017-09-05",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Centre Vidéotron",
+   "label": "Now playing arenas",
+   "evidence_venue": "Centre Vidéotron",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2017-09-28",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "American Airlines Center",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2018-01-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "McMenamins Crystal Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2019-03-05",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Wild Buffalo House Of Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2020-02-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Brooklyn Steel",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2022-07-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Sessions Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2024-06-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Oslo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2026-11-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Palace Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001348"
-  },
-  {
-   "date": "2027-06-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "KOKO",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001348"
   }
  ]

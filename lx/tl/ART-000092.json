@@ -2,7 +2,7 @@
  "art_id": "ART-000092",
  "name": "Billy Strings",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2015,
   2017
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 43,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
@@ -43,7 +43,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "William Lee Apostol"
+   ]
   },
   {
    "date": "2014-10",
@@ -58,7 +62,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -107,7 +113,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2015",
@@ -122,7 +130,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Michigan flatpicker William Apostol"
+   ]
   },
   {
    "date": "2015-08",
@@ -137,7 +149,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Played the Hoxeyville Music Festival in Wellston"
+   ]
   },
   {
    "date": "2016",
@@ -153,7 +169,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2017",
@@ -190,7 +208,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2017",
@@ -205,7 +225,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -220,7 +242,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2019",
@@ -235,7 +259,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2019",
@@ -250,7 +276,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2019",
@@ -265,7 +293,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2019",
@@ -280,7 +310,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -295,7 +327,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019-09",
@@ -310,7 +344,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -325,7 +361,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021",
@@ -340,7 +378,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021",
@@ -355,7 +395,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021",
@@ -370,7 +412,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2021",
@@ -385,7 +429,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021",
@@ -400,7 +446,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021-03",
@@ -416,7 +464,9 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2021-09",
@@ -431,7 +481,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -446,7 +498,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2022",
@@ -461,7 +515,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2022",
@@ -476,7 +532,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022-03",
@@ -491,7 +549,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2022-04",
@@ -506,7 +566,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022-06",
@@ -521,7 +583,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2024",
@@ -536,7 +600,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2024",
@@ -551,7 +617,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -566,7 +634,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024",
@@ -581,7 +651,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2024",
@@ -596,7 +668,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024-09",
@@ -611,7 +685,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024-11",
@@ -626,7 +702,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2025",
@@ -641,7 +719,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2025",
@@ -656,7 +736,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2025",
@@ -671,7 +753,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2025",
@@ -686,7 +770,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -701,7 +787,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026-02",
@@ -717,7 +805,9 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2027",
@@ -732,7 +822,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   }
  ],
  "rooms": [
@@ -740,99 +832,50 @@
    "date": "2016-06-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Charleston Pour House",
+   "label": "Now playing clubs",
+   "evidence_venue": "Charleston Pour House",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000092"
   },
   {
    "date": "2016-06-19",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2016-12-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rex Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000092"
   },
   {
    "date": "2017-07-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "F.M. Kirby Center For Perf. Arts",
+   "label": "Now playing theaters",
+   "evidence_venue": "F.M. Kirby Center For Perf. Arts",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2017-07-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Pine Creek Lodge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000092"
   },
   {
    "date": "2019-09-01",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Howelsen Hill Amphitheater",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Howelsen Hill Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2019-09-01",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Howelsen Hill Amphitheater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000092"
   },
   {
    "date": "2020-09-11",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Mohegan Sun Arena at Casey Plaza",
+   "label": "Now playing arenas",
+   "evidence_venue": "Mohegan Sun Arena at Casey Plaza",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2020-09-12",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Mohegan Sun Arena at Casey Plaza",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2021-07-31",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Bank of New Hampshire Pavilion",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000092"
-  },
-  {
-   "date": "2022-11-05",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Petersen Events Center, University of Pittsburgh",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000092"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000446",
  "name": "Forty Feet Tall",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2025,
   2026
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 3,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 5
  },
@@ -65,7 +65,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025-08",
@@ -81,7 +83,9 @@
    "dup_of": "",
    "copy_date": "Aug 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025-09",
@@ -97,7 +101,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -128,7 +134,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-04",
@@ -144,7 +152,11 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 2"
+   ]
   },
   {
    "date": "2026-04",
@@ -159,7 +171,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 2"
+   ]
   },
   {
    "date": "2026-04",
@@ -174,7 +190,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -182,27 +200,20 @@
    "date": "2018-05-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Holocene",
+   "label": "Now playing clubs",
+   "evidence_venue": "Holocene",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000446"
-  },
-  {
-   "date": "2018-05-23",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Holocene",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000446"
   },
   {
    "date": "2025-01-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Hotel Crocodile",
+   "label": "Now playing halls",
+   "evidence_venue": "Hotel Crocodile",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000446"
   }
  ]

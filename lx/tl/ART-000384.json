@@ -2,7 +2,7 @@
  "art_id": "ART-000384",
  "name": "Dungen",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 16,
   "repeats": 1,
-  "rooms": 12,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 4
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2002-04",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004",
@@ -73,7 +77,9 @@
    "dup_of": "",
    "copy_date": "2004",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004",
@@ -88,7 +94,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2005",
@@ -103,7 +111,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2007",
@@ -118,7 +128,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2008-09",
@@ -133,7 +145,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released 4 on Subliminal Sounds"
+   ]
   },
   {
    "date": "2010-09",
@@ -148,7 +164,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Skit I Allt on Mexican Summer"
+   ]
   },
   {
    "date": "2015",
@@ -163,7 +183,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-11",
@@ -178,7 +200,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Häxan"
+   ]
   },
   {
    "date": "2017",
@@ -215,7 +241,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2017",
@@ -230,7 +258,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -245,7 +275,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -261,7 +293,9 @@
    "dup_of": "RET:01892",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022-10",
@@ -276,7 +310,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -292,7 +328,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -300,108 +338,40 @@
    "date": "2005-03-07",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cirkus",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cirkus",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2005-03-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cirkus",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000384"
   },
   {
    "date": "2005-04-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mosebacke",
+   "label": "Now playing halls",
+   "evidence_venue": "Mosebacke",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000384"
   },
   {
    "date": "2005-06-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Living Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "Living Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2006-06-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Irving Plaza",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000384"
   },
   {
    "date": "2009-07-19",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2013-04-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Hulen",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2014-08-30",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Draken",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2018-11-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Pioneer Works",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2019-06-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pustervik",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2022-10-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Riche Lilla Baren",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000384"
-  },
-  {
-   "date": "2023-01-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "USF Verftet",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000384"
   }
  ]

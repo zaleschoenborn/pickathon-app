@@ -2,7 +2,7 @@
  "art_id": "ART-000797",
  "name": "Mary Halvorson",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2026
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 17,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012-10",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2013",
@@ -72,7 +76,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015",
@@ -87,7 +93,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-10",
@@ -102,7 +110,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017-12",
@@ -117,7 +127,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released New American Songbooks"
+   ]
   },
   {
    "date": "2018-03",
@@ -132,7 +146,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018-09",
@@ -147,7 +163,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019-09",
@@ -163,7 +181,9 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2019-10",
@@ -178,7 +198,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -193,7 +215,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -208,7 +232,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022-05",
@@ -223,7 +249,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024",
@@ -238,7 +266,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025",
@@ -254,7 +284,9 @@
    "dup_of": "",
    "copy_date": "Jun 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026",
@@ -285,7 +317,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -300,7 +334,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -308,99 +344,30 @@
    "date": "2005-08-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Stone",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Stone",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000797"
-  },
-  {
-   "date": "2005-08-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Stone",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000797"
   },
   {
    "date": "2018-09-17",
    "tier": 1,
    "word": "Halls",
-   "venue": "Le Poisson Rouge",
+   "label": "Now playing halls",
+   "evidence_venue": "Le Poisson Rouge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000797"
-  },
-  {
-   "date": "2018-09-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000797"
   },
   {
    "date": "2019-06-20",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Fórum Karlín",
+   "label": "Now playing theaters",
+   "evidence_venue": "Fórum Karlín",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000797"
-  },
-  {
-   "date": "2019-06-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Fórum Karlín",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000797"
-  },
-  {
-   "date": "2020-02-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bimhuis",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000797"
-  },
-  {
-   "date": "2022-01-04",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Pierre Boulez Saal",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000797"
-  },
-  {
-   "date": "2023-03-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bimhuis",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000797"
-  },
-  {
-   "date": "2024-02-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "92nd Street Y",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000797"
-  },
-  {
-   "date": "2025-11-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "De Oosterpoort Kleine Zaal",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000797"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000622",
  "name": "Jonathan Richman",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2014,
   2017
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 31,
   "repeats": 1,
-  "rooms": 29,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -43,7 +43,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born May 16"
+   ]
   },
   {
    "date": "1970",
@@ -58,7 +62,11 @@
    "from": "career_points",
    "dup_of": "RET:01330",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Born May 16"
+   ]
   },
   {
    "date": "1976",
@@ -74,7 +82,9 @@
    "dup_of": "",
    "copy_date": "1976",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "1976",
@@ -89,7 +99,13 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "The 1976 release of the original band's sessions",
+    "No. 381",
+    "No. 288"
+   ]
   },
   {
    "date": "1976",
@@ -104,7 +120,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 381"
+   ]
   },
   {
    "date": "1977",
@@ -119,7 +139,13 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "UK chart hits in 1977: Roadrunner No. 11",
+    "No. 11",
+    "No. 5"
+   ]
   },
   {
    "date": "1977-11",
@@ -134,7 +160,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1979",
@@ -150,7 +178,9 @@
    "dup_of": "",
    "copy_date": "1979",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1983-07",
@@ -165,7 +195,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1985",
@@ -180,7 +212,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1986",
@@ -195,7 +229,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1987",
@@ -210,7 +246,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1989",
@@ -225,7 +263,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1990",
@@ -240,7 +280,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1991-08",
@@ -255,7 +297,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1992-04",
@@ -270,7 +314,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released I"
+   ]
   },
   {
    "date": "1993",
@@ -285,7 +333,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "1995-04",
@@ -300,7 +350,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1996-09",
@@ -315,7 +367,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1998-10",
@@ -330,7 +384,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2001-10",
@@ -345,7 +401,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004-06",
@@ -360,7 +418,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2008-04",
@@ -375,7 +435,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010-11",
@@ -390,7 +452,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2011-11",
@@ -405,7 +469,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released O Moon"
+   ]
   },
   {
    "date": "2014",
@@ -436,7 +504,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014-05",
@@ -451,7 +521,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014-11",
@@ -466,7 +538,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016",
@@ -481,7 +555,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017",
@@ -512,7 +588,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025",
@@ -528,7 +606,9 @@
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -536,261 +616,40 @@
    "date": "1977-09-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Eventim Apollo",
+   "label": "Now playing theaters",
+   "evidence_venue": "Eventim Apollo",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1977-09-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Eventim Apollo",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000622"
   },
   {
    "date": "1978-04-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "Paradise Rock Club",
+   "label": "Now playing halls",
+   "evidence_venue": "Paradise Rock Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1978-04-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paradise Rock Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000622"
   },
   {
    "date": "1980-07-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Roxy Theatre",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Roxy Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1980-07-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Roxy Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1983-11-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rockefeller's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1984-05-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Bottom Line",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1985-10-09",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Tivoli",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1986-03-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Irving Plaza",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1987-01-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Club Congress",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1988-06-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mean Fiddler",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1989-01-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Bogart's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1992-02-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1993-12-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Bogart's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1994-08-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Hackney Empire",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1997-02-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000622"
   },
   {
    "date": "1998-10-17",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Shoreline Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Shoreline Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1999-10-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "9:30 Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "2000-10-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ancienne Belgique",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "2002-11-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Town Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "2003-06-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Knitting Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "2005-06-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "9:30 Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "2007-09-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Melkweg",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "2011-02-26",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "9:30 Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "2019-10-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "2020-06-21",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "John Anson Ford Amphitheatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "2023-03-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Pageant",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "2024-02-23",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Barrymore Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000622"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000310",
  "name": "Destroyer",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
@@ -13,7 +13,7 @@
  "counts": {
   "beats": 22,
   "repeats": 2,
-  "rooms": 22,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -40,7 +40,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "1998",
@@ -55,7 +57,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released City of Daughters on Endearing"
+   ]
   },
   {
    "date": "2000-09",
@@ -70,7 +76,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Thief on Cave Canem"
+   ]
   },
   {
    "date": "2001-04",
@@ -85,7 +95,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2002-10",
@@ -100,7 +112,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2003",
@@ -115,7 +129,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2004-03",
@@ -130,7 +146,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Your Blues on Merge"
+   ]
   },
   {
    "date": "2006",
@@ -145,7 +165,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2008",
@@ -160,7 +182,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -176,7 +200,11 @@
    "dup_of": "",
    "copy_date": "2011",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Kaputt"
+   ]
   },
   {
    "date": "2011",
@@ -191,7 +219,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -206,7 +236,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Project of Vancouver songwriter Dan Bejar"
+   ]
   },
   {
    "date": "2011-02",
@@ -221,7 +255,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015",
@@ -236,7 +272,9 @@
    "from": "career_points",
    "dup_of": "RET:02027",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015-08",
@@ -252,7 +290,9 @@
    "dup_of": "",
    "copy_date": "Aug 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015-08",
@@ -267,7 +307,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -282,7 +324,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -297,7 +341,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -312,7 +358,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2022",
@@ -327,7 +375,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025",
@@ -343,7 +393,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -358,7 +410,9 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -366,198 +420,30 @@
    "date": "2000-09-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Sacramento Memorial Auditorium",
+   "label": "Now playing theaters",
+   "evidence_venue": "Sacramento Memorial Auditorium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2000-09-23",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sacramento Memorial Auditorium",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000310"
   },
   {
    "date": "2003-03-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Richard's On Richards Cabaret",
+   "label": "Now playing clubs",
+   "evidence_venue": "Richard's On Richards Cabaret",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2003-03-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Richard's On Richards Cabaret",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000310"
   },
   {
    "date": "2004-05-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2004-05-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Bluebird Nightclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2005-01-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Point Ephémère",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2006-05-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Crocodile",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2007-09-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Club Fox",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2008-04-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2012-11-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2013-11-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Opera House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2014-07-10",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Massey Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2015-09-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2017-11-27",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Bikini",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2018-12-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Roseland Theater",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2019-05-09",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lodge Room",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2020-03-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Vogue Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2022-09-26",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "VEGA",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2023-09-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Louis'",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2025-09-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Bellwether",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000310"
-  },
-  {
-   "date": "2026-05-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Blind Pig",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000310"
   }
  ]

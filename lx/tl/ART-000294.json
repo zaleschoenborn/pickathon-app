@@ -2,7 +2,7 @@
  "art_id": "ART-000294",
  "name": "David Nance",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2022,
   2025
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -43,7 +43,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018",
@@ -74,7 +78,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018-10",
@@ -89,7 +95,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020-11",
@@ -104,7 +112,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "His home-recorded album Staunch Honey came"
+   ]
   },
   {
    "date": "2022",
@@ -135,7 +147,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2024-02",
@@ -151,7 +165,11 @@
    "dup_of": "",
    "copy_date": "Feb 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "David Nance & Mowed Sound"
+   ]
   },
   {
    "date": "2025",
@@ -188,7 +206,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025-10",
@@ -204,7 +224,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -212,81 +234,40 @@
    "date": "2016-08-17",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Mercury Lounge",
+   "label": "Now playing clubs",
+   "evidence_venue": "Mercury Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000294"
-  },
-  {
-   "date": "2016-08-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Mercury Lounge",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000294"
   },
   {
    "date": "2019-03-14",
    "tier": 1,
    "word": "Halls",
-   "venue": "Studenterhuset",
+   "label": "Now playing halls",
+   "evidence_venue": "Studenterhuset",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000294"
   },
   {
    "date": "2019-03-25",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Shacklewell Arms",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Shacklewell Arms",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000294"
-  },
-  {
-   "date": "2019-03-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Shacklewell Arms",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000294"
-  },
-  {
-   "date": "2024-05-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Teragram Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000294"
   },
   {
    "date": "2025-04-05",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Steelhouse Omaha",
+   "label": "Now playing theaters",
+   "evidence_venue": "Steelhouse Omaha",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000294"
-  },
-  {
-   "date": "2025-10-14",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ryman Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000294"
-  },
-  {
-   "date": "2026-09-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Cloudland Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000294"
   }
  ]

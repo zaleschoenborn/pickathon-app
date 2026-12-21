@@ -2,7 +2,7 @@
  "art_id": "ART-000008",
  "name": "A.A. Bondy",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 4,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -35,7 +35,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011-09",
@@ -51,7 +53,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2012",
@@ -82,7 +86,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -98,7 +104,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -106,81 +114,30 @@
    "date": "2006-12-08",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bottletree Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bottletree Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000008"
-  },
-  {
-   "date": "2006-12-08",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bottletree Cafe",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000008"
   },
   {
    "date": "2009-06-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Bell House",
+   "label": "Now playing halls",
+   "evidence_venue": "The Bell House",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000008"
   },
   {
    "date": "2009-10-22",
    "tier": 2,
    "word": "Theaters",
-   "venue": "O2 Shepherd's Bush Empire",
+   "label": "Now playing theaters",
+   "evidence_venue": "O2 Shepherd's Bush Empire",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000008"
-  },
-  {
-   "date": "2009-12-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "El Mocambo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000008"
-  },
-  {
-   "date": "2011-11-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Bowery Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000008"
-  },
-  {
-   "date": "2012-02-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mejeriet",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000008"
-  },
-  {
-   "date": "2015-12-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Lowbrow Palace",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000008"
-  },
-  {
-   "date": "2019-05-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000008"
   }
  ]

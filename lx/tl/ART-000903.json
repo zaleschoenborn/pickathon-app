@@ -2,7 +2,7 @@
  "art_id": "ART-000903",
  "name": "Open Mike Eagle",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 1,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012-06",
@@ -49,7 +51,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -64,7 +68,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015",
@@ -79,7 +85,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2016",
@@ -122,7 +130,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2016-03",
@@ -138,7 +148,11 @@
    "dup_of": "",
    "copy_date": "Mar 2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Hella Personal Film Festival"
+   ]
   },
   {
    "date": "2017",
@@ -154,7 +168,9 @@
    "dup_of": "RET:01193",
    "copy_date": "Sep 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-09",
@@ -169,7 +185,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018",
@@ -184,7 +202,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2018",
@@ -199,7 +219,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -214,7 +236,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -229,7 +253,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023",
@@ -244,7 +270,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2025",
@@ -260,7 +288,9 @@
    "dup_of": "",
    "copy_date": "Jul 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -268,90 +298,30 @@
    "date": "2009-09-07",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Triple Rock Social Club",
+   "label": "Now playing clubs",
+   "evidence_venue": "Triple Rock Social Club",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000903"
-  },
-  {
-   "date": "2009-09-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Triple Rock Social Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000903"
   },
   {
    "date": "2013-06-07",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fitzgerald Theater",
+   "label": "Now playing halls",
+   "evidence_venue": "Fitzgerald Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000903"
-  },
-  {
-   "date": "2014-06-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Los Globos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000903"
-  },
-  {
-   "date": "2015-12-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Dada Dallas",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000903"
-  },
-  {
-   "date": "2016-05-25",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Poppodium Q-Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000903"
-  },
-  {
-   "date": "2017-10-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Independent",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000903"
-  },
-  {
-   "date": "2018-11-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Empire Control Room & Garage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000903"
   },
   {
    "date": "2019-03-31",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Uptown Theater",
+   "label": "Now playing theaters",
+   "evidence_venue": "Uptown Theater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000903"
-  },
-  {
-   "date": "2023-12-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Sinclair",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000903"
   }
  ]

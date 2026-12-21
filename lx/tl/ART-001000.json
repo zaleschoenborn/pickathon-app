@@ -2,7 +2,7 @@
  "art_id": "ART-001000",
  "name": "Rich Ruth",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 5,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
@@ -35,7 +35,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2022",
@@ -51,7 +53,9 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023",
@@ -88,7 +92,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2024-04",
@@ -103,7 +109,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2024-06",
@@ -119,7 +127,11 @@
    "dup_of": "",
    "copy_date": "Jun 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Water Still Flows"
+   ]
   }
  ],
  "rooms": [
@@ -127,45 +139,20 @@
    "date": "2022-12-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Gold-Diggers, Los Angeles",
+   "label": "Now playing clubs",
+   "evidence_venue": "Gold-Diggers, Los Angeles",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001000"
-  },
-  {
-   "date": "2022-12-02",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Gold-Diggers, Los Angeles",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001000"
   },
   {
    "date": "2023-11-02",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cat's Cradle",
+   "label": "Now playing halls",
+   "evidence_venue": "Cat's Cradle",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001000"
-  },
-  {
-   "date": "2023-11-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001000"
-  },
-  {
-   "date": "2026-01-11",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Prince Albert",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001000"
   }
  ]

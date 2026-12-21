@@ -2,7 +2,7 @@
  "art_id": "ART-000373",
  "name": "Doug Paisley",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2012
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 11,
   "repeats": 2,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2010",
@@ -72,7 +76,9 @@
    "from": "career_points",
    "dup_of": "RET:01223",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2010-10",
@@ -88,7 +94,11 @@
    "dup_of": "",
    "copy_date": "Oct 2010",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Constant Companion"
+   ]
   },
   {
    "date": "2011",
@@ -104,7 +114,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2012",
@@ -135,7 +147,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2014",
@@ -151,7 +165,9 @@
    "dup_of": "",
    "copy_date": "Jan 2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2014",
@@ -166,7 +182,9 @@
    "from": "career_points",
    "dup_of": "RET:01225",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018",
@@ -181,7 +199,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023-03",
@@ -196,7 +216,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024",
@@ -212,7 +234,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -220,90 +244,30 @@
    "date": "2009-06-13",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Union Pool",
+   "label": "Now playing clubs",
+   "evidence_venue": "Union Pool",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000373"
-  },
-  {
-   "date": "2009-06-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Union Pool",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000373"
   },
   {
    "date": "2010-11-26",
    "tier": 1,
    "word": "Halls",
-   "venue": "River Run Centre",
+   "label": "Now playing halls",
+   "evidence_venue": "River Run Centre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000373"
   },
   {
    "date": "2012-09-18",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Paradiso",
+   "label": "Now playing theaters",
+   "evidence_venue": "Paradiso",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000373"
-  },
-  {
-   "date": "2012-09-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000373"
-  },
-  {
-   "date": "2013-12-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Cameron House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000373"
-  },
-  {
-   "date": "2014-04-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Empire",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000373"
-  },
-  {
-   "date": "2015-11-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Stuart's Opera House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000373"
-  },
-  {
-   "date": "2018-12-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000373"
-  },
-  {
-   "date": "2019-03-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Drake Hotel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000373"
   }
  ]

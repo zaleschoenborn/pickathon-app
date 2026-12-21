@@ -2,7 +2,7 @@
  "art_id": "ART-000084",
  "name": "Ben Seretan",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2025
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 5,
+  "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Ben Seretan's self-titled 2014 solo album became an unexpected minor hit in Italy. Youth Pastoral made Paste's list of the 50 best albums of 2020. Newly signed to Tiny Engines, he returned to guitar in 2024 with ALLORA, and in 2025 he came to the farm.",
-  "p2": "In 2026 Sunbeam of No Illusion, made with John Thayer, came out on AKP Recordings.",
-  "p3": "",
+  "closed": "Ben Seretan and John Thayer live ten minutes apart in the Hudson Valley, and they refer to each other as Whitman and Emerson, after years in Brooklyn where they never crossed paths.",
+  "p2": "Seretan's self-titled 2014 solo album became an unexpected minor hit in Italy, and Youth Pastoral made Paste's list of the 50 best albums of 2020. Newly signed to Tiny Engines, he returned to guitar in 2024 with Allora.",
+  "p3": "Their 2026 record, Sunbeam of No Illusion, on AKP Recordings, is built on restraint: a Rhodes left to fade, hardware mishaps amplified into pulses, and a printed claim that there is no such thing as field recording. The Tonearm called it a minimalist document of place. He came to the farm in 2025.",
   "caption_2026": "His first Pickathon.",
   "subject": "Ben Seretan",
   "title": "From an Italian minor hit to Tiny Engines.",
@@ -43,7 +43,9 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2016-06",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2024-07",
@@ -89,7 +95,11 @@
    "dup_of": "",
    "copy_date": "Jul 2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Allora comes"
+   ]
   },
   {
    "date": "2025",
@@ -138,7 +148,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-03",
@@ -154,7 +166,9 @@
    "dup_of": "",
    "copy_date": "Mar 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -162,45 +176,20 @@
    "date": "2013-01-27",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Nightlight",
+   "label": "Now playing clubs",
+   "evidence_venue": "Nightlight",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000084"
-  },
-  {
-   "date": "2013-01-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Nightlight",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000084"
   },
   {
    "date": "2015-07-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Monk",
+   "label": "Now playing halls",
+   "evidence_venue": "Monk",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000084"
-  },
-  {
-   "date": "2015-07-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Monk",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000084"
-  },
-  {
-   "date": "2020-02-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Union Pool",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000084"
   }
  ]

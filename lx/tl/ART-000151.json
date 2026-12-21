@@ -2,7 +2,7 @@
  "art_id": "ART-000151",
  "name": "Built to Spill",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018,
   2022,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 21,
   "repeats": 1,
-  "rooms": 17,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 6
  },
@@ -45,7 +45,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "1993-05",
@@ -60,7 +62,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1994-09",
@@ -75,7 +79,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1997-01",
@@ -90,7 +96,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Perfect from Now On on Warner Bros."
+   ]
   },
   {
    "date": "1999",
@@ -105,7 +115,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "1999-02",
@@ -120,7 +132,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2001-07",
@@ -135,7 +149,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005",
@@ -150,7 +166,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2006-04",
@@ -165,7 +183,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009",
@@ -180,7 +200,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015",
@@ -195,7 +217,9 @@
    "from": "career_points",
    "dup_of": "RET:01835",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015-04",
@@ -210,7 +234,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Untethered Moon"
+   ]
   },
   {
    "date": "2018",
@@ -247,7 +275,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018",
@@ -262,7 +292,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020-06",
@@ -277,7 +309,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021",
@@ -293,7 +327,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2022",
@@ -330,7 +366,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2022",
@@ -345,7 +383,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022-09",
@@ -361,7 +401,9 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025",
@@ -376,7 +418,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -407,7 +451,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   }
  ],
  "rooms": [
@@ -415,153 +461,50 @@
    "date": "1993-11-15",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Crocodile Cafe",
+   "label": "Now playing clubs",
+   "evidence_venue": "Crocodile Cafe",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "1993-12-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Neurolux",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000151"
   },
   {
    "date": "1994-02-25",
    "tier": 2,
    "word": "Theaters",
-   "venue": "La Luna",
+   "label": "Now playing theaters",
+   "evidence_venue": "La Luna",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "1995-06-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "La Luna",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000151"
   },
   {
    "date": "1995-08-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "Fox Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Fox Theatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "2000-04-27",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Irving Plaza",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "2001-11-07",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "House of Blues Anaheim",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000151"
   },
   {
    "date": "2010-08-05",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Susquehanna Bank Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Susquehanna Bank Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "2011-07-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Slim's",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "2012-09-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "2014-08-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Uptown Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "2015-11-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Electric Ballroom Camden",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000151"
   },
   {
    "date": "2017-08-25",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "2017-12-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Showbox at the Market",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "2018-04-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Electric Factory",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "2020-08-08",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Saint Andrew’s Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000151"
-  },
-  {
-   "date": "2021-12-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Capitol Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000151"
   }
  ]

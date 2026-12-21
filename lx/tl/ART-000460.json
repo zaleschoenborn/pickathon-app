@@ -2,7 +2,7 @@
  "art_id": "ART-000460",
  "name": "Fruit Bats",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2010,
   2011,
@@ -20,7 +20,7 @@
  "counts": {
   "beats": 27,
   "repeats": 2,
-  "rooms": 16,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 9
  },
@@ -48,7 +48,11 @@
    "dup_of": "",
    "copy_date": "2001",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Echolocation"
+   ]
   },
   {
    "date": "2003-04",
@@ -63,7 +67,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005-07",
@@ -78,7 +84,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-08",
@@ -93,7 +101,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-10",
@@ -108,7 +118,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2010",
@@ -145,7 +157,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2011",
@@ -188,7 +202,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2011",
@@ -203,7 +219,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Tripper"
+   ]
   },
   {
    "date": "2015",
@@ -253,7 +273,9 @@
    ],
    "copy_from": "visit_caption",
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2016",
@@ -296,7 +318,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2016",
@@ -312,7 +336,9 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016",
@@ -327,7 +353,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -364,7 +392,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019",
@@ -379,7 +409,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019",
@@ -394,7 +426,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Gold Past Life (2019"
+   ]
   },
   {
    "date": "2019",
@@ -409,7 +445,9 @@
    "from": "career_points",
    "dup_of": "EV:RM0058692",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019-06",
@@ -424,7 +462,11 @@
    "from": "career_points",
    "dup_of": "EV:RM0058692",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "Gold Past Life"
+   ]
   },
   {
    "date": "2020-09",
@@ -439,7 +481,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021-03",
@@ -454,7 +498,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021-03",
@@ -469,7 +515,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2023-04",
@@ -484,7 +532,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2025",
@@ -515,7 +565,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2025-09",
@@ -530,7 +582,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-03",
@@ -546,7 +600,9 @@
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -561,7 +617,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2027-01-10",
@@ -578,7 +636,9 @@
    "dup_of": "",
    "url": "https://readdork.com/artists/fruit-bats/tickets",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2027-04-22",
@@ -595,7 +655,9 @@
    "dup_of": "",
    "url": "https://www.jambase.com/band/fruit-bats/tour-dates",
    "when": "future",
-   "future": true
+   "future": true,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -603,144 +665,40 @@
    "date": "2001-10-26",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Schubas Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Schubas Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2001-10-26",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Schubas Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000460"
   },
   {
    "date": "2006-04-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Neumos",
+   "label": "Now playing halls",
+   "evidence_venue": "Neumos",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2006-04-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Neumos",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2012-05-03",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Pin!",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2013-11-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Aladdin Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000460"
   },
   {
    "date": "2015-10-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "SF Masonic Auditorium",
+   "label": "Now playing theaters",
+   "evidence_venue": "SF Masonic Auditorium",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2015-10-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "SF Masonic Auditorium",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2016-12-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Cat's Cradle",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2018-02-25",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "One Eyed Jacks",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2019-11-05",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le Poisson Rouge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2021-10-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Terrapin Crossroads",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2022-04-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000460"
   },
   {
    "date": "2023-10-13",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Laurence Frost Amphitheater, Stanford University",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Laurence Frost Amphitheater, Stanford University",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2024-05-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Wilma",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000460"
-  },
-  {
-   "date": "2026-10-24",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Salt Shed",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000460"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001067",
  "name": "Sharon Van Etten",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2013
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 23,
   "repeats": 0,
-  "rooms": 13,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-05",
@@ -49,7 +51,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010",
@@ -64,7 +68,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2010",
@@ -79,7 +85,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012",
@@ -95,7 +103,9 @@
    "dup_of": "",
    "copy_date": "2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2012",
@@ -110,7 +120,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2012-01",
@@ -125,7 +137,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2012-03",
@@ -140,7 +154,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2013",
@@ -183,7 +199,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2014",
@@ -199,7 +217,9 @@
    "dup_of": "",
    "copy_date": "2014",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018",
@@ -214,7 +234,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -229,7 +251,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019-03",
@@ -244,7 +268,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2019-06",
@@ -259,7 +285,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019-12",
@@ -274,7 +302,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2021-03",
@@ -289,7 +319,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2022",
@@ -304,7 +336,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -319,7 +353,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023-01",
@@ -334,7 +370,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023-02",
@@ -349,7 +387,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2025-02",
@@ -365,7 +405,11 @@
    "dup_of": "",
    "copy_date": "Feb 2025",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "With the Attachment Theory"
+   ]
   },
   {
    "date": "2026",
@@ -380,7 +424,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026-02",
@@ -395,7 +441,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -403,117 +451,50 @@
    "date": "2007-01-02",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The End",
+   "label": "Now playing clubs",
+   "evidence_venue": "The End",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001067"
-  },
-  {
-   "date": "2007-03-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Zebulon",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001067"
   },
   {
    "date": "2007-06-09",
    "tier": 1,
    "word": "Halls",
-   "venue": "Mohawk",
+   "label": "Now playing halls",
+   "evidence_venue": "Mohawk",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001067"
   },
   {
    "date": "2009-05-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cirque Royal / Koninklijk Circus",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cirque Royal / Koninklijk Circus",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001067"
-  },
-  {
-   "date": "2011-05-15",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Cincinnati Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001067"
-  },
-  {
-   "date": "2016-09-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Drake Hotel / Underground",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001067"
   },
   {
    "date": "2018-10-09",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001067"
-  },
-  {
-   "date": "2019-06-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Sydney Opera House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001067"
-  },
-  {
-   "date": "2020-07-30",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Westville Music Bowl",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001067"
   },
   {
    "date": "2022-08-06",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Gallivan Center",
+   "label": "Now playing arenas",
+   "evidence_venue": "Gallivan Center",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001067"
-  },
-  {
-   "date": "2023-03-19",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Troubadour",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001067"
-  },
-  {
-   "date": "2025-05-01",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Roadrunner",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001067"
-  },
-  {
-   "date": "2026-08-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Buskirk-Chumley Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001067"
   }
  ]

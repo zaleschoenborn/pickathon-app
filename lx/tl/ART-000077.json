@@ -2,7 +2,7 @@
  "art_id": "ART-000077",
  "name": "Bedouine",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -43,7 +43,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017",
@@ -73,7 +77,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Azniv Korkejian"
+   ]
   },
   {
    "date": "2017-06",
@@ -88,7 +96,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017-06",
@@ -104,7 +114,9 @@
    "dup_of": "",
    "copy_date": "Jun 2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -141,7 +153,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -157,7 +171,9 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019",
@@ -172,7 +188,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026-06",
@@ -187,7 +205,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -195,63 +215,30 @@
    "date": "2017-06-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Bootleg Theater",
+   "label": "Now playing clubs",
+   "evidence_venue": "Bootleg Theater",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000077"
   },
   {
    "date": "2017-10-16",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Symphony Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "Symphony Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000077"
-  },
-  {
-   "date": "2017-10-17",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Lowry",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000077"
   },
   {
    "date": "2019-08-25",
    "tier": 1,
    "word": "Halls",
-   "venue": "Denver Botanic Gardens - York St.",
+   "label": "Now playing halls",
+   "evidence_venue": "Denver Botanic Gardens - York St.",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000077"
-  },
-  {
-   "date": "2019-09-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Queen Elizabeth Hall - Southbank Centre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000077"
-  },
-  {
-   "date": "2020-02-01",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Swallow Hill Music - Daniels Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000077"
-  },
-  {
-   "date": "2022-10-02",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Orpheum Theater",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000077"
   }
  ]

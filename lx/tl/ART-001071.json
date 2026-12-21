@@ -2,7 +2,7 @@
  "art_id": "ART-001071",
  "name": "Sheer Mag",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,13 +15,13 @@
  "counts": {
   "beats": 12,
   "repeats": 2,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Sheer Mag formed in Philadelphia in 2014 and built a following on 7-inch EPs, avoiding the press until their debut album. Need to Feel Your Love came out July 14, 2017 on Wilsuns Recording Company, and it drew as much from disco acts like Chic and ABBA as from hard rock.",
-  "p2": "Pickathon added them in April 2018 for a late night set in the Galaxy Barn, calling them fiercely independent, a band that had kept managers and labels out of the picture. They also played the Woods Stage that Saturday.",
+  "closed": "In 2014, in Philadelphia, Sheer Mag began building a following on 7-inch EPs, avoiding the press until their debut album. Need to Feel Your Love came out July 14, 2017 on Wilsuns Recording Company, and it drew as much from disco acts like Chic and ABBA as from hard rock.",
+  "p2": "They came to the farm in 2018 for a late night set in the Galaxy Barn, a year after that debut, and played the Woods Stage that Saturday.",
   "p3": "A Distant Call, their second album, was announced June 19, 2019, and the title track of their debut had by then become Bernie Sanders's walkout song at a rally. Playing Favorites, in 2024, landed on best of the year lists at Slant and The Forty-Five, still the band that built its name on 7-inch EPs.",
   "caption_2026": "Philadelphia, 7-inch EPs",
   "subject": "Sheer Mag",
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015",
@@ -57,7 +59,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016",
@@ -72,7 +76,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016",
@@ -87,7 +93,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-05",
@@ -102,7 +110,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2017",
@@ -117,7 +127,9 @@
    "from": "career_points",
    "dup_of": "RET:01003",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-07",
@@ -133,7 +145,11 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Need to Feel Your Love"
+   ]
   },
   {
    "date": "2018",
@@ -164,7 +180,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -179,7 +197,9 @@
    "from": "career_points",
    "dup_of": "RET:01005",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2019-06",
@@ -195,7 +215,9 @@
    "dup_of": "",
    "copy_date": "2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2024",
@@ -210,7 +232,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2024",
@@ -226,7 +250,9 @@
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -234,90 +260,30 @@
    "date": "2014-10-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "UFO Factory",
+   "label": "Now playing clubs",
+   "evidence_venue": "UFO Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001071"
-  },
-  {
-   "date": "2014-10-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Now That's Class",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001071"
   },
   {
    "date": "2016-03-26",
    "tier": 1,
    "word": "Halls",
-   "venue": "Paper Tiger",
+   "label": "Now playing halls",
+   "evidence_venue": "Paper Tiger",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001071"
-  },
-  {
-   "date": "2016-08-29",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "El Corazón",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001071"
   },
   {
    "date": "2018-07-07",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Terminal 5",
+   "label": "Now playing theaters",
+   "evidence_venue": "Terminal 5",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001071"
-  },
-  {
-   "date": "2019-11-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Depart",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001071"
-  },
-  {
-   "date": "2020-08-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Anchor Rock Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001071"
-  },
-  {
-   "date": "2021-10-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Intuition Ale Works",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001071"
-  },
-  {
-   "date": "2024-08-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001071"
-  },
-  {
-   "date": "2025-07-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Foundry, The Fillmore Philadelphia",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001071"
   }
  ]

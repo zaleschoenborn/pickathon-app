@@ -2,7 +2,7 @@
  "art_id": "ART-001260",
  "name": "TOBi",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 11,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "award",
+   "bold": []
   },
   {
    "date": "2017",
@@ -50,7 +52,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018-09",
@@ -65,7 +69,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2019",
@@ -80,7 +86,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2019-05",
@@ -95,7 +103,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released STILL on Same Plate Entertainment"
+   ]
   },
   {
    "date": "2020",
@@ -110,7 +122,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2021",
@@ -126,7 +140,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023",
@@ -163,7 +179,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2023",
@@ -178,7 +196,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2024",
@@ -194,7 +214,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2025-11",
@@ -209,7 +231,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -217,54 +241,30 @@
    "date": "2019-06-12",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Rough Trade NYC",
+   "label": "Now playing clubs",
+   "evidence_venue": "Rough Trade NYC",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001260"
-  },
-  {
-   "date": "2019-06-12",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rough Trade NYC",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001260"
   },
   {
    "date": "2021-12-08",
    "tier": 2,
    "word": "Theaters",
-   "venue": "The Danforth Music Hall",
+   "label": "Now playing theaters",
+   "evidence_venue": "The Danforth Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001260"
-  },
-  {
-   "date": "2021-12-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "The Danforth Music Hall",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001260"
   },
   {
    "date": "2025-11-13",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Opera House",
+   "label": "Now playing halls",
+   "evidence_venue": "The Opera House",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001260"
-  },
-  {
-   "date": "2025-11-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Opera House",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001260"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-001135",
  "name": "Sweet Spirit",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2017
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 7,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
  },
@@ -34,7 +34,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Austin band fronted by Sabrina Ellis"
+   ]
   },
   {
    "date": "2015",
@@ -50,7 +54,9 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015",
@@ -65,7 +71,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Cokomo (Nine Mile"
+   ]
   },
   {
    "date": "2017",
@@ -108,7 +118,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -123,7 +135,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020-05",
@@ -139,7 +153,11 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Trinidad"
+   ]
   }
  ],
  "rooms": [
@@ -147,63 +165,30 @@
    "date": "2014-10-05",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Hotel Vegas",
+   "label": "Now playing clubs",
+   "evidence_venue": "Hotel Vegas",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001135"
-  },
-  {
-   "date": "2014-10-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Control Room, Empire Control Room & Garage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001135"
   },
   {
    "date": "2015-08-28",
    "tier": 1,
    "word": "Halls",
-   "venue": "Paper Tiger",
+   "label": "Now playing halls",
+   "evidence_venue": "Paper Tiger",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001135"
-  },
-  {
-   "date": "2016-01-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Paper Tiger",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001135"
   },
   {
    "date": "2017-02-04",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Waller Creek Amphitheater",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Waller Creek Amphitheater",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001135"
-  },
-  {
-   "date": "2018-05-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "World Cafe Live - Upstairs",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001135"
-  },
-  {
-   "date": "2021-12-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Garage, Empire Control Room & Garage",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001135"
   }
  ]

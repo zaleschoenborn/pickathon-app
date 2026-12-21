@@ -2,7 +2,7 @@
  "art_id": "ART-000712",
  "name": "Laura Veirs",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2011,
   2019
@@ -16,7 +16,7 @@
  "counts": {
   "beats": 21,
   "repeats": 0,
-  "rooms": 15,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 6
  },
@@ -43,7 +43,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "1999",
@@ -59,7 +61,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "1999",
@@ -74,7 +78,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2001-07",
@@ -89,7 +95,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2003-03",
@@ -104,7 +112,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2004-08",
@@ -119,7 +129,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Carbon Glacier on Bella Union"
+   ]
   },
   {
    "date": "2005-08",
@@ -134,7 +148,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2007-03",
@@ -149,7 +165,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2010",
@@ -164,7 +182,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2010",
@@ -179,7 +199,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2011",
@@ -210,7 +232,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2011-11",
@@ -225,7 +249,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Tumble Bee on Raven Marching Band"
+   ]
   },
   {
    "date": "2013",
@@ -240,7 +268,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016-06",
@@ -256,7 +286,9 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -271,7 +303,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018-04",
@@ -287,7 +321,11 @@
    "dup_of": "",
    "copy_date": "2018",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Lookout"
+   ]
   },
   {
    "date": "2019",
@@ -318,7 +356,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2020-10",
@@ -333,7 +373,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released My Echo on Bella Union"
+   ]
   },
   {
    "date": "2022-07",
@@ -349,7 +393,9 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2023-11",
@@ -364,7 +410,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2026-08",
@@ -379,7 +427,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -387,135 +437,30 @@
    "date": "2004-03-23",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Musician Pub",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Musician Pub",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2004-08-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Venue",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000712"
   },
   {
    "date": "2004-09-27",
    "tier": 1,
    "word": "Halls",
-   "venue": "Le Grand Mix",
+   "label": "Now playing halls",
+   "evidence_venue": "Le Grand Mix",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2005-10-06",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "L'Olympic",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000712"
   },
   {
    "date": "2007-04-12",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Cirque Royal / Koninklijk Circus",
+   "label": "Now playing theaters",
+   "evidence_venue": "Cirque Royal / Koninklijk Circus",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2009-11-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Middle East Restaurant and Nightclub",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2010-01-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Glasshouse International Centre for Music",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2012-02-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "the arches",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2014-06-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Doug Fir Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2016-08-04",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Margot & Bill Winspear Opera House",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2017-11-21",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Doug Fir Lounge",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2018-10-20",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Mejeriet",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2019-03-07",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2026-02-03",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Rock School Barbey",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000712"
-  },
-  {
-   "date": "2027-04-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "MIR",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000712"
   }
  ]

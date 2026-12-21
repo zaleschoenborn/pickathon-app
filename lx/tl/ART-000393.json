@@ -2,7 +2,7 @@
  "art_id": "ART-000393",
  "name": "Eilen Jewell",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2011
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 9,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 0
  },
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Eilen Jewell was born April 6"
+   ]
   },
   {
    "date": "2006-01",
@@ -57,7 +61,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2007-07",
@@ -72,7 +78,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2009-04",
@@ -87,7 +95,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2011",
@@ -124,7 +134,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2011-06",
@@ -139,7 +151,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2015-05",
@@ -154,7 +168,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017-09",
@@ -169,7 +185,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2023-05",
@@ -184,7 +202,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -192,99 +212,40 @@
    "date": "2007-01-24",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Iron Horse Music Hall",
+   "label": "Now playing clubs",
+   "evidence_venue": "Iron Horse Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2007-12-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Rickshaw Stop",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000393"
   },
   {
    "date": "2008-09-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "The Grey Eagle Music Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2008-09-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2010-09-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Ha Concerts",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000393"
   },
   {
    "date": "2011-07-15",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Levitt Pavilion SteelStacks",
+   "label": "Now playing theaters",
+   "evidence_venue": "Levitt Pavilion SteelStacks",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2011-11-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Muziekgebouw Frits Philips",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000393"
   },
   {
    "date": "2019-08-15",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2020-02-14",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Tractor Tavern",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2021-10-16",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Grey Eagle Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000393"
-  },
-  {
-   "date": "2026-09-13",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Shrine Social Club",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000393"
   }
  ]

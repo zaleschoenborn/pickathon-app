@@ -2,7 +2,7 @@
  "art_id": "ART-001006",
  "name": "Rising Appalachia",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 10,
   "repeats": 0,
-  "rooms": 10,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 5
  },
@@ -42,7 +42,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Sisters Leah Song and Chloe Smith"
+   ]
   },
   {
    "date": "2006",
@@ -58,7 +62,9 @@
    "dup_of": "",
    "copy_date": "2006",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -74,7 +80,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2017",
@@ -89,7 +97,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Alive (live album)"
+   ]
   },
   {
    "date": "2018",
@@ -126,7 +138,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2019",
@@ -141,7 +155,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": [
+    "No. 22"
+   ]
   },
   {
    "date": "2019-05",
@@ -157,7 +175,9 @@
    "dup_of": "",
    "copy_date": "May 2019",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2020",
@@ -172,7 +192,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2024",
@@ -187,7 +209,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2024-05",
@@ -203,7 +227,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -211,90 +237,40 @@
    "date": "2007-03-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Evening Muse",
+   "label": "Now playing clubs",
+   "evidence_venue": "Evening Muse",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001006"
-  },
-  {
-   "date": "2007-03-30",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Evening Muse",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001006"
   },
   {
    "date": "2013-12-20",
    "tier": 1,
    "word": "Halls",
-   "venue": "Cannery Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Cannery Hall",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001006"
-  },
-  {
-   "date": "2013-12-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Orange Peel",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001006"
   },
   {
    "date": "2014-12-19",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Fox Theatre",
+   "label": "Now playing theaters",
+   "evidence_venue": "Fox Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-001006"
   },
   {
    "date": "2018-07-22",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Red Rocks Amphitheatre",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001006"
-  },
-  {
-   "date": "2019-10-20",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Ogden Theatre",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001006"
-  },
-  {
-   "date": "2020-05-07",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Top Hat",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001006"
-  },
-  {
-   "date": "2021-06-06",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Outdoor Stage, Salvage Station",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-001006"
-  },
-  {
-   "date": "2025-09-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Bijou Theatre",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-001006"
   }
  ]

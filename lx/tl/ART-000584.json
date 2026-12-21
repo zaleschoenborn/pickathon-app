@@ -2,7 +2,7 @@
  "art_id": "ART-000584",
  "name": "Jeffrey Martin",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2024
  ],
@@ -15,14 +15,14 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 6,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Jeffrey Martin recorded Thank God We Left the Garden in his Portland shack, and Americana Highways called it warm, earthy and welcoming. He came to the farm in 2024. His first live album, Alive, came out July 25, 2025 on Fluff and Gravy.",
-  "p2": "It was recorded at The Showdown in Portland. In 2026 he made his first Australian tour, including Port Fairy Folk Festival and Blue Mountains Music Festival.",
-  "p3": "",
+  "closed": "Jeffrey Martin grew up in Eugene, going along as a boy while his father, a pastor, handed out food and clothes on the street, and he says it taught him to listen to hard-luck stories.",
+  "p2": "He taught high school English for about five years and quit in 2016 to write songs full time. Thank God We Left the Garden began as demos he recorded alone, late at night, in a shack on his Southeast Portland lot, and he kept them as the record. Uncut called it a masterpiece.",
+  "p3": "He played the farm in 2024. His live album Alive, one unedited night at The Showdown in Portland, came out February 20, 2026 on Fluff and Gravy, and a month later he made his first Australian tour. On the road he trades letters with friends to stay grounded, and he says Raymond Carver taught him to say more with fewer words.",
   "caption_2026": "Jeffrey Martin, 2024",
   "subject": "Jeffrey Martin",
   "title": "A Portland shack record, then Australia",
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017-10",
@@ -58,7 +60,11 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "One Go Around comes out"
+   ]
   },
   {
    "date": "2023-11",
@@ -74,7 +80,11 @@
    "dup_of": "",
    "copy_date": "Nov 2023",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Thank God We Left the Garden"
+   ]
   },
   {
    "date": "2024",
@@ -117,7 +127,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2024-08",
@@ -133,7 +145,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026-03",
@@ -149,7 +163,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -157,54 +173,30 @@
    "date": "2017-03-19",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Sam Bond's Garage",
+   "label": "Now playing clubs",
+   "evidence_venue": "Sam Bond's Garage",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000584"
-  },
-  {
-   "date": "2017-10-27",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Alberta Street Pub",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000584"
   },
   {
    "date": "2021-07-15",
    "tier": 1,
    "word": "Halls",
-   "venue": "Stage 722",
+   "label": "Now playing halls",
+   "evidence_venue": "Stage 722",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000584"
-  },
-  {
-   "date": "2021-07-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Stage 722",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000584"
   },
   {
    "date": "2024-08-30",
    "tier": 4,
    "word": "Arenas",
-   "venue": "London Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "London Arena",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000584"
-  },
-  {
-   "date": "2025-05-06",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Whelans Dublin",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000584"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000549",
  "name": "Imarhan",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2023
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 11,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -43,7 +43,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2016",
@@ -58,7 +60,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018",
@@ -73,7 +77,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2022",
@@ -89,7 +95,9 @@
    "dup_of": "",
    "copy_date": "2022",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023",
@@ -126,7 +134,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2026-01",
@@ -142,7 +152,11 @@
    "dup_of": "",
    "copy_date": "Jan 2026",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Essam"
+   ]
   },
   {
    "date": "2026-03",
@@ -157,7 +171,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -165,99 +181,30 @@
    "date": "2015-11-20",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Théâtre des Bouffes du Nord",
+   "label": "Now playing clubs",
+   "evidence_venue": "Théâtre des Bouffes du Nord",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000549"
-  },
-  {
-   "date": "2015-11-20",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Théâtre des Bouffes du Nord",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000549"
   },
   {
    "date": "2016-04-21",
    "tier": 1,
    "word": "Halls",
-   "venue": "Great American Music Hall",
+   "label": "Now playing halls",
+   "evidence_venue": "Great American Music Hall",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000549"
   },
   {
    "date": "2016-05-13",
    "tier": 2,
    "word": "Theaters",
-   "venue": "La Coopérative de Mai",
+   "label": "Now playing theaters",
+   "evidence_venue": "La Coopérative de Mai",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000549"
-  },
-  {
-   "date": "2016-07-31",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Liverpool Philharmonic Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000549"
-  },
-  {
-   "date": "2017-05-28",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Volksbühne",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000549"
-  },
-  {
-   "date": "2018-08-21",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Grote Zaal, Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000549"
-  },
-  {
-   "date": "2019-07-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Urban Spree",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000549"
-  },
-  {
-   "date": "2022-03-31",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Le 106",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000549"
-  },
-  {
-   "date": "2024-07-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "EKKO",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000549"
-  },
-  {
-   "date": "2026-10-09",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Trix",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000549"
   }
  ]

@@ -2,7 +2,7 @@
  "art_id": "ART-000909",
  "name": "Orkesta Mendoza",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 7,
   "repeats": 0,
-  "rooms": 9,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Tucson band founded in 2009 by Sergio Mendoza"
+   ]
   },
   {
    "date": "2012",
@@ -49,7 +53,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Albums: Mambo Mexicano"
+   ]
   },
   {
    "date": "2016-10",
@@ -65,7 +73,9 @@
    "dup_of": "",
    "copy_date": "2016",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2018",
@@ -102,7 +112,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018",
@@ -117,7 +129,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -133,7 +147,9 @@
    "from": "copy_after",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2021",
@@ -149,7 +165,9 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   }
  ],
  "rooms": [
@@ -157,81 +175,30 @@
    "date": "2012-04-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Alte Feuerwache",
+   "label": "Now playing halls",
+   "evidence_venue": "Alte Feuerwache",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000909"
-  },
-  {
-   "date": "2012-04-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Alte Feuerwache",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000909"
   },
   {
    "date": "2015-11-30",
    "tier": 0,
    "word": "Clubs",
-   "venue": "ABClub, Ancienne Belgique",
+   "label": "Now playing clubs",
+   "evidence_venue": "ABClub, Ancienne Belgique",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000909"
-  },
-  {
-   "date": "2015-12-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Crescent Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000909"
-  },
-  {
-   "date": "2016-05-10",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Ampere / Muffatwerk",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000909"
   },
   {
    "date": "2016-10-30",
    "tier": 2,
    "word": "Theaters",
-   "venue": "TivoliVredenburg",
+   "label": "Now playing theaters",
+   "evidence_venue": "TivoliVredenburg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000909"
-  },
-  {
-   "date": "2019-12-31",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Valley Bar",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000909"
-  },
-  {
-   "date": "2020-05-22",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Korjaamo Culture Factory / Kulttuuritehdas Korjaamo",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000909"
-  },
-  {
-   "date": "2024-12-28",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Crescent Ballroom",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000909"
   }
  ]

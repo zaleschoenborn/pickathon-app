@@ -2,7 +2,7 @@
  "art_id": "ART-000514",
  "name": "Heartless Bastards",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2010,
   2012,
@@ -17,7 +17,7 @@
  "counts": {
   "beats": 16,
   "repeats": 1,
-  "rooms": 17,
+  "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 7
  },
@@ -44,7 +44,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2005-02",
@@ -59,7 +61,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2006-08",
@@ -74,7 +78,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2007",
@@ -90,7 +96,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2007",
@@ -105,7 +113,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2009",
@@ -120,7 +130,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2009",
@@ -135,7 +147,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2010",
@@ -166,7 +180,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2012",
@@ -203,7 +219,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2012",
@@ -219,7 +237,11 @@
    "dup_of": "",
    "copy_date": "Feb 2012",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Arrow"
+   ]
   },
   {
    "date": "2012-02",
@@ -234,7 +256,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Arrow"
+   ]
   },
   {
    "date": "2012-04",
@@ -249,7 +275,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015",
@@ -292,7 +320,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2015-06",
@@ -308,7 +338,11 @@
    "dup_of": "",
    "copy_date": "Jun 2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Restless Ones comes"
+   ]
   },
   {
    "date": "2021",
@@ -324,7 +358,9 @@
    "dup_of": "",
    "copy_date": "2021",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021",
@@ -339,7 +375,9 @@
    "from": "career_points",
    "dup_of": "RET:01080",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -347,153 +385,40 @@
    "date": "2003-08-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "The Comet",
+   "label": "Now playing clubs",
+   "evidence_venue": "The Comet",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2003-10-10",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Southgate House Revival",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000514"
   },
   {
    "date": "2005-06-16",
    "tier": 1,
    "word": "Halls",
-   "venue": "Aggie Theatre",
+   "label": "Now playing halls",
+   "evidence_venue": "Aggie Theatre",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000514"
   },
   {
    "date": "2005-06-28",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
+   "label": "Now playing theaters",
+   "evidence_venue": "Stubb's Bar-B-Q",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2005-06-28",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Stubb's Bar-B-Q",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2006-11-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "World Cafe Live",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2007-06-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Music Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2009-08-25",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Red Butte Garden",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2011-07-19",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Juanita's Cantina Ballroom",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2013-09-08",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2014-07-15",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Shitty Barn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2015-12-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Paradiso",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2021-11-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Wilma",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000514"
   },
   {
    "date": "2023-08-04",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2024-06-16",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "The Acorn",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2025-05-18",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Empire Control Room & Garage",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000514"
-  },
-  {
-   "date": "2026-12-04",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000514"
   }
  ]

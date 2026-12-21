@@ -2,7 +2,7 @@
  "art_id": "ART-000968",
  "name": "Protomartyr",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2016
  ],
@@ -15,7 +15,7 @@
  "counts": {
   "beats": 14,
   "repeats": 2,
-  "rooms": 10,
+  "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
  },
@@ -34,7 +34,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2014",
@@ -49,7 +51,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2015",
@@ -64,7 +68,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2015",
@@ -80,7 +86,11 @@
    "dup_of": "",
    "copy_date": "2015",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "The Agent Intellect"
+   ]
   },
   {
    "date": "2015",
@@ -95,7 +105,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2016",
@@ -126,7 +138,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2017",
@@ -141,7 +155,9 @@
    "from": "career_points",
    "dup_of": "RET:01880",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2017-09",
@@ -157,7 +173,9 @@
    "dup_of": "",
    "copy_date": "2017",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018",
@@ -172,7 +190,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2020",
@@ -187,7 +207,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023",
@@ -202,7 +224,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023-04",
@@ -217,7 +241,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -233,7 +259,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2026",
@@ -248,7 +276,9 @@
    "from": "career_points",
    "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   }
  ],
  "rooms": [
@@ -256,90 +286,30 @@
    "date": "2013-08-22",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
+   "label": "Now playing clubs",
+   "evidence_venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000968"
-  },
-  {
-   "date": "2013-08-22",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000968"
   },
   {
    "date": "2014-08-18",
    "tier": 1,
    "word": "Halls",
-   "venue": "Ruby Lounge",
+   "label": "Now playing halls",
+   "evidence_venue": "Ruby Lounge",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000968"
-  },
-  {
-   "date": "2016-04-11",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "zakk - Zentrum für Aktion, Kultur und Kommunikation",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000968"
   },
   {
    "date": "2018-04-23",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Melkweg",
+   "label": "Now playing theaters",
+   "evidence_venue": "Melkweg",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000968"
-  },
-  {
-   "date": "2019-05-17",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Museum of Contemporary Art Detroit - MOCAD",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000968"
-  },
-  {
-   "date": "2021-11-17",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Underground Arts",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000968"
-  },
-  {
-   "date": "2022-09-18",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "La Coopérative de Mai",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000968"
-  },
-  {
-   "date": "2026-11-12",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Webster Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000968"
-  },
-  {
-   "date": "2027-02-16",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Electric Brixton",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000968"
   }
  ]

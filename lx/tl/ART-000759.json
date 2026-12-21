@@ -2,7 +2,7 @@
  "art_id": "ART-000759",
  "name": "Low Cut Connie",
  "built": "2026-12-20",
- "rules": "tl_feed v1",
+ "rules": "tl_feed v2 (room steps first reach only, glyph + bold per beat)",
  "pickathon": [
   2018
  ],
@@ -15,12 +15,12 @@
  "counts": {
   "beats": 16,
   "repeats": 1,
-  "rooms": 13,
+  "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
  },
  "story": {
-  "closed": "In 2015 Barack Obama put Low Cut Connie's Boozophilia on his summer Spotify playlist, and in 2016 he met with Weiner at the White House. Elton John had Weiner on his radio show in 2017.",
+  "closed": "In 2015 Barack Obama put Low Cut Connie's Boozophilia on his summer Spotify playlist, and in 2016 he met with Adam Weiner at the White House. Elton John had Weiner on his radio show in 2017.",
   "p2": "Dirty Pictures (Part 1) came out in May 2017 and made best of 2017 lists at Rolling Stone and Classic Rock. Part 2 followed on May 18, 2018, on Contender Records, and that August they came to the farm, the Galaxy Barn on Friday and the Mt Hood Stage on Saturday.",
   "p3": "In 2020 they made Private Lives, a double album heard as a new ambition, and it made best of the year at Rolling Stone and Fresh Air. In 2021 Tough Cookies collected the best of their quarantine broadcasts, and in 2023 Art Dealers put them on year-end lists at Rolling Stone, WXPN and Sound Opinions.",
   "caption_2026": "Obama's playlist",
@@ -42,7 +42,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2012-09",
@@ -57,7 +59,11 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released Call Me Sylvia on Contender"
+   ]
   },
   {
    "date": "2015",
@@ -73,7 +79,9 @@
    "from": "copy_before",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2015-04",
@@ -88,7 +96,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -104,7 +114,9 @@
    "from": "copy_beats",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "radio",
+   "bold": []
   },
   {
    "date": "2017",
@@ -119,7 +131,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2017",
@@ -134,7 +148,9 @@
    "from": "career_points",
    "dup_of": "RET:01109",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018",
@@ -165,7 +181,9 @@
     }
    ],
    "when": "pickathon",
-   "future": false
+   "future": false,
+   "glyph": "pickathon",
+   "bold": []
   },
   {
    "date": "2018",
@@ -180,7 +198,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2018",
@@ -195,7 +215,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "flag",
+   "bold": []
   },
   {
    "date": "2018-08",
@@ -210,7 +232,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "tv",
+   "bold": []
   },
   {
    "date": "2020",
@@ -226,7 +250,9 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2020",
@@ -242,7 +268,9 @@
    "dup_of": "",
    "copy_date": "2020",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   },
   {
    "date": "2021",
@@ -257,7 +285,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2023",
@@ -272,7 +302,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "chart",
+   "bold": []
   },
   {
    "date": "2026-07",
@@ -287,7 +319,9 @@
    "from": "career_points",
    "dup_of": "",
    "when": "past",
-   "future": false
+   "future": false,
+   "glyph": "record",
+   "bold": []
   }
  ],
  "rooms": [
@@ -295,117 +329,50 @@
    "date": "2011-10-29",
    "tier": 0,
    "word": "Clubs",
-   "venue": "Living Room",
+   "label": "Now playing clubs",
+   "evidence_venue": "Living Room",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2011-10-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Living Room",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000759"
   },
   {
    "date": "2013-06-05",
    "tier": 1,
    "word": "Halls",
-   "venue": "The Depot",
+   "label": "Now playing halls",
+   "evidence_venue": "The Depot",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2013-06-14",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Howlin' Wolf",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000759"
   },
   {
    "date": "2013-09-21",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Knitting Factory",
+   "label": "Now playing theaters",
+   "evidence_venue": "Knitting Factory",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2017-06-30",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Levitt Pavilion SteelStacks",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000759"
   },
   {
    "date": "2019-03-30",
    "tier": 4,
    "word": "Arenas",
-   "venue": "Lakefront Arena",
+   "label": "Now playing arenas",
+   "evidence_venue": "Lakefront Arena",
    "first": true,
-   "kind": "first_reach",
+   "kind": "room_step",
    "art_id": "ART-000759"
   },
   {
    "date": "2019-09-14",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
+   "label": "Now playing amphitheaters",
+   "evidence_venue": "Levitt Pavilion Denver",
    "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2019-09-14",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "venue": "Levitt Pavilion Denver",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2020-11-29",
-   "tier": 0,
-   "word": "Clubs",
-   "venue": "Thalia Hall",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2021-10-13",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "9:30 Club",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2025-10-02",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "First Avenue",
-   "first": false,
-   "kind": "year_tier",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2026-07-15",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "The Fillmore",
-   "first": false,
-   "kind": "year_tier",
+   "kind": "room_step",
    "art_id": "ART-000759"
   }
  ]
