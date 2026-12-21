@@ -5827,6 +5827,10 @@
       P + ' .pk-dcsm .it.on b{color:#F2CF62}',
       '.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-nxe{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-cast[hidden]{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-x:not(.pk-dc-bk){display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-bk{display:grid!important;left:16px!important;right:auto!important}',   /* Zale Dec 21 01:45: a Back arrow on every pop-up instead of an X: it steps back one card, and from the first card back to the page */
       '.pk-vo.pk-vo-cue:not(#pkz#pkz) .pk-vo-spn{display:none!important}',
+      /* review A11/A12 (one tile per card): Keep exploring tiles carry their words on the photo, like the episodes */
+      P + ' .pk-dc-ke .kt{position:relative!important}', P + ' .pk-dc-ke .kt .ph{position:relative!important;display:block!important;overflow:hidden}',
+      P + ' .pk-dc-ke .kt .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 34%,rgba(12,10,11,.55) 58%,rgba(12,10,11,.95));pointer-events:none}',
+      P + ' .pk-dc-ke .kt .ut{position:absolute!important;left:12px;right:12px;bottom:12px;z-index:2;margin:0!important}',
       '.pk-vo.pk-vo-dc:not(#pkz#pkz) .pk-vo-cv{cursor:pointer}',
       '.pk-vo:not(#pkz#pkz) .k.pk-lk{display:flex!important;align-items:center;gap:10px;text-transform:none!important;letter-spacing:0!important;margin-bottom:8px}',
       '.pk-vo:not(#pkz#pkz) .k.pk-lk .si{width:26px;height:26px;object-fit:contain;background:#15110F;border-radius:7px;padding:4px;box-sizing:content-box}',
