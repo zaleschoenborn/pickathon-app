@@ -2018,3 +2018,28 @@ html body .t8-hm .t8-strip .t8-where:not(#pkz#pkz) { position: absolute !importa
 /* review: Home's frame controls (step name, X Leave) show only while the frame holds the screen */
 html:not(.pk-tkframe) body .t8-hm .t8-strip:not(#pkz#pkz) { opacity: 0 !important; pointer-events: none !important; }
 html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
+
+/* Dec 21 (Zale "finish it up"): on a laptop Review fits one screen. The four choices sit in one row across the pane, so
+   Continue to payment shows without scrolling on a 900px window */
+@media (min-width: 1024px) {
+  #tk7 .t8-2p.t8-p-plan .t8-grid > .t8-main {
+    align-self: stretch;
+    padding-bottom: 16px;
+  }
+  #tk7 .t8-2p.t8-p-plan .t8-sum {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #tk7 .t8-2p.t8-p-plan .t8-box {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px 14px;
+  }
+  #tk7 .t8-2p.t8-p-plan .t8-box .t8-link {
+    position: static;
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+}

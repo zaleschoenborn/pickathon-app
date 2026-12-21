@@ -1950,8 +1950,11 @@
     );
   }
   /* packing: its own page (Zale, Nov 13) */
-  function packHTML() {
-    var e = effective();
+  /* Dec 21 (design_home, Zale "use what Info has"): the packing lists live here once; the ticket path's Your weekend reads them
+     through window.__pkInfoPack({ camp, veh, go }). Same words as this page; Plan owns them */
+  function packData(campOn, vehOn, ac) {
+    var veh = !!vehOn;
+    var e = { camp: !!campOn, veh: veh };
     var every = [
       'Walking shoes: the farm is dusty and hilly',
       'Layers for hot days and cool nights',
@@ -1962,9 +1965,6 @@
       'A battery pack: service is fine, but there are no public phones',
       'A low chair or a blanket',
     ];
-    var ac = answeredCase('arrive'),
-      sc = answeredCase('sleep'),
-      veh = e.camp && e.veh && sc === 'vehicle';
     var vehL = [
       'No generators',
       'Power is an add-on for vans and RVs: add it with your spot',
@@ -1986,6 +1986,26 @@
       'Pack in containers you can carry from the Gear Drop to your site, anywhere from 10 yards to a third of a mile',
       'A yoga mat for the morning classes',
     ];
+    return { every: every, camp: camp, vehL: vehL, goL: goL };
+  }
+  window.__pkInfoPack = function (o) {
+    o = o || {};
+    try {
+      return packData(o.camp, o.veh, o.go || '');
+    } catch (err) {
+      return null;
+    }
+  };
+  function packHTML() {
+    var e = effective();
+    var ac = answeredCase('arrive'),
+      sc = answeredCase('sleep'),
+      veh = e.camp && e.veh && sc === 'vehicle';
+    var P = packData(e.camp, e.veh, ac),
+      every = P.every,
+      vehL = P.vehL,
+      goL = P.goL,
+      camp = P.camp;
     return (
       '<div class="pl-in pl-page">' +
       backChip('What to pack') +

@@ -156,17 +156,37 @@
   }
   /* Dec 5 (Zale): "someone's coming on different days" is a switch on Who, not a jump back. Each extra group has its own days and counts,
      priced by the same engine, and is written after the main group's own passes in S.more. */
+  /* Dec 21 (Zale, picker: "Switch teens automatically"): when a teen's day tickets cost more than the Teen 4-Day, adults keep their
+     day tickets and the teens get the Teen 4-Day (all four days, half price). The teens ride as their own group, { pass: 'p4',
+     adult: 0, teen: n }, next to the adults' day tickets. Zale 12:25: teens on the Teen 4-Day can camp even when their adults hold day tickets; parking still follows the adults' tickets (1070 pbase) */
+  function isTG(g) {
+    return !!g && !g.adult && (g.teen || 0) > 0 && /^(p3|p4)$/.test(g.pass);
+  }
+  function tGroupN(r) {
+    return (r.more || []).reduce(function (a, g) {
+      return a + (isTG(g) ? g.teen : 0);
+    }, 0);
+  }
+  function teenWin(each) {
+    var t = unit('teen');
+    return !!t && each > t + 0.004 && !sold('teen') && !sold('p4');
+  }
   function gPasses(g) {
     var p = K().guidePlan(g.on || {}, false);
     if (!p || !p.k) return [];
     var a = Math.max(1, g.adult || 1),
       t = g.teen || 0,
       k = g.kid || 0;
+    var tw = t && (p.k === 'days' || p.k === 'd2') && teenWin(p.each),
+      tg = tw ? [{ pass: 'p4', adult: 0, teen: t, kid: 0 }] : [];
+    if (tw) t = 0;
     if (p.k === 'days')
-      return p.days.map(function (d) {
-        return { pass: 'd1', day: d, adult: a + t, teen: 0, kid: k };
-      });
-    if (p.k === 'd2') return [{ pass: 'd2', adult: a + t, teen: 0, kid: k }];
+      return p.days
+        .map(function (d) {
+          return { pass: 'd1', day: d, adult: a + t, teen: 0, kid: k };
+        })
+        .concat(tg);
+    if (p.k === 'd2') return [{ pass: 'd2', adult: a + t, teen: 0, kid: k }].concat(tg);
     return [{ pass: p.k, adult: a, teen: t, kid: k, wed: p.k === 'p4' && !!(g.on || {}).w }];
   }
   function groupPasses() {
@@ -288,6 +308,10 @@
       r = rec();
     if (!p || !p.k) return false;
     var o = { adult: Math.max(1, r.adult || 1), teen: r.teen || 0, kid: r.kid || 0, more: [] };
+    var tn = (r.teen || 0) + tGroupN(r),
+      tw = tn > 0 && (p.k === 'days' || p.k === 'd2') && teenWin(p.each),
+      tg = tw ? [{ pass: 'p4', adult: 0, teen: tn, kid: 0 }] : [];
+    o.teen = tw ? 0 : tn;
     if (p.k === 'days') {
       var ds = p.days.slice(),
         last = ds.pop();
@@ -298,6 +322,7 @@
         .map(function (d) {
           return { pass: 'd1', day: d, adult: o.adult, teen: 0, kid: 0 };
         })
+        .concat(tg)
         .concat(gp0);
       o.pass = 'd1';
       o.day = last;
@@ -309,7 +334,7 @@
       var gp1 = groupPasses();
       U.gn = gp1.length;
       keep();
-      o.more = gp1;
+      o.more = tg.concat(gp1);
     }
     if (!(o.pass === 'p4' || o.pass === 'p3' || o.pass === 'pat') && /^(wcar|scar|wvan|svan|wrv|srv)$/.test(r.sleep))
       o.sleep = 'tent';
@@ -444,7 +469,8 @@
   var STORY = {
     adult: 'Four days of music, woods and long summer nights.',
     teen: 'Room to roam, new bands to find, and friends to find them with.',
-    kid: 'The Coyote is theirs: kids camp, games and their own stage.',
+    dteen: 'All four days for teens, at half the 4-Day: less than their day tickets.',
+    kid: 'Coyote is the family home base, with kids camp, games and a stage of their own.',
     tent: 'Pitch your tent on the farm and wake up near the music.',
     veh: 'Your van is your camp; the music is a short walk away.',
     none: 'A real bed at night, back on the farm by the first set.',
@@ -1223,7 +1249,7 @@
       '</div><div class="t7-hint' +
       (p && p.k ? ' has' : '') +
       '">' +
-      '<p class="t7-pl">Most acts play more than once, often on different stages. Tap your days and we’ll find the ticket.<b>' +
+      '<p class="t7-pl">Almost every act plays two sets on two stages. Tap your days and we’ll find the ticket.<b>' +
       (o.roundName ? esc(o.roundName) + ' · ' : '') +
       (sold('p3') ? '<s>3-Day</s> sold out' : '3-Day ' + money(unit('p3'))) +
       ' · ' +
@@ -1577,8 +1603,16 @@
           : unit(r.pass);
     /* Zale Dec 7: the same-days switch is useful but was loud at the bottom; it now sits under the adults it is about, quiet, and names the days */
     var SPL = pat || (r.adult < 2 && !(U.g || []).length) ? '' : splitUI(dl);
+    /* the whole cost of one person's day tickets for these days (Who's own each is one day's line) */
+    var dEach = day ? (plan() || {}).each || each : each,
+      TW = day && teenWin(dEach);
     var rows = pat
       ? row(IMG.who, 'People', 'Any age · <em>' + money(each) + '</em> each', 'adult', r.adult, 1)
+      : day && TW
+        ? row(IMG.who, 'Adults', '18 and up · day tickets · <em>' + money(dEach) + '</em> each', 'adult', r.adult, 1) +
+          SPL +
+          row(IMG.teen, 'Teens', '13 to 17 · Teen 4-Day <em>' + money(unit('teen')) + '</em>, less than day tickets', 'dteen', tGroupN(r), 0) +
+          row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0)
       : day
         ? row(IMG.who, 'Adults and teens', '13 and up · day tickets · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) +
           SPL +
@@ -1798,7 +1832,7 @@
   }
   var SLINE = '';
   function partyN(r) {
-    return Math.max(1, (r.adult || 0) + (r.teen || 0) + (r.kid || 0));
+    return Math.max(1, (r.adult || 0) + (r.teen || 0) + tGroupN(r) + (r.kid || 0));
   }
   function stay() {
     var r = rec(),
@@ -2042,7 +2076,7 @@
       }).join('') +
       '</div>' +
       campRow('south', 'South Camp', 'By the main gate') +
-      campRow('willow', 'Willow Camp', 'Quieter, half a mile out') +
+      campRow('willow', 'Willow Camp', 'Half a mile out') +
       (isV ? tentRow('Also in tents') : '') +
       '<p class="t8-note">Camping is first come, first served. Your spot is held when you check out.</p>';
     NEST.tent = tentRow('People in tents');
@@ -2062,7 +2096,7 @@
         isV,
         'Vehicle camping',
         soldAll ? 'Sold out. Tent camping is still included.' : t8on() ? 'Car, van or RV' : 'Car, van or RV · Willow or South Camp',
-        (t8on() ? 'From ' : 'from ') +
+        soldAll ? '' : (t8on() ? 'From ' : 'from ') +
           money(
             Math.min.apply(
               null,
@@ -2099,7 +2133,7 @@
     var r = rec(),
       veh = VEHID.test(r.sleep),
       day = kindOf(r) === 'day',
-      riders = r.adult + (kindOf(r) === 'wk' ? r.teen : 0);
+      riders = r.adult + (kindOf(r) === 'wk' ? r.teen : 0) + tGroupN(r);
     var parks = K().parkIds ? K().parkIds() : ['wpark'],
       pPrice = parks.reduce(function (a, id) {
         return a + unit(id);
@@ -2134,7 +2168,7 @@
     var shBody =
       '<p class="t7-why">Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse entrance. Round trip, unlimited rides.</p>' +
       facts([
-        'One pass per rider over 12',
+        'One pass per rider 13 and up',
         'Your camp gear rides on the bus with you',
         'Driving too? Some of you can drive and some can ride',
       ]);
@@ -2419,8 +2453,24 @@
       x = r.x || {},
       out = [];
     var pack = [WK.pack[sl]];
-    if (r.kid) pack.push(WK.pack.kids);
-    if (!veh && (modes.indexOf('bike') > -1 || modes.indexOf('shuttle') > -1)) pack.push(WK.pack.light);
+    /* Dec 21 (Zale: "we should be using what they have"): the packing list is Plan's own (1510 What to pack, read through
+       window.__pkInfoPack), so the ticket path and the Plan page say the same thing. Our short lines stay only as the fallback */
+    var IP = typeof window.__pkInfoPack === 'function' ? window.__pkInfoPack({ camp: camp, veh: veh, go: '' }) : null;
+    if (IP && IP.every) {
+      pack = IP.every.slice();
+      if (camp && !veh) pack = pack.concat(IP.camp || []);
+      if (veh) pack = pack.concat(IP.vehL || []);
+      modes.forEach(function (m) {
+        var g = window.__pkInfoPack({ camp: camp, veh: veh, go: m });
+        ((g && g.goL) || []).forEach(function (l) {
+          if (pack.indexOf(l) < 0) pack.push(l);
+        });
+      });
+      if (r.kid) pack.push(WK.pack.kids);
+    } else {
+      if (r.kid) pack.push(WK.pack.kids);
+      if (!veh && (modes.indexOf('bike') > -1 || modes.indexOf('shuttle') > -1)) pack.push(WK.pack.light);
+    }
     var there = veh ? [WK.there.veh, WK.there.veh2] : modes.map(function (m) {
       return WK.there[m];
     }).filter(Boolean);
@@ -2676,7 +2726,7 @@
     if (s === 'who')
       return [
         r.adult + (r.adult === 1 ? ' adult' : ' adults'),
-        r.teen ? r.teen + ' teen' + (r.teen > 1 ? 's' : '') : '',
+        r.teen + tGroupN(r) ? r.teen + tGroupN(r) + ' teen' + (r.teen + tGroupN(r) > 1 ? 's' : '') : '',
         r.kid ? r.kid + ' kid' + (r.kid > 1 ? 's' : '') : '',
       ]
         .filter(Boolean)
@@ -2872,7 +2922,7 @@
           'Two camps in the woods',
           [
             '<b>Lush Camp</b>, east of the logging road: shaded and full of ferns.',
-            '<b>Wild Camp</b>, west of it: towering Douglas firs up on the ridge, more secluded.',
+            '<b>Wild Camp</b>, west of it: big trees up the hillside, the most remote and scenic.',
             'Come early for the best sites: arrive Thursday, or add Wednesday early arrival to a 4-Day.',
           ],
         ],
@@ -2881,7 +2931,7 @@
           'Around camp',
           'When you wake up',
           [
-            '<b>Water</b> is free at filtered stations through the camps.',
+            '<b>Water</b> is free at the camps.',
             '<b>Food and drink</b> are on the farm all weekend. Skip the cooler.',
             '<b>Hot showers</b> are a paid service at the Refuge.',
           ],
@@ -3006,7 +3056,7 @@
           'Where',
           'The Welcome Lot',
           [
-            '19208 SE Foster Rd. Don’t type “Pickathon” into your GPS.',
+            'We’ll post the exact address and directions before you come.',
             'One pass per car. Vehicle campers park at their camp instead.',
             'Parking only: no sleeping in the lot.',
           ],
@@ -3036,7 +3086,7 @@
           'How it works',
           'How it works',
           [
-            'One pass per rider over 12.',
+            'One pass per rider 13 and up.',
             'There is no parking at the stop.',
             'Camping? Your gear rides on the bus with you.',
           ],
@@ -3145,7 +3195,7 @@
           'Coming and going',
           'Coming in each day',
           [
-            'Drive: park at the Welcome Lot, 19208 SE Foster Rd, Damascus, and ride the free shuttle in. The shuttle runs until 2 am, so you can stay for the late sets.',
+            'Drive: park at the Welcome Lot and ride the free shuttle in. The shuttle runs until 2 am, so you can stay for the late sets.',
             'No car needed: stay near a MAX stop, ride to Lents Town Center and take the Pickathon Shuttle in. Or rideshare to the Farmhouse.',
             '<a href="#/plan/sleep/hotel" data-a="trip">Where to stay, in Plan your trip →</a>',
           ],
@@ -3223,7 +3273,7 @@
           'A city that’s only here one weekend',
           [
             'Neighborhoods built new every year, each with its own stage, bar or hideout',
-            'Most acts play more than once, on different stages, so you can catch who you missed',
+            'Almost every act plays two sets on two stages, so you can catch who you missed',
             'Wander: art, readings, dance parties and food from the region’s best kitchens',
           ],
         ],
@@ -3387,7 +3437,7 @@
         south: [['Where', 'Across from the gate'], [VN[vt] + ' site', money(unit(VEH.south[vt]))], ['Power', vt ? 'Included' : 'Vans and RVs']],
         willow: [['Where', 'Half a mile out'], [VN[vt] + ' site', money(unit(VEH.willow[vt]))], ['Power', vt ? 'Add-on' : 'Vans and RVs, add-on']],
         none: [['Where', 'Hotels nearby'], ['Parking', 'Welcome Lot'], ['Shuttle', 'Until about 2 am']],
-        park: [['Where', '19208 SE Foster Rd'], ['Weekend', money(unit('wpark')) + ' a car'], ['Shuttle', 'Free, until 2 am']],
+        park: [['Where', 'The Welcome Lot'], ['Weekend', money(unit('wpark')) + ' a car'], ['Shuttle', 'Free, until 2 am']],
         shuttle: [['From', 'Lents Town Center'], ['Pass', money(unit('shuttle')) + ' a rider'], ['Rides', 'Unlimited']],
         bike: [['Route', 'Springwater Corridor'], ['Pass', 'Free'], ['Bikes', 'A corral at the gate']],
         drop: [['Where', 'The Farmhouse'], ['Price', 'Free'], ['Waiting', 'No waiting on site']],
@@ -3547,45 +3597,47 @@
         })(),
         SQ = {
           days: [
-            ['Which days should I pick?', ['Tap the days you want to be there. If those days cost more than a pass, you get the pass instead, and we show you why with the numbers.', 'Most acts play more than once, on different stages, so even one day is a lot of music.']],
+            ['Which days should I pick?', ['Tap the days you want to be there. If those days cost more than a pass, you get the pass instead, and we show you why with the numbers.', 'Almost every act plays two sets on two stages, so even one day is a lot of music.']],
             ['3-Day or 4-Day?', ['The 3-Day is Friday to Sunday (' + M('p3') + '). The 4-Day adds Thursday (' + M('p4') + ').', 'Only the 4-Day can add Wednesday early arrival on Aug 4 (+' + M('early') + ' a person).']],
             ['What does a pass cover?', ['Every stage and every set on your days.', 'The 3-Day and 4-Day include tent camping in the forest. Kids 12 and under come free with you.', 'The 5% fee is already in every price.']],
-            ['What is the Patron Pass?', ['Backstage all weekend, any age, one per person (' + M('patron') + '). Wednesday early arrival is included.']],
+            ['What is the Patron Pass?', ['Backstage all weekend, for any age. Every person on the order needs their own Patron Pass (' + M('patron') + '), kids included. Wednesday early arrival is included.', 'Patrons camp like everyone else: nothing is reserved, and car, van and RV camping is not included.']],
             ['Already have a pass?', ['Add camping, parking or meals from the link under the days, or any time from My Pickathon.']],
           ],
           who: [
             ['Who needs a pass?', ['Everyone 13 and up. Kids 12 and under come free with you.', 'Every order needs at least one adult.']],
-            ['What do teens get?', ['Teens 13 to 17 get the same weekend at the teen price, ' + M('teen') + '.']],
-            ['Is it good for kids?', ['Yes. The Coyote is theirs: kids camp, games and their own stage.']],
-            ['Can I send a pass to someone?', ['Yes. Send a pass to a friend any time from My Pickathon. All sales are final.']],
+            ['What do teens get?', ['Teens 13 to 17 get the weekend at the teen price, ' + M('teen') + ', half the 4-Day. There is no teen price on day or 2-Day tickets.']],
+            ['Is it good for kids?', ['Kids are welcome, and 12 and under come free. Coyote is the family home base, with kids camp, games and a stage of their own.']],
+            ['Can I send a pass to someone?', ['Yes, any time from My Pickathon. The pass moves once your friend accepts it by email, and until then you can take it back. All sales are final.']],
           ],
           stay: [
             ['Do I have to camp?', ['No. Pick Stay nearby, sleep in a bed and come in each day.']],
-            ['Where do tents go?', ['Lush Camp, east of the logging road: shaded and full of ferns. Wild Camp, west of it: Douglas firs up on the ridge, more secluded.', 'Come early for the best sites: arrive Thursday, or add Wednesday early arrival to a 4-Day.']],
-            ['How does my gear get in?', ['Park at the Welcome Lot and drop your gear at the Camphost Station, Wednesday to Saturday. The trucks carry it into the woods to the nearest of four Gear Drops.', 'Camp hosts help you pick a site. Pack in containers you can carry from the Gear Drop.']],
-            ['Can I sleep in my car, van or RV?', ['Yes. South Camp is right across from the main entrance; Willow Camp is quieter, half a mile out.', 'Pack everything before you park: once you are in, you stay until Monday. No generators.']],
-            ['What is at camp?', ['Free filtered water through the camps, food and drink on the farm all weekend (skip the cooler), and hot showers as a paid service at the Refuge.']],
+            ['Where do tents go?', ['Lush Camp, east of the logging road: shaded by leafy trees and full of ferns. Wild Camp, west of it: big trees up the hillside, the most remote and scenic.', 'Come early for the best sites: arrive Thursday, or add Wednesday early arrival to a 4-Day.']],
+            ['How does my gear get in?', ['Park at the Welcome Lot and drop your gear at the Camphost Station, Wednesday to Saturday. The trucks carry it into the woods to the nearest of four Gear Drops along the logging road.', 'Camp hosts help you pick a site. Pack in containers you can carry from the Gear Drop.']],
+            ['Can I sleep in my car, van or RV?', ['Yes. South Camp is right across from the main entrance. Willow Camp is half a mile out.', 'Pack everything before you park: your car stays in camp all weekend, with no coming and going. No generators.']],
+            ['What is at camp?', ['Free water at the camps, and food and drink on the farm all weekend, from favorite restaurants, some that only serve at Pickathon. Most people bring very little, so skip the cooler.', 'Hot showers are a paid service at the Refuge.', 'It is a festival, so expect noise. Earplugs and an eye mask help light sleepers.']],
           ],
           go: [
-            ['Where do I park?', ['At the Welcome Lot, 19208 SE Foster Rd. Don’t type “Pickathon” into your GPS.', 'One parking pass per car. Parking only: no sleeping in the lot.']],
-            ['How do I get from the lot to the gate?', ['A free shuttle runs to the gate until about 2 am, so you can stay for the late sets. Or walk the trail.']],
-            ['How do MAX and the shuttle work?', ['Ride the MAX Green Line to Lents Town Center/SE Foster. The Pickathon shuttle stops in front of The ZED / Zoiglhaus, 5716 SE 92nd Ave.', 'One shuttle pass per rider over 12. Camping? Your gear rides with you. There is no parking at the stop.']],
+            ['Where do I park?', ['At the Welcome Lot. We’ll post the exact address and directions before you come.', 'One parking pass per car. Parking only: no sleeping in the lot.']],
+            ['How do I get from the lot to the gate?', ['A free shuttle runs to the gate until about 2 am, so you can stay for the late sets. Or walk the trail, about a mile.']],
+            ['How do MAX and the shuttle work?', ['Ride the MAX Green Line to Lents Town Center/SE Foster. The Pickathon shuttle stops in front of The ZED / Zoiglhaus, 5716 SE 92nd Ave.', 'One shuttle pass per rider 13 and up. Camping? Your gear rides on the shuttle with you. There is no parking at the stop.']],
             ['Flying or coming by train?', ['Fly into PDX and you never need a car: MAX Red Line to Gateway, then the Green Line. From Amtrak at Union Station, ride MAX east to Gateway and change to the Green Line.', 'MAX routes change; check trimet.org for 2027 service.']],
-            ['Can I bike in?', ['Yes, on the Springwater Corridor. A free Bicycle Pass gets you a spot in the corral.']],
+            ['Can I bike in?', ['Yes, on the Springwater Corridor. A free Bicycle Pass gets you a spot in the corral.', 'Pickathon also runs group bike rides from a couple of spots in Portland, and hauls the riders’ gear.']],
           ],
           extras: [
-            ['What is Curation?', ['Long tables hidden on the farm: a chef’s meal, course after course, then an artist plays for the room. One ticket per seat.']],
-            ['Why a cup and plate?', ['The farm runs on reusable dishes. Pre-order yours and it’s waiting when you arrive.']],
+            ['What is Curation?', ['Long tables hidden on the farm: a chef’s meal, course after course, then an artist plays for the room. One ticket per seat.', 'Curation is an add-on for people who hold a pass, and most seatings sell out well ahead, so buy before you arrive.']],
+            ['Why a cup and plate?', ['The farm runs on reusable dishes. Bring a past Pickathon cup or dish and use it all weekend, or buy a dish token once and take the dish home. Pre-order yours and it’s waiting when you arrive.']],
             ['What does giving back do?', ['It funds the tools, and the students who help build the neighborhoods each summer.']],
             ['Can I add these later?', ['Yes, any time from My Pickathon.']],
           ],
           plan: [
             ['Are my passes held?', ['When you continue to payment, your passes are held for ' + hold + ' minutes while you pay.']],
-            ['How do I pay?', ['Card, Apple Pay or Google Pay.' + (plan8 ? ' Or pay over time: ' + plan8 + '.' : '')]],
+            ['How do I pay?', ['Card, Apple Pay or Google Pay.']],
+          ].concat(plan8 ? [['Can I pay in installments?', ['Yes, while the payment plan is offered: ' + plan8 + '.']]] : []).concat([
+
             ['Do I print anything?', ['No. Your passes are in My Pickathon. Bring ID in August.']],
             ['Can I get a refund?', ['All sales are final. If plans change, send a pass to a friend from My Pickathon.']],
             ['Is it accessible?', ['ADA campsites, ADA parking and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome. Email info@pickathon.com two weeks ahead for anything else.']],
-          ],
+          ]),
         },
         /* Zale Dec 20: answers stay in the panel; the one way out is the farm map as a layer over the tickets (design_farm's hook),
            which closes back to the same answer. The link only shows once the hook exists. */
@@ -3621,9 +3673,9 @@
         stepNm = U.step === 'plan' ? 'Review' : NAMES[U.step] || 'Days',
         NEW = [
           ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.', 'i/ppl/tk-new-farm.jpg' /* PHO-0033815, the Woods by day 2025, Zale 5 (design_studio-875) */],
-          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Most acts play more than once, so you can catch who you missed.', 'i/ppl/tk-new-hoods.jpg' /* PHO-0026905, Windmill by day 2024, Zale 5 */],
-          ['Camping is included', 'Weekend passes include a tent spot in the forest, a short walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk-new-camp.jpg' /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
-          ['Getting in', 'Drive and park at the Welcome Lot, ride MAX and the shuttle, or bike in on the Springwater Corridor.', 'i/ppl/tk-new-in.jpg' /* PHO-0032784, the Farmhouse gate 2025, Zale 5 */],
+          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, with stages, bars and hideouts spread among them. Almost every act plays two sets, on two stages, so you can catch who you missed.', 'i/ppl/tk-new-hoods.jpg' /* PHO-0026905, Windmill by day 2024, Zale 5 */],
+          ['Camping is included', 'The 3-Day and 4-Day passes include a tent spot in the forest, a walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk-new-camp.jpg' /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
+          ['Getting in', 'Park at the Welcome Lot and take the shuttle to the gate, ride MAX to the shuttle stop, or bike in on the Springwater Corridor.', 'i/ppl/tk-new-in.jpg' /* PHO-0032784, the Farmhouse gate 2025, Zale 5 */],
         ];
       head = '<div class="t8-tabs"></div>';
       body =
@@ -3992,6 +4044,7 @@
   var PIC = {
     adult: '<circle cx="20" cy="10" r="5"/><path d="M9 36v-8a11 11 0 0 1 22 0v8"/>',
     teen: '<circle cx="20" cy="13" r="4.5"/><path d="M11 36v-6a9 9 0 0 1 18 0v6"/>',
+    dteen: '<circle cx="20" cy="13" r="4.5"/><path d="M11 36v-6a9 9 0 0 1 18 0v6"/>',
     kid: '<circle cx="20" cy="17" r="4"/><path d="M13 36v-4a7 7 0 0 1 14 0v4"/>',
     tent: '<path d="M4 33 20 7l16 26z"/><path d="M20 7v26M14 33l6-10 6 10"/>',
     veh: '<path d="M4 28V14h22v14M26 19h6l4 5v4H26"/><circle cx="13" cy="29" r="3"/><circle cx="30" cy="29" r="3"/>',
@@ -4749,6 +4802,7 @@
     var TT = {
         adult: 'Adults, 18 and up',
         teen: 'Bringing teens',
+        dteen: 'Bringing teens',
         kid: 'Bringing kids',
         tent: 'Camp in the forest',
         veh: 'Camp by your car',
@@ -4841,7 +4895,7 @@
               : 'Park at the Welcome Lot; walk in or ride the free shuttle (until about 2 am). ') +
             (day ? (r.pass === 'd2' ? 'One pass per car, good Saturday and Sunday.' : 'One pass per car, per day.') : 'One pass per car, good all weekend.'),
         shuttle:
-          'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse. One pass per rider over 12' +
+          'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse. One pass per rider 13 and up' +
           (tent ? '; your camp gear rides the bus with you.' : ', unlimited rides.'),
         bike:
           'About 11 miles on the Springwater Corridor. A free Bicycle Pass holds your spot in a monitored corral at the front.' +
@@ -5752,6 +5806,21 @@
     if (m) {
       var d = +b.getAttribute('data-d'),
         o = {};
+      if (m[1] === 'n' && m[2] === 'dteen') {
+        var M0 = (r.more || []).slice(),
+          ti = -1;
+        M0.forEach(function (g, i) {
+          if (isTG(g)) ti = i;
+        });
+        var tv = Math.max(0, Math.min(12, tGroupN(r) + d));
+        if (ti >= 0) {
+          if (tv) M0[ti] = Object.assign({}, M0[ti], { teen: tv });
+          else M0.splice(ti, 1);
+        } else if (tv) M0.splice(Math.max(0, M0.length - (U.gn || 0)), 0, { pass: 'p4', adult: 0, teen: tv, kid: 0 });
+        set({ more: M0 });
+        if (U.cart) cartSheet();
+        return;
+      }
       if (m[1] === 'n') {
         var lim = { adult: [1, 12], teen: [0, 12], kid: [0, 12], sites: [1, 6], car: [1, 12] }[m[2]] || [0, 12];
         o[m[2]] = Math.max(lim[0], Math.min(lim[1], (r[m[2]] || 0) + d));
