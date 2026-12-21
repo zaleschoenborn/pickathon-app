@@ -768,6 +768,8 @@
     st.textContent = '@media (max-width:899px){' +
       /* the handle shows on every half card, playing or not: it says "pull me up" */
       /* Zale Dec 21 13:24: the band and year at the top label the photo; once the map shows (half or folded) the photo is gone, so its label and dots go too */
+      /* the photo label never runs under the top discs (Back left; share and ticket right) */
+      '#pkgl .pkgl-cap{left:64px!important;right:116px!important;width:auto!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       'html.pkgl-half #pkgl .pkgl-cap,html.pkgl-half #pkgl .pkgl-dots{opacity:0!important;visibility:hidden!important;transition:opacity .2s ease}' +
       'html.pkgl-half #pkgl .pkgl-card::after{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(242,237,227,.55);pointer-events:none}' +
       'html.ds-unit.pkgl-half #pkgl .pkgl-card{top:auto!important;bottom:8px!important;padding-bottom:98px!important}' +
@@ -779,6 +781,7 @@
       /* a smaller picture, so the list name and the band fit beside it */
       'html.ds-unit ' + D + ' .pk-vo-fr{left:12px!important;top:20px!important;width:62px!important;height:44px!important;border-radius:9px!important}' +
       'html.ds-unit ' + D + ' .pk-gbm.pk-gbm{left:84px!important;padding-left:0!important}html.ds-unit ' + D + ' .pk-gbm .pp{margin-left:4px!important}' +
+      'html.ds-unit ' + D + ' .pk-vo-cov .pk-vo-covp{display:none!important}' +
       'html.ds-unit ' + D + ' .pk-gbm .ds-gk{gap:6px}html.ds-unit ' + D + ' .pk-gbm .ds-gk svg{display:none}html.ds-unit ' + D + ' .pk-gbm .ds-gk .ds-ul{flex:0 1 auto;letter-spacing:.05em}html.ds-unit ' + D + ' .pk-gbm .ds-gk .mk:not(#pkz#pkz){flex:none;text-transform:none!important;letter-spacing:0!important;color:#C9C2B5!important;font-weight:600!important}' +
       /* the full page: the same glass, as a bar */
       'html.ds-unit:not(.pkgl-half) ' + D + '{left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;border-radius:24px!important;background:rgba(36,31,33,.55)!important;-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(242,237,227,.14)!important;overflow:hidden!important}' +
