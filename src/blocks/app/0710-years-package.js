@@ -1153,6 +1153,7 @@ class Component extends DCLogic {
           passes: 'days',
           who: 'who',
           travel: 'travel',
+          sleep: 'sleep' /* Dec 20 (design_home): the Sleep step's own address; without it an entry from another page landed on Days */,
           camping: 'travel',
           parking: 'travel',
           extras: 'extras',

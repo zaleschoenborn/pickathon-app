@@ -333,7 +333,23 @@ if (!window.pkOrders)
       h +=
         '<div class="co-sched" id="co-sched"' +
         (S.plan === '1' ? '' : ' hidden') +
-        '><b>How the plan works</b>The first payment is today, on the card you enter below. The rest come out of the same card once a month, with an email reminder before each one. You can pay off the rest early any time.</div>';
+        '><b>Your payments</b>' +
+        (function () {
+          var ps = planSched();
+          if (!ps) return '';
+          return (
+            '<div class="co-sched-t" role="table" aria-label="Your payments"><div class="co-sched-r is-now" role="row"><span role="cell">Today</span><b role="cell">' +
+            ps.first +
+            '</b></div>' +
+            ps.rows
+              .map(function (r) {
+                return '<div class="co-sched-r" role="row"><span role="cell">' + r.d + '</span><b role="cell">' + r.amt + '</b></div>';
+              })
+              .join('') +
+            '</div>'
+          );
+        })() +
+        'The first payment is today on the card below; the rest come out of the same card on the 21st of each month, with an email reminder before each. Pay off the rest early any time.</div>';
     h +=
       '<section aria-labelledby="co-h-p"' +
       (O.hasPlan ? ' style="margin-top:22px"' : '') +
@@ -440,6 +456,49 @@ if (!window.pkOrders)
       '<div class="co-done-n"><button type="button" class="tk-pill tk-pill-cream" data-a="trip">Plan your trip</button><button type="button" class="tk-pill" data-a="mine">My passes</button><button type="button" class="tk-pill" data-a="mine">Send a pass to a friend</button></div></div>';
     return h;
   }
+  /* Dec 20 (Zale): the plan pays the first part today and the rest on the 21st of each month, the last on July 21. Order before the
+     21st and that month's 21st counts as a month ahead; the last chance to split is June 21 (today + July 21). Same count as the site's
+     plan line (0130 PLN), so the dates and the line always agree. */
+  function planSched() {
+    var P = (window.PK_TICKETS || {}).plans || {},
+      lp = String(P.lastPayment || '').split('-').map(Number);
+    var td = String((window.__pkMode || {}).today || '') || new Date().toISOString().slice(0, 10),
+      a = td.slice(0, 10).split('-').map(Number);
+    if (lp.length < 3 || a.length < 3) return null;
+    var n = P.payments || Math.max(1, (lp[0] - a[0]) * 12 + (lp[1] - a[1]) - (a[2] > lp[2] ? 1 : 0) + 1),
+      ln = /then (\d+) monthly/.exec(String(O.plan || ''));
+    if (ln) n = +ln[1] + 1; /* the order's own plan line wins, so the dates match what Tickets already said */
+    if (n < 2) return null;
+    var c =
+      typeof O.totalNum === 'number' ? Math.round(O.totalNum * 100) : Math.round(parseFloat(String(O.totalS).replace(/[^0-9.]/g, '')) * 100);
+    if (!(c > 0)) return null;
+    var d0 = Math.ceil(c / (n * 100)) * 100,
+      rest = c - d0,
+      k = n - 1,
+      p1 = Math.ceil(rest / k),
+      pl = rest - p1 * (k - 1),
+      MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      rows = [],
+      y = lp[0],
+      m = lp[1];
+    for (var i = k; i >= 1; i--) {
+      rows.unshift({ d: MN[m - 1] + ' ' + lp[2], amt: i === k ? pl : p1 });
+      m--;
+      if (m < 1) {
+        m = 12;
+        y--;
+      }
+    }
+    var $f = function (x) {
+      return '$' + (x / 100).toFixed(2).replace(/\.00$/, '');
+    };
+    return {
+      first: $f(d0),
+      rows: rows.map(function (r) {
+        return { d: r.d, amt: $f(r.amt) };
+      }),
+    };
+  }
   function payLabel() {
     return S.busy
       ? O.free
@@ -448,7 +507,9 @@ if (!window.pkOrders)
       : O.free
         ? 'Confirm my passes'
         : S.plan === '1' && O.hasPlan
-          ? 'Start my payment plan'
+          ? planSched()
+            ? 'Pay ' + planSched().first + ' today'
+            : 'Start my payment plan'
           : 'Pay ' + O.totalS;
   }
   function title(t) {
@@ -910,6 +971,11 @@ if (!window.pkOrders)
     root.id = 'pk-co';
     root.className = 'tk2';
     root.setAttribute('aria-label', 'Checkout');
+    /* Dec 20 (Zale): on laptops the pay page is the last step of the ticket path: the Review step's photo on the left behind the order */
+    try {
+      var ph = (window.__pkTkImg || {}).ckout;
+      if (ph) root.style.setProperty('--co-ph', 'url("' + new URL(ph, document.baseURI).href + '")');
+    } catch (x) {}
     document.body.appendChild(root);
     var r = document.getElementById('root');
     if (r) {

@@ -1655,3 +1655,248 @@ html .t8-sheet .t8-cundo button {
 #tk7.t7-hm .t8-hcard .t8-pass .v small {
   max-width: none;
 }
+
+/* Dec 20 (Studio -841 #5): Questions? is a quiet line above the bar, never in the top bar */
+#tk7 .t8-askl {
+  padding: 4px var(--t8-pad) 12px;
+}
+@media (min-width: 1024px) {
+  #tk7 .t8-askl {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Dec 20 (Zale 13:43): laptops get a two-pane checkout. Left: the step's photo and question, fixed under the header, full height.
+   Right: step bar, choices, the order and one gold Continue, at a comfortable reading size. */
+@media (min-width: 1024px) {
+  #tk7 .t8-page.t8-2p {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  #tk7 .t8-2p .t8-dk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(500px, 46%);
+    min-height: calc(100vh - var(--t8-hd, 0px));
+  }
+  #tk7 .t8-2p .t8-dkl {
+    position: sticky;
+    top: var(--t8-hd, 0px);
+    height: calc(100vh - var(--t8-hd, 0px));
+  }
+  #tk7 .t8-2p .t8-dkl .t8-hero {
+    height: 100%;
+    border-radius: 0;
+  }
+  #tk7 .t8-2p .t8-cap {
+    left: 56px;
+    right: 56px;
+    bottom: 56px;
+  }
+  #tk7 .t8-2p .t8-cap h1 {
+    font-size: 64px;
+    line-height: 1;
+  }
+  #tk7 .t8-2p .t8-cap .ln > div {
+    font-size: 18px;
+  }
+  #tk7 .t8-2p .t8-dkr {
+    display: flex;
+    flex-direction: column;
+    max-width: 640px;
+    padding: 32px 56px 48px;
+  }
+  #tk7 .t8-2p .t8-strip {
+    justify-content: flex-start;
+    padding: 0;
+  }
+  #tk7 .t8-2p .t8-names {
+    gap: 26px;
+  }
+  #tk7 .t8-2p .t8-grid {
+    display: block;
+    margin: 20px 0 0;
+  }
+  #tk7 .t8-2p .t8-body {
+    padding: 8px 0 0;
+  }
+  #tk7 .t8-2p .t8-oc {
+    position: static;
+    margin-top: 28px;
+  }
+  #tk7 .t8-2p .t8-askl {
+    padding: 16px 0 0;
+  }
+  /* the order and Continue ride at the foot of the right pane, so Continue is always on screen */
+  #tk7 .t8-2p .t8-oc {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-top: 28px;
+    box-shadow: 0 -16px 24px rgba(21, 17, 15, 0.9);
+  }
+  /* a laptop reads at arm's length: the step bar and choices step up a size */
+  #tk7 .t8-2p .t8-names li {
+    font-size: 17px;
+  }
+  #tk7 .t8-2p .t8-tx b {
+    font-size: 18px;
+  }
+  #tk7 .t8-2p .t8-tx small,
+  #tk7 .t8-2p .t8-pm,
+  #tk7 .t8-2p .t8-note,
+  #tk7 .t8-2p .t8-link {
+    font-size: 16px;
+  }
+  #tk7 .t8-2p .t8-pn {
+    font-size: 26px;
+  }
+  /* Zale 14:00: on laptops the order rides as one slim bar, the summary and total beside Continue; clicking it shows every line.
+     Checkout keeps the full card. */
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 16px 14px 20px;
+  }
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc > .t8-k,
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-lines,
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-sm,
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-empty {
+    display: none;
+  }
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-tt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-tt span {
+    font-size: 15px;
+    color: var(--t8-mut);
+  }
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-tt b {
+    font-size: 26px;
+  }
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-go {
+    min-width: 220px;
+    margin: 0;
+  }
+  #tk7 .t8-2p .t8-strip .t8-names li > button,
+  #tk7 .t8-2p .t8-strip .t8-names li > span {
+    font-size: 17px;
+  }
+  #tk7 .t8-names li > b.t8-nm {
+    font-weight: inherit;
+  }
+  #tk7 .t8-2p .t8-strip .t8-names li > b.t8-nm {
+    font-size: 17px;
+  }
+}
+#tk7 .t8-names li > b.t8-nm {
+  font-weight: inherit;
+}
+/* the laptop right pane is one reading column: paired tiles stack (Travel's Drive / MAX tiles wrapped word by word) */
+@media (min-width: 1024px) {
+  #tk7 .t8-2p .t8-rows.t8-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Dec 20 (Zale): Questions opens on the step; first-timer primer folded; every question below; a person last */
+.t8-new {
+  margin: 4px 0 16px;
+  border: 1px solid var(--t8-hair, rgba(242, 237, 227, 0.14));
+  border-radius: 12px;
+  background: var(--t8-row, rgba(242, 237, 227, 0.05));
+}
+.t8-new > summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 700;
+  font-size: 16px;
+  list-style: none;
+}
+.t8-new > summary::-webkit-details-marker {
+  display: none;
+}
+.t8-new > summary::after {
+  content: '+';
+  float: right;
+  color: var(--ds-gold);
+}
+.t8-new[open] > summary::after {
+  content: '−';
+}
+.t8-new-g {
+  display: grid;
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+.t8-new-c b {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+.t8-new-c > div {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--t8-mut, rgba(242, 237, 227, 0.72));
+}
+.t8-qall {
+  margin-top: 20px;
+}
+.t8-qall .t8-k {
+  margin-bottom: 8px;
+}
+.t8-ask2 {
+  margin: 20px 0 8px;
+  font-size: 15px;
+  color: var(--t8-mut, rgba(242, 237, 227, 0.72));
+}
+.t8-ask2 a {
+  color: var(--ds-text);
+}
+
+#tk7 .t8-wbx {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--t8-mut);
+}
+
+/* Dec 20 (R011): X Leave, top right of every step (Studio's .ds-round gives the glass look when it lands) */
+#tk7 .t8-leave {
+  position: absolute;
+  top: 0;
+  right: 0;
+  pointer-events: auto;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(21, 17, 15, 0.55);
+  color: var(--ds-text);
+  font-size: 18px;
+  cursor: pointer;
+}
+@media (min-width: 1024px) {
+  #tk7 .t8-2p .t8-strip {
+    position: relative;
+    padding-right: 56px;
+  }
+  #tk7 .t8-2p .t8-leave {
+    top: -4px;
+  }
+}

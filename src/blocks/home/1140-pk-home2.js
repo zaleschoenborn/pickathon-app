@@ -343,10 +343,9 @@ window.pkClimbRank = function (C, dd) {
       var o1 = JSON.parse(window.localStorage.getItem('pk27order') || 'null'),
         far = window.localStorage.getItem('pk27step') || '',
         S2U = { who: 'who', stay: 'sleep', go: 'travel', extras: 'extras', plan: 'plan' };
-      if (o1 && o1.at && o1.pass && o1.pass !== 'none' && S2U[far]) {
-        location.hash = '#/tickets/' + S2U[far];
-        return true;
-      }
+      /* Dec 20 (Zale, supersedes Dec 11): Tickets never drops you mid-order. You land on Come this August with your order showing
+         and a Finish your order bar back to the step you left (1080 draws it when __pkTkEntry is set) */
+      if (o1 && o1.at && o1.pass && o1.pass !== 'none' && S2U[far]) window.__pkTkEntry = 1;
     } catch (x) {}
     mountTk();
     var e = document.getElementById('h2-h4');
@@ -931,7 +930,8 @@ window.pkClimbRank = function (C, dd) {
         (n.isToday ? 'today' + (n.time ? ', ' + n.time : '') : window.innerWidth >= 1200 ? n.whenL : n.whenC);
       btn = 'Remind me';
     } else if (sale) {
-      line = 'Tickets are running out';
+      /* Dec 20 (Zale): no standing "Tickets are running out" on the hero; the hero's message is written per static build */
+      line = '';
       btn = 'Get tickets';
     } else line = t.side[0] || '';
     return (
@@ -976,7 +976,7 @@ window.pkClimbRank = function (C, dd) {
           ? 'You have your passes. Add parking, camping or a friend.'
           : t.w === 'sale'
             ? String(t.side[0] || '').replace(/ prices$/, '') + ' is on.'
-            : /* copy_review-32: the hero already says "Tickets are running out" */ (t.side[0] || 'Tickets open soon') +
+            : (t.side[0] || 'Tickets open soon') +
               (t.side[1] ? ', ' + t.side[1] : '') +
               '.';
     if (c6) c6.innerHTML = ctaHTML(t, false);
