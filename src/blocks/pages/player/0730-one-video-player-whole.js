@@ -5784,7 +5784,7 @@
       var cur = y === String(shm.y), it = phEl('button', 'it' + (cur ? ' on' : ''));
       it.type = 'button';
       it.setAttribute('role', 'menuitem');
-      it.appendChild(phEl('b', '', 'Season ' + y));
+      it.appendChild(phEl('b', '', y));
       var n = cur ? Q.length : pk && pk.n;
       var hl = (cur ? shm.h : pk && pk.h) || '';
       it.appendChild(phEl('small', '', [n ? n + (n === 1 ? ' episode' : ' episodes') : '', hl].filter(Boolean).join(' \u00b7 ')));
@@ -5815,13 +5815,24 @@
       P + ' .pk-dcsb{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;border:1.5px solid rgba(242,237,227,.4);background:rgba(20,17,18,.4);color:#F2EDE3;font:700 16px/1 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;white-space:nowrap}',
       P + ' .pk-dcsb svg{color:#F2CF62}',
       P + ' .pk-dcsr>.h{font:600 15px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#CFC7B8;flex:1;min-width:240px}',
-      P + ' .pk-dcsm{position:absolute;left:0;top:52px;z-index:20;width:min(420px,90%);max-height:420px;overflow:auto;background:#2B2628;border-radius:14px;box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(242,237,227,.08);padding:8px 0}',
+      /* Zale 01:21 + R034: the season choice is a glass pop-up of tiles (shaped like the day chips), not a list */
+      P + ' .pk-dcsm{position:absolute;left:0;top:54px;z-index:20;width:min(680px,92vw);max-height:460px;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;border-radius:24px;background:rgba(36,31,33,.66);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.28),0 30px 80px rgba(0,0,0,.55)}',
+      P + ' .pk-dcsm .it:not(#pkz){border:0!important;margin:0!important;display:flex;flex-direction:column;justify-content:flex-start;min-height:104px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.18)}',
+      P + ' .pk-dcsm .it.on:not(#pkz){background:rgba(242,207,98,.13);box-shadow:inset 0 0 0 2px #F2CF62}',
+      P + ' .pk-dcsm .it b:not(#pkz){font:400 26px/1 "Pickathon 2014",sans-serif!important;letter-spacing:.01em}',
+      P + ' .pk-dcsm .it small:not(#pkz){display:block;margin-top:6px;font-size:14px!important;line-height:1.4!important}', P + ' .pk-dcsm{align-items:start}', P + ' .pk-dcsr>.h:not(#pkz){min-width:0!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere}',
       P + ' .pk-dcsm .it{display:block;width:100%;text-align:left;padding:11px 20px;background:none;border:0;color:#F2EDE3;cursor:pointer}',
       P + ' .pk-dcsm .it:hover{background:rgba(242,237,227,.06)}',
       P + ' .pk-dcsm .it b{display:block;font:700 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif}',
       P + ' .pk-dcsm .it.on b{color:#F2CF62}',
       '.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-nxe{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-cast[hidden]{display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-x:not(.pk-dc-bk){display:none!important}','.pk-vo:not(#pkz#pkz#pkz#pkz#pkz) .pk-dc-bk{display:grid!important;left:16px!important;right:auto!important}',   /* Zale Dec 21 01:45: a Back arrow on every pop-up instead of an X: it steps back one card, and from the first card back to the page */
       '.pk-vo.pk-vo-cue:not(#pkz#pkz) .pk-vo-spn{display:none!important}',
+      /* label standard: the song on an episode tile is in curly quotes, as on the phone */
+      P + ' .pk-dc-eps .ov s:not(:empty)::before{content:"\\201C"}', P + ' .pk-dc-eps .ov s:not(:empty)::after{content:"\\201D"}',
+      /* review A11/A12 (one tile per card): Keep exploring tiles carry their words on the photo, like the episodes */
+      P + ' .pk-dc-ke .kt{position:relative!important}', P + ' .pk-dc-ke .kt .ph{position:relative!important;display:block!important;overflow:hidden}',
+      P + ' .pk-dc-ke .kt .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 34%,rgba(12,10,11,.55) 58%,rgba(12,10,11,.95));pointer-events:none}',
+      P + ' .pk-dc-ke .kt .ut{position:absolute!important;left:12px;right:12px;bottom:12px;z-index:2;margin:0!important}',
       '.pk-vo.pk-vo-dc:not(#pkz#pkz) .pk-vo-cv{cursor:pointer}',
       '.pk-vo:not(#pkz#pkz) .k.pk-lk{display:flex!important;align-items:center;gap:10px;text-transform:none!important;letter-spacing:0!important;margin-bottom:8px}',
       '.pk-vo:not(#pkz#pkz) .k.pk-lk .si{width:26px;height:26px;object-fit:contain;background:#15110F;border-radius:7px;padding:4px;box-sizing:content-box}',
@@ -7595,6 +7606,40 @@
   /* Zale 01:21-01:45 and 03:24 (R032 one pattern): on the phone a series (Watch, a stage series, an artist series like
      'Lake Street Dive at Pickathon') carries the same parts as the desktop card after the band's notes: the series and this
      season's theme, then the season's episodes as 4:5 tiles with the words on the photo (Episode N, band, song), tap to play */
+  function gbSeaSheet() {
+    var old = document.getElementById('ds-gsea'); if (old) old.remove();
+    if (!curYr || !curYr.ys) return;
+    var ov = phEl('div'); ov.id = 'ds-gsea';
+    var sh = phEl('div', 'sh'); ov.appendChild(sh);
+    sh.appendChild(phEl('i', 'hd'));
+    sh.appendChild(phEl('p', 'k', (shm && shm.show) || 'Seasons'));
+    var gr = phEl('div', 'gr'); sh.appendChild(gr);
+    curYr.ys.map(String).slice().sort(function (a, c) { return +c - +a; }).forEach(function (y) {
+      var pk = null; try { pk = curYr.peek ? curYr.peek(y) : null; } catch (x) {}
+      var cur = y === String(shm && shm.y), it = phEl('button', 'it' + (cur ? ' on' : '')); it.type = 'button';
+      it.appendChild(phEl('b', '', y));
+      var n = cur ? Q.length : pk && pk.n, hl = (cur ? shm.h : pk && pk.h) || '';
+      it.appendChild(phEl('small', '', n ? n + (n === 1 ? ' episode' : ' episodes') : ''));
+      if (hl) it.appendChild(phEl('em', '', hl));
+      it.onclick = function (e) { e.stopPropagation(); ov.remove(); if (cur) return; var rr = null; try { rr = curYr.pick(y); } catch (x) {} if (rr && rr.list && rr.list.length) show(rr.list, rr.label, true, rr.yr, rr.ctx); };
+      gr.appendChild(it);
+    });
+    ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
+    if (!document.getElementById('ds-gsea-css')) {
+      var st = document.createElement('style'); st.id = 'ds-gsea-css';
+      st.textContent = '#ds-gsea{position:fixed;inset:0;z-index:2147483640;background:rgba(10,8,9,.45);display:flex;align-items:flex-end}' +
+        '#ds-gsea .sh{width:100%;max-height:82svh;overflow:auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;background:rgba(36,31,33,.72);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3)}' +
+        '#ds-gsea .hd{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.4);margin:0 auto 14px}' +
+        '#ds-gsea .k{margin:0 0 12px;font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C9C2B5}' +
+        '#ds-gsea .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}' +
+        '#ds-gsea .it{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:96px;padding:12px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.18);color:#F2EDE3;text-align:left;cursor:pointer}' +
+        '#ds-gsea .it.on{background:rgba(242,207,98,.13);box-shadow:inset 0 0 0 2px #F2CF62}#ds-gsea .it.on b{color:#F2CF62}' +
+        '#ds-gsea .it b{font:400 24px/1 "Pickathon 2014",sans-serif!important}#ds-gsea .it small{font:700 13px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#C9C2B5}' +
+        '#ds-gsea .it em{font:500 13px/1.35 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;color:#A89F92}';
+      document.head.appendChild(st);
+    }
+    document.body.appendChild(ov);
+  }
   function gbSerCss(P) {
     var Q0 = function (x) { return P + x; };
     return Q0('.gser{padding:26px 20px 34px;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:18px}') +
@@ -7615,7 +7660,8 @@
       Q0('.ggr .gtx b{font:400 16px/1.02 "Pickathon 2014",sans-serif!important;text-transform:uppercase!important;color:#F2EDE3!important;letter-spacing:0!important}') +
       Q0('.ggr .gtx em{font:600 12.5px/1.25 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;color:#D9D2C6!important}') +
       Q0('.ggr .gnp{display:none;position:absolute;left:10px;top:10px;z-index:2;font:800 10.5px/1 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#F2CF62!important;background:rgba(20,17,18,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(242,207,98,.55);padding:6px 9px;border-radius:999px}') +
-      Q0('.ggr>button.on .gnp{display:block}');
+      Q0('.ggr>button.on .gnp{display:block}') +
+      Q0('.gsea{display:inline-flex;align-items:center;gap:8px;height:44px;margin:16px 0 0;padding:0 18px;border-radius:22px;border:1.5px solid rgba(242,237,227,.4);background:rgba(20,17,18,.4);color:#F2EDE3;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;cursor:pointer}') + Q0('.gsea svg{color:#F2CF62}');
   }
   function gbSer(g) {
     var sc = g.querySelector('.sc'); if (!sc) return;
@@ -7631,6 +7677,13 @@
       var tx = phEl('span', 'gsn'); tx.appendChild(phEl('b', '', nm));
       tx.appendChild(phEl('em', '', isS ? (shm.y ? 'Season ' + shm.y : '') : Q.length + ' videos'));
       hd.appendChild(mk); hd.appendChild(tx); w.appendChild(hd);
+      /* Zale 01:21 + R034: the season choice is a glass pop-up of tiles, the same as the desktop card's */
+      if (isS && curYr && curYr.ys && curYr.ys.length > 1) {
+        var sb0 = phEl('button', 'gsea'); sb0.type = 'button'; sb0.setAttribute('aria-haspopup', 'true');
+        sb0.innerHTML = 'Season ' + (shm.y || '') + ' <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+        sb0.onclick = function (e) { e.stopPropagation(); gbSeaSheet(); };
+        w.appendChild(sb0);
+      }
       var rd = phEl('div', 'grd'); w.appendChild(rd);
       if (isS) try { wep().then(function (D) {
         var S = ((D && D.sh) || []).filter(function (x) { return x.t === shm.show; })[0]; if (!S) return;

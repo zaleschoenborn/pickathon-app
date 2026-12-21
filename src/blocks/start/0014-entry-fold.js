@@ -228,13 +228,13 @@
       'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero:not(#pkz){height:calc(100vh - 250px)!important;min-height:0!important}' +
       /* Zale 03:18 + 03:40 (draft 6, D): the desktop panel is the phone screen in proportion, not an all-glass panel: the same photo,
          glass card and sheet as the phone, scrolling inside one phone-shaped frame that floats on the map, so it is one pattern everywhere */
-      'html.pkgl-on #pkgl:not(#pkz){left:28px!important;top:88px!important;bottom:28px!important;right:auto!important;width:min(430px,34vw)!important;height:auto!important;border-radius:30px;overflow:hidden;pointer-events:auto;' +
+      'html.pkgl-on #pkgl:not(#pkz){left:24px!important;top:104px!important;bottom:20px!important;right:auto!important;width:min(430px,34vw)!important;height:auto!important;border-radius:30px;overflow:hidden;pointer-events:auto;' +
         'background:#1E1A1C;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.5);transform:translateZ(0);contain:layout paint}' +
       'html.pkgl-on .pkpl-gl,html.pkgl-on .pkpl-guide,html.pkgl-on .pkpl-side{visibility:hidden!important}' +
     '}' +
       /* R048 (Zale 03:12, draft 5 on phone and desktop): the neighborhood rail looks the same on both */
       /* the guide's neighborhood picker: generous buttons in a row that scrolls sideways, kept apart from the experience pill */
-      'html.pkgl-on #pkgl .pkgl-embw:not(#pkz){display:block!important;overflow:visible!important;margin:10px 0 0!important}' +
+      'html.pkgl-on #pkgl .pkgl-card:not(.ds-pin) .pkgl-embw:not(#pkz){display:block!important;overflow:visible!important;margin:10px 0 0!important}' +
       'html.pkgl-on #pkgl .pkgl-emb:not(#pkz){overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;margin:0 -16px!important;padding:4px 16px 6px!important;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}html.pkgl-on #pkgl .pkgl-emb::-webkit-scrollbar{display:none}' +
       'html.pkgl-on #pkgl .pkgl-emb .pkgl-em:not(#pkz){width:44px!important;height:44px!important;background:#F2EDE3!important}html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"] .pkgl-em:not(#pkz){background:#F2CF62!important}' +
       'html.pkgl-on #pkgl .pkgl-emb:not(#pkz){display:flex!important;flex-wrap:nowrap!important;gap:10px!important}' +
@@ -247,6 +247,14 @@
       '#pkgl .pkgl-card.ds-farm:not(:has(.pkgl-emb button[aria-pressed="true"])) .ds-fsel:not(#pkz){display:block!important;font-size:0!important;margin:12px 0 0!important}' +
       '#pkgl .pkgl-card.ds-farm .ds-fsel:not(#pkz)::before{content:"Pick a neighborhood  \\2192";font:700 14px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.02em;text-transform:none;color:#C9C2B5}' +
       '#pkgl .pkgl-card.ds-farm .ds-tbtn:not(#pkz){width:36px!important;height:36px!important}#pkgl .pkgl-card.ds-farm .ds-tbtn svg:not(#pkz){width:18px!important;height:18px!important;stroke-width:2.2!important}' +
+      /* review: one way out on a laptop: the card's back (to the guide) stays, the header's back disc steps aside while the Farm card is open */
+      '@media (min-width:900px){html.pkgl-on .pk-dbk:not(#pkz){visibility:hidden!important}}' +
+      /* review H1: nothing under 14px in the Farm card at any size */
+      '#pkgl .pkgl-card.ds-farm .ds-tsub:not(#pkz),#pkgl .pkgl-card.ds-farm .ds-tsub span:not(#pkz){font-size:14px!important}#pkgl .pkgl-card .ds-gk:not(#pkz){font-size:14px!important}' +
+      'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz)::after{font-size:14px!important}' +
+      /* review: pinned is the title row and the days only; the filter keeps its distance from Share */
+      '#pkgl .pkgl-card.ds-pin .pkgl-embw:not(#pkz#pkz),#pkgl .pkgl-card.ds-pin .ds-fsel:not(#pkz#pkz){display:none!important}' +
+      '#pkgl .pkgl-card.ds-pin .ds-tbtn:not(#pkz){margin-right:16px!important}' +
       /* no ellipsis on the place line (label standard): two lines */
       'html.pkgl-on #pkgl .pkgl-card p:not(#pkz){text-overflow:clip!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}';
     (document.head || document.documentElement).appendChild(st);
@@ -276,6 +284,21 @@
     document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return;
       R.querySelectorAll('.lub.dd .lub-dd').forEach(function (d) { var t = d.getBoundingClientRect().top, m = Math.max(220, Math.floor(innerHeight - t - 16)); if (d._mh !== m) { d._mh = m; d.style.setProperty('max-height', m + 'px', 'important'); } }); });
   }, 250);
+  /* Dec 21 night (rubric: subject crop, faces in frame): on a wide hero a tall or square photo shows the band's faces, not their
+     chests: the default 35% drop becomes 15% when the frame is much wider than the photo. A photo with its own position keeps it. */
+  setInterval(function () {
+    try {
+      document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return;
+        R.querySelectorAll('.ss-op img.ss-ph').forEach(function (im) {
+          if (!im.naturalWidth) return;
+          var fr = im.clientWidth / Math.max(1, im.clientHeight), ar = im.naturalWidth / im.naturalHeight, d = im.getAttribute('style') || '';
+          if (im._dsPo === undefined) im._dsPo = /50% 35%/.test(d) ? 1 : 0;
+          if (!im._dsPo) return;
+          im.style.objectPosition = fr > ar * 1.25 ? '50% 15%' : '50% 35%';
+        });
+      });
+    } catch (x) {}
+  }, 1000);
   var idleT = 0;
   function heroWake() {
     clearTimeout(idleT);
@@ -500,7 +523,7 @@
     '#pkgl.ds-whole .pkgl-ph .pkgl-sl::before{content:"";position:absolute;inset:-40px;background:var(--ds-bg) center/cover no-repeat;filter:blur(30px) brightness(.72) saturate(1.15);z-index:0}' +
     '#pkgl.ds-whole .pkgl-ph .pkgl-sl img.pkgl-im{position:relative;z-index:1;object-fit:contain!important;object-position:50% 36%!important}' +
     '#pkgl .pkgl-list[data-dsh]::before{content:attr(data-dsh);display:block;padding:24px 20px 6px;font:400 26px/1.05 "Pickathon 2014",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3}' +
-    'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 64px)!important;min-height:520px}' +
+    'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 128px)!important;min-height:520px}' +   /* review C3: the schedule heading and the first day line peek under the card */
     'html.pkgl-on:not(.pkgl-half) .pkgl-ser{display:none!important}' +
     'html.pkgl-on .pkgl-card.ds-farm.ds-ffold{position:absolute!important;bottom:auto!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:none!important;box-sizing:border-box}' +
     '#pkgl .pkgl-card.ds-farm.ds-folding{overflow:hidden}' +
