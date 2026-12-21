@@ -233,7 +233,6 @@
       /* R048 (Zale 03:12, draft 5 on phone and desktop): the neighborhood rail looks the same on both */
       /* the guide's neighborhood picker: generous buttons in a row that scrolls sideways, kept apart from the experience pill */
       'html.pkgl-on #pkgl .pkgl-embw:not(#pkz){display:block!important;overflow:visible!important;margin:10px 0 0!important}' +
-      'html.pkgl-on #pkgl .pkgl-embw .pkgl-pill:not(#pkz){display:inline-flex!important;margin:0 0 10px!important}' +
       'html.pkgl-on #pkgl .pkgl-emb:not(#pkz){overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;margin:0 -16px!important;padding:4px 16px 6px!important;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}html.pkgl-on #pkgl .pkgl-emb::-webkit-scrollbar{display:none}' +
       'html.pkgl-on #pkgl .pkgl-emb .pkgl-em:not(#pkz){width:44px!important;height:44px!important;background:#F2EDE3!important}html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"] .pkgl-em:not(#pkz){background:#F2CF62!important}' +
       'html.pkgl-on #pkgl .pkgl-emb:not(#pkz){display:flex!important;flex-wrap:nowrap!important;gap:10px!important}' +
@@ -241,6 +240,11 @@
       'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz) img,html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz) svg{width:44px!important;height:44px!important}' +
       'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz)::after{content:attr(aria-label);font:700 12.5px/1.1 var(--ds-font,"Bricolage Grotesque",sans-serif);color:#F2EDE3;white-space:nowrap}' +
       'html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"]:not(#pkz){box-shadow:inset 0 0 0 2px #F2CF62!important;background:rgba(242,207,98,.12)!important}html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"]:not(#pkz)::after{color:#F2CF62}' +
+      /* review (Dec 21 night): one count, under the title; under the rail, a cue until a place is picked (Zale 03:18 'pick a neighborhood') */
+      '#pkgl .pkgl-card.ds-farm:has(.pkgl-emb button[aria-pressed="true"]) .ds-fsel:not(#pkz){display:none!important}' +
+      '#pkgl .pkgl-card.ds-farm:not(:has(.pkgl-emb button[aria-pressed="true"])) .ds-fsel:not(#pkz){display:block!important;font-size:0!important;margin:12px 0 0!important}' +
+      '#pkgl .pkgl-card.ds-farm .ds-fsel:not(#pkz)::before{content:"Pick a neighborhood  \\2192";font:700 14px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.02em;text-transform:none;color:#C9C2B5}' +
+      '#pkgl .pkgl-card.ds-farm .ds-tbtn:not(#pkz){width:36px!important;height:36px!important}#pkgl .pkgl-card.ds-farm .ds-tbtn svg:not(#pkz){width:18px!important;height:18px!important;stroke-width:2.2!important}' +
       /* no ellipsis on the place line (label standard): two lines */
       'html.pkgl-on #pkgl .pkgl-card p:not(#pkz){text-overflow:clip!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}';
     (document.head || document.documentElement).appendChild(st);
@@ -544,7 +548,8 @@
     if (gt) { var want = gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + dsGw(gnm) + ' lineup' : gnm + ' lineup'); if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
     if (tt && gt && !tt.querySelector('.ds-tbtn')) {
       var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
-      tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      /* Zale 03:18: the chevron didn't read as changeable; the title carries the site's filter control (sliders, like Lineup's) */
+      tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
       (gt.querySelector('.ds-tlw') || gt).appendChild(tb);
       var sb = document.createElement('p'); sb.className = 'ds-tsub'; tt.appendChild(sb);
       [tb, gt, sb].forEach(function (el) { el.addEventListener('click', function (e) { e.stopPropagation(); fSheet(true, C); }); });
