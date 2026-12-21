@@ -23,8 +23,9 @@
        notes row tuck away, the title steps down) and becomes the pinned bar exactly as it reaches the top; the photo darkens a little */
     '@media (max-width:899px){',
     /* Zale 20:11: the card sits low on the opening screen; under it one small line says the list is below (no peek of tiles) */
-    '.ss-op.gl.ds-fold-op{height:calc(100svh - 48px - env(safe-area-inset-bottom,0px))!important;min-height:520px}',
+    '.ss-op.gl.ds-fold-op{height:calc(100svh - 48px)!important;min-height:520px}',
     '.ds-fsp{position:relative;pointer-events:none}',
+    '.ds-fold-op .gl-on:not(#z){bottom:var(--ds-capb,218px)!important}',
     '.ds-fhint{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font:600 13px/1 var(--text,"Bricolage Grotesque",sans-serif);color:#C9C2B5;letter-spacing:.02em}',
     '.ds-fhint svg{width:14px;height:14px}',
     '.ds-fold-op{overflow-anchor:none}',
@@ -49,7 +50,7 @@
     '.lub.ds-fold.ds-fold-on:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
     '.gl-card.ds-folding,.ds-gcard.ds-folding{overflow:hidden;will-change:height}',
     /* Watch series (R019, season picker): same fold; hero 3/4, card carries the seasons, the pinned bar is series big, seasons, selection small */
-    '.sx-gl.ds-fold-op{height:calc(100svh - 48px - env(safe-area-inset-bottom,0px))!important;min-height:520px}',
+    '.sx-gl.ds-fold-op{height:calc(100svh - 48px)!important;min-height:520px}',
     '.ds-gcard.ds-gone{opacity:0!important;pointer-events:none!important}',
     '.sx-body .sx-chips.ds-hide{display:none!important}',
     '.ds-wbar{position:sticky;top:0;z-index:6;margin-bottom:14px;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 14px;border-radius:0 0 22px 22px;background:var(--ds-glass-bg,rgba(40,35,37,.72));-webkit-backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.22)),0 10px 30px rgba(0,0,0,.4)}',
@@ -242,6 +243,11 @@
     f.dx = 0; f.dy = 0;
     if (ct && bt) { var a = ct.getBoundingClientRect(), b2 = bt.getBoundingClientRect(); f.dx = (b2.left - br.left) - (a.left - cr.left); f.dy = (b2.top - br.top) - (a.top - cr.top); }
     f.T0 = Math.max(1, cr.top - orr.top);
+    /* Zale 22:06: the hero's band name and play ring always sit clear above the card */
+    f.op.style.setProperty('--ds-capb', Math.round(orr.bottom - cr.top + 14) + 'px');
+    /* the hint line fills the rest of the screen down to the home bar, so no tile peeks in under it */
+    var pr = document.getElementById('ds-sb-probe'); if (!pr) { pr = document.createElement('i'); pr.id = 'ds-sb-probe'; pr.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden'; document.body.appendChild(pr); }
+    f.sb = pr.offsetHeight || 0; f.hint = HINT + f.sb + Math.max(0, Math.round(innerHeight - (cr.bottom + GAP + HINT + f.sb))); f.sp.firstChild.style.bottom = (f.hint - HINT) + 'px';
     f.fx = [].filter.call(f.op.children, function (k) { return k !== C && k !== f.dim && (k.textContent || '').trim(); });
     /* the card's height at the top, before its last padding: title + Lineup / Schedule row + selection (the line and Liner notes gone) */
     f.endH = f.h0 - f.shH - f.lrH + (f.rowH || 0) + (f.rowM || 0) + f.dy;
@@ -276,7 +282,7 @@
       if (f.row) { f.row.style.maxHeight = ''; f.row.style.marginTop = ''; f.row.style.opacity = ''; f.row.style.transform = ''; f.row.style.pointerEvents = ''; }
     }
     /* the list follows the card's bottom edge; the hint fades as soon as you move */
-    if (f.sp) { var v = h - f.hb + GAP + HINT * (1 - a); f.sp.style.height = Math.max(0, v).toFixed(1) + 'px'; f.sp.style.marginTop = Math.min(0, v).toFixed(1) + 'px'; f.sp.firstChild.style.opacity = String(Math.max(0, 1 - p * 4)); }
+    if (f.sp) { var v = h - f.hb + GAP + (f.hint || HINT) * (1 - a); f.sp.style.height = Math.max(0, v).toFixed(1) + 'px'; f.sp.style.marginTop = Math.min(0, v).toFixed(1) + 'px'; f.sp.firstChild.style.opacity = String(Math.max(0, 1 - p * 4)); }
     f.lu.style.setProperty('--ds-fsheet-top', Math.round(f.bOff + h + GAP) + 'px');
     f.dim.style.opacity = String((p * 0.35).toFixed(3));
   }

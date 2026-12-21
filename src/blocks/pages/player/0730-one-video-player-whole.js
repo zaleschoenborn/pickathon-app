@@ -7092,6 +7092,7 @@
       '.pk-gbc .bgs .gth em:empty{display:none}',
       '.pk-gbc > .gplay:not(#pkz#pkz){position:absolute;left:0;top:0;width:100%;height:var(--gb-vh,220px);margin:0;z-index:3;border-radius:0;background:transparent!important;box-shadow:none!important}',
       '.pk-gbc .top .dots{display:none}',
+      'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',   /* Zale 22:06: one play button in the mini (the ring beside the name), none on its picture */
       '.pk-gbc .gpin:not(#pkz){top:calc(var(--gb-vh,220px) + 6px)}',   /* R026: scrolled past the card, the band's row locks right under the video, never over it */
       '.pk-gbc:not(.is-play) .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
       '.pk-gbc .ctl button.pp:not(#pkz#pkz#pkz),.pk-gbc .gsl button.pp:not(#pkz#pkz#pkz),.pk-gbm button.pp:not(#pkz#pkz#pkz){border:2px solid rgba(255,255,255,.92)!important;background:rgba(18,22,15,.35)!important;color:#fff!important;box-shadow:none!important}',
@@ -7245,10 +7246,7 @@
     var gp = document.createElement('button'); gp.type = 'button'; gp.className = 'gplay'; gp.setAttribute('aria-label', 'Play'); gp.innerHTML = GBI.pl;
     gp.onclick = function (e) { e.stopPropagation(); gbPP(); };
     g.insertBefore(gp, g.querySelector('.sc'));   /* R026: the tap area is the video's thumbnail, which no longer scrolls */
-    /* swipe sideways on the thumbnail: the next or previous band, playing (Zale 20:37) */
-    (function () { var x0 = 0, y0 = 0, sw = false; gp.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; sw = false; }, { passive: true });
-      gp.addEventListener('touchend', function (e) { var c = e.changedTouches[0], dx = c.clientX - x0, dy = c.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { sw = true; gbGo(dx < 0 ? 1 : -1); } }, { passive: true });
-      gp.addEventListener('click', function (e) { if (sw) { sw = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true); })();
+    gbSwipe(gp); gbSwipe(g.querySelector('.sc'));
     var pin = document.createElement('div'); pin.className = 'gpin';
     pin.innerHTML = '<img alt="" aria-hidden="true"><div class="t"><small></small><b></b></div><button type="button" aria-label="Play">' + GBI.pl + '</button>';
     pin.querySelector('button').onclick = function (e) { e.stopPropagation(); gbPP(); };
@@ -7268,16 +7266,21 @@
       if (my0 == null) return;
       mdy = Math.min(0, e.touches[0].clientY - my0);
       if (mdy > -6) return;
+      /* Zale Dec 20 22:06: pulling the mini up brings the whole player up under the finger (not just the bar): the player opens at
+         once, sits where the mini was, and rides the finger up */
+      if (!o._pkPull) { var r0 = o.getBoundingClientRect(); o._pkPull = r0.top; phDock(false); gbState(PH.paused ? 'card' : 'play', false); }
       o.style.transition = 'none';
-      o.style.transform = 'translateY(' + Math.round(mdy * 0.6) + 'px)';
+      o.style.transform = 'translateY(' + Math.max(0, Math.round(o._pkPull + mdy)) + 'px)';
       if (e.cancelable) e.preventDefault();
     }, { passive: false });
     o.addEventListener('touchend', function () {
       if (my0 == null) return;
       my0 = null;
-      var fast = mdy < -20 && -mdy / Math.max(1, Date.now() - mt0) > 0.4;
-      if (mdy < -40 || fast) gbFlip(function () { o.style.transform = ''; phDock(false); gbState(PH.paused ? 'card' : 'play', false); });
-      else { o.style.transition = 'transform .25s cubic-bezier(.2,.8,.25,1)'; o.style.transform = ''; }
+      var fast = mdy < -20 && -mdy / Math.max(1, Date.now() - mt0) > 0.4, top0 = o._pkPull; o._pkPull = 0;
+      if (top0 == null || top0 === 0) { if (mdy < -40 || fast) gbFlip(function () { o.style.transform = ''; phDock(false); gbState(PH.paused ? 'card' : 'play', false); }); return; }
+      o.style.transition = 'transform .3s cubic-bezier(.2,.8,.25,1)';
+      if (mdy < -80 || fast) { o.style.transform = ''; setTimeout(function () { o.style.transition = ''; }, 320); }
+      else { o.style.transform = 'translateY(' + Math.round(top0) + 'px)'; setTimeout(function () { o.style.transition = 'none'; o.style.transform = ''; phDock(true); setTimeout(function () { o.style.transition = ''; }, 40); }, 300); }
     }, { passive: true }); }
     m.querySelector('.w').onclick = function (e) { e.stopPropagation(); gbFlip(function () { phDock(false); gbState(PH.paused ? 'card' : 'play', false); }); };
     m.querySelector('.pp').onclick = function (e) { e.stopPropagation(); if (fr) phPP(); };
@@ -7317,12 +7320,13 @@
     sc.addEventListener('touchmove', function (e) {
       if (!on) return;
       var dx = e.touches[0].clientX - x0, d = e.touches[0].clientY - y0;
-      if (!ax) { if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(d)) ax = 'x'; else if (d > 12 && sc.scrollTop <= 0) ax = 'y'; else if (Math.abs(d) > 12) { on = false; return; } }
+      if (!ax) { if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(d)) { ax = 'x'; on = false; return; } else if (d > 12 && sc.scrollTop <= 0) ax = 'y'; else if (Math.abs(d) > 12) { on = false; return; } }
       if (ax === 'y') { dy = Math.max(0, d); g.style.transition = 'none'; g.style.transform = 'translateY(' + Math.round(dy * 0.85) + 'px)'; if (e.cancelable) e.preventDefault(); }
     }, { passive: false });
     /* Dec 20 13:01 (Zale: "I can't drag the window down and minimize it"): while playing, a drag down on the video itself takes the
        whole player down with the finger and, past 110px or a quick flick, docks it to the mini player at the bottom (Spotify, Apple Music) */
     var vb = o.querySelector('.pk-vo-fr');
+    gbSwipe(vb);
     if (vb && !vb._pkDn) {
       vb._pkDn = 1;
       var vy0 = 0, vt0 = 0, vd = 0, von = false;
@@ -7352,7 +7356,6 @@
       if (!on) return;
       on = false;
       var t = e.changedTouches[0], dx = t.clientX - x0;
-      if (ax === 'x' && Math.abs(dx) > 60) gbGo(dx < 0 ? 1 : -1);
       if (ax === 'y') {
         g.style.transition = 'transform .28s cubic-bezier(.2,.7,.3,1)';
         if (dy > 110) { g.style.transform = ''; gbDown(); }
@@ -7557,6 +7560,52 @@
     o.style.transition = 'transform .34s cubic-bezier(.2,.8,.25,1)';
     o.style.transform = '';
     setTimeout(function () { o.style.transition = ''; }, 360);
+  }
+  /* Zale Dec 20 22:06: swipe sideways anywhere on the player (the picture, the card, the story, the video) to the next or previous band.
+     The player follows the finger with some give, so you feel which way it can go; past a quarter of the screen or a flick it slides
+     out and the next band slides in, playing. A short or mostly vertical move springs back. */
+  function gbSwipe(el) {
+    if (!el || el._pkSw) return; el._pkSw = 1;
+    var x0 = 0, y0 = 0, t0 = 0, dx = 0, ax = '', on = false;
+    /* the player's layers slide; the player's own dark floor stays put, so the page underneath never shows */
+    var L = function () { return [GB.el, o.querySelector('.pk-vo-fr')].filter(Boolean); };
+    var mv = function (tx, op, tr) { L().forEach(function (k) { k.style.transition = tr || 'none'; k.style.transform = tx ? 'translate3d(' + tx + 'px,0,0)' : ''; k.style.opacity = op == null ? '' : String(op); }); };
+    el.addEventListener('touchstart', function (e) {
+      on = e.touches.length === 1 && !!o && !o.classList.contains('pk-vo-dock') && !(e.target.closest && e.target.closest('.ctl,.gc,.pk-vo-snd,.stb,input,.ds-wch,.sx-chips'));
+      if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; ax = '';
+    }, { passive: true });
+    el.addEventListener('touchmove', function (e) {
+      if (!on) return;
+      var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+      if (!ax) { if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.2) ax = 'x'; else if (Math.abs(my) > 10) { on = false; return; } else return; }
+      dx = mx;
+      var give = Q.length > 1 ? 0.85 : 0.25;
+      o.style.background = '#141112';
+      mv(Math.round(dx * give), Math.max(0.55, 1 - Math.abs(dx) / (innerWidth * 1.6)));
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    el.addEventListener('touchend', function () {
+      if (!on) return; on = false;
+      if (ax !== 'x') return;
+      var w = innerWidth, fast = Math.abs(dx) > 30 && Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.5;
+      el._pkSwT = Date.now();
+      if (Q.length > 1 && (Math.abs(dx) > w * 0.25 || fast)) {
+        var dir = dx < 0 ? 1 : -1;
+        mv(dir > 0 ? -w : w, 0.3, 'transform .18s ease-in, opacity .18s ease-in');
+        setTimeout(function () {
+          gbGo(dir);
+          mv(dir > 0 ? w * 0.35 : -w * 0.35, 0.3);
+          void o.offsetWidth;
+          mv(0, null, 'transform .26s cubic-bezier(.2,.8,.25,1), opacity .26s ease-out');
+          setTimeout(function () { mv(0, null, ''); o.style.background = ''; }, 300);
+        }, 180);
+      } else {
+        mv(0, null, 'transform .26s cubic-bezier(.2,.8,.25,1), opacity .26s ease-out');
+        setTimeout(function () { mv(0, null, ''); o.style.background = ''; }, 300);
+      }
+    }, { passive: true });
+    /* a swipe is not a tap: the thumbnail must not also start playing */
+    el.addEventListener('click', function (e) { if (el._pkSwT && Date.now() - el._pkSwT < 400) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   }
   function gbGo(d) {
     if (!Q.length) return;
