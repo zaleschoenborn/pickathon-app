@@ -2456,6 +2456,9 @@ if STREAM_HOME:
                         'y': _e[3], 'th': _di(_e[5]), 'po': _e[6] or '', 'ep': 0, 'vn': '' if _vn == '_' else _vn, 'si': '', 'vid': ''})
         json.dump(_DL, open(os.path.abspath(ROOT + '../../../lx/discoveries_list.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         print('discoveries_list.json: %d acts' % len(_DL))
+        # Dec 21 (Zale 17:14): Home's band IS the Discoveries series, so a Home tap opens there, not in the song's own series
+        json.dump({'t': _dc['t'], 'sub': _dc.get('sub', ''), 'im': _di(_dc.get('im', '')), 'po': _dc.get('po', ''), 'n': len(_DL)},
+                  open(os.path.abspath(ROOT + '../../../lx/discoveries_series.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     except Exception as _x: print('discoveries_list.json not written:', _x)
     _sj = json.dumps(_SD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     # Dec 10 (Zale): the artist player and the "More from <series>" swap read one compact file: every Watch episode with its show and artist,
