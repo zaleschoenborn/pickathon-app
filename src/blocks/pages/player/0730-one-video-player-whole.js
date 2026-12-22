@@ -6861,6 +6861,63 @@
     mh.classList.add('pk-lnk');
   }
 
+  /* Dec 21 15:30-15:47 (Zale: the artist page "doesn't have the same polish"; mock artist_page_phone_dec21_draft1): on the phone the
+     act's notes read like the desktop card. "About <act>", the one-line headline over the story, then the facts: the Pickathon years,
+     the places they played with each place's mark (two lines at most, however many summers), Follow in the one round style, and Watch
+     all beside Listen as one row. The timeline and If you like follow as before. */
+  var ABS = { 'mt hood stage': 'mountain_stage', 'mt. hood stage': 'mountain_stage', 'mountain stage': 'mountain_stage', 'the slab': 'slab', 'the edge': 'edge', 'on the farm': 'on_the_farm', 'on the farm sessions': 'on_the_farm' };
+  function phAbout(root, html, host) {
+    var top = root.querySelector('.ap2-top'), story = root.querySelector('.ap2f-story');
+    if (!top || !story || root.querySelector('.ds-ab-f')) return;
+    var F = dcParse(html), E = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var nm = ((root.querySelector('.ap2-htx h1') || {}).textContent || '').trim();
+    var st = document.createElement('style'); st.textContent =
+      '.ds-ab-h:not(#pkz#pkz){margin:6px 0 10px!important;font:800 22px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;color:#F2EDE3!important;letter-spacing:-.005em!important;text-transform:none!important}' +
+      '.ds-ab-f{margin:16px 0 0;border-top:1px solid #5A5254}' +
+      '.ds-ab-r{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:1px solid #5A5254}' +
+      '.ds-ab-r>b{flex:none;padding-top:3px;font:800 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9E968C}' +
+      '.ds-ab-r>span{text-align:right;font:600 15px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3}' +
+      '.ds-ab-pl{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px 14px;max-width:74%}' +
+      '.ds-ab-pl i{display:inline-flex;align-items:center;gap:6px;font-style:normal;white-space:nowrap}.ds-ab-pl img{width:22px;height:22px;object-fit:contain}' +
+      '.ds-ab-fo{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding:13px 0 0}.ds-ab-fo>b{flex:1 0 auto;font:800 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9E968C}' +
+      '.ds-ab-fo a.ap2-sc:not(#pkz){width:40px!important;height:40px!important;min-width:40px;border-radius:50%!important;box-shadow:inset 0 0 0 1px #5A5254!important;border:0!important;background:transparent!important;display:grid!important;place-items:center!important;color:#F2EDE3!important;margin:0!important;padding:0!important}' +
+      '.ds-ab-fo a.ap2-sc svg{width:18px!important;height:18px!important}' +
+      '.ds-ab-b{display:flex;gap:10px;margin:20px 0 30px}'+'.ap2f-tk.ds-ab-rd{padding-top:22px;border-top:1px solid #5A5254}' + '.ds-ab-b{display:flex}.ds-ab-b>*:not(#pkz){flex:1 1 0!important;min-width:0!important;height:50px!important;margin:0!important;border-radius:25px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;padding:0 12px!important;white-space:nowrap}' +
+      '.ds-ab-b .ap2f-all:not(#pkz){background:#F2CF62!important;color:#1E1A1C!important;border:0!important}.ds-ab-b .ap2f-all svg{fill:#1E1A1C!important}' +
+      '.ds-ab-b .ap2f-ls:not(#pkz){background:transparent!important;color:#F2EDE3!important;border:0!important;box-shadow:inset 0 0 0 1.5px #F2EDE3!important}' +
+      '.ap2f-fol.ds-ab-moved,.ap2f-act.ds-ab-moved{display:none!important}';
+    root.appendChild(st);
+    var f = document.createElement('div'); f.className = 'ds-ab-f';
+    var h = '';
+    var yrs = F.years.filter(function (y, k) { return y && F.years.indexOf(y) === k; });
+    if (yrs.length) h += '<div class="ds-ab-r"><b>At Pickathon</b><span>' + E(yrs.join(' \u00b7 ')) + '</span></div>';
+    if (F.stages.length) {
+      h += '<div class="ds-ab-r"><b>Played</b><span class="ds-ab-pl">' + F.stages.map(function (n) {
+        var k = String(n).toLowerCase().trim(), sl = ABS[k] || k.replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+        return '<i><img src="tools/lineup_2027_r1/img/series_svg/gold/' + E(sl) + '.svg" alt="" onerror="this.remove()">' + E(String(n).replace(/ Stage$/, '')) + '</i>';
+      }).join('') + '</span></div>';
+    }
+    f.innerHTML = h;
+    var soc = root.querySelectorAll('.ap2f-fol .ap2-sc');
+    if (soc.length) { var fo = document.createElement('div'); fo.className = 'ds-ab-fo'; fo.innerHTML = '<b>Follow</b>'; [].forEach.call(soc, function (a) { fo.appendChild(a); }); f.appendChild(fo); var fs = root.querySelector('.ap2f-fol'); if (fs) fs.classList.add('ds-ab-moved'); }
+    story.parentNode.insertBefore(f, story.nextSibling);
+    var all = root.querySelector('.ap2f-all'), ls = root.querySelector('.ap2f-ls'), act = root.querySelector('.ap2f-act');
+    if (all || ls) {
+      var b = document.createElement('div'); b.className = 'ds-ab-b';
+      if (all) { var sp = all.querySelector('span'); if (sp) sp.textContent = sp.textContent.replace(/\s*videos?$/i, ''); b.appendChild(all); }
+      if (ls) b.appendChild(ls);
+      f.parentNode.insertBefore(b, f.nextSibling);
+      if (act && !act.children.length) act.classList.add('ds-ab-moved');
+    }
+    var tk = root.querySelector('.ap2f-tk'); if (tk) { tk.textContent = 'The road so far'; tk.classList.add('ds-ab-rd'); }   /* the desktop card's name for the timeline */
+    /* the label outside reads "About <act>"; the headline comes from the act's story record */
+    try { var lk = host.closest('.nts') || (host.parentNode && host.parentNode.closest && host.parentNode.closest('.nts')); var kp = lk && lk.querySelector(':scope > p.k'); if (kp && nm) kp.textContent = 'About ' + nm; } catch (x) {}
+    var sl0 = String(PH.k || '').replace(/^a\//, '').replace(/-y\d{4}$/, '');
+    dcTLLoad(sl0).then(function (T) {
+      var ti = T && T.story && T.story.title; if (!ti || !story.isConnected || root.querySelector('.ds-ab-h')) return;
+      var hh = document.createElement('h2'); hh.className = 'ds-ab-h'; hh.textContent = ti; story.parentNode.insertBefore(hh, story);
+    });
+  }
   function phLnPaint(host, html) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     try { var lnh = host.closest && host.closest('.pk-vo-ln'); if (lnh) lnh.classList.toggle('pk-vo-hasall', String(html).indexOf('ap2f-all') >= 0); } catch (e) {}
@@ -6903,6 +6960,7 @@
        mark and name, the song in quotes, the year (no times, no badges; a gap where the year changes; no two tiles share a picture);
        the timeline opens closed through their first Pickathon, each Pickathon year one gold line that plays it */
     try { if (!dcOn() && mh) phLnShelf(root, mh); } catch (e) {}
+    try { if (!dcOn()) phAbout(root, html, host); } catch (e) {}
     /* Dec 18 12:16 (Zale: the If you like videos "don't follow any of your style guides"): each one becomes the site's one video tile,
        4:5 photo clean, then under it the series where they were filmed, the band, their song in quotes, the summer */
     try {
@@ -6925,11 +6983,14 @@
               });
               if (best) { ser = ((W.sh[best.e[3]] || {}).t || '').replace(/\s+(Sessions|Series)$/i, ''); if (/^[\s_\-]*$/.test(ser)) ser = ''; song = best.e[1] && !/^pt\.? ?\d+$/i.test(best.e[1]) ? best.e[1] : ''; if (!ay) ay = String(best.e[2] || ''); }
             }
-            var img = c.querySelector(':scope > img'), ph = document.createElement('span');
+            /* Dec 21 15:30 (Zale: the If you like tiles showed black boxes): a card that already carries its photo frame keeps it; only
+               a bare photo gets a frame, so no tile ever shows an empty one */
+            var img = c.querySelector(':scope > img'), ph0 = c.querySelector(':scope > .ph'), ph = ph0 || document.createElement('span');
             ph.className = 'ph';
-            if (img) ph.appendChild(img);
-            ph.insertAdjacentHTML('beforeend', '<span class="rg" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>');
-            c.insertBefore(ph, c.firstChild);
+            if (img && !ph0) ph.appendChild(img);
+            [].forEach.call(c.querySelectorAll(':scope > .ph'), function (x) { if (x !== ph && !x.querySelector('img')) x.remove(); });
+            if (!ph.querySelector('.rg')) ph.insertAdjacentHTML('beforeend', '<span class="rg" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>');
+            if (!ph0) c.insertBefore(ph, c.firstChild);
             var ut = document.createElement('span'), e2 = function (t, cl, x) { var z = document.createElement(t); if (cl) z.className = cl; z.textContent = x; return z; };
             ut.className = 'ut';
             ut.appendChild(e2('i', '', ser || (ay ? 'Pickathon ' + ay : '')));
