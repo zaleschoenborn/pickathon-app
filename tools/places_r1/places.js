@@ -2084,9 +2084,7 @@
   function glHere(k) { return GLX.filter(function (q) { return q[0] !== 'Sustainability' && glGal(q[0], k).length && glHas(q[0], k); }).map(function (q) { return q[0]; }); }
   function glLk(e) { for (var j = 0; j < GLX.length; j++) if (GLX[j][0] === e) return GLX[j][1]; return String(e || '').toLowerCase(); }
   function glNm(k) { return (((data() || {}).hoods || {})[k] || {}).n || ''; }
-  function glGal(e, k) { var g = ((window.pkplPlaceGal17 || {})[k] || {})[glLk(e)] || []; if (g.length) return g; var x = xpPhotos(e, k).map(function (z) { return { i: z.i, p: z.p, y: '', who: '' }; }); if (x.length) return x;
-    /* Dec 22: a place with real sets for this lineup but no photo for it yet (Cherry Hill DJs) still shows, on its own place photos; Photo Catalog asked for DJ shots */
-    if (glLk(e) === 'djs' && GLHAS && GLHAS[k + '|djs']) { var G = (window.pkplPlaceGal17 || {})[k] || {}; for (var q in G) if (G[q] && G[q].length) return G[q]; } return []; }
+  function glGal(e, k) { var g = ((window.pkplPlaceGal17 || {})[k] || {})[glLk(e)] || []; if (g.length) return g; return xpPhotos(e, k).map(function (z) { return { i: z.i, p: z.p, y: '', who: '' }; }); }
   /* Dec 20 (Studio -904): a schedule guide lists only places that have listings in it (no Music at Curation; no DJs at Market, Courtyard or Curation; no Wellness at the Courtyard) */
   var GLKEEP = { 'courtyard|djs': 1, 'market|djs': 1 };   /* Zale's rulings beat the 2026 stand-in schedule: Courtyard DJs (Dec 20 20:44), Market DJs (Dec 21 01:57) */
   var GLSCH = { music: 1, djs: 1, wellness: 1, family: 1, literary: 1, comedy: 1 }, GLHAS = null;
@@ -2096,7 +2094,7 @@
     if (!GLHAS) { GLHAS = {}; var SH = {}; d.stages.forEach(function (x) { SH[x.id] = x.h; }); d.sets.forEach(function (z) { var h = SH[z.st]; if (h) GLHAS[h + '|' + z.l] = 1; }); }
     return !!GLHAS[k + '|' + lk] || GLKEEP[k + '|' + lk];   /* Zale Dec 20 20:44: the Courtyard hosts DJs even where the 2026 stand-in schedule has no booth sets */
   }
-  function glPlaces(e) { var H = (data() || {}).hoods || {}; var L = []; try { L = xpPlaces(e); } catch (x) { } return L.filter(function (k) { return H[k] && glHas(e, k) && glGal(e, k).length; }); }
+  function glPlaces(e) { var H = (data() || {}).hoods || {}; var L = []; try { L = xpPlaces(e); } catch (x) { } return L.filter(function (k) { return H[k] && glGal(e, k).length && glHas(e, k); }); }
   function glHook(e) { return ((LAD.hero || {})[e]) || ''; }
   function glLine(e, k) { try { return (window.__pkGuideLine && window.__pkGuideLine(glLk(e), k)) || xpLine(e, k) || ''; } catch (x) { return ''; } }
   function glEmb(k, on) { return '<span class="pkgl-em' + (on ? ' on' : '') + '" style="-webkit-mask-image:url(i/' + (on ? 'embf/' + k + '.svg' : 'embl/' + k + '-line.svg') + ');mask-image:url(i/' + (on ? 'embf/' + k + '.svg' : 'embl/' + k + '-line.svg') + ')" aria-hidden="true"></span>'; }
