@@ -802,6 +802,10 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     def ch_pic(sy):
         return pic_of(*sy), pos_of(*sy)
     CH = []
+    FIRSTY = {}   # Dec 22: each act's first Pickathon year (any class), for the Discoveries first-year rule
+    for (s_, y_) in visit:
+        if s_ not in FIRSTY or str(y_) < FIRSTY[s_]: FIRSTY[s_] = str(y_)
+    EPOUT = []
     CHHERO = []
     CHCOUNT = OrderedDict()
     MAG = {}   # today's magnitude per act-year, read from the live class table at build time (orders a channel season; not stored)
@@ -855,7 +859,36 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 m = MAG.get((k, y), 0)
                 if k not in tb or m > tb[k][0]: tb[k] = (m, v[1])
         top = [v[1] for _, v in sorted(tb.items(), key=lambda kv: (-kv[1][0], slug_name.get(kv[0], kv[0]).lower()))]
+        # Dec 22 (Zale 00:10-00:23): Discoveries, Legends and Deep cuts are epic playlists: one episode per act, biggest today first.
+        # Which video: a stage set over a session where both exist (Home's Dec 7 rule), then one with a set photo. Discoveries take the act's
+        # FIRST Pickathon year; with no song from that year, the next year it played while still a Discovery, at most two years on
+        # ("never years later": Alela Diane 2018 is out). Legends and Deep cuts keep each act's biggest year in that class.
+        def _pick(cands):
+            return min(cands, key=lambda i: (eps[i][9] == '_', 0 if eps[i][9] not in SESS else 1, not eps[i][5], eps[i][10], i)) if cands else None
+        byky = defaultdict(list)
+        for i, e in enumerate(eps):
+            if e[4] == KCODE[cid] and e[9] not in NONMUSIC: byky[(e[8] or fold(e[1]), e[3])].append(i)
+        EP = {}
+        for k in {kk for kk, _ in byky}:
+            ys = sorted(y for kk, y in byky if kk == k)
+            if cid == 'disc':
+                f0 = FIRSTY.get(k, ys[0])
+                ok = [y for y in ys if int(f0) <= int(y) <= int(f0) + 2]
+                if not ok: EPOUT.append([t, slug_name.get(k, k), f0, ';'.join(ys), 'no Discovery song within two years of the first visit']); continue
+                y = ok[0]
+            else:
+                y = max(ys, key=lambda yy: MAG.get((k, yy), 0))
+            EP[k] = (MAG.get((k, y), 0), _pick(byky[(k, y)]))
+        top = [v[1] for _, v in sorted(EP.items(), key=lambda kv: (-kv[1][0], slug_name.get(kv[0], kv[0]).lower()))]
         CH.append({'id': cid, 't': t, 'sub': SERLINES.get(t) or WSL.get(t) or sub, 'im': im, 'po': po, 'sea': cs, 'top': top, 'hk': {y: v for y, v in (WC.get(t) or {}).items() if v and y in cs}})
+        try:
+            with open(HERE + 'stream/epic_playlists_picks.csv', 'w', newline='', encoding='utf-8') as _f:
+                _w = csv.writer(_f); _w.writerow(['series', 'act', 'year', 'place', 'song', 'url', 'note'])
+                for c_ in CH:
+                    for i_ in c_['top']:
+                        e_ = eps[i_]; _w.writerow([c_['t'], e_[1] or slug_name.get(e_[8], ''), e_[3], e_[9], e_[2], e_[0], ''])
+                for r_ in EPOUT: _w.writerow([r_[0], r_[1], r_[2], '', '', '', r_[4] + ' (years with songs: ' + r_[3] + ')'])
+        except Exception as _x: print('epic picks csv', _x)
         for y in cs:
             if not (WC.get(t) or {}).get(y): COPYGAP.append((t, y))
 

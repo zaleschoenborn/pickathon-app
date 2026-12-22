@@ -2502,6 +2502,21 @@ if STREAM_HOME:
     for f_ in (_SD.get('fulls') or _SD.get('acad') or []):   # Dec 11: every usable full set (fulls), A Concert A Day as before when absent
         if f_[1] in _anm: _wf.append([f_[0], _wa(_anm[f_[1]]), f_[2], f_[3], f_[4]] + ([f_[5]] if len(f_) > 5 else []))
     _wsh = [{'t': s_['t'], 'si': _serico(_SERM[s_['t']]) if s_['t'] in _SERM else '', 'ln': s_.get('ln', ''), 'sea': s_.get('sea') or {}} for s_ in _SD['sh']]
+    # Dec 22 (design_studio-1048): Copy's approved series stories (series_story_dec21_draft1.csv, copied to stream/series_story_live.csv)
+    # ride on each show as st; the player shows them under Read more. Matched on the series name, then minus " Sessions" / " Stage".
+    try:
+        _SST = {}
+        for r_ in csv.DictReader(open(ROOT + 'stream/series_story_live.csv', encoding='utf-8-sig')):
+            if r_.get('series_story') and not r_.get('season'): _SST[r_['series_key'].strip().lower()] = r_['series_story'].strip()
+        def _sst(t):
+            k = t.lower()
+            return _SST.get(k) or _SST.get(k.replace(' sessions', '')) or _SST.get(k.replace(' stage', '')) or _SST.get(k + ' sessions') or _SST.get(k + ' stage') or ''
+        _nst = 0
+        for s_ in _wsh:
+            st_ = _sst(s_['t'])
+            if st_: s_['st'] = st_; _nst += 1
+        print('series stories joined: %d of %d (%s)' % (_nst, len(_SST), ', '.join(sorted(k for k in _SST if not any(_sst(x['t']) == _SST[k] for x in _wsh)))))
+    except Exception as _x: print('series stories not joined:', _x)
     _wyt = {}
     for (_ks_, _y_), _r_ in _STORIES.items():
         _t_ = (_r_.get('story') or '').strip()
