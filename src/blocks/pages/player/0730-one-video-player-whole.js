@@ -6931,7 +6931,20 @@
       if (window.__pkWithSvc) window.__pkWithSvc(go); else go('sp');
     }, true);
   }
+  /* Zale Dec 22 00:17: the band's style words sit on the title card under the name and song, as on desktop; the liner notes don't repeat them */
+  function gbStyle(root) {
+    try {
+      var g = GB.el; if (!g) return;
+      var sg = g.querySelector('.sg'), el = g.querySelector('.ds-gsty');
+      if (!el && sg) { el = document.createElement('p'); el.className = 'ds-gsty'; sg.parentNode.insertBefore(el, sg.nextSibling);
+        var cs = document.createElement('style'); cs.textContent = '.pk-gbc .ds-gsty:not(#pkz){margin:6px 0 0!important;font:700 12px/1.35 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#F2CF62!important}.pk-gbc .ds-gsty:empty{display:none}'; document.head.appendChild(cs); }
+      var k = root && root.querySelector('.ap2f-k'), tx = k ? (k.textContent || '').trim() : '';
+      if (el) el.textContent = tx;
+      if (k) k.style.display = 'none';
+    } catch (x) {}
+  }
   function phAbout(root, html, host) {
+    try { gbStyle(root); } catch (x) {}
     var top = root.querySelector('.ap2-top'), story = root.querySelector('.ap2f-story');
     if (!top || !story || root.querySelector('.ds-ab-f')) return;
     var F = dcParse(html), E = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -7917,6 +7930,7 @@
     /* Dec 20 13:01 (Zale: "what video is playing?"): the song, in curly quotes, under the name (label standard); placeholders never show */
     var sg0 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(sg0)) sg0 = '';
     g.querySelector('.sg').textContent = sg0 ? '\u201c' + sg0 + '\u201d' : '';
+    var gs0 = g.querySelector('.ds-gsty'); if (gs0) gs0.textContent = '';   /* the new band's style words arrive with its notes */
     var sb = g.querySelector('.stb'), k = shm && shm.key === 'lu27' ? 'act' : 'past', X = k === 'act' ? null : { y: String(t.y || (shm && shm.y) || '') };
     sb.setAttribute('data-pkstar', k); sb.setAttribute('data-id', a);
     if (X) sb.setAttribute('data-x', JSON.stringify(X)); else sb.removeAttribute('data-x');
