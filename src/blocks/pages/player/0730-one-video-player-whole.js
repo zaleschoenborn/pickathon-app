@@ -2559,7 +2559,7 @@
     var homeDisc = ctx && ctx.chan && ctx.show === 'Discoveries' && typeof window.__lxSerFor === 'function';
     if (homeDisc) {
       var hd = null; try { var h0 = list[i0 || 0]; hd = h0 && window.__lxSerFor(h0.u, 'home', h0.a || h0.c || ''); } catch (x) { hd = null; }
-      if (hd && hd.list && hd.list.length && hd.ctx && hd.ctx.y) return show(hd.list, hd.label, nm, hd.yr || null, hd.ctx, hd.i0 || 0);
+      if (hd && hd.list && hd.list.length && hd.ctx && (hd.ctx.y || hd.ctx.epic)) return show(hd.list, hd.label, nm, hd.yr || null, hd.ctx, hd.i0 || 0);
     }
     if (!ctx && !PH._dcBackGo && list && list.length && typeof window.__lxSerFor === 'function') {
       /* Zale 17:14: Home's band is the Discoveries series, so a tap on Home opens Discoveries at that video; elsewhere, the song's own series */
