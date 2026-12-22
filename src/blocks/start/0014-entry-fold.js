@@ -602,6 +602,8 @@
     '#pkgl .pkgl-card.ds-farm .pkgl-play,#pkgl .pkgl-card.ds-farm .pkgl-up,#pkgl .pkgl-card.ds-farm .pkgl-schrow,#pkgl .pkgl-card.ds-farm .ds-fsel{display:none!important}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-hk{white-space:normal!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-r1{display:flex!important;align-items:center;gap:12px}' +
+    /* Farm -404 / Copy -390: the opening card's line is never cut; it gets the lines it needs */
+    'html.pkgl-on #pkgl .pkgl-card.ds-front p:not(#pkz#pkz),#pkgl .pkgl-card.ds-farm.ds-front .pkgl-hk:not(#pkz#pkz){-webkit-line-clamp:4!important}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-r1 .pkgl-tt{flex:1;min-width:0;display:flex!important;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:4px}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-gk{flex:0 0 100%}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-tt{display:block!important}#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-gt{display:inline!important;margin-right:8px!important}#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-tbtn{display:inline-grid!important;vertical-align:-4px}#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-tsub{display:block}' +
@@ -624,7 +626,7 @@
     '#pkgl.ds-whole .pkgl-ph .pkgl-sl::before{content:"";position:absolute;inset:-40px;background:var(--ds-bg) center/cover no-repeat;filter:blur(30px) brightness(.72) saturate(1.15);z-index:0}' +
     '#pkgl.ds-whole .pkgl-ph .pkgl-sl img.pkgl-im{position:relative;z-index:1;object-fit:contain!important;object-position:50% 36%!important}' +
     '#pkgl .pkgl-list[data-dsh]::before{content:attr(data-dsh);display:block;padding:24px 20px 6px;font:400 26px/1.05 "Pickathon 2014",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3}' +
-    'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 128px)!important;min-height:520px}' +   /* review C3: the schedule heading and the first day line peek under the card */
+    'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 88px)!important;min-height:520px}' +   /* review C3: the schedule heading and the first day line peek under the card */
     'html.pkgl-on:not(.pkgl-half) .pkgl-ser{display:none!important}' +
     'html.pkgl-on .pkgl-card.ds-farm.ds-ffold{position:absolute!important;bottom:auto!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:none!important;box-sizing:border-box}' +
     '#pkgl .pkgl-card.ds-farm.ds-folding{overflow:hidden}' +
