@@ -362,6 +362,7 @@
     var on = (d.event === 'onStateChange' && d.info === 1) || d.event === 'play' || d.event === 'playProgress' || d.event === 'timeupdate' ||
       (d.event === 'infoDelivery' && d.info && d.info.playerState === 1);
     if (!on) return;
+    try { setTimeout(function () { wmSeen(pk); }, 60); } catch (x) {}
     try {
       var w = pk.contentWindow;
       w.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
@@ -533,9 +534,130 @@
       localStorage.setItem('pk-res-' + shm.key, JSON.stringify({ u: u, t: Math.round(t), at: Date.now() }));
     } catch (x) {}
   }, 4000);
+  /* Zale Dec 22 00:49 and 11:40 (no stall, "a constant break in the songs"): the next video is kept warm. Once this one has played
+     for a few seconds, a spare frame loads the next one silently and stops on its first picture; at the end, or on a tap, the two
+     frames trade places, so the change takes the same short time every time. The frame just left stays as the previous one. At most
+     one next and one previous are kept.
+     iPhone and iPad keep one frame: there the sound belongs to the frame the visitor tapped, and a swapped-in frame would come up
+     silent. ?warm=1 turns it on there for a test on a real phone; ?warm=0 turns it off. */
+  var WM = null, BK = null, wmTry = '', wmF = null, wmI = -1, wmAt = 0;
+  var wmFlag = (location.href.match(/[?&]warm=([01])/) || [])[1];
+  function wmOK() {
+    try { if (navigator.connection && navigator.connection.saveData) return false; } catch (x) {}
+    return wmFlag ? wmFlag === '1' : !IOS;
+  }
+  function wmId(S) { return S && !S.sp && !S.nv ? String((S.y ? S.id : S.vid) || '') : ''; }
+  function wmSay(f, a, v) {
+    try {
+      var y = f._k === 'y', w = f.contentWindow, m = y
+        ? { event: 'command', func: { play: 'playVideo', pause: 'pauseVideo', mute: 'mute', unmute: 'unMute', seek: 'seekTo', vol: 'setVolume' }[a], args: a === 'seek' ? [v, true] : a === 'vol' ? [v] : [] }
+        : a === 'seek' ? { method: 'setCurrentTime', value: v } : a === 'vol' ? { method: 'setVolume', value: v / 100 } : a === 'mute' || a === 'unmute' ? { method: 'setMuted', value: a === 'mute' } : { method: a };
+      w.postMessage(JSON.stringify(m), '*');
+    } catch (x) {}
+  }
+  function wmDrop(z) { if (z && z.f && z.f !== fr && engs[z.f._k] !== z.f) { try { z.f.remove(); } catch (x) {} } }
+  function wmClear() { wmDrop(WM); wmDrop(BK); WM = BK = null; wmTry = ''; }
+  function wmTick() {
+    if (!o || !box || !fr || !started || PH.paused || document.hidden || Q.length < 2 || !wmOK() || castOn()) return;
+    if (wmF !== fr || wmI !== i) { wmF = fr; wmI = i; wmAt = Date.now(); return; }
+    if (Date.now() - wmAt < 5000) return;
+    if (o.classList.contains('pk-vo-idle')) return;
+    var j = (i + 1) % Q.length, g0 = 0;
+    while (Q[j] && Q[j].still && g0++ < Q.length) j = (j + 1) % Q.length;
+    var S = Q[j] && !Q[j].still ? src(Q[j].u) : null, id = wmId(S);
+    if (!id || j === i || (WM && WM.id === id && WM.f.isConnected) || (BK && BK.id === id && BK.f.isConnected) || wmTry === i + '|' + id) return;
+    wmTry = i + '|' + id;
+    wmDrop(WM);
+    var f = document.createElement('iframe');
+    f.src = S.y ? S.s.replace('autoplay=1', 'autoplay=1&mute=1') : S.s.replace('autoplay=1', 'autoplay=1&muted=1');
+    f.title = 'Next video';
+    f.setAttribute('aria-hidden', 'true');
+    f.tabIndex = -1;
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f._k = S.y ? 'y' : 'v';
+    f._has = f._y0 = id;
+    f.classList.add('pk-vo-park');
+    WM = { f: f, id: id, st: S.st || 0, ready: 0 };
+    f.addEventListener('load', function () {
+      [300, 1200, 2500].forEach(function (ms) {
+        setTimeout(function () {
+          try {
+            var P = function (x) { f.contentWindow.postMessage(JSON.stringify(x), '*'); };
+            if (f._k === 'y') { P({ event: 'listening', id: 1, channel: 'widget' }); P({ event: 'command', func: 'addEventListener', args: ['onStateChange'] }); }
+            else { ['finish', 'play', 'pause', 'timeupdate'].forEach(function (v) { P({ method: 'addEventListener', value: v }); }); P({ method: 'disableTextTrack' }); }
+          } catch (x) {}
+        }, ms);
+      });
+    });
+    box.appendChild(f);
+  }
+  setInterval(function () { try { wmTick(); } catch (x) {} }, 1000);
+  /* the spare has its first picture: parkedSaysPlaying has just paused it; put it back on its first second */
+  function wmSeen(f) {
+    if (!WM || WM.f !== f || WM.ready) return;
+    WM.ready = Date.now();
+    wmSay(f, 'seek', WM.st);
+  }
+  /* trade places; true when a warm frame took over */
+  function wmSwap(S, t, mu) {
+    var id = wmId(S), z = WM && WM.id === id && WM.ready ? WM : BK && BK.id === id ? BK : null;
+    if (!z || !z.f.isConnected || z.f === fr || !wmOK() || (IOS && !sndK[S.y ? 'y' : 'v'] && !mu)) return false;
+    var old = fr, f = z.f, had = i;
+    if (z === WM) WM = null; else BK = null;
+    if (old && old.tagName === 'IFRAME' && old._has && started) {
+      park(old);
+      wmSay(old, 'mute');
+      wmSay(old, 'seek', 0);
+      wmDrop(BK);
+      BK = { f: old, id: String(old._has), st: 0, ready: 1 };
+    } else if (old) park(old);
+    fr = f;
+    engs[f._k] = f;
+    f.classList.remove('pk-vo-park');
+    f.removeAttribute('aria-hidden');
+    f.tabIndex = 0;
+    f.title = 'Video player';
+    f._want = f._has = id;
+    f._retry = 0;
+    box.classList.remove('pk-sp');
+    clearTimeout(stT);
+    started = false; ended = false; ready = Date.now(); dur = 0; lastT = 0;
+    guard = Date.now() + 2500;
+    rmu = null;
+    mg = Date.now() + 2200;
+    if (covEl) { covEl._lift = 0; covEl.classList.remove('on', 'pz'); }
+    clearTimeout(covT);
+    muted = !!mu;
+    if (sndEl) sndEl.hidden = !mu;
+    /* the sound comes up over half a second, so the change is soft and never a click */
+    if (!mu) {
+      wmSay(f, 'vol', 0); wmSay(f, 'unmute');
+      [120, 240, 360, 480, 700, 1500].forEach(function (ms, n) { setTimeout(function () { if (fr === f && !muted) { wmSay(f, 'vol', Math.min(100, 25 * (n + 1))); if (n > 3) wmSay(f, 'unmute'); } }, ms); });
+      sndK[f._k] = true;
+    }
+    if (S.st) wmSay(f, 'seek', S.st);
+    wmSay(f, 'play');
+    PH.paused = false;
+    try { phPPsync(); } catch (x) {}
+    /* a spare that won't start is thrown away and the song loads the usual way */
+    stT = setTimeout(function () {
+      if (fr !== f || started) return;
+      wmClear();
+      f._k0 = f._k; delete engs[f._k]; f._k = '';
+      play(mu);
+    }, 3000);
+    chkSnd(f);
+    fill(t);
+    return true;
+  }
   /* Dec 18 (Zale): at the end of an episode, "Next episode in 5" with Play now and Cancel, then it plays on */
   function endNext() {
     if (!o || !Q[i + 1] || Q.length < 2) return step(1, 1);
+    /* Zale Dec 22 (newest word wins over the Dec 18 countdown): songs follow each other with one short, steady break, like a CD.
+       The "Next episode in 5" card stays only for full sets, where the next one is another hour */
+    var ft = Q[i] || {}; if (!(dur > 1200 || lastT > 1200 || /full set/i.test(String(ft.s || '') + ' ' + String((meta(ft) || {}).song || '')))) { if (cdT) return; cdT = setTimeout(function () { cdT = 0; if (o) step(1, 1); }, 350); return; }
     if (cdT) return;
     var nx = Q[i + 1], cd = box.querySelector('.pk-vo-cd');
     if (!cd) {
@@ -557,7 +679,7 @@
       cd.querySelector('i').textContent = 'in ' + cdN;
     }, 1000);
   }
-  function cdStop() { clearInterval(cdT); cdT = 0; var cd = box && box.querySelector('.pk-vo-cd'); if (cd) cd.classList.remove('on'); }
+  function cdStop() { clearInterval(cdT); clearTimeout(cdT); cdT = 0; var cd = box && box.querySelector('.pk-vo-cd'); if (cd) cd.classList.remove('on'); }
   var HLS = {}, nvEl = null;
   try {
     fetch('lx/hls.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
@@ -736,6 +858,7 @@
       return;
     }
     if (nvEl) park(nvEl);
+    if (wmSwap(S, t, !!mu)) return;
     /* Spotify has no playing signal to wait for, so it never gets the cover */
     if (S.sp) { if (covEl) covEl.classList.remove('on', 'pz'); } else covShow(t.th || (S.y && S.id ? 'https://i.ytimg.com/vi/' + S.id + '/hqdefault.jpg' : ''));
     /* one player for the whole run (Zale, Nov 15): the next song loads into the player that is already playing, so it keeps its sound and starts by itself */ var kk =
@@ -7922,6 +8045,8 @@
   /* paint the card for band i (no playing) */
   /* Zale Dec 22 11:36: one sheet and one lockup (see gbPaint). The title and the notes share one surface, so the video's color runs
      from the picture into the notes; the photo stays clean; the bar names the band and song in plain type */
+  /* a song goes in curly quotes; the Farm's rows carry a place and set time there ("Paddock \u00b7 Thu 6 PM"), which is not a song */
+  function gbSong(x) { return !x ? '' : /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b.*\d\s*[AP]M\b/i.test(x) ? x : '\u201c' + x + '\u201d'; }
   function gbOneCss() {
     if (document.getElementById('ds-one')) return;
     var st = document.createElement('style'); st.id = 'ds-one';
@@ -7962,7 +8087,7 @@
     var tb = g.querySelector('.gdk .tb'); if (tb) { var P1 = gbPhotos(t), yv = (String(t.u || '').match(/[?&]v=([\w-]{11})/) || String(t.u || '').match(/youtu\.be\/([\w-]{11})/) || String(t.u || '').match(/\/embed\/([\w-]{11})/) || [])[1], src1 = P1[0] || (yv ? 'https://i.ytimg.com/vi/' + yv + '/mqdefault.jpg' : '');   /* no photo: the video's own frame (Watch episodes) */
       if (!tb._dsErr) { tb._dsErr = 1; tb.addEventListener('error', function () { tb.style.visibility = 'hidden'; }); tb.addEventListener('load', function () { tb.style.visibility = ''; }); }
       if (tb.getAttribute('src') !== src1) { tb.style.visibility = src1 ? '' : 'hidden'; tb.src = src1; } if (t.po) tb.style.objectPosition = t.po; }
-    var dn = g.querySelector('.gdk .dn'); if (dn) { var bs1 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(bs1)) bs1 = ''; dn.querySelector('.dk').textContent = bs1 ? '\u201c' + bs1 + '\u201d' : barK; dn.querySelector('b').textContent = a; }
+    var dn = g.querySelector('.gdk .dn'); if (dn) { var bs1 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(bs1)) bs1 = ''; dn.querySelector('.dk').textContent = gbSong(bs1) || barK; dn.querySelector('b').textContent = a; }
     /* long names step the type down so they fit two lines, never an ellipsis (label standard) */
     function barFit(el) { if (!el) return; el.style.fontSize = ''; requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(el).fontSize) || 16; el.style.setProperty('-webkit-line-clamp', 'unset'); el.style.display = 'block'; var lh = fs * 1.1, rows = 2; while (el.scrollHeight > lh * rows + 2 && fs > 13) { if (fs <= 14 && rows === 2) { rows = 3; continue; } fs -= 1; lh = fs * 1.1; el.style.setProperty('font-size', fs + 'px', 'important'); }   /* two lines down to 14px, then a third line, floor 13px (text floor) */ } catch (x) {} }); }
     barFit(dn && dn.querySelector('b'));
@@ -7970,7 +8095,7 @@
     g.querySelector('.ds-ghook').textContent = shm && shm.key === 'lu27' ? gbHook(t) : '';
     /* Dec 20 13:01 (Zale: "what video is playing?"): the song, in curly quotes, under the name (label standard); placeholders never show */
     var sg0 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(sg0)) sg0 = '';
-    g.querySelector('.sg').textContent = sg0 ? '\u201c' + sg0 + '\u201d' : '';
+    g.querySelector('.sg').textContent = gbSong(sg0);
     var gs0 = g.querySelector('.ds-gsty'); if (gs0) gs0.textContent = '';   /* the new band's style words arrive with its notes */
     var sb = g.querySelector('.stb'), k = shm && shm.key === 'lu27' ? 'act' : 'past', X = k === 'act' ? null : { y: String(t.y || (shm && shm.y) || '') };
     sb.setAttribute('data-pkstar', k); sb.setAttribute('data-id', a);
