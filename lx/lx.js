@@ -1573,11 +1573,16 @@ function pkPick(box, opt) {
   function mount(host, key) {
     if (key === 'wait') { var rt = host.shadowRoot || host.attachShadow({ mode: 'open' }); if (host._k !== 'wait') { rt.innerHTML = ''; host._k = 'wait'; } return; }   // index still on its way: hold an empty frame
     if (!FONTS) { FONTS = 1; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'fonts.css'; document.head.appendChild(l); }
+    /* Dec 21 (Zale 17:30, jerky Lineup; design_home-342): the router renders again each time more site code arrives (15 times in the
+       first 5 s). A host already showing this page keeps its DOM: repainting it threw away the fold layer's classes and the scroll,
+       and the card jumped 60px twice. Only a new page or an empty host paints. */
+    if (host._k === key && host.shadowRoot && host.shadowRoot.childElementCount) { fpSync(host); return; }
     if (FR[key] && CSS) { paint(host, key, FR[key], CSS); return; }   // cached: draw in the same frame, no flash
     var need = FR[key] ? Promise.resolve(FR[key]) : fetchText(BASE + key + '.html').then(function (h) { FR[key] = h; return h; });
     var ready = CSS ? Promise.resolve(CSS) : fetchText(BASE + 'lx.css').then(function (c) { CSS = c; return c; });
     Promise.all([need, ready]).then(function (v) {
       if (host.getAttribute('data-k') !== key || !host.isConnected) { rerender(); return; }
+      if (host._k === key && host.shadowRoot && host.shadowRoot.childElementCount) return;   // Dec 21: an earlier mount already drew it
       paint(host, key, v[0], v[1]);
     }).catch(function () { try { MISS[key] = 1; rerender(); } catch (e) {} });   // Dec 17 (user_testing): a missing fragment is remembered, so the page says it's missing once instead of fetching it again and again
   }
