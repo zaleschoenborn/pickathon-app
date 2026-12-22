@@ -3301,3 +3301,17 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   display: block;
   text-wrap: balance;
 }
+
+/* Dec 21 (Zale 18:02, design_studio-1040): Summer camp slides say where they go */
+#pkh2 .h2-xcs .h2-xgo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 24px;
+  font: 600 16px/1.2 var(--ds-font-ui, inherit);
+  color: var(--ds-gold);
+  letter-spacing: .01em;
+}
+#pkh2 .h2-xcs .h2-xgo svg { width: 16px; height: 16px; color: inherit; stroke: currentColor; fill: none; }
+#pkh2 .h2-xcs .h2-xgo svg * { stroke: currentColor; }

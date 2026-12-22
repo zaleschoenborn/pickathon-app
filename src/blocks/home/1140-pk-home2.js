@@ -3814,6 +3814,10 @@ window.pkClimbRank = function (C, dd) {
             '</span>'
           : '') +
         (c.b ? '<span class="h2-xb2">' + esc(c.b) + '</span>' : '') +
+        /* Dec 21 (Zale 18:02, design_studio-1040): each slide says where the tap goes */
+        (c.xe || c.k === '__farm'
+          ? '<span class="h2-xgo">' + (c.k === '__farm' ? 'Open the Farm map' : 'See it on the Farm') + ' ' + CHEV + '</span>'
+          : '') +
         '</span></button></article>'
       );
     }).join('');
