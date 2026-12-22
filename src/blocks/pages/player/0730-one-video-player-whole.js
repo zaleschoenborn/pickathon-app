@@ -273,14 +273,54 @@
     if (!covEl) return;
     clearTimeout(covT);
     covEl._lift = 0; covEl._t = null; covEl._t0 = Date.now();
-    if (th) covEl.style.backgroundImage = 'url("' + String(th).replace(/"/g, '%22') + '")';
+    if (th) covPic(th);
     covEl.classList.remove('pz', 'off');
+    covEl.style.transition = 'none';
     covEl.classList.add('on');
-    /* the host may need a tap to start (autoplay refused): after 3 s with nothing playing, the cover offers its own play ring */
-    covT = setTimeout(function () {
-      if (!started && covEl.classList.contains('on')) covEl.classList.add('pz');
-    }, 3000);
+    void covEl.offsetWidth; covEl.style.transition = '';
+    covT = setTimeout(covWait, 3000);
   }
+  /* Zale Dec 22 12:29 (iPhone, Khruangbin: black window while loading, then a play ring with Pause in the bar below): the picture is
+     never one address only. The band's photo sits on top of the video's own still, so if one is slow or missing the other shows. */
+  function covPic(th) {
+    var id = '', L = [th];
+    try { var S0 = Q[i] && src(Q[i].u); if (S0 && S0.y) id = S0.id; } catch (x) {}
+    if (id && String(th).indexOf('ytimg') < 0) L.push('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
+    /* Zale Dec 22 12:41 (tapped Sturgill Simpson, still saw Sharon Van Etten): a picture that is swapped keeps showing the old band until
+       the new one has downloaded, so every video gets a new, empty picture; the old band is gone the moment you tap */
+    var old = covEl.querySelector('.cvi'); if (old) old.remove();
+    covEl.style.backgroundImage = 'none';
+    var im = document.createElement('img'), n = 0;
+    im.className = 'cvi'; im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'high');
+    try { if (Q[i] && Q[i].po) im.style.objectPosition = Q[i].po; } catch (x) {}
+    im.onload = function () { im.style.opacity = 1; };
+    im.onerror = function () { n++; if (L[n]) im.src = L[n]; else im.remove(); };
+    /* a slow photo doesn't hold the window empty: after 2.5 s the video's own still is tried instead */
+    setTimeout(function () { if (im.isConnected && !im.naturalWidth && n === 0 && L[1]) { n = 1; im.src = L[1]; } }, 2500);
+    im.src = L[0];
+    covEl.insertBefore(im, covEl.firstChild);
+  }
+  /* Nothing playing yet. Still loading: keep the picture and the spinner. The host has answered but didn't start (iPhone in Low Power
+     Mode refuses to start any video by itself), or nothing came in 12 s: say so everywhere at once, play ring above and Play below. */
+  function covWait() {
+    if (!covEl || started || !covEl.classList.contains('on') || !fr) return;
+    var age = Date.now() - (covEl._t0 || 0);
+    if ((!ready || Date.now() - ready < 2200 || fr._st === 3) && age < 12000) { covT = setTimeout(covWait, 500); return; }
+    covEl.classList.add('pz');
+    ldOff();
+    PH.paused = true;
+    phPPsync(); gbSync();
+  }
+  function stalled() { return !!(covEl && !started && covEl.classList.contains('on') && covEl.classList.contains('pz')); }
+  /* the one tap that starts a video that hasn't started: a dead frame is made again inside the tap; a live one is told to play, and if it
+     still refuses, the picture lifts so the video's own play button is under the finger */
+  function covKick() {
+    if (!fr) return;
+    if (!ready) { fr._k = ''; play(); gbSync(); return; }
+    covResume();
+    gbSync();
+  }
+  function gbSync() { try { if (GB.el && GB.st === 'play') gbIcons(!PH.paused); } catch (x) {} }
   /* Zale 00:51 (iPhone, after swipes the Womack Sisters photo never came off): a swiped-in video reuses the engine, which stays in
      "playing" and so never reports playing again; its clock moving forward is proof enough that the picture can go */
   function covClock(d) {
@@ -289,6 +329,14 @@
     var t = d.info.currentTime, p = covEl._t;
     covEl._t = t;
     return p != null && t > p + 0.2 && t < p + 5;
+  }
+  /* captions stay off by default (site rule); a reused frame turns them back on with a new video, so say it each time one starts */
+  function capOff(f) {
+    if (!f || !f.contentWindow || f._cc) return;
+    try {
+      if (f._k === 'y') { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['captions', 'track', {}] }), '*'); f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['captions'] }), '*'); }
+      else f.contentWindow.postMessage(JSON.stringify({ method: 'disableTextTrack' }), '*');
+    } catch (x) {}
   }
   function covOff() {
     if (!covEl || !covEl.classList.contains('on') || (box && box.classList.contains('pk-vo-still'))) return;
@@ -339,9 +387,13 @@
     PH.paused = false;
     phPPsync();
     started = false;
+    var f0 = fr;
     covT = setTimeout(function () {
-      if (!started) covEl.classList.add('pz');
-    }, 3000);
+      if (started || fr !== f0) return;
+      if (f0._k === 'y' && f0._st !== 3) covEl.classList.remove('on', 'pz'); else covEl.classList.add('pz');
+      PH.paused = true;
+      phPPsync(); gbSync();
+    }, 2000);
   }
 
   /* Dec 15 00:42 (Zale: paused a video, moved to another playlist, hit play, and the old one played too, on top): a parked engine
@@ -362,6 +414,7 @@
     var on = (d.event === 'onStateChange' && d.info === 1) || d.event === 'play' || d.event === 'playProgress' || d.event === 'timeupdate' ||
       (d.event === 'infoDelivery' && d.info && d.info.playerState === 1);
     if (!on) return;
+    try { setTimeout(function () { wmSeen(pk); }, 60); } catch (x) {}
     try {
       var w = pk.contentWindow;
       w.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
@@ -420,6 +473,7 @@
       ready = Date.now();
     /* Dec 5: YouTube's embed no longer sends onStateChange here, only infoDelivery, so the end of a clip was never seen and the run stopped. Advance on playerState 0, or when the clock reaches the end (or wraps back to the start from the end). Ignored for 2.5 s after a clip loads so stale messages from the old clip cannot skip one. */ var inf =
       d.event === 'infoDelivery' && d.info && typeof d.info === 'object' ? d.info : null;
+    if (inf && fr && typeof inf.playerState === 'number') fr._st = inf.playerState;
     if (inf && String(e.origin).indexOf('youtube') >= 0) {
       if (inf.duration > 0) dur = inf.duration;
       if (typeof inf.currentTime === 'number' && Q.length < 2) lastT = inf.currentTime;
@@ -445,10 +499,12 @@
       (d.event === 'infoDelivery' && d.info && d.info.playerState === 1) ||
       covClock(d)
     ) {
+      var late = !started;
       started = true;
       er = 0;
       ldOff();
       covOff();
+      if (late) { capOff(fr); setTimeout(function () { capOff(fr); }, 1500); if (PH.paused && !(PH.uz && Date.now() < PH.uz)) { PH.paused = false; phPPsync(); } setTimeout(gbSync, 0); }
       if (RS && Q[i] && Q[i].u === RS.u) { var rt = RS.t; RS = null; setTimeout(function () { seekTo(rt); }, 300); }
       /* Dec 18 (Zale 21:27-21:48, iPhone: the second tap was needed): a switch that iOS refused with sound was started muted; now that
          it is playing, its sound comes back without another tap */
@@ -533,9 +589,130 @@
       localStorage.setItem('pk-res-' + shm.key, JSON.stringify({ u: u, t: Math.round(t), at: Date.now() }));
     } catch (x) {}
   }, 4000);
+  /* Zale Dec 22 00:49 and 11:40 (no stall, "a constant break in the songs"): the next video is kept warm. Once this one has played
+     for a few seconds, a spare frame loads the next one silently and stops on its first picture; at the end, or on a tap, the two
+     frames trade places, so the change takes the same short time every time. The frame just left stays as the previous one. At most
+     one next and one previous are kept.
+     iPhone and iPad keep one frame: there the sound belongs to the frame the visitor tapped, and a swapped-in frame would come up
+     silent. ?warm=1 turns it on there for a test on a real phone; ?warm=0 turns it off. */
+  var WM = null, BK = null, wmTry = '', wmF = null, wmI = -1, wmAt = 0;
+  var wmFlag = (location.href.match(/[?&]warm=([01])/) || [])[1];
+  function wmOK() {
+    try { if (navigator.connection && navigator.connection.saveData) return false; } catch (x) {}
+    return wmFlag ? wmFlag === '1' : !IOS;
+  }
+  function wmId(S) { return S && !S.sp && !S.nv ? String((S.y ? S.id : S.vid) || '') : ''; }
+  function wmSay(f, a, v) {
+    try {
+      var y = f._k === 'y', w = f.contentWindow, m = y
+        ? { event: 'command', func: { play: 'playVideo', pause: 'pauseVideo', mute: 'mute', unmute: 'unMute', seek: 'seekTo', vol: 'setVolume' }[a], args: a === 'seek' ? [v, true] : a === 'vol' ? [v] : [] }
+        : a === 'seek' ? { method: 'setCurrentTime', value: v } : a === 'vol' ? { method: 'setVolume', value: v / 100 } : a === 'mute' || a === 'unmute' ? { method: 'setMuted', value: a === 'mute' } : { method: a };
+      w.postMessage(JSON.stringify(m), '*');
+    } catch (x) {}
+  }
+  function wmDrop(z) { if (z && z.f && z.f !== fr && engs[z.f._k] !== z.f) { try { z.f.remove(); } catch (x) {} } }
+  function wmClear() { wmDrop(WM); wmDrop(BK); WM = BK = null; wmTry = ''; }
+  function wmTick() {
+    if (!o || !box || !fr || !started || PH.paused || document.hidden || Q.length < 2 || !wmOK() || castOn()) return;
+    if (wmF !== fr || wmI !== i) { wmF = fr; wmI = i; wmAt = Date.now(); return; }
+    if (Date.now() - wmAt < 5000) return;
+    if (o.classList.contains('pk-vo-idle')) return;
+    var j = (i + 1) % Q.length, g0 = 0;
+    while (Q[j] && Q[j].still && g0++ < Q.length) j = (j + 1) % Q.length;
+    var S = Q[j] && !Q[j].still ? src(Q[j].u) : null, id = wmId(S);
+    if (!id || j === i || (WM && WM.id === id && WM.f.isConnected) || (BK && BK.id === id && BK.f.isConnected) || wmTry === i + '|' + id) return;
+    wmTry = i + '|' + id;
+    wmDrop(WM);
+    var f = document.createElement('iframe');
+    f.src = S.y ? S.s.replace('autoplay=1', 'autoplay=1&mute=1') : S.s.replace('autoplay=1', 'autoplay=1&muted=1');
+    f.title = 'Next video';
+    f.setAttribute('aria-hidden', 'true');
+    f.tabIndex = -1;
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f._k = S.y ? 'y' : 'v';
+    f._has = f._y0 = id;
+    f.classList.add('pk-vo-park');
+    WM = { f: f, id: id, st: S.st || 0, ready: 0 };
+    f.addEventListener('load', function () {
+      [300, 1200, 2500].forEach(function (ms) {
+        setTimeout(function () {
+          try {
+            var P = function (x) { f.contentWindow.postMessage(JSON.stringify(x), '*'); };
+            if (f._k === 'y') { P({ event: 'listening', id: 1, channel: 'widget' }); P({ event: 'command', func: 'addEventListener', args: ['onStateChange'] }); }
+            else { ['finish', 'play', 'pause', 'timeupdate'].forEach(function (v) { P({ method: 'addEventListener', value: v }); }); P({ method: 'disableTextTrack' }); }
+          } catch (x) {}
+        }, ms);
+      });
+    });
+    box.appendChild(f);
+  }
+  setInterval(function () { try { wmTick(); } catch (x) {} }, 1000);
+  /* the spare has its first picture: parkedSaysPlaying has just paused it; put it back on its first second */
+  function wmSeen(f) {
+    if (!WM || WM.f !== f || WM.ready) return;
+    WM.ready = Date.now();
+    wmSay(f, 'seek', WM.st);
+  }
+  /* trade places; true when a warm frame took over */
+  function wmSwap(S, t, mu) {
+    var id = wmId(S), z = WM && WM.id === id && WM.ready ? WM : BK && BK.id === id ? BK : null;
+    if (!z || !z.f.isConnected || z.f === fr || !wmOK() || (IOS && !sndK[S.y ? 'y' : 'v'] && !mu)) return false;
+    var old = fr, f = z.f, had = i;
+    if (z === WM) WM = null; else BK = null;
+    if (old && old.tagName === 'IFRAME' && old._has && started) {
+      park(old);
+      wmSay(old, 'mute');
+      wmSay(old, 'seek', 0);
+      wmDrop(BK);
+      BK = { f: old, id: String(old._has), st: 0, ready: 1 };
+    } else if (old) park(old);
+    fr = f;
+    engs[f._k] = f;
+    f.classList.remove('pk-vo-park');
+    f.removeAttribute('aria-hidden');
+    f.tabIndex = 0;
+    f.title = 'Video player';
+    f._want = f._has = id;
+    f._retry = 0;
+    box.classList.remove('pk-sp');
+    clearTimeout(stT);
+    started = false; ended = false; ready = Date.now(); dur = 0; lastT = 0;
+    guard = Date.now() + 2500;
+    rmu = null;
+    mg = Date.now() + 2200;
+    if (covEl) { covEl._lift = 0; covEl.classList.remove('on', 'pz'); }
+    clearTimeout(covT);
+    muted = !!mu;
+    if (sndEl) sndEl.hidden = !mu;
+    /* the sound comes up over half a second, so the change is soft and never a click */
+    if (!mu) {
+      wmSay(f, 'vol', 0); wmSay(f, 'unmute');
+      [120, 240, 360, 480, 700, 1500].forEach(function (ms, n) { setTimeout(function () { if (fr === f && !muted) { wmSay(f, 'vol', Math.min(100, 25 * (n + 1))); if (n > 3) wmSay(f, 'unmute'); } }, ms); });
+      sndK[f._k] = true;
+    }
+    if (S.st) wmSay(f, 'seek', S.st);
+    wmSay(f, 'play');
+    PH.paused = false;
+    try { phPPsync(); } catch (x) {}
+    /* a spare that won't start is thrown away and the song loads the usual way */
+    stT = setTimeout(function () {
+      if (fr !== f || started) return;
+      wmClear();
+      f._k0 = f._k; delete engs[f._k]; f._k = '';
+      play(mu);
+    }, 3000);
+    chkSnd(f);
+    fill(t);
+    return true;
+  }
   /* Dec 18 (Zale): at the end of an episode, "Next episode in 5" with Play now and Cancel, then it plays on */
   function endNext() {
     if (!o || !Q[i + 1] || Q.length < 2) return step(1, 1);
+    /* Zale Dec 22 (newest word wins over the Dec 18 countdown): songs follow each other with one short, steady break, like a CD.
+       The "Next episode in 5" card stays only for full sets, where the next one is another hour */
+    var ft = Q[i] || {}; if (!(dur > 1200 || lastT > 1200 || /full set/i.test(String(ft.s || '') + ' ' + String((meta(ft) || {}).song || '')))) { if (cdT) return; cdT = setTimeout(function () { cdT = 0; if (o) step(1, 1); }, 350); return; }
     if (cdT) return;
     var nx = Q[i + 1], cd = box.querySelector('.pk-vo-cd');
     if (!cd) {
@@ -557,7 +734,7 @@
       cd.querySelector('i').textContent = 'in ' + cdN;
     }, 1000);
   }
-  function cdStop() { clearInterval(cdT); cdT = 0; var cd = box && box.querySelector('.pk-vo-cd'); if (cd) cd.classList.remove('on'); }
+  function cdStop() { clearInterval(cdT); clearTimeout(cdT); cdT = 0; var cd = box && box.querySelector('.pk-vo-cd'); if (cd) cd.classList.remove('on'); }
   var HLS = {}, nvEl = null;
   try {
     fetch('lx/hls.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
@@ -598,6 +775,7 @@
     ended = true;
     if (box) box.classList.add('pk-vo-still');
     if (covEl) {
+      var ci0 = covEl.querySelector('.cvi'); if (ci0) ci0.remove();
       covEl.style.backgroundImage = t.th ? 'url("' + String(t.th).replace(/"/g, '%22') + '")' : '';
       covEl.style.backgroundPosition = t.po || '';
       covEl.classList.toggle('none', !t.th);
@@ -736,6 +914,7 @@
       return;
     }
     if (nvEl) park(nvEl);
+    if (wmSwap(S, t, !!mu)) return;
     /* Spotify has no playing signal to wait for, so it never gets the cover */
     if (S.sp) { if (covEl) covEl.classList.remove('on', 'pz'); } else covShow(t.th || (S.y && S.id ? 'https://i.ytimg.com/vi/' + S.id + '/hqdefault.jpg' : ''));
     /* one player for the whole run (Zale, Nov 15): the next song loads into the player that is already playing, so it keeps its sound and starts by itself */ var kk =
@@ -2672,7 +2851,7 @@
         if (!covEl.classList.contains('pz')) return;
         e.preventDefault();
         e.stopPropagation();
-        covResume();
+        if (stalled()) covKick(); else { covResume(); gbSync(); }
       });
       box.appendChild(covEl);
       scrMake();
@@ -3478,6 +3657,7 @@
       /* Zale Dec 21 00:36: one band to the next is a crossfade, not a cut: the next band's picture dissolves in over the last frame, then
          dissolves away into the new video */
       '.pk-vo-cov{position:absolute;inset:0;z-index:2;background:#000 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .9s ease}',
+      '.pk-vo-cov .cvi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0;transition:opacity .2s;pointer-events:none}',
       '.pk-vo-cov.on{opacity:1;transition:opacity .7s ease}',
       '.pk-vo-vtap,.pk-vo-scr{display:none}.pk-vo-vm .pk-vo-vtap{display:block;position:absolute;inset:0 0 22px;z-index:1}',
       '.pk-vo-vm .pk-vo-scr{display:block;position:absolute;left:0;right:0;bottom:0;height:22px;z-index:3;cursor:pointer;touch-action:none;outline:0}',
@@ -5386,6 +5566,7 @@
   setInterval(function () { try { var cb = box && box.querySelector('.pk-cast'); if (cb) cb.hidden = !phCastOk(); } catch (x) {} }, 1000);
   function phPPsync() {
     if (!o) return;
+    __dsT(o, 'ds-mp', !!PH.paused);   /* a paused mini player can be put away: its X shows in the list button's place */
     [].forEach.call(o.querySelectorAll('.pk-vo-shf [data-ctl="pp"], .pk-vo-lnh [data-ctl="pp"]'), function (b) {
       var pz = !!PH.paused;
       if (b._pz === pz) return;
@@ -6676,12 +6857,17 @@
     if (dskOn() || dskMQ()) return;
     dcTLLoad(String(k || '').replace(/^a\//, '')).then(function (T) {
       var ol = root.querySelector('ol.ap2-line-l');
-      if (!T || !ol || ol._tl) return;
+      if (!ol || ol._tl) return;
+      /* Zale Dec 22 12:36: "Read the rest of the timeline" opened one point, out of order, under Today. That drawer belonged to the short
+         feed; the timeline here is whole, so the drawer goes and any later Pickathon year it held takes its place by date. */
+      var old = ol.querySelectorAll(':scope > li.ap2-m').length, rst = root.querySelector('details.ap2f-rest');
+      if (rst) { [].forEach.call(rst.querySelectorAll('ol>li'), function (li) { ol.appendChild(li); }); rst.remove(); }
+      if (!T) return;
       var it = dcFromTL(T, { beats: [] });
       var pk = {};
       [].forEach.call(ol.querySelectorAll(':scope > li.ap2-s'), function (li) { pk[li.getAttribute('data-sy')] = li; });
       var pys = Object.keys(pk).sort(), first = pys[0] || '9999';
-      var old = ol.querySelectorAll(':scope > li.ap2-m').length, add = it.filter(function (b) { return b.kind !== 'pk' && b.kind !== 'tier'; }).length;
+      var add = it.filter(function (b) { return b.kind !== 'pk' && b.kind !== 'tier'; }).length;
       if (add < old) return;   /* never show less than the feed did */
       var E = function (x) { return String(x || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
       var sty = function (b) { var y = String(b.y || '').slice(-4); return '--w:' + (2 + 0.5 * (b.t || 0)) + ';--lc:' + (y >= first ? '#4f8a4a' : '#6b655e'); };
@@ -6722,6 +6908,13 @@
       var lw = it.length ? it[it.length - 1] : null;
       out.push('<li class="ap2-m ap2-end" style="--w:' + (2 + 0.5 * ((lw && lw.t) || 0)) + ';--lc:#4f8a4a"><i class="ap2-mk mk-end" aria-hidden="true"></i><span class="ap2-md"><b>Today</b></span></li>');
       ol.innerHTML = out.join('');
+      /* Zale Dec 22 12:41 ("the timeline obviously can't get smaller"): the Pickathon rows came with the old feed's thicker line. One scale
+         now, and the line only ever holds or grows from top to bottom */
+      var wmx = 0, tmx = 0;
+      [].forEach.call(ol.children, function (li) {
+        var tt = li.getAttribute('data-t'); if (tt != null) tmx = Math.max(tmx, +tt || 0);
+        wmx = Math.max(wmx, 2 + 0.5 * tmx); li.style.setProperty('--w', wmx);
+      });
       ol._tl = 1;
       if (!root.querySelector('#pk-tl-end')) {
         var st = document.createElement('style');
@@ -7190,17 +7383,22 @@
     var tk = /^#\/tickets/.test(location.hash || '') || HT.classList.contains('pk-tkframe');   /* the Tickets steps, or Home's ticket frame */
     __dsT(HT, 'ds-dk', on && !tk); __dsT(HT, 'ds-dk-tk', on && tk);
     if (!on) { clearInterval(dkT); dkT = 0; return; }
-    var tb = dkTabH();
+    /* while the tabs are sunk or still rising, the bar keeps the place it had above them, so both land together */
+    var tb = tk || HT.classList.contains('pk-tkback') ? parseFloat(o.style.getPropertyValue('--pkTab')) || 0 : dkTabH();
     if (o.style.getPropertyValue('--pkTab') !== tb + 'px') o.style.setProperty('--pkTab', tb + 'px');
     HT.style.setProperty('--ds-dkb', (o.getBoundingClientRect().height + 16) + 'px');
     if (!dkT) dkT = setInterval(dkTab, 600);
   }
+  window.__dsDkTab = dkTab;
   window.addEventListener('hashchange', function () { setTimeout(dkTab, 60); setTimeout(dkTab, 500); });
   (function () {
     if (document.getElementById('ds-dk-css')) return;
     var st = document.createElement('style'); st.id = 'ds-dk-css';
     st.textContent = 'html.ds-dk #root main::after{content:"";display:block;height:var(--ds-dkb,100px);pointer-events:none}' +
-      'html.ds-dk-tk .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){visibility:hidden!important;pointer-events:none!important}';
+'@media (max-width:899px){.pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){transition:translate .38s cubic-bezier(.32,.72,.2,1),visibility 0s!important}}' +
+      'html.ds-dk-tk .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz),html.pk-tkframe .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){visibility:hidden!important;pointer-events:none!important}' +
+      '@media (max-width:899px){html.ds-dk-tk .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz),html.pk-tkframe .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){translate:0 calc(100% + var(--pkTab,0px) + 16px);transition:translate .38s cubic-bezier(.4,0,.7,.4),visibility 0s .38s!important}}' +
+      '@media (prefers-reduced-motion:reduce){.pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){transition:none!important}}';
     document.head.appendChild(st);
   })();
   function phDock(on) {
@@ -7922,6 +8120,8 @@
   /* paint the card for band i (no playing) */
   /* Zale Dec 22 11:36: one sheet and one lockup (see gbPaint). The title and the notes share one surface, so the video's color runs
      from the picture into the notes; the photo stays clean; the bar names the band and song in plain type */
+  /* a song goes in curly quotes; the Farm's rows carry a place and set time there ("Paddock \u00b7 Thu 6 PM"), which is not a song */
+  function gbSong(x) { return !x ? '' : /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b.*\d\s*[AP]M\b/i.test(x) ? x : '\u201c' + x + '\u201d'; }
   function gbOneCss() {
     if (document.getElementById('ds-one')) return;
     var st = document.createElement('style'); st.id = 'ds-one';
@@ -7960,9 +8160,10 @@
     g.querySelector('.gsl .ds-gt').textContent = a;
     var pn0 = g.querySelector('.gpin'); if (pn0) { var mk0 = g.querySelector('.kk img'); pn0.querySelector('img').src = (mk0 && gbMark()) || ''; pn0.querySelector('small').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : ''); pn0.querySelector('b').textContent = a; }
     var tb = g.querySelector('.gdk .tb'); if (tb) { var P1 = gbPhotos(t), yv = (String(t.u || '').match(/[?&]v=([\w-]{11})/) || String(t.u || '').match(/youtu\.be\/([\w-]{11})/) || String(t.u || '').match(/\/embed\/([\w-]{11})/) || [])[1], src1 = P1[0] || (yv ? 'https://i.ytimg.com/vi/' + yv + '/mqdefault.jpg' : '');   /* no photo: the video's own frame (Watch episodes) */
-      if (!tb._dsErr) { tb._dsErr = 1; tb.addEventListener('error', function () { tb.style.visibility = 'hidden'; }); tb.addEventListener('load', function () { tb.style.visibility = ''; }); }
-      if (tb.getAttribute('src') !== src1) { tb.style.visibility = src1 ? '' : 'hidden'; tb.src = src1; } if (t.po) tb.style.objectPosition = t.po; }
-    var dn = g.querySelector('.gdk .dn'); if (dn) { var bs1 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(bs1)) bs1 = ''; dn.querySelector('.dk').textContent = bs1 ? '\u201c' + bs1 + '\u201d' : barK; dn.querySelector('b').textContent = a; }
+      if (!tb._dsErr) { tb._dsErr = 1; tb.addEventListener('error', function () { var u2 = tb._yv; if (u2 && tb.getAttribute('src') !== u2) { tb.src = u2; return; } tb.style.visibility = 'hidden'; }); tb.addEventListener('load', function () { tb.style.visibility = ''; }); }
+      tb._yv = yv ? 'https://i.ytimg.com/vi/' + yv + '/mqdefault.jpg' : '';
+      if (tb._s1 !== src1) { tb._s1 = src1; tb.style.visibility = 'hidden'; tb.src = src1; } if (t.po) tb.style.objectPosition = t.po; }
+    var dn = g.querySelector('.gdk .dn'); if (dn) { var bs1 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(bs1)) bs1 = ''; dn.querySelector('.dk').textContent = gbSong(bs1) || barK; dn.querySelector('b').textContent = a; }
     /* long names step the type down so they fit two lines, never an ellipsis (label standard) */
     function barFit(el) { if (!el) return; el.style.fontSize = ''; requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(el).fontSize) || 16; el.style.setProperty('-webkit-line-clamp', 'unset'); el.style.display = 'block'; var lh = fs * 1.1, rows = 2; while (el.scrollHeight > lh * rows + 2 && fs > 13) { if (fs <= 14 && rows === 2) { rows = 3; continue; } fs -= 1; lh = fs * 1.1; el.style.setProperty('font-size', fs + 'px', 'important'); }   /* two lines down to 14px, then a third line, floor 13px (text floor) */ } catch (x) {} }); }
     barFit(dn && dn.querySelector('b'));
@@ -7970,7 +8171,7 @@
     g.querySelector('.ds-ghook').textContent = shm && shm.key === 'lu27' ? gbHook(t) : '';
     /* Dec 20 13:01 (Zale: "what video is playing?"): the song, in curly quotes, under the name (label standard); placeholders never show */
     var sg0 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(sg0)) sg0 = '';
-    g.querySelector('.sg').textContent = sg0 ? '\u201c' + sg0 + '\u201d' : '';
+    g.querySelector('.sg').textContent = gbSong(sg0);
     var gs0 = g.querySelector('.ds-gsty'); if (gs0) gs0.textContent = '';   /* the new band's style words arrive with its notes */
     var sb = g.querySelector('.stb'), k = shm && shm.key === 'lu27' ? 'act' : 'past', X = k === 'act' ? null : { y: String(t.y || (shm && shm.y) || '') };
     sb.setAttribute('data-pkstar', k); sb.setAttribute('data-id', a);
@@ -8313,6 +8514,8 @@
   }
   function gbPP() {
     if (GB.st === 'play') {
+      if (stalled()) { covKick(); return; }
+      if (fr && PH.paused && !started) { phPP(); gbSync(); return; }
       if (gbDeep()) { if (fr) phPP(); PH.ppT = Date.now(); gbIcons(!PH.paused); setTimeout(function () { gbIcons(!PH.paused); }, 250); return; }
       if (fr && !PH.paused) phPP();
       gbState('card', true);
@@ -8527,7 +8730,9 @@
        first: the top-left button turns into Back and a pull down returns there, before it ever minimizes */
     var st = PH.dcStk || [];
     if (st.length) { var p = st.pop(); PH._dcBackGo = 1; try { show(p.Q, p.lab, true, p.yr, p.ctx, p.i); } finally { PH._dcBackGo = 0; } return; }
-    if (GB.st === 'play' && fr && !PH.paused) { phDock(true); return; }
+    /* Zale Dec 22 12:41 ("this time there was no mini player"): once a video has been started, shrinking always leaves the mini player,
+       playing, paused or still loading; only a card nobody pressed play on goes away */
+    if (fr && (GB.st === 'play' || (GB.loaded === i && GB.el && GB.el.classList.contains('has-played')))) { phDock(true); return; }
     phBack();
   }
   function gbOpen() {
@@ -8575,7 +8780,7 @@
       var vh = gbVH();
       if (Math.abs(vh - (parseFloat(g.style.getPropertyValue('--gb-vh')) || 0)) > 2) g.style.setProperty('--gb-vh', vh + 'px');
       try { var T = nowT(), D = dur || 0; var pw = D > 0 ? Math.min(100, (T / D) * 100).toFixed(2) + '%' : '0'; g.querySelectorAll('.pr i').forEach(function (e) { e.style.width = pw; }); if (GB.mini) GB.mini.querySelectorAll('.pr i').forEach(function (e) { e.style.width = pw; }); } catch (x) {}
-      if (PH.paused && Date.now() > (PH.ppT || 0) + 600 && ready && !gbDeep()) gbState('card', true);
+      if (PH.paused && started && Date.now() > (PH.ppT || 0) + 600 && ready && !gbDeep()) gbState('card', true);
       else if (gbDeep()) gbIcons(!PH.paused);
     }
     GB.n = (GB.n || 0) + 1;
@@ -8677,6 +8882,7 @@
       /* Dec 20 14:33 (Zale): minimized, the bar turns to glass and shows a bigger handle */
       '.pk-gbm .qu{width:40px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}',
       '.pk-gbm .ds-px{display:none;width:40px;height:44px;flex:none;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}.pk-gbm .ds-px svg{width:22px;height:22px}',
+      '.pk-vo.ds-mp .pk-gbm .ds-px:not(#pkz#pkz){display:grid!important}.pk-vo.ds-mp .pk-gbm .qu:not(#pkz#pkz){display:none!important}' +
       '.pk-vo.ds-parked .pk-gbm .ds-px{display:grid}.pk-vo.ds-parked .pk-gbm .qu:not(#pkz#pkz){display:none!important}',
       '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){background:rgba(44,38,40,.86)!important;-webkit-backdrop-filter:blur(24px) saturate(1.4)!important;backdrop-filter:blur(24px) saturate(1.4)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.25),0 12px 34px rgba(0,0,0,.45)!important}',
       '.pk-gbm .ds-gk:not(#pkz),.pk-gbc .gdk .dn .dk{white-space:nowrap;overflow:hidden}',
