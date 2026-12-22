@@ -253,7 +253,8 @@
       st = 0,
       moved = false,
       stopTap = false,
-      tdn = 0;
+      tdn = 0,
+      lastScrollT = null;   /* Dec 22: this was read below but never declared, so a tap right after a scroll threw an error instead of being checked */
     var lastY = new WeakMap();
     window.addEventListener(
       'scroll',
@@ -272,6 +273,7 @@
         )
           return;
         lastScroll = Date.now();
+        lastScrollT = t;
         if (st) moved = true;
       },
       { capture: true, passive: true }
@@ -321,6 +323,9 @@
         moved = false;
         stopTap = false;
         if (!bad) return;
+        /* Zale Dec 22 00:40 ("nothing I did stopped it"): the open player's own controls never scroll, so a tap on them is never a
+           scroll that ended on a button. Pause, sound, next, close and the bar always get their tap. */
+        if (e.target && e.target.closest && e.target.closest('.pk-vo .ds-vc,.pk-vo .pk-gbm,.pk-vo .gsl,.pk-vo .gdk,.pk-vo .ctl,.pk-vo .gc,.pk-vo .gplay,.pk-vo .pk-vo-snd,.pk-vo .pk-bar,.pk-dkb')) return;
         var el = e.target && e.target.closest ? e.target.closest('input,select,textarea,label') : null;
         if (el) return;
         e.preventDefault();
