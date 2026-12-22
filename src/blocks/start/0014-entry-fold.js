@@ -792,6 +792,22 @@
   document.addEventListener('scroll', onScroll, true);
   addEventListener('resize', function () { F.forEach(align); fold(); if (FM) { farmMeasure(); farmFold(); } });
   setInterval(function () { run(); farm(); }, 400);
+  /* L&W -431 (Zale 17:30, the Lineup jerk): set the fold up in the same frame the page's entry card first draws, not up to 400 ms later.
+     A watcher on the page (and inside Lineup & Watch's shadow root) runs the setup before the browser paints new entry markup */
+  (function () {
+    var pend = 0, seen = [];
+    var hit = function (L) {
+      for (var k = 0; k < L.length; k++) {
+        var a = L[k].addedNodes; for (var j = 0; j < a.length; j++) { var n = a[j]; if (n.nodeType !== 1) continue;
+          if (n.matches && n.matches('.lub,.ss-op,.lx-host,.sx-gl') || (n.querySelector && n.querySelector('.lub,.ss-op.gl,.lx-host,.sx-gl'))) return true; }
+      }
+      return false;
+    };
+    var go = function (L) { if (pend || !hit(L)) return; pend = 1; try { watchHosts(); run(); } catch (x) {} pend = 0; };
+    var mo = new MutationObserver(go);
+    var watchHosts = function () { document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (R && seen.indexOf(R) < 0) { seen.push(R); mo.observe(R, { childList: true, subtree: true }); } }); };
+    try { mo.observe(document.body || document.documentElement, { childList: true, subtree: true }); watchHosts(); } catch (x) {}
+  })();
 
   /* Farm one glass unit (Zale Dec 21 12:14-12:26, mock farm_one_glass_unit_dec21_draft3; Design: Sitewide Rules builds it, the Farm
      only provides its card). While something plays on the phone Farm:
