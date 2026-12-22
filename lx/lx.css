@@ -2808,6 +2808,14 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ring.lg:not(#pkz) svg{width:24px!important;height:24px!important;margin-left:3px!important}
 .card .ring:not(.lg):not(.xl):not(#pkz),.card .ring.sm:not(#pkz){width:36px!important;height:36px!important;top:38%!important;left:50%!important;transform:translate(-50%,-50%)!important}
 .card .ring:not(.lg):not(.xl):not(#pkz) svg{width:16px!important;height:16px!important;margin-left:2px!important}
+/* Dec 21 (Zale 17:52, "fix all your pages that jerk"): the then-and-now slide moved each name by animating top and font-size, which
+   lays the whole list out again every frame (a run of small layout shifts on every past summer). The names now keep their "then" box
+   and travel to "now" with transform only: translate to the new row, scale to the new size, anchored at the right edge. */
+.ssn:not(#pkz){transition:transform 1.2s cubic-bezier(.45,0,.2,1),color .8s ease .4s,opacity .6s!important;transform-origin:100% 0;will-change:transform}
+.ss-r.now .ssn:not(#pkz){top:var(--yt)!important;font-size:calc(var(--zt)*1px*var(--kd,1))!important;transform:translateY(calc(var(--yn) - var(--yt))) scale(calc(var(--zn) / var(--zt)))}
+@media(max-width:900px){
+  .ss-r.now .ssn:not(#pkz){top:var(--pt)!important;font-size:calc((16 + (var(--zt) - 20) * .45) * 1px * var(--k,1))!important;transform:translateY(calc(var(--pn) - var(--pt))) scale(calc((16 + (var(--zn) - 20) * .45) / (16 + (var(--zt) - 20) * .45)))}
+}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
