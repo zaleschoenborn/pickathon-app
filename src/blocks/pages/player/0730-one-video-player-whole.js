@@ -6866,6 +6866,46 @@
      the places they played with each place's mark (two lines at most, however many summers), Follow in the one round style, and Watch
      all beside Listen as one row. The timeline and If you like follow as before. */
   var ABS = { 'mt hood stage': 'mountain_stage', 'mt. hood stage': 'mountain_stage', 'mountain stage': 'mountain_stage', 'the slab': 'slab', 'the edge': 'edge', 'on the farm': 'on_the_farm', 'on the farm sessions': 'on_the_farm' };
+  /* Zale Dec 21 15:36: Listen remembers the visitor's music app. The first tap asks once (the sitewide chooser), every tap after opens
+     the act's Pickathon year playlist in that app, and the button carries that app's mark. With no year playlist the act's own link opens */
+  var LSV = { sp: 'Spotify', am: 'Apple Music', yt: 'YouTube Music', az: 'Amazon Music', td: 'Tidal' };
+  var LSI = {
+    sp: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' + DKI.spotify + '</svg>',
+    am: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17 3.2v11.3a3 3 0 1 1-1.6-2.7V7.4L9.6 8.6v7.9a3 3 0 1 1-1.6-2.7V5.6z"/></svg>',
+    yt: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></svg>',
+    az: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>',
+    td: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 6l3 3-3 3-3-3zM6 6l3 3-3 3-3-3zM18 6l3 3-3 3-3-3zM12 12l3 3-3 3-3-3z"/></svg>'
+  };
+  var lsPL = null;
+  function lsData() { if (!lsPL) lsPL = fetch('data.json').then(function (r) { return r.json(); }).then(function (d) { return (d && d.playlists) || {}; }).catch(function () { return {}; }); return lsPL; }
+  function lsSvc() { try { return localStorage.getItem('pk-svc') || ''; } catch (x) { return ''; } }
+  function lsYearPl(PL, yrs) {
+    var by = {}; if (PL.main) { var my = (/(\d{4})/.exec(PL.main.n || '') || [])[1]; if (my) by[my] = PL.main; }
+    (PL.past || []).forEach(function (q) { var y = String(q.y || ''); if (y && !by[y] && /lineup|artists/i.test(q.n || '')) by[y] = q; });
+    var ys = (yrs || []).map(String).filter(function (y) { return by[y]; }).sort();
+    return ys.length ? by[ys[ys.length - 1]] : null;
+  }
+  function lsPaint(ls) {
+    var v = lsSvc(), ic = LSI[v], sv = ls.querySelector('svg');
+    if (ic && sv) { var t = document.createElement('i'); t.innerHTML = ic; sv.replaceWith(t.firstChild); }
+    if (v) ls.setAttribute('aria-label', 'Listen on ' + LSV[v]);
+  }
+  function lsWire(ls, yrs) {
+    if (ls._dsLs) return; ls._dsLs = 1; lsPaint(ls);
+    ls.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var own = ls.getAttribute('href') || '';
+      var go = function (v) {
+        lsPaint(ls);
+        lsData().then(function (PL) {
+          var P = lsYearPl(PL, yrs), u = (P && (P[v] || P.sp)) || own;
+          if (!u) return;
+          if (window.__pkOpenMusic) window.__pkOpenMusic(u); else window.open(u, '_blank', 'noopener');
+        });
+      };
+      if (window.__pkWithSvc) window.__pkWithSvc(go); else go('sp');
+    }, true);
+  }
   function phAbout(root, html, host) {
     var top = root.querySelector('.ap2-top'), story = root.querySelector('.ap2f-story');
     if (!top || !story || root.querySelector('.ds-ab-f')) return;
@@ -6905,7 +6945,7 @@
     if (all || ls) {
       var b = document.createElement('div'); b.className = 'ds-ab-b';
       if (all) { var sp = all.querySelector('span'); if (sp) sp.textContent = sp.textContent.replace(/\s*videos?$/i, ''); b.appendChild(all); }
-      if (ls) b.appendChild(ls);
+      if (ls) { b.appendChild(ls); try { lsWire(ls, yrs); } catch (x) {} }
       f.parentNode.insertBefore(b, f.nextSibling);
       if (act && !act.children.length) act.classList.add('ds-ab-moved');
     }
