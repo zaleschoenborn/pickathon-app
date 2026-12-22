@@ -2084,7 +2084,9 @@
   function glHere(k) { return GLX.filter(function (q) { return q[0] !== 'Sustainability' && glGal(q[0], k).length && glHas(q[0], k); }).map(function (q) { return q[0]; }); }
   function glLk(e) { for (var j = 0; j < GLX.length; j++) if (GLX[j][0] === e) return GLX[j][1]; return String(e || '').toLowerCase(); }
   function glNm(k) { return (((data() || {}).hoods || {})[k] || {}).n || ''; }
-  function glGal(e, k) { var g = ((window.pkplPlaceGal17 || {})[k] || {})[glLk(e)] || []; if (g.length) return g; return xpPhotos(e, k).map(function (z) { return { i: z.i, p: z.p, y: '', who: '' }; }); }
+  function glGal(e, k) { var g = ((window.pkplPlaceGal17 || {})[k] || {})[glLk(e)] || []; if (g.length) return g; var x = xpPhotos(e, k).map(function (z) { return { i: z.i, p: z.p, y: '', who: '' }; }); if (x.length) return x;
+    /* Dec 22: a place with real sets for this lineup but no photo for it yet (Cherry Hill DJs) still shows, on its own place photos; Photo Catalog asked for DJ shots */
+    if (glLk(e) === 'djs' && GLHAS && GLHAS[k + '|djs']) { var G = (window.pkplPlaceGal17 || {})[k] || {}; for (var q in G) if (G[q] && G[q].length) return G[q]; } return []; }
   /* Dec 20 (Studio -904): a schedule guide lists only places that have listings in it (no Music at Curation; no DJs at Market, Courtyard or Curation; no Wellness at the Courtyard) */
   var GLKEEP = { 'courtyard|djs': 1, 'market|djs': 1 };   /* Zale's rulings beat the 2026 stand-in schedule: Courtyard DJs (Dec 20 20:44), Market DJs (Dec 21 01:57) */
   var GLSCH = { music: 1, djs: 1, wellness: 1, family: 1, literary: 1, comedy: 1 }, GLHAS = null;
@@ -2094,7 +2096,7 @@
     if (!GLHAS) { GLHAS = {}; var SH = {}; d.stages.forEach(function (x) { SH[x.id] = x.h; }); d.sets.forEach(function (z) { var h = SH[z.st]; if (h) GLHAS[h + '|' + z.l] = 1; }); }
     return !!GLHAS[k + '|' + lk] || GLKEEP[k + '|' + lk];   /* Zale Dec 20 20:44: the Courtyard hosts DJs even where the 2026 stand-in schedule has no booth sets */
   }
-  function glPlaces(e) { var H = (data() || {}).hoods || {}; var L = []; try { L = xpPlaces(e); } catch (x) { } return L.filter(function (k) { return H[k] && glGal(e, k).length && glHas(e, k); }); }
+  function glPlaces(e) { var H = (data() || {}).hoods || {}; var L = []; try { L = xpPlaces(e); } catch (x) { } return L.filter(function (k) { return H[k] && glHas(e, k) && glGal(e, k).length; }); }
   function glHook(e) { return ((LAD.hero || {})[e]) || ''; }
   function glLine(e, k) { try { return (window.__pkGuideLine && window.__pkGuideLine(glLk(e), k)) || xpLine(e, k) || ''; } catch (x) { return ''; } }
   function glEmb(k, on) { return '<span class="pkgl-em' + (on ? ' on' : '') + '" style="-webkit-mask-image:url(i/' + (on ? 'embf/' + k + '.svg' : 'embl/' + k + '-line.svg') + ');mask-image:url(i/' + (on ? 'embf/' + k + '.svg' : 'embl/' + k + '-line.svg') + ')" aria-hidden="true"></span>'; }
@@ -2189,7 +2191,7 @@
         if (box._tok !== tok) return; var html = '', n = 0; GL.days = [];
         order.forEach(function (id) { var d = days[id]; if (!d.rows.length) return; d.rows.sort(function (a, b) { return String(a.s).localeCompare(String(b.s)); }); var w = glDayOf(d.f); GL.days.push({ id: id, w: w }); n += d.rows.length;
           html += '<section class="pkgl-day" data-gld="' + id + '"><h3>' + esc(d.f.split(',')[0]) + '<span>' + esc(GL.mode === 'place' ? (d.hours || '') : d.rows.length + ' sets') + '</span></h3>' + d.rows.map(function (r) { return '<button type="button" class="pkgl-row" data-glr="' + esc(r._k + '|' + r.key) + '"><span class="pkgl-th">' + (r.i ? '<img src="' + esc(r.i) + '" alt="" loading="lazy">' : '') + '<b>' + esc(r.t) + '</b></span><span class="pkgl-rt"><strong>' + esc(r.n) + '</strong>' + (GL.mode === 'place' ? '' : '<em>' + esc(glNm(r._k)) + '</em>') + (r.ol ? '<small>' + esc(r.ol) + '</small>' : '') + '</span><span class="pkgl-st" data-glst="' + esc(String(r.key)) + '" role="button" tabindex="0" aria-pressed="' + (!!STARS[String(r.key)]) + '" aria-label="Star ' + esc(r.n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span></button>'; }).join('') + '</section>'; });
-        box.innerHTML = html || '<p class="pkgl-ld">Nothing on the ' + esc(XN(e)) + ' schedule here yet.</p>'; GL.n = n;
+        box.innerHTML = html || '<p class="pkgl-pickp pkgl-nosch">' + esc('Set times for the ' + glNm(GL.k) + ' ' + ({ djs: 'DJs', music: 'music', wellness: 'wellness classes', family: 'family program' }[glLk(e)] || XN(e)) + ' come out with the 2027 schedule.') + '</p>'; GL.n = n;   /* Dec 22 (Zale 12:51): a picked place never looks empty; draft line, Copy Review to approve */
         GL.first = null; if (GL.mode === 'place') { var d0 = order.filter(function (id) { return days[id].rows.length; })[0]; var r0 = d0 && (days[d0].rows.filter(function (r) { return r.u; })[0] || days[d0].rows[0]); if (r0) GL.first = { k: r0._k, key: r0.key, n: r0.n, w: glDayOf(days[d0].f)[0] + ' ' + r0.t }; }
         glCard(); glSer();
       });
@@ -2212,6 +2214,7 @@
     if (!GL.on) return; var el = glEl(); HT9().classList.toggle('pkgl-half', !!GL.half); HT9().classList.toggle('pkgl-full', !GL.half); HT9().classList.toggle('pkgl-front', GL.mode === 'front');
     var tk9 = GL.mode + '|' + GL.e + '|' + GL.k + '|' + (GL.none ? 1 : 0); if (GL._tk !== tk9) { GL._tk = tk9; GL.first = null; GL.n = 0; HT9().classList.remove('pkgl-con'); var sc8 = $('.pkgl-sc', el); if (sc8) sc8.scrollTop = 0; GL.dayOn = ''; }
     glCard(); glPhoto(); if (GL.mode !== 'front') glList(); glSer();
+    var lk9 = GL.mode === 'xp' && !glDesk(); HT9().classList.toggle('pkgl-xplock', lk9); if (lk9) { var sc7 = $('.pkgl-sc', el); if (sc7 && sc7.scrollTop) sc7.scrollTop = 0; }   /* Zale Dec 22 12:51: with no neighborhood picked the page stays put; the only way on is picking one */
     glLiftAll(); setTimeout(glLiftAll, 400);   /* card height settles after paint */
     var cd9 = $('.pkgl-card', el); if (cd9) el.style.setProperty('--pkgl-cap', Math.round(window.innerHeight - cd9.getBoundingClientRect().top + 18) + 'px');
     var k = GL.mode === 'place' ? GL.k : (GL.mode === 'xp' && !glDesk()) ? ((glSlides()[GL.i] || {}).k || '') : '';   /* Dec 21 (Studio -1003): on desktop the whole farm shows while no neighborhood is picked */
