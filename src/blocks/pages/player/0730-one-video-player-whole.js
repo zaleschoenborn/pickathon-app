@@ -769,6 +769,7 @@
           [700, 1500, 2600].forEach(function (ms) {
             setTimeout(function () {
               if (fr !== cur) return;
+              if (cur._has && want && cur._has !== want) return;   /* never press play while the frame still holds the last band (Zale Dec 22 00:17) */
               try {
                 cur.contentWindow.postMessage(JSON.stringify({ method: 'play' }), '*');
                 if (S.st) cur.contentWindow.postMessage(JSON.stringify({ method: 'setCurrentTime', value: S.st }), '*');
@@ -819,6 +820,13 @@
          sound back as soon as it plays */
       if (IOS) setTimeout(function () {
         if (fr !== cur || started || cur._want !== want) return;
+        /* Zale Dec 22 00:17 (Andy Shauf kept playing after a swipe): "play" on a frame that still holds the last band starts the last
+           band again. Only press play once the frame reports the new video; until then stop the old one and send the load again */
+        if (cur._has && cur._has !== want) {
+          try { if (S.y) cur.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'stopVideo', args: [] }), '*'); else cur.contentWindow.postMessage(JSON.stringify({ method: 'pause' }), '*'); } catch (x) {}
+          resend();
+          return;
+        }
         try {
           if (S.y) {
             cur.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
