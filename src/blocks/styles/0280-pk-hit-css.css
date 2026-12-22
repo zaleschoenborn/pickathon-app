@@ -1,15 +1,13 @@
 /* Bigger tap areas for small text links (time machine, inline links, "go" links). */
 
-#root#root .pk-tm-bk,
-#root#root .pk-tm button.pk-tm-yr,
+
 #root#root .pk-ilink,
 #root#root .pk-lnk,
 #root#root .pk-nh-a {
   position: relative;
 }
 
-#root#root .pk-tm-bk::after,
-#root#root .pk-tm button.pk-tm-yr::after,
+
 #root#root .pk-ilink::after,
 #root#root .pk-lnk::after,
 #root#root .pk-nh-a::after {

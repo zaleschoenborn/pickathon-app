@@ -8,10 +8,6 @@ html.pk-ypp #root .pk-lnt-b:not(.on):hover {
 
 /* Round 3.5 opener spec: the year in the bar is the one opener; 44 px target; arrow cursor (it opens a chooser, not a page) */
 
-html body .pk-tm button.pk-tm-yr.pk-tm-pick {
-  min-height: 44px !important;
-  cursor: default !important;
-}
 
 /* Round 3.5 (Design #8): "Pick my top 5" lives in the lineup header row beside "Were you there?", no floating button */
 

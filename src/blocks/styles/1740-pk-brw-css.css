@@ -84,21 +84,6 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-m
 
 /* Lineup (Zale Nov 29): the year picker takes the dates' place; the logo stays as the way home */
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header:has(.pk-lnh-b) .pk-mast {
-  display: none !important;
-}
-
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header .pk-lnh-b {
-  position: static !important;
-  transform: none !important;
-  margin: 0 0 0 6px !important;
-}
-
-@media (max-width:379px) {
-  html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header .pk-lnh-b .pk-lnb-k {
-    display: none !important;
-  }
-}
 
 /* the menu sheet: four main pages on top */
 

@@ -4,160 +4,16 @@
 
 /* ---------- B1: the year strip, one drawing on every width ---------- */
 
-html body .pk-tm button.pk-tm-yr {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 9px !important;
-  min-height: 44px !important;
-  margin: 0 !important;
-  padding: 0 6px 0 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-  color: var(--ds-text) !important;
-  cursor: pointer;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  flex: 0 1 auto !important;
-  width: auto !important;
-}
-
-html body .pk-tm .pk-tm-seal {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--tmp,var(--ds-text));
-  box-shadow: 0 0 0 1.5px rgba(242,237,227,.9);
-  overflow: hidden;
-}
-
-html body .pk-tm .pk-tm-seal:empty {
-  display: none;
-}
-
-html body .pk-tm button.pk-tm-yr .pk-tm-seal img {
-  display: block !important;
-  width: 27px !important;
-  height: 27px !important;
-  object-fit: contain;
-}
-
-html body .pk-tm .pk-tm-y {
-  font: 400 26px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif !important;
-  letter-spacing: .04em !important;
-  padding-top: 4px;
-  color: var(--ds-text) !important;
-}
-
-html body .pk-tm .pk-tm-dn {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  margin-left: -4px;
-}
-
-html body .pk-tm button.pk-tm-yr span.pk-tm-sub {
-  font: 750 12.5px/1 "Bricolage Grotesque",sans-serif !important;
-  letter-spacing: .07em !important;
-  text-transform: uppercase;
-  color: var(--ds-text) !important;
-  opacity: .82;
-  margin: 0 !important;
-  padding-top: 3px;
-}
-
-html body .pk-tm .pk-tm-yr:focus-visible,
-html body .pk-tm .pk-tm-bk:focus-visible {
-  outline: 3px solid #F2CF62;
-  outline-offset: 2px;
-  border-radius: 999px;
-}
 
 @media (min-width:1200px) {
-  html body .pk-tm {
-    min-height: 52px !important;
-    padding: 0 max(24px,calc((100vw - 1152px) / 2)) !important;
-    justify-content: space-between !important;
-    border-bottom: 0 !important;
-    box-shadow: inset 0 -4px 0 rgba(0,0,0,.08);
-  }
-  html body .pk-tm::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 4px;
-    background: var(--tms,none);
-  }
-  html.pk-tmon #root header + * {
-    margin-top: 52px !important;
-  }
   /* the strip's year opens the chooser now */
 }
 
 /* ---------- B1: below 1200 px the strip becomes the header: one bar, one back control ---------- */
 
 @media (max-width:1199px) {
-  html.pk-tmon.pk-tmbar body .pk-tm {
-    top: var(--r3t,0px) !important;
-    left: var(--r3l,52px) !important;
-    right: var(--r3r,52px) !important;
-    height: var(--r3h,60px) !important;
-    min-height: 0 !important;
-    padding: 0 !important;
-    gap: 8px !important;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    z-index: 40 !important;
-    justify-content: space-between !important;
-  }
-  html.pk-tmon.pk-tmbar body #root#root#root#root .pkp>header {
-    background: var(--tmb,var(--ds-bg)) !important;
-    border-bottom: 0 !important;
-    position: relative;
-  }
-  html.pk-tmon.pk-tmbar body #root#root#root#root .pkp>header::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 4px;
-    background: var(--tms,none);
-    pointer-events: none;
-  }
-  html.pk-tmon.pk-tmbar body #root#root#root#root .pkp>header>div:first-child>button[aria-label="Pickathon home"],
-  html.pk-tmon.pk-tmbar body #root#root#root#root .pkp>header>div:first-child>span {
-    visibility: hidden !important;
-  }
-  html.pk-tmon.pk-tmbar body #root#root#root#root .pkp>header button {
-    color: var(--ds-text) !important;
-  }
-  html.pk-tmon.pk-tmbar body #root#root#root#root .pkp>#pk-tl2 {
-    display: none !important;
-  }
   /* the sale line steps aside inside a past year; Tickets stays in the tab bar */
-  html.pk-tmon.pk-tmbar body #root#root#root header+* {
-    margin-top: 0 !important;
-  }
-  html.pk-tmon.pk-tmbar body .pk-tm button.pk-tm-bk {
-    font-size: 13px !important;
-    padding: 0 12px !important;
-  }
-}
 
-@media (max-width:359px) {
-  html.pk-tmon.pk-tmbar body .pk-tm .pk-tm-y {
-    font-size: 22px !important;
-  }
-  html.pk-tmon.pk-tmbar body .pk-tm button.pk-tm-bk {
-    font-size: 12px !important;
-    padding: 0 9px !important;
-  }
 }
 
 /* ---------- B2: the year page on its year's paper, type in its inks (ruling 3) ----------
