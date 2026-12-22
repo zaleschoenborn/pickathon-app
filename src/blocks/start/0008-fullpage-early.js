@@ -1,3 +1,5 @@
+/* Farm -405 (Zale's redraw hunt): a class on the page is written only when it changes, so timer passes at rest write nothing */
+window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !== o) e.classList.toggle(c, o); };
 /* Zale Dec 14 (jerky pages): year, artist, Lineup and Watch pages are full screen below 900px (no site header).
    The full-page code (0420) loads with those pages, so on a first visit the header drew and then left: a 79px jump.
    This decides it from the address before the first paint and on every address change, and carries the one CSS rule
@@ -21,8 +23,8 @@
     var r = routeOf(location.hash),
       tab = ['lineup', 'archive', 'watch'].indexOf(r) >= 0,
       on = window.innerWidth < 900 && (tab || r === 'past' || r === 'act');
-    H.classList.toggle('pk-fullpg', on);
-    H.classList.toggle('pk-fullpg-noar', on && tab && !isApp());
+    __dsT(H, 'pk-fullpg', on);
+    __dsT(H, 'pk-fullpg-noar', on && tab && !isApp());
   }
   try {
     var st = document.createElement('style');

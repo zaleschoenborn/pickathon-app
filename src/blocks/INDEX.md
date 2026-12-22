@@ -13,7 +13,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0003-hero-first.js` | first screen | Home's hero photos, chosen in the page head (Site Build, Dec 9: speed). |
 | `start/0001-pk-splash.js` | first screen | Loading screen (Zale, Dec 7 15:20 and 15:5x: "make this feel like there's something going on"; wordmark with a gold line). |
 | `start/0004-first-taps.js` | first screen | Taps on the instant first screen (Site Build, Dec 9; design_home-38: "Queue the tap and act on it once the app is ready. |
-| `start/0008-fullpage-early.js` | first screen | Zale Dec 14 (jerky pages): year, artist, Lineup and Watch pages are full screen below 900px (no site header). |
+| `start/0008-fullpage-early.js` | first screen | Farm -405 (Zale's redraw hunt): a class on the page is written only when it changes, so timer passes at rest write nothing |
 | `start/0009-tix-pill.js` | first screen | Dec 18 (Site Build; Zale 16:43-17:05, design_studio-580/-584): ONE ticket control in the header. |
 | `start/0010-browser-banner-mode.js` | first screen | Nov 29 (Zale): a phone or tablet BROWSER (not the installed app) gets a menu button and a top app banner instead of the bottom tabs |
 | `start/0012-app-top-buttons.js` | first screen | Installed phone app top buttons (Zale, Dec 20 00:40, ruling R001 in work/design_studio/rulings_feed.csv; Design: Sitewide Rules owns it). |

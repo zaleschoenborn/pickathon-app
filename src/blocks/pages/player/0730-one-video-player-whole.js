@@ -2862,7 +2862,7 @@
     /* Dec 18 23:02-23:40 (Zale, desktop Farm): a place opens the desktop card on the place itself: its photos rotate slowly where the
        video goes, each captioned with who played and the year; nothing plays until a set (or the ring) is picked. Everything behind the
        card blurs and dims so the card is the only sharp thing, and the card carries only an X (back arrow leaves, X closes a layer). */
-    document.documentElement.classList.toggle('pk-dcblur', !!(ctx && ctx.blur && !phMob()));
+    __dsT(document.documentElement, 'pk-dcblur', !!(ctx && ctx.blur && !phMob()));
     /* Dec 18 23:32 (Zale: Geese kept animating behind the Goth Babe card): the page's silent clips stop while the card is up, and go on
        when it closes */
     try {
@@ -6867,8 +6867,8 @@
         tl.parentNode.insertBefore(sb, tl.nextSibling);
       }
     }
-    if (root.host) root.host.classList.add('pk-lnk');
-    mh.classList.add('pk-lnk');
+    if (root.host && !root.host.classList.contains('pk-lnk')) root.host.classList.add('pk-lnk');
+    if (!mh.classList.contains('pk-lnk')) mh.classList.add('pk-lnk');
   }
 
   /* Dec 21 15:30-15:47 (Zale: the artist page "doesn't have the same polish"; mock artist_page_phone_dec21_draft1): on the phone the
@@ -7137,7 +7137,7 @@
     var on = o.classList.contains('pk-vo-dock') && !o.classList.contains('pk-vo-idle') && !dskMQ();
     var HT = document.documentElement;
     var tk = /^#\/tickets/.test(location.hash || '') || HT.classList.contains('pk-tkframe');   /* the Tickets steps, or Home's ticket frame */
-    HT.classList.toggle('ds-dk', on && !tk); HT.classList.toggle('ds-dk-tk', on && tk);
+    __dsT(HT, 'ds-dk', on && !tk); __dsT(HT, 'ds-dk-tk', on && tk);
     if (!on) { clearInterval(dkT); dkT = 0; return; }
     var tb = dkTabH();
     if (o.style.getPropertyValue('--pkTab') !== tb + 'px') o.style.setProperty('--pkTab', tb + 'px');
@@ -8797,11 +8797,11 @@
     if (on) { sbMake(); SB.key = k; sbPaintBar(); }
     if (SB.el) { SB.el.hidden = !on; SB.el.classList.toggle('np', on && dock); }
     /* the mini player sits in the top of the console, so the two read as one panel */
-    document.documentElement.classList.toggle('pk-conon', on && dock);
+    __dsT(document.documentElement, 'pk-conon', on && dock);
     if (on) conSync(); else conHide(false);
     if (o) { if (on && dock) o.style.setProperty('--pkConB', Math.max(0, SB.el.offsetHeight - 84) + 'px'); else o.style.removeProperty('--pkConB'); }
     if (!on && SB.sh && SB.sh.classList.contains('on') && pOpen && !dock) sbSheet(false, true);
-    document.documentElement.classList.toggle('pk-sbon', on);
+    __dsT(document.documentElement, 'pk-sbon', on);
   }
   window.__pkSeriesBar = function (x) { SB.off = x === false; sbSync(); };
   /* from the band card's "N of M · <Series> ›": the same sheet, over the player */
