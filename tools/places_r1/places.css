@@ -333,7 +333,7 @@ body.pkpl-wide.pkpl-hood #pkpl-back{margin-left:0}
 body.pkpl-wide #root #pkpl-top .pkpl-vt{flex-basis:200px}
 #root #pkpl-top .pkpl-vt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #root #pkpl-top .pkpl-vt::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(21,17,15,.85) 0%,rgba(21,17,15,0) 55%)}
-#root #pkpl-top .pkpl-pr0{position:absolute;left:50%;top:44%;z-index:1;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:2px solid #fff;background:rgba(21,17,15,.55);display:flex;align-items:center;justify-content:center}
+#root #pkpl-top .pkpl-pr0{position:absolute;left:50%;top:44%;z-index:1;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:2px solid #fff;background:rgba(21,17,15,.35);display:flex;align-items:center;justify-content:center}
 #root #pkpl-top .pkpl-pr0 i{display:block;width:0;height:0;margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
 #root #pkpl-top .pkpl-vc{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;text-align:left}
 #root #pkpl-top .pkpl-vc b{display:block;font:800 15px/1.2 'Bricolage Grotesque',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2654,7 +2654,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 
 /* Dec 10 (Zale): the Music guide's top reel is the Farm music series: one play button in the middle (the sitewide video marker) */
 html body #root #pkpl .pkpl-gcov .pkpl-gplay{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:76px;height:76px;padding:0;border:0;background:none;cursor:pointer;z-index:3}
-html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0{position:absolute;inset:4px;border-radius:50%;border:2px solid #fff;background:rgba(21,17,15,.55);display:flex;align-items:center;justify-content:center}
+html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0{position:absolute;inset:4px;border-radius:50%;border:2px solid #fff;background:rgba(21,17,15,.35);display:flex;align-items:center;justify-content:center}
 html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0 i{display:block;width:0;height:0;margin-left:5px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
 @media (max-width:699px){html body #root #pkpl .pkpl-gcov .pkpl-gplay{top:30%;width:60px;height:60px}html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0 i{border-width:10px 0 10px 16px;margin-left:4px}}
 
@@ -3542,3 +3542,5 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 #pkgl .pkgl-here .pkgl-xp svg{width:22px;height:22px}
 }
 @media all{#pkgl .pkgl-pickp{margin:0;padding:22px 20px 40px;font:600 16px/1.4 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6;text-align:center}}
+/* Dec 21 (Zale 15:30, Studio -1028): every glass state that moves gets the same handle as the half view (Studio's look, copied: 40x5, cream .55) */
+@media all{html.pkgl-full #pkgl .pkgl-card::after,html.pkgl-front #pkgl .pkgl-card::after{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(242,237,227,.55);pointer-events:none}}

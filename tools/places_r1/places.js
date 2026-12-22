@@ -2116,7 +2116,7 @@
     document.body.appendChild(el); GL.el = el; glWire(el); return el;
   }
   /* Dec 21 (Zale 13:53, Studio -1004): the opening card. Draft line, waiting on Copy Review (design_farm mail to copy_review) */
-  var GLFRONT = 'Summer camp for your soul: a city built by hand on Pendarvis Farm for four days, then sent downstream.';
+  var GLFRONT = 'Summer camp for your soul. Architects and builders raise a temporary city on Pendarvis Farm for four days, then send it downstream.';   /* Copy Review -390 */
   function glCard() {
     var c = $('.pkgl-card', GL.el); if (!c) return;
     if (GL.mode === 'place' && GL.none) {
@@ -2146,10 +2146,19 @@
       + '<div class="pkgl-xpk" hidden>' + GLX.filter(function (x) { return glPlaces(x[0]).length; }).map(function (x) { var ok = GL.mode !== 'place' || glGal(x[0], GL.k).length; return '<button type="button" data-glx="' + x[0] + '"' + (x[0] === GL.e ? ' aria-pressed="true"' : '') + (ok ? '' : ' class="pkgl-off"') + '>' + xpIcon(x[0]) + '<span>' + XN(x[0]) + '</span></button>'; }).join('') + '</div>';
     var at = $('[data-glk="' + (cur || shw) + '"]', c); if (at) { var row = at.parentNode; row.scrollLeft = Math.max(0, at.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 2); }
   }
+  /* Dec 21 (Zale 15:30, Studio -1028): the glass must not cut the band out of the photo. The photo still fills the full height, but a subject that sits low
+     (its focus y below the card's top) is lifted: the frame grows taller and moves up, so the faces land above the card. Capped at 40% of the screen */
+  function glLift(im, p) {
+    /* the photo frame ends just under the card's top edge, so every face in the shot sits above the glass (no focus data needed); the dark slide shows behind the card */
+    var c = $('.pkgl-card', GL.el), C = c ? Math.round(c.getBoundingClientRect().top) + 28 : 0;
+    if (GL.mode !== 'place' || glDesk() || C < 200) { im.style.top = ''; im.style.height = ''; return; }
+    im.style.top = '0'; im.style.height = C + 'px';
+  }
+  function glLiftAll() { $$('#pkgl .pkgl-sl img').forEach(function (im) { glLift(im); }); }
   function glPhoto() {
     var ph = $('.pkgl-ph', GL.el), sl = $('.pkgl-sl', ph), S = glSlides(); if (GL.i >= S.length) GL.i = 0; var z = S[GL.i];
     if (!z) { sl.innerHTML = ''; return; }
-    var cur = sl.firstChild; if (!cur || cur.getAttribute('data-src') !== z.i) { var im = document.createElement('img'); im.className = 'pkgl-im'; im.alt = ''; im.setAttribute('data-src', z.i); im.src = z.i; im.style.objectPosition = z.p || '50% 50%'; sl.insertBefore(im, sl.firstChild); [].slice.call(sl.children, 1).forEach(function (o) { o.classList.add('out'); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 450); }); }
+    var cur = sl.firstChild; if (!cur || cur.getAttribute('data-src') !== z.i) { var im = document.createElement('img'); im.className = 'pkgl-im'; im.alt = ''; im.setAttribute('data-src', z.i); im.src = z.i; im.style.objectPosition = z.p || '50% 50%'; glLift(im, z.p); sl.insertBefore(im, sl.firstChild); [].slice.call(sl.children, 1).forEach(function (o) { o.classList.add('out'); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 450); }); }
     $('.pkgl-dots', GL.el).innerHTML = S.length > 1 ? S.map(function (q, j) { return '<i' + (j === GL.i ? ' class="on"' : '') + '></i>'; }).join('') : '';
     var cap = $('.pkgl-cap', GL.el);
     var pY = [glNm(z.k).replace(/^The /, ''), z.y].filter(Boolean).join(' ');   /* Dec 20 (Zale via Studio -886): name the act when the photo has one, then place and year: "Thundercat \u00b7 Woods 2015"; wraps to two lines, never cut off */
@@ -2203,6 +2212,7 @@
     if (!GL.on) return; var el = glEl(); HT9().classList.toggle('pkgl-half', !!GL.half); HT9().classList.toggle('pkgl-full', !GL.half); HT9().classList.toggle('pkgl-front', GL.mode === 'front');
     var tk9 = GL.mode + '|' + GL.e + '|' + GL.k + '|' + (GL.none ? 1 : 0); if (GL._tk !== tk9) { GL._tk = tk9; GL.first = null; GL.n = 0; HT9().classList.remove('pkgl-con'); var sc8 = $('.pkgl-sc', el); if (sc8) sc8.scrollTop = 0; GL.dayOn = ''; }
     glCard(); glPhoto(); if (GL.mode !== 'front') glList(); glSer();
+    glLiftAll(); setTimeout(glLiftAll, 400);   /* card height settles after paint */
     var cd9 = $('.pkgl-card', el); if (cd9) el.style.setProperty('--pkgl-cap', Math.round(window.innerHeight - cd9.getBoundingClientRect().top + 18) + 'px');
     var k = GL.mode === 'place' ? GL.k : (GL.mode === 'xp' && !glDesk()) ? ((glSlides()[GL.i] || {}).k || '') : '';   /* Dec 21 (Studio -1003): on desktop the whole farm shows while no neighborhood is picked */
     if ((GL.half || glDesk()) && M) { if (k) { if (M.cur !== k) { M.cur = k; lit(); frame(k); } } else if (M.cur) home(); }
@@ -2264,7 +2274,7 @@
     var ph = $('.pkgl-hero', el), sc = $('.pkgl-sc', el), sx = 0, sy = 0, st = 0;
     /* Dec 21 (Studio -1003): when the card is pinned at the top, the list is clipped at its bottom edge so headings never show through the glass */
     var glClip = function () { var pin = $('.pkgl-card.ds-pin', el) || ($('.pkgl-card', el) && getComputedStyle($('.pkgl-card', el)).position === 'fixed' && $('.pkgl-card', el).getBoundingClientRect().top < 140 ? $('.pkgl-card', el) : null), lst = $('.pkgl-list', el);
-      if (!lst) return; if (!pin || GL.mode === 'front') { lst.style.clipPath = ''; return; } var cut = pin.getBoundingClientRect().bottom - lst.getBoundingClientRect().top; lst.style.clipPath = cut > 0 ? 'inset(' + Math.round(cut) + 'px 0 0 0)' : ''; };
+      if (!lst) return; if (!pin || GL.mode === 'front') { lst.style.clipPath = ''; return; } var bot = pin.getBoundingClientRect().bottom; $$('#pkgl .ds-pin, #pkgl .ds-fdays, #pkgl [class*="days"]').forEach(function (x) { var r = x.getBoundingClientRect(); if (r.height && r.top < 220 && getComputedStyle(x).position !== 'static') bot = Math.max(bot, r.bottom); }); var cut = bot - lst.getBoundingClientRect().top; lst.style.clipPath = cut > 0 ? 'inset(' + Math.round(cut) + 'px 0 0 0)' : ''; };
     sc.addEventListener('scroll', function () { if (sc._q) return; sc._q = 1; requestAnimationFrame(function () { sc._q = 0; glClip(); var secs = $$('.pkgl-day', el), cur = ''; secs.forEach(function (x) { if (x.getBoundingClientRect().top < window.innerHeight * 0.5) cur = x.getAttribute('data-gld'); }); GL.dayOn = cur; glSer(); }); }, { passive: true });
     ph.addEventListener('touchstart', function (e) { var p = e.touches[0]; sx = p.clientX; sy = p.clientY; st = Date.now(); }, { passive: true });
     ph.addEventListener('touchend', function (e) { var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { glStep(dx < 0 ? 1 : -1); glHold(); return; } if (dy > 70 && Math.abs(dy) > Math.abs(dx) && sc.scrollTop <= 2) { GL.half = 1; glPaint(); } }, { passive: true });
@@ -2272,12 +2282,13 @@
     var cd = $('.pkgl-card', el), cy = 0, cx = 0, cRow = false;
     cd.addEventListener('touchstart', function (e) { cy = e.touches[0].clientY; cx = e.touches[0].clientX; cRow = !!(e.target.closest && e.target.closest('.pkgl-embw, .pkgl-emb, .pkgl-xpk, .pkgl-grid')); }, { passive: true });
     cd.addEventListener('touchend', function (e) { var dy = e.changedTouches[0].clientY - cy, dx = e.changedTouches[0].clientX - cx;
-      if (!cRow && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { glStep(dx < 0 ? 1 : -1); glHold(); return; }   /* Dec 20 (Studio -886): a sideways swipe on the glass card moves the photos too; the scrolling emblem row keeps its own swipe */ if (GL.mode !== 'front' && GL.half && dy < -50) { GL.half = 0; glPaint(); } else if (GL.mode !== 'front' && !GL.half && dy > 60) { GL.half = 1; glPaint(); } }, { passive: true });
+      if (!cRow && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { glStep(dx < 0 ? 1 : -1); glHold(); return; }
+      if (dy < -40 && !GL.half && GL.mode === 'place') { var sc8 = $('.pkgl-sc', el); sc8.scrollTo({ top: Math.round(window.innerHeight * 0.6), behavior: calm() ? 'auto' : 'smooth' }); return; }   /* Zale 15:30: a swipe up on the glass rolls down to the schedule too */   /* Dec 20 (Studio -886): a sideways swipe on the glass card moves the photos too; the scrolling emblem row keeps its own swipe */ if (GL.mode !== 'front' && GL.half && dy < -50) { GL.half = 0; glPaint(); } else if (GL.mode !== 'front' && !GL.half && dy > 60) { GL.half = 1; glPaint(); } }, { passive: true });
   }
   window.addEventListener('hashchange', function () { setTimeout(glOn, 0); });
   window.addEventListener('resize', function () { glOn(); });
   document.addEventListener('keydown', function (e) { if (!GL.on || !glDesk()) return; var t = e.target; if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return; if (e.key === 'ArrowRight') { glStep(1); glHold(); } else if (e.key === 'ArrowLeft') { glStep(-1); glHold(); } });
-  window.__pkGlass = { mainXp: function (k) { return glMain(k); }, desk: function (on) { window.__pkGlassDesk = !!on; try { glOn(); } catch (x) { } }, state: function () { return JSON.parse(JSON.stringify({ on: GL.on, mode: GL.mode, e: GL.e, k: GL.k, i: GL.i, half: GL.half, none: GL.none ? 1 : 0, here: GL.mode === 'place' ? glHere(GL.k) : [] })); }, xp: function (e) { glXp(e); }, place: function (k, e) { glPlace(k, e); }, back: glBack, step: glStep, sched: glSched, refresh: glOn };
+  window.__pkGlass = { mainXp: function (k) { return glMain(k); }, desk: function (on) { window.__pkGlassDesk = !!on; try { glOn(); } catch (x) { } }, state: function () { return JSON.parse(JSON.stringify({ on: GL.on, mode: GL.mode, e: GL.e, k: GL.k, i: GL.i, half: GL.half, none: GL.none ? 1 : 0, n: GL.n || 0, here: GL.mode === 'place' ? glHere(GL.k) : [] })); }, xp: function (e) { glXp(e); }, place: function (k, e) { glPlace(k, e); }, back: glBack, step: glStep, sched: glSched, refresh: glOn };
   var mountG = mount; mount = function () { mountG(); setTimeout(glOn, 0); };
   window.__pkPlaces = { map: function () { return M; }, open: open, home: function () { if (M) home(); }, find: function () { if (M) findOpen(); } };   /* Dec 20: Find opens from any control (header search, the glass card) */
   sync();
