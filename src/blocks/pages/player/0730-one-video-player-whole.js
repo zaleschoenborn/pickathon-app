@@ -799,10 +799,15 @@
       /* Zale Dec 20 20:17 (iPhone): Next showed the next band but the old frame kept the last band (Shakey Graves) and its photo never
          cleared. The right video beats a kept sound permission: on iPhone, a frame that still reports the old video after 1.2 s is
          rebuilt with the new one (one resend first at 0.6 s) */
-      (IOS ? [600, 1200, 4200] : [2600, 4200, 7000]).forEach(function (ms, n) {
+      /* Dec 21 16:01 (Zale: Sierra Hull asked to unmute again): on iPhone the sound lives inside the frame, so a frame the visitor already
+         turned sound on in is never thrown away for being slow. It gets the load command again, and is rebuilt only if it still shows
+         the old video after 7 s */
+      var keepSnd = IOS && cur._k && sndK[cur._k] === true;
+      (keepSnd ? [600, 1500, 3000, 7000] : IOS ? [600, 1200, 4200] : [2600, 4200, 7000]).forEach(function (ms, n) {
         setTimeout(function () {
           if (fr !== cur || cur._want !== want || !cur._has || cur._has === want) return;
-          if (IOS && n < 1) return resend();
+          if (keepSnd && n < 3) return resend();
+          if (IOS && !keepSnd && n < 1) return resend();
           if (!IOS && n > 1) return;
           cur._k = '';
           cur._has = '';
@@ -833,7 +838,7 @@
     /* Dec 16 20:00 (Zale: "I hear another video behind it if I've gone through several unplayed"): a frame that never started may not
        hear the pause (YouTube drops commands before it is ready) and starts later behind the new video, so it is removed, not parked */
     Object.keys(engs).forEach(function (q) {
-      if (q === kk || S.sp || (engs[q] === fr && !started)) {
+      if (q === kk || S.sp || (engs[q] === fr && !started && !(IOS && sndK[q] === true))) {   /* Dec 21 16:01: a frame with sound turned on is parked, not removed */
         engs[q].remove();
         delete engs[q];
       } else park(engs[q]);
