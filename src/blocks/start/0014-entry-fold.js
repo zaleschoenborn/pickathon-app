@@ -30,7 +30,10 @@
     '.lub .lub-dd{overflow-y:auto;overscroll-behavior:contain}.lub .lub-dd .lub-go{position:sticky!important;bottom:0!important;z-index:2;box-shadow:0 -14px 18px rgba(30,26,28,.9)}',
     '@media (max-width:899px){',
     /* Zale 20:11: the card sits low on the opening screen; under it one small line says the list is below (no peek of tiles) */
-    '.ss-op.gl.ds-fold-op{height:calc(100svh - 48px)!important;min-height:520px}',
+    '.ss-op.gl.ds-fold-op{height:calc(100svh - max(48px,var(--s1tab,0px) + 2px) - var(--s1bar,0px))!important;min-height:calc(520px - var(--s1bar,0px))}',
+    /* one shelf: the series card stays while music plays, resting above the player bar (it used to vanish: Zale Dec 22 12:58, "glass
+       pop-up missing"); the small scroll hint steps out while the bar is there */
+    (window.__S1 ? '.sx-gl.sx-dock .ds-gcard:not(.ds-gone):not(#z){opacity:1!important;pointer-events:auto!important}.sx-gl.sx-dock .sx-glon:not(#z){opacity:1!important;pointer-events:auto!important}.ds-fhint:not(#z){opacity:calc(1 - var(--s1bn,0))!important}' : ''),
     '.ds-fsp{position:relative;pointer-events:none}',
     /* Zale 10:53: the name and its line sit clear above the card on every glass entry: Watch series (.sx-glon) as well as Lineup and past summers (.gl-on) */
     '.ds-fold-op .gl-on:not(#z),.ds-fold-op .sx-glon:not(#z){bottom:var(--ds-capb,218px)!important}',
@@ -72,7 +75,7 @@
     '.lub.ds-fold.ds-fold-on.dd:not(.ds-stuck){opacity:1!important;pointer-events:none}.lub.ds-fold.ds-fold-on.dd:not(.ds-stuck) .lub-dd{visibility:visible!important;pointer-events:auto!important}',
     '.gl-card.ds-folding,.ds-gcard.ds-folding{overflow:hidden;will-change:height}',
     /* Watch series (R019, season picker): same fold; hero 3/4, card carries the seasons, the pinned bar is series big, seasons, selection small */
-    '.sx-gl.ds-fold-op{height:calc(100svh - 48px)!important;min-height:520px}',
+    '.sx-gl.ds-fold-op{height:calc(100svh - max(48px,var(--s1tab,0px) + 2px) - var(--s1bar,0px))!important;min-height:calc(520px - var(--s1bar,0px))}',
     '.ds-gcard.ds-gone{opacity:0!important;pointer-events:none!important}',
     '.sx-body .sx-chips.ds-hide{display:none!important}',
     '.ds-wbar{position:sticky;top:0;z-index:6;margin-bottom:14px;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 14px;border-radius:0 0 22px 22px;background:var(--ds-glass-bg,rgba(40,35,37,.72));-webkit-backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.22)),0 10px 30px rgba(0,0,0,.4)}',
@@ -348,6 +351,11 @@
           });
           [].forEach.call(nm.querySelectorAll('b'), function (bb) { bb.setAttribute('role', 'button'); bb.tabIndex = 0; bb.style.cursor = 'pointer'; bb.style.pointerEvents = 'auto';
             bb.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bb.click(); } }); });
+        });
+        /* one shelf: with the player bar up the opening is shorter; names that would run into the band's caption or its play ring step out */
+        if (window.innerWidth < 900) R.querySelectorAll('.ss-op.gl').forEach(function (op) {
+          var on = op.querySelector('.gl-on'), lim = on && on.offsetHeight ? on.getBoundingClientRect().top - 8 : 0; if (!lim) return;
+          op.querySelectorAll('.ss-r .ssn,.gl-nm b').forEach(function (n) { var hit = n.getBoundingClientRect().bottom > lim, v = hit ? 'hidden' : ''; if (n.style.visibility !== v) n.style.visibility = v; });
         });
         R.querySelectorAll('.ss-op img.ss-ph').forEach(function (im) {
           if (!im.naturalWidth) return;

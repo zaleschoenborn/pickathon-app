@@ -34,8 +34,16 @@
       '@media (min-width:1024px){html.pk-tkframe .pk-dbk{display:none!important}}' +
       /* Zale 01:10 (design_home-307, R011): on a phone the ticket frame is a clean app screen: no bottom tabs and no top Search or
          Tickets buttons while html.pk-tkframe is set; they come back as soon as the visitor scrolls up out of the frame */
-      '@media (max-width:899px){html.pk-tkframe{--pk-navh:0px!important}html.pk-tkframe #root nav[aria-label="App"]{display:none!important}' +
-        'html.pk-tkframe #pk-apptop{opacity:0!important;pointer-events:none!important;transition:opacity .2s ease}}' +
+      /* Zale Dec 22 12:33 ("it needs to sink down ... rising"): the tabs and the now-playing bar sink as one piece and rise as one piece,
+         and the top buttons fade. The tabs leave the page's layout while they move (fixed over it), so the page never jumps; pk-tkback
+         keeps them there until the rise is done. */
+      '@media (max-width:899px){html.pk-tkframe{--pk-navh:0px!important}' +
+        '#root nav[aria-label="App"]{transition:translate .38s cubic-bezier(.32,.72,.2,1),visibility 0s!important}' +
+        'html.pk-tkframe #root nav[aria-label="App"],html.pk-tkback #root nav[aria-label="App"]{position:fixed!important;left:0;right:0;bottom:0;z-index:60}' +
+        'html.pk-tkframe #root nav[aria-label="App"]{translate:0 calc(100% + var(--ds-dkb,0px));visibility:hidden;pointer-events:none!important;transition:translate .38s cubic-bezier(.4,0,.7,.4),visibility 0s .38s!important}' +
+        '#pk-apptop{transition:opacity .28s ease,translate .38s cubic-bezier(.32,.72,.2,1)!important}' +
+        'html.pk-tkframe #pk-apptop{opacity:0!important;translate:0 -10px;pointer-events:none!important}}' +
+      '@media (max-width:899px) and (prefers-reduced-motion:reduce){#root nav[aria-label="App"],#pk-apptop{transition:none!important}}' +
       /* Zale 09:24 (Tickets looked broken): with an order showing, Home's step one has less room and its photo shrinks to 160px, so the
          two-line headline rode up into the "Days · 1 of 5" label. A short photo now sets the headline on one smaller line. */
       '#pkh2 .h2-s6-t8 #tk7.t7-hm .t8-hero{container-type:size}' +
@@ -46,6 +54,21 @@
       '@media (max-width:899px){html.pk-fullpg body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 84px);z-index:59;pointer-events:none;background:linear-gradient(rgba(20,16,17,.78),rgba(20,16,17,0))}' +
         'html.pk-apptop-off body::after,html.ds-pinbar body::after,html:has(.pk-vo:not(.pk-vo-dock):not([hidden])) body::after{display:none}}';
     (document.head || document.documentElement).appendChild(s);
+  })();
+  /* the rise: keep the tabs over the page until they are back in place, then hand their room back to the layout */
+  (function () {
+    var H = document.documentElement, was = H.classList.contains('pk-tkframe'), t = 0;
+    if (!window.MutationObserver) return;
+    new MutationObserver(function () {
+      var on = H.classList.contains('pk-tkframe');
+      if (on === was) return;
+      was = on;
+      clearTimeout(t);
+      H.classList.toggle('pk-tkback', !on);
+      try { if (window.__dsDkTab) window.__dsDkTab(); } catch (x) {}   /* the now-playing bar moves in the same frame */
+      if (on) return;
+      t = setTimeout(function () { H.classList.remove('pk-tkback'); }, 420);
+    }).observe(H, { attributes: true, attributeFilter: ['class'] });
   })();
   /* Back always goes one step (Zale 09:09): inside Watch or the Lineup a view has its own history (channel, series, artist, search),
      so the page Back steps back through that first and only then leaves the page */
