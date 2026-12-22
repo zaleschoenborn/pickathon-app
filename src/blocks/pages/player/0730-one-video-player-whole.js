@@ -3223,7 +3223,7 @@
       P + ' .pk-vo-up.pk-vo-eps>.pk-vo-ym{flex:none;writing-mode:horizontal-tb!important;transform:none!important;align-self:flex-end!important;padding:0 4px 12px!important;margin:0!important}',
       P + ' .pk-vo-up.pk-vo-eps>.pk-vo-ym::after{display:none}',
       P + ' .pk-vo-up.pk-vo-eps>button{position:relative!important}',
-      P + ' .pk-vo-up.pk-vo-eps>button[aria-current=true]::after{content:"";position:absolute;inset:0;z-index:4;border:3px solid #F2CF62;border-radius:8px;pointer-events:none;background:none!important;opacity:1!important}',
+      P + ' .pk-vo-up.pk-vo-eps>button[aria-current=true]::after{content:"";position:absolute;inset:0;z-index:4;border:2px solid #F2EDE3;border-radius:8px;pointer-events:none;background:none!important;opacity:1!important}',
       P + ' .pk-vo-eps .ov u,' + P + ' .pk-vo-eps .ov s{font-size:14px!important}',
       P + ' .pk-vo-eps .ov u{letter-spacing:.08em;text-transform:uppercase;font-weight:800}',
       P + ' .pk-vo-eps .ov b:not(#pkz#pkz#pkz),' + P + ' .pk-vo-eps .ov s:not(#pkz#pkz#pkz),' + P + ' .pk-vo-eps .ov u:not(#pkz#pkz#pkz){display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;overflow-wrap:anywhere}',
@@ -3387,7 +3387,7 @@
       '.pk-vo-sc:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,11,.82),rgba(14,12,11,.35));pointer-events:none}',
       '.pk-vo-sc>*{position:relative;z-index:1}',
       '.pk-vo-sc>img.bg{z-index:0}',
-      '.pk-vo-sc.cur{box-shadow:inset 0 0 0 3px #F2CF62}',
+      '.pk-vo-sc.cur{box-shadow:inset 0 0 0 2px #F2EDE3}',
       '.pk-vo-sc:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}',
       '.pk-vo-sc .yh{display:flex;align-items:center;gap:12px;padding-right:96px}',
       '.pk-vo-sc .yh img{width:44px;height:44px;flex:none}',
@@ -3440,7 +3440,7 @@
       '.pk-vo-up .pk-vo-elr{display:flex;gap:12px;width:100%;padding:12px 0;border:0;border-bottom:1px solid #3F383A;background:transparent;color:#F4EFE6;text-align:left;cursor:pointer;font:inherit}',
       '.pk-vo-up .pk-vo-elr.on{background:#352F31;box-shadow:-16px 0 0 #352F31,16px 0 0 #352F31}',
       '.pk-vo-elr .p{flex:none;width:104px;height:78px;border-radius:10px;background:#1E1A1B center/cover;position:relative;overflow:hidden}',
-      '.pk-vo-elr.on .p{box-shadow:inset 0 0 0 2px #F2CF62}',
+      '.pk-vo-elr.on .p{box-shadow:inset 0 0 0 2px #F2EDE3}',
       '.pk-vo-elr .p u{position:absolute;left:6px;top:6px;text-decoration:none;font:800 12px/1 Bricolage Grotesque,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1A1617;background:#F2CF62;padding:4px 5px;border-radius:4px}',
       '.pk-vo-elr .tx{flex:1;min-width:0}.pk-vo-elr .tx i{display:block;font:800 14px/1.2 Bricolage Grotesque,system-ui,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#F2CF62}',
       '.pk-vo-elr .tx b{display:block;margin-top:4px;font:750 17px/1.2 Bricolage Grotesque,system-ui,sans-serif}',
@@ -5843,6 +5843,7 @@
      headline and episode count beside it; the button opens a menu of every season (year, headline, episodes). */
   /* Zale 08:40 (Dec 21): the season picker is posters, the same as the Watch front page's season cards: 4:5, a photo from that season,
      the series mark and name, then the season's own name big (or "Season 2019" big) with "Season 2019" in gold under it, and the count */
+  /* Zale Dec 21 17:52: the episode or season you are on gets a thin cream outline; gold stays for Now playing and the bars */
   function seaDress(items) {
     var show = (shm && shm.show) || '';
     var sic = (shm && shm.icon) || '';
@@ -5881,7 +5882,7 @@
       st.textContent = T + '{position:relative!important;display:block!important;aspect-ratio:4/5!important;min-height:0!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden!important;background:#2a2527!important;box-shadow:none!important;text-align:left!important;color:#F2EDE3!important}' +
         T + ' .ph{position:absolute;inset:0}' + T + ' .ph img{width:100%;height:100%;object-fit:cover;display:block}' +
         T + '::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 30%,rgba(12,10,11,.55) 55%,rgba(12,10,11,.96))}' +
-        T + '::before{content:"";position:absolute;inset:0;z-index:3;border-radius:16px;pointer-events:none}' + T + '.on::before{box-shadow:inset 0 0 0 3px #F2CF62}' +
+        T + '::before{content:"";position:absolute;inset:0;z-index:3;border-radius:16px;pointer-events:none}' + T + '.on::before{box-shadow:inset 0 0 0 2px #F2EDE3}' +
         T + ' .ov{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:5px}' +
         T + ' .ov i{display:flex;align-items:center;gap:6px;font:800 11px/1 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.14em;text-transform:uppercase;color:#F2CF62!important}' +
         T + ' .ov i .si{width:20px;height:20px;border-radius:5px;background:#1E1A1C;padding:2px;box-sizing:border-box}' +
@@ -5979,7 +5980,7 @@
       /* Zale 01:21 + R034: the season choice is a glass pop-up of tiles (shaped like the day chips), not a list */
       P + ' .pk-dcsm{position:absolute;left:0;top:54px;z-index:20;width:min(680px,92vw);max-height:460px;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;border-radius:24px;background:rgba(36,31,33,.66);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.28),0 30px 80px rgba(0,0,0,.55)}',
       P + ' .pk-dcsm .it:not(#pkz){border:0!important;margin:0!important;display:flex;flex-direction:column;justify-content:flex-start;min-height:104px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.18)}',
-      P + ' .pk-dcsm .it.on:not(#pkz){background:rgba(242,207,98,.13);box-shadow:inset 0 0 0 2px #F2CF62}',
+      P + ' .pk-dcsm .it.on:not(#pkz){background:rgba(242,237,227,.08);box-shadow:inset 0 0 0 2px #F2EDE3}',
       P + ' .pk-dcsm .it b:not(#pkz){font:400 26px/1 "Pickathon 2014",sans-serif!important;letter-spacing:.01em}',
       P + ' .pk-dcsm .it small:not(#pkz){display:block;margin-top:6px;font-size:14px!important;line-height:1.4!important}', P + ' .pk-dcsm{align-items:start}', P + ' .pk-dcsr>.h:not(#pkz){min-width:0!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere}',
       P + ' .pk-dcsm .it{display:block;width:100%;text-align:left;padding:11px 20px;background:none;border:0;color:#F2EDE3;cursor:pointer}',
@@ -7985,7 +7986,7 @@
         '#ds-gsea .tp{display:flex;align-items:center;gap:12px;margin:0 0 12px}#ds-gsea .bk{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,17,18,.45);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.5);color:#F2EDE3;display:grid;place-items:center;cursor:pointer}#ds-gsea .hd{cursor:pointer;padding:6px 0}#ds-gsea .k{margin:0;font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C9C2B5}' +
         '#ds-gsea .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}' +
         '#ds-gsea .it{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:96px;padding:12px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.18);color:#F2EDE3;text-align:left;cursor:pointer}' +
-        '#ds-gsea .it.on{background:rgba(242,207,98,.13);box-shadow:inset 0 0 0 2px #F2CF62}#ds-gsea .it.on b{color:#F2CF62}' +
+        '#ds-gsea .it.on{background:rgba(242,237,227,.08);box-shadow:inset 0 0 0 2px #F2EDE3}#ds-gsea .it.on b{color:#F2CF62}' +
         '#ds-gsea .it b{font:400 24px/1 "Pickathon 2014",sans-serif!important}#ds-gsea .it small{font:700 13px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#C9C2B5}' +
         '#ds-gsea .it em{font:500 13px/1.35 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;color:#A89F92}';
       document.head.appendChild(st);
@@ -8006,7 +8007,7 @@
       Q0('.ggr>button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}') +
       Q0('.ggr>button::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 28%,rgba(12,10,11,.55) 52%,rgba(12,10,11,.96))}') +
       Q0('.ggr>button::before{content:"";position:absolute;inset:0;z-index:3;border-radius:14px;pointer-events:none}') +
-      Q0('.ggr>button.on::before{box-shadow:inset 0 0 0 3px #F2CF62}') +
+      Q0('.ggr>button.on::before{box-shadow:inset 0 0 0 2px #F2EDE3}') +
       Q0('.ggr .gtx{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;flex-direction:column;gap:4px}') +
       Q0('.ggr .gtx small{display:flex!important;align-items:center;gap:6px}') + Q0('.ggr .gtx small img.gsi{position:static!important;inset:auto!important;flex:none;width:16px!important;height:16px!important;object-fit:contain!important}') +
       Q0('.ggr .gtx small{font:800 10.5px/1 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#F2CF62!important}') +
