@@ -875,7 +875,7 @@
           8100 - (Date.now() - U.t0)
         );
       return (
-        hero(false, '', 'Aug 5–8 · Happy Valley, Oregon', 'When are you coming?') +
+        hero(false, '', 'Aug 5–8 · Happy Valley, Oregon', 'Come this August') +
         '<div class="t7-q"' +
         (wait
           ? ' aria-busy="true"><span class="t7-ph" style="width:70%"></span><span class="t7-ph tile"></span><span class="t7-ph" style="width:55%"></span>'
@@ -1203,7 +1203,8 @@
       return (
         (HM8
           ? t8hero((noPick ? IMG.hero : DAYIMG[look] || IMG.hero), 'Come this August', 'Aug 5–8 · Happy Valley, Oregon', '')
-          : t8hero((noPick ? IMG.hero : DAYIMG[look] || IMG.hero), 'When are you coming?', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : DAYSTORY, '')) +
+          : /* Dec 21 (Zale 15:10, Studio -1006): step one has one headline everywhere, the same as Home's */
+            t8hero((noPick ? IMG.hero : DAYIMG[look] || IMG.hero), 'Come this August', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : 'Aug 5–8 · Happy Valley, Oregon', '')) +
         '<div class="t8-body t8-dq">' +
         (back && t8on()
           ? '<div class="t8-wbx">Your order is saved. <button type="button" class="t8-link" data-a="restart">Start over</button></div>'
@@ -1227,8 +1228,8 @@
       hero(
         true,
         (noPick ? IMG.hero : DAYIMG[look] || IMG.hero),
-        U.door === 'trip' ? 'Plan your trip · nothing is bought' : DAYSTORY,
-        'When are you coming?',
+        U.door === 'trip' ? 'Plan your trip · nothing is bought' : 'Aug 5–8 · Happy Valley, Oregon',
+        'Come this August',
         '',
         '' /* Dec 10 (Zale): day pop-ups off for now */
       ) +
@@ -5944,7 +5945,11 @@
       if (!U.on) U.on = onFromRec(rec());
       keep();
       draw();
-      toTop();
+      /* Dec 21 (Zale 15:15, design_studio-1026): on Home's ticket panel each late redraw (a page's code arriving) sent the page to the
+         top and Home's re-aim brought it back down: the jerk. Home's panel keeps its place; Home re-aims in the same frame instead. */
+      if (root.classList.contains('t7-hm') || root.closest('#pkh2')) {
+        if (window.__pkTkReaim) window.__pkTkReaim();
+      } else toTop();
     }
   }
   var r0 = window.__render;
@@ -5956,6 +5961,9 @@
       } catch (err) {
         if (window.console) console.error('tk7', err);
       }
+      try {
+        if (window.__pkTkReaim) window.__pkTkReaim(); /* same frame as the redraw, so the page never paints at the top */
+      } catch (err) {}
       return out;
     };
   /* Home's day picker (and any other door into pk-tk2's step sheet) hands the steps to this flow, as a full-screen layer over the page */

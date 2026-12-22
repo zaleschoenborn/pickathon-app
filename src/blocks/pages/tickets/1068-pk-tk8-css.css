@@ -2043,3 +2043,20 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
     padding-top: 6px;
   }
 }
+
+/* Dec 21 (live 5818 walk): on a laptop Review, the order card follows the choices instead of sinking to the pane's foot, so a
+   longer order (teens on the Teen 4-Day, extras) still shows Continue to payment on a 900px window */
+@media (min-width: 1024px) {
+  #tk7 .t8-2p.t8-p-plan .t8-grid {
+    row-gap: 16px;
+  }
+  #tk7 .t8-2p.t8-p-plan .t8-grid > .t8-oc {
+    margin-top: 0;
+  }
+  #tk7 .t8-2p.t8-p-plan .t8-grid > .t8-main {
+    padding-bottom: 4px;
+  }
+  #tk7 .t8-2p.t8-p-plan .t8-oc .t8-ol {
+    padding: 7px 0;
+  }
+}
