@@ -7106,6 +7106,49 @@
     });
   }
   /* swipe the video down: it docks small above the tab bar and keeps playing; tap it to come back */
+  /* Zale Dec 21 16:24 (design_home-339): the small player never covers the tab bar. It sits right above it on every page and follows
+     it as pages change; each page gets room at its end so nothing hides behind it. On Tickets it is hidden and the music plays on
+     (our own Vimeo films; YouTube is already paused while small, its rule). */
+  function dkTabH() {
+    var tb = 0, H = window.innerHeight;
+    try {
+      [].forEach.call(document.querySelectorAll('nav[aria-label="App"]'), function (n) {
+        var r = n.getBoundingClientRect(), cs = getComputedStyle(n);
+        if (r.height > 0 && r.top > H / 2 && cs.visibility !== 'hidden' && +cs.opacity > 0.05) tb = Math.max(tb, H - r.top);
+      });
+      if (!tb && document.elementsFromPoint) {
+        var L = document.elementsFromPoint(window.innerWidth / 2, H - 3);
+        for (var k = 0; k < L.length; k++) {
+          var el = L[k]; if (o && (el === o || o.contains(el))) continue;
+          var f = el; while (f && f !== document.body && getComputedStyle(f).position !== 'fixed') f = f.parentElement;
+          if (f && f !== document.body && !(o && o.contains(f))) { var rr = f.getBoundingClientRect(); if (rr.top > H / 2) tb = Math.max(0, H - rr.top); }
+          break;
+        }
+      }
+    } catch (e) {}
+    return Math.min(tb, 140);
+  }
+  var dkT = 0;
+  function dkTab() {
+    if (!o) return;
+    var on = o.classList.contains('pk-vo-dock') && !o.classList.contains('pk-vo-idle') && !dskMQ();
+    var HT = document.documentElement;
+    var tk = /^#\/tickets/.test(location.hash || '') || HT.classList.contains('pk-tkframe');   /* the Tickets steps, or Home's ticket frame */
+    HT.classList.toggle('ds-dk', on && !tk); HT.classList.toggle('ds-dk-tk', on && tk);
+    if (!on) { clearInterval(dkT); dkT = 0; return; }
+    var tb = dkTabH();
+    if (o.style.getPropertyValue('--pkTab') !== tb + 'px') o.style.setProperty('--pkTab', tb + 'px');
+    HT.style.setProperty('--ds-dkb', (o.getBoundingClientRect().height + 16) + 'px');
+    if (!dkT) dkT = setInterval(dkTab, 600);
+  }
+  window.addEventListener('hashchange', function () { setTimeout(dkTab, 60); setTimeout(dkTab, 500); });
+  (function () {
+    if (document.getElementById('ds-dk-css')) return;
+    var st = document.createElement('style'); st.id = 'ds-dk-css';
+    st.textContent = 'html.ds-dk #root main::after{content:"";display:block;height:var(--ds-dkb,100px);pointer-events:none}' +
+      'html.ds-dk-tk .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){visibility:hidden!important;pointer-events:none!important}';
+    document.head.appendChild(st);
+  })();
   function phDock(on) {
     if (!o) return;
     var was = o.classList.contains('pk-vo-dock');
@@ -7113,20 +7156,6 @@
     if (on) {
       phSheet(false);
       phLiner(false);
-      var tb = 0;
-      try {
-        var el = document.elementFromPoint(window.innerWidth / 2, window.innerHeight - 3);
-        while (el && el !== document.body && el !== o && !o.contains(el)) {
-          var cs = getComputedStyle(el);
-          if (cs.position === 'fixed') {
-            tb = Math.max(0, window.innerHeight - el.getBoundingClientRect().top);
-            break;
-          }
-          el = el.parentElement;
-        }
-        if (o.contains(el)) tb = 0;
-      } catch (e) {}
-      o.style.setProperty('--pkTab', Math.min(tb, 140) + 'px');
       var mi = o.querySelector('.pk-vo-mini .up');
       if (mi && PH.M) {
         mi.textContent = '';
@@ -7134,6 +7163,7 @@
         mi.appendChild(phEl('span', '', PH.M.song || (shm && shm.show) || ''));
       }
       o.classList.add('pk-vo-dock');
+      dkTab();
       o.setAttribute('aria-modal', 'false');
       unlock();
       /* Dec 15 (video rules, Zale OK 20:00): YouTube may not play smaller than 200 x 200, so the small player pauses it and shows our
@@ -7149,6 +7179,7 @@
       }
     } else {
       o.classList.remove('pk-vo-dock');
+      setTimeout(dkTab, 0);
       o.setAttribute('aria-modal', 'true');
       if (PH.dkYT) { PH.dkYT = false; covResume(); }
       else if (fr && fr._k === 'y' && covEl && covEl.classList.contains('on') && !covEl.classList.contains('pz')) covEl.classList.add('pz');
@@ -7260,6 +7291,7 @@
       var st = Object.assign({}, history.state || {});
       st.pkvo = ++VD;
       history.pushState(st, '');
+      PH.vHash = location.hash || '';
     } catch (e) {}
   }
   /* Dec 10 (Zale: system back only): Back undoes a swap, then closes the player; after the viewer left for a page, Back reopens it */
@@ -7268,6 +7300,13 @@
     function (ev) {
       var d = (ev.state && ev.state.pkvo) || 0,
         open = !!o && !o.classList.contains('pk-vo-idle');
+      /* Zale Dec 21 16:24: a move to another page (the tab bar, a link) is not Back. On the phone the music plays on in the small bar */
+      if (open && d < VD && !dskMQ() && PH.vHash !== undefined && (location.hash || '') !== PH.vHash) {
+        VD = 0; VS = []; PH.vHash = location.hash || '';
+        try { if (!o.classList.contains('pk-vo-dock')) phDock(true); } catch (x) {}
+        setTimeout(dkTab, 80);
+        return;
+      }
       if (open && d < VD) {
         POPT++;
         skipApp();
@@ -7306,6 +7345,14 @@
   };
   /* leaving the player for a page (series -> artist page): the player's step stays in history so Back brings the viewer back to it */
   window.__pkRadioLeave = function (fn) {
+    /* Zale Dec 21 16:24: on the phone a link out of the player keeps the music: the player shrinks to the small bar and the page changes */
+    if (!dskMQ() && o && o.isConnected && !o.classList.contains('pk-vo-idle') && o.classList.contains('pk-vo') && Q && Q.length) {
+      VD = 0; VS = [];
+      try { if (!o.classList.contains('pk-vo-dock')) phDock(true); } catch (x) {}
+      try { fn(); } catch (e) {}
+      setTimeout(dkTab, 80);
+      return;
+    }
     LEFT = M0();
     var keepVD = VD;
     VD = 0;
@@ -8769,6 +8816,9 @@
            (a small now-playing mark in the header comes later) */
         if (dskMQ() && o && o.classList.contains('ds-dbar')) { PH._dbarX = 1; try { close(true); } catch (x) {} PH._dbarX = 0; return; }
         if (!o || !o.isConnected || o.classList.contains('pk-vo-idle') || dskMQ()) { if (!dskMQ() && PH.live && PH.live.rt === rtOld && Date.now() - PH.live.at < 2500) PH.park = PH.live; parkBack(rt); return; }
+        /* Zale Dec 21 16:24 (newer than 11:20 below): on the phone the music keeps playing as you move around the site. The player
+           shrinks to the small bar above the tab bar and follows you; on Tickets it hides and plays on */
+        if (!dskMQ()) { try { if (!o.classList.contains('pk-vo-dock')) phDock(true); } catch (x) {} setTimeout(dkTab, 60); return; }
         /* Zale Dec 21 11:20-11:52: leaving a page stops the music, but what you were playing is kept for that page; coming back puts
            it back where you were, paused, as the mini bar with an X to clear it. Same on every page. */
         try { if (Q && Q.length) PH.park = { rt: rtOld, Q: Q.slice(), i: i, lab: curLab, yr: curYr, ctx: shm, t: nowT() }; } catch (x) {}
