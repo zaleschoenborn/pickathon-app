@@ -273,14 +273,40 @@
     if (!covEl) return;
     clearTimeout(covT);
     covEl._lift = 0; covEl._t = null; covEl._t0 = Date.now();
-    if (th) covEl.style.backgroundImage = 'url("' + String(th).replace(/"/g, '%22') + '")';
+    if (th) covPic(th);
     covEl.classList.remove('pz', 'off');
     covEl.classList.add('on');
-    /* the host may need a tap to start (autoplay refused): after 3 s with nothing playing, the cover offers its own play ring */
-    covT = setTimeout(function () {
-      if (!started && covEl.classList.contains('on')) covEl.classList.add('pz');
-    }, 3000);
+    covT = setTimeout(covWait, 3000);
   }
+  /* Zale Dec 22 12:29 (iPhone, Khruangbin: black window while loading, then a play ring with Pause in the bar below): the picture is
+     never one address only. The band's photo sits on top of the video's own still, so if one is slow or missing the other shows. */
+  function covPic(th) {
+    var id = '', L = [th];
+    try { var S0 = Q[i] && src(Q[i].u); if (S0 && S0.y) id = S0.id; } catch (x) {}
+    if (id && String(th).indexOf('ytimg') < 0) L.push('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
+    covEl.style.backgroundImage = L.map(function (u) { return 'url("' + String(u).replace(/"/g, '%22') + '")'; }).join(',');
+  }
+  /* Nothing playing yet. Still loading: keep the picture and the spinner. The host has answered but didn't start (iPhone in Low Power
+     Mode refuses to start any video by itself), or nothing came in 12 s: say so everywhere at once, play ring above and Play below. */
+  function covWait() {
+    if (!covEl || started || !covEl.classList.contains('on') || !fr) return;
+    var age = Date.now() - (covEl._t0 || 0);
+    if ((!ready || fr._st === 3) && age < 12000) { covT = setTimeout(covWait, 500); return; }
+    covEl.classList.add('pz');
+    ldOff();
+    PH.paused = true;
+    phPPsync(); gbSync();
+  }
+  function stalled() { return !!(covEl && !started && covEl.classList.contains('on') && covEl.classList.contains('pz')); }
+  /* the one tap that starts a video that hasn't started: a dead frame is made again inside the tap; a live one is told to play, and if it
+     still refuses, the picture lifts so the video's own play button is under the finger */
+  function covKick() {
+    if (!fr) return;
+    if (!ready) { fr._k = ''; play(); gbSync(); return; }
+    covResume();
+    gbSync();
+  }
+  function gbSync() { try { if (GB.el && GB.st === 'play') gbIcons(!PH.paused); } catch (x) {} }
   /* Zale 00:51 (iPhone, after swipes the Womack Sisters photo never came off): a swiped-in video reuses the engine, which stays in
      "playing" and so never reports playing again; its clock moving forward is proof enough that the picture can go */
   function covClock(d) {
@@ -339,9 +365,13 @@
     PH.paused = false;
     phPPsync();
     started = false;
+    var f0 = fr;
     covT = setTimeout(function () {
-      if (!started) covEl.classList.add('pz');
-    }, 3000);
+      if (started || fr !== f0) return;
+      if (f0._k === 'y' && f0._st !== 3) covEl.classList.remove('on', 'pz'); else covEl.classList.add('pz');
+      PH.paused = true;
+      phPPsync(); gbSync();
+    }, 2000);
   }
 
   /* Dec 15 00:42 (Zale: paused a video, moved to another playlist, hit play, and the old one played too, on top): a parked engine
@@ -421,6 +451,7 @@
       ready = Date.now();
     /* Dec 5: YouTube's embed no longer sends onStateChange here, only infoDelivery, so the end of a clip was never seen and the run stopped. Advance on playerState 0, or when the clock reaches the end (or wraps back to the start from the end). Ignored for 2.5 s after a clip loads so stale messages from the old clip cannot skip one. */ var inf =
       d.event === 'infoDelivery' && d.info && typeof d.info === 'object' ? d.info : null;
+    if (inf && fr && typeof inf.playerState === 'number') fr._st = inf.playerState;
     if (inf && String(e.origin).indexOf('youtube') >= 0) {
       if (inf.duration > 0) dur = inf.duration;
       if (typeof inf.currentTime === 'number' && Q.length < 2) lastT = inf.currentTime;
@@ -446,10 +477,12 @@
       (d.event === 'infoDelivery' && d.info && d.info.playerState === 1) ||
       covClock(d)
     ) {
+      var late = !started;
       started = true;
       er = 0;
       ldOff();
       covOff();
+      if (late) { if (PH.paused && !(PH.uz && Date.now() < PH.uz)) { PH.paused = false; phPPsync(); } setTimeout(gbSync, 0); }
       if (RS && Q[i] && Q[i].u === RS.u) { var rt = RS.t; RS = null; setTimeout(function () { seekTo(rt); }, 300); }
       /* Dec 18 (Zale 21:27-21:48, iPhone: the second tap was needed): a switch that iOS refused with sound was started muted; now that
          it is playing, its sound comes back without another tap */
@@ -2795,7 +2828,7 @@
         if (!covEl.classList.contains('pz')) return;
         e.preventDefault();
         e.stopPropagation();
-        covResume();
+        if (stalled()) covKick(); else { covResume(); gbSync(); }
       });
       box.appendChild(covEl);
       scrMake();
@@ -6799,12 +6832,17 @@
     if (dskOn() || dskMQ()) return;
     dcTLLoad(String(k || '').replace(/^a\//, '')).then(function (T) {
       var ol = root.querySelector('ol.ap2-line-l');
-      if (!T || !ol || ol._tl) return;
+      if (!ol || ol._tl) return;
+      /* Zale Dec 22 12:36: "Read the rest of the timeline" opened one point, out of order, under Today. That drawer belonged to the short
+         feed; the timeline here is whole, so the drawer goes and any later Pickathon year it held takes its place by date. */
+      var old = ol.querySelectorAll(':scope > li.ap2-m').length, rst = root.querySelector('details.ap2f-rest');
+      if (rst) { [].forEach.call(rst.querySelectorAll('ol>li'), function (li) { ol.appendChild(li); }); rst.remove(); }
+      if (!T) return;
       var it = dcFromTL(T, { beats: [] });
       var pk = {};
       [].forEach.call(ol.querySelectorAll(':scope > li.ap2-s'), function (li) { pk[li.getAttribute('data-sy')] = li; });
       var pys = Object.keys(pk).sort(), first = pys[0] || '9999';
-      var old = ol.querySelectorAll(':scope > li.ap2-m').length, add = it.filter(function (b) { return b.kind !== 'pk' && b.kind !== 'tier'; }).length;
+      var add = it.filter(function (b) { return b.kind !== 'pk' && b.kind !== 'tier'; }).length;
       if (add < old) return;   /* never show less than the feed did */
       var E = function (x) { return String(x || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
       var sty = function (b) { var y = String(b.y || '').slice(-4); return '--w:' + (2 + 0.5 * (b.t || 0)) + ';--lc:' + (y >= first ? '#4f8a4a' : '#6b655e'); };
@@ -7313,17 +7351,22 @@
     var tk = /^#\/tickets/.test(location.hash || '') || HT.classList.contains('pk-tkframe');   /* the Tickets steps, or Home's ticket frame */
     __dsT(HT, 'ds-dk', on && !tk); __dsT(HT, 'ds-dk-tk', on && tk);
     if (!on) { clearInterval(dkT); dkT = 0; return; }
-    var tb = dkTabH();
+    /* while the tabs are sunk or still rising, the bar keeps the place it had above them, so both land together */
+    var tb = tk || HT.classList.contains('pk-tkback') ? parseFloat(o.style.getPropertyValue('--pkTab')) || 0 : dkTabH();
     if (o.style.getPropertyValue('--pkTab') !== tb + 'px') o.style.setProperty('--pkTab', tb + 'px');
     HT.style.setProperty('--ds-dkb', (o.getBoundingClientRect().height + 16) + 'px');
     if (!dkT) dkT = setInterval(dkTab, 600);
   }
+  window.__dsDkTab = dkTab;
   window.addEventListener('hashchange', function () { setTimeout(dkTab, 60); setTimeout(dkTab, 500); });
   (function () {
     if (document.getElementById('ds-dk-css')) return;
     var st = document.createElement('style'); st.id = 'ds-dk-css';
     st.textContent = 'html.ds-dk #root main::after{content:"";display:block;height:var(--ds-dkb,100px);pointer-events:none}' +
-      'html.ds-dk-tk .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){visibility:hidden!important;pointer-events:none!important}';
+'@media (max-width:899px){.pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){transition:translate .38s cubic-bezier(.32,.72,.2,1),visibility 0s!important}}' +
+      'html.ds-dk-tk .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz),html.pk-tkframe .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){visibility:hidden!important;pointer-events:none!important}' +
+      '@media (max-width:899px){html.ds-dk-tk .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz),html.pk-tkframe .pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){translate:0 calc(100% + var(--pkTab,0px) + 16px);transition:translate .38s cubic-bezier(.4,0,.7,.4),visibility 0s .38s!important}}' +
+      '@media (prefers-reduced-motion:reduce){.pk-vo.pk-vo-dock:not(#pkz#pkz#pkz){transition:none!important}}';
     document.head.appendChild(st);
   })();
   function phDock(on) {
@@ -8085,8 +8128,9 @@
     g.querySelector('.gsl .ds-gt').textContent = a;
     var pn0 = g.querySelector('.gpin'); if (pn0) { var mk0 = g.querySelector('.kk img'); pn0.querySelector('img').src = (mk0 && gbMark()) || ''; pn0.querySelector('small').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : ''); pn0.querySelector('b').textContent = a; }
     var tb = g.querySelector('.gdk .tb'); if (tb) { var P1 = gbPhotos(t), yv = (String(t.u || '').match(/[?&]v=([\w-]{11})/) || String(t.u || '').match(/youtu\.be\/([\w-]{11})/) || String(t.u || '').match(/\/embed\/([\w-]{11})/) || [])[1], src1 = P1[0] || (yv ? 'https://i.ytimg.com/vi/' + yv + '/mqdefault.jpg' : '');   /* no photo: the video's own frame (Watch episodes) */
-      if (!tb._dsErr) { tb._dsErr = 1; tb.addEventListener('error', function () { tb.style.visibility = 'hidden'; }); tb.addEventListener('load', function () { tb.style.visibility = ''; }); }
-      if (tb.getAttribute('src') !== src1) { tb.style.visibility = src1 ? '' : 'hidden'; tb.src = src1; } if (t.po) tb.style.objectPosition = t.po; }
+      if (!tb._dsErr) { tb._dsErr = 1; tb.addEventListener('error', function () { var u2 = tb._yv; if (u2 && tb.getAttribute('src') !== u2) { tb.src = u2; return; } tb.style.visibility = 'hidden'; }); tb.addEventListener('load', function () { tb.style.visibility = ''; }); }
+      tb._yv = yv ? 'https://i.ytimg.com/vi/' + yv + '/mqdefault.jpg' : '';
+      if (tb._s1 !== src1) { tb._s1 = src1; tb.style.visibility = src1 ? '' : 'hidden'; tb.src = src1; } if (t.po) tb.style.objectPosition = t.po; }
     var dn = g.querySelector('.gdk .dn'); if (dn) { var bs1 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(bs1)) bs1 = ''; dn.querySelector('.dk').textContent = gbSong(bs1) || barK; dn.querySelector('b').textContent = a; }
     /* long names step the type down so they fit two lines, never an ellipsis (label standard) */
     function barFit(el) { if (!el) return; el.style.fontSize = ''; requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(el).fontSize) || 16; el.style.setProperty('-webkit-line-clamp', 'unset'); el.style.display = 'block'; var lh = fs * 1.1, rows = 2; while (el.scrollHeight > lh * rows + 2 && fs > 13) { if (fs <= 14 && rows === 2) { rows = 3; continue; } fs -= 1; lh = fs * 1.1; el.style.setProperty('font-size', fs + 'px', 'important'); }   /* two lines down to 14px, then a third line, floor 13px (text floor) */ } catch (x) {} }); }
@@ -8438,6 +8482,8 @@
   }
   function gbPP() {
     if (GB.st === 'play') {
+      if (stalled()) { covKick(); return; }
+      if (fr && PH.paused && !started) { phPP(); gbSync(); return; }
       if (gbDeep()) { if (fr) phPP(); PH.ppT = Date.now(); gbIcons(!PH.paused); setTimeout(function () { gbIcons(!PH.paused); }, 250); return; }
       if (fr && !PH.paused) phPP();
       gbState('card', true);
@@ -8700,7 +8746,7 @@
       var vh = gbVH();
       if (Math.abs(vh - (parseFloat(g.style.getPropertyValue('--gb-vh')) || 0)) > 2) g.style.setProperty('--gb-vh', vh + 'px');
       try { var T = nowT(), D = dur || 0; var pw = D > 0 ? Math.min(100, (T / D) * 100).toFixed(2) + '%' : '0'; g.querySelectorAll('.pr i').forEach(function (e) { e.style.width = pw; }); if (GB.mini) GB.mini.querySelectorAll('.pr i').forEach(function (e) { e.style.width = pw; }); } catch (x) {}
-      if (PH.paused && Date.now() > (PH.ppT || 0) + 600 && ready && !gbDeep()) gbState('card', true);
+      if (PH.paused && started && Date.now() > (PH.ppT || 0) + 600 && ready && !gbDeep()) gbState('card', true);
       else if (gbDeep()) gbIcons(!PH.paused);
     }
     GB.n = (GB.n || 0) + 1;
