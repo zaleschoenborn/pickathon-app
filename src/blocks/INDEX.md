@@ -10,6 +10,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | File | Loads | What it is |
 |---|---|---|
 | `start/0002-pk-mode.js` | first screen | Site mode (Zale, Dec 8): which static version of the site this file is. |
+| `start/0007-one-shelf.js` | first screen | ONE SHELF (Zale Dec 22 12:58 to 14:08; standard: photo-catalog/design_specs/shelf_standard_dec22_draft1.md). |
 | `start/0003-hero-first.js` | first screen | Home's hero photos, chosen in the page head (Site Build, Dec 9: speed). |
 | `start/0001-pk-splash.js` | first screen | Loading screen (Zale, Dec 7 15:20 and 15:5x: "make this feel like there's something going on"; wordmark with a gold line). |
 | `start/0004-first-taps.js` | first screen | Taps on the instant first screen (Site Build, Dec 9; design_home-38: "Queue the tap and act on it once the app is ready. |
