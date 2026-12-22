@@ -8063,8 +8063,10 @@
         var se = (S.sea || {})[String(shm.y || '')] || {}, b = se.build || {};
         if (se.h) rd.appendChild(phEl('p', 'th', se.h));
         if (S.ln) rd.appendChild(phEl('p', 'ln', S.ln));
-        if (se.r) {
-          var rr = phEl('p', 'ln gmo', se.r); rr.hidden = true; rd.appendChild(rr);
+        /* Zale 15:47: the series' own short story (Copy's series_story, joined by Lineup & Watch as S.st) and this season's text sit under Read more */
+        var more = [S.st, se.r].filter(Boolean);
+        if (more.length) {
+          var rr = phEl('div', 'gmo'); rr.hidden = true; more.forEach(function (x) { rr.appendChild(phEl('p', 'ln', x)); }); rd.appendChild(rr);
           var rm = phEl('button', 'grm'); rm.type = 'button'; rm.innerHTML = 'Read more <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
           rm.onclick = function (e) { e.stopPropagation(); rr.hidden = !rr.hidden; rm.classList.toggle('on', !rr.hidden); rm.firstChild.nodeValue = rr.hidden ? 'Read more ' : 'Less '; };
           rd.appendChild(rm);
