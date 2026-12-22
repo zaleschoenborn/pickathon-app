@@ -6955,14 +6955,14 @@
     }, true);
   }
   /* Zale Dec 22 00:17: the band's style words sit on the title card under the name and song, as on desktop; the liner notes don't repeat them */
+  /* the title's height follows what it holds, so the notes always start right under it */
+  function gbFit() { var g = GB.el, c = g && g.querySelector('.ds-gcard'); if (c && c.offsetHeight) g.style.setProperty('--gb-h', (c.offsetHeight + 24) + 'px'); }
   function gbStyle(root) {
     try {
       var g = GB.el; if (!g) return;
-      var sg = g.querySelector('.sg'), el = g.querySelector('.ds-gsty');
-      if (!el && sg) { el = document.createElement('p'); el.className = 'ds-gsty'; sg.parentNode.insertBefore(el, sg.nextSibling);
-        var cs = document.createElement('style'); cs.textContent = '.pk-gbc .ds-gsty:not(#pkz){margin:6px 0 0!important;font:700 12px/1.35 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#F2CF62!important}.pk-gbc .ds-gsty:empty{display:none}'; document.head.appendChild(cs); }
+      var el = g.querySelector('.ds-gsty');
       var k = root && root.querySelector('.ap2f-k'), tx = k ? (k.textContent || '').trim() : '';
-      if (el) el.textContent = tx;
+      if (el) { el.textContent = tx; gbFit(); }
       if (k) k.style.display = 'none';
     } catch (x) {}
   }
@@ -7701,8 +7701,8 @@
       '<div class="bgb"><img alt=""></div><div class="bgs"></div>' +
       '<div class="sc"><div class="stg">' +
       '<div class="top"><i class="hdl" aria-hidden="true"></i><button type="button" class="gc l ds-glass" aria-label="Close">' + GBI.dn + '</button><div class="dots" aria-hidden="true"></div><button type="button" class="gc r ds-glass" aria-label="Share">' + GBI.sh + '</button></div>' +
-      '<div class="ds-glass ds-gcard"><button type="button" class="kk"><img alt=""><span></span></button>' +
-      '<div class="nm"><h2 class="ds-gt"></h2><button type="button" class="stb" aria-pressed="false">' + GBI.st + '</button></div><p class="sg"></p>' +
+      '<div class="ds-glass ds-gcard"><button type="button" class="kk"><img alt=""><span></span><svg class="kc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+      '<div class="nm"><h2 class="ds-gt"></h2><button type="button" class="stb" aria-pressed="false">' + GBI.st + '</button></div><p class="sg"></p><p class="ds-gsty"></p>' +
       '<p class="ds-ghook"></p><div class="pr" aria-hidden="true"><i></i></div>' +
       '<div class="ctl"><button type="button" class="sf" aria-pressed="false" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="pp" aria-label="Play">' + GBI.pl + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div></div>' +
       '</div><div class="nts"><p class="k">Liner notes</p><div class="gbn"></div></div></div>' +
@@ -7837,12 +7837,12 @@
     }, { passive: true });
     $('.gc.l').onclick = function (e) { e.stopPropagation(); gbDown(); };
     $('.gc.r').onclick = function (e) { e.stopPropagation(); var b = o.querySelector('.pk-vo-shr'); if (b) b.onclick(e); };
-    $('.kk').onclick = function (e) { e.stopPropagation(); if (window.__pkSeriesNotes) window.__pkSeriesNotes(true); };
+    $('.kk').onclick = function (e) { e.stopPropagation(); if (gbToSer()) return; if (window.__pkSeriesNotes) window.__pkSeriesNotes(true); };
     $('.pp').onclick = function (e) { e.stopPropagation(); gbPP(); };
     $('.pv').onclick = function (e) { e.stopPropagation(); gbGo(-1); };
     $('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     $('.sf').onclick = function (e) { e.stopPropagation(); GB.shuf = !GB.shuf; this.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false'); };
-    $('.qu').onclick = function (e) { e.stopPropagation(); gbQ(true); };
+    $('.qu').onclick = function (e) { e.stopPropagation(); if (gbToSer()) return; gbQ(true); };
     /* gestures on the picture: sideways = next or previous band; down at the top = mini player (playing) or close (not playing) */
     var sc = $('.sc'), x0 = 0, y0 = 0, on = false, ax = '', dy = 0;
     sc.addEventListener('touchstart', function (e) {
@@ -7913,12 +7913,23 @@
     return g;
   }
   function gbVH() {
+    /* Dec 22: before play the photo takes the video's own 16:9 height, so nothing under it moves when it starts */
+    if (GB.st !== 'play') return Math.round(innerWidth * 9 / 16);
     var f = o && o.querySelector('.pk-vo-fr');
     var r = f ? f.getBoundingClientRect() : null;
     return r && r.height > 40 ? Math.round(r.bottom) : Math.round(innerWidth * 9 / 16);
   }
   /* paint the card for band i (no playing) */
+  /* Zale Dec 22 11:36: one sheet and one lockup (see gbPaint). The title and the notes share one surface, so the video's color runs
+     from the picture into the notes; the photo stays clean; the bar names the band and song in plain type */
+  function gbOneCss() {
+    if (document.getElementById('ds-one')) return;
+    var st = document.createElement('style'); st.id = 'ds-one';
+    st.textContent = 'html body .pk-vo .pk-gbc .ds-gcard:not(#pkz#pkz#pkz#pkz){left:0;right:0;padding:16px 18px 0;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}html body .pk-vo .pk-gbc .ds-gcard::before,html body .pk-vo .pk-gbc .ds-gcard::after{display:none!important}html body .pk-vo .pk-gbc .sc:not(#pkz#pkz#pkz#pkz){background:linear-gradient(to bottom,rgba(20,17,18,.22) 0,rgba(20,17,18,.6) 170px,rgba(20,17,18,.9) 370px,rgba(20,17,18,.94) 100%)!important}html body .pk-vo .pk-gbc .nts:not(#pkz#pkz#pkz#pkz){padding-top:0;border:0!important;border-radius:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}html body .pk-vo .pk-gbc .nts>.k:not(#pkz#pkz#pkz#pkz){display:none!important}html body .pk-vo .pk-gbc .kk:not(#pkz#pkz#pkz#pkz){position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:24px;margin:0 0 9px!important;padding:0;text-align:left;text-transform:none;letter-spacing:0}html body .pk-vo .pk-gbc .kk img:not(#pkz#pkz#pkz#pkz){position:static;width:24px!important;height:24px!important;flex:none;padding:0!important;border-radius:0!important;background:none!important;object-fit:contain}html body .pk-vo .pk-gbc .kk img[src*="-line.svg"]:not(#pkz#pkz#pkz#pkz){filter:brightness(0) invert(84%) sepia(35%) saturate(900%) hue-rotate(347deg)}html body .pk-vo .pk-gbc .kk span:not(#pkz#pkz#pkz#pkz){flex:1;min-width:0;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:clip;color:var(--ds-gold,#F2CF62);font:700 13px/1.25 var(--ds-font)!important;letter-spacing:0}html body .pk-vo .pk-gbc .kk span b:not(#pkz#pkz#pkz#pkz){font:700 13px/1.25 var(--ds-font)!important;letter-spacing:.09em!important;text-transform:uppercase!important;color:var(--ds-gold,#F2CF62)!important}html body .pk-vo .pk-gbc .kk span em:not(#pkz#pkz#pkz#pkz){margin-left:4px;font:500 13px/1.25 var(--ds-font)!important;font-style:normal!important;letter-spacing:0!important;text-transform:none!important;color:#CFC8BD!important}html body .pk-vo .pk-gbc .kk .kc:not(#pkz#pkz#pkz#pkz){flex:none;color:#CFC8BD}html body .pk-vo .pk-gbc .nm:not(#pkz#pkz#pkz#pkz){margin:0;min-height:44px}html body .pk-vo .pk-gbc .nm .ds-gt:not(#pkz#pkz#pkz#pkz){font-size:36px;line-height:1.02;margin:0;padding:0}html body .pk-vo .pk-gbc .nm .stb:not(#pkz#pkz#pkz#pkz){margin-right:-10px}html body .pk-vo .pk-gbc .sg:not(#pkz#pkz#pkz#pkz){margin:2px 0 0;font:500 18px/1.3 var(--ds-font);color:var(--ds-text,#F2EDE3)}html body .pk-vo .pk-gbc .ds-gsty:not(#pkz#pkz#pkz#pkz){min-height:16px;margin:9px 0 0!important;font:700 12px/1.35 var(--ds-font)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#B9B1A5!important}html body .pk-vo .pk-gbc .ds-ghook:not(#pkz#pkz#pkz#pkz){margin:20px 0 0!important;padding:0!important;max-width:none!important;font:800 22px/1.2 var(--ds-font)!important;color:#F2EDE3!important;opacity:1}html body .pk-vo .pk-gbc .ds-ghook:empty:not(#pkz#pkz#pkz#pkz){display:none!important}html body .pk-vo .pk-gbc .bgs .gth b:not(#pkz#pkz#pkz#pkz),html body .pk-vo .pk-gbc .bgs .gth span:not(#pkz#pkz#pkz#pkz){display:none!important}html body .pk-vo .pk-gbc .gdk .tb:not(#pkz#pkz#pkz#pkz){width:64px;height:44px}html body .pk-vo .pk-gbc .gdk .dn:not(#pkz#pkz#pkz#pkz){display:flex;flex-direction:column;justify-content:center}html body .pk-vo .pk-gbc .gdk .dn b:not(#pkz#pkz#pkz#pkz){order:0;font:700 15px/1.2 var(--ds-font)!important;letter-spacing:0!important;text-transform:none!important}html body .pk-vo .pk-gbc .gdk .dn .dk:not(#pkz#pkz#pkz#pkz){order:1;margin:2px 0 0;font:500 14px/1.25 var(--ds-font)!important;letter-spacing:0!important;text-transform:none!important;color:#CFC8BD!important;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}';
+    document.head.appendChild(st);
+  }
   function gbPaint() {
+    gbOneCss();
     var g = GB.el;
     if (!g) return;
     var t = Q[i] || {}, E = meta(t), a = E.a || t.a || '', n = Q.length;
@@ -7934,22 +7945,29 @@
     var barK = isSer ? ((barY ? 'S' + barY + ' \u00b7 ' : '') + 'E' + (i + 1)) : (i + 1) + ' of ' + n + (labY && /lineup|pickathon \d{4}/i.test(lab) ? ' \u00b7 ' + labY : '');
     var mlab = (shm && /^ser:/.test(shm.key || '') && shm.show) ? shm.show : lab.replace(/^The (\d{4}) Lineup$/i, 'Pickathon $1');   /* the mini is narrow: a series drops its year */   /* Zale Dec 20 00:10: the mini says Pickathon 2027 */
     g.querySelector('.kk img').src = gbMark();
-    g.querySelector('.kk span').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '') + ' \u203a';
+    /* Zale Dec 22 11:36 (draft 3, option 1: the band is the title): one lockup on every episode, in the Watch tiles' order: the
+       series on one small line (its mark in gold, its name, then the year and where you are in it), the band big, the song, the
+       style words. Only the band gets the display lettering. An artist's own series is named by what it is, never the band again. */
+    var kn = shm && shm.artist ? 'At Pickathon' : isSer ? (shm.show || lab) : (mlab || 'Pickathon').replace(/\s*\u00b7\s*$/, ''), kc = (i + 1) + ' of ' + n;
+    var km = isSer ? (barY ? barY + ' \u00b7 ' : '') + 'Episode ' + kc : shm && shm.artist ? 'Video ' + kc : kc;
+    var ks = g.querySelector('.kk span'); ks.textContent = ''; ks.appendChild(phEl('b', '', kn)); ks.appendChild(document.createTextNode(' ')); ks.appendChild(phEl('em', '', km));
+    var ki = g.querySelector('.kk img'); ki.src = String(gbMark()).replace(/\/series_svg\/(?!gold\/)/, '/series_svg/gold/');
     g.querySelector('.kk').setAttribute('aria-label', (i + 1) + ' of ' + n + ', ' + lab + ': open the series liner notes');
     var gt0 = g.querySelector('.nm .ds-gt') || g.querySelector('.ds-gt'); gt0.textContent = a; gt0.style.fontSize = '';
     /* long names step the type down to fit two lines, never an ellipsis (Dec 20 audit: 'TAYLOR KINGMAN AND...') */
     requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(gt0).fontSize) || 30; while (gt0.scrollHeight > gt0.clientHeight + 1 && fs > 18) { fs -= 1; gt0.style.fontSize = fs + 'px'; } } catch (x) {} });
     g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
     g.querySelector('.gsl .ds-gt').textContent = a;
-    var pn0 = g.querySelector('.gpin'); if (pn0) { var mk0 = g.querySelector('.kk img'); pn0.querySelector('img').src = (mk0 && mk0.src) || ''; pn0.querySelector('small').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : ''); pn0.querySelector('b').textContent = a; }
+    var pn0 = g.querySelector('.gpin'); if (pn0) { var mk0 = g.querySelector('.kk img'); pn0.querySelector('img').src = (mk0 && gbMark()) || ''; pn0.querySelector('small').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : ''); pn0.querySelector('b').textContent = a; }
     var tb = g.querySelector('.gdk .tb'); if (tb) { var P1 = gbPhotos(t), yv = (String(t.u || '').match(/[?&]v=([\w-]{11})/) || String(t.u || '').match(/youtu\.be\/([\w-]{11})/) || String(t.u || '').match(/\/embed\/([\w-]{11})/) || [])[1], src1 = P1[0] || (yv ? 'https://i.ytimg.com/vi/' + yv + '/mqdefault.jpg' : '');   /* no photo: the video's own frame (Watch episodes) */
       if (!tb._dsErr) { tb._dsErr = 1; tb.addEventListener('error', function () { tb.style.visibility = 'hidden'; }); tb.addEventListener('load', function () { tb.style.visibility = ''; }); }
       if (tb.getAttribute('src') !== src1) { tb.style.visibility = src1 ? '' : 'hidden'; tb.src = src1; } if (t.po) tb.style.objectPosition = t.po; }
-    var dn = g.querySelector('.gdk .dn'); if (dn) { dn.querySelector('.dk').textContent = barK; dn.querySelector('b').textContent = a; }
+    var dn = g.querySelector('.gdk .dn'); if (dn) { var bs1 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(bs1)) bs1 = ''; dn.querySelector('.dk').textContent = bs1 ? '\u201c' + bs1 + '\u201d' : barK; dn.querySelector('b').textContent = a; }
     /* long names step the type down so they fit two lines, never an ellipsis (label standard) */
     function barFit(el) { if (!el) return; el.style.fontSize = ''; requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(el).fontSize) || 16; el.style.setProperty('-webkit-line-clamp', 'unset'); el.style.display = 'block'; var lh = fs * 1.1, rows = 2; while (el.scrollHeight > lh * rows + 2 && fs > 13) { if (fs <= 14 && rows === 2) { rows = 3; continue; } fs -= 1; lh = fs * 1.1; el.style.setProperty('font-size', fs + 'px', 'important'); }   /* two lines down to 14px, then a third line, floor 13px (text floor) */ } catch (x) {} }); }
     barFit(dn && dn.querySelector('b'));
-    g.querySelector('.ds-ghook').textContent = gbHook(t);
+    /* one headline: past acts have the story's own in the notes, so the short hook is the headline only on the 2027 lineup */
+    g.querySelector('.ds-ghook').textContent = shm && shm.key === 'lu27' ? gbHook(t) : '';
     /* Dec 20 13:01 (Zale: "what video is playing?"): the song, in curly quotes, under the name (label standard); placeholders never show */
     var sg0 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(sg0)) sg0 = '';
     g.querySelector('.sg').textContent = sg0 ? '\u201c' + sg0 + '\u201d' : '';
@@ -8078,6 +8096,16 @@
             Q0('.gst{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}') + Q0('.gst b{font:800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;color:#F2EDE3!important}') +
             Q0('.gst small{font:700 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62!important}') + Q0('.gcv{flex:none;display:flex;color:#C9C2B5}') +
             Q0('.grm{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:2px 0 -6px;padding:0;border:0;background:none;color:#F2CF62;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}') + Q0('.grm.on svg{transform:rotate(180deg)}');
+  }
+  /* Zale Dec 22 01:08 (no queue button on a series): the queue button and the series line both go to this page's series section,
+     which is the list of episodes */
+  function gbToSer() {
+    var g = GB.el; if (!g || !g.classList.contains('ds-ser1')) return false;
+    var sc = g.querySelector('.sc'), L = g.querySelector('.gbn'), w = sc && (sc.querySelector(':scope > .gser') || (L && L.shadowRoot && L.shadowRoot.querySelector('.gser')));
+    if (!w) return false;
+    var top = sc.scrollTop + w.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8;
+    try { sc.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } catch (x) { sc.scrollTop = top; }
+    return true;
   }
   function gbSer(g) {
     var sc = g.querySelector('.sc'); if (!sc) return;
@@ -8215,7 +8243,7 @@
     })(0);
     if (!document.getElementById('ds-gbbk')) { var sb = document.createElement('style'); sb.id = 'ds-gbbk';
       sb.textContent = 'html body .pk-gbc.ds-hasbk .gc.l svg:not(#pkz){transform:rotate(90deg);transition:transform .2s}' +
-        'html body .ds-ser1 .pk-gbq:not(#pkz),html body .ds-ser1 .qu[aria-label="Up next"]:not(#pkz),html body .ds-ser1 .qu[aria-label="Back to the list"]:not(#pkz){display:none!important}';
+        'html body .ds-ser1 .pk-gbq:not(#pkz){display:none!important}';
       document.head.appendChild(sb); }
     if (!document.getElementById('ds-gser')) { var st = document.createElement('style'); st.id = 'ds-gser'; st.textContent = gbSerCss('html body .pk-gbc .sc:not(#pkz):not(#pky) '); document.head.appendChild(st); }
   }
