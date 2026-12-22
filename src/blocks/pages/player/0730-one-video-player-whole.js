@@ -7514,7 +7514,7 @@
     if (ct0) dk.appendChild(ct0);
     g.insertBefore(dk, g.querySelector('.gsl'));
     var gp = document.createElement('button'); gp.type = 'button'; gp.className = 'gplay'; gp.setAttribute('aria-label', 'Play'); gp.innerHTML = GBI.pl;
-    gp.onclick = function (e) { e.stopPropagation(); gbPP(); };
+    gp.onclick = function (e) { e.stopPropagation(); if ((g.classList.contains('is-play') || (GB.st === 'play' && fr && !PH.paused)) && o && o._dsVc && !dskMQ()) { o._dsVc(); return; } gbPP(); };   /* Dec 21 15:33: while it plays, a tap on the video brings up our controls (pause is one of them) */
     g.insertBefore(gp, g.querySelector('.sc'));
     var tp0 = g.querySelector('.stg > .top'); if (tp0) g.appendChild(tp0);   /* Zale 22:11: the down arrow, share and handle live on the player itself, above the video, never inside the scrolling story */   /* R026: the tap area is the video's thumbnail, which no longer scrolls */
     gbSwipe(gp); gbSwipe(g.querySelector('.sc'));
@@ -7650,6 +7650,7 @@
        whole player down with the finger and, past 110px or a quick flick, docks it to the mini player at the bottom (Spotify, Apple Music) */
     var vb = o.querySelector('.pk-vo-fr');
     gbSwipe(vb);
+    try { vcSetup(vb); } catch (x) {}
     if (vb && !vb._pkDn) {
       vb._pkDn = 1;
       var vy0 = 0, vt0 = 0, vd = 0, von = false;
@@ -8709,6 +8710,96 @@
       } catch (x) {}
     }, 1500);
   })();
+  /* Dec 21 15:33 (Zale: "if I click the video, it should bring up the controls like on desktop"): on the phone a tap on the playing
+     video darkens its top and bottom and shows our controls (back, play or pause, next, a scrubber with times, sound, full screen where
+     the phone allows it); they fade after 3 s without a touch, and the next tap brings them back. The host's own controls stay hidden. */
+  var VCI = {
+    bk: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18 5v14l-10-7zM6 5h2v14H6z"/></svg>',
+    nx: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 5v14l10-7zM16 5h2v14h-2z"/></svg>',
+    pl: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    pa: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+    on: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.7 3 2.7 8 0 11"/></svg>',
+    off: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+    fs: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
+  };
+  function vcFmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  function vcCss() {
+    if (document.getElementById('ds-vc-css')) return;
+    var st = document.createElement('style'); st.id = 'ds-vc-css';
+    var D = '.pk-vo.pk-gb .pk-vo-fr > .ds-vc';
+    st.textContent = D + '{position:absolute;inset:0;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s ease;color:#F2EDE3;font-family:var(--ds-font,"Bricolage Grotesque",sans-serif)}' +
+      '.pk-vo.pk-gb .pk-vo-fr.ds-vc-on > .ds-vc{opacity:1;pointer-events:auto}' +
+      D + '::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.12) 38%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.72));pointer-events:none}' +
+      D + ' .t{position:absolute;left:68px;right:68px;top:calc(14px + env(safe-area-inset-top,0px));text-align:center;line-height:1.2;pointer-events:none}' +
+      D + ' .t i{display:block;font:800 11px/1.2 var(--ds-font,"Bricolage Grotesque");font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#F2CF62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      D + ' .t b:not(#pkz#pkz){display:block;margin-top:4px;font:400 16px/1.1 "Pickathon 2014",sans-serif!important;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      D + ' .t em{display:block;font:600 13px/1.3 var(--ds-font,"Bricolage Grotesque");font-style:normal;color:#E6E0D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      D + ' .m{position:absolute;left:0;right:0;top:50%;margin-top:-28px;display:flex;justify-content:center;align-items:center;gap:30px}' +
+      D + ' button{display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:#F2EDE3;border-radius:50%;background:rgba(20,17,18,.55);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.5);-webkit-tap-highlight-color:transparent}' +
+      D + ' .m button{width:44px;height:44px}' + D + ' .m .pp{width:56px;height:56px;background:rgba(21,17,15,.35);box-shadow:none;border:2px solid rgba(255,255,255,.92)}' +
+      D + ' .b{position:absolute;left:14px;right:14px;bottom:10px;display:flex;align-items:center;gap:10px}' +
+      D + ' .b span{font:600 12px/1 var(--ds-font,"Bricolage Grotesque");min-width:32px;text-align:center;font-variant-numeric:tabular-nums}' +
+      D + ' .sk{position:relative;flex:1;height:28px;display:flex;align-items:center;cursor:pointer}' +
+      D + ' .sk s{display:block;width:100%;height:4px;border-radius:2px;background:rgba(242,237,227,.3);text-decoration:none;position:relative}' +
+      D + ' .sk s u{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#F2CF62;text-decoration:none}' +
+      D + ' .sk s u::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:#F2CF62}' +
+      D + ' .b button{width:36px;height:36px;flex:none}' +
+      D + '.ds-vc-nod .sk,' + D + '.ds-vc-nod .b span{visibility:hidden}' + D + '.ds-vc-nofs .fs{display:none}';
+    document.head.appendChild(st);
+  }
+  function vcSetup(vb) {
+    if (!vb || vb._dsVc || dskMQ()) return;
+    vb._dsVc = 1; vcCss();
+    var V = document.createElement('div'); V.className = 'ds-vc';
+    V.innerHTML = '<div class="t"><i></i><b></b><em></em></div><div class="m"><button type="button" class="bk" aria-label="Back">' + VCI.bk + '</button><button type="button" class="pp" aria-label="Pause">' + VCI.pa + '</button><button type="button" class="nx" aria-label="Next">' + VCI.nx + '</button></div>' +
+      '<div class="b"><span class="c">0:00</span><div class="sk" role="slider" aria-label="Seek"><s><u></u></s></div><span class="d"></span><button type="button" class="mu" aria-label="Sound">' + VCI.on + '</button><button type="button" class="fs" aria-label="Full screen">' + VCI.fs + '</button></div>';
+    vb.appendChild(V);
+    var hideT = 0, tick = 0;
+    var live = function () { return o && o.isConnected && o.classList.contains('pk-gb') && !o.classList.contains('pk-vo-dock') && !o.classList.contains('pk-vo-idle') && GB.st === 'play' && !dskMQ(); };
+    var paint = function () {
+      try {
+        var t = Q[i] || {}, M = meta(t) || {};
+        V.querySelector('.t i').textContent = [(shm && shm.show) || curLab || '', M.y || t.y || ''].filter(Boolean).join(' \u00b7 ');
+        V.querySelector('.t b').textContent = M.a || t.a || '';
+        V.querySelector('.t em').textContent = M.song ? '\u201c' + M.song + '\u201d' : '';
+        var c = nowT(), d = dur || 0;
+        V.classList.toggle('ds-vc-nod', !(d > 0));
+        V.querySelector('.c').textContent = vcFmt(c); V.querySelector('.d').textContent = d > 0 ? vcFmt(d) : '';
+        V.querySelector('.sk u').style.width = d > 0 ? Math.min(100, c / d * 100).toFixed(2) + '%' : '0%';
+        var gc = o.querySelector('.pk-gbc'), isP = gc ? gc.classList.contains('is-play') : !PH.paused;
+        V.querySelector('.pp').innerHTML = isP ? VCI.pa : VCI.pl; V.querySelector('.pp').setAttribute('aria-label', isP ? 'Pause' : 'Play');
+        V.querySelector('.mu').innerHTML = muted ? VCI.off : VCI.on;
+        var canFs = !!(vb.requestFullscreen || vb.webkitRequestFullscreen) && !/iPhone/.test(navigator.userAgent);
+        V.classList.toggle('ds-vc-nofs', !canFs);
+        V.querySelector('.bk').style.visibility = Q.length > 1 ? '' : 'hidden'; V.querySelector('.nx').style.visibility = Q.length > 1 ? '' : 'hidden';
+      } catch (x) {}
+    };
+    var shownAt = 0;
+    var show = function () { if (!live()) return; shownAt = Date.now(); paint(); vb.classList.add('ds-vc-on'); clearInterval(tick); tick = setInterval(paint, 500); clearTimeout(hideT); hideT = setTimeout(hide, 3000); };
+    var hide = function () { vb.classList.remove('ds-vc-on'); clearInterval(tick); clearTimeout(hideT); };
+    var keep = function () { clearTimeout(hideT); hideT = setTimeout(hide, 3000); };
+    /* the video's tap area (the card's play layer) toggles the controls while playing */
+    var lastTg = 0;
+    o._dsVc = function () { if (Date.now() - lastTg < 450) return; lastTg = Date.now(); if (vb.classList.contains('ds-vc-on')) hide(); else show(); };
+    var sx = 0, sy = 0, st0 = 0;
+    vb.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st0 = Date.now(); }, { passive: true, capture: true });
+    vb.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0]; if (!t || Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10 || Date.now() - st0 > 500) return;
+      if (e.target.closest && e.target.closest('.ds-vc button,.ds-vc .sk,.pk-vo-snd')) return;
+      if (live()) o._dsVc();
+    }, { passive: true });
+    V.addEventListener('click', function (e) { if (Date.now() - shownAt < 450) { e.stopPropagation(); return; } if (e.target === V || e.target.closest('.t')) { e.stopPropagation(); hide(); } });
+    /* the tap that brings the controls up must not also press the button that appears under the finger */
+    var on = function (sel, fn) { V.querySelector(sel).addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (Date.now() - shownAt < 450) return; try { fn(); } catch (x) {} keep(); paint(); }); };
+    on('.bk', function () { step(-1); });
+    on('.nx', function () { var n = o.querySelector('.pk-gbm .nx'); if (n) n.click(); else step(1); });
+    on('.pp', function () { var b = [].filter.call(o.querySelectorAll('.pk-gbc .ctl .pp,.pk-gbc .gdk .pp,.pk-gbm .pp'), function (x) { return x.offsetParent; })[0]; if (b) b.click(); else phPP(); });   /* the bar's own button, so the card and bar stay in step */
+    on('.mu', function () { if (muted) unmute(); else muteAll(); });
+    on('.fs', function () { var f = vb.requestFullscreen || vb.webkitRequestFullscreen; if (f) f.call(vb); });
+    V.querySelector('.sk').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (Date.now() - shownAt < 450) return; var r = this.getBoundingClientRect(), d = dur || 0; if (d > 0) seekTo(d * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); keep(); setTimeout(paint, 300); });
+    /* a fresh episode starts with its controls tucked away */
+    window.addEventListener('pk-vo-close', hide);
+  }
   window.__pkVideo = show;
   /* Dec 18 17:09-17:25 (Zale, design_farm -350/-351): the Farm place card BECOMES the player. Inline mode: the one player plays inside a
      host element the page owns (the photo spot of the place card). The video frame follows the host's box every frame (the frame is never
