@@ -474,6 +474,12 @@
       PH.paused = true;
       phPPsync();
     }
+    var plNow = (d.event === 'onStateChange' && d.info === 1) || d.event === 'play' || (d.event === 'infoDelivery' && d.info && d.info.playerState === 1);
+    if (plNow && PH.uz && Date.now() < PH.uz && fr && !dskMQ()) {
+      try { var wz = fr.contentWindow; if (fr._k === 'y') wz.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); else wz.postMessage(JSON.stringify({ method: 'pause' }), '*'); } catch (x) {}
+      PH.paused = true; phPPsync();
+      return;
+    }
     if ((d.event === 'onStateChange' && d.info === 1) || d.event === 'play') { PH.paused = false; phPPsync(); }
     /* Dec 19 00:13 (Zale, iPhone: the video "wouldn't pause, resilient to pausing"): YouTube now reports its state only through
        infoDelivery, so the player still thought a playing video was paused and the pause button sent "play". Follow the real state. */
@@ -692,6 +698,7 @@
     return !!(k0 && sndK[k0] && engs[k0] && engs[k0].isConnected);
   }
   function play(mu) {
+    PH.uz = 0;
     if (o && o.classList.contains('pk-vo-pg')) setTimeout(pgTitle, 0);
     if (o && o.classList.contains('pk-vo-cue')) phUncue();
     try { ldOn(); cdStop(); } catch (x) {}
@@ -974,6 +981,7 @@
   }
   function muteAll() {
     var all = [fr]; Object.keys(engs).forEach(function (k) { all.push(engs[k]); });
+    try { if (o) [].forEach.call(o.querySelectorAll('iframe,video'), function (f) { if (all.indexOf(f) < 0) all.push(f); }); } catch (x) {}
     all.forEach(function (e2) {
       if (!e2 || !e2.isConnected) return;
       if (e2.tagName === 'VIDEO') { e2.muted = true; return; }
@@ -5439,10 +5447,25 @@
     box.appendChild(tap);
   }
   /* Dec 13 (Zale): pause / play from the now-playing shelf */
+  /* Zale Dec 22 00:40 (iPhone: "once I started playing the video nothing I did stopped it"): pause reaches every video frame the player
+     holds, not only the one it believes is playing, so a frame left over from the last band or the last page can never keep sounding */
+  function pauseEvery() {
+    var all = [];
+    try { if (o) [].forEach.call(o.querySelectorAll('iframe,video'), function (f) { all.push(f); }); } catch (x) {}
+    Object.keys(engs).forEach(function (k) { if (engs[k] && all.indexOf(engs[k]) < 0) all.push(engs[k]); });
+    all.forEach(function (f) {
+      if (!f || f === fr || !f.isConnected) return;
+      if (f.tagName === 'VIDEO') { try { f.pause(); } catch (x) {} return; }
+      try { var w = f.contentWindow; w.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); w.postMessage(JSON.stringify({ method: 'pause' }), '*'); } catch (x) {}
+    });
+  }
   function phPP(btn) {
-    if (!fr) return;
+    if (!fr) { pauseEvery(); return; }
     PH.paused = !PH.paused;
     PH.ppT = Date.now() + 1200;   /* the host's late reports don't undo a tap */
+    /* for three seconds after the visitor's own pause, a video that reports "playing" (a late start, a retry) is paused again */
+    PH.uz = PH.paused ? Date.now() + 3000 : 0;
+    if (PH.paused) pauseEvery();
     if (fr.tagName === 'VIDEO') {
       try { if (PH.paused) fr.pause(); else { var p4 = fr.play(); if (p4 && p4.catch) p4.catch(function () {}); } } catch (x) {}
     } else try {
