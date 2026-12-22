@@ -337,6 +337,7 @@ window.pkClimbRank = function (C, dd) {
   /* Dec 11 (Zale): the Tickets tab lands in ONE move, on the day tiles with Next right above the checkout bar (phone), or on the
      section under the header (wider screens). It scrolls only the page's own scroller, never the app frame (iPhone slid the
      header off and the tabs under the bar). One quiet correction if the page was still drawing; never once they touch it. */
+  if (window.__pkLandHash == null) window.__pkLandHash = location.hash || '';
   function toStep3() {
     /* Dec 11 (Zale): past the days already? The Tickets tab drops you back into the step you left (People, Sleep, Travel, Extras, Checkout). */
     try {
@@ -353,6 +354,7 @@ window.pkClimbRank = function (C, dd) {
     var moved = false,
       stop = function () {
         moved = true;
+        window.__pkTkReaim = null;
       };
     ['touchstart', 'wheel', 'keydown'].forEach(function (ev) {
       window.addEventListener(ev, stop, { once: true, passive: true });
@@ -367,7 +369,7 @@ window.pkClimbRank = function (C, dd) {
         se = document.scrollingElement || document.documentElement,
         pt = p === se ? 0 : p.getBoundingClientRect().top,
         y;
-      if (ph && ph.offsetHeight && window.innerWidth >= 768) {
+      if (ph && ph.offsetHeight) { /* Dec 21: phones too (design_studio-1026): an unreachable aim clamped at the page end and moved with every redraw */
         /* Dec 19 (design_studio-653): on tablets the ticket panel is the end of the page and shorter than the screen, so the page
            couldn't scroll its photo up to the header; let the panel reach one screen tall (inline, the old height rules carry !important) */
         var s6 = ph.closest('.h2-s6'),
@@ -432,9 +434,43 @@ window.pkClimbRank = function (C, dd) {
        visitor scrolls, taps or types. */
     [1100, 2000, 3200, 5000].forEach(function (ms) {
       setTimeout(function () {
-        if (!moved) go(false);
+        if (!moved && window.innerWidth >= 768) go(false);
       }, ms);
     });
+    /* Dec 21 (design_studio-1026): a redraw while the page settles re-aims in the same frame (called by 1080 after each render) */
+    /* Dec 21 (Zale 15:15, design_studio-1026): on the phone the page kept jumping while it settled: each late redraw restored an old
+       scroll number, the aim then clamped at the page end, and two aims (60 vs 79) disagreed. While the visitor hasn't touched the
+       page, pin one point every frame: the ticket panel's top on the header's bottom edge. */
+    var pinEnd = Date.now() + 7000,
+      pin = function () {
+        if (window.innerWidth >= 768) return false;
+        var tk = document.querySelector('#tk7.t7-hm'),
+          p = tk && inScroller(tk);
+        if (!tk || !p || !tk.offsetHeight) return false;
+        var se = document.scrollingElement || document.documentElement,
+          hd = document.querySelector('#root header'),
+          top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0),
+          y = Math.max(0, Math.round(p.scrollTop + tk.getBoundingClientRect().top - top));
+        if (Math.abs(p.scrollTop - y) > 1) p.scrollTop = y;
+        return true;
+      },
+      loop = function () {
+        if (moved || Date.now() > pinEnd || !/^#\/(tickets)?$|^#\/tickets/.test(location.hash || '#/')) return;
+        pin();
+        requestAnimationFrame(loop);
+      };
+    /* only for a landing (a #/tickets link, or arriving from another page); a tap on Home keeps its smooth slide */
+    var landed = fromOther || (!window.__pkTk3Once && /^#\/tickets/.test(window.__pkLandHash || ''));
+    window.__pkTk3Once = 1;
+    if (landed) requestAnimationFrame(loop);
+    else pinEnd = 0;
+    window.__pkTkReaim = function () {
+      if (moved || Date.now() > pinEnd) {
+        window.__pkTkReaim = null;
+        return;
+      }
+      if (!pin()) go(false);
+    };
     return true;
   }
 

@@ -5945,7 +5945,11 @@
       if (!U.on) U.on = onFromRec(rec());
       keep();
       draw();
-      toTop();
+      /* Dec 21 (Zale 15:15, design_studio-1026): on Home's ticket panel each late redraw (a page's code arriving) sent the page to the
+         top and Home's re-aim brought it back down: the jerk. Home's panel keeps its place; Home re-aims in the same frame instead. */
+      if (root.classList.contains('t7-hm') || root.closest('#pkh2')) {
+        if (window.__pkTkReaim) window.__pkTkReaim();
+      } else toTop();
     }
   }
   var r0 = window.__render;
@@ -5957,6 +5961,9 @@
       } catch (err) {
         if (window.console) console.error('tk7', err);
       }
+      try {
+        if (window.__pkTkReaim) window.__pkTkReaim(); /* same frame as the redraw, so the page never paints at the top */
+      } catch (err) {}
       return out;
     };
   /* Home's day picker (and any other door into pk-tk2's step sheet) hands the steps to this flow, as a full-screen layer over the page */
