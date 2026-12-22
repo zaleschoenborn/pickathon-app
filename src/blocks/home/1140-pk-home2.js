@@ -1523,7 +1523,7 @@ window.pkClimbRank = function (C, dd) {
   var BL = null,
     BLd = null;
   function bandList() {
-    if (BL && BLd === D) return BL;
+    if (BL && BLd === D && (BL._ep || !discW().length)) return BL;
     var pool = [];
     try {
       pool = window.__pkArchPool ? window.__pkArchPool() : [];
@@ -1701,6 +1701,26 @@ window.pkClimbRank = function (C, dd) {
       gz.vu = 'https://www.youtube.com/watch?v=od1xwGypfYY&t=20s'; /* Dec 13: starts as Geese start playing, past the title card (video_catalog-120) */
       gz.vt = 'Watch from Pickathon 2024';
     }
+    /* Dec 22 (Zale 00:08-00:14, site_build-382, design_studio-1054): each card plays the act's own Discoveries episode, the same video
+       Watch's Discoveries series holds (Lineup & Watch's lx/discoveries_list.json: the act's first Pickathon year, or the nearest later
+       year while still a Discovery). No Home-only picks: this replaces the stage swaps, the INH/STG lists and the Geese and Lake Street
+       Dive overrides above whenever the act has an episode. The card's year is the episode's year. */
+    var EP = {};
+    discW().forEach(function (e) {
+      if (!e.a) return;
+      var o = EP[e.a];
+      if (!o || +e.y < +o.y) EP[e.a] = e;
+    });
+    BL.forEach(function (a) {
+      var e = EP[a.n];
+      if (!e) return;
+      a.vu = e.u;
+      a.y = String(e.y);
+      a.vy = '';
+      a.vt = 'Watch from Pickathon ' + e.y;
+      a.ep = e;
+    });
+    BL._ep = Object.keys(EP).length;
     BLd = D;
     return BL; /* Zale Dec 7 07:20: Home hits hardest and differs from the Archive: Geese play their full 2024 Woods set (VID-002033; 07:25 Zale picked it over the rougher Galaxy Barn film), which matches the card's Woods photo; Watch and the Archive pick something else for Geese. */ /* Zale Dec 2 20:09: Geese always in this row (rank stays the class table's; Home-only include, like Ty Segall and Dr. Dog) */ /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
   }
@@ -1886,12 +1906,20 @@ window.pkClimbRank = function (C, dd) {
         })
         .then(function (j) {
           if (j && j.length) DLJ = j;
+          if (BL && !BL._ep && DLJ) {
+            BL = null; /* the row drew before the episode list: redraw it with the episodes' videos */
+            var bx = root && $('.h2-s5 [data-h2="cards"]', root);
+            if (bx) bx._k = null;
+            try {
+              drawBand();
+            } catch (e) {}
+          }
         })
         .catch(function () {});
     return DLP;
   }
   function drawBand() {
-    afterLoad(discLoad);
+    discLoad(); /* Dec 22: the episode list decides each card's video, so it loads with the page */
     if (!root) return;
     var L = bandList(),
       s = $('.h2-s5', root);
@@ -4079,6 +4107,29 @@ window.pkClimbRank = function (C, dd) {
     'Geese|2024': 'VID-002033',
   }; /* Video Catalog -75 (Dec 7 09:45): 14 loops cut from each card's own song, framed to the card photo */
   /* Zale Dec 7 01:19 (video_catalog-68): these two cards play Pickathon's own full sets, opened at the loop's moment, so loop and song match */
+  /* Dec 22 (Zale 00:12): a card's loop plays only if it was cut from the same video the card plays (its Discoveries episode); the others
+     show their photo until Video Catalog cuts a loop from the episode (asked in design_home-347). Source videos per Video Ledger. */
+  var PVSRC = {
+    'Billy Strings': '0w5Y-ivIp8c',
+    'Tyler Childers': 'n0ZVgj7xXs0',
+    Caamp: 'DPgdRL3BrUc',
+    'Leon Bridges': 'FtybLbS8Qho',
+    'Goth Babe': '5TuoDz3fLPo',
+    'Gregory Alan Isakov': 'ZQuwcLswIGs',
+    'Kamasi Washington': 'z4fsm1Q8ZzU',
+    'The Marías': 'mNn-2v_QwqA',
+    Khruangbin: 'LfQp8XIpL84',
+    'Big Thief': 'jTjc9Z0SzDU',
+    'Lake Street Dive': 'wJ84ISrZ8GM',
+    'Black Pumas': '304960454',
+    'Mac DeMarco': 'a6hq2Lmye6Y',
+    Geese: 'od1xwGypfYY',
+  };
+  function pvSame(n, u) {
+    var v = vidOf(u || ''),
+      id = v && (v.yt || v.vm);
+    return !!id && PVSRC[n] === id;
+  }
   var VU2 = {};
   var PVT = 0,
     PVIO = null,
@@ -4194,7 +4245,7 @@ window.pkClimbRank = function (C, dd) {
           wi = c.querySelector('[data-i]'), /* Dec 21: the card's index lives on its Watch button (Dec 20 change), not on the photo; reading the photo gave every card the first act's loop */
           bi = wi ? +wi.getAttribute('data-i') : -1,
           a = L[bi],
-          pv = a && PV[a.n + '|' + a.y],
+          pv = a && PV[a.n + '|' + a.y] && pvSame(a.n, a.vu) ? PV[a.n + '|' + a.y] : '',
           src = pv ? 'v/pv/' + pv + '.mp4' : '';
         if (c.querySelector('video.h2-cc-pv')) return;
         pvOff(r);
@@ -4254,16 +4305,7 @@ window.pkClimbRank = function (C, dd) {
         ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
         /* Dec 18 (design_studio-552, sitewide preview pattern): one 40px sound button, bottom right on the label line; it turns the
            preview's sound on in place. A clip cut without sound (today's Home loops) opens the player at this episode with sound instead. */
-        var m = document.createElement('button');
-        m.type = 'button';
-        m.className = 'h2-cc-snd';
-        m.setAttribute('data-h2', 'psnd');
-        m.setAttribute('data-i', String(bi));
-        m.setAttribute('aria-label', 'Sound on: ' + a.n + ', Pickathon ' + (a.vy || a.y));
-        m.innerHTML =
-          '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
-        c.appendChild(m);
-        sndPlace(c);
+        /* Dec 22 (Zale 00:14, design_studio-1054): no sound button on these cards; a tap goes into the player */
         {
           try {
             var pp = v.play();
