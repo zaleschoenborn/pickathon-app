@@ -2547,7 +2547,9 @@
        the Lineup, the Farm). Only Watch search and a timeline tap open an act's own page (those pass the act's context). Lineup & Watch
        answers which series a video is in (window.__lxSerFor); until it does, the old behavior stays */
     if (!ctx && !PH._dcBackGo && list && list.length && typeof window.__lxSerFor === 'function') {
-      var sr = null; try { var t0 = list[i0 || 0]; sr = t0 && window.__lxSerFor(t0.u); } catch (x) { sr = null; }
+      /* Zale 17:14: Home's band is the Discoveries series, so a tap on Home opens Discoveries at that video; elsewhere, the song's own series */
+      var onHome = (String(location.hash).replace(/^#\/?/, '').split(/[\/?&]/)[0] || 'home').toLowerCase() === 'home';
+      var sr = null; try { var t0 = list[i0 || 0]; sr = t0 && (onHome ? window.__lxSerFor(t0.u, 'home') : window.__lxSerFor(t0.u)); } catch (x) { sr = null; }
       if (sr && sr.list && sr.list.length && sr.ctx) return show(sr.list, sr.label, nm, sr.yr || null, sr.ctx, sr.i0 || 0);
     }
     if (!ctx && list && list.length) {
