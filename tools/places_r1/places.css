@@ -3544,5 +3544,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 @media all{#pkgl .pkgl-pickp{margin:0;padding:22px 20px 40px;font:600 16px/1.4 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6;text-align:center}}
 /* Dec 21 (Zale 15:30, Studio -1028): every glass state that moves gets the same handle as the half view (Studio's look, copied: 40x5, cream .55) */
 @media all{html.pkgl-full #pkgl .pkgl-card::after,html.pkgl-front #pkgl .pkgl-card::after{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(242,237,227,.55);pointer-events:none}}
-/* Dec 22 (Zale 12:51): experience picked, no neighborhood: the page does not scroll; the line under the card asks for the pick */
-@media all{html.pkgl-xplock #pkgl .pkgl-sc{overflow:hidden!important;touch-action:pan-x}}
+/* Dec 22 (Zale 12:51): experience picked, no neighborhood: the page does not scroll; a pull up picks the neighborhood in the photo (glPull in places.js) */
+@media all{html.pkgl-xplock #pkgl .pkgl-sc{overflow:hidden!important}html.pkgl-xplock #pkgl,html.pkgl-xplock #pkgl *{touch-action:pan-x}}
+/* Dec 22: listings with no photo show their first letter, logos show whole */
+@media all{#pkgl .pkgl-th .pkgl-ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 34px/1 var(--ds-title,'Pickathon 2014','Pickathon2014'),sans-serif;color:rgba(242,237,227,.6);background:rgba(242,237,227,.07)}#pkgl .pkgl-th.lg{background:#F2EDE3}#pkgl .pkgl-th.lg img{object-fit:contain;padding:8px;box-sizing:border-box}}

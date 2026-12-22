@@ -64,6 +64,7 @@
       });
       var k = ids.indexOf(dt);
       if (k > 0) dt = ids[k - 1];
+      else if (k < 0 && ids.length && dt > ids[ids.length - 1]) dt = ids[ids.length - 1];   /* Dec 22: after midnight on the last night belongs to Sunday; those sets were dropped (Paddock 15 of 16, Courtyard 9 of 10) */
     }
     return dt;
   }
@@ -87,7 +88,8 @@
     });
     return d.sets
       .filter(function (s) {
-        return st.indexOf(s.st) >= 0;
+        var hx = window.__pkSetHood ? window.__pkSetHood(s.id) : '';   /* Dec 22: where the set really was (Market DJs, Courtyard DJs and Wellness), when the feed's stage says otherwise */
+        return hx ? (id === '*' ? !!(X && X.hoods[hx]) : hx === id) : st.indexOf(s.st) >= 0;
       })
       .map(function (s) {
         var a = d.artists[s.a] || {},
@@ -96,7 +98,7 @@
           });
         var stg = d.stages.filter(function (x) { return x.id === s.st; })[0] || {};
         return {
-          pl: stg.n || '',
+          pl: ((window.__pkSetHood && window.__pkSetHood(s.id) && X && (X.hoods[window.__pkSetHood(s.id)] || {}).n) || stg.n || ''),
           key: s.id,
           ak: s.a,
           n: a.n || '',
