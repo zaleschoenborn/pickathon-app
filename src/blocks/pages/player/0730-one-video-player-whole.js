@@ -275,7 +275,9 @@
     covEl._lift = 0; covEl._t = null; covEl._t0 = Date.now();
     if (th) covPic(th);
     covEl.classList.remove('pz', 'off');
+    covEl.style.transition = 'none';
     covEl.classList.add('on');
+    void covEl.offsetWidth; covEl.style.transition = '';
     covT = setTimeout(covWait, 3000);
   }
   /* Zale Dec 22 12:29 (iPhone, Khruangbin: black window while loading, then a play ring with Pause in the bar below): the picture is
@@ -284,14 +286,26 @@
     var id = '', L = [th];
     try { var S0 = Q[i] && src(Q[i].u); if (S0 && S0.y) id = S0.id; } catch (x) {}
     if (id && String(th).indexOf('ytimg') < 0) L.push('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
-    covEl.style.backgroundImage = L.map(function (u) { return 'url("' + String(u).replace(/"/g, '%22') + '")'; }).join(',');
+    /* Zale Dec 22 12:41 (tapped Sturgill Simpson, still saw Sharon Van Etten): a picture that is swapped keeps showing the old band until
+       the new one has downloaded, so every video gets a new, empty picture; the old band is gone the moment you tap */
+    var old = covEl.querySelector('.cvi'); if (old) old.remove();
+    covEl.style.backgroundImage = 'none';
+    var im = document.createElement('img'), n = 0;
+    im.className = 'cvi'; im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'high');
+    try { if (Q[i] && Q[i].po) im.style.objectPosition = Q[i].po; } catch (x) {}
+    im.onload = function () { im.style.opacity = 1; };
+    im.onerror = function () { n++; if (L[n]) im.src = L[n]; else im.remove(); };
+    /* a slow photo doesn't hold the window empty: after 2.5 s the video's own still is tried instead */
+    setTimeout(function () { if (im.isConnected && !im.naturalWidth && n === 0 && L[1]) { n = 1; im.src = L[1]; } }, 2500);
+    im.src = L[0];
+    covEl.insertBefore(im, covEl.firstChild);
   }
   /* Nothing playing yet. Still loading: keep the picture and the spinner. The host has answered but didn't start (iPhone in Low Power
      Mode refuses to start any video by itself), or nothing came in 12 s: say so everywhere at once, play ring above and Play below. */
   function covWait() {
     if (!covEl || started || !covEl.classList.contains('on') || !fr) return;
     var age = Date.now() - (covEl._t0 || 0);
-    if ((!ready || fr._st === 3) && age < 12000) { covT = setTimeout(covWait, 500); return; }
+    if ((!ready || Date.now() - ready < 2200 || fr._st === 3) && age < 12000) { covT = setTimeout(covWait, 500); return; }
     covEl.classList.add('pz');
     ldOff();
     PH.paused = true;
@@ -315,6 +329,14 @@
     var t = d.info.currentTime, p = covEl._t;
     covEl._t = t;
     return p != null && t > p + 0.2 && t < p + 5;
+  }
+  /* captions stay off by default (site rule); a reused frame turns them back on with a new video, so say it each time one starts */
+  function capOff(f) {
+    if (!f || !f.contentWindow || f._cc) return;
+    try {
+      if (f._k === 'y') { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['captions', 'track', {}] }), '*'); f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['captions'] }), '*'); }
+      else f.contentWindow.postMessage(JSON.stringify({ method: 'disableTextTrack' }), '*');
+    } catch (x) {}
   }
   function covOff() {
     if (!covEl || !covEl.classList.contains('on') || (box && box.classList.contains('pk-vo-still'))) return;
@@ -482,7 +504,7 @@
       er = 0;
       ldOff();
       covOff();
-      if (late) { if (PH.paused && !(PH.uz && Date.now() < PH.uz)) { PH.paused = false; phPPsync(); } setTimeout(gbSync, 0); }
+      if (late) { capOff(fr); setTimeout(function () { capOff(fr); }, 1500); if (PH.paused && !(PH.uz && Date.now() < PH.uz)) { PH.paused = false; phPPsync(); } setTimeout(gbSync, 0); }
       if (RS && Q[i] && Q[i].u === RS.u) { var rt = RS.t; RS = null; setTimeout(function () { seekTo(rt); }, 300); }
       /* Dec 18 (Zale 21:27-21:48, iPhone: the second tap was needed): a switch that iOS refused with sound was started muted; now that
          it is playing, its sound comes back without another tap */
@@ -753,6 +775,7 @@
     ended = true;
     if (box) box.classList.add('pk-vo-still');
     if (covEl) {
+      var ci0 = covEl.querySelector('.cvi'); if (ci0) ci0.remove();
       covEl.style.backgroundImage = t.th ? 'url("' + String(t.th).replace(/"/g, '%22') + '")' : '';
       covEl.style.backgroundPosition = t.po || '';
       covEl.classList.toggle('none', !t.th);
@@ -3634,6 +3657,7 @@
       /* Zale Dec 21 00:36: one band to the next is a crossfade, not a cut: the next band's picture dissolves in over the last frame, then
          dissolves away into the new video */
       '.pk-vo-cov{position:absolute;inset:0;z-index:2;background:#000 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .9s ease}',
+      '.pk-vo-cov .cvi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0;transition:opacity .2s;pointer-events:none}',
       '.pk-vo-cov.on{opacity:1;transition:opacity .7s ease}',
       '.pk-vo-vtap,.pk-vo-scr{display:none}.pk-vo-vm .pk-vo-vtap{display:block;position:absolute;inset:0 0 22px;z-index:1}',
       '.pk-vo-vm .pk-vo-scr{display:block;position:absolute;left:0;right:0;bottom:0;height:22px;z-index:3;cursor:pointer;touch-action:none;outline:0}',
@@ -5542,6 +5566,7 @@
   setInterval(function () { try { var cb = box && box.querySelector('.pk-cast'); if (cb) cb.hidden = !phCastOk(); } catch (x) {} }, 1000);
   function phPPsync() {
     if (!o) return;
+    __dsT(o, 'ds-mp', !!PH.paused);   /* a paused mini player can be put away: its X shows in the list button's place */
     [].forEach.call(o.querySelectorAll('.pk-vo-shf [data-ctl="pp"], .pk-vo-lnh [data-ctl="pp"]'), function (b) {
       var pz = !!PH.paused;
       if (b._pz === pz) return;
@@ -6883,6 +6908,13 @@
       var lw = it.length ? it[it.length - 1] : null;
       out.push('<li class="ap2-m ap2-end" style="--w:' + (2 + 0.5 * ((lw && lw.t) || 0)) + ';--lc:#4f8a4a"><i class="ap2-mk mk-end" aria-hidden="true"></i><span class="ap2-md"><b>Today</b></span></li>');
       ol.innerHTML = out.join('');
+      /* Zale Dec 22 12:41 ("the timeline obviously can't get smaller"): the Pickathon rows came with the old feed's thicker line. One scale
+         now, and the line only ever holds or grows from top to bottom */
+      var wmx = 0, tmx = 0;
+      [].forEach.call(ol.children, function (li) {
+        var tt = li.getAttribute('data-t'); if (tt != null) tmx = Math.max(tmx, +tt || 0);
+        wmx = Math.max(wmx, 2 + 0.5 * tmx); li.style.setProperty('--w', wmx);
+      });
       ol._tl = 1;
       if (!root.querySelector('#pk-tl-end')) {
         var st = document.createElement('style');
@@ -8130,7 +8162,7 @@
     var tb = g.querySelector('.gdk .tb'); if (tb) { var P1 = gbPhotos(t), yv = (String(t.u || '').match(/[?&]v=([\w-]{11})/) || String(t.u || '').match(/youtu\.be\/([\w-]{11})/) || String(t.u || '').match(/\/embed\/([\w-]{11})/) || [])[1], src1 = P1[0] || (yv ? 'https://i.ytimg.com/vi/' + yv + '/mqdefault.jpg' : '');   /* no photo: the video's own frame (Watch episodes) */
       if (!tb._dsErr) { tb._dsErr = 1; tb.addEventListener('error', function () { var u2 = tb._yv; if (u2 && tb.getAttribute('src') !== u2) { tb.src = u2; return; } tb.style.visibility = 'hidden'; }); tb.addEventListener('load', function () { tb.style.visibility = ''; }); }
       tb._yv = yv ? 'https://i.ytimg.com/vi/' + yv + '/mqdefault.jpg' : '';
-      if (tb._s1 !== src1) { tb._s1 = src1; tb.style.visibility = src1 ? '' : 'hidden'; tb.src = src1; } if (t.po) tb.style.objectPosition = t.po; }
+      if (tb._s1 !== src1) { tb._s1 = src1; tb.style.visibility = 'hidden'; tb.src = src1; } if (t.po) tb.style.objectPosition = t.po; }
     var dn = g.querySelector('.gdk .dn'); if (dn) { var bs1 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(bs1)) bs1 = ''; dn.querySelector('.dk').textContent = gbSong(bs1) || barK; dn.querySelector('b').textContent = a; }
     /* long names step the type down so they fit two lines, never an ellipsis (label standard) */
     function barFit(el) { if (!el) return; el.style.fontSize = ''; requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(el).fontSize) || 16; el.style.setProperty('-webkit-line-clamp', 'unset'); el.style.display = 'block'; var lh = fs * 1.1, rows = 2; while (el.scrollHeight > lh * rows + 2 && fs > 13) { if (fs <= 14 && rows === 2) { rows = 3; continue; } fs -= 1; lh = fs * 1.1; el.style.setProperty('font-size', fs + 'px', 'important'); }   /* two lines down to 14px, then a third line, floor 13px (text floor) */ } catch (x) {} }); }
@@ -8698,7 +8730,9 @@
        first: the top-left button turns into Back and a pull down returns there, before it ever minimizes */
     var st = PH.dcStk || [];
     if (st.length) { var p = st.pop(); PH._dcBackGo = 1; try { show(p.Q, p.lab, true, p.yr, p.ctx, p.i); } finally { PH._dcBackGo = 0; } return; }
-    if (GB.st === 'play' && fr && !PH.paused) { phDock(true); return; }
+    /* Zale Dec 22 12:41 ("this time there was no mini player"): once a video has been started, shrinking always leaves the mini player,
+       playing, paused or still loading; only a card nobody pressed play on goes away */
+    if (fr && (GB.st === 'play' || (GB.loaded === i && GB.el && GB.el.classList.contains('has-played')))) { phDock(true); return; }
     phBack();
   }
   function gbOpen() {
@@ -8848,6 +8882,7 @@
       /* Dec 20 14:33 (Zale): minimized, the bar turns to glass and shows a bigger handle */
       '.pk-gbm .qu{width:40px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}',
       '.pk-gbm .ds-px{display:none;width:40px;height:44px;flex:none;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}.pk-gbm .ds-px svg{width:22px;height:22px}',
+      '.pk-vo.ds-mp .pk-gbm .ds-px:not(#pkz#pkz){display:grid!important}.pk-vo.ds-mp .pk-gbm .qu:not(#pkz#pkz){display:none!important}' +
       '.pk-vo.ds-parked .pk-gbm .ds-px{display:grid}.pk-vo.ds-parked .pk-gbm .qu:not(#pkz#pkz){display:none!important}',
       '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){background:rgba(44,38,40,.86)!important;-webkit-backdrop-filter:blur(24px) saturate(1.4)!important;backdrop-filter:blur(24px) saturate(1.4)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.25),0 12px 34px rgba(0,0,0,.45)!important}',
       '.pk-gbm .ds-gk:not(#pkz),.pk-gbc .gdk .dn .dk{white-space:nowrap;overflow:hidden}',
