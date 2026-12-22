@@ -303,7 +303,8 @@
   var T36 = 'position:absolute!important;left:auto!important;top:auto!important;right:9px!important;bottom:9px!important;margin:0!important;width:36px!important;height:36px!important;transform:none!important;' + RING;
   /* Zale 15:58 (picked "Centered, smaller, a bit higher"): small 4:5 tiles keep the words full width with a smaller centered ring set a
      little high; wide cards (stages, sessions) and big frames keep the ring beside the words */
-  var C36 = 'position:absolute!important;left:50%!important;top:38%!important;right:auto!important;bottom:auto!important;margin:-18px 0 0 -18px!important;width:36px!important;height:36px!important;transform:none!important;' + RING;
+  /* Zale 17:25: a ring above the words looks odd off center; small tiles take it dead center (the whole tile plays anyway) */
+  var C36 = 'position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;margin:-18px 0 0 -18px!important;width:36px!important;height:36px!important;transform:none!important;' + RING;
   var LX = '.sx-ph > .sx-ring:not(#pkz#pkz){' + C36 + '}.sx-ph > .sx-ring:not(#pkz#pkz) svg{width:16px!important;height:16px!important;margin-left:1px!important}' +
     '.sx-tb .sx-ph > .sx-ring:not(#pkz#pkz#pkz){' + T36 + '}' +
     '.sx-ph.sx-now > .sx-ring:not(#pkz#pkz),.sx-ph[aria-current] > .sx-ring:not(#pkz#pkz){display:none!important}' +
@@ -312,11 +313,27 @@
     '.sx-hero .sx-hero-t > .sx-hero-n:not(#pkz),.sx-hero .sx-hero-t > .sx-hero-s:not(#pkz),.sx-hero .sx-hero-t > .sx-hero-l:not(#pkz){padding-right:64px!important;box-sizing:border-box}' +
     '.sx-tb .sx-ph:has(> .sx-ring) > .sx-stg-t:not(#pkz){padding-right:52px!important;box-sizing:border-box}';
   var DOC = '.shelf.yl a.card.v45 .rg:not(#pkz#pkz),.pk-mk .tl .rg:not(#pkz#pkz){' + C36 + '}';
+  /* Zale 15:55 (mock draft 2): the tile that is playing swaps its ring for three small gold bars in the corner; they move while the music
+     plays and stand still when it is paused */
+  var EQ = '.ds-eq{position:absolute;right:10px;bottom:10px;z-index:4;display:flex;align-items:flex-end;gap:3px;width:20px;height:18px;pointer-events:none}' +
+    '.ds-eq>i{flex:1;background:#F2CF62;border-radius:1px;height:40%}.ds-eq>i:nth-child(2){height:90%}.ds-eq>i:nth-child(3){height:60%}' +
+    '.ds-eq.on>i{animation:dsEq .9s ease-in-out infinite alternate}.ds-eq.on>i:nth-child(2){animation-duration:.7s;animation-delay:-.3s}.ds-eq.on>i:nth-child(3){animation-duration:1.1s;animation-delay:-.6s}' +
+    '.ggr>button.on .gtx{right:40px!important}@keyframes dsEq{0%{height:25%}100%{height:100%}}@media (prefers-reduced-motion:reduce){.ds-eq.on>i{animation:none}}';
+  LX += EQ; DOC += EQ;
+  function eqs(root, sel) {
+    var live = !!document.querySelector('.pk-gbc.is-play,.pk-vo.pk-vo-snding:not(.pk-vo-idle)');
+    [].forEach.call(root.querySelectorAll('.ds-eq'), function (e) { if (!e.parentNode.matches(sel)) e.remove(); });
+    [].forEach.call(root.querySelectorAll(sel), function (t) {
+      var e = t.querySelector(':scope > .ds-eq'); if (!e) { e = document.createElement('span'); e.className = 'ds-eq'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<i></i><i></i><i></i>'; t.appendChild(e); }
+      e.classList.toggle('on', live);
+    });
+  }
   function put(root, id, css) { if (root.getElementById ? root.getElementById(id) : root.querySelector('#' + id)) return; var s = document.createElement('style'); s.id = id; s.textContent = css; (root.head || root).appendChild(s); }
   setInterval(function () {
     try {
       put(document, 'ds-ring1', DOC);
-      document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return; put(R, 'ds-ring1', LX);
+      try { var gn = document.querySelector('.pk-gbc .gbn'), GR = gn && gn.shadowRoot; if (GR) { put(GR, 'ds-ring1', EQ); eqs(GR, '.ggr > button.on'); } } catch (x) {}
+      document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return; put(R, 'ds-ring1', LX); eqs(R, '.sx-ph.sx-now, .sx-ph[aria-current]');
         /* the hero ring sits level with the featured band's name */
         [].forEach.call(R.querySelectorAll('.sx-hero'), function (hero) {
           var b = hero.querySelector('.sx-hero-b'), t = hero.querySelector('.sx-hero-t'); if (!b || !t) return;
