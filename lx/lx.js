@@ -132,18 +132,22 @@
     fetch(BASE + 'discoveries_list.json').then(function (r) { return r.json(); }).then(function (j) { DSL = j; }).catch(function () {});
     fetch(BASE + 'discoveries_series.json').then(function (r) { return r.json(); }).then(function (j) { DSS = j; }).catch(function () {});
   } catch (x) {}
-  function discFor(u) {
+  /* Dec 22 (Zale 00:21-00:23, design_studio-1055): Discoveries is an epic playlist: one episode per act (first-year rule), biggest
+     first, no seasons. A Home tap lands on the act's episode: matched by video first, then by the act's name when the card plays
+     another video. */
+  function discFor(u, act) {
     if (!DSL || !DSL.length) return null;
-    var k = ru(String(u).split(/[&#]t=/)[0]), i0 = -1;
+    var k = ru(String(u || '').split(/[&#]t=/)[0]), i0 = -1, an = String(act || '').toLowerCase();
     DSL.forEach(function (t, i) { if (i0 < 0 && ru(t.u) === k) i0 = i; });
+    if (i0 < 0 && an) DSL.forEach(function (t, i) { if (i0 < 0 && String(t.a || '').toLowerCase() === an) i0 = i; });
     if (i0 < 0) return null;
     var S = DSS || { t: 'Discoveries', sub: '' };
-    return { list: DSL, label: S.t, yr: null, i0: i0,
-      ctx: { show: S.t, icon: '', seasons: 1, episodes: DSL.length, line: S.sub || '', y: '', cover: '', h: '', r: '', desc: '', key: 'ser:' + S.t,
+    return { list: DSL, label: 'Pickathon ' + S.t, yr: null, i0: i0,
+      ctx: { show: S.t, epic: 1, icon: '', seasons: 1, episodes: DSL.length, line: S.sub || '', y: '', cover: '', h: '', r: '', desc: '', key: 'ser:' + S.t,
         link: function (M) { var a = M && M.a; if (!a || !window.__pkHasAct || !window.__pkHasAct(a)) return null; return { t: a + ' at Pickathon', key: 'act:' + slug(a), go: function () { window.__pkRadioLeave(function () { window.__pkOpenAct('', a, M.y); }); } }; } } };
   }
-  window.__lxSerFor = function (u, from) {
-    if (from === 'home' || from === 'disc') { var d = discFor(u); if (d) return d; }
+  window.__lxSerFor = function (u, from, act) {
+    if (from === 'home' || from === 'disc') { var d = discFor(u, act); if (d) return d; }
     if (!WE || !u) return null;
     var k = ru(String(u).split(/[&#]t=/)[0]), hit = null;
     WE.e.some(function (e) { if (e[0] === k && e[3] >= 0 && WE.sh[e[3]] && WE.sh[e[3]].t !== '_') { hit = e; return true; } return false; });
