@@ -1,15 +1,15 @@
 /* ONE SHELF (Zale Dec 22 12:58 to 14:08; standard: photo-catalog/design_specs/shelf_standard_dec22_draft1.md).
-   Everything new sits behind html.s1 until Zale approves it on his phone. ?shelf=1 turns it on for this browser, ?shelf=0 turns it off.
+   On for everyone since Dec 22 14:25 (Zale: "I wanna put this on the full live site"). ?shelf=0 turns it off for this browser, ?shelf=1 back on.
    This block runs first: it sets the switch, brings the bottom tabs to every phone page (installed app and phone browsers alike) and
    keeps --s1tab, the tabs' real height on this screen, so the player bar always rests right on top of them. */
 (function () {
-  var H = document.documentElement, on = false;
+  var H = document.documentElement, on = true;
   try {
     var q = (location.search + location.hash).match(/[?&]shelf=([01])/);
     if (q) localStorage.setItem('pk-shelf', q[1]);
-    on = localStorage.getItem('pk-shelf') === '1';
-    if (q && q[1] === '1') on = true;
-  } catch (e) { on = /[?&]shelf=1/.test(location.href); }
+    on = localStorage.getItem('pk-shelf') !== '0';
+    if (q) on = q[1] === '1';
+  } catch (e) { on = !/[?&]shelf=0/.test(location.href); }
   window.__S1 = on;
   if (!on) return;
   H.classList.add('s1');
@@ -21,6 +21,8 @@
       /* the tabs, on every page; the ticket path hides them (R011) */
       'html.s1.pk-fullpg:not(.pk-tkframe) body #root#root#root nav[aria-label="App"]:not(#pkz#pkz#pkz),html.s1.pkgl-on:not(.pk-tkframe) body #root#root#root nav[aria-label="App"]:not(#pkz#pkz#pkz){display:grid!important}' +
       N + '{position:relative;z-index:70;padding-bottom:max(6px,env(safe-area-inset-bottom,0px))!important}' +
+      /* first visit: the cookie strip sits above the player bar, never under it */
+      'html.s1 .pk-ckbar:not(#pkz#pkz#pkz){margin-bottom:var(--s1bar,0px)!important}' +
       /* the Farm is its own full screen: it ends where the tabs begin */
       'html.s1.pkgl-on body #pkgl:not(#pkz#pkz#pkz){bottom:var(--s1tab,0px)!important;height:auto!important}' +
     '}';
@@ -38,6 +40,18 @@
     if (H.classList.contains('pk-tkframe') || H.classList.contains('pk-tkback')) return;   /* sunk: the bar sinks with them and keeps its place */
     if (last !== h + 'px') { last = h + 'px'; H.style.setProperty('--s1tab', last); }
   }
+  /* --s1bar: the room the player bar takes while it is up. The opening cards (Lineup, past summers, series) end above it, never under it */
+  var lb = '0px';
+  function bar() {
+    if (H.classList.contains('pk-tkframe') || H.classList.contains('pk-tkback')) return;
+    var v = '0px';
+    try { if (window.innerWidth < 900) { var g = document.querySelector('.pk-vo.pk-vo-dock:not(.pk-vo-idle) .gdk'); if (g) { var h = g.getBoundingClientRect().height; if (h > 30 && h < 160) v = Math.round(h + 10) + 'px'; } } } catch (e) {}
+    if (v === lb) return;
+    lb = v; H.style.setProperty('--s1bar', v); H.style.setProperty('--s1bn', v === '0px' ? '0' : '1');
+    requestAnimationFrame(function () { try { dispatchEvent(new Event('resize')); } catch (e) {} });   /* the folds measure themselves again */
+  }
+  window.__s1Bar = bar;
+  setInterval(function () { if (!document.hidden) bar(); }, 700);
   window.__s1Tab = measure;
   addEventListener('resize', measure);
   addEventListener('orientationchange', function () { setTimeout(measure, 300); });

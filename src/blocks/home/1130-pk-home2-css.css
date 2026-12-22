@@ -2877,7 +2877,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 
 .pkh2 .h2-s.h2-s0 {
   height: calc(var(--scr) + var(--ckh,0px));
-  padding-bottom: calc(var(--ckh,0px) + 8px); /* Dec 15 (design_studio-282): GET TICKETS clears the cookie strip */
+  padding-bottom: calc(var(--ckh,0px) + var(--s1bar,0px) + 8px); /* Dec 15 (design_studio-282): GET TICKETS clears the cookie strip; Dec 22: and the player bar */
 }
 
 /* Dec 10 (Zale, Ben's Figma decision 3; design_studio-154): Home's page headings sit on the design-system steps.

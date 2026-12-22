@@ -867,7 +867,17 @@
     }
     i = (i + d + Q.length) % Q.length;
     /* Dec 15 (design_studio-247): an act with nothing to play sits in the list as a still; playing on by itself passes it */
-    if (s1On() && o.classList.contains('pk-vo-dock')) { for (var n9 = 0; n9 < Q.length; n9++) { var S9 = Q[i] && src(Q[i].u); if (S9 && !S9.y && !S9.sp && !Q[i].still) break; i = (i + 1) % Q.length; } }   /* the bar's picture is too small for YouTube's rules, so the run moves on to the next of our own videos */
+    /* the page is down and the next one is a YouTube video: it waits in the bar, paused, in its own place in the run (Zale 14:25: no
+       skipping ahead). YouTube only lets its videos play in view, so Play brings its page up */
+    if (s1On() && o.classList.contains('pk-vo-dock')) {
+      var S9 = Q[i] && src(Q[i].u);
+      if (S9 && S9.y) {
+        cdStop(); clearTimeout(cdT); cdT = 0;
+        if (fr) { try { var w9 = fr.contentWindow; if (fr._k === 'y') w9.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); else w9.postMessage(JSON.stringify({ method: 'pause' }), '*'); } catch (x) {} }
+        PH.paused = true; PH.uz = Date.now() + 3000; GB.loaded = -1; GB.ri = -1; gbPaint(); phPPsync(); gbIcons(false);
+        return;
+      }
+    }
     if (auto) { var g0 = 0; while (Q[i] && Q[i].still && g0++ < Q.length) i = (i + 1) % Q.length; if (Q[i] && Q[i].still) return; }
     play();
   }
@@ -7387,7 +7397,7 @@
     /* while the tabs are sunk or still rising, the bar keeps the place it had above them, so both land together */
     var tb = tk || HT.classList.contains('pk-tkback') ? parseFloat(o.style.getPropertyValue('--pkTab')) || 0 : dkTabH();
     if (o.style.getPropertyValue('--pkTab') !== tb + 'px') o.style.setProperty('--pkTab', tb + 'px');
-    HT.style.setProperty('--ds-dkb', (o.getBoundingClientRect().height + 16) + 'px');
+    HT.style.setProperty('--ds-dkb', (s1On() ? 82 : o.getBoundingClientRect().height + 16) + 'px');   /* one shelf: the player fills the screen, only its bar (66 + 16) takes room */
     if (!dkT) dkT = setInterval(dkTab, 600);
   }
   window.__dsDkTab = dkTab;
@@ -7431,6 +7441,7 @@
         if (mi) { var sp0 = mi.querySelector('span'); if (sp0) sp0.textContent = 'Paused \u00b7 tap to play'; }
       }
       if (S1) { try { o.style.setProperty('--sy', s1H() + 'px'); s1Fit(); setTimeout(s1Fit, 60); } catch (x) {} }
+      if (S1 && fr && fr._k === 'y') { gbIcons(false); setTimeout(function () { if (o && o.classList.contains('pk-vo-dock') && PH.paused) gbIcons(false); }, 400); }   /* paused on the way down: the bar shows Play */
     } else {
       o.classList.remove('pk-vo-dock');
       setTimeout(dkTab, 0);
@@ -7540,6 +7551,11 @@
     var h = window.__pkApp || window.comp;
     if (h) h._skipPop = 1;
   }
+  /* inside a popstate the app may already have had its turn: a skip it did not use must not swallow the visitor's next page change */
+  function skipNow() {
+    skipApp();
+    setTimeout(function () { var h = window.__pkApp || window.comp; if (h && h._skipPop) h._skipPop = 0; }, 0);
+  }
   function hpush() {
     try {
       var st = Object.assign({}, history.state || {});
@@ -7563,14 +7579,14 @@
       }
       /* one shelf (Zale Dec 22 14:08): the browser's own Back puts the artist page down; the music stays in the bar */
       if (open && s1On() && d < VD && d === 0) {
-        POPT++; skipApp(); VD = 0; VS = [];
+        POPT++; skipNow(); VD = 0; VS = [];
         if (PH._s1pop) { PH._s1pop = 0; return; }
         if (!o.classList.contains('pk-vo-dock')) s1Down(0, 1);
         return;
       }
       if (open && d < VD) {
         POPT++;
-        skipApp();
+        skipNow();
         VD = d;
         if (d > 0 && VS.length) {
           var p = VS.pop();
@@ -8555,6 +8571,8 @@
     gbPlayGo();
   }
   function gbPlayGo() {
+    /* one shelf: a tap (Next, Up next, Play) on a YouTube video while the page is down brings the page up, since YouTube only plays in view */
+    if (s1On() && o.classList.contains('pk-vo-dock')) { var Sy = Q[i] && src(Q[i].u); if (Sy && Sy.y) { PH.dkYT = false; s1Up(); } }
     var hadEng = !!(fr && fr.isConnected);
     if (GB.loaded === i && fr && GB.lu === (Q[i] || {}).u) {
       if (GB.wt) { GB.wt = 0; try { seekTo(0); } catch (x) {} }
@@ -8614,6 +8632,7 @@
   function s1Rise() { s1Y(s1H()); requestAnimationFrame(function () { requestAnimationFrame(function () { s1Y(0, true); }); }); }
   /* while the page is down, our own video keeps playing inside the bar's little picture */
   function s1Fit() {
+    try { if (window.__s1Bar) window.__s1Bar(); } catch (x) {}
     var g = GB.el, t = g && g.querySelector('.gdk .tb'); if (!t || !o) return;
     var a = t.getBoundingClientRect(), b = o.getBoundingClientRect(); if (!a.width) return;
     o.style.setProperty('--tx', (a.left - b.left) + 'px'); o.style.setProperty('--ty', (a.top - b.top) + 'px');
@@ -8695,13 +8714,15 @@
       B + '>.pk-vo-col{pointer-events:auto}' + B + ' .pk-gbc>.top' + K + '{position:absolute!important}' +
       B + ' .pk-gbc' + K + '{display:block!important;visibility:visible!important;background:none!important}' +
       B + ' .pk-gbm' + K + '{display:none!important}' +
-      /* down: nothing but the bar, with our own video inside its picture */
+      /* down: nothing but the bar. Its picture is the band's photo for every video (Zale 14:26); our own video plays on right behind it */
       D + '::before{display:none}' +
       D + ' .pk-gbc>*:not(.gdk):not(.s1q)' + K + '{visibility:hidden!important;pointer-events:none!important}' +
-      D + '>.pk-vo-col' + K + '{position:absolute!important;inset:0!important;display:block!important;transform:none!important;translate:none!important;width:auto!important;height:auto!important;max-width:none!important;padding:0!important;margin:0!important;background:none!important;pointer-events:none!important;z-index:30!important;overflow:visible!important}' +
+      D + '>.pk-vo-col' + K + '{position:absolute!important;inset:0!important;display:block!important;transform:none!important;translate:none!important;width:auto!important;height:auto!important;max-width:none!important;padding:0!important;margin:0!important;background:none!important;pointer-events:none!important;z-index:1!important;overflow:visible!important}' +
       D + ' .pk-vo-fr' + K + '{position:absolute!important;left:var(--tx,20px)!important;top:var(--ty,0px)!important;width:var(--tw,76px)!important;height:var(--th,44px)!important;min-height:0!important;margin:0!important;translate:none!important;transform:none!important;border:0!important;border-radius:10px!important;overflow:hidden!important;box-shadow:none!important;pointer-events:none!important}' +
       D + '.s1-yt .pk-vo-fr' + K + '{visibility:hidden!important}' +
       D + ' .pk-vo-fr>*:not(iframe):not(video)' + K + '{display:none!important}' +
+      /* the ticket path: the bar and the tabs sink and rise together, the same distance at the same speed (Zale 12:33, 14:49) */
+      'html.s1.pk-tkframe body .pk-vo.pk-gb.pk-vo-dock' + K + ',html.s1.ds-dk-tk body .pk-vo.pk-gb.pk-vo-dock' + K + '{translate:0 calc(var(--pkTab,0px) + var(--ds-dkb,82px))!important}' +
       B + ' .pk-vo-fr' + K + '{box-shadow:none!important}' +
       B + ' .pk-gbc>.pk-gbq.s1q' + K + '{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;height:calc(100% - 64px)!important;z-index:16!important;pointer-events:auto;transition:transform .42s ' + E + '!important}' +
       B + ' .pk-gbc>.pk-gbq.s1q:not(.on)' + K + '{transform:translateY(100%)!important;pointer-events:none!important}' + B + ' .pk-gbc>.pk-gbq.s1q.on:not(.full)' + K + '{transform:translateY(38%)}' +
@@ -8711,6 +8732,8 @@
       B + ' .gdk' + K + '{display:flex!important;visibility:visible!important;position:absolute!important;left:8px!important;right:8px!important;bottom:6px!important;top:auto!important;translate:none!important;transform:none!important;animation:none!important;min-height:0!important;height:66px!important;padding:0 6px 0 12px!important;gap:10px!important;align-items:center!important;border:0!important;border-radius:22px!important;background:rgba(43,34,36,.74)!important;-webkit-backdrop-filter:blur(26px) saturate(1.4)!important;backdrop-filter:blur(26px) saturate(1.4)!important;box-shadow:0 0 0 1px rgba(242,237,227,.16),0 10px 28px rgba(0,0,0,.42)!important;pointer-events:auto!important;opacity:1!important;z-index:20!important;touch-action:none}' +
       B + ' .gdk .tb' + K + '{width:76px!important;height:44px!important;border-radius:10px!important}' +
       B + ' .gdk .dn' + K + '{margin:0!important}' +
+      B + ' .gdk .dn .dk' + K + '{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}' +
+      B + ' .gdk .dn b' + K + '{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;font-size:15px!important;line-height:1.12!important}@media (max-width:379px){' + B + ' .gdk .dn b' + K + '{font-size:14px!important}' + B + ' .gdk .tb' + K + '{width:62px!important}}' +   /* the band whole (two lines at most), the song on one line: the bar keeps one height */
       B + ' .gdk>.pr' + K + '{display:none!important}' +
       B + ' .gdk .s1x{display:none;width:44px;height:44px;place-items:center;padding:0;border:0;background:none;color:var(--ds-text)}' +
       D + '.ds-mp .gdk .s1x' + K + '{display:grid!important}' + D + '.ds-mp .gdk .qu' + K + '{display:none!important}' +
