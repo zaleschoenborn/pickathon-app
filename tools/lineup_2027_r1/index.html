@@ -3846,6 +3846,13 @@ function years(sh) { var s = {}; E.forEach(function (e) { if (e[7] === sh) s[e[3
 function kicker(s) { var n = seasonsTxt(s); return s.k === 'ses' ? 'Session · ' + n : s.k === 'stage' ? 'Stage · ' + n : 'Pickathon original · ' + n; }   /* panel Dec 7: sessions read Session, as in the home row */
 function backLab() { var s = STACK[STACK.length - 1]; return !s || !s.kind ? 'Home' : s.kind === 'show' ? SH[s.sh].t : s.kind === 'chan' ? chanOf(s.ch).t : s.kind === 'artist' ? AR[s.ai][0] : 'Search'; }
 function backBar(lab) { return '<div class="sx-bk"><button type="button" class="sx-btn sx-back" aria-label="Back to ' + esc(lab) + '">' + ICON.back + '<span>' + esc(lab) + '</span></button></div>'; }
+/* Dec 22 (Zale 00:23, design_studio-1055): the episode a show's cover picture stands for: the preview clip's video when the cover is
+   that clip's frame, else the show's cover episode (he). null when neither is in the show. */
+function coverEp(sh) {
+  var s = SH[sh]; if (!s) return null;
+  if (s.pv && s.pv.u) { for (var i = 0; i < E.length; i++) if (E[i][7] === sh && E[i][0] === s.pv.u) return i; }
+  return s.he != null && E[s.he] && E[s.he][7] === sh ? s.he : null;
+}
 function vShow(sh, y) {
   var s = SH[sh], ys = years(sh); y = y && ys.indexOf(y) >= 0 ? y : ys[0]; CUR = { sh: sh, y: y };
   /* round 11 (A): the hero is the act on the show's front-page cover; it names the act, the year and the song, and its play opens that
@@ -4266,6 +4273,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('[data-she]'))) { e.preventDefault(); goEp(+b.getAttribute('data-she')); return; }
   if ((b = t.closest('.sx-tlv [data-ay]'))) { e.preventDefault(); e.stopPropagation(); tlPlay(+b.closest('[data-ai]').getAttribute('data-ai'), b.getAttribute('data-ay')); return; }
   if ((b = t.closest('[data-ch]'))) { e.preventDefault(); STACK.push(snap()); open('chan', vChan(b.getAttribute('data-ch')), drawChan); return; }
+  if ((b = t.closest('[data-show]')) && coverEp(+b.getAttribute('data-show')) != null) { e.preventDefault(); goEp(coverEp(+b.getAttribute('data-show'))); return; }   /* Dec 22 (Zale 00:23): a tile opens exactly what it shows: the cover's band, in its series and season */
   if ((b = t.closest('[data-show]'))) { e.preventDefault(); if (PHONE()) { STACK.push(snap()); open('show', vShow(+b.getAttribute('data-show')), drawSeason); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} return; }   /* Dec 19 (ds-776, layout D): a phone opens the series page */
     if (POP() && window.__pkRadio) { var sh9 = +b.getAttribute('data-show'); CUR = { sh: sh9, y: years(sh9)[0] }; CUE = 1; try { play(showEps(sh9, CUR.y), SH[sh9].t + ' · ' + yl(CUR.y), true); } finally { CUE = 0; } return; } STACK.push(snap()); var shi = +b.getAttribute('data-show'); open('show', vShow(shi), drawSeason); if (window.__pkRadio && CUR) { FROMTILE = 1; play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); } return; }   /* Dec 9 (Zale): one player; a show tile opens it at the newest season and plays */
   if ((b = t.closest('.sx-chip'))) { e.preventDefault(); if (NOW && NOW.classList.contains('sx-erw')) stopPv(NOW); if (VIEW === 'chan') { CHC.y = b.getAttribute('data-y'); drawChan(); } else { CUR.y = b.getAttribute('data-y'); drawSeason(); } return; }
