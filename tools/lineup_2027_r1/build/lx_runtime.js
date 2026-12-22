@@ -122,6 +122,21 @@
     var pill = yl.length < 2 ? null : { ys: yl, cur: String(y), peek: pill2(vn, yl, y, r.sh).peek, pick: function (yy) { var q = wseason(vn, yy); return { list: q.list, label: WE.sh[r.sh].t + ' · Pickathon ' + yy, yr: pill2(vn, yl, yy, r.sh), ctx: wserCtx(r.sh, yy) }; } };
     window.__pkRadioPush(r.list, WE.sh[r.sh].t + ' · Pickathon ' + y, true, pill, wserCtx(r.sh, y), i0);
   }
+  /* Dec 21 (Zale 15:35, design_studio-1035): a series video tapped with no context (Home, Lineup tiles, Farm sets) opens as its
+     episode in its series and season, built the way wserPlay builds a season. Watch search and the timeline pass an artist context
+     and keep opening the act. Synchronous: null when watch_eps isn't loaded yet or the video isn't in a series. A start (&t=) is ignored. */
+  window.__lxSerFor = function (u) {
+    if (!WE || !u) return null;
+    var k = ru(String(u).split(/[&#]t=/)[0]), hit = null;
+    WE.e.some(function (e) { if (e[0] === k && e[3] >= 0 && WE.sh[e[3]] && WE.sh[e[3]].t !== '_') { hit = e; return true; } return false; });
+    if (!hit) return null;
+    var sh = hit[3], y = String(hit[2]), vn = WE.sh[sh].t, L = [], ys = {};
+    WE.e.forEach(function (e) { if (e[3] === sh) { ys[e[2]] = 1; if (String(e[2]) === y) L.push(wtrack(e)); } });
+    var i0 = 0, uu = wvurl(k); L.forEach(function (t, i) { if (t.u === uu) i0 = i; });
+    var yl = Object.keys(ys).sort().reverse();
+    return { list: L, label: vn + ' · Pickathon ' + y, yr: yl.length < 2 ? null : pill2(vn, yl, y, sh), ctx: wserCtx(sh, y), i0: i0 };
+  };
+  try { weLoad(function () {}); } catch (x) {}   /* load the episode table early so the answer is ready at the first tap */
   function pill2(vn, yl, cur, sh) { return { ys: yl, cur: String(cur), peek: function (yy) { var q = wseason(vn, yy); var sy = (WE.sh[sh].sea || {})[yy] || {}; return pkPeek(q && q.list, sy.h, sy.p); }, pick: function (yy) { var q = wseason(vn, yy); return { list: q.list, label: WE.sh[sh].t + ' · Pickathon ' + yy, yr: pill2(vn, yl, yy, sh), ctx: wserCtx(sh, yy) }; } }; }
   function aCtx(A, y) {
     var yi = A.ys.indexOf(y);
