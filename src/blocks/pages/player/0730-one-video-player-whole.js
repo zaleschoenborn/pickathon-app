@@ -2546,10 +2546,17 @@
     /* Zale Dec 21 15:35: a video that belongs to a series opens as that episode, in its series and season, wherever it is tapped (Home,
        the Lineup, the Farm). Only Watch search and a timeline tap open an act's own page (those pass the act's context). Lineup & Watch
        answers which series a video is in (window.__lxSerFor); until it does, the old behavior stays */
+    /* Zale Dec 22 00:10: Discoveries is a series like any other. Home's flat "Discoveries" channel list is replaced by the act's own
+       Discoveries episode, opened in its season (the year) and highlighted, with the liner notes first */
+    var homeDisc = ctx && ctx.chan && ctx.show === 'Discoveries' && typeof window.__lxSerFor === 'function';
+    if (homeDisc) {
+      var hd = null; try { var h0 = list[i0 || 0]; hd = h0 && window.__lxSerFor(h0.u, 'home', h0.a || h0.c || ''); } catch (x) { hd = null; }
+      if (hd && hd.list && hd.list.length && hd.ctx && hd.ctx.y) return show(hd.list, hd.label, nm, hd.yr || null, hd.ctx, hd.i0 || 0);
+    }
     if (!ctx && !PH._dcBackGo && list && list.length && typeof window.__lxSerFor === 'function') {
       /* Zale 17:14: Home's band is the Discoveries series, so a tap on Home opens Discoveries at that video; elsewhere, the song's own series */
       var onHome = (String(location.hash).replace(/^#\/?/, '').split(/[\/?&]/)[0] || 'home').toLowerCase() === 'home';
-      var sr = null; try { var t0 = list[i0 || 0]; sr = t0 && (onHome ? window.__lxSerFor(t0.u, 'home') : window.__lxSerFor(t0.u)); } catch (x) { sr = null; }
+      var sr = null; try { var t0 = list[i0 || 0]; sr = t0 && (onHome ? window.__lxSerFor(t0.u, 'home', t0.a || '') : window.__lxSerFor(t0.u)); } catch (x) { sr = null; }
       if (sr && sr.list && sr.list.length && sr.ctx) return show(sr.list, sr.label, nm, sr.yr || null, sr.ctx, sr.i0 || 0);
     }
     if (!ctx && list && list.length) {
