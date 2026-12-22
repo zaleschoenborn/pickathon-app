@@ -192,7 +192,7 @@
         s:
           'https://player.vimeo.com/video/' +
           vm[1] +
-          '?autoplay=1&title=0&byline=0&portrait=0&dnt=1&texttrack=false&vimeo_logo=0&unmute_button=0&controls=0' +   /* Dec 15 (video rules, Zale OK 20:00): our bar drives our own Vimeo videos (Pro plan) */
+          '?autoplay=1&title=0&byline=0&portrait=0&dnt=1&texttrack=false&vimeo_logo=0&unmute_button=0&controls=0&transparent=0' +   /* Dec 21: black side bars on 4:3 films, never white */    /* Dec 15 (video rules, Zale OK 20:00): our bar drives our own Vimeo videos (Pro plan) */
           (h ? '&h=' + h : '') +
           (st ? '#t=' + st + 's' : ''),
       };
@@ -7575,7 +7575,7 @@
     if (ct0) dk.appendChild(ct0);
     g.insertBefore(dk, g.querySelector('.gsl'));
     var gp = document.createElement('button'); gp.type = 'button'; gp.className = 'gplay'; gp.setAttribute('aria-label', 'Play'); gp.innerHTML = GBI.pl;
-    gp.onclick = function (e) { e.stopPropagation(); if ((g.classList.contains('is-play') || (GB.st === 'play' && fr && !PH.paused)) && o && o._dsVc && !dskMQ()) { o._dsVc(); return; } gbPP(); };   /* Dec 21 15:33: while it plays, a tap on the video brings up our controls (pause is one of them) */
+    gp.onclick = function (e) { e.stopPropagation(); if ((g.classList.contains('is-play') || (GB.st === 'play' && fr && !PH.paused)) && o && o._dsVc && !dskMQ()) { var sE = o.querySelector('.pk-vo-snd'); if (sE && !sE.hidden) { try { unmute(); } catch (x) {} return; } o._dsVc(); return; } gbPP(); };   /* Dec 21 15:33: while it plays, a tap on the video brings up our controls (pause is one of them) */
     g.insertBefore(gp, g.querySelector('.sc'));
     var tp0 = g.querySelector('.stg > .top'); if (tp0) g.appendChild(tp0);   /* Zale 22:11: the down arrow, share and handle live on the player itself, above the video, never inside the scrolling story */   /* R026: the tap area is the video's thumbnail, which no longer scrolls */
     gbSwipe(gp); gbSwipe(g.querySelector('.sc'));
@@ -7924,7 +7924,11 @@
       Q0('.gy img{flex:none;width:44px!important;height:44px!important;border-radius:10px!important;object-fit:contain!important;background:#F2EDE3!important;padding:3px!important;box-sizing:border-box}') +
       Q0('.gyt{display:flex;flex-direction:column;gap:3px;min-width:0}') + Q0('.gyt b{font:800 14px/1 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.12em!important;color:#F2CF62!important}') +
       Q0('.gyt em{font:600 14px/1.3 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;color:#D9D2C6!important}') +
-            Q0('.gsea{display:inline-flex;align-items:center;gap:8px;height:44px;margin:16px 0 0;padding:0 18px;border-radius:22px;border:1.5px solid rgba(242,237,227,.4);background:rgba(20,17,18,.4);color:#F2EDE3;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;cursor:pointer}') + Q0('.gsea svg{color:#F2CF62}');
+            Q0('.gsea{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 0;padding:8px 14px 8px 8px;border-radius:16px;border:1px solid rgba(242,237,227,.18);background:rgba(36,31,33,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#F2EDE3;text-align:left;cursor:pointer;min-height:64px;box-sizing:border-box}') +
+            Q0('.gpt{flex:none;width:48px;height:60px;border-radius:9px;overflow:hidden;background:#2a2527}') + Q0('.gpt img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}') +
+            Q0('.gst{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}') + Q0('.gst b{font:800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;color:#F2EDE3!important}') +
+            Q0('.gst small{font:700 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62!important}') + Q0('.gcv{flex:none;display:flex;color:#C9C2B5}') +
+            Q0('.grm{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:2px 0 -6px;padding:0;border:0;background:none;color:#F2CF62;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}') + Q0('.grm.on svg{transform:rotate(180deg)}');
   }
   function gbSer(g) {
     var sc = g.querySelector('.sc'); if (!sc) return;
@@ -7941,19 +7945,38 @@
       var tx = phEl('span', 'gsn'); tx.appendChild(phEl('b', '', nm));
       tx.appendChild(phEl('em', '', isS ? (shm.y ? 'Season ' + shm.y : '') : Q.length + ' videos'));
       hd.appendChild(mk); hd.appendChild(tx); w.appendChild(hd);
-      /* Zale 01:21 + R034: the season choice is a glass pop-up of tiles, the same as the desktop card's */
+      /* Zale Dec 21 15:47, one pattern: series mark and name, the series story (more under Read more), then the glass season picker
+         (a poster of the season playing, tap for every season's poster), then the episodes */
+      var rd = phEl('div', 'grd'); w.appendChild(rd);
+      var sb0 = null;
       if (isS && curYr && curYr.ys && curYr.ys.length > 1) {
-        var sb0 = phEl('button', 'gsea'); sb0.type = 'button'; sb0.setAttribute('aria-haspopup', 'true');
-        sb0.innerHTML = 'Season ' + (shm.y || '') + ' <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+        sb0 = phEl('button', 'gsea'); sb0.type = 'button'; sb0.setAttribute('aria-haspopup', 'true');
+        var sp0 = phEl('span', 'gpt'), pi0 = document.createElement('img'); pi0.alt = ''; pi0.loading = 'lazy';
+        var P0 = Q[0] ? gbPhotos(Q[0]) : []; if (P0[0]) pi0.src = P0[0]; sp0.appendChild(pi0); sb0.appendChild(sp0);
+        var st0 = phEl('span', 'gst'); st0.appendChild(phEl('b', '', 'Season ' + (shm.y || '')));
+        st0.appendChild(phEl('small', '', Q.length + ' episodes · ' + curYr.ys.length + ' seasons'));
+        sb0.appendChild(st0);
+        var cv0 = phEl('i', 'gcv'); cv0.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+        sb0.appendChild(cv0);
         sb0.onclick = function (e) { e.stopPropagation(); gbSeaSheet(); };
         w.appendChild(sb0);
       }
-      var rd = phEl('div', 'grd'); w.appendChild(rd);
       if (isS) try { wep().then(function (D) {
         var S = ((D && D.sh) || []).filter(function (x) { return x.t === shm.show; })[0]; if (!S) return;
-        var se = (S.sea || {})[String(shm.y || '')] || {};
+        var se = (S.sea || {})[String(shm.y || '')] || {}, b = se.build || {};
         if (se.h) rd.appendChild(phEl('p', 'th', se.h));
         if (S.ln) rd.appendChild(phEl('p', 'ln', S.ln));
+        if (se.r) {
+          var rr = phEl('p', 'ln gmo', se.r); rr.hidden = true; rd.appendChild(rr);
+          var rm = phEl('button', 'grm'); rm.type = 'button'; rm.innerHTML = 'Read more <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+          rm.onclick = function (e) { e.stopPropagation(); rr.hidden = !rr.hidden; rm.classList.toggle('on', !rr.hidden); rm.firstChild.nodeValue = rr.hidden ? 'Read more ' : 'Less '; };
+          rd.appendChild(rm);
+        }
+        if (sb0) {
+          var nm = b.concept_name || se.n || ''; if (nm) { sb0.querySelector('.gst b').textContent = nm; sb0.querySelector('.gst small').textContent = 'Season ' + shm.y + ' · ' + Q.length + ' episodes'; }
+          var sf = function (f) { return f.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + f.slice(2) + '/hqdefault.jpg' : f.indexOf('/') >= 0 ? f : 'tools/lineup_2027_r1/img/' + f; };
+          var c = se.p || se.cover || b.photo; if (c) { pi0.src = sf(c[0]); pi0.style.objectPosition = c[1] || '50% 40%'; }
+        }
       }); } catch (x) {}
       /* Zale Dec 21 11:20: an artist's own series has its own short notes, factual: their Pickathon summers as the year marks, each
          with the stages they played that year, and how many sets over how many summers (from the timeline feed, never typed by hand) */
@@ -8788,7 +8811,9 @@
     if (document.getElementById('ds-vc-css')) return;
     var st = document.createElement('style'); st.id = 'ds-vc-css';
     var D = '.pk-vo.pk-gb .pk-vo-fr > .ds-vc';
-    st.textContent = D + '{position:absolute;inset:0;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s ease;color:#F2EDE3;font-family:var(--ds-font,"Bricolage Grotesque",sans-serif)}' +
+    var SN = '.pk-vo.pk-gb .pk-vo-snd:not(#pkz#pkz#pkz#pkz)';
+    st.textContent = SN + '{left:auto!important;right:14px!important;top:auto!important;bottom:14px!important;transform:none!important;width:40px!important;height:40px!important;padding:0!important;gap:0!important;justify-content:center!important;border-radius:50%!important;border:2px solid rgba(255,255,255,.92)!important;background:rgba(21,17,15,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;font-size:0!important;z-index:31!important}' +
+      SN + ' svg{width:20px!important;height:20px!important}' + '.pk-vo.pk-gb .pk-vo-fr.ds-vc-on .pk-vo-snd:not(#pkz#pkz#pkz#pkz){opacity:0!important;pointer-events:none!important}' + D + '{position:absolute;inset:0;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s ease;color:#F2EDE3;font-family:var(--ds-font,"Bricolage Grotesque",sans-serif)}' +
       '.pk-vo.pk-gb .pk-vo-fr.ds-vc-on > .ds-vc{opacity:1;pointer-events:auto}' +
       D + '::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.12) 38%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.72));pointer-events:none}' +
       D + ' .t{position:absolute;left:68px;right:68px;top:calc(14px + env(safe-area-inset-top,0px));text-align:center;line-height:1.2;pointer-events:none}' +
@@ -8815,6 +8840,9 @@
     V.innerHTML = '<div class="t"><i></i><b></b><em></em></div><div class="m"><button type="button" class="bk" aria-label="Back">' + VCI.bk + '</button><button type="button" class="pp" aria-label="Pause">' + VCI.pa + '</button><button type="button" class="nx" aria-label="Next">' + VCI.nx + '</button></div>' +
       '<div class="b"><span class="c">0:00</span><div class="sk" role="slider" aria-label="Seek"><s><u></u></s></div><span class="d"></span><button type="button" class="mu" aria-label="Sound">' + VCI.on + '</button><button type="button" class="fs" aria-label="Full screen">' + VCI.fs + '</button></div>';
     vb.appendChild(V);
+    /* Zale Dec 21 15:33 + 16:01: no "Tap for sound" pill on the phone. While a video plays without sound, one small muted-speaker disc sits
+       in the corner of the video, and a tap anywhere on the video turns the sound on (the same tap the pill took) */
+    try { var sE = o.querySelector('.pk-vo-snd'); if (sE) { sE.setAttribute('aria-label', 'Turn sound on'); sE.innerHTML = VCI.off; } } catch (x) {}
     var hideT = 0, tick = 0;
     var live = function () { return o && o.isConnected && o.classList.contains('pk-gb') && !o.classList.contains('pk-vo-dock') && !o.classList.contains('pk-vo-idle') && GB.st === 'play' && !dskMQ(); };
     var paint = function () {
@@ -8847,6 +8875,7 @@
     vb.addEventListener('touchend', function (e) {
       var t = e.changedTouches[0]; if (!t || Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10 || Date.now() - st0 > 500) return;
       if (e.target.closest && e.target.closest('.ds-vc button,.ds-vc .sk,.pk-vo-snd')) return;
+      var sE = o.querySelector('.pk-vo-snd'); if (sE && !sE.hidden && live()) { lastTg = Date.now(); try { unmute(); } catch (x) {} return; }
       if (live()) o._dsVc();
     }, { passive: true });
     V.addEventListener('click', function (e) { if (Date.now() - shownAt < 450) { e.stopPropagation(); return; } if (e.target === V || e.target.closest('.t')) { e.stopPropagation(); hide(); } });
