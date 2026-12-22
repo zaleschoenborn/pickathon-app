@@ -490,3 +490,7 @@
 #arc .sx-hc .b .sx-d{cursor:pointer;text-decoration:none}#arc .sx-hc .b .sx-d:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 #arc .sx-hc,#arc .sx-hc .m,#arc .sx-hc .b{display:block!important;box-sizing:border-box}#arc .sx-hc .m,#arc .sx-hc .b{width:100%!important;max-width:none!important}#arc .sx-hc .m{height:225px!important}
 #arc .sx-hc{padding:0!important;margin:0!important}
+/* R035 (Zale 15:11, design_studio-1021): the Watch rings match every other ring: white 2px ring, .35 see-through disc, no blur */
+#arc .sx-ring:not(#pkz){border:2px solid rgba(255,255,255,.92)!important;background:rgba(21,17,15,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Dec 21 (Zale 17:52, design_studio-1041): the episode you're on: a thin cream outline, not gold */
+#arc .sx-ph.sx-now:not(#pkz){box-shadow:inset 0 0 0 2px #F2EDE3}

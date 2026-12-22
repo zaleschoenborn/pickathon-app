@@ -799,3 +799,17 @@ el.addEventListener('error', function (e) { var t = e.target; if (!t || t.tagNam
 el.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.naturalWidth === 120 && t.getAttribute('data-fb')) { t.src = t.getAttribute('data-fb'); t.removeAttribute('data-fb'); } }, true);
 function sweepPics() { $$('img').forEach(function (t) { if (t.complete && t.naturalWidth === 0 && t.getAttribute('src') && !t.getAttribute('data-fb')) dropPic(t); }); }   /* pictures that failed before the listener saw them */
 setTimeout(sweepPics, 1500);
+/* Dec 21 (Zale 17:52, design_studio-1041): the episode playing now is marked on every Watch tile that shows it: sx-now on its picture,
+   aria-current on its button. The look (thin cream outline; the gold bars while music plays) comes from the sitewide layer. */
+(function () {
+  function key(u) { u = String(u || '').split(/[&#?]t=/)[0]; var m = u.match(/[?&]v=([^&]+)/); if (m) return 'Y' + m[1]; m = u.match(/vimeo\.com\/(.+)$/); return m ? 'V' + m[1] : u; }
+  var BYU = null;
+  function mark(u) {
+    if (!el.isConnected) return;
+    if (!BYU) { BYU = {}; E.forEach(function (e, i) { (BYU[e[0]] = BYU[e[0]] || []).push(i); }); }
+    $$('.sx-ph.sx-now').forEach(function (p) { p.classList.remove('sx-now'); });
+    $$('[data-ep][aria-current]').forEach(function (b) { b.removeAttribute('aria-current'); });
+    (BYU[key(u)] || []).forEach(function (i) { $$('[data-ep="' + i + '"]').forEach(function (b) { b.setAttribute('aria-current', 'true'); var p = b.querySelector('.sx-ph'); if (p) p.classList.add('sx-now'); }); });
+  }
+  window.addEventListener('pk-vo-now', function (ev) { var q = ev && ev.detail && ev.detail.q; if (q && q.u) mark(q.u); });
+})();

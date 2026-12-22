@@ -1495,12 +1495,24 @@ _SOC_ICON = {
  'SoundCloud': _SVG % '<path d="M3 16v-3M6 16v-5M9 16V9M12 16V7.5c3.5-1 6.5 1.2 6.5 4.5h1a2 2 0 0 1 0 4z"/>',
  'X': _SVG % '<path d="M4 4l16 16M20 4L4 20"/>',
 }
+try: _SOCJ = json.load(open(os.path.abspath(ROOT + '../../../lx/social.json'), encoding='utf-8'))
+except Exception: _SOCJ = {}
+def _soc_sp(name):
+    """the act's Spotify artist url from the social links master, when the WordPress record has none"""
+    for _pl, _u in _SOCJ.get(_slug(name), []):
+        if _pl == 'spotify' and 'open.spotify.com/artist/' in _u: return _u.split('?')[0]
+    return ''
 def _follow(name, yr, slug=''):
     """r88 (Zale, Nov 24 07:46): Follow and listen: the act's own links (WordPress artist record for now; Artist Classification to fill the
     rest) and a few facts. Shows only what exists."""
     a = _ART_BY_NAME.get(_slug(name)) or {}
     links = []
     if a.get('sp'): links.append(('https://open.spotify.com/artist/' + a['sp'], 'Spotify'))
+    # Dec 21 (design_studio-1039, Zale: one pattern, no exceptions): links the WordPress record lacks come from the social links master
+    # (lx/social.json), so every entry to an act's notes gets the same Listen and Follow
+    for _pl, _u in _SOCJ.get(_slug(name), []):
+        _lb = 'Spotify' if _pl == 'spotify' else _soc_label(_u)
+        if _u.startswith('http') and _lb not in [l for _, l in links] and _u not in (a.get('x') or []): links.append((_u, _lb))
     order = ['Website', 'Instagram', 'Bandcamp', 'YouTube', 'TikTok', 'SoundCloud', 'X', 'Facebook']
     xs = sorted(((u, _soc_label(u)) for u in (a.get('x') or []) if u.startswith('http')), key=lambda t: order.index(t[1]) if t[1] in order else 99)
     seenl = set(l for _, l in links)
@@ -2456,6 +2468,9 @@ if STREAM_HOME:
                         'y': _e[3], 'th': _di(_e[5]), 'po': _e[6] or '', 'ep': 0, 'vn': '' if _vn == '_' else _vn, 'si': '', 'vid': ''})
         json.dump(_DL, open(os.path.abspath(ROOT + '../../../lx/discoveries_list.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         print('discoveries_list.json: %d acts' % len(_DL))
+        # Dec 21 (Zale 17:14): Home's band IS the Discoveries series, so a Home tap opens there, not in the song's own series
+        json.dump({'t': _dc['t'], 'sub': _dc.get('sub', ''), 'im': _di(_dc.get('im', '')), 'po': _dc.get('po', ''), 'n': len(_DL)},
+                  open(os.path.abspath(ROOT + '../../../lx/discoveries_series.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     except Exception as _x: print('discoveries_list.json not written:', _x)
     _sj = json.dumps(_SD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     # Dec 10 (Zale): the artist player and the "More from <series>" swap read one compact file: every Watch episode with its show and artist,
@@ -2885,7 +2900,7 @@ if STREAM_HOME:
             t += '</div>'
         t += '<!--sets-->'
         _spa = (_ART_BY_NAME.get(_slug(name)) or {}).get('sp')
-        sp = _re.search(r'<a class="hear-b" href="([^"]+)" data-sp="([^"]+)"', old) or (_re.match(r'(.*)$', 'https://open.spotify.com/artist/' + _spa) if _spa else None)
+        sp = _re.search(r'<a class="hear-b" href="([^"]+)" data-sp="([^"]+)"', old) or (_re.match(r'(.*)$', 'https://open.spotify.com/artist/' + _spa) if _spa else None) or (_re.match(r'(.*)$', _soc_sp(name)) if _soc_sp(name) else None)   # Dec 21 (ds-1039): social links master too
         act = ''
         if sp and lu == 'Music': act += ('<a class="ap2f-ls" href="%s" data-sp="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor" stroke="none"/></svg><span>Listen</span></a>') % (sp.group(1), sp.group(len(sp.groups())))
         if act: t += '<div class="ap2f-act">%s</div>' % act

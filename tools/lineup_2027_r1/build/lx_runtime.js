@@ -122,6 +122,39 @@
     var pill = yl.length < 2 ? null : { ys: yl, cur: String(y), peek: pill2(vn, yl, y, r.sh).peek, pick: function (yy) { var q = wseason(vn, yy); return { list: q.list, label: WE.sh[r.sh].t + ' · Pickathon ' + yy, yr: pill2(vn, yl, yy, r.sh), ctx: wserCtx(r.sh, yy) }; } };
     window.__pkRadioPush(r.list, WE.sh[r.sh].t + ' · Pickathon ' + y, true, pill, wserCtx(r.sh, y), i0);
   }
+  /* Dec 21 (Zale 15:35, design_studio-1035): a series video tapped with no context (Home, Lineup tiles, Farm sets) opens as its
+     episode in its series and season, built the way wserPlay builds a season. Watch search and the timeline pass an artist context
+     and keep opening the act. Synchronous: null when watch_eps isn't loaded yet or the video isn't in a series. A start (&t=) is ignored. */
+  /* Dec 21 (Zale 17:14): Home's "before they were big" band is itself the Discoveries series, so a Home tap passes from 'home' and
+     opens Discoveries with that video. Everywhere else (Lineup tiles, Farm sets, If you like) a song opens in its own series. */
+  var DSL = null, DSS = null;
+  try {
+    fetch(BASE + 'discoveries_list.json').then(function (r) { return r.json(); }).then(function (j) { DSL = j; }).catch(function () {});
+    fetch(BASE + 'discoveries_series.json').then(function (r) { return r.json(); }).then(function (j) { DSS = j; }).catch(function () {});
+  } catch (x) {}
+  function discFor(u) {
+    if (!DSL || !DSL.length) return null;
+    var k = ru(String(u).split(/[&#]t=/)[0]), i0 = -1;
+    DSL.forEach(function (t, i) { if (i0 < 0 && ru(t.u) === k) i0 = i; });
+    if (i0 < 0) return null;
+    var S = DSS || { t: 'Discoveries', sub: '' };
+    return { list: DSL, label: S.t, yr: null, i0: i0,
+      ctx: { show: S.t, icon: '', seasons: 1, episodes: DSL.length, line: S.sub || '', y: '', cover: '', h: '', r: '', desc: '', key: 'ser:' + S.t,
+        link: function (M) { var a = M && M.a; if (!a || !window.__pkHasAct || !window.__pkHasAct(a)) return null; return { t: a + ' at Pickathon', key: 'act:' + slug(a), go: function () { window.__pkRadioLeave(function () { window.__pkOpenAct('', a, M.y); }); } }; } } };
+  }
+  window.__lxSerFor = function (u, from) {
+    if (from === 'home' || from === 'disc') { var d = discFor(u); if (d) return d; }
+    if (!WE || !u) return null;
+    var k = ru(String(u).split(/[&#]t=/)[0]), hit = null;
+    WE.e.some(function (e) { if (e[0] === k && e[3] >= 0 && WE.sh[e[3]] && WE.sh[e[3]].t !== '_') { hit = e; return true; } return false; });
+    if (!hit) return null;
+    var sh = hit[3], y = String(hit[2]), vn = WE.sh[sh].t, L = [], ys = {};
+    WE.e.forEach(function (e) { if (e[3] === sh) { ys[e[2]] = 1; if (String(e[2]) === y) L.push(wtrack(e)); } });
+    var i0 = 0, uu = wvurl(k); L.forEach(function (t, i) { if (t.u === uu) i0 = i; });
+    var yl = Object.keys(ys).sort().reverse();
+    return { list: L, label: vn + ' · Pickathon ' + y, yr: yl.length < 2 ? null : pill2(vn, yl, y, sh), ctx: wserCtx(sh, y), i0: i0 };
+  };
+  try { weLoad(function () {}); } catch (x) {}   /* load the episode table early so the answer is ready at the first tap */
   function pill2(vn, yl, cur, sh) { return { ys: yl, cur: String(cur), peek: function (yy) { var q = wseason(vn, yy); var sy = (WE.sh[sh].sea || {})[yy] || {}; return pkPeek(q && q.list, sy.h, sy.p); }, pick: function (yy) { var q = wseason(vn, yy); return { list: q.list, label: WE.sh[sh].t + ' · Pickathon ' + yy, yr: pill2(vn, yl, yy, sh), ctx: wserCtx(sh, yy) }; } }; }
   function aCtx(A, y) {
     var yi = A.ys.indexOf(y);
@@ -340,11 +373,16 @@
   function mount(host, key) {
     if (key === 'wait') { var rt = host.shadowRoot || host.attachShadow({ mode: 'open' }); if (host._k !== 'wait') { rt.innerHTML = ''; host._k = 'wait'; } return; }   // index still on its way: hold an empty frame
     if (!FONTS) { FONTS = 1; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'fonts.css'; document.head.appendChild(l); }
+    /* Dec 21 (Zale 17:30, jerky Lineup; design_home-342): the router renders again each time more site code arrives (15 times in the
+       first 5 s). A host already showing this page keeps its DOM: repainting it threw away the fold layer's classes and the scroll,
+       and the card jumped 60px twice. Only a new page or an empty host paints. */
+    if (host._k === key && host.shadowRoot && host.shadowRoot.childElementCount) { fpSync(host); return; }
     if (FR[key] && CSS) { paint(host, key, FR[key], CSS); return; }   // cached: draw in the same frame, no flash
     var need = FR[key] ? Promise.resolve(FR[key]) : fetchText(BASE + key + '.html').then(function (h) { FR[key] = h; return h; });
     var ready = CSS ? Promise.resolve(CSS) : fetchText(BASE + 'lx.css').then(function (c) { CSS = c; return c; });
     Promise.all([need, ready]).then(function (v) {
       if (host.getAttribute('data-k') !== key || !host.isConnected) { rerender(); return; }
+      if (host._k === key && host.shadowRoot && host.shadowRoot.childElementCount) return;   // Dec 21: an earlier mount already drew it
       paint(host, key, v[0], v[1]);
     }).catch(function () { try { MISS[key] = 1; rerender(); } catch (e) {} });   // Dec 17 (user_testing): a missing fragment is remembered, so the page says it's missing once instead of fetching it again and again
   }

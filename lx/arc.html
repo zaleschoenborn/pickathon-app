@@ -490,6 +490,10 @@
 #arc .sx-hc .b .sx-d{cursor:pointer;text-decoration:none}#arc .sx-hc .b .sx-d:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 #arc .sx-hc,#arc .sx-hc .m,#arc .sx-hc .b{display:block!important;box-sizing:border-box}#arc .sx-hc .m,#arc .sx-hc .b{width:100%!important;max-width:none!important}#arc .sx-hc .m{height:225px!important}
 #arc .sx-hc{padding:0!important;margin:0!important}
+/* R035 (Zale 15:11, design_studio-1021): the Watch rings match every other ring: white 2px ring, .35 see-through disc, no blur */
+#arc .sx-ring:not(#pkz){border:2px solid rgba(255,255,255,.92)!important;background:rgba(21,17,15,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Dec 21 (Zale 17:52, design_studio-1041): the episode you're on: a thin cream outline, not gold */
+#arc .sx-ph.sx-now:not(#pkz){box-shadow:inset 0 0 0 2px #F2EDE3}
 
 /* the act timeline, from arc.css (round 11) */
 #arc .sx-tlv .ov{position:relative;display:block;width:min(70vw,280px);aspect-ratio:4/5;border-radius:4px;overflow:hidden;color:var(--cream);background:#3b3335;container-type:inline-size}
@@ -1576,4 +1580,18 @@ el.addEventListener('error', function (e) { var t = e.target; if (!t || t.tagNam
 el.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.naturalWidth === 120 && t.getAttribute('data-fb')) { t.src = t.getAttribute('data-fb'); t.removeAttribute('data-fb'); } }, true);
 function sweepPics() { $$('img').forEach(function (t) { if (t.complete && t.naturalWidth === 0 && t.getAttribute('src') && !t.getAttribute('data-fb')) dropPic(t); }); }   /* pictures that failed before the listener saw them */
 setTimeout(sweepPics, 1500);
+/* Dec 21 (Zale 17:52, design_studio-1041): the episode playing now is marked on every Watch tile that shows it: sx-now on its picture,
+   aria-current on its button. The look (thin cream outline; the gold bars while music plays) comes from the sitewide layer. */
+(function () {
+  function key(u) { u = String(u || '').split(/[&#?]t=/)[0]; var m = u.match(/[?&]v=([^&]+)/); if (m) return 'Y' + m[1]; m = u.match(/vimeo\.com\/(.+)$/); return m ? 'V' + m[1] : u; }
+  var BYU = null;
+  function mark(u) {
+    if (!el.isConnected) return;
+    if (!BYU) { BYU = {}; E.forEach(function (e, i) { (BYU[e[0]] = BYU[e[0]] || []).push(i); }); }
+    $$('.sx-ph.sx-now').forEach(function (p) { p.classList.remove('sx-now'); });
+    $$('[data-ep][aria-current]').forEach(function (b) { b.removeAttribute('aria-current'); });
+    (BYU[key(u)] || []).forEach(function (i) { $$('[data-ep="' + i + '"]').forEach(function (b) { b.setAttribute('aria-current', 'true'); var p = b.querySelector('.sx-ph'); if (p) p.classList.add('sx-now'); }); });
+  }
+  window.addEventListener('pk-vo-now', function (ev) { var q = ev && ev.detail && ev.detail.q; if (q && q.u) mark(q.u); });
+})();
 </script></main>
