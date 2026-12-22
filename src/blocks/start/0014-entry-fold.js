@@ -579,10 +579,10 @@
       f.C.classList.toggle('ds-gone', stuck);
     });
     /* the floating back button stays over the pinned bar's first row (the bar leaves it room) */
-    document.documentElement.classList.toggle('pk-dsfold', any);
+    __dsT(document.documentElement, 'pk-dsfold', any);
     /* Dec 21 14:50 (Zale): the header's top shade must not dim the card's title as it rides into the pinned bar; the card and bar are their own backing */
     var ns = false; F.forEach(function (f) { if (f.op.isConnected && (f.B.classList.contains('ds-stuck') || f.C.getBoundingClientRect().top < 110)) ns = true; });
-    document.documentElement.classList.toggle('ds-noscrim', ns);
+    __dsT(document.documentElement, 'ds-noscrim', ns);
     if (!document.getElementById('ds-noscrim-css')) { var ncs = document.createElement('style'); ncs.id = 'ds-noscrim-css'; ncs.textContent = 'html.ds-noscrim body::after{opacity:0!important}'; document.head.appendChild(ncs); }
     /* Zale 00:57: search and tickets bow out early as the card rises, so the title never passes under them */
     try {
@@ -657,14 +657,16 @@
     'html.ds-fpin .pkgl-top button{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
     '}';
   var FM = null;
+  /* Farm -405: a class is written only when it changes, so a timer pass at rest touches nothing */
+  function dsCls(el, c, on) { if (el && el.classList.contains(c) !== !!on) el.classList.toggle(c, !!on); }
   function farm() {
     var g = document.querySelector('.pkgl'), C = g && g.querySelector('.pkgl-card'), sc = g && g.querySelector('.pkgl-sc'), hero = sc && sc.querySelector('.pkgl-hero');
     if (!C || !hero) { if (FM) { FM = null; document.documentElement.classList.remove('ds-fpin'); } return; }
     if (!document.getElementById('ds-farm-css')) { var st = document.createElement('style'); st.id = 'ds-farm-css'; st.textContent = FCSS; document.head.appendChild(st); }
-    C.classList.add('ds-farm');   /* the named neighborhoods and the selection line hold everywhere the card shows */
+    dsCls(C, 'ds-farm', true);   /* the named neighborhoods and the selection line hold everywhere the card shows */
     var half = document.documentElement.classList.contains('pkgl-half');   /* the map half view keeps its own place: no fold there */
     if (half) { if (FM && FM.C === C) { C.classList.remove('ds-ffold', 'ds-pin'); farmP(FM, 0); C.style.top = ''; document.documentElement.classList.remove('ds-fpin'); } FM = null; }
-    else C.classList.add('ds-ffold');
+    else dsCls(C, 'ds-ffold', true);
     var fresh = !half && (!FM || FM.C !== C);
     var ew = C.querySelector('.pkgl-embw'), emb = ew && ew.querySelector('.pkgl-emb');
     if (ew && emb && !C.querySelector('.ds-fsel')) { var sl = document.createElement('p'); sl.className = 'ds-fsel'; ew.parentNode.insertBefore(sl, ew.nextSibling); }
@@ -683,7 +685,7 @@
     var gl = { Architecture: ['Art & design', 'art'], Art: ['Art & design', 'art'], Mission: ['The mission', 'mission'], Sustainability: ['Sustainability', 'sustainability'] }[gnm];
     /* Zale Dec 21 13:53 (picked): before anything is picked the card is the guide's opening card, not "Music lineup" */
     var front = st0.mode === 'front' && !st0.e;
-    C.classList.toggle('ds-front', !!front);
+    dsCls(C, 'ds-front', !!front);
     if (gt) { var want = front ? 'Pickathon Neighborhood Guide' : gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + dsGw(gnm) + ' lineup' : gnm + ' lineup'); if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
     if (tt && gt && !tt.querySelector('.ds-tbtn')) {
       var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
@@ -698,13 +700,13 @@
     /* Zale 22:55: builds and art are never zoomed in. On the Art, Mission and Sustainability guides a wide photo shows whole, full
        width in the upper hero, over a dimmed, blurred copy of itself */
     var whole = false;   /* Zale 23:22: shown whole looked terrible; photos fill the full height. No zoom is solved by picking pulled-back photos, not by shrinking them */
-    g.classList.toggle('ds-whole', whole);
+    dsCls(g, 'ds-whole', whole);
     if (whole) [].forEach.call(g.querySelectorAll('.pkgl-ph .pkgl-sl'), function (sl) { var im = sl.querySelector('img.pkgl-im'); var u = im && (im.currentSrc || im.src); if (u && sl._u !== u) { sl._u = u; sl.style.setProperty('--ds-bg', 'url("' + u + '")'); } });
     var lst = g.querySelector('.pkgl-list'), pr2 = C.querySelector('.pkgl-emb [aria-pressed="true"]'), gd = ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim();
     /* the list header says what the list is; an empty list (no schedule for this guide or place) shows nothing, never "Nothing on ... yet" */
     if (lst) { var gw = gl ? '' : dsGw(gnm) + ' ', hh = (pr2 ? dsPlace(pr2.getAttribute('aria-label')) + ' ' + gw : (gl ? gl[0] : gnm) + ' ') + 'schedule'; if (gl) hh = (pr2 ? dsPlace(pr2.getAttribute('aria-label')) + ' ' : '') + gl[0];
       if (lst.getAttribute('data-dsh') !== hh) lst.setAttribute('data-dsh', hh);
-      var emp = /^\s*Nothing on /i.test(lst.textContent || ''); lst.classList.toggle('ds-lempty', emp); g.classList.toggle('ds-noList', emp); }
+      var emp = /^\s*Nothing on /i.test(lst.textContent || ''); dsCls(lst, 'ds-lempty', emp); dsCls(g, 'ds-noList', emp); }
     var real = g.querySelector('.pkgl-ser .pkgl-cdays'), dd = C.querySelector('.ds-fdays');
     if (real && !dd) {
       dd = document.createElement('div'); dd.className = 'ds-fdays'; dd.setAttribute('role', 'tablist'); dd.setAttribute('aria-label', 'Days');
@@ -717,7 +719,10 @@
     }
     if (half) return;
     if (fresh) { FM = { g: g, C: C, sc: sc, hero: hero }; farmMeasure(); }
-    else if (!C.classList.contains('ds-pin') && FM.p0 && C.offsetHeight) farmMeasure();   /* re-measure at rest: content and fonts settle after the card opens */
+    else if (!C.classList.contains('ds-pin') && FM.p0 && C.offsetHeight) {   /* re-measure at rest, but only when what the card holds or its width changed (Farm -405) */
+      var mk = (C.textContent || '').length + '|' + C.offsetWidth + '|' + innerWidth + '|' + innerHeight + '|' + (document.fonts ? document.fonts.status : '');
+      if (FM._mk !== mk) { FM._mk = mk; farmMeasure(); }
+    }
     farmFold();
   }
   /* the Where / What sheet opened from the Farm card's title */
@@ -762,8 +767,10 @@
     var cnt = (((C.querySelector('.pkgl-schrow span') || {}).textContent || '').match(/\d+\s+(sets|acts|events|classes|things)/) || [''])[0];
     FS.querySelector('.go').textContent = cnt ? 'Show ' + cnt : 'Done';
   }
-  function farmP(f, p) {   /* one step of the fold: hook, selection and schedule row tuck away, the days row opens, the card widens */
+  function farmP(f, p, force) {   /* one step of the fold: hook, selection and schedule row tuck away, the days row opens, the card widens */
     var C = f.C;
+    /* Farm -405 (Zale's redraw hunt): write the fold's styles only when the step changes */
+    if (!force && f._lp === p) return; f._lp = p;
     (f.K || []).forEach(function (k) { if (!k.el) return; k.el.style.overflow = 'hidden'; k.el.style.maxHeight = p > 0 ? (k.h * (1 - p)).toFixed(1) + 'px' : ''; k.el.style.opacity = p > 0 ? String(Math.max(0, 1 - p * 1.6)) : ''; k.el.style.marginTop = p > 0 ? (k.m * (1 - p)).toFixed(1) + 'px' : ''; });
     var d = C.querySelector('.ds-fdays'); if (d) { d.style.display = p > 0 ? 'flex' : ''; d.style.overflow = 'hidden'; d.style.maxHeight = p > 0 ? (54 * p).toFixed(1) + 'px' : ''; d.style.marginTop = p > 0 ? (10 * p).toFixed(1) + 'px' : ''; d.style.opacity = p > 0 ? String(Math.max(0, p * 1.6 - .6)) : ''; }
     C.style.left = p > 0 ? (f.l0 * (1 - p)).toFixed(1) + 'px' : ''; C.style.right = p > 0 ? (f.r0 * (1 - p)).toFixed(1) + 'px' : '';
@@ -773,21 +780,22 @@
   }
   function farmMeasure() {
     var f = FM; if (!f) return; var C = f.C;
-    C.classList.remove('ds-pin'); C.style.top = ''; farmP(f, 0);
+    C.classList.remove('ds-pin'); C.style.top = ''; farmP(f, 0, 1);
     var cs = getComputedStyle(C); f.l0 = parseFloat(cs.left) || 12; f.r0 = parseFloat(cs.right) || 12; f.pt0 = parseFloat(cs.paddingTop) || 14;
     f.K = [C.querySelector('.pkgl-hk'), C.querySelector('.ds-fsel'), C.querySelector('.pkgl-schrow')].map(function (el) { return { el: el, h: el ? el.offsetHeight : 0, m: el ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0 }; });
-    farmP(f, 1); f.hb = C.offsetHeight; farmP(f, 0);
+    farmP(f, 1, 1); f.hb = C.offsetHeight; farmP(f, 0, 1);
   }
   function farmFold() {
     var f = FM; if (!f || !f.C.isConnected) return;
     var C = f.C, listTop = f.hero.getBoundingClientRect().bottom, span = 240;
     var p = Math.max(0, Math.min(1, (f.hb + 12 + span - listTop) / span));
     var pin = listTop <= f.hb + 0.5;
-    C.classList.toggle('ds-pin', pin); document.documentElement.classList.toggle('ds-fpin', pin);
+    if (C.classList.contains('ds-pin') !== pin) C.classList.toggle('ds-pin', pin);
+    if (document.documentElement.classList.contains('ds-fpin') !== pin) __dsT(document.documentElement, 'ds-fpin', pin);
     f.p0 = p === 0;
-    if (pin) { farmP(f, 0); C.style.top = ''; return; }
+    if (pin) { farmP(f, 0); if (C.style.top) C.style.top = ''; return; }
     farmP(f, p);
-    C.style.top = Math.round(listTop - C.offsetHeight - 12 * (1 - p)) + 'px';
+    var tp = Math.round(listTop - C.offsetHeight - 12 * (1 - p)) + 'px'; if (C.style.top !== tp) C.style.top = tp;
   }
   var raf = 0;
   function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; fold(); farmFold(); }); }
@@ -849,8 +857,8 @@
     setInterval(function () {
       var dock = document.querySelector('.pk-vo.pk-gb.pk-vo-dock');
       var on = innerWidth < 900 && H.classList.contains('pkgl-on') && !!dock && !!document.querySelector('#pkgl .pkgl-card');
-      H.classList.toggle('ds-unit', on);
-      if (!on || !H.classList.contains('pkgl-half')) H.classList.remove('ds-ufold');
+      __dsT(H, 'ds-unit', on);
+      if ((!on || !H.classList.contains('pkgl-half')) && H.classList.contains('ds-ufold')) H.classList.remove('ds-ufold');
     }, 250);
     /* pulling the half card down folds it onto the player; pulling up (or a tap) brings it back to half, not to the full page */
     var y0 = null, onCard = false;

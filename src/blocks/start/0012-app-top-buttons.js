@@ -79,9 +79,9 @@
     /* a browser tab has no app header: inside a view, search is a solid disc top right that opens the site search */
     /* the header shade never lies over a pinned bar (the Lineup or series title bar): it greyed the pinned title */
     var pin = false; [].forEach.call(document.querySelectorAll('.lx-host'), function (h) { var r = h.shadowRoot; if (r && r.querySelector('.ds-stuck,.lub.ds-fold-on.ds-stuck')) pin = true; });
-    H.classList.toggle('ds-pinbar', pin || H.classList.contains('pk-lu27pin'));
+    __dsT(H, 'ds-pinbar', pin || H.classList.contains('pk-lu27pin'));
     var inView = !!lxBack() && window.innerWidth < 900;
-    H.classList.toggle('ds-lxview', inView);
+    __dsT(H, 'ds-lxview', inView);
     if (inView && !document.getElementById('ds-fpsr') && document.body) {
       var b = document.createElement('button'); b.type = 'button'; b.id = 'ds-fpsr'; b.className = 'pk-fpbk'; b.setAttribute('aria-label', 'Search the site');
       b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
@@ -116,7 +116,7 @@
     /* the Farm draws its own ticket disc with very strong rules; inline !important brings it to the one sitewide look (dark, gold mark) */
     [].forEach.call(document.querySelectorAll('.pkpl-tixd'), function (e) { if (e._dsTk) return; e._dsTk = 1;
       [['background', 'rgba(30,26,28,.93)'], ['color', '#F2CF62'], ['box-shadow', '0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)'], ['-webkit-backdrop-filter', 'none'], ['backdrop-filter', 'none'], ['width', '44px'], ['height', '44px']].forEach(function (p) { e.style.setProperty(p[0], p[1], 'important'); }); });
-    H.classList.toggle('ds-fptk-on', full && !tkr && !vo && !own && window.innerWidth < 900);
+    __dsT(H, 'ds-fptk-on', full && !tkr && !vo && !own && window.innerWidth < 900);
   }, 700);
   /* Zale 01:32 (design_home-310): when a player opens over a page, everything playing behind it stops (preview loops on Home,
      Lineup, the Farm and Watch, in the page or inside a page's shadow root) and starts again when the player closes or docks */
@@ -214,7 +214,7 @@
   }
   function sync() {
     var on = window.innerWidth < 900;
-    H.classList.toggle('pk-apptop', on);
+    __dsT(H, 'pk-apptop', on);
     if (!on) return;
     build();
     if (!bar) return;
@@ -268,7 +268,7 @@
     });
     /* the player is a layer: chevron and share only */
     var vo = document.querySelector('.pk-vo.pk-gb:not(.pk-vo-dock),.pk-vo:not(.pk-vo-dock)[aria-hidden="false"]');
-    H.classList.toggle('pk-apptop-off', !!vo);
+    __dsT(H, 'pk-apptop-off', !!vo);
   }
   window.addEventListener('hashchange', function () { setTimeout(sync, 0); setTimeout(sync, 700); setTimeout(sync, 2200); });
   window.addEventListener('load', function () { setTimeout(sync, 1500); });
@@ -325,7 +325,7 @@
     [].forEach.call(root.querySelectorAll('.ds-eq'), function (e) { if (!e.parentNode.matches(sel)) e.remove(); });
     [].forEach.call(root.querySelectorAll(sel), function (t) {
       var e = t.querySelector(':scope > .ds-eq'); if (!e) { e = document.createElement('span'); e.className = 'ds-eq'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<i></i><i></i><i></i>'; t.appendChild(e); }
-      e.classList.toggle('on', live);
+      if (e.classList.contains('on') !== live) e.classList.toggle('on', live);
     });
   }
   function put(root, id, css) { if (root.getElementById ? root.getElementById(id) : root.querySelector('#' + id)) return; var s = document.createElement('style'); s.id = id; s.textContent = css; (root.head || root).appendChild(s); }
