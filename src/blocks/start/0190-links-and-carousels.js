@@ -284,7 +284,7 @@
         sy = t.clientY;
         st = Date.now();
         moved = false;
-        stopTap = Date.now() - lastScroll < 260;
+        stopTap = Date.now() - lastScroll < 260 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target)));
         tdn = Date.now();
       },
       { capture: true, passive: true }
@@ -314,7 +314,7 @@
         /* R3.5: only real play controls; the year page's 'Who played 2013' section matched "Play" and swallowed every tap in the lineup */ if (
           pv &&
           !bad &&
-          (Date.now() - lastScroll < 450 || Date.now() - tdn < 45)
+          (Date.now() - lastScroll < 450 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target))) || Date.now() - tdn < 20)   /* Dec 21 15:13 (Zale: "I clicked play, but it didn't go"): only a scroll of the surface under the finger doubts a play tap; a strip scrolling by itself elsewhere no longer swallows it */
         )
           bad = true;
         st = 0;
