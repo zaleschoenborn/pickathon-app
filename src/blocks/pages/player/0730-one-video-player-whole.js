@@ -2543,6 +2543,13 @@
     } catch (x) {}
     /* Dec 16 19:45 (Zale: "it brings up the old player that's not even used anymore"): every play opens the one player. A list with no
        series of its own (A Concert A Day, a reel, a single clip) becomes a one-season series named by its label */
+    /* Zale Dec 21 15:35: a video that belongs to a series opens as that episode, in its series and season, wherever it is tapped (Home,
+       the Lineup, the Farm). Only Watch search and a timeline tap open an act's own page (those pass the act's context). Lineup & Watch
+       answers which series a video is in (window.__lxSerFor); until it does, the old behavior stays */
+    if (!ctx && !PH._dcBackGo && list && list.length && typeof window.__lxSerFor === 'function') {
+      var sr = null; try { var t0 = list[i0 || 0]; sr = t0 && window.__lxSerFor(t0.u); } catch (x) { sr = null; }
+      if (sr && sr.list && sr.list.length && sr.ctx) return show(sr.list, sr.label, nm, sr.yr || null, sr.ctx, sr.i0 || 0);
+    }
     if (!ctx && list && list.length) {
       var ay = String(yr || '').match(/\d{4}/) || String(label || '').match(/(?:19|20)\d\d/) || String((list[0] && list[0].y) || '').match(/\d{4}/);
       ctx = { key: 'q:' + (label || (list[0] && list[0].u) || ''), show: label || (list[0] && list[0].a) || 'Pickathon', y: ay ? ay[0] : '', episodes: list.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, auto: 1 };
