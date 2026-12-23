@@ -26,9 +26,13 @@
       N.replace(':not(', '.cvon:not(') + '{font-size:' + grown + 'px!important;color:' + G + '!important;-webkit-text-fill-color:' + G + '!important;margin:' + Math.round(gap / 2) + 'px 0!important}' +
       sel + ' .ss-r .ssn.cvcut:not(#z#z#z#z#z#z#z){display:none!important}' +
       sel + ' .ss-r .ssn>i:not(#z#z#z),' + sel + ' .ss-r .ssn::before,' + sel + ' .ss-r .ssn::after{display:none!important;content:none!important}' +
+      sel + ' .ss-r .ssn.cvon:not(#z#z#z#z#z#z#z)::before{display:none!important;content:none!important;border:0!important}' +
       sel + ' .ss-r .ssns[data-more]::after{content:attr(data-more);font:800 ' + (lo - 2) + 'px/1 var(--text,"Bricolage Grotesque",sans-serif);letter-spacing:.14em;text-transform:uppercase;color:' + G + ';text-shadow:' + TS + ';margin-top:2px}';
   }
   CSS += bill('.s1op.cv', 13, 19, .62, 25, 236, 6) + '@media (min-width:900px){' + bill('.d1op.cv', 18, 30, .95, 42, 520, 9) + '}' +
+    /* 2027: nothing grows, the bill is just shown; the act on screen is gold at its own size (B8) */
+    '.s1op.ss-27.cv .ss-r .ssn.cvon:not(#z#z#z#z#z#z#z){font-size:clamp(13px,calc(var(--zt,20)*.62px),19px)!important;margin:0!important}' +
+    '@media (min-width:900px){.d1op.ss-27.cv .ss-r .ssn.cvon:not(#z#z#z#z#z#z#z){font-size:clamp(18px,calc(var(--zt,20)*.95px),30px)!important;margin:0!important}}' +
     /* phone bottom block: series name on one line, then the band on screen in gold and its hook; the count moves to the bill */
     '.s1c.cv>.cvk:not(#z#z#z#z){display:none!important}' +
     '.s1c.cv .cvh .cvt.cvy:not(#z#z){font-size:30px!important;line-height:1.04!important}.s1c.cv .cvh .cvt .cvpk:not(#z#z){display:inline!important;font-size:inherit!important;letter-spacing:.02em!important;margin:0!important}.s1c.cv .cvh .cvt .cvpk::after{content:" "}' +
@@ -79,8 +83,10 @@
       mark(h, T, /d1c/.test(C.className));
       var on = ss.querySelector('.ssn.cvon'), nm = on ? on.getAttribute('data-an') : '';
       if (x.getAttribute('data-n') !== nm) { x.setAttribute('data-n', nm); x.querySelector('.cvxn').textContent = nm; var hk = x.querySelector('.cvxh'); hk.textContent = '';
-        /* the hero text is the act-year's own cover line, written by Copy and carried on the row by the page (data-hook). No stand-in: the artist's general hook is not it (Zale Dec 23 14:23). */
-        hk.textContent = (on && on.getAttribute('data-hook')) || ''; }
+        /* the hero text is the hook that heads the act's liner-notes story (Zale Dec 23 14:28: "I prefer the hooks from the stories in the liner notes"):
+           story.title in Copy's live shelf story, read through pkArtist (Lineup & Watch's bundle). Nothing typed here and no other stand-in. */
+        hk.textContent = '';
+        if (on && window.pkArtist && window.pkArtist.timeline) (function (x, hk, nm, sl) { window.pkArtist.timeline(sl).then(function (t) { var h = t && t.story && t.story.title; if (x.getAttribute('data-n') === nm) hk.textContent = h || ''; }, function () {}); })(x, hk, nm, on.getAttribute('data-art')); }
     }
   }
   /* the cover is drawn inside the page's own root (.lx-host), so the rules go there; written once per root, nothing is written again at rest */
