@@ -1,0 +1,47 @@
+/* Artist pages, timelines and hooks: window.pkArtist loads them from letter bundles (lx/artists/s.json holds every artist starting with s).
+   Built by tools/lineup_2027_r1/build/pack_artists.py. Every screen that shows an artist page or timeline asks here; nothing fetches lx/a or lx/tl. */
+(function () {
+  var files = {};   // each bundle file is fetched once and shared
+
+  function load(url) {
+    if (!files[url]) {
+      files[url] = fetch(url)
+        .then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); })
+        .catch(function () { delete files[url]; return {}; });   // offline or missing: answer empty now, try again next time
+    }
+    return files[url];
+  }
+
+  // a key's bundle is its first letter; digits share 0.json (pack_artists.py uses the same rule)
+  function letter(key) { var c = key.charAt(0); return c >= 'a' && c <= 'z' ? c : '0'; }
+
+  // 'a/shakeygraves' and 'shakeygraves' name the same page
+  function slugOf(key) { return String(key || '').replace(/^a\//, '').toLowerCase(); }
+
+  window.pkArtist = {
+    // the artist's page as html, or '' when there is none; also takes artist-year pages ('avettbrothers-y2007')
+    page: function (key) {
+      var slug = slugOf(key);
+      if (!slug) return Promise.resolve('');
+      if (slug.indexOf('farm-') === 0) {   // the Farm's own listing pages are still one file each (tools/places_r1/make_listing_pages.py)
+        return fetch('lx/a/' + slug + '.html').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; });
+      }
+      return load('lx/artists/' + letter(slug) + '.json').then(function (b) { return b[slug] || ''; });
+    },
+    // the artist's timeline (every beat, room step and Pickathon visit), or null
+    timeline: function (key) {
+      var slug = slugOf(key);
+      if (!slug) return Promise.resolve(null);
+      return load('lx/timelines/' + letter(slug) + '.json').then(function (b) {
+        var t = b[slug];
+        if (typeof t === 'string' && t !== slug) return window.pkArtist.timeline(t);   // a second page of the same act points at the first
+        return t && typeof t === 'object' ? t : null;
+      });
+    },
+    // the one line under the artist's name, or ''; takes a page slug or a squeezed name ('thebrotherscomatose')
+    hook: function (key) {
+      var slug = slugOf(key);
+      return load('lx/artist_hooks.json').then(function (h) { return h[slug] || h[slug.replace(/^the/, '')] || ''; });   // pages drop a leading The
+    },
+  };
+})();
