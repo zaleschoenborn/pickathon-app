@@ -79,7 +79,8 @@
       mark(h, T, /d1c/.test(C.className));
       var on = ss.querySelector('.ssn.cvon'), nm = on ? on.getAttribute('data-an') : '';
       if (x.getAttribute('data-n') !== nm) { x.setAttribute('data-n', nm); x.querySelector('.cvxn').textContent = nm; var hk = x.querySelector('.cvxh'); hk.textContent = '';
-        if (on && window.pkArtist && window.pkArtist.hook) (function (x, hk, nm, sl) { window.pkArtist.hook(sl).then(function (t) { if (x.getAttribute('data-n') === nm) hk.textContent = t || ''; }, function () {}); })(x, hk, nm, on.getAttribute('data-art')); }
+        /* the hero text is the act-year's own cover line, written by Copy and carried on the row by the page (data-hook). No stand-in: the artist's general hook is not it (Zale Dec 23 14:23). */
+        hk.textContent = (on && on.getAttribute('data-hook')) || '';
     }
   }
   /* the cover is drawn inside the page's own root (.lx-host), so the rules go there; written once per root, nothing is written again at rest */
