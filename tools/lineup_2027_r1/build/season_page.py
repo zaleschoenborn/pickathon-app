@@ -9,6 +9,13 @@ for _v in d.get('videos', []):
 # (work/design_studio/night_dec21/hero_faces_dec21.json, copied here as hero_faces_live.json). The page reads data-fc and slides the
 # photo so the face sits left of the names (app.js heroFace); this replaces Design Studio's override in 0014.
 import json as _json_f, os as _os_f, re as _re_f
+
+# Cover hooks (Zale, Dec 23 15:15): one hard-hitting before-and-after line per featured act-year, keyed art_id + year.
+# Read from the newest stream/cover_hooks_lw_*.csv; rows without one get no data-hook.
+import csv as _csv_h, glob as _glob_h
+_HOOK = {}
+for _f in sorted(_glob_h.glob(_os_f.path.join(_os_f.path.dirname(_os_f.path.abspath(__file__)), 'stream', 'cover_hooks_lw_*.csv')))[-1:]:
+    for _r in _csv_h.DictReader(open(_f, encoding='utf-8')): _HOOK[(_r['art_id'], _r['year'])] = _r['hook']
 try: _FACE = _json_f.load(open(_os_f.path.join(_os_f.path.dirname(_os_f.path.abspath(__file__)), 'hero_faces_live.json'), encoding='utf-8'))
 except Exception: _FACE = {}
 try: _FACE.update(_json_f.load(open(_os_f.path.join(_os_f.path.dirname(_os_f.path.abspath(__file__)), 'hero_faces_extra.json'), encoding='utf-8')))   # my own points for swapped photos
@@ -186,7 +193,8 @@ def season_page(y):
         pmax = 16 + (max(zT[n], zN[n]) - 20) * .45
         _c = _cd(n)   # data-cls, data-then, data-now, data-feat and data-id are the cover's data, straight from cover_data (never typed)
         sp += ('<a class="ssn%s%s%s" href="#" data-t="' + str(_tier.get(n, 4)) + '" data-art="%s" data-an="%s" data-ay="%s" '
-               + 'data-id="%s" data-cls="%s" data-then="%s" data-now="%s"%s ' % (_c.get('art_id', ''), E(_c.get('cls', '')), _c.get('then', ''), '' if _c.get('now') is None else _c.get('now', ''), ' data-feat="1"' if n in _feat else '')
+               + 'data-id="%s" data-cls="%s" data-then="%s" data-now="%s"%s%s ' % (_c.get('art_id', ''), E(_c.get('cls', '')), _c.get('then', ''), '' if _c.get('now') is None else _c.get('now', ''), ' data-feat="1"' if n in _feat else '',
+                 (' data-hook="%s"' % E(_HOOK[(_c.get('art_id'), str(year))])) if (_c.get('art_id'), str(year)) in _HOOK else '')
                + 'style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
             ' up' if up else '', ' xt' if tr[n] >= 9 else '', ' xn' if nrk[n] >= 9 else '', _aslug(n), E(n), y,
             min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * max(zT[n], zN[n]) + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.8 * pmax + 1)), zT[n], zN[n], dT[n], dN[n], pT[n], pN[n], E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
