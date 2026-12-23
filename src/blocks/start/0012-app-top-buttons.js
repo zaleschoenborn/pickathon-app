@@ -139,7 +139,7 @@
     /* the Farm draws its own ticket disc with very strong rules; inline !important brings it to the one sitewide look (dark, gold mark) */
     [].forEach.call(document.querySelectorAll('.pkpl-tixd'), function (e) { if (e._dsTk) return; e._dsTk = 1;
       [['background', 'rgba(30,26,28,.93)'], ['color', '#F2CF62'], ['box-shadow', '0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)'], ['-webkit-backdrop-filter', 'none'], ['backdrop-filter', 'none'], ['width', '44px'], ['height', '44px']].forEach(function (p) { e.style.setProperty(p[0], p[1], 'important'); }); });
-    __dsT(H, 'ds-fptk-on', full && !tkr && !vo && !own && window.innerWidth < 900);
+    __dsT(H, 'ds-fptk-on', full && !tkr && (window.__S1 || !vo) && !own && window.innerWidth < 900);
   }, 700);
   /* Zale 01:32 (design_home-310): when a player opens over a page, everything playing behind it stops (preview loops on Home,
      Lineup, the Farm and Watch, in the page or inside a page's shadow root) and starts again when the player closes or docks */
