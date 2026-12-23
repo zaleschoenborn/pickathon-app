@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000077",
  "name": "Bedouine",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
@@ -152,7 +152,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/46427232a679.jpg",
-   "play": "Y7J1MNp4pxr0",
+   "play": "V314676217/1b497a60bc",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -164,13 +164,13 @@
      "stage": "Starlight Stage",
      "when": "Sun 11:40 pm",
      "photo": "tools/lineup_2027_r1/img/820dffea8107.jpg",
-     "play": "Y7J1MNp4pxr0"
+     "play": "V314676217/1b497a60bc"
     },
     {
      "stage": "Luna Sessions",
      "when": "Nice and Quiet",
      "photo": "https://i.ytimg.com/vi/5CLlfmxlk9s/maxres2.jpg",
-     "play": "Y5CLlfmxlk9s"
+     "play": "V336694655/f7cabb0274"
     }
    ],
    "when": "pickathon",

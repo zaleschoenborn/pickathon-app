@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000451",
  "name": "Frazey Ford",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2010,
   2018
@@ -234,7 +234,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/908a0f3c6b64.jpg",
-   "play": "YYgl8NnDUx_Y",
+   "play": "V343867545/02cceb923e",
    "sets": [
     {
      "stage": "Treeline Stage",
@@ -246,13 +246,13 @@
      "stage": "Woods Stage",
      "when": "Fri 11:20 am",
      "photo": "tools/lineup_2027_r1/img/336f50045141.jpg",
-     "play": "YYgl8NnDUx_Y"
+     "play": "V343867545/02cceb923e"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "How Can I Tell You",
      "photo": "https://i.ytimg.com/vi/M_IDOZN1F5I/maxres2.jpg",
-     "play": "YM_IDOZN1F5I"
+     "play": "V312621979/b5e91809af"
     }
    ],
    "when": "pickathon",

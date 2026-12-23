@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000912",
  "name": "Overcoats",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
@@ -172,13 +172,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/171adcceb40b.jpg",
-   "play": "YUR3ccco1VNM",
+   "play": "V341662159/db9cf50a80",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Sat 4:20 pm",
      "photo": "tools/lineup_2027_r1/img/171adcceb40b.jpg",
-     "play": "YUR3ccco1VNM"
+     "play": "V341662159/db9cf50a80"
     },
     {
      "stage": "Galaxy Barn",
@@ -190,13 +190,13 @@
      "stage": "Slab Sessions",
      "when": "I Don&#x27;t Believe in Us",
      "photo": "tools/lineup_2027_r1/img/03762a27d435.jpg",
-     "play": "Y5ru8eSZgRdA"
+     "play": "V298489501/487ca377a3"
     },
     {
      "stage": "Luna Sessions",
      "when": "The Fog",
      "photo": "tools/lineup_2027_r1/img/2467b4a71f86.jpg",
-     "play": "YA1_LvpLFUEo"
+     "play": "V313073984/0bb983e95a"
     }
    ],
    "when": "pickathon",

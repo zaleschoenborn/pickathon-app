@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000873",
  "name": "Nat Myers",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2023
  ],
@@ -33,14 +33,14 @@
    "source": "lineup:natmyers:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/Wx5UDm-6ntU/maxres1.jpg",
-   "play": "YWx5UDm-6ntU",
+   "photo": "tools/lineup_2027_r1/img/e702e8a9f6b8.jpg",
+   "play": "V862502487/35a329a35a",
    "sets": [
     {
      "stage": "On The Farm",
      "when": "Thu noon",
-     "photo": "https://i.ytimg.com/vi/Wx5UDm-6ntU/maxres1.jpg",
-     "play": "YWx5UDm-6ntU"
+     "photo": "tools/lineup_2027_r1/img/e702e8a9f6b8.jpg",
+     "play": "V862502487/35a329a35a"
     },
     {
      "stage": "Grove",

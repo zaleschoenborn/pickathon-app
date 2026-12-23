@@ -1,21 +1,24 @@
 {
  "art_id": "ART-001164",
  "name": "The Brothers Comatose",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2015,
+  2026
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/brotherscomatose.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 10,
   "repeats": 0,
   "rooms": 4,
   "first_reach": 4,
-  "with_copy_text": 4
+  "with_copy_text": 6
  },
  "story": null,
  "beats": [
@@ -88,6 +91,60 @@
    "date": "2015",
    "y": 2015,
    "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:brotherscomatose:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/0b8771514d0d.jpg",
+   "play": "V151328350/4c9d478fb2",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Thu 12:40 am, late",
+     "photo": "tools/lineup_2027_r1/img/0b8771514d0d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Meadow Stage",
+     "when": "Fri 7:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 3:30 pm",
+     "photo": "tools/lineup_2027_r1/img/5c40c3d5d316.jpg",
+     "play": "V151328350/4c9d478fb2"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Tops of the Trees",
+     "photo": "tools/lineup_2027_r1/img/595786093c3b.jpg",
+     "play": "V165368134/499623777d"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Brothers",
+     "photo": "https://i.ytimg.com/vi/Wiy_VM7rezY/maxres1.jpg",
+     "play": "V173012544/f85877289e"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
    "kind": "copy_beats",
    "rank": 3,
    "checked": "copy",
@@ -146,6 +203,54 @@
    "ital": [
     "Golden Grass"
    ],
+   "show": true
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with Golden Grass",
+   "copy_text": "Back with Golden Grass",
+   "source": "lineup:brotherscomatose:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/35fbafa7c34e.jpg",
+   "play": "V1245296184/4654531221",
+   "sets": [
+    {
+     "stage": "Edge",
+     "when": "Thu 7 pm",
+     "photo": "tools/lineup_2027_r1/img/35fbafa7c34e.jpg",
+     "play": "V1245296184/4654531221"
+    },
+    {
+     "stage": "Paddock",
+     "when": "Thu 10 pm",
+     "photo": "tools/lineup_2027_r1/img/446189fe6ccf.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Curation",
+     "when": "Fri 6:30 pm",
+     "photo": "tools/lineup_2027_r1/img/44bdc93c3612.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 9 pm",
+     "photo": "tools/lineup_2027_r1/img/e6e1414c9f80.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Back with Golden Grass",
+   "ital": [],
    "show": true
   },
   {

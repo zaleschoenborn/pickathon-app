@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000855",
  "name": "Mount Moriah",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -138,13 +138,13 @@
      "stage": "Old Growth Sessions",
      "when": "Precita",
      "photo": "https://i.ytimg.com/vi/4vqDs6cQzm8/maxres1.jpg",
-     "play": "Y4vqDs6cQzm8"
+     "play": "V220392428/fe92032032"
     },
     {
      "stage": "Luna Sessions",
-     "when": "Miracle Temple Holiness",
-     "photo": "https://i.ytimg.com/vi/282OXXkfXjw/maxresdefault.jpg",
-     "play": "Y282OXXkfXjw"
+     "when": "Luna 2016- Broadcast Cut",
+     "photo": "https://i.vimeocdn.com/video/586299575-2fbf26a6f9e6dbac35b26df382573501b4d1429d4170b8c73364ea34aa6aad5e-d_1280x720.jpg",
+     "play": "V178606115/5506f3f9ca"
     }
    ],
    "when": "pickathon",

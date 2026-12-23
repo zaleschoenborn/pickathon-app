@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000271",
  "name": "Cut Worms",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
@@ -89,7 +89,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/aef655db7be4.jpg",
-   "play": "YIad0C-NTUpI",
+   "play": "V304680689/839f5f5b8f",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -107,7 +107,7 @@
      "stage": "Luna Sessions",
      "when": "Mad About You",
      "photo": "https://i.ytimg.com/vi/Iad0C-NTUpI/maxres3.jpg",
-     "play": "YIad0C-NTUpI"
+     "play": "V304680689/839f5f5b8f"
     }
    ],
    "when": "pickathon",

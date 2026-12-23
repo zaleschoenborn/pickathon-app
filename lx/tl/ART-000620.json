@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000620",
  "name": "Jolie Holland",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2005,
   2008,
@@ -241,7 +241,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/d1f2b1def1ba.jpg",
-   "play": "Y2oOPoa_b3_o",
+   "play": "V122142930/4598de1e63",
    "sets": [
     {
      "stage": "Mountain View Stage",
@@ -253,19 +253,19 @@
      "stage": "Galaxy Barn",
      "when": "Sun 1:20 pm",
      "photo": "tools/lineup_2027_r1/img/d1cf6b22cfbe.jpg",
-     "play": "Y2oOPoa_b3_o"
+     "play": "V122142930/4598de1e63"
     },
     {
      "stage": "Bunny Glade",
      "when": "",
      "photo": "https://i.ytimg.com/vi/KwOmOt5Vbwg/maxres1.jpg",
-     "play": "YKwOmOt5Vbwg"
+     "play": "V118214050/fbbe2494d2"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Tell Me That It Isn&#x27;t True",
      "photo": "tools/lineup_2027_r1/img/9e76ea46153f.jpg",
-     "play": "YKwOmOt5Vbwg"
+     "play": "V118214050/fbbe2494d2"
     }
    ],
    "when": "pickathon",

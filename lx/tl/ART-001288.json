@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001288",
  "name": "Ty Segall",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2015,
@@ -270,7 +270,7 @@
      "stage": "Bunny Glade",
      "when": "",
      "photo": "https://i.ytimg.com/vi/vk-2qpnbnu4/maxres3.jpg",
-     "play": "Yvk-2qpnbnu4"
+     "play": "V74769279/963609da01"
     }
    ],
    "when": "pickathon",
@@ -472,7 +472,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/1d9476439610.jpg",
-   "play": "YzhIU0fF_YRQ",
+   "play": "V173203317/bdd2fc5990",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -484,13 +484,13 @@
      "stage": "Woods Stage",
      "when": "Sun 2:40 pm",
      "photo": "tools/lineup_2027_r1/img/4f223e50d652.jpg",
-     "play": "YzhIU0fF_YRQ"
+     "play": "V173203317/bdd2fc5990"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "Californian Hills",
      "photo": "https://i.ytimg.com/vi/SkIlGHGzIcw/maxres1.jpg",
-     "play": "YSkIlGHGzIcw"
+     "play": "V162892602/614d417d6f"
     }
    ],
    "when": "pickathon",
@@ -550,7 +550,7 @@
      "stage": "Mt Hood Stage",
      "when": "Sun 7:10 pm",
      "photo": "tools/lineup_2027_r1/img/fd60bbeba0c2.jpg",
-     "play": "YyeHX7Hl196Q"
+     "play": "V224586179/e7f7438dfd"
     }
    ],
    "when": "pickathon",
@@ -616,13 +616,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/fbe78a0dbd49.jpg",
-   "play": "Ye6ljiAT1FmY",
+   "play": "V273813431/fd7d45855b",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Sat 11:55 pm",
      "photo": "tools/lineup_2027_r1/img/fbe78a0dbd49.jpg",
-     "play": "Ye6ljiAT1FmY"
+     "play": "V273813431/fd7d45855b"
     },
     {
      "stage": "Treeline Stage",

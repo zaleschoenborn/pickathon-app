@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000774",
  "name": "Makaya McCraven",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
@@ -106,13 +106,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/096e1f92b070.jpg",
-   "play": "YVQTMH4bfXkc",
+   "play": "V366366015/545f4b5453",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Thu 11:40 pm",
      "photo": "tools/lineup_2027_r1/img/096e1f92b070.jpg",
-     "play": "YVQTMH4bfXkc"
+     "play": "V366366015/545f4b5453"
     },
     {
      "stage": "Mt Hood Stage",
@@ -124,7 +124,7 @@
      "stage": "Pumphouse Sessions",
      "when": "The Bounce",
      "photo": "https://i.ytimg.com/vi/62PiNXgVvMk/maxres2.jpg",
-     "play": "Y62PiNXgVvMk"
+     "play": "V396795293/e0e8d2d427"
     }
    ],
    "when": "pickathon",

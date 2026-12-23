@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000255",
  "name": "Cory Henry",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -84,7 +84,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/e89248be25b9.jpg",
-   "play": "YA07PEALVTT8",
+   "play": "V190521096/8a6de744b5",
    "sets": [
     {
      "stage": "Mt Hood Stage",
@@ -96,13 +96,13 @@
      "stage": "Woods Stage",
      "when": "Sun 7:40 pm",
      "photo": "tools/lineup_2027_r1/img/641f672ff165.jpg",
-     "play": "YA07PEALVTT8"
+     "play": "V190521096/8a6de744b5"
     },
     {
      "stage": "Edge Sessions",
      "when": "The Way You Make Me Feel",
      "photo": "tools/lineup_2027_r1/img/6f6fde6c65ff.jpg",
-     "play": "YK8ftFhxZ5hY"
+     "play": "V200269379/58a0557f5e"
     },
     {
      "stage": "Luna Sessions",

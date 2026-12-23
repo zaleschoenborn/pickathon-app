@@ -1,21 +1,24 @@
 {
  "art_id": "ART-001188",
  "name": "The Hackensaw Boys",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2008,
+  2009
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/hackensawboys.html"
  },
  "counts": {
-  "beats": 9,
+  "beats": 11,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
-  "with_copy_text": 3
+  "with_copy_text": 4
  },
  "story": null,
  "beats": [
@@ -152,6 +155,65 @@
     "Look Out! No. 6"
    ],
    "show": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:hackensawboys:2008",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View",
+     "when": "Sat 2:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 11 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:hackensawboys:2009",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",

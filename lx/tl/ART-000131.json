@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000131",
  "name": "Brent Cobb",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
  ],
@@ -87,7 +87,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/445f085e6163.jpg",
-   "play": "Y1sUkUZOxkpY",
+   "play": "V241783083/5b2a139101",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -99,13 +99,13 @@
      "stage": "Starlight Stage",
      "when": "Sun 10:15 pm",
      "photo": "tools/lineup_2027_r1/img/f5bcc9713eb5.jpg",
-     "play": "Y1sUkUZOxkpY"
+     "play": "V241783083/5b2a139101"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Ain&#x27;t a Road Too Long",
      "photo": "https://i.ytimg.com/vi/O3fd18hcJGg/maxres2.jpg",
-     "play": "YO3fd18hcJGg"
+     "play": "V266785830/af97766f41"
     }
    ],
    "when": "pickathon",

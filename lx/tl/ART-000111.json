@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000111",
  "name": "Bodega",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
@@ -147,7 +147,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/946dcdfd2223.jpg",
-   "play": "YCAUWXCljGvQ",
+   "play": "V371524240/0a03a3a643",
    "sets": [
     {
      "stage": "Mt Hood Stage",
@@ -159,7 +159,7 @@
      "stage": "Treeline Stage",
      "when": "Sun 8:10 pm",
      "photo": "tools/lineup_2027_r1/img/f8148468d78e.jpg",
-     "play": "YCAUWXCljGvQ"
+     "play": "V371524240/0a03a3a643"
     },
     {
      "stage": "Set",

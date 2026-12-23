@@ -47,6 +47,33 @@ def no_shops(line):
 def nk(s): return re.sub(r'[^a-z0-9]', '', (s or '').lower())
 
 
+# Dec 23 (design_studio-1106, Zale 01:08 "the timelines lost the past Pickathons"): every lineup year is a visit, even when the
+# shelf page has no visit row (John Doe, Destroyer). Years come from the live class table (one row per act-year on a lineup).
+LYEARS = {}
+try:
+    _ctf = os.environ.get('PK_CLASS_TABLE') or os.path.join(HERE, 'class_table_dec20_v206.csv')
+    for _r in csv.DictReader(open(_ctf, encoding='utf-8-sig')):
+        if 'merged into' in (_r.get('status') or '') or not (_r.get('year') or '').isdigit(): continue
+        for _a in (_r.get('art_id') or '').split(';'):
+            if _a.strip(): LYEARS.setdefault(_a.strip(), set()).add(_r['year'])
+except Exception as _x: print('class table not read for visit years:', _x)
+
+
+def page_slug(n):
+    """Dec 23 (design_studio-1106): the shelf page's slug for an act name. Pages drop a leading 'The' and fold accents
+    (The Avett Brothers -> avettbrothers, Altın Gün -> altingun); the old nk(name) missed 85 acts, so their visits never joined."""
+    import unicodedata
+    f = unicodedata.normalize('NFKD', (n or '').replace('ı', 'i').replace('&', 'and')).encode('ascii', 'ignore').decode()
+    raw = (n or '')
+    cands = []
+    for x in (f, raw, (n or '').replace('&', '')):
+        k = nk(x)
+        cands += [k, k[3:] if k.startswith('the') and len(k) > 5 else '', k[4:] if k.startswith('thee') else '']
+    for k in cands:
+        if k and os.path.exists(os.path.join(REPO, 'lx', 'a', k + '.html')): return k
+    return ''
+
+
 def toks(s): return {w for w in re.findall(r"[a-z0-9']+", (s or '').lower()) if w not in SMALL and len(w) > 1}
 
 
@@ -227,6 +254,8 @@ def build(art, name, slug, pts, rooms, copy):
         seen[b['text']] = b['source']
         if L: seen_lead[(b['y'], L)] = b['source']
     visits = visits_from_page(slug) if slug else {}
+    for _y in sorted(LYEARS.get(art, ())):   # a lineup year the page has no row for still counts as a visit
+        if _y not in visits: visits[_y] = {'caption': '', 'sets': [], 'photo': '', 'play': ''}
     for y, v in sorted(visits.items()):
         beats.append({'date': y, 'y': int(y), 'm': None, 'kind': 'pickathon', 'rank': 0, 'checked': 'yes', 'text': v['caption'],
                       'copy_text': v['caption'], 'source': 'lineup:%s:%s' % (slug, y), 'from': 'shelf', 'dup_of': '',
@@ -258,10 +287,10 @@ def build(art, name, slug, pts, rooms, copy):
         if b['kind'] == 'list' and b['line'] and not b.get('copy_text'): b['line'] = no_shops(b['line'])   # Dec 21 (Zale 14:27): no local record-store lists unless it's a major one
         # show: what the painter prints. The master prints Copy's short lines; a raw fact prints only when it is checked, dated,
         # not a repeat and short enough to read as one beat. Future beats print only when a second source confirmed them.
-        b['show'] = bool(b['line']) and not b['dup_of'] and b.get('printable', True) is not False and (b['kind'] == 'pickathon' or bool(b['copy_text']) or b['checked'] == 'yes')
+        b['show'] = (b['kind'] == 'pickathon' and not b['dup_of']) or bool(b['line']) and not b['dup_of'] and b.get('printable', True) is not False and (b['kind'] == 'pickathon' or bool(b['copy_text']) or b['checked'] == 'yes')
     # the first room tier is where the line starts: no step is drawn for it (the master opens on the first color, then "Now playing theaters")
     if rm: rm[0]['baseline'] = True
-    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)', 'pickathon': sorted(int(y) for y in visits),
+    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)', 'pickathon': sorted(int(y) for y in visits),
             'sources': {'career_points': 'sha ' + sha(CP), 'room_steps': os.path.basename(RS) + ' sha ' + sha(RS),
                         'shelf_copy': os.path.basename(SC) + ' sha ' + sha(SC), 'shelf_page': 'lx/a/%s.html' % slug if slug else ''},
             'counts': {'beats': len(beats), 'repeats': sum(1 for b in beats if b['dup_of']), 'rooms': len(rm), 'first_reach': sum(1 for r in rm if r['first']),
@@ -277,14 +306,14 @@ def main():
     for a, r in copy.items(): byslug[nk(r['act'])] = (a, r['act'])
     targets = []
     if args == ['--all']:
-        for s, (a, n) in byslug.items(): targets.append((a, n, s if os.path.exists(os.path.join(REPO, 'lx', 'a', s + '.html')) else ''))
+        for s, (a, n) in byslug.items(): targets.append((a, n, page_slug(n)))
         # Dec 19: every ART in Copy's live story file gets a record too, even without a Dec 15 shelf_copy row (Bill Callahan, Califone...)
         have = {x[0] for x in targets}
         for a, st in STORY.items():
             if a in have: continue
             n = (st.get('subject') or '').strip()
             if not n: continue
-            s = nk(n); targets.append((a, n, s if os.path.exists(os.path.join(REPO, 'lx', 'a', s + '.html')) else ''))
+            targets.append((a, n, page_slug(n)))
     else:
         for s in args:
             if s not in byslug: sys.exit('no Copy row for slug ' + s)

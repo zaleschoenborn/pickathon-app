@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000081",
  "name": "Ben Chapman",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2026
  ],
@@ -74,7 +74,7 @@
     {
      "stage": "Pumphouse",
      "when": "Sun noon",
-     "photo": "tools/lineup_2027_r1/img/2e83c8e7f894.jpg",
+     "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
      "play": "V1245553728/3312854dab"
     },
     {

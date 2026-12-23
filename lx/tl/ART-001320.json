@@ -1,13 +1,14 @@
 {
  "art_id": "ART-001320",
  "name": "Mandolin Orange",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014,
   2015,
   2017,
-  2019
+  2019,
+  2023
  ],
  "sources": {
   "career_points": "sha a1254974",
@@ -16,7 +17,7 @@
   "shelf_page": "lx/a/mandolinorange.html"
  },
  "counts": {
-  "beats": 28,
+  "beats": 29,
   "repeats": 0,
   "rooms": 6,
   "first_reach": 6,
@@ -161,8 +162,14 @@
     {
      "stage": "Tree Line Stage",
      "when": "Sun 7 pm",
-     "photo": "tools/lineup_2027_r1/img/e39f448f821c.jpg",
+     "photo": "",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/685a26ea3dc1.jpg",
+     "play": "V113219152/c68834c1bc"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -174,7 +181,7 @@
      "stage": "On The Farm Sessions",
      "when": "Wake Me",
      "photo": "https://i.ytimg.com/vi/n1fY-23ffl0/maxres3.jpg",
-     "play": "Yn1fY-23ffl0"
+     "play": "V116319846/7ca641309e"
     }
    ],
    "when": "pickathon",
@@ -238,25 +245,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/073d9659eb02.jpg",
-   "play": "Y-W7ROIRqkfk",
+   "play": "V172504852/4f7665a5a2",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 2:40 pm",
      "photo": "tools/lineup_2027_r1/img/073d9659eb02.jpg",
-     "play": "Y-W7ROIRqkfk"
+     "play": "V172504852/4f7665a5a2"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 11:40 am",
      "photo": "tools/lineup_2027_r1/img/22446d6a0d2f.jpg",
-     "play": "YoQU8JMbpCkk"
+     "play": "V146460724/0680fe038b"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Daylight",
      "photo": "tools/lineup_2027_r1/img/13211c361d3d.jpg",
-     "play": "YhOKdepHzHWw"
+     "play": "V151716489/cc4ef1f72d"
     }
    ],
    "when": "pickathon",
@@ -368,31 +375,31 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/20207c1a296a.jpg",
-   "play": "YjtQOSHutOfQ",
+   "play": "V267145580/57ebb2e347",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Sat 10 pm",
      "photo": "tools/lineup_2027_r1/img/20207c1a296a.jpg",
-     "play": "YjtQOSHutOfQ"
+     "play": "V267145580/57ebb2e347"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 5:30 pm",
      "photo": "tools/lineup_2027_r1/img/aaebad6b8b4f.jpg",
-     "play": "Y7PWG6kIAHoM"
+     "play": "V276802770/f7e4963ea9"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Gospel Shoes",
      "photo": "https://i.ytimg.com/vi/mQoEilUS5b0/maxres2.jpg",
-     "play": "YmQoEilUS5b0"
+     "play": "V237167360/da73c902dd"
     },
     {
      "stage": "Luna Sessions",
      "when": "Wildfire",
      "photo": "https://i.ytimg.com/vi/QtZsN2QuDqs/maxres3.jpg",
-     "play": "YQtZsN2QuDqs"
+     "play": "V276801630/f5697049b3"
     }
    ],
    "when": "pickathon",
@@ -416,19 +423,19 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/495a28bdd489.jpg",
-   "play": "YfQK4dHXKmiE",
+   "play": "V387074459/043db18d7f",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Sat 10:15 pm",
      "photo": "tools/lineup_2027_r1/img/495a28bdd489.jpg",
-     "play": "YfQK4dHXKmiE"
+     "play": "V387074459/043db18d7f"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 8:50 pm",
      "photo": "tools/lineup_2027_r1/img/56f657ec3528.jpg",
-     "play": "YqN290kiPI7E"
+     "play": "V460422901/e33d6d9365"
     }
    ],
    "when": "pickathon",
@@ -630,6 +637,29 @@
    "line": "Released Watchhouse (Duo)",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:mandolinorange:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-01",

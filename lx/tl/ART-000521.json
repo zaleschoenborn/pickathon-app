@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000521",
  "name": "Hiss Golden Messenger",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014,
   2015,
@@ -173,7 +173,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/752b7559317d.jpg",
-   "play": "YxKhmG2cixto",
+   "play": "V124274562/8075fba7a1",
    "sets": [
     {
      "stage": "Fir Meadows Stage",
@@ -185,19 +185,19 @@
      "stage": "Lucky Barn",
      "when": "Sun 3:30 pm",
      "photo": "tools/lineup_2027_r1/img/1c43942f89cc.jpg",
-     "play": "YxKhmG2cixto"
+     "play": "V124274562/8075fba7a1"
     },
     {
      "stage": "Bunny Glade",
      "when": "",
      "photo": "https://i.ytimg.com/vi/tORRnajacx0/maxres2.jpg",
-     "play": "YtORRnajacx0"
+     "play": "V130181096/1ad2f64bc9"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Mahogany Dread",
      "photo": "https://i.ytimg.com/vi/5CEkoleE4X8/maxres1.jpg",
-     "play": "Y5CEkoleE4X8"
+     "play": "V130181096/1ad2f64bc9"
     }
    ],
    "when": "pickathon",
@@ -289,13 +289,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/879302347369.jpg",
-   "play": "Yt8WTKBNc2Ug",
+   "play": "V164485002/3c14df6d6e",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Fri 10:50 pm",
      "photo": "tools/lineup_2027_r1/img/879302347369.jpg",
-     "play": "Yt8WTKBNc2Ug"
+     "play": "V164485002/3c14df6d6e"
     },
     {
      "stage": "Woods Stage",
@@ -406,13 +406,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/551279edbd92.jpg",
-   "play": "YO1NXIDVj8wM",
+   "play": "V237245301/7b9c81d5ce",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Sat 7:10 pm",
      "photo": "tools/lineup_2027_r1/img/551279edbd92.jpg",
-     "play": "YO1NXIDVj8wM"
+     "play": "V237245301/7b9c81d5ce"
     },
     {
      "stage": "Galaxy Barn",

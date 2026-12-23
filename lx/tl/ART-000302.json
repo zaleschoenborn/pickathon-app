@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000302",
  "name": "Dehd",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2023
  ],
@@ -127,14 +127,14 @@
    "source": "lineup:dehd:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/dDIum1xZgA0/maxres3.jpg",
-   "play": "YdDIum1xZgA0",
+   "photo": "https://i.ytimg.com/vi/vo43C9bZUC0/maxresdefault.jpg",
+   "play": "V862196967/ee4c83f8ed",
    "sets": [
     {
      "stage": "Slab",
      "when": "Thu 6:30 pm",
-     "photo": "https://i.ytimg.com/vi/dDIum1xZgA0/maxres3.jpg",
-     "play": "YdDIum1xZgA0"
+     "photo": "https://i.ytimg.com/vi/vo43C9bZUC0/maxresdefault.jpg",
+     "play": "V862196967/ee4c83f8ed"
     },
     {
      "stage": "Paddock",

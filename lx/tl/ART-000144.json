@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000144",
  "name": "Brownout",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2011,
   2014
@@ -127,7 +127,7 @@
      "stage": "Set",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/83a383e21d72.jpg",
-     "play": "V28014311"
+     "play": "V109335926/ff5c796ffe"
     }
    ],
    "when": "pickathon",
@@ -172,7 +172,7 @@
    "bold": [],
    "line": "",
    "ital": [],
-   "show": false
+   "show": true
   },
   {
    "date": "2014",

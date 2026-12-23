@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000781",
  "name": "Mapache",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
@@ -87,13 +87,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/372b8eb66657.jpg",
-   "play": "YQmJreDapcxM",
+   "play": "V344181665/442bf3fbec",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Thu 10:15 pm",
      "photo": "tools/lineup_2027_r1/img/372b8eb66657.jpg",
-     "play": "YQmJreDapcxM"
+     "play": "V344181665/442bf3fbec"
     },
     {
      "stage": "Galaxy Barn",
@@ -105,7 +105,7 @@
      "stage": "Pumphouse Sessions",
      "when": "Cactus Flower",
      "photo": "tools/lineup_2027_r1/img/59ba4873123b.jpg",
-     "play": "YioRwSTYKKl0"
+     "play": "V297414677/96f964920a"
     }
    ],
    "when": "pickathon",

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000447",
  "name": "Foxygen",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2014
@@ -191,19 +191,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/22ac83849024.jpg",
-   "play": "YBjoiAtEWkWQ",
+   "play": "V115722053/727d147db2",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 11:20 pm",
      "photo": "tools/lineup_2027_r1/img/22ac83849024.jpg",
-     "play": "YBjoiAtEWkWQ"
+     "play": "V115722053/727d147db2"
     },
     {
      "stage": "Mountain View Stage",
      "when": "Sun 6:20 pm",
      "photo": "tools/lineup_2027_r1/img/afc550ad9578.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/aa1149bc2953.jpg",
+     "play": "V124898383/6fb0f929b1"
     }
    ],
    "when": "pickathon",

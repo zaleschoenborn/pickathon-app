@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000938",
  "name": "Phosphorescent",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2012,
   2018
@@ -391,7 +391,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/19664dacc22b.jpg",
-   "play": "Ymyq727xDs38",
+   "play": "V300194741/3582fdb753",
    "sets": [
     {
      "stage": "Mt Hood Stage",
@@ -403,7 +403,7 @@
      "stage": "Woods Stage",
      "when": "Sat 9:20 pm",
      "photo": "tools/lineup_2027_r1/img/c06293626275.jpg",
-     "play": "Ymyq727xDs38"
+     "play": "V300194741/3582fdb753"
     }
    ],
    "when": "pickathon",

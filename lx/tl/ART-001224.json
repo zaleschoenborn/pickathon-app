@@ -1,21 +1,23 @@
 {
  "art_id": "ART-001224",
  "name": "The Takes",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2026
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/takes.html"
  },
  "counts": {
-  "beats": 4,
+  "beats": 5,
   "repeats": 0,
   "rooms": 2,
   "first_reach": 2,
-  "with_copy_text": 3
+  "with_copy_text": 4
  },
  "story": null,
  "beats": [
@@ -60,6 +62,42 @@
    "ital": [
     "Lay Hold"
    ],
+   "show": true
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Noon in the Lucky Barn",
+   "copy_text": "Noon in the Lucky Barn",
+   "source": "lineup:takes:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/94fe9b41ed0d.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat noon",
+     "photo": "tools/lineup_2027_r1/img/94fe9b41ed0d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Sun 2 pm",
+     "photo": "tools/lineup_2027_r1/img/2ce9f97e73e9.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Noon in the Lucky Barn",
+   "ital": [],
    "show": true
   },
   {

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001006",
  "name": "Rising Appalachia",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
@@ -134,25 +134,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/60508756850e.jpg",
-   "play": "Y6Uy5Njd6XIA",
+   "play": "V342644402/77b570142a",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Fri 7:10 pm",
      "photo": "tools/lineup_2027_r1/img/60508756850e.jpg",
-     "play": "Y6Uy5Njd6XIA"
+     "play": "V342644402/77b570142a"
     },
     {
      "stage": "Starlight Stage",
      "when": "Sat 10:15 pm",
      "photo": "tools/lineup_2027_r1/img/d7080bcedfab.jpg",
-     "play": "Y-ZbOPp_o64M"
+     "play": "V320851482/e58071a88a"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "I Shall Be Released",
      "photo": "https://i.ytimg.com/vi/wn4h1Vms2zw/maxres3.jpg",
-     "play": "Ywn4h1Vms2zw"
+     "play": "V302969125/93ee790ab9"
     }
    ],
    "when": "pickathon",

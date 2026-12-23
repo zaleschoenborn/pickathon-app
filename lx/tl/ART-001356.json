@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001356",
  "name": "Y La Bamba",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2012,
   2017
@@ -271,6 +271,12 @@
      "when": "",
      "photo": "tools/lineup_2027_r1/img/7b09b38c01ca.jpg",
      "play": "V232897345/850d14b226"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Four Loca",
+     "photo": "https://i.vimeocdn.com/video/689498191-8a92ce17a8a078088cea3511a935ea95d0254e00b83cf5258058f65956a4e6a2-d_1280x720.jpg",
+     "play": "V260700521/aa0d50c165"
     }
    ],
    "when": "pickathon",

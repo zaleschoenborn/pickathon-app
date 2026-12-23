@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001025",
  "name": "Ryley Walker",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -58,13 +58,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/0a5a2b2b0d40.jpg",
-   "play": "YLXUCdXA11rM",
+   "play": "V432707573/fc49a8b18a",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 7:30 pm",
      "photo": "tools/lineup_2027_r1/img/0a5a2b2b0d40.jpg",
-     "play": "YLXUCdXA11rM"
+     "play": "V432707573/fc49a8b18a"
     },
     {
      "stage": "Meadow Stage",

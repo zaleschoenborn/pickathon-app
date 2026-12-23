@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000105",
  "name": "Blossom",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016,
   2018
@@ -68,6 +68,12 @@
      "when": "Black Magic Woman",
      "photo": "",
      "play": "V183743878/387b2da116"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Luna 2016- Broadcast Cut",
+     "photo": "https://i.vimeocdn.com/video/586294844-ebbf5d127e9e23140687aad1d1212055cf7cf87101113d039c6372c0632475d2-d_1280x720.jpg",
+     "play": "V178606108/7b5354b0f7"
     }
    ],
    "when": "pickathon",
@@ -174,7 +180,7 @@
    "bold": [],
    "line": "",
    "ital": [],
-   "show": false
+   "show": true
   },
   {
    "date": "2018",

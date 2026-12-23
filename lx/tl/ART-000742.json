@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000742",
  "name": "Liz Vice",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -74,7 +74,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/623c3a33c6be.jpg",
-   "play": "YM5PpjTjDvVY",
+   "play": "V152854897/20beae473e",
    "sets": [
     {
      "stage": "Treeline Stage",
@@ -86,25 +86,25 @@
      "stage": "Mountain Stage",
      "when": "Sun 11:20 am",
      "photo": "tools/lineup_2027_r1/img/6d1ae576f477.jpg",
-     "play": "YM5PpjTjDvVY"
+     "play": "V152854897/20beae473e"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Truly Today",
      "photo": "tools/lineup_2027_r1/img/27752ef50c2d.jpg",
-     "play": "YXIWocOMA1oM"
+     "play": "V174903644/f4512208b1"
     },
     {
      "stage": "Edge Sessions",
      "when": "Enfold Me",
      "photo": "tools/lineup_2027_r1/img/c961b32802e8.jpg",
-     "play": "YxR8M3-NR7ac"
+     "play": "V174903644/f4512208b1"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "Truly Today",
      "photo": "tools/lineup_2027_r1/img/55112d7690fb.jpg",
-     "play": "YXIWocOMA1oM"
+     "play": "V174903644/f4512208b1"
     }
    ],
    "when": "pickathon",

@@ -1,21 +1,25 @@
 {
  "art_id": "ART-001240",
  "name": "The Wood Brothers",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2006,
+  2007,
+  2012
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/woodbrothers.html"
  },
  "counts": {
-  "beats": 13,
+  "beats": 16,
   "repeats": 0,
   "rooms": 4,
   "first_reach": 4,
-  "with_copy_text": 4
+  "with_copy_text": 7
  },
  "story": null,
  "beats": [
@@ -38,6 +42,48 @@
    "line": "",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Still a new duo",
+   "copy_text": "Still a new duo",
+   "source": "lineup:woodbrothers:2006",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/d2ba14305a23.jpg",
+   "play": "V1244813749/5c93ab7d3d",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 2 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View",
+     "when": "Sat 4 pm",
+     "photo": "tools/lineup_2027_r1/img/d2ba14305a23.jpg",
+     "play": "V1244813749/5c93ab7d3d"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "",
+     "play": "V1244813748/84be134493"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Still a new duo",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2006",
@@ -79,6 +125,42 @@
    "line": "Played Newport Folk Festival",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back the next summer",
+   "copy_text": "Back the next summer",
+   "source": "lineup:woodbrothers:2007",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 2 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mt. View Stage",
+     "when": "Sat 10 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back the next summer",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2009",
@@ -123,6 +205,54 @@
     "Smoke Ring Halo (Aug 2"
    ],
    "show": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A third visit",
+   "copy_text": "A third visit",
+   "source": "lineup:woodbrothers:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b52de94bb846.jpg",
+   "play": "YX-MIRTsjuno",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 7:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sun 5 pm",
+     "photo": "tools/lineup_2027_r1/img/b52de94bb846.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Little Liza Jane",
+     "photo": "https://i.ytimg.com/vi/X-MIRTsjuno/maxres3.jpg",
+     "play": "YX-MIRTsjuno"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Fox on the Run",
+     "photo": "tools/lineup_2027_r1/img/6d12059ddad8.jpg",
+     "play": "Ydinw9jo7Svs"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2013-10",

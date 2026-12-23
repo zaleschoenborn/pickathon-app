@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000909",
  "name": "Orkesta Mendoza",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
@@ -103,25 +103,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/735e1d7ea519.jpg",
-   "play": "Y-rYMJdmsT1k",
+   "play": "V343113006/2690005634",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Sat 8:20 pm",
      "photo": "tools/lineup_2027_r1/img/735e1d7ea519.jpg",
-     "play": "Y-rYMJdmsT1k"
+     "play": "V343113006/2690005634"
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 11 pm",
      "photo": "tools/lineup_2027_r1/img/412e6dd7425c.jpg",
-     "play": "YGIP0isWr4N8"
+     "play": "V309394380/5a8bc0c79a"
     },
     {
      "stage": "Edge Sessions",
      "when": "Cuando Yo La Conocí",
      "photo": "",
-     "play": "YqyIzkb14Ouw"
+     "play": "V322387725/42626e75b6"
     }
    ],
    "when": "pickathon",

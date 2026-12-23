@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000625",
  "name": "Joseph",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015,
   2016
@@ -84,31 +84,31 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/0b7f0711eb0a.jpg",
-   "play": "YZZh-HytaP5k",
+   "play": "V164187164/15ab5c4297",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 3 pm",
      "photo": "tools/lineup_2027_r1/img/0b7f0711eb0a.jpg",
-     "play": "YZZh-HytaP5k"
+     "play": "V164187164/15ab5c4297"
     },
     {
      "stage": "Treeline Stage",
      "when": "Sun 3:40 pm",
      "photo": "tools/lineup_2027_r1/img/85a18273e176.jpg",
-     "play": "YHcl86hU8TSA"
+     "play": "V143090024/22a5d45d86"
     },
     {
      "stage": "Slab Sessions",
      "when": "Wind",
      "photo": "https://i.ytimg.com/vi/HQMeoUkp0KA/maxres1.jpg",
-     "play": "YHQMeoUkp0KA"
+     "play": "V419204060/493f740a57"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Canyon",
      "photo": "https://i.ytimg.com/vi/NhLKLsCnN-k/maxresdefault.jpg",
-     "play": "YNhLKLsCnN-k"
+     "play": "V152665452/6540bb081e"
     }
    ],
    "when": "pickathon",
@@ -150,13 +150,13 @@
      "stage": "On The Farm Sessions",
      "when": "Planets",
      "photo": "https://i.ytimg.com/vi/xBJqhwF_0Wk/maxresdefault.jpg",
-     "play": "YxBJqhwF_0Wk"
+     "play": "V187277577/35926a332b"
     },
     {
      "stage": "Luna Sessions",
      "when": "Sweet Dreams",
      "photo": "https://i.ytimg.com/vi/ROX51U1KkwE/maxres1.jpg",
-     "play": "YROX51U1KkwE"
+     "play": "V178606112/be4e955c03"
     }
    ],
    "when": "pickathon",

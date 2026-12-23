@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001311",
  "name": "Virginia Wing",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
@@ -160,19 +160,19 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/0240574dd2bb.jpg",
-   "play": "YKKwFJDiO1j0",
+   "play": "V395028743/9457742c3d",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Fri 1:05 am, late",
      "photo": "tools/lineup_2027_r1/img/0240574dd2bb.jpg",
-     "play": "YKKwFJDiO1j0"
+     "play": "V395028743/9457742c3d"
     },
     {
      "stage": "Lucky Barn",
      "when": "Sun 4:20 pm",
      "photo": "tools/lineup_2027_r1/img/8f1647727fff.jpg",
-     "play": "YWRDRrxK65bM"
+     "play": "V380119538/b607192d4f"
     }
    ],
    "when": "pickathon",

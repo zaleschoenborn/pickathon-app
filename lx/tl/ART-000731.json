@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000731",
  "name": "Lindi Ortega",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -207,14 +207,20 @@
     {
      "stage": "Lucky Barn",
      "when": "Fri 6 pm",
-     "photo": "tools/lineup_2027_r1/img/230017955264.jpg",
+     "photo": "",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/a8376bac765b.jpg",
+     "play": "V193768335/71e3777e8d"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "When You Ain&#x27;t Home",
      "photo": "tools/lineup_2027_r1/img/ddd3d4421a8f.jpg",
-     "play": "Y2SfxS8eRdKo"
+     "play": "V193768335/71e3777e8d"
     }
    ],
    "when": "pickathon",

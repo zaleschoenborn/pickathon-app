@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000603",
  "name": "JJUUJJUU",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019,
   2024
@@ -114,19 +114,19 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/aa59883649da.jpg",
-   "play": "YaMggfCKAlsw",
+   "play": "V367807686/54411ee4a2",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 8:10 pm",
      "photo": "tools/lineup_2027_r1/img/aa59883649da.jpg",
-     "play": "YaMggfCKAlsw"
+     "play": "V367807686/54411ee4a2"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sat 1:20 am, late",
      "photo": "tools/lineup_2027_r1/img/11c219874fb5.jpg",
-     "play": "YQsCotf-rjRc"
+     "play": "V380147897/b57a2581de"
     }
    ],
    "when": "pickathon",

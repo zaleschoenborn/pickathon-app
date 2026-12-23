@@ -1,21 +1,23 @@
 {
  "art_id": "ART-001176",
  "name": "The Deslondes",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2016
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/deslondes.html"
  },
  "counts": {
-  "beats": 9,
+  "beats": 10,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
-  "with_copy_text": 4
+  "with_copy_text": 5
  },
  "story": null,
  "beats": [
@@ -103,6 +105,60 @@
    "ital": [
     "Their debut"
    ],
+   "show": true
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A year after the debut",
+   "copy_text": "A year after the debut",
+   "source": "lineup:deslondes:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/a7f2816ff091.jpg",
+   "play": "V222243293/31a0913468",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 7:40 pm",
+     "photo": "tools/lineup_2027_r1/img/a7f2816ff091.jpg",
+     "play": "V222243293/31a0913468"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 1:40 pm",
+     "photo": "tools/lineup_2027_r1/img/f490453d1137.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 6 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Tres Grand Serpent",
+     "photo": "tools/lineup_2027_r1/img/694f860f6a27.jpg",
+     "play": "V188174510/eb08867e68"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Those Were Couldve Been The Days",
+     "photo": "tools/lineup_2027_r1/img/8e3e14c4d5d4.jpg",
+     "play": "V192535784/ae503a372a"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "A year after the debut",
+   "ital": [],
    "show": true
   },
   {

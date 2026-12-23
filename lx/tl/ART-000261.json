@@ -1,9 +1,10 @@
 {
  "art_id": "ART-000261",
  "name": "Courtney Granger",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
+  2002,
   2017
  ],
  "sources": {
@@ -13,7 +14,7 @@
   "shelf_page": "lx/a/courtneygranger.html"
  },
  "counts": {
-  "beats": 2,
+  "beats": 3,
   "repeats": 0,
   "rooms": 1,
   "first_reach": 1,
@@ -21,6 +22,29 @@
  },
  "story": null,
  "beats": [
+  {
+   "date": "2002",
+   "y": 2002,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:courtneygranger:2002",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": true
+  },
   {
    "date": "2017",
    "y": 2017,
@@ -34,7 +58,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/fd429510e4e4.jpg",
-   "play": "YD2jspY0ToZU",
+   "play": "V244143127/90647c2d79",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -46,7 +70,7 @@
      "stage": "Lucky Barn",
      "when": "Sun 2:40 pm",
      "photo": "tools/lineup_2027_r1/img/1a284425eba4.jpg",
-     "play": "YD2jspY0ToZU"
+     "play": "V244143127/90647c2d79"
     },
     {
      "stage": "Pumphouse Sessions",

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000311",
  "name": "Dezarie",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
  ],
@@ -111,7 +111,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/6be4b22447d5.jpg",
-   "play": "YLobw4eGo698",
+   "play": "V249466860/a9d32b8742",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -123,7 +123,7 @@
      "stage": "Galaxy Barn",
      "when": "Fri 10 pm",
      "photo": "tools/lineup_2027_r1/img/6be4b22447d5.jpg",
-     "play": "YLobw4eGo698"
+     "play": "V249466860/a9d32b8742"
     }
    ],
    "when": "pickathon",

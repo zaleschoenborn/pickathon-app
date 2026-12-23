@@ -1,21 +1,23 @@
 {
  "art_id": "ART-001203",
  "name": "The Mynabirds",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2012
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/mynabirds.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 9,
   "repeats": 0,
   "rooms": 2,
   "first_reach": 2,
-  "with_copy_text": 4
+  "with_copy_text": 5
  },
  "story": null,
  "beats": [
@@ -99,6 +101,48 @@
    "line": "",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Weeks after Generals",
+   "copy_text": "Weeks after Generals",
+   "source": "lineup:mynabirds:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/6f97bee924c7.jpg",
+   "play": "YgIiOD_G5Z3U",
+   "sets": [
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Sat noon",
+     "photo": "tools/lineup_2027_r1/img/6f97bee924c7.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sun 10 pm",
+     "photo": "tools/lineup_2027_r1/img/a809b37f8f1b.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/gIiOD_G5Z3U/maxres2.jpg",
+     "play": "YgIiOD_G5Z3U"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Weeks after Generals",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012-06",

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000002",
  "name": "10 String Symphony",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -68,13 +68,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/dfe2cdea6c4b.jpg",
-   "play": "YoLy3l5KCenc",
+   "play": "V221363320/9343345dcb",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Sat 1 pm",
      "photo": "tools/lineup_2027_r1/img/dfe2cdea6c4b.jpg",
-     "play": "YoLy3l5KCenc"
+     "play": "V221363320/9343345dcb"
     },
     {
      "stage": "Galaxy Barn",
@@ -86,7 +86,13 @@
      "stage": "On The Farm Sessions",
      "when": "I Can&#x27;t Have You Anymore",
      "photo": "https://i.ytimg.com/vi/WU6EFilWBDo/maxres1.jpg",
-     "play": "YWU6EFilWBDo"
+     "play": "V193593348/0d39fb6a46"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Logging Road 2016- Broadcast Cut",
+     "photo": "https://i.vimeocdn.com/video/586237620-483a701f9cac4d4ed61a6586e2bdd23a18c1e2eb57a2d5dd29ce3b91623ee24f-d_1280x720.jpg",
+     "play": "V178561900/d1f6b0b16d"
     }
    ],
    "when": "pickathon",

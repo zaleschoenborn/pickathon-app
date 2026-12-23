@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000181",
  "name": "Cedric Burnside",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019,
   2022
@@ -150,7 +150,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/8e76ddd7a59b.jpg",
-   "play": "YyHtKeXBIhMA",
+   "play": "V366647510/06030678c7",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -162,13 +162,13 @@
      "stage": "Lucky Barn",
      "when": "Sun 2:40 pm",
      "photo": "tools/lineup_2027_r1/img/ef74fd633fab.jpg",
-     "play": "YyHtKeXBIhMA"
+     "play": "V366647510/06030678c7"
     },
     {
      "stage": "Slab Sessions",
      "when": "Please Tell Me Baby",
      "photo": "https://i.ytimg.com/vi/QmpsYrKUeGw/maxres1.jpg",
-     "play": "YQmpsYrKUeGw"
+     "play": "V392371154/ba0532dbc5"
     }
    ],
    "when": "pickathon",

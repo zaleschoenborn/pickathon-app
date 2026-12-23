@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000052",
  "name": "Anna & Elizabeth",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
  ],
@@ -103,13 +103,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/3fe2dee37ff9.jpg",
-   "play": "YRnfiyXrFJJw",
+   "play": "V274436261/42d1d6f3a7",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 1 pm",
      "photo": "tools/lineup_2027_r1/img/3fe2dee37ff9.jpg",
-     "play": "YRnfiyXrFJJw"
+     "play": "V274436261/42d1d6f3a7"
     },
     {
      "stage": "Treeline Stage",
@@ -127,7 +127,7 @@
      "stage": "Old Growth Sessions",
      "when": "Lullabye",
      "photo": "tools/lineup_2027_r1/img/5b1845c76853.jpg",
-     "play": "YYYayis3syIE"
+     "play": "V244138435/4f08987e6f"
     }
    ],
    "when": "pickathon",

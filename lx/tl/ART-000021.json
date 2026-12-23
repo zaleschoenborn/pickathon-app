@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000021",
  "name": "AgesandAges",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2011,
   2014
@@ -126,7 +126,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/611847027e35.jpg",
-   "play": "Y-_cNDnKprBg",
+   "play": "V123056519/d27478b978",
    "sets": [
     {
      "stage": "Starlight Stage",
@@ -143,20 +143,20 @@
     {
      "stage": "Bunny Glade",
      "when": "",
-     "photo": "https://i.ytimg.com/vi/-_cNDnKprBg/maxres2.jpg",
-     "play": "Y-_cNDnKprBg"
+     "photo": "https://i.ytimg.com/vi/SSrKTDsfsZk/maxres1.jpg",
+     "play": "V123056519/d27478b978"
     },
     {
      "stage": "Pumphouse Sessions",
-     "when": "Calamity is Overrated",
+     "when": "I See More",
      "photo": "https://i.ytimg.com/vi/RCcRvq0AyPw/maxres3.jpg",
-     "play": "YSJuMOmhLNsk"
+     "play": "V123056519/d27478b978"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "I See More",
      "photo": "https://i.ytimg.com/vi/AKtzlByKJWs/maxresdefault.jpg",
-     "play": "YSSrKTDsfsZk"
+     "play": "V123056519/d27478b978"
     }
    ],
    "when": "pickathon",

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001299",
  "name": "Valley Queen",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
@@ -103,25 +103,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/226a06b6080b.jpg",
-   "play": "YlkrfLk4jkEc",
+   "play": "V343868327/a58bda5000",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Fri 5:30 pm",
      "photo": "tools/lineup_2027_r1/img/226a06b6080b.jpg",
-     "play": "YlkrfLk4jkEc"
+     "play": "V343868327/a58bda5000"
     },
     {
      "stage": "Treeline Stage",
      "when": "Sat 4:50 pm",
      "photo": "tools/lineup_2027_r1/img/5728a2ea9ab7.jpg",
-     "play": "YpByhuKE6uc4"
+     "play": "V326000034/66cd10fe1e"
     },
     {
      "stage": "Edge Sessions",
      "when": "Highway Pearls",
      "photo": "tools/lineup_2027_r1/img/fcc3a7fe0283.jpg",
-     "play": "YtXZ_OE4mI1Y"
+     "play": "V314100481/589f8b5db1"
     }
    ],
    "when": "pickathon",

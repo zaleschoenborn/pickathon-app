@@ -1,21 +1,25 @@
 {
  "art_id": "ART-001209",
  "name": "The Po' Ramblin' Boys",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2019,
+  2022,
+  2023
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/poramblinboys.html"
  },
  "counts": {
-  "beats": 7,
+  "beats": 10,
   "repeats": 0,
   "rooms": 1,
   "first_reach": 1,
-  "with_copy_text": 3
+  "with_copy_text": 6
  },
  "story": null,
  "beats": [
@@ -57,6 +61,54 @@
    "glyph": "award",
    "bold": [],
    "line": "The IBMA's New Artist of the Year",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:poramblinboys:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/bc03290d3c3a.jpg",
+   "play": "V377872889/7ff139a768",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 9:20 pm",
+     "photo": "tools/lineup_2027_r1/img/bc03290d3c3a.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 10 pm",
+     "photo": "tools/lineup_2027_r1/img/8c698e9c9399.jpg",
+     "play": ""
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Toil, Tears, and Trouble",
+     "photo": "https://i.ytimg.com/vi/c7MBdnxPTMo/maxres1.jpg",
+     "play": "V377872889/7ff139a768"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Kentucky On My Mind",
+     "photo": "https://i.ytimg.com/vi/-3XnjZqdOrQ/maxresdefault.jpg",
+     "play": "V400022320/4f78de2c22"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
    "ital": [],
    "show": true
   },
@@ -120,6 +172,71 @@
    "line": "",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back after the pause",
+   "copy_text": "Back after the pause",
+   "source": "lineup:poramblinboys:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back after the pause",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A third visit",
+   "copy_text": "A third visit",
+   "source": "lineup:poramblinboys:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/2395e6a8f010.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Pumphouse",
+     "when": "Thu 1 pm",
+     "photo": "tools/lineup_2027_r1/img/2395e6a8f010.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Thu 4 pm",
+     "photo": "tools/lineup_2027_r1/img/6cf9d52577e6.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Fri 5 pm",
+     "photo": "tools/lineup_2027_r1/img/eb39af1f7a8a.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A third visit",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-09",

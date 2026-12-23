@@ -1,10 +1,12 @@
 {
  "art_id": "ART-000290",
  "name": "Darol Anger",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
-  2006
+  2001,
+  2006,
+  2008
  ],
  "sources": {
   "career_points": "sha a1254974",
@@ -13,7 +15,7 @@
   "shelf_page": "lx/a/darolanger.html"
  },
  "counts": {
-  "beats": 5,
+  "beats": 7,
   "repeats": 0,
   "rooms": 6,
   "first_reach": 6,
@@ -29,6 +31,29 @@
   "file": "shelf_story_live.csv"
  },
  "beats": [
+  {
+   "date": "2001",
+   "y": 2001,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:darolanger:2001",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": true
+  },
   {
    "date": "2003",
    "y": 2003,
@@ -107,6 +132,29 @@
    "line": "",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:darolanger:2008",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2020",

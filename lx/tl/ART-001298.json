@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001298",
  "name": "Valerie June",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014,
   2022
@@ -146,7 +146,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/2c675f382929.jpg",
-   "play": "Yynsf3ykJDdA",
+   "play": "V119519463/41bcb72242",
    "sets": [
     {
      "stage": "Starlight Stage",
@@ -158,13 +158,19 @@
      "stage": "Woods Stage",
      "when": "Sat 2:40 pm",
      "photo": "tools/lineup_2027_r1/img/a9c53273b055.jpg",
-     "play": "Yynsf3ykJDdA"
+     "play": "V119519463/41bcb72242"
     },
     {
      "stage": "Bunny Glade",
      "when": "",
      "photo": "https://i.ytimg.com/vi/ynsf3ykJDdA/maxres1.jpg",
-     "play": "Yynsf3ykJDdA"
+     "play": "V119519463/41bcb72242"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/5f315ba6a533.jpg",
+     "play": "V113219153/c134aa8791"
     },
     {
      "stage": "Pumphouse Sessions",

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000460",
  "name": "Fruit Bats",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2010,
   2011,
@@ -290,7 +290,7 @@
      "stage": "Pumphouse Sessions",
      "when": "Queen of Eyes",
      "photo": "tools/lineup_2027_r1/img/cdc04a7b54fb.jpg",
-     "play": "Y6eb1pLgl5_g"
+     "play": "V146370303/3457fc376d"
     },
     {
      "stage": "On The Farm Sessions",
@@ -302,7 +302,7 @@
      "stage": "Old Growth Sessions",
      "when": "Humbug Mountain Song",
      "photo": "tools/lineup_2027_r1/img/9659402be866.jpg",
-     "play": "Ylql7pzOBtfY"
+     "play": "V146829157/6c7c5f5763"
     }
    ],
    "copy_from": "visit_caption",
@@ -345,13 +345,13 @@
      "stage": "Pumphouse Sessions",
      "when": "Absolute Loser",
      "photo": "",
-     "play": "YmYPRZ7Q-amg"
+     "play": "V197225334/4c4b409511"
     },
     {
      "stage": "Luna Sessions",
-     "when": "Baby Bluebird",
-     "photo": "https://i.ytimg.com/vi/BylaA2U3W2g/maxres2.jpg",
-     "play": "YBylaA2U3W2g"
+     "when": "Luna 2016- Broadcast Cut",
+     "photo": "https://i.vimeocdn.com/video/586298063-214314d18c9fddcfbcf48ed5c2890fc673f92f1fc300ee35f813e4aae4c2d3e7-d_1280x720.jpg",
+     "play": "V178606109/59db04c93f"
     }
    ],
    "when": "pickathon",

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000539",
  "name": "I Draw Slow",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2016
@@ -161,7 +161,7 @@
      "stage": "On The Farm Sessions",
      "when": "Don&#x27;t Wake the Children",
      "photo": "https://i.ytimg.com/vi/C6jQDX2VEF4/maxres1.jpg",
-     "play": "YC6jQDX2VEF4"
+     "play": "V197948944/fed6f914d3"
     }
    ],
    "when": "pickathon",

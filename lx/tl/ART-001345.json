@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001345",
  "name": "Willie Watson",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014
  ],
@@ -58,19 +58,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/e002674e0d33.jpg",
-   "play": "YKkbisHcW2Ko",
+   "play": "V115737416/f109dcf149",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Sat 5 pm",
      "photo": "tools/lineup_2027_r1/img/e002674e0d33.jpg",
-     "play": "YKkbisHcW2Ko"
+     "play": "V115737416/f109dcf149"
     },
     {
      "stage": "Starlight Stage",
      "when": "Sun 1 am, late",
-     "photo": "tools/lineup_2027_r1/img/d4402ad109dd.jpg",
+     "photo": "tools/lineup_2027_r1/img/c7fa2fc351d0.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/d4402ad109dd.jpg",
+     "play": "V113219154/4e76aaafa4"
     }
    ],
    "when": "pickathon",

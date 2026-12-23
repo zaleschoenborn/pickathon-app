@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001293",
  "name": "Ultimate Painting",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -97,7 +97,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/fc0bf9a055ec.jpg",
-   "play": "YIQLOnW8WIBE",
+   "play": "V222056172/04e4f14755",
    "sets": [
     {
      "stage": "Treeline Stage",
@@ -109,13 +109,13 @@
      "stage": "Mt Hood Stage",
      "when": "Sat 2:10 pm",
      "photo": "tools/lineup_2027_r1/img/fc0bf9a055ec.jpg",
-     "play": "YIQLOnW8WIBE"
+     "play": "V222056172/04e4f14755"
     },
     {
      "stage": "Slab Sessions",
-     "when": "Song For Brian Jones",
+     "when": "Bills",
      "photo": "tools/lineup_2027_r1/img/2a5a08c04e33.jpg",
-     "play": "Yjj36m3gukaM"
+     "play": "V184033414/cd6853abe6"
     }
    ],
    "when": "pickathon",

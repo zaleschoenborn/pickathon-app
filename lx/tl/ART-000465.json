@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000465",
  "name": "Futurebirds",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -137,13 +137,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/1685dadd94af.jpg",
-   "play": "YKS8N9u079KY",
+   "play": "V191068425/a75d300a44",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Fri 10:15 pm",
      "photo": "tools/lineup_2027_r1/img/1685dadd94af.jpg",
-     "play": "YKS8N9u079KY"
+     "play": "V191068425/a75d300a44"
     },
     {
      "stage": "Galaxy Barn",
@@ -155,19 +155,19 @@
      "stage": "Slab Sessions",
      "when": "Dodge",
      "photo": "https://i.ytimg.com/vi/rjmmJqkXLkg/maxresdefault.jpg",
-     "play": "YrjmmJqkXLkg"
+     "play": "V184038589/d2eafebe29"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "There Is No Place for This to Go",
      "photo": "https://i.ytimg.com/vi/C4jKJK93Aig/maxres1.jpg",
-     "play": "YC4jKJK93Aig"
+     "play": "V216334512/61908554f3"
     },
     {
      "stage": "Edge Sessions",
      "when": "Olive Garden Daydream",
-     "photo": "",
-     "play": "YqpfuaEciDFY"
+     "photo": "https://i.vimeocdn.com/video/593034556-347fe5652a864288f993f9f6c0713f1da25172b69ef4c4f66ae8d92b5a78f821-d_1280x720.jpg",
+     "play": "V203222759/bb55c7047f"
     },
     {
      "stage": "Seriously?",

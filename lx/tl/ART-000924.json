@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000924",
  "name": "Parquet Courts",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2014
@@ -243,13 +243,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/f415a0faf721.jpg",
-   "play": "YQg9PrA6MmKM",
+   "play": "V115722060/a4e72daafb",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sun 6 pm",
      "photo": "tools/lineup_2027_r1/img/f415a0faf721.jpg",
-     "play": "YQg9PrA6MmKM"
+     "play": "V115722060/a4e72daafb"
     }
    ],
    "when": "pickathon",

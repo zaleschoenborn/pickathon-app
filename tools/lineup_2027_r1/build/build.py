@@ -19,6 +19,8 @@ if os.path.exists(ROOT + 'ledger/video_status_live.csv'):
         _k = _vidkey(_q.get('video_url'))
         if _k: (_bad if _q.get('status') == 'not usable' else _ok).add(_k)
     _NOTUSE = _bad - _ok
+    if os.path.exists(ROOT + 'stream/not_pickathon_videos_dec23.csv'):   # Dec 23 (ds-1106): not filmed at Pickathon, never on the site
+        _NOTUSE |= {_q['youtube_id'] for _q in csv.DictReader(open(ROOT + 'stream/not_pickathon_videos_dec23.csv', encoding='utf-8-sig')) if _q.get('youtube_id')}
     _n0 = len(d['videos'])
     d['videos'] = [v for v in d['videos'] if str(v.get('vm') or v.get('id') or '') not in _NOTUSE]
     print('ledger: dropped %d site clips the Video Ledger marks not usable' % (_n0 - len(d['videos'])))
@@ -2352,7 +2354,21 @@ _ser = {}
 _VST = {_q['vid']: _q['status'] for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + 'ledger/video_status_live.csv') else {}   # Dec 5 (Zale: be discerning): the live Video Ledger status (primary / good / unchecked / not usable)
 _VL = {_q['vid']: _q for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + 'ledger/video_status_live.csv') else {}
 _VSW = {_k: _VL[_q['same_as_vid']]['video_url'] for _k, _q in _VL.items() if _q['status'] == 'good' and _q.get('same_as_vid') in _VL and _VL[_q['same_as_vid']]['status'] == 'primary' and _VL[_q['same_as_vid']]['video_url'] and _VL[_q['same_as_vid']]['video_url'] != _q['video_url']}
+_VHF = ROOT + 'stream/vimeo_unlisted_hashes_dec22.csv'   # Dec 22 (Zale 22:14): 288 public Vimeo videos set unlisted; hashes laid over the index
+_VHASH = {_q['vimeo_id']: _q['hash'] for _q in csv.DictReader(open(_VHF, encoding='utf-8-sig'))} if os.path.exists(_VHF) else {}
+def _vfx(u):
+    _m = _re.match(r'https?://(?:www\.)?vimeo\.com/(\d+)/?$', (u or '').strip())
+    return 'https://vimeo.com/%s/%s' % (_m.group(1), _VHASH[_m.group(1)]) if _m and _m.group(1) in _VHASH else u
+for _k in _VSW: _VSW[_k] = _vfx(_VSW[_k])
+_Y2F = ROOT + 'stream/yt_to_vimeo_dec23.csv'
+_Y2V = {_q['yt_vid']: _q for _q in csv.DictReader(open(_Y2F, encoding='utf-8-sig'))} if os.path.exists(_Y2F) else {}
+_NPF = ROOT + 'stream/not_pickathon_videos_dec23.csv'
+_NOTPK = {_q['vid'] for _q in csv.DictReader(open(_NPF, encoding='utf-8-sig'))} if os.path.exists(_NPF) else set()   # Dec 23 (ds-1106): not filmed at Pickathon
 for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='utf-8-sig')):
+    if _r['vid'] in _NOTPK: continue
+    if _r.get('video_url') and _vfx(_r['video_url']) != _r['video_url']: _r['video_url'] = _vfx(_r['video_url']); _r['platform_privacy'] = 'unlisted'
+    _q = _Y2V.get(_r['vid'])
+    if _q and _r.get('platform') == 'YouTube': _r['video_url'] = _q['vimeo_url']; _r['platform'] = 'Vimeo'; _r['platform_privacy'] = _q['vimeo_privacy']   # Dec 23 (Zale 00:30): same video on Vimeo plays from Vimeo
     if _VST.get(_r['vid']) == 'not usable': continue
     _sw = _VSW.get(_r['vid'])   # Dec 6 (video_catalog-49/-50): a YouTube copy whose same-as twin is the primary (Vimeo) copy plays the twin
     if _sw: _r = dict(_r); _r['_thu'] = _r['video_url']; _r['video_url'] = _sw
@@ -2488,7 +2504,7 @@ if STREAM_HOME:
         if i not in _wmap: _wmap[i] = len(_war); _war.append([_SD['ar'][i][0], _SD['ar'][i][1]])
         return _wmap[i]
     _EN = _SD.get('en') or []
-    _we = [[e_[0], e_[2], e_[3], e_[7], _wa(e_[8]) if isinstance(e_[8], int) else -1, e_[5], e_[6], (e_[9] if len(e_) > 9 and e_[9] != '_' else '')] for e_ in _SD['e']]
+    _we = [[e_[0], e_[2], e_[3], e_[7], _wa(e_[8]) if isinstance(e_[8], int) else -1, e_[5], e_[6], (e_[9] if len(e_) > 9 and e_[9] != '_' else (_SD.get('arch') or {}).get(e_[0], ''))] for e_ in _SD['e']]
     for _k_, _r_ in enumerate(_we): _r_.append(_EN[_k_] if _k_ < len(_EN) else 0)   # Dec 18: episode number (ds-540)
     _drop = set(k_ for k_, r_ in enumerate(_we) if r_[4] >= 0 and _war[r_[4]][0] == 'Robbie Parker' and _SD['sh'][r_[3]]['t'] == 'Woods Stage')   # Dec 19 audit: Robbie Parker is a literary reading (LCT-D008), not a Woods Stage music episode
     for k_, r_ in enumerate(_we):
@@ -2624,7 +2640,7 @@ if STREAM_HOME:
         extra = []
         for e_ in yev:
             sh = _wsh[e_[3]]['t'] if 0 <= e_[3] < len(_wsh) else ''
-            sh = '' if sh == '_' else sh
+            sh = (e_[7] or '') if sh == '_' else sh   # Dec 23: a session song kept for the archive only still rides as its session
             if sh and _SESS.search(sh):
                 # a session filmed at a place they also had a scheduled set (the Slab, the Edge) rides on that set's tile
                 hs = next((x for x in sets if x['p'] and (_w2(x['p']) & _w2(sh))), None)

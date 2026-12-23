@@ -1,21 +1,24 @@
 {
  "art_id": "ART-001232",
  "name": "The War on Drugs",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2012,
+  2014
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/warondrugs.html"
  },
  "counts": {
-  "beats": 20,
+  "beats": 22,
   "repeats": 1,
   "rooms": 5,
   "first_reach": 5,
-  "with_copy_text": 2
+  "with_copy_text": 4
  },
  "story": null,
  "beats": [
@@ -90,6 +93,48 @@
    "date": "2012",
    "y": 2012,
    "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Ascending that summer",
+   "copy_text": "Ascending that summer",
+   "source": "lineup:warondrugs:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/e29b75a0ab73.jpg",
+   "play": "YLxcaaUeDznI",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sun 1:30 pm",
+     "photo": "tools/lineup_2027_r1/img/e29b75a0ab73.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 8:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/LxcaaUeDznI/maxres1.jpg",
+     "play": "YLxcaaUeDznI"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Ascending that summer",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
    "kind": "fest",
    "rank": 6,
    "checked": "no",
@@ -125,6 +170,42 @@
    "line": "On Late Night with Jimmy Fallon",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with Lost in the Dream",
+   "copy_text": "Back with Lost in the Dream",
+   "source": "lineup:warondrugs:2014",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/ca2da6b73fb1.jpg",
+   "play": "V114593547/401f02547c",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 9:20 pm",
+     "photo": "tools/lineup_2027_r1/img/ca2da6b73fb1.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 9:40 pm",
+     "photo": "tools/lineup_2027_r1/img/49d2b376b3e8.jpg",
+     "play": "V114593547/401f02547c"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back with Lost in the Dream",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",

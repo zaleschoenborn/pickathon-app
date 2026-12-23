@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000599",
  "name": "Jessica Pratt",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2015
@@ -88,7 +88,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/7e0c5a71684b.jpg",
-   "play": "Yja53UBAzom8",
+   "play": "V1244945807/67acfa1830",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -100,7 +100,7 @@
      "stage": "Workshop Barn",
      "when": "Sat 3:30 pm",
      "photo": "tools/lineup_2027_r1/img/7e0c5a71684b.jpg",
-     "play": "Yja53UBAzom8"
+     "play": "V1244945807/67acfa1830"
     },
     {
      "stage": "On The Farm Sessions",
@@ -130,13 +130,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/5f6b473f60be.jpg",
-   "play": "Y7E26nA99Nfg",
+   "play": "V162930602/452d0c31aa",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 6:50 pm",
      "photo": "tools/lineup_2027_r1/img/5f6b473f60be.jpg",
-     "play": ""
+     "play": "V162930602/452d0c31aa"
     },
     {
      "stage": "Woods Stage",
@@ -148,7 +148,7 @@
      "stage": "Set",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/c83154729165.jpg",
-     "play": "Y7E26nA99Nfg"
+     "play": "V162930602/452d0c31aa"
     }
    ],
    "when": "pickathon",

@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000681",
  "name": "King Tuff",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2015
@@ -258,7 +258,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/d2a35be0a239.jpg",
-   "play": "YuwpRvhMhNH8",
+   "play": "V168848875/1057f1984c",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -270,7 +270,7 @@
      "stage": "Starlight Stage",
      "when": "Sun 10 pm",
      "photo": "tools/lineup_2027_r1/img/6f05fcdf850f.jpg",
-     "play": "YuwpRvhMhNH8"
+     "play": "V168848875/1057f1984c"
     }
    ],
    "when": "pickathon",
