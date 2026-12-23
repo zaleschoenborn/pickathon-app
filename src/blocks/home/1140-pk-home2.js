@@ -1055,11 +1055,13 @@ window.pkClimbRank = function (C, dd) {
       btn = 'Remind me';
     } else if (sale) {
       /* Dec 20 (Zale): no standing "Tickets are running out" on the hero; the hero's message is written per static build */
-      line = '';
+      /* Dec 23 (Zale 14:26): this build's message is one outside voice, so a first-time visitor sees it before scrolling. Paste's own
+         headline, Aug 2023 (press-18, opened and checked); the buy-now line lives on Tickets step one */
+      line = '\u201cThe Best Indie Festival in the Country\u201d \u00b7 Paste';
       btn = 'Get tickets';
     } else line = t.side[0] || '';
     return (
-      (line ? '<p class="h2-oh-sea pk-krtk">' + esc(line) + '</p>' : '') +
+      (line ? '<p class="h2-oh-sea pk-krtk' + (sale ? ' h2-oh-pq' : '') + '">' + esc(line) + '</p>' : '') +
       '<button type="button" class="h2-oh-btn' +
       (sale ? ' is-sale' : '') +
       '" data-h2tix="1">' +
