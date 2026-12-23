@@ -4650,7 +4650,7 @@
           shQ = 0;
           if (!dcOn() || !o.isConnected) return;
           var vw = innerWidth, vh = innerHeight;
-          var wmax = Math.min(1120, vw - (S1 && dskMQ() ? 148 : 96), S1 && dskMQ() ? Math.max(900, Math.round((vh - 270) * 16 / 9)) : 9999),   /* a short window gets a smaller video, so the band's name shows under it */
+          var wmax = Math.min(1120, vw - (S1 && dskMQ() ? 148 : 96), S1 && dskMQ() ? Math.max(780, Math.round((vh - 270) * 16 / 9)) : 9999),   /* a short window gets a smaller video, so the band's name shows under it */
             wmin = Math.min(560, wmax, Math.round(vh * 0.36 * 16 / 9));
           /* Dec 18 03:0x (Zale: one smooth step, not pixel by pixel): past the episode header the card narrows in one 0.32 s move; back near
              the top it widens again (a gap between the two points so it never flickers); text never rewraps while you read */
@@ -4665,7 +4665,7 @@
           if (!C) return;
           var PB = C.querySelector(':scope > .pk-dc-pb'), FR = C.querySelector(':scope > .pk-vo-fr');
           if (PB && FR && FR.nextElementSibling !== PB) C.insertBefore(PB, FR.nextSibling);   /* the bar always sits right under the video */
-          C.style.setProperty('--dcW', w + 'px');
+          o.classList.toggle('sd-nar', w < 1000); C.style.setProperty('--dcW', w + 'px');
           C.style.setProperty('--dcVH', '0px');   /* the slim bar pins to the top edge; the video no longer stays */
           C.style.setProperty('--dcPX', (w < 700 ? 20 : w < 900 ? 32 : 48) + 'px');
                     var m = w >= 900 || (S1 && dskMQ()) ? '' : w >= 700 ? 'pk-dc-mid' : 'pk-dc-one';
@@ -5337,7 +5337,7 @@
       C + ' .sdq{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--r,3),auto);gap:0 56px}' + C + ' .sdq button{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:8px 0;border:0;border-top:1px solid rgba(242,237,227,.12);background:none;color:#F2EDE3;text-align:left;cursor:pointer}' + C + ' .sdq .nn{flex:0 0 26px;font:600 14px/1 ' + B + ';color:#C9C2B5}' + C + ' .sdq .im{flex:0 0 92px;height:54px;border-radius:8px;background:#3a3436 center/cover no-repeat}' + C + ' .sdq .tx{flex:1;min-width:0}' + C + ' .sdq .tx b{display:block;font:700 17px/1.2 ' + B + '}' + C + ' .sdq .tx small{display:block;margin-top:3px;font:500 15px/1.25 ' + B + ';color:#C9C2B5}' + C + ' .sdq button>svg{flex:none;color:#C9C2B5}' + C + ' .sdq button:hover b{color:#F2CF62}' +
       C + ' .sdmore{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:14px;border:1.5px solid rgba(242,237,227,.3);border-radius:25px;background:none;color:#F2EDE3;font:700 15px/1 ' + B + ';cursor:pointer}' +
       C + ' .sdy{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:16px}' + C + ' .sdy button{position:relative;aspect-ratio:4/5;padding:0;border:0;border-radius:14px;overflow:hidden;background:#3a3436;color:#F2EDE3;text-align:left;cursor:pointer}' + C + ' .sdy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}' + C + ' .sdy button::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(10,8,9,.88))}' + C + ' .sdy span{position:absolute;left:12px;right:10px;bottom:12px;z-index:1}' + C + ' .sdy span i{display:block;font:800 12px/1.2 ' + B + ';letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:#F2CF62}' + C + ' .sdy span b{display:block;margin-top:5px;font:400 18px/1.08 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}' +
-      '@media (max-width:1180px){' + C + ' .pk-dc-mid{grid-template-columns:minmax(0,1fr) 270px!important;gap:0 40px!important}' + C + ' .sdy{grid-template-columns:repeat(4,minmax(0,1fr))}' + C + ' .sdy button:nth-child(n+5){display:none}}' +
+      R + '.sd-nar .pk-dc .pk-dc-mid{grid-template-columns:minmax(0,1fr) 260px!important;gap:0 36px!important}' + R + '.sd-nar .pk-dc .sdy{grid-template-columns:repeat(4,minmax(0,1fr))}' + R + '.sd-nar .pk-dc .sdy button:nth-child(n+5){display:none}' +
       'html.s1.pk-dcblur .pk-dbk:not(#pkz#pkz){visibility:hidden!important}' +
       /* the bar */
       b + '{position:fixed;left:24px;right:24px;bottom:16px;height:76px;z-index:2147483645;box-sizing:border-box;padding:0 20px 0 12px;display:flex;align-items:center;justify-content:space-between;border-radius:24px;color:#F2EDE3;background:rgba(43,34,36,.78);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);box-shadow:0 0 0 1px rgba(242,237,227,.16),0 16px 44px rgba(0,0,0,.5);transition:translate .42s ' + E + '}' +
@@ -9354,6 +9354,7 @@
     return m ? 'lu' + m[1] : '';
   }
   function sbData(k) {
+    if (k === 'ser' && SB.ser) return SB.ser;
     var D = null;
     try { if (window.__pkSeriesData) D = window.__pkSeriesData(k); } catch (x) {}
     D = D || {};
@@ -9499,6 +9500,7 @@
     b.addEventListener('pointerdown', function (e) { if (e.target.closest('.r2,.dys')) { y0 = null; return; } y0 = e.clientY; });
     b.addEventListener('pointerup', function (e) { if (y0 == null) return; var dy = e.clientY - y0; y0 = null; if (Math.abs(dy) < 10) sbSheet(true); });
     b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sbSheet(true); } });
+    [].forEach.call(document.querySelectorAll('.pk-ssh'), function (e) { e.remove(); });
     var s = SB.sh = phEl('div', 'ds-glass pk-ssh');
     s.setAttribute('role', 'dialog');
     s.setAttribute('aria-label', 'Series liner notes');
@@ -9536,10 +9538,10 @@
     bd.innerHTML =
       '<div class="ds-grow"><span class="ds-glogo"><img alt="" src="' + esc(D.mark) + '"></span><span class="ds-gttl"><p class="ds-gk">' + esc(D.kicker) + '</p><h2 class="ds-gt">' + esc(D.title) + '</h2></span></div>' +
       (D.hook ? '<p class="ds-ghook">' + esc(D.hook) + '</p>' : '') +
-      '<div class="ctl"><button type="button" class="sf" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="ds-gplay" aria-label="Play">' + GBI.pl + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div>' +
+      '<div class="ctl"' + (D.tiles.length ? '' : ' hidden style="display:none!important"') + '><button type="button" class="sf" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="ds-gplay" aria-label="Play">' + GBI.pl + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div>' +
       (D.beats.length ? '<h3>' + (/^lu/.test(SB.key) ? 'The story of Pickathon' : 'The story') + '</h3><ol>' + D.beats.map(function (x, j) {
         var d = x.d || (x.now && first ? D.tiles.length + ' acts, from ' + first + (second ? ' to ' + second : '') + '.' : '');
-        return '<li' + (x.now ? ' class="now"' : '') + '><span class="y">' + esc(x.y) + '</span><span><p class="t">' + esc(x.t) + '</p>' + (d ? '<p class="d">' + esc(d) + '</p>' : '') + (x.now && th ? '<span class="th">' + th + '</span>' : '') + '</span></li>';
+        return '<li' + (x.now ? ' class="now"' : '') + '><span class="y">' + esc(x.y) + '</span><span>' + (x.t ? '<p class="t">' + esc(x.t) + '</p>' : '') + (x.im ? '<img alt="" loading="lazy" src="' + esc(x.im) + '" style="display:block;width:100%;max-width:420px;aspect-ratio:16/9;object-fit:cover;object-position:' + esc(x.po || '50% 35%') + ';border-radius:14px;margin:0 0 4px">' : '') + (d ? '<p class="d">' + esc(d) + '</p>' : '') + (x.now && th ? '<span class="th">' + th + '</span>' : '') + '</span></li>';
       }).join('') + '</ol>' : '');
     bd.querySelector('.ds-gplay').onclick = function () { sbPlay(0); };
     bd.querySelector('.sf').onclick = function () { var n = sbTiles().length; sbPlay(n ? Math.floor(Math.random() * n) : 0); };
@@ -9636,7 +9638,13 @@
   }
   window.__pkSeriesBar = function (x) { SB.off = x === false; sbSync(); };
   /* from the band card's "N of M · <Series> ›": the same sheet, over the player */
-  window.__pkSeriesNotes = function (op) { sbMake(); SB.key = (shm && shm.key) || sbKey() || 'lu27'; SB.sh.classList.toggle('ovp', !!o && !o.classList.contains('pk-vo-idle')); sbSheet(!!op); };
+  window.__pkSeriesNotes = function (op, name) {
+    /* Dec 22: "Read more" on a Watch series tells that series' own story (it opened the 2027 Lineup's): its line, then every season's line, oldest first */
+    if (op && name) { wep().then(function (D) { var S = ((D && D.sh) || []).filter(function (x) { return x.t === name; })[0]; if (!S) return; var ys = Object.keys(S.sea || {}).filter(function (y) { return (S.sea[y] || {}).h; }).sort();
+        SB.ser = { title: S.t, kicker: ys.length + (ys.length === 1 ? ' season' : ' seasons'), hook: S.ln || '', mark: S.si ? String(S.si).replace('/gold/', '/') : 'i/y27-player-tile.png', tiles: [], beats: ys.map(function (y, n) { var a = S.sea[y]; return { y: y, t: '', d: a.h, now: n === ys.length - 1 ? 1 : 0, im: a.p ? 'tools/lineup_2027_r1/img/' + a.p[0] : '', po: a.p ? a.p[1] : '' }; }) };
+        sbMake(); SB.key = 'ser'; SB.sh.classList.remove('ovp'); sbSheet(true); }); return; }
+    SB.ser = null; var up9 = !!o && !o.classList.contains('pk-vo-idle') && !o.classList.contains('pk-vo-dock') && !o.classList.contains('ds-dbar');
+    sbMake(); SB.key = (!up9 && sbKey()) || (shm && shm.key) || sbKey() || 'lu27'; SB.sh.classList.toggle('ovp', !!o && !o.classList.contains('pk-vo-idle')); sbSheet(!!op); };
   try {
     window.addEventListener('hashchange', function () { setTimeout(sbSync, 60); });
     /* Zale Dec 21 00:23 (phone): the band page stayed up after leaving the Lineup. Going to another page closes it */
