@@ -58,8 +58,11 @@
     '.s1b .sgb .pkpl-gsbj.on:not(#z#z){border-color:#F2CF62!important;background:rgba(242,207,98,.16)!important;color:#F2CF62}' +
     '.s1b .sgb .pkpl-gsbj.on:not(#z#z)::after{display:none}.s1b .sgb .pkpl-gsbj b:not(#z#z){font-size:17px;color:inherit}.s1b .sgb .pkpl-gsbj small:not(#z#z){letter-spacing:.06em;color:inherit}' +
     '.s1b.s1sc:not(#z#z#z){padding-bottom:0!important}' +
+    /* Dec 22: the hours start after the stage column, so each label stands over its own sets (they stood a column too far left) */
+    '.s1b .sgb .pkpl-sgrw:not(#z#z){padding-left:var(--sgcol,86px)!important;box-sizing:border-box}' +
     /* Discoveries, Legends, Deep cuts: a tile carries year, series, band and song, so no ring on top of the words (R033, like the Lineup's own grid) */
     '.sx-glch~.sx-body .sx-er .sx-ring:not(#z#z),.sx-glch~.sx-body .sx-er .ds-card-play:not(#z#z){display:none!important}.sx-glch~.sx-body .sx-eps:not(#z){margin-top:0!important}' +
+    '.s1n0 .lub-n{display:none!important}' +
     '.s1b .lub-dd:not(#z#z){top:calc(100% - var(--s1rl,0px) + 6px)!important;left:0!important;right:0!important;width:auto!important;pointer-events:auto}' +
     '}';
   var L = [];
@@ -102,10 +105,15 @@
     /* one season and nothing to choose: the panel is its title (Zale 16:26, series with and without seasons) */
     var ch = B.querySelector('.ds-wch'), nr = f.X.nr || (!!ch && ch.querySelectorAll('.sx-chip').length < 2);
     if (f.nr !== nr) { f.nr = nr; B.classList.toggle('s1nr', nr); [C, f.lu].forEach(function (e) { e.style.setProperty('--s1rw', nr ? '0px' : (GAP + ROW) + 'px'); }); }
+    /* nothing filtered: no number on the filter button (it counted 'Music' itself as a pick) */
+    var fb = B.querySelector('.lub-f'), ft = B.querySelector('.lub-t'); if (fb && ft) fb.classList.toggle('s1n0', /^(all music|music|everything)$/i.test((ft.textContent || '').trim()));
     var sc = f.lu.classList.contains('sch'), n = (C.textContent || '').match(/(\d+)\s+(acts?|sets?|episodes?|films?|videos?|classes|dinners?|vendors?)\b/i), c2 = B.querySelector('.lub-c'), m = c2 && /of (\d+)/.exec(c2.textContent || '');
+    /* every act on the page counts, with a video or without (2026 said 5 acts; it has 70) */
+    var tl = f.lu.querySelectorAll('.ss-c[data-an]:not([hidden])').length; if (tl) m = [0, tl];
     var day = sc && B.querySelector('.pkpl-gsbj.on'), cp = day ? (day.getAttribute('aria-label') || '').split(' ')[0] : m ? 'All ' + m[1] + ' acts' : n ? n[0] : '';
     if (f.X.cap) cp = f.X.cap(); if (cp && f.cap.textContent !== cp) f.cap.textContent = cp;
     B.classList.toggle('s1sc', sc);
+    if (sc) { var cl = f.lu.querySelector('.pkpl-sgg .pkpl-sgs'), cw = cl ? Math.round(cl.getBoundingClientRect().width) : 0; if (cw && f.cw !== cw) { f.cw = cw; B.style.setProperty('--sgcol', cw + 'px'); } }
     var rail = sc && B.querySelector('.sgb .pkpl-sgrw'), rl = rail ? rail.offsetHeight : 0;
     if (f.rl !== rl) { f.rl = rl; B.style.setProperty('--s1rl', rl + 'px'); }
     var sp = sc ? '0px' : f.X.sp ? f.X.sp() : ''; if (f.sp.style.height !== sp) f.sp.style.height = sp;

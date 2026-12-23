@@ -390,7 +390,7 @@ function vShow(sh, y) {
      episode's season and plays on through it. Its silent clip plays (phones too) only when Zale has passed it (SHOW_CLIP_OK -> hok). */
   var pv = s.hv && s.hok && !NOPV, he = s.he != null ? E[s.he] : null;
   var hl = he ? '<p class="sx-sh-a"><b>' + esc(band(he)) + '</b><span>' + esc([yl(he[3]), he[2]].filter(Boolean).join(' · ')) + '</span></p>' : '';
-  if (PHONE()) return glHero(sh, y) + '<div class="sx-body"><div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div><div class="sx-season"></div></div>';
+  if (GLH()) return glHero(sh, y) + '<div class="sx-body"><div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div><div class="sx-season"></div></div>';
   return backBar(backLab()) + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.hv + '"' : '') + '>' + (he ? '<button type="button" class="sx-sh-b" data-she="' + s.he + '" aria-label="Play ' + esc(cap(he)) + '">' : '') + (s.im ? pic(s.hi || s.im, s.ph || s.po, false) : '') + '<span class="sx-shade"></span>' + (he ? RING + '</button>' : '') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n">' + (SERMARK[s.t] ? '<img class="sx-shi" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series_svg/gold/' + SERMARK[s.t] + '.svg">' : '') + esc(s.t) + '</h1>' + hl + '</div></section>'
     + '<div class="sx-body">' + (s.ln ? '<p class="sx-line">' + esc(s.ln) + '</p>' : '')
     + '<div class="sx-acts"><button type="button" class="sx-btn sx-pri sx-play">' + ICON.play + '<span>Play</span></button><button type="button" class="sx-btn sx-shuf">' + ICON.shuf + '<span>Shuffle</span></button></div>'
@@ -417,7 +417,7 @@ function drawSeason() {
     var os = li.querySelector('.sx-oser'); if (os) os.textContent = 'Episode ' + (p + 1);
     [].forEach.call(li.querySelectorAll('.sx-os,.sx-er-s'), function (q) { var t = q.textContent.trim(); if (/^(pt \d|full set|title tbd)/i.test(t)) q.remove(); else if (t && t.charAt(0) !== '\u201c') q.textContent = '\u201c' + t + '\u201d'; });
     var m = li.querySelector('.sx-er-m'); if (m && VIEW !== 'chan') m.textContent = 'S' + y + ' \u00b7 E' + (p + 1); });
-  if (PHONE()) glSync();
+  if (GLH()) glSync();
 }
 /* round 16 (Zale Dec 7 22:20): each season has its own headliner. The hero swaps to that season's top act with a picture (the show's cover act
    when it played that year) and plays that act's silent clip when it has one. Same photo-and-name look as before. */
@@ -446,7 +446,7 @@ function chanYears(id) { return Object.keys(chanOf(id).sea || {}).filter(functio
 function vChan(id, y) {
   var c = chanOf(id), ys = chanYears(id); y = y && ys.indexOf(y) >= 0 ? y : ys[0]; CHC = { id: id, t: c.t, y: y };
   /* round 12: like a show hero, the channel names its hero act, the year and the song; its play opens that episode's own show and season */
-  if (PHONE()) { CHC.st = ''; return chHero(id); }   /* Dec 22 (Zale 00:21, 12:58, 16:26): Discoveries, Legends and Deep cuts are series like any other: photos, glass panel, one long list, a style filter, no years */
+  if (GLH()) { CHC.st = ''; return chHero(id); }   /* Dec 22 (Zale 00:21, 12:58, 16:26): Discoveries, Legends and Deep cuts are series like any other: photos, glass panel, one long list, a style filter, no years */
   var he = c.he != null ? E[c.he] : null;
   var hl = he ? '<p class="sx-sh-a"><b>' + esc(band(he)) + '</b><span>' + esc([yl(he[3]), he[2]].filter(Boolean).join(' · ')) + '</span></p>' : '';
   return backBar(backLab()) + '<section class="sx-sh-hero sx-media sx-chh">' + (he ? '<button type="button" class="sx-sh-b" data-she="' + c.he + '" aria-label="Play ' + esc(cap(he)) + '">' + pic(c.him || c.im, c.hpo || c.po, false) + '<span class="sx-shade"></span>' + RING + '</button>' : pic(c.im, c.po, false) + '<span class="sx-shade"></span>') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">Channel · ' + plural(ys.length, 'season') + (STY ? ' · ' + esc(STY) : '') + '</p><h1 class="sx-d sx-sh-n">' + esc(c.t) + '</h1>' + hl + '</div></section>'
@@ -525,6 +525,7 @@ var STACK = [];
 /* Dec 12 19:15 (Zale: "show = player page"): on a phone the player is the show page. A show or episode tap opens the player with its
    season context and leaves Watch where it was, so back (or the dock) returns to where the tap came from, never to the old show page. */
 var CUE = 0;   /* Dec 12 20:15: a series tile on a phone opens cued (year-page opening), not playing */
+function GLH() { try { return PHONE() || (!!window.__S1 && matchMedia('(min-width:900px)').matches); } catch (x) { return false; } }   /* Dec 22: series open the same way on a computer */
 function PHONE() { try { return matchMedia('(max-width:899px) and (min-height:521px)').matches; } catch (x) { return false; } }
 /* Dec 18 (Zale 03:21): the desktop player is now the series card (shows, seasons, episodes, back and X), so on every screen a show or an
    episode opens straight in the player; the old in-page show page under it made Back land on a stale Galaxy Barn page */
@@ -801,7 +802,7 @@ function glHero(sh, y) {
   var pic0 = e0 && e0[5] ? iurl(e0[5]) : (sea && sea.p ? iurl(sea.p[0]) : (s.hi || s.im ? iurl(s.hi || s.im) : '')), po = e0 && e0[5] ? (typeof pofix === 'function' ? pofix(e0[5], e0[6] || '') : e0[6] || '') : (sea && sea.p ? sea.p[1] || '' : '');
   var mk = SERMARK[s.t] ? 'tools/lineup_2027_r1/img/series_svg/' + SERMARK[s.t] + '.svg' : (s.si ? String(s.si).replace('/gold/', '/') : '');
   var PL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>', UP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
-  return '<section class="sx-gl" data-sh="' + sh + '" data-y="' + esc(y) + '">' + (pic0 ? '<img class="sx-glp" src="' + esc(pic0) + '" alt="" style="object-position:' + esc(po || '50% 40%') + '">' : '') +
+  return '<section class="sx-gl" data-k="' + esc(kicker(s)) + '" data-sh="' + sh + '" data-y="' + esc(y) + '">' + (pic0 ? '<img class="sx-glp" src="' + esc(pic0) + '" alt="" style="object-position:' + esc(po || '50% 40%') + '">' : '') +
     '<video class="sx-glv" muted loop playsinline hidden></video><i class="sx-glfd"></i><i class="sx-glsc"></i>' +
     /* Dec 20 (Zale 00:10 via ds-796/801 #7, entry_mock_v2): back and share circles on the photo (no back bar over the app's own header);
        the episode in the picture rides on the photo with the gold play disc; the card is the series: mark, name (no kicker), its hook whole,

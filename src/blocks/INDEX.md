@@ -22,6 +22,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0014-entry-fold.js` | first screen | One entry card that folds (Zale Dec 20 15:30-15:37, R019; owned by Design: Sitewide Rules under R010). |
 | `start/0015-one-lock.js` | first screen | ONE LOCK (Zale Dec 22 12:58 to 16:22: "it's literally every series"; standard: photo-catalog/design_specs/shelf_standard_dec22_draft1.md, sections 2 to 4). |
 | `start/0016-one-lock-farm.js` | first screen | ONE LOCK, the Farm (Zale Dec 22 12:58 to 16:34; standard section 5). |
+| `start/0017-one-lock-computer.js` | first screen | ONE LOCK, COMPUTER (Zale Dec 22 18:38 "Yes" to the four computer pictures, work/design_studio/computer_1..4_dec22_draft1.png). |
 | `start/0015-home-doors.js` | first screen | Home doors (Zale, Dec 20 18:12-18:20, design_studio; R022): every card on Home looks like the page it opens. |
 | `start/0020-yt-no-hq720-list.js` | first screen | YouTube videos that have no large (hq720) thumbnail: the site asks for the smaller one instead (list made by tools/check_video_thumbs.py). |
 | `start/0029-fms-test-switch.js` | first screen | TEST TICKET SYSTEM SWITCH (Zale, Dec 10 2026: "build it, behind a test switch"). |

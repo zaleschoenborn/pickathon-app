@@ -1031,7 +1031,7 @@
   // the count. The switch, style filter and days are not on the card: they live in Design Studio's bottom console once you scroll. Rows 2-3
   // follow the band in the picture. Scrolling fades the card away; it never slides off the top. .ds-g* rules are copied into the shadow root.
   (function () {
-    if (!window.matchMedia || !matchMedia('(max-width: 899px)').matches) return;
+    if (!window.matchMedia || (!matchMedia('(max-width: 899px)').matches && !window.__S1)) return;   /* Dec 22: the computer opens with the same panel (0017) */
     var IF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>';
     var IPL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
     var IUP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
@@ -1057,7 +1057,7 @@
       op.classList.add('gl');
       var ph = op.querySelectorAll('.ss-ph');
       var D = (window.__pkSeriesData && window.__pkSeriesData(key)) || {};
-      var nPlay = lu.querySelectorAll('.ss-c[data-an]' + (y27 ? '[data-lu="music"]' : '[data-u]')).length;
+      var nPlay = lu.querySelectorAll('.ss-c[data-an]' + (y27 ? '[data-lu="music"]' : '')).length;
       var scrim = document.createElement('i'); scrim.className = 'gl-scrim'; scrim.setAttribute('aria-hidden', 'true');
       var dots = document.createElement('div'); dots.className = 'gl-dots'; dots.setAttribute('aria-hidden', 'true');
       dots.innerHTML = [].map.call(ph, function () { return '<i></i>'; }).join('');
@@ -1088,7 +1088,7 @@
         var n = !vid.hidden && vid._n ? vid._n : (on ? on.dataset.n || '' : '');
         if (n !== cur || !C._bl && BL && BL._d) { cur = n; C._bl = !!(BL && BL._d); var pf = ON.querySelector('.gl-pf'); pf.querySelector('b').textContent = n; pf.querySelector('small').textContent = n ? line(n) : ''; pf.hidden = !n;
           var pb = ON.querySelector('.gl-p'); pb.hidden = !n || !cardOf(n); pb.setAttribute('aria-label', 'Play ' + n); }
-        var m = api(); if (m) { var T = m.title(), f = T.title !== 'All music' && T.title !== 'Everything' ? T.title + (T.more ? ' ' + T.more : '') : '', vis = [].filter.call(lu.querySelectorAll('.ss-c[data-an]' + (y27 ? '[data-lu="music"]' : '[data-u]')), function (x) { return !x.hidden; }),
+        var m = api(); if (m) { var T = m.title(), f = T.title !== 'All music' && T.title !== 'Everything' ? T.title + (T.more ? ' ' + T.more : '') : '', vis = [].filter.call(lu.querySelectorAll('.ss-c[data-an]' + (y27 ? '[data-lu="music"]' : '')), function (x) { return !x.hidden; }),
             lc = (f ? f + ' \u00b7 ' + vis.length : vis.length + ' acts'), le = C.querySelector('.gl-lc'); if (le.textContent !== lc) le.textContent = lc;
           if (y27) { var nh = '<p class="gl-nk">' + esc2(f || 'The 2027 Lineup') + '</p>' + vis.slice(0, 12).map(function (x) { return '<b>' + esc2(x.dataset.an) + '</b>'; }).join(''); if (NM._h !== nh) { NM._h = nh; NM.innerHTML = nh; } } }
         if (C.offsetHeight) op.style.setProperty('--gl-ch', C.offsetHeight + 'px');
