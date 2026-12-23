@@ -3533,7 +3533,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 #pkgl .pkgl-a27 i{display:inline-block;margin-top:12px;font:800 14px/1 var(--ds-font,'Bricolage Grotesque');font-style:normal;color:#F2CF62;min-height:24px}
 #pkgl .pkgl-arow{cursor:default}
 }
-@media all{#pkgl .pkgl-arow .pkgl-rt{flex:1;min-width:0;overflow-wrap:anywhere}#pkgl .pkgl-arow .pkgl-rt small{white-space:normal}}
+@media all{#pkgl .pkgl-hrow .pkgl-rt,#pkgl .pkgl-arow .pkgl-rt{flex:1;min-width:0;overflow-wrap:anywhere}#pkgl .pkgl-hrow .pkgl-rt small,#pkgl .pkgl-arow .pkgl-rt small{white-space:normal}}
 @media all{#pkgl .pkgl-arow{box-sizing:border-box;width:100%}}
 @media all{
 #pkgl .pkgl-none .pkgl-nol{margin:12px 0 4px;font:600 15px/1.4 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6}

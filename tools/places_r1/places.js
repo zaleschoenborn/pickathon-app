@@ -2176,21 +2176,31 @@
   function glDayOf(f) { var w = String(f || '').slice(0, 3); return GLWD[w] || [w, '']; }
   function glArt(box, ks) {
     var Y = {}; ks.forEach(function (k) { var b = BC && BC[k]; if (!b) return; (b.years || []).forEach(function (y) { var wl = (b.wl || {})[y[0]] || []; (Y[y[0]] = Y[y[0]] || []).push({ k: k, y: y[0], t: wl[0] || y[1] || '', d: wl[1] || '', i: y[2], p: y[3] || '50% 50%', c: ((b.csl || {})[y[0]] || [])[0] }); }); });
-    var yrs = Object.keys(Y).sort().reverse(), one = GL.mode === 'place', n = 0;
+    GLQ = []; var yrs = Object.keys(Y).sort().reverse(), one = GL.mode === 'place', n = 0;
     var h = '<section class="pkgl-day pkgl-art27"><h3>2027 <span>Next summer</span></h3><button type="button" class="pkgl-a27" data-pl="bwp"><b>' + esc(one ? 'What gets built at ' + glNm(ks[0]) + ' next?' : 'What gets built next?') + '</b><span>Every summer, architects and builders design something new on the farm, then it moves on to a home in the community. Build the 2027 one with us.</span><i>Build with us</i></button></section>';
-    yrs.forEach(function (y) { h += '<section class="pkgl-day" data-gld="a' + y + '"><h3>' + y + '</h3>' + Y[y].map(function (z) { n++; return '<div class="pkgl-row pkgl-arow"><span class="pkgl-th"><img src="' + esc(z.i) + '" alt="" loading="lazy" style="object-position:' + esc(z.p) + '"></span><span class="pkgl-rt"><b>' + esc(z.t || (glNm(z.k) + ' ' + y)) + '</b>' + (one ? '' : '<em>' + esc(glNm(z.k)) + '</em>') + (z.d ? '<small>' + esc(z.d) + '</small>' : '') + '</span></div>'; }).join('') + '</section>'; });
+    yrs.forEach(function (y) { h += '<section class="pkgl-day" data-gld="a' + y + '"><h3>' + y + '</h3>' + Y[y].map(function (z) { n++; var qi = glQ({ n: z.t || (glNm(z.k) + ' ' + y), i: z.i, k: z.k, id: 'build-' + z.k + '-' + y, b: z.k + '-' + y, w: y, d: z.d }); return '<button type="button" class="pkgl-row pkgl-hrow" data-glq="' + qi + '"><span class="pkgl-th"><img src="' + esc(z.i) + '" alt="" loading="lazy" style="object-position:' + esc(z.p) + '"></span><span class="pkgl-rt"><b>' + esc(z.t || (glNm(z.k) + ' ' + y)) + '</b>' + (one ? '' : '<em>' + esc(glNm(z.k)) + '</em>') + (z.d ? '<small>' + esc(z.d) + '</small>' : '') + '</span></button>'; }).join('') + '</section>'; });
     box.innerHTML = h; GL.n = n; GL.first = null; glCard(); glSer();
   }
+  /* Dec 22 18:25: Food, Drinks, Craft, Curation and Art rows open the shared player page, the same body as every act (stills, no video) */
+  var LPM = {}, GLQ = [], LPG = /*@LPG*/null || { n: {}, b: {} };   /* name -> page file, tools/places_r1/make_listing_pages.py */
+  function glKeys() {   /* the player asks __lxKey for an act's page; listings and builds without one answer with ours */
+    var f0 = window.__lxKey; if (typeof f0 !== 'function' || f0.__farm) return;
+    var f = function (R, cur, st) { var m = R === 'act' && cur && LPM[cur.n]; return m ? 'a/' + m : f0.apply(this, arguments); }; Object.keys(f0).forEach(function (k) { f[k] = f0[k]; }); f.__farm = 1; window.__lxKey = f;
+  }
+  function glOpen(i) { var q = GLQ[i]; if (!q || !window.__pkRadio) return; glKeys(); window.__pkRadio(GLQ.map(function (z) { return Object.assign({}, z); }), glNm(q._pk), true, null, { key: 'plc:' + q._pk, show: glNm(q._pk) + ' ' + XN(GL.e), mark: 'i/embl/' + q._pk + '-line.svg' }, i); }
+  function glQ(z) { var pg = z.b ? LPG.b[z.b] : LPG.n[z.ap] || LPG.n[z.n]; if (pg) LPM[z.n] = pg; GLQ.push({ still: true, a: z.n, c: z.n, s: '', k: null, y: '', th: z.i || '', ep: 0, vn: glNm(z.k), _k: z.id, _pk: z.k, kick: glNm(z.k) + (z.w ? ' \u00b7 ' + z.w : ''), h: z.d || '' }); return GLQ.length - 1; }
   function glHeld(e, k) {
+    GLQ = [];
     var D = data() || {}, A = D.artists || {}, WD = { Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }, by = {}, un = [], n = 0, h = '', timed = 0;
-    var cell = function (r, t) { var a = A[r.a] || {}, g = (r.st || []).slice(0, 2).join(', ') || r.k || ''; n++;
-      return '<div class="pkgl-row pkgl-arow' + (a.i ? '' : ' pkgl-noim') + '"><span class="pkgl-th' + (a.lg ? ' lg' : '') + '">' + (a.i ? '<img src="' + esc(a.i) + '" alt="" loading="lazy">' : '<i class="pkgl-ini" aria-hidden="true">' + esc(String(r.n).replace(/^(the|dj|chef) /i, '').charAt(0).toUpperCase()) + '</i>') + (t ? '<b>' + esc(t) + '</b>' : '') + '</span><span class="pkgl-rt"><strong>' + esc(r.n) + '</strong>' + (a.ol || g ? '<small>' + esc(a.ol || g) + '</small>' : '') + '</span></div>'; };
+    var cell = function (r, t, d) { var a = A[r.a] || {}, bx = BIOX[r.art], g = (r.st || []).slice(0, 2).join(', ') || r.k || ''; n++; if (!a.i) { a = Object.assign({}, a, bx && bx.i ? { i: bx.i, lg: bx.lg } : {}); if (!a.i) { var G9 = glGal(e, k); if (G9.length && e !== 'Craft') a.i = G9[n % G9.length].i; } }   /* Lineup's bio photo first, then a photo of that food or drink spot */
+      var qi = glQ({ n: r.n, i: a.i, k: k, id: r.a || r.app, ap: r.ms ? r.app : '', w: t ? d + ' ' + t : r.ms ? r.k : 'Open all weekend', d: a.ol || (r.ms && r.d) || g });
+      return '<button type="button" class="pkgl-row pkgl-hrow' + (a.i ? '' : ' pkgl-noim') + '" data-glq="' + qi + '"><span class="pkgl-th' + (a.lg ? ' lg' : '') + '">' + (a.i ? '<img src="' + esc(a.i) + '" alt="" loading="lazy">' : '<i class="pkgl-ini" aria-hidden="true">' + esc(String(r.n).replace(/^(the|dj|chef) /i, '').charAt(0).toUpperCase()) + '</i>') + (t ? '<b>' + esc(t) + '</b>' : '') + '</span><span class="pkgl-rt"><strong>' + esc(r.n) + '</strong>' + (a.ol || g || r.d ? '<small>' + esc(a.ol || (r.ms && r.d) || g) + '</small>' : '') + '</span></button>'; };
     var t12 = function (t) { var q = +t.slice(0, 2), m = t.slice(3, 5); return (q % 12 || 12) + (m !== '00' ? ':' + m : '') + ' ' + (q < 12 ? 'AM' : 'PM'); };
     pAt(k, e).forEach(function (r) { var S = (r.sl || []).filter(function (x) { return hk26(x.w).indexOf(k) >= 0; }); if (!S.length) { if (!(r.sl || []).length) un.push(r); return; } S.forEach(function (x) { (by[x.d] = by[x.d] || []).push({ r: r, s: x.s }); }); });
     ['Thu', 'Fri', 'Sat', 'Sun'].forEach(function (d) { var L = by[d]; if (!L) return; timed = 1; L.sort(function (a, b) { return pOrd(a.s) - pOrd(b.s); }); GL.days.push({ id: 'h' + d, w: [d, (GLWD[d] || [d, ''])[1]] });
-      h += '<section class="pkgl-day" data-gld="h' + d + '"><h3>' + WD[d] + '</h3>' + L.map(function (q) { return cell(q.r, t12(q.s)); }).join('') + '</section>'; });
+      h += '<section class="pkgl-day" data-gld="h' + d + '"><h3>' + WD[d] + '</h3>' + L.map(function (q) { return cell(q.r, t12(q.s), d); }).join('') + '</section>'; });
     var sec = function (t, L) { if (!L.length) return ''; L = L.slice().sort(function (a, b) { return ((A[a.a] || {}).i ? 0 : 1) - ((A[b.a] || {}).i ? 0 : 1) || (a.n < b.n ? -1 : 1); }); return '<section class="pkgl-day"><h3>' + esc(t) + '</h3>' + L.map(function (r) { return cell(r, ''); }).join('') + '</section>'; };
-    h += sec('Open all weekend', un);
+    h += sec(un.length && un[0].ms ? (e === 'Mission' ? 'Where the builds go' : 'All weekend') : 'Open all weekend', un);
     var n0 = n; if (e === 'Food' && h) h += sec('Drinks', pAt(k, 'Drinks').filter(function (r) { return !r.mock; }));
     return { h: h, n: n0, timed: timed };
   }
@@ -2315,6 +2325,7 @@
       if (t.classList.contains('pkgl-schrow')) { var sc7 = $('.pkgl-sc', el); sc7.scrollTo({ top: Math.round(window.innerHeight * 0.55), behavior: calm() ? 'auto' : 'smooth' }); return; }
       if ((t.classList.contains('pkgl-play') || t.classList.contains('pkgl-up')) && GL.first && window.__pkPlacePlay) { window.__pkPlacePlay(GL.first.k, GL.first.key, glLk(GL.e), { show: glNm(GL.k) + ' ' + XN(GL.e), mark: 'i/embl/' + GL.k + '-line.svg', play: t.classList.contains('pkgl-play') }); return; }
       var stb = ev.target.closest('[data-glst]'); if (stb) { ev.stopPropagation(); var sid = stb.getAttribute('data-glst'); try { if (STARS[sid]) delete STARS[sid]; else STARS[sid] = 1; } catch (e9) { } var on9 = !!STARS[sid]; stb.setAttribute('aria-pressed', on9); stb.classList.toggle('on', on9); return; }
+      if (t.hasAttribute('data-glq')) { glOpen(+t.getAttribute('data-glq')); return; }
       if (t.classList.contains('pkgl-row')) { var rr = t.getAttribute('data-glr').split('|'); if (window.__pkPlacePlay) window.__pkPlacePlay(rr[0], rr[1], glLk(GL.e), { show: glNm(rr[0]) + ' ' + XN(GL.e), mark: 'i/embl/' + rr[0] + '-line.svg' }); return; }
     });
     var ph = $('.pkgl-hero', el), sc = $('.pkgl-sc', el), sx = 0, sy = 0, st = 0;
