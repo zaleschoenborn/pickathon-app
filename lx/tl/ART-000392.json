@@ -1,13 +1,13 @@
 {
  "art_id": "ART-000392",
  "name": "Edna Vazquez",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/ednavazquez.html"
@@ -62,13 +62,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/57f4fd11a274.jpg",
-   "play": "YHJ1Ir36QDiw",
+   "play": "V172469699/d8729c9f40",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 3:30 pm",
      "photo": "tools/lineup_2027_r1/img/57f4fd11a274.jpg",
-     "play": "YHJ1Ir36QDiw"
+     "play": "V172469699/d8729c9f40"
     },
     {
      "stage": "Galaxy Barn",
@@ -78,21 +78,21 @@
     },
     {
      "stage": "Pumphouse Sessions",
-     "when": "Sola Soy",
+     "when": "Psicodelica",
      "photo": "tools/lineup_2027_r1/img/5c6d59bb4b3b.jpg",
-     "play": "YGoKhuzYBgSc"
+     "play": "V162728297/728702b148"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Volver",
      "photo": "https://i.ytimg.com/vi/5_y8JmbwVfE/maxres1.jpg",
-     "play": "Y5_y8JmbwVfE"
+     "play": "V148139813/dc44c0c5a9"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "Sola Soy",
      "photo": "tools/lineup_2027_r1/img/1d13955f849e.jpg",
-     "play": "YhzWWIRTbazI"
+     "play": "V1257569729/35ba7e0ceb"
     }
    ],
    "when": "pickathon",

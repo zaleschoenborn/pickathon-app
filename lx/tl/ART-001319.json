@@ -1,13 +1,13 @@
 {
  "art_id": "ART-001319",
  "name": "Warpaint",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/warpaint.html"
@@ -40,6 +40,30 @@
    "bold": [],
    "line": "The band forms in Los Angeles",
    "ital": [],
+   "show": true
+  },
+  {
+   "date": "2004-02",
+   "y": 2004,
+   "m": 2,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Warpaint formed on Valentine's Day, February 14, 2004.",
+   "copy_text": "",
+   "source": "RET:D23C-0025",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Warpaint formed on Valentine's Day"
+   ],
+   "line": "Warpaint formed on Valentine's Day, February 14, 2004.",
+   "ital": [
+    "Warpaint formed"
+   ],
    "show": true
   },
   {
@@ -129,7 +153,13 @@
      "stage": "Woods Stage",
      "when": "Sun 9:20 pm",
      "photo": "tools/lineup_2027_r1/img/428a9895950c.jpg",
-     "play": "Yj-6hVhnOWD0"
+     "play": "V131588004/5fa32d64a5"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "",
+     "play": "V109335934/1c0782579b"
     }
    ],
    "when": "pickathon",
@@ -331,30 +361,6 @@
    "bold": [],
    "line": "Radiate Like This made year-end lists at Les Inrocks, NME and Rough Trade UK",
    "ital": [],
-   "show": false
-  },
-  {
-   "date": "2022-04",
-   "y": 2022,
-   "m": 4,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Heart Tax on Jennys, Caroline",
-   "copy_text": "",
-   "source": "ALB-003847",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [
-    "Released Heart Tax on Jennys"
-   ],
-   "line": "Released Heart Tax on Jennys, Caroline",
-   "ital": [
-    "Released Heart Tax"
-   ],
    "show": false
   },
   {

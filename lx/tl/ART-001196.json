@@ -1,21 +1,23 @@
 {
  "art_id": "ART-001196",
  "name": "The Last Artful, Dodgr",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2017
+ ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/lastartfuldodgr.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 9,
   "repeats": 0,
   "rooms": 1,
   "first_reach": 1,
-  "with_copy_text": 4
+  "with_copy_text": 5
  },
  "story": null,
  "beats": [
@@ -70,6 +72,54 @@
    "date": "2017",
    "y": 2017,
    "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Months after Bone Music",
+   "copy_text": "Months after Bone Music",
+   "source": "lineup:lastartfuldodgr:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/2ca786cecf7f.jpg",
+   "play": "V259294133/0e1aea462c",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Fri 11:40 pm",
+     "photo": "tools/lineup_2027_r1/img/2ca786cecf7f.jpg",
+     "play": "V259294133/0e1aea462c"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 3:20 pm",
+     "photo": "tools/lineup_2027_r1/img/c4d5bec4c699.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "LLC",
+     "photo": "tools/lineup_2027_r1/img/3b17860d1802.jpg",
+     "play": "V1257577746/13bd24907c"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Jazz Crimes",
+     "photo": "tools/lineup_2027_r1/img/7a0f204231a9.jpg",
+     "play": "V247868731/d6351b174f"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Months after Bone Music",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
    "kind": "before",
    "rank": 3,
    "checked": "yes",
@@ -112,26 +162,24 @@
    "show": true
   },
   {
-   "date": "2018-11",
-   "y": 2018,
-   "m": 11,
+   "date": "2019-03",
+   "y": 2019,
+   "m": 3,
    "kind": "album",
    "rank": 2,
    "checked": "no",
-   "text": "Released Oxnard on Aftermath, OBE, 12Tone",
+   "text": "Released Black Beans on Dirty Science",
    "copy_text": "",
-   "source": "ALB-002011",
+   "source": "ALB-002175",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": [
-    "Released Oxnard on Aftermath"
-   ],
-   "line": "Released Oxnard on Aftermath, OBE, 12Tone",
+   "bold": [],
+   "line": "Released Black Beans on Dirty Science",
    "ital": [
-    "Released Oxnard"
+    "Released Black Beans"
    ],
    "show": false
   },

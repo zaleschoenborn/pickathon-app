@@ -1,14 +1,14 @@
 {
  "art_id": "ART-000105",
  "name": "Blossom",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016,
   2018
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/blossom.html"
@@ -43,7 +43,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/7e0ff342194b.jpg",
-   "play": "YAajbWx1TwJs",
+   "play": "V1257572232/4680ae8370",
    "sets": [
     {
      "stage": "Mt Hood Stage",
@@ -61,13 +61,19 @@
      "stage": "Slab Sessions",
      "when": "Acouasm ft. Myke Bogan",
      "photo": "tools/lineup_2027_r1/img/9c4550b0cb80.jpg",
-     "play": "YAajbWx1TwJs"
+     "play": "V1257572232/4680ae8370"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Black Magic Woman",
      "photo": "",
      "play": "V183743878/387b2da116"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Luna 2016- Broadcast Cut",
+     "photo": "https://i.vimeocdn.com/video/586294844-ebbf5d127e9e23140687aad1d1212055cf7cf87101113d039c6372c0632475d2-d_1280x720.jpg",
+     "play": "V178606108/7b5354b0f7"
     }
    ],
    "when": "pickathon",
@@ -174,7 +180,7 @@
    "bold": [],
    "line": "",
    "ital": [],
-   "show": false
+   "show": true
   },
   {
    "date": "2018",

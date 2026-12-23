@@ -1,14 +1,14 @@
 {
  "art_id": "ART-001314",
  "name": "Vivian Leva & Riley Calcagno",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019,
   2022
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/vivianlevarileycalcagno.html"
@@ -60,13 +60,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/8bdcf6f57cda.jpg",
-   "play": "YsM27jnkLtI8",
+   "play": "V389322061/dbc0b17c18",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 2:40 pm",
      "photo": "tools/lineup_2027_r1/img/8bdcf6f57cda.jpg",
-     "play": "YsM27jnkLtI8"
+     "play": "V389322061/dbc0b17c18"
     },
     {
      "stage": "Woods Stage",
@@ -78,19 +78,19 @@
      "stage": "Set",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/917bae0134b3.jpg",
-     "play": "YhiR2GerO2ag"
+     "play": "V1257581151/8c2accd2ac"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Why Don&#x27;t You Introduce Me....",
      "photo": "https://i.ytimg.com/vi/0ZHmKgqQmpY/maxres1.jpg",
-     "play": "Y0ZHmKgqQmpY"
+     "play": "V379137491/dd84f3ce4b"
     },
     {
      "stage": "On The Farm Sessions",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/f68d71d29b36.jpg",
-     "play": "V357938605/37e33fcd2a"
+     "when": "Hallowed Hearts Slamming Doors -On the Farm Sessi",
+     "photo": "https://i.vimeocdn.com/video/987025491-14e9643a76979c0700e383bd2e166ce7fec1860b9ed385e116b364b1ffa39e07-d_1280x720.jpg",
+     "play": "V474786066/c6e22886e8"
     }
    ],
    "when": "pickathon",

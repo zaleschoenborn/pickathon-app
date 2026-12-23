@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000651",
  "name": "Kamasi Washington",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/kamasiwashington.html"
  },
  "counts": {
-  "beats": 21,
+  "beats": 19,
   "repeats": 0,
   "rooms": 4,
   "first_reach": 4,
@@ -62,25 +62,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/323a003df236.jpg",
-   "play": "Yz4fsm1Q8ZzU",
+   "play": "V147422828/8ac703e3d4",
    "sets": [
     {
      "stage": "Mountain Stage",
      "when": "Fri 6:20 pm",
      "photo": "tools/lineup_2027_r1/img/323a003df236.jpg",
-     "play": "Yz4fsm1Q8ZzU"
+     "play": "V147422828/8ac703e3d4"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Fri 11:20 pm",
      "photo": "tools/lineup_2027_r1/img/179e63e69bc5.jpg",
-     "play": "YCQXIBgn-0lM"
+     "play": "V161256528/76dca192ea"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Final Thought",
      "photo": "https://i.ytimg.com/vi/Tzv-FvNfvMQ/maxres3.jpg",
-     "play": "YTzv-FvNfvMQ"
+     "play": "V147422828/8ac703e3d4"
     }
    ],
    "when": "pickathon",
@@ -197,28 +197,6 @@
    "bold": [],
    "line": "",
    "ital": [],
-   "show": false
-  },
-  {
-   "date": "2018-02",
-   "y": 2018,
-   "m": 2,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Everything Is Recorded by Richard Russell on XL",
-   "copy_text": "",
-   "source": "ALB-001742",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released Everything Is Recorded by Richard Russell on XL",
-   "ital": [
-    "Released Everything Is Recorded by Richard Russell"
-   ],
    "show": false
   },
   {
@@ -473,30 +451,6 @@
    "line": "Released The Prophet and the Madman on Brainfeeder",
    "ital": [
     "Released The Prophet and the Madman"
-   ],
-   "show": false
-  },
-  {
-   "date": "2026-08",
-   "y": 2026,
-   "m": 8,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Before the World Blows on Control Freaq, Young",
-   "copy_text": "",
-   "source": "ALB-007284",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [
-    "Released Before the World Blows on Control Freaq"
-   ],
-   "line": "Released Before the World Blows on Control Freaq, Young",
-   "ital": [
-    "Released Before the World Blows"
    ],
    "show": false
   }

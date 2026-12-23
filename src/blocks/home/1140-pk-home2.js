@@ -4125,10 +4125,28 @@ window.pkClimbRank = function (C, dd) {
     'Mac DeMarco': 'a6hq2Lmye6Y',
     Geese: 'od1xwGypfYY',
   };
-  function pvSame(n, u) {
+  /* Dec 23: Lineup & Watch now point most episodes at the Vimeo copy of the same stage song, so a loop also counts as the episode's
+     when it was cut from that same performance (act, year and song, per the Video Ledger). */
+  var PVSONG = {
+    'Billy Strings': '2015|meet me at the creek|billy strings & don julin',
+    'Tyler Childers': '2019|house fire',
+    'Leon Bridges': '2015|flowers',
+    'Goth Babe': '2022|encinitas',
+    'Gregory Alan Isakov': '2014|saint valentine',
+    'The Marías': '2019|superclean',
+    Khruangbin: '2019|people everywhere (still alive)',
+    'Big Thief': '2017|real love',
+    'Black Pumas': '2018|black moon rising',
+    'Mac DeMarco': '2014|freaking out the neighborhood',
+  };
+  function pvSame(n, u, ep) {
     var v = vidOf(u || ''),
       id = v && (v.yt || v.vm);
-    return !!id && PVSRC[n] === id;
+    if (id && PVSRC[n] === id) return true;
+    var k = PVSONG[n];
+    if (!k || !ep || !ep.s) return false;
+    var parts = k.split('|');
+    return String(ep.y) === parts[0] && parts.slice(1).indexOf(String(ep.s).toLowerCase().trim()) >= 0;
   }
   var VU2 = {};
   var PVT = 0,
@@ -4245,7 +4263,7 @@ window.pkClimbRank = function (C, dd) {
           wi = c.querySelector('[data-i]'), /* Dec 21: the card's index lives on its Watch button (Dec 20 change), not on the photo; reading the photo gave every card the first act's loop */
           bi = wi ? +wi.getAttribute('data-i') : -1,
           a = L[bi],
-          pv = a && PV[a.n + '|' + a.y] && pvSame(a.n, a.vu) ? PV[a.n + '|' + a.y] : '',
+          pv = a && PV[a.n + '|' + a.y] && pvSame(a.n, a.vu, a.ep) ? PV[a.n + '|' + a.y] : '',
           src = pv ? 'v/pv/' + pv + '.mp4' : '';
         if (c.querySelector('video.h2-cc-pv')) return;
         pvOff(r);

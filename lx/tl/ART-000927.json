@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000927",
  "name": "Patrick Watson",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/patrickwatson.html"
  },
  "counts": {
-  "beats": 22,
+  "beats": 23,
   "repeats": 2,
   "rooms": 4,
   "first_reach": 4,
@@ -324,12 +324,12 @@
      "stage": "Mt Hood Stage",
      "when": "Sat 5:30 pm",
      "photo": "tools/lineup_2027_r1/img/94a357ed4e25.jpg",
-     "play": "Y38v4SVbGSlA"
+     "play": "V208608950/cbb8495f78"
     },
     {
      "stage": "Luna Sessions",
      "when": "Big Bird In A Small Cage",
-     "photo": "tools/lineup_2027_r1/img/0722ed944b83.jpg",
+     "photo": "https://i.vimeocdn.com/video/609189169-03ae76b315e4b70a1ccff99dd8bf0a894fbb84976dfce2768303959b6609d04c-d_1280x720?&r=pad&region=us",
      "play": "V193976348/62cc43cc6a"
     }
    ],
@@ -424,6 +424,28 @@
    "ital": [
     "Released Better in the Shade"
    ],
+   "show": false
+  },
+  {
+   "date": "2024-12",
+   "y": 2024,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "In December 2024 Patrick Watson's \"Je te laisserai des mots\" became the first French-language song to reach a billion streams on Spotify.",
+   "copy_text": "",
+   "source": "RET:D23D-0001",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "Je te laisserai des mots"
+   ],
+   "line": "",
+   "ital": [],
    "show": false
   },
   {

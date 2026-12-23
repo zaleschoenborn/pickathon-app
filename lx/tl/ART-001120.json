@@ -1,13 +1,13 @@
 {
  "art_id": "ART-001120",
  "name": "Sudan Archives",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/sudanarchives.html"
@@ -122,7 +122,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/846327bf76eb.jpg",
-   "play": "Ye6dXk1pHXZI",
+   "play": "V1257580652/ea7c3423ab",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -134,13 +134,13 @@
      "stage": "Mt Hood Stage",
      "when": "Sun 2:10 pm",
      "photo": "tools/lineup_2027_r1/img/226a2a897fae.jpg",
-     "play": "Ye6dXk1pHXZI"
+     "play": "V1257580652/ea7c3423ab"
     },
     {
      "stage": "Luna Sessions",
      "when": "Did You Know",
      "photo": "https://i.ytimg.com/vi/9rpgQBctLP4/maxresdefault.jpg",
-     "play": "V369720000"
+     "play": "V369720000/d523526ae7"
     }
    ],
    "when": "pickathon",

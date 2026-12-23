@@ -1,21 +1,21 @@
 {
  "art_id": "ART-000451",
  "name": "Frazey Ford",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2010,
   2018
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/frazeyford.html"
  },
  "counts": {
   "beats": 12,
-  "repeats": 1,
+  "repeats": 2,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 7
@@ -64,13 +64,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/e19d49f9c81a.jpg",
-   "play": "YXqb3qejPmZU",
+   "play": "V1257565681/b606f5c80e",
    "sets": [
     {
      "stage": "Fir Meadows Stage",
      "when": "Sat 3:30 pm",
      "photo": "tools/lineup_2027_r1/img/e19d49f9c81a.jpg",
-     "play": "YXqb3qejPmZU"
+     "play": "V1257565681/b606f5c80e"
     },
     {
      "stage": "Galaxy Barn",
@@ -146,7 +146,7 @@
    "copy_text": "Obadiah, her solo debut, comes out on Nettwerk",
    "source": "RET:01520",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:D11d-0028",
    "copy_date": "Jul 2010",
    "when": "past",
    "future": false,
@@ -158,7 +158,7 @@
    "ital": [
     "Obadiah"
    ],
-   "show": true
+   "show": false
   },
   {
    "date": "2014",
@@ -234,7 +234,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/908a0f3c6b64.jpg",
-   "play": "YYgl8NnDUx_Y",
+   "play": "V343867545/02cceb923e",
    "sets": [
     {
      "stage": "Treeline Stage",
@@ -246,13 +246,13 @@
      "stage": "Woods Stage",
      "when": "Fri 11:20 am",
      "photo": "tools/lineup_2027_r1/img/336f50045141.jpg",
-     "play": "YYgl8NnDUx_Y"
+     "play": "V343867545/02cceb923e"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "How Can I Tell You",
      "photo": "https://i.ytimg.com/vi/M_IDOZN1F5I/maxres2.jpg",
-     "play": "YM_IDOZN1F5I"
+     "play": "V312621979/b5e91809af"
     }
    ],
    "when": "pickathon",

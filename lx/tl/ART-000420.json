@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000420",
  "name": "Ezra Furman",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016,
   2018
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/ezrafurman.html"
  },
  "counts": {
-  "beats": 20,
+  "beats": 19,
   "repeats": 2,
   "rooms": 3,
   "first_reach": 3,
@@ -234,25 +234,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/0896a31e4a98.jpg",
-   "play": "Y5M0SE8bj3sg",
+   "play": "V194777365/f683af09ff",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Sat 10:15 pm",
      "photo": "tools/lineup_2027_r1/img/0896a31e4a98.jpg",
-     "play": "Y5M0SE8bj3sg"
+     "play": "V194777365/f683af09ff"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 3:50 pm",
      "photo": "tools/lineup_2027_r1/img/89e18081daaf.jpg",
-     "play": "YLSMYyzCqnJo"
+     "play": "V216422138/8c083763a2"
     },
     {
      "stage": "Edge Sessions",
      "when": "Teddy I&#x27;m Ready",
      "photo": "tools/lineup_2027_r1/img/d4ec4f0c62c2.jpg",
-     "play": "YJPli5GXszbw"
+     "play": "V222904691/85e6161da5"
     },
     {
      "stage": "Luna Sessions",
@@ -282,13 +282,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/b24700cbabf0.jpg",
-   "play": "YKIjrX9hPPzI",
+   "play": "V318911398/b1fc90570a",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Sat 10 pm",
      "photo": "tools/lineup_2027_r1/img/b24700cbabf0.jpg",
-     "play": "YKIjrX9hPPzI"
+     "play": "V318911398/b1fc90570a"
     },
     {
      "stage": "Lucky Barn",
@@ -300,13 +300,13 @@
      "stage": "Pumphouse Sessions",
      "when": "And Maybe God Is a Train",
      "photo": "tools/lineup_2027_r1/img/e793da5a36ce.jpg",
-     "play": "YY_guaoEvFHk"
+     "play": "V335222963/943ae9ff7b"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "Maraschino Red Dress $8.99 at Goodwill",
      "photo": "https://i.ytimg.com/vi/Q735eIeLjfE/maxres3.jpg",
-     "play": "YQ735eIeLjfE"
+     "play": "V294053450/a03bab2256"
     }
    ],
    "when": "pickathon",
@@ -444,28 +444,6 @@
    "line": "The Sex Education soundtrack album",
    "ital": [],
    "show": true
-  },
-  {
-   "date": "2021-04",
-   "y": 2021,
-   "m": 4,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Homecoming on Daemon T.V",
-   "copy_text": "",
-   "source": "ALB-003047",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released Homecoming on Daemon T.V",
-   "ital": [
-    "Released Homecoming"
-   ],
-   "show": false
   },
   {
    "date": "2022",

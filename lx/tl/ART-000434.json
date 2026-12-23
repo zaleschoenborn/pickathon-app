@@ -1,13 +1,13 @@
 {
  "art_id": "ART-000434",
  "name": "Flasher",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/flasher.html"
@@ -152,7 +152,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/637d91fd6734.jpg",
-   "play": "",
+   "play": "V363685199/339eec1d59",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -165,6 +165,12 @@
      "when": "Sat 6:30 pm",
      "photo": "tools/lineup_2027_r1/img/3915f7c3fcd2.jpg",
      "play": ""
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Pressure",
+     "photo": "https://i.vimeocdn.com/video/818909232-2c4b450dacb74bfd6e77c773059add54f502f4fafb9164d059d0fe8a1953bdf7-d_1280x720.jpg",
+     "play": "V363685199/339eec1d59"
     }
    ],
    "when": "pickathon",

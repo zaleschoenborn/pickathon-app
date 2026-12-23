@@ -1,21 +1,23 @@
 {
  "art_id": "ART-001212",
  "name": "The Relatives",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2013
+ ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/relatives.html"
  },
  "counts": {
-  "beats": 6,
+  "beats": 7,
   "repeats": 0,
   "rooms": 1,
   "first_reach": 1,
-  "with_copy_text": 4
+  "with_copy_text": 5
  },
  "story": null,
  "beats": [
@@ -98,6 +100,48 @@
    "glyph": "award",
    "bold": [],
    "line": "Won Critics' Poll Artist Deserving More Attention, Living Blues",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A live set WNYC recorded",
+   "copy_text": "A live set WNYC recorded",
+   "source": "lineup:relatives:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/580c933a187f.jpg",
+   "play": "V86705015/804c48eeaa",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 9:40 pm",
+     "photo": "tools/lineup_2027_r1/img/580c933a187f.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 12:20 pm",
+     "photo": "tools/lineup_2027_r1/img/6d2d5432a525.jpg",
+     "play": "V86705015/804c48eeaa"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Your Love is Real",
+     "photo": "https://i.ytimg.com/vi/EEvv5uFBrHA/maxres2.jpg",
+     "play": "YEEvv5uFBrHA"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "A live set WNYC recorded",
    "ital": [],
    "show": true
   },

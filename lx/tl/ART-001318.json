@@ -1,14 +1,14 @@
 {
  "art_id": "ART-001318",
  "name": "Wand",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015,
   2018
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/wand.html"
@@ -132,13 +132,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/4d1d1045dc43.jpg",
-   "play": "YlgoMmLOqcDM",
+   "play": "V151469388/3b10e16c49",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 6:20 pm",
      "photo": "tools/lineup_2027_r1/img/4d1d1045dc43.jpg",
-     "play": "YlgoMmLOqcDM"
+     "play": "V151469388/3b10e16c49"
     },
     {
      "stage": "Treeline Stage",
@@ -150,7 +150,7 @@
      "stage": "Slab Sessions",
      "when": "Morning Rainbow",
      "photo": "",
-     "play": "YaN3k72DrtJM"
+     "play": "V1257571585/0098676d68"
     }
    ],
    "when": "pickathon",
@@ -214,25 +214,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/a57dd4e01347.jpg",
-   "play": "YRKkzaS8JJNs",
+   "play": "V337212039/bd890034ba",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Sat 8:10 pm",
      "photo": "tools/lineup_2027_r1/img/a57dd4e01347.jpg",
-     "play": "YRKkzaS8JJNs"
+     "play": "V337212039/bd890034ba"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 3:50 pm",
      "photo": "tools/lineup_2027_r1/img/adb6cd3d4caf.jpg",
-     "play": "YrkXjuKrgyt4"
+     "play": "V325303139/571ee50f6e"
     },
     {
      "stage": "Luna Sessions",
      "when": "I Will Keep You Up",
      "photo": "tools/lineup_2027_r1/img/7221dc06c16e.jpg",
-     "play": "YdgyDKae-3mg"
+     "play": "V310212000/91052bfdf7"
     }
    ],
    "when": "pickathon",

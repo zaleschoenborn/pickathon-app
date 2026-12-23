@@ -1,21 +1,23 @@
 {
  "art_id": "ART-001306",
  "name": "VHÖL",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2016
+ ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/vhol.html"
  },
  "counts": {
-  "beats": 5,
+  "beats": 6,
   "repeats": 0,
   "rooms": 1,
   "first_reach": 1,
-  "with_copy_text": 2
+  "with_copy_text": 3
  },
  "story": null,
  "beats": [
@@ -62,6 +64,48 @@
    "ital": [
     "Deeper Than Sky"
    ],
+   "show": true
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Teens moshing up front",
+   "copy_text": "Teens moshing up front",
+   "source": "lineup:vhol:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/8cbac0c456e6.jpg",
+   "play": "V206526473/e0f3757535",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Sat 4:50 pm",
+     "photo": "tools/lineup_2027_r1/img/8cbac0c456e6.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 5 pm",
+     "photo": "tools/lineup_2027_r1/img/53ff03dccc59.jpg",
+     "play": "V206526473/e0f3757535"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Dispatch",
+     "photo": "tools/lineup_2027_r1/img/e242d950d18e.jpg",
+     "play": "V1257575950/723cce63a2"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Teens moshing up front",
+   "ital": [],
    "show": true
   },
   {

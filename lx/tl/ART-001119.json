@@ -1,19 +1,19 @@
 {
  "art_id": "ART-001119",
  "name": "Sturgill Simpson",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/sturgillsimpson.html"
  },
  "counts": {
-  "beats": 33,
+  "beats": 35,
   "repeats": 1,
   "rooms": 5,
   "first_reach": 5,
@@ -62,13 +62,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/550de9d75290.jpg",
-   "play": "YHMB3sfvrFKc",
+   "play": "V1257567460/c51791990f",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 4:20 pm",
      "photo": "tools/lineup_2027_r1/img/550de9d75290.jpg",
-     "play": "YHMB3sfvrFKc"
+     "play": "V1257567460/c51791990f"
     },
     {
      "stage": "Bunny Glade",
@@ -80,7 +80,7 @@
      "stage": "Galaxy Barn",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/8b7867433ac3.jpg",
-     "play": "Ywzg_7wlnEAc"
+     "play": "V1257567551/41de9642ba"
     }
    ],
    "when": "pickathon",
@@ -658,6 +658,26 @@
    "show": true
   },
   {
+   "date": "2024-10",
+   "y": 2024,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "In 2017 Sturgill Simpson busked outside Nashville's Bridgestone Arena during the CMA Awards. Seven years later he sold the place out.",
+   "copy_text": "",
+   "source": "RET:D22O-0001",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2025-08",
    "y": 2025,
    "m": 8,
@@ -708,6 +728,26 @@
    "text": "Sturgill Simpson now records as Johnny Blue Skies. A bartender named Dave in Lexington, Kentucky, used to greet him with that name.",
    "copy_text": "",
    "source": "RET:D22K-0002",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Recording and touring as Johnny Blue Skies, Sturgill Simpson went back to Bridgestone Arena on a 2026 arena tour routed to end at Rupp Arena, in his home state of Kentucky.",
+   "copy_text": "",
+   "source": "RET:D22O-0002",
    "from": "career_points",
    "dup_of": "",
    "when": "past",

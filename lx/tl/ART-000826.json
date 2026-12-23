@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000826",
  "name": "Mike and the Moonpies",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019,
   2022
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/mikeandthemoonpies.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 9,
   "repeats": 0,
   "rooms": 4,
   "first_reach": 4,
@@ -101,7 +101,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/9b522dd05fde.jpg",
-   "play": "YgJ26Vm5-kpE",
+   "play": "V383601691/7cfedc4399",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -113,7 +113,7 @@
      "stage": "Mt Hood Stage",
      "when": "Fri 12:30 pm",
      "photo": "tools/lineup_2027_r1/img/8da6726e9d5f.jpg",
-     "play": "YgJ26Vm5-kpE"
+     "play": "V383601691/7cfedc4399"
     }
    ],
    "when": "pickathon",
@@ -161,7 +161,7 @@
      "stage": "On The Farm Sessions",
      "when": "Brother",
      "photo": "https://i.ytimg.com/vi/3ezL4eCkrqY/maxres2.jpg",
-     "play": "Y3ezL4eCkrqY"
+     "play": "V750094002/987c784050"
     }
    ],
    "when": "pickathon",
@@ -233,6 +233,28 @@
    "line": "Silverada made year-end lists at Rolling Stone",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2026-08",
+   "y": 2026,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The band, renamed Silverada in 2024, marked their album Living Proof with three hometown shows in Austin in August 2026.",
+   "copy_text": "",
+   "source": "RET:D23G-0013",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "The band"
+   ],
+   "show": false
   }
  ],
  "rooms": [

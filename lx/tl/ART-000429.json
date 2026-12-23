@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000429",
  "name": "Feist",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/feist.html"
  },
  "counts": {
-  "beats": 37,
+  "beats": 34,
   "repeats": 0,
   "rooms": 5,
   "first_reach": 5,
@@ -29,28 +29,6 @@
   "file": "shelf_story_live.csv"
  },
  "beats": [
-  {
-   "date": "2002-04",
-   "y": 2002,
-   "m": 4,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Presidential Suite on Kitty-Yo",
-   "copy_text": "",
-   "source": "ALB-001089",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released Presidential Suite on Kitty-Yo",
-   "ital": [
-    "Released Presidential Suite"
-   ],
-   "show": false
-  },
   {
    "date": "2004-05",
    "y": 2004,
@@ -548,7 +526,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/cff226cda655.jpg",
-   "play": "Yjl0IajNqMtU",
+   "play": "V1257566562/56b695b86e",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -566,7 +544,7 @@
      "stage": "Set",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/482b2f03dda1.jpg",
-     "play": "Yjl0IajNqMtU"
+     "play": "V1257566562/56b695b86e"
     }
    ],
    "when": "pickathon",
@@ -615,28 +593,6 @@
    "bold": [],
    "line": "On Late Night with Jimmy Fallon",
    "ital": [],
-   "show": false
-  },
-  {
-   "date": "2013-09",
-   "y": 2013,
-   "m": 9,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released And I'll Scratch Yours on Real World",
-   "copy_text": "",
-   "source": "ALB-000440",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released And I'll Scratch Yours on Real World",
-   "ital": [
-    "Released And I'll Scratch Yours"
-   ],
    "show": false
   },
   {
@@ -804,30 +760,6 @@
    "line": "Red Rocks and Brookside Park that summer",
    "ital": [],
    "show": true
-  },
-  {
-   "date": "2026-08",
-   "y": 2026,
-   "m": 8,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Hazel Eyes on Capitol UK, Polydor, Universal UK",
-   "copy_text": "",
-   "source": "ALB-007253",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [
-    "Released Hazel Eyes on Capitol UK"
-   ],
-   "line": "Released Hazel Eyes on Capitol UK, Polydor, Universal UK",
-   "ital": [
-    "Released Hazel Eyes"
-   ],
-   "show": false
   }
  ],
  "rooms": [

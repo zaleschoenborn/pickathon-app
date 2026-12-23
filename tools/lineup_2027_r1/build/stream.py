@@ -61,6 +61,28 @@ def _vst():
     f = IN + 'vimeo_embed_check_dec22.csv' if os.path.exists(IN + 'vimeo_embed_check_dec22.csv') else IN + 'vimeo_embed_check_dec7.csv'   # Dec 22: re-read from Vimeo's own privacy settings; the Dec 7 oEmbed check had gone stale (1,200 false 403s)
     return {r['vimeo_id']: r['oembed_status'] for r in csv.DictReader(open(f, encoding='utf-8-sig'))} if os.path.exists(f) else {}
 VST = _vst()
+# Dec 22 (Zale 22:14 "Unlisted"): the 288 usable videos that were public on Vimeo were set to unlisted; their hashes live here
+# (read back from the Vimeo API) and are laid over the ledger index rows until Video Catalog carries them itself.
+def _vhash():
+    f = IN + 'vimeo_unlisted_hashes_dec22.csv'
+    return {r['vimeo_id']: r['hash'] for r in csv.DictReader(open(f, encoding='utf-8-sig'))} if os.path.exists(f) else {}
+VHASH = _vhash()
+def vfix(r):
+    u = (r.get('video_url') or '').strip()
+    m = re.match(r'https?://(?:www\.)?vimeo\.com/(\d+)/?$', u)
+    if m and m.group(1) in VHASH:
+        r['video_url'] = 'https://vimeo.com/%s/%s' % (m.group(1), VHASH[m.group(1)]); r['platform_privacy'] = 'unlisted'
+    return r
+_Y2V = {q['yt_vid']: q for q in csv.DictReader(open(IN + 'yt_to_vimeo_dec23.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'yt_to_vimeo_dec23.csv') else {}
+def y2v(r):
+    q = _Y2V.get(r.get('vid'))
+    if q and r.get('platform') == 'YouTube':
+        r['video_url'] = q['vimeo_url']; r['platform'] = 'Vimeo'; r['platform_privacy'] = q['vimeo_privacy']; r['vimeo_id'] = q['vimeo_id']; r['youtube_id'] = ''
+    return r
+def rows_idx():
+    # Dec 23 (design_studio-1106): videos that weren't filmed at Pickathon never ride a series, shelf or playlist
+    _np = {q['vid'] for q in csv.DictReader(open(IN + 'not_pickathon_videos_dec23.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'not_pickathon_videos_dec23.csv') else set()
+    return [y2v(vfix(r)) for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')) if r['vid'] not in _np]
 
 
 def embed_ok(r):
@@ -334,14 +356,14 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         except Exception: v = ''
         _FC[fn] = v; return v
     TWINS = defaultdict(list)
-    for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')):
+    for r in rows_idx():
         if r['same_as_vid']: TWINS[r['vid']].append(r['same_as_vid']); TWINS[r['same_as_vid']].append(r['vid'])
     plev = Counter()
     PROV = []
     CROPFIX = []
     # ---- Home's "Before they were big" sets (Zale Dec 7 07:28): Watch's featured slots never use them. A Home set = act + year + set
     # (set_id, or art+year+ply), every copy: same_as twins and the unlinked copies listed in stream/home_sets.csv
-    IDX = {r['vid']: r for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))}
+    IDX = {r['vid']: r for r in rows_idx()}
     HOME_V = set(); HOME_K = set(); HOME_ACTS = set()
     hf = IN + 'home_sets.csv'
     if os.path.exists(hf):
@@ -368,7 +390,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         for r in csv.DictReader(open(spf, encoding='utf-8')): spk[(r['art_id'], r['year'], r['ply_id'])] = (r['file'], r['stage'])
     known = set(names)
 
-    rows = list(csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')))
+    rows = rows_idx()
     st = Counter()
     shows = OrderedDict()
     for sn in SESS: shows[sn] = 'ses'
@@ -532,6 +554,24 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     withb = {(e[9], e[3], fold(e[1])) for e in eps if e[9] in DUPS and e[2]}
     n0 = len(eps); eps = [e for e in eps if not (e[9] in DUPS and not e[2] and (e[9], e[3], fold(e[1])) in withb)]
     st['skip duplicate (non-music)'] += n0 - len(eps)
+    # Dec 23 (Zale 01:12 + 01:20 "Every"): every session series features ONE song per artist per season, our own Vimeo copy first
+    # (then a song with a set photo, then the ledger's episode order). The other songs keep their session name (e[9]) and stay in the
+    # artist's archive, but move to the '_' show so no series season lists them.
+    _feat = {}; ARCH = {}
+    for i, e in enumerate(eps):
+        if e[9] in SESS: _feat.setdefault((e[9], e[3], e[8] or fold(e[1])), []).append(i)
+    _alt = []
+    for k_, L_ in _feat.items():
+        if len(L_) < 2: continue
+        L_.sort(key=lambda i: (0 if 'vimeo.com' in eps[i][0] else 1, 0 if PICB.get(eps[i][11]) == 'b' else 1, eps[i][10], i))
+        for i in L_[1:]:
+            _alt.append([eps[i][11], k_[0], k_[1], eps[i][1], eps[i][2], eps[i][0], eps[L_[0]][11], eps[L_[0]][2], eps[L_[0]][0]])
+            ARCH[eps[i][11]] = eps[i][9]; eps[i][7] = SHI['_']; eps[i][9] = '_'
+    try:
+        with open(IN + 'session_one_per_artist_dec23.csv', 'w', newline='', encoding='utf-8') as _fo:
+            _w = csv.writer(_fo); _w.writerow(['vid_moved_to_archive', 'series', 'year', 'act', 'song', 'url', 'featured_vid', 'featured_song', 'featured_url']); _w.writerows(_alt)
+    except Exception: pass
+    st['session songs moved to the artist archive (one per artist per season)'] += len(_alt)
     # order: show, season, episode_no
     eps.sort(key=lambda e: (e[7], e[3], e[10]))
     vid_ix = {e[11]: i for i, e in enumerate(eps)}
@@ -1160,9 +1200,11 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if m: return 'Y' + m.group(1) + m.group(2)
         m = re.match(r'https?://vimeo\.com/(.*)$', u)
         return ('V' + m.group(1)) if m else u
+    ARCHU = {}
     for e in eps:
         ai = aix.get(e[8], -1)
         if ai >= 0 and e[1] == ART[ai][0]: e[1] = ''
+        if len(e) > 11 and e[11] in ARCH: ARCHU[short(e[0])] = ARCH[e[11]]   # Dec 23: archive-only session songs keep their session's name
         e[:] = [short(e[0]), e[1], e[2], e[3], e[4], e[5], e[6], e[7], ai] + ([e[12]] if len(e) > 12 and e[12] else [])
     for h in heroes: h['ai'] = aix.get(h.pop('sl'), -1); h.pop('vid', None)
     for o in SH:
@@ -1197,7 +1239,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             o.append(pool.pop(pick))
         for n, i in enumerate(o): EN[i] = n + 1
     print('play order by magnitude, first:', [(_sl(eps[i]), eps[i][3]) for i in EO[:5]], 'with magnitude:', sum(1 for i in EO if MAG.get((_sl(eps[i]), eps[i][3]))), 'of', len(EO))
-    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'eo': EO, 'en': EN, 'gr': GR, 'ar': ART, 'sty': styles,
+    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'eo': EO, 'en': EN, 'arch': ARCHU, 'gr': GR, 'ar': ART, 'sty': styles,
             'w': [n for n in WAIT_NAMES if fold(n) in names], 'acad': ACAD, 'fulls': FULLS, 'yrs': YRS}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,

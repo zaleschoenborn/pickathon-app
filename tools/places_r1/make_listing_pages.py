@@ -5,7 +5,7 @@ Writes only its own farm-* files and tools/places_r1/listing_pages.json (name ->
 import json, re, html, glob, os, unicodedata
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); T = R + '/tools/places_r1/'
 J = lambda p: json.load(open(p, encoding='utf-8'))
-D = J(R + '/data.json'); A = D['artists']; K = J(T + 'kinds_2026.json'); BC = J(T + 'build_cards.json'); DB = J(T + 'drink_bios_dec03.json')
+D = J(R + '/data.json'); A = D['artists']; K = J(T + 'kinds_2026.json'); BC = J(T + 'build_cards.json'); DB = J(T + 'drink_bios_dec03.json'); LB = J(T + 'listing_bios_dec23.json')   # Lineup -406, by ART
 sl = lambda s: re.sub('[^a-z0-9]', '', unicodedata.normalize('NFKD', s.lower()).encode('ascii', 'ignore').decode())
 e = lambda s: html.escape(str(s or ''), quote=True)
 for f in glob.glob(R + '/lx/a/farm-*.html'): os.remove(f)
@@ -29,7 +29,7 @@ M = {}; thin = []
 for r in K:
     if r['l'] not in ('Food', 'Craft', 'Drinks') or sl(r['n']) in have or r['n'] in M: continue
     a = A.get(r.get('a') or '') or {}; b = DB.get(r['n']) or {}; s = 'farm-' + sl(r['n'])
-    paras = a.get('bf') or ([a['b']] if a.get('b') else [b['b']] if b.get('b') else [])
+    paras = a.get('bf') or ([a['b']] if a.get('b') else [b['b']] if b.get('b') else LB.get(r.get('art')) or [])
     rows = [x for x in K if x['n'] == r['n'] and x['l'] == r['l']]; when = []
     for x in rows:
         for z in x.get('sl') or []:
@@ -38,7 +38,7 @@ for r in K:
         if not x.get('sl'):
             for w in x['h'].split('|'):
                 if hood(w): when.append(('All weekend', HN[hood(w)], icon(hood(w))))
-    if not a.get('bf') and not a.get('b') and not b.get('b'): thin.append(r['n'])
+    if not a.get('bf') and not a.get('b') and not b.get('b') and r.get('art') not in LB: thin.append(r['n'])
     web = (a.get('x') or [''])[0] or b.get('w') or ''
     page(s, r['n'], r['l'], a.get('ol') or ', '.join((r.get('st') or [])[:2]) or r.get('k'), paras, list(dict.fromkeys(when)), web if web.startswith('http') else '')
     M[r['n']] = s

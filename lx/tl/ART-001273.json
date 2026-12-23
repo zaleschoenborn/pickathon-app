@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001273",
  "name": "Town Mountain",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2009,
   2010,
@@ -10,7 +10,7 @@
   2019
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/townmountain.html"
@@ -342,13 +342,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/01b829be6ac7.jpg",
-   "play": "YUuoRjY2Hf2M",
+   "play": "V213941772/b58a0de7a7",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 2:40 pm",
      "photo": "tools/lineup_2027_r1/img/01b829be6ac7.jpg",
-     "play": "YUuoRjY2Hf2M"
+     "play": "V213941772/b58a0de7a7"
     },
     {
      "stage": "Galaxy Barn",
@@ -357,10 +357,16 @@
      "play": ""
     },
     {
+     "stage": "On The Farm Sessions",
+     "when": "Pony Boy",
+     "photo": "https://i.vimeocdn.com/video/586493816-9cb2b013ba6149b4f543e53ae6ef5d9f9b023ae60e4c292eebb4a23ba2578b48-d_1280x720.jpg",
+     "play": "V178769957/b00d81ceb4"
+    },
+    {
      "stage": "Old Growth Sessions",
-     "when": "Coming Back to You",
-     "photo": "https://i.ytimg.com/vi/PZJWvEdlMR8/maxres1.jpg",
-     "play": "V209826337/7d0aba9f1e"
+     "when": "New Freedom Blues",
+     "photo": "https://i.vimeocdn.com/video/586237778-903cb90fc9120b3cf61c4b85bc20a4399d5c8d31af251c9a45a4f434b0fa8897-d_1280x720.jpg",
+     "play": "V178561895/3eed38c178"
     }
    ],
    "when": "pickathon",
@@ -486,7 +492,7 @@
      "stage": "Edge Sessions",
      "when": "",
      "photo": "https://i.ytimg.com/vi/qhJ04evbtpk/maxres3.jpg",
-     "play": "YqhJ04evbtpk"
+     "play": "V1257581029/7b39923ee3"
     }
    ],
    "when": "pickathon",

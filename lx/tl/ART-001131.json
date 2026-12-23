@@ -1,13 +1,13 @@
 {
  "art_id": "ART-001131",
  "name": "SUSTO",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/susto.html"
@@ -55,13 +55,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/36ac92323795.jpg",
-   "play": "YD_-ItmSlm34",
+   "play": "V278876816/18b0b21dca",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Thu 4:50 pm",
      "photo": "tools/lineup_2027_r1/img/36ac92323795.jpg",
-     "play": "YD_-ItmSlm34"
+     "play": "V278876816/18b0b21dca"
     },
     {
      "stage": "Galaxy Barn",
@@ -73,13 +73,13 @@
      "stage": "Pumphouse Sessions",
      "when": "Dream Girl",
      "photo": "https://i.ytimg.com/vi/rC8rLF5n3vU/maxres3.jpg",
-     "play": "YrC8rLF5n3vU"
+     "play": "V261377380/fdb816e879"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "Cosmic Cowboy",
      "photo": "tools/lineup_2027_r1/img/846e23be8e19.jpg",
-     "play": "Yp7OcuwxuMeM"
+     "play": "V239545167/0b01ddaaaf"
     }
    ],
    "when": "pickathon",

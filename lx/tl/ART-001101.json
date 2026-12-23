@@ -1,19 +1,19 @@
 {
  "art_id": "ART-001101",
  "name": "Sons of Kemet",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/sonsofkemet.html"
  },
  "counts": {
-  "beats": 12,
+  "beats": 13,
   "repeats": 1,
   "rooms": 3,
   "first_reach": 3,
@@ -169,19 +169,19 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/27616b954c45.jpg",
-   "play": "Yen81OWO595g",
+   "play": "V1257586016/becbc2aeb8",
    "sets": [
     {
      "stage": "Paddock",
      "when": "Fri midnight",
      "photo": "tools/lineup_2027_r1/img/27616b954c45.jpg",
-     "play": "Yen81OWO595g"
+     "play": "V1257586016/becbc2aeb8"
     },
     {
      "stage": "Cherry Hill",
      "when": "Sun 9 pm",
      "photo": "tools/lineup_2027_r1/img/293812976358.jpg",
-     "play": "YpMsCWA_6jtM"
+     "play": "V1257604538/8f6fd89370"
     },
     {
      "stage": "Edge Sessions",
@@ -299,6 +299,26 @@
    "line": "Shabaka Hutchings returned to the saxophone on his 2026 album Of The Earth.",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2026-03",
+   "y": 2026,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Shabaka Hutchings of Sons of Kemet set the saxophone aside to study flutes, then picked it up again on Of the Earth.",
+   "copy_text": "",
+   "source": "RET:D22P-0016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [

@@ -1,13 +1,13 @@
 {
  "art_id": "ART-001251",
  "name": "They Hate Change",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2023
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/theyhatechange.html"
@@ -100,13 +100,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "https://i.ytimg.com/vi/33AHLIffgqc/maxres1.jpg",
-   "play": "Y33AHLIffgqc",
+   "play": "V1257590747/2bf5a69093",
    "sets": [
     {
      "stage": "Slab",
      "when": "Fri 6:30 pm",
      "photo": "https://i.ytimg.com/vi/33AHLIffgqc/maxres1.jpg",
-     "play": "Y33AHLIffgqc"
+     "play": "V1257590747/2bf5a69093"
     },
     {
      "stage": "Galaxy Barn",
@@ -130,18 +130,18 @@
    "show": true
   },
   {
-   "date": "2024",
+   "date": "2024-01",
    "y": 2024,
-   "m": null,
-   "kind": "copy_after",
+   "m": 1,
+   "kind": "after",
    "rank": 3,
-   "checked": "copy",
-   "text": "Wish You Were Here... comes out",
+   "checked": "yes",
+   "text": "They Hate Change followed their breakthrough album with an EP, Wish You Were Here..., on Jagjaguwar.",
    "copy_text": "Wish You Were Here... comes out",
-   "copy_date": "2024",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_after",
+   "source": "RET:D22N-0007",
+   "from": "career_points",
    "dup_of": "",
+   "copy_date": "2024",
    "when": "past",
    "future": false,
    "glyph": "flag",

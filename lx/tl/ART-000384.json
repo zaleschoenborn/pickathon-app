@@ -1,13 +1,13 @@
 {
  "art_id": "ART-000384",
  "name": "Dungen",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/dungen.html"
@@ -263,7 +263,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/0e69ad94e2df.jpg",
-   "play": "Y764qG5Fg0t0",
+   "play": "V263568550/fb31beb77a",
    "sets": [
     {
      "stage": "Starlight Stage",
@@ -275,13 +275,13 @@
      "stage": "Woods Stage",
      "when": "Sun 9:20 pm",
      "photo": "tools/lineup_2027_r1/img/fe08f178104e.jpg",
-     "play": "Y764qG5Fg0t0"
+     "play": "V263568550/fb31beb77a"
     },
     {
      "stage": "Edge Sessions",
      "when": "En Dag På Sjön",
      "photo": "tools/lineup_2027_r1/img/28744bb9f921.jpg",
-     "play": "YrGhSyytTHoM"
+     "play": "V246700665/aced6147b6"
     }
    ],
    "when": "pickathon",

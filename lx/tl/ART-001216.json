@@ -1,21 +1,25 @@
 {
  "art_id": "ART-001216",
  "name": "The Sadies",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2009,
+  2011,
+  2014
+ ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/sadies.html"
  },
  "counts": {
-  "beats": 14,
+  "beats": 17,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
-  "with_copy_text": 3
+  "with_copy_text": 6
  },
  "story": null,
  "beats": [
@@ -102,6 +106,48 @@
    "show": false
   },
   {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:sadies:2009",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/0ab2cb0d57e8.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Fri 8:45 pm",
+     "photo": "tools/lineup_2027_r1/img/0ab2cb0d57e8.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 12:45 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 10 pm",
+     "photo": "tools/lineup_2027_r1/img/d445ba3382d9.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
+  },
+  {
    "date": "2010-05",
    "y": 2010,
    "m": 5,
@@ -122,6 +168,48 @@
     "Released Darker Circles"
    ],
    "show": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back two years later",
+   "copy_text": "Back two years later",
+   "source": "lineup:sadies:2011",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/21eaacfb8855.jpg",
+   "play": "V87837426/0a20475289",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 10 pm",
+     "photo": "tools/lineup_2027_r1/img/21eaacfb8855.jpg",
+     "play": "V87837426/0a20475289"
+    },
+    {
+     "stage": "Workshop Barn",
+     "when": "Sun 12:30 pm",
+     "photo": "tools/lineup_2027_r1/img/93b6fc789013.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sun 3:15 pm",
+     "photo": "tools/lineup_2027_r1/img/335c929cd2fb.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back two years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2012",
@@ -164,6 +252,42 @@
     "Released Internal Sounds"
    ],
    "show": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Galaxy Barn and Fir Meadows",
+   "copy_text": "Galaxy Barn and Fir Meadows",
+   "source": "lineup:sadies:2014",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/0128de3ba767.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 11:20 pm",
+     "photo": "tools/lineup_2027_r1/img/0128de3ba767.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Sun 12:30 pm",
+     "photo": "tools/lineup_2027_r1/img/e09fb598a1c8.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Galaxy Barn and Fir Meadows",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2014",

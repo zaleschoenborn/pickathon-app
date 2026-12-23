@@ -1,13 +1,13 @@
 {
  "art_id": "ART-000111",
  "name": "Bodega",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/bodega.html"
@@ -147,7 +147,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/946dcdfd2223.jpg",
-   "play": "YCAUWXCljGvQ",
+   "play": "V371524240/0a03a3a643",
    "sets": [
     {
      "stage": "Mt Hood Stage",
@@ -159,7 +159,7 @@
      "stage": "Treeline Stage",
      "when": "Sun 8:10 pm",
      "photo": "tools/lineup_2027_r1/img/f8148468d78e.jpg",
-     "play": "YCAUWXCljGvQ"
+     "play": "V371524240/0a03a3a643"
     },
     {
      "stage": "Set",
@@ -171,7 +171,7 @@
      "stage": "Slab Sessions",
      "when": "Shiny New Model",
      "photo": "https://i.ytimg.com/vi/I_M0ET5xYqM/maxres3.jpg",
-     "play": "YI_M0ET5xYqM"
+     "play": "V1257579574/2334f79f48"
     }
    ],
    "when": "pickathon",

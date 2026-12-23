@@ -1,21 +1,23 @@
 {
  "art_id": "ART-001161",
  "name": "The Blind Boys of Alabama",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2018
+ ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/blindboysofalabama.html"
  },
  "counts": {
   "beats": 33,
   "repeats": 1,
   "rooms": 5,
   "first_reach": 5,
-  "with_copy_text": 4
+  "with_copy_text": 5
  },
  "story": {
   "closed": "In 1939 a group of students at the Alabama Institute for the Negro Blind in Talladega kept sneaking off campus to sing. One of them, Jimmy Carter, had arrived there at seven. They became the Blind Boys of Alabama, and he still sings lead.",
@@ -520,6 +522,42 @@
    "show": false
   },
   {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Likely the oldest act on the bill",
+   "copy_text": "Likely the oldest act on the bill",
+   "source": "lineup:blindboysofalabama:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b036fe09168c.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Sat 10 pm",
+     "photo": "tools/lineup_2027_r1/img/b036fe09168c.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 7:40 pm",
+     "photo": "tools/lineup_2027_r1/img/2a3c75129c0e.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Likely the oldest act on the bill",
+   "ital": [],
+   "show": true
+  },
+  {
    "date": "2019",
    "y": 2019,
    "m": null,
@@ -666,48 +704,22 @@
    "date": "2025-04",
    "y": 2025,
    "m": 4,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Owls, Omens and Oracles on Concord",
-   "copy_text": "Owls, Omens and Oracles",
-   "source": "ALB-005819",
-   "from": "career_points",
-   "dup_of": "",
-   "copy_date": "Apr 2025",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [
-    "Owls"
-   ],
-   "line": "Owls, Omens and Oracles",
-   "ital": [
-    "Owls"
-   ],
-   "show": true
-  },
-  {
-   "date": "2025-07",
-   "y": 2025,
-   "m": 7,
-   "kind": "after",
+   "kind": "copy_after",
    "rank": 3,
-   "checked": "yes",
-   "text": "Ain't Done With The Blues (released July 30, 2025) holds a critic score of 83 on Album of the Year from 3 reviews; top reviews: Spill Magazine 90, Record Collector 80.",
-   "copy_text": "",
-   "source": "RET:AOT1-0132",
-   "from": "career_points",
+   "checked": "copy",
+   "text": "Owls, Omens and Oracles",
+   "copy_text": "Owls, Omens and Oracles",
+   "copy_date": "Apr 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
    "dup_of": "",
    "when": "past",
    "future": false,
-   "glyph": "record",
+   "glyph": "flag",
    "bold": [],
-   "line": "",
-   "ital": [
-    "Ain't Done With The Blues (released July 30"
-   ],
-   "show": false
+   "line": "Owls, Omens and Oracles",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [

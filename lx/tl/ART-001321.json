@@ -1,19 +1,19 @@
 {
  "art_id": "ART-001321",
  "name": "Water From Your Eyes",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2024
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/waterfromyoureyes.html"
  },
  "counts": {
-  "beats": 10,
+  "beats": 11,
   "repeats": 2,
   "rooms": 3,
   "first_reach": 3,
@@ -161,13 +161,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "https://i.ytimg.com/vi/XUMRMyR72C8/maxres3.jpg",
-   "play": "YXUMRMyR72C8",
+   "play": "V1257607444/3648b0d849",
    "sets": [
     {
      "stage": "Slab",
      "when": "Thu 2 pm",
      "photo": "https://i.ytimg.com/vi/XUMRMyR72C8/maxres3.jpg",
-     "play": "YXUMRMyR72C8"
+     "play": "V1257607444/3648b0d849"
     },
     {
      "stage": "Cherry Hill",
@@ -254,6 +254,26 @@
    "ital": [
     "It's A Beautiful Place (released August 22"
    ],
+   "show": false
+  },
+  {
+   "date": "2026-04",
+   "y": 2026,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Hayley Williams brought Rachel Brown of Water From Your Eyes on stage at her Chicago show in April 2026.",
+   "copy_text": "",
+   "source": "RET:D23I-0005",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
    "show": false
   }
  ],

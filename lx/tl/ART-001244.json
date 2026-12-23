@@ -1,21 +1,24 @@
 {
  "art_id": "ART-001244",
  "name": "Thee Oh Sees",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2012,
+  2016
+ ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/eohsees.html"
  },
  "counts": {
-  "beats": 30,
+  "beats": 32,
   "repeats": 2,
   "rooms": 3,
   "first_reach": 3,
-  "with_copy_text": 2
+  "with_copy_text": 4
  },
  "story": null,
  "beats": [
@@ -212,6 +215,42 @@
    "date": "2012",
    "y": 2012,
    "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Putrifiers II summer",
+   "copy_text": "The Putrifiers II summer",
+   "source": "lineup:eohsees:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/88175969dd8d.jpg",
+   "play": "V1257565987/0a1d45ce4c",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 10 pm",
+     "photo": "tools/lineup_2027_r1/img/88175969dd8d.jpg",
+     "play": "V1257565987/0a1d45ce4c"
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 2:30 pm",
+     "photo": "tools/lineup_2027_r1/img/2fce2249eb8e.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "The Putrifiers II summer",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
    "kind": "list",
    "rank": 6,
    "checked": "yes",
@@ -362,6 +401,42 @@
     "Mutilator Defeated At Last (May 18"
    ],
    "show": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back four years later",
+   "copy_text": "Back four years later",
+   "source": "lineup:eohsees:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/c9e272777d8f.jpg",
+   "play": "V208198729/bc36de07ea",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 9:20 pm",
+     "photo": "tools/lineup_2027_r1/img/c9e272777d8f.jpg",
+     "play": "V208198729/bc36de07ea"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 1:20 am, late",
+     "photo": "tools/lineup_2027_r1/img/b34a5c84c979.jpg",
+     "play": "V223397429/95a126130c"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back four years later",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2016",

@@ -1,21 +1,23 @@
 {
  "art_id": "ART-001184",
  "name": "The Felice Brothers",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2013
+ ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/felicebrothers.html"
  },
  "counts": {
-  "beats": 17,
+  "beats": 19,
   "repeats": 1,
   "rooms": 3,
   "first_reach": 3,
-  "with_copy_text": 4
+  "with_copy_text": 5
  },
  "story": null,
  "beats": [
@@ -168,6 +170,54 @@
    "ital": [
     "Celebration"
    ],
+   "show": true
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Accordions and fiddles on the farm",
+   "copy_text": "Accordions and fiddles on the farm",
+   "source": "lineup:felicebrothers:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/Uub_I_cyBb4/maxres3.jpg",
+   "play": "YUub_I_cyBb4",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Sat 12:30 am, late",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Sun 5:10 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Dream On",
+     "photo": "https://i.ytimg.com/vi/Uub_I_cyBb4/maxres3.jpg",
+     "play": "YUub_I_cyBb4"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "",
+     "photo": "https://i.vimeocdn.com/video/446272164-107316dada4421c6c0aae7b81f038e7526c578784712e857c9c6d26ee5b9e543-d_1280x720?&r=pad&region=us",
+     "play": "V72420666/b060f51082"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Accordions and fiddles on the farm",
+   "ital": [],
    "show": true
   },
   {
@@ -378,6 +428,28 @@
    "line": "",
    "ital": [
     "The Lumineers"
+   ],
+   "show": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Felice County Fair, a tribute album of other artists covering The Felice Brothers' songs, came out October 16, 2026.",
+   "copy_text": "",
+   "source": "RET:D23G-0015",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Felice County Fair"
    ],
    "show": false
   }

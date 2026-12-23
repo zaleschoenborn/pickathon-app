@@ -1,14 +1,14 @@
 {
  "art_id": "ART-000537",
  "name": "Hurray for the Riff Raff",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016,
   2022
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/hurrayfortheriffraff.html"
@@ -148,13 +148,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/8852011783f8.jpg",
-   "play": "Y8_TxOY-S5F4",
+   "play": "V186357326/af4804babf",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 1 pm",
      "photo": "tools/lineup_2027_r1/img/8852011783f8.jpg",
-     "play": "Y8_TxOY-S5F4"
+     "play": "V186357326/af4804babf"
     },
     {
      "stage": "Lucky Barn",
@@ -166,13 +166,13 @@
      "stage": "On The Farm Sessions",
      "when": "Everybody Knows",
      "photo": "https://i.ytimg.com/vi/dg8GyjyrnXY/maxres1.jpg",
-     "play": "Ydg8GyjyrnXY"
+     "play": "V199760530/b88988dc0a"
     },
     {
      "stage": "Edge Sessions",
      "when": "Rican Beach",
      "photo": "tools/lineup_2027_r1/img/65c0651fc8c2.jpg",
-     "play": "Y651zc7BR5cs"
+     "play": "V1257573249/d5d65e8fbb"
     }
    ],
    "when": "pickathon",
@@ -257,13 +257,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/68479fea0c09.jpg",
-   "play": "YgYFvmoAHqss",
+   "play": "V1257583550/414b7ee679",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 11 pm",
      "photo": "tools/lineup_2027_r1/img/68479fea0c09.jpg",
-     "play": "YgYFvmoAHqss"
+     "play": "V1257583550/414b7ee679"
     },
     {
      "stage": "Cherry Hill",

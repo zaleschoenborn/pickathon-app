@@ -1,13 +1,13 @@
 {
  "art_id": "ART-000756",
  "name": "Los Cojolites",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2012
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/loscojolites.html"
@@ -242,15 +242,15 @@
    "show": true
   },
   {
-   "date": "2020-05",
-   "y": 2020,
+   "date": "2021-05",
+   "y": 2021,
    "m": 5,
    "kind": "album",
    "rank": 2,
    "checked": "no",
-   "text": "Released Un Canto por México, Vol. 1 on Sony",
+   "text": "Released Un Canto por México, Vol. II on Sony",
    "copy_text": "",
-   "source": "ALB-002498",
+   "source": "ALB-002681",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
@@ -259,7 +259,7 @@
    "bold": [
     "Released Un Canto por México"
    ],
-   "line": "Released Un Canto por México, Vol. 1 on Sony",
+   "line": "Released Un Canto por México, Vol. II on Sony",
    "ital": [
     "Released Un Canto por México"
    ],

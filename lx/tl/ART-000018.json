@@ -1,13 +1,13 @@
 {
  "art_id": "ART-000018",
  "name": "Adi Oasis",
- "built": "2026-12-22",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-23",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2024
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/adioasis.html"
@@ -108,7 +108,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/f62993d409ec.jpg",
-   "play": "Y7wi_deVms-k",
+   "play": "V1257606176/f0a5b4d68a",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -126,7 +126,7 @@
      "stage": "Slab Sessions",
      "when": "",
      "photo": "https://i.ytimg.com/vi/7wi_deVms-k/maxres1.jpg",
-     "play": "Y7wi_deVms-k"
+     "play": "V1257606176/f0a5b4d68a"
     }
    ],
    "when": "pickathon",
