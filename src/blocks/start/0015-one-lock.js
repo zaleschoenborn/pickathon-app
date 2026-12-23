@@ -65,7 +65,7 @@
     /* THE COVER on the phone (Zale Dec 23 02:30 "Yes"; design_specs/cover_standard_dec23_draft1.md): the panel is not glass any more. The gold line and the
        headline stand on the poster and stay with it; the sheet slides up over them. The sheet's edge shows its handle and the first row, frosted gray;
        the choices wait in the bar until it locks. --cv runs 0 (open) to 1 (the sheet has reached the headline's top). */
-    '.s1op.cv:not(#z#z#z#z){height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px) - 112px)!important}' +
+    '.s1op.cv:not(#z#z#z#z){height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px) - 78px)!important}' +
     '.s1c.cv:not(#z#z#z#z){left:20px!important;right:20px!important;bottom:16px!important;padding:0!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important}' +
     '.s1c.cv::before,.s1c.cv::after{content:none!important}' +
     '.s1c.cv>*:not(.cvk):not(.cvh):not(#z#z#z){display:none!important}' +
@@ -76,7 +76,8 @@
     '.s1c .cvh .cvt{display:block;font:400 30px/1.04 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}' +
     '.s1c .cvh .cvt .cvpk{display:block;font:400 19px/1.1 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.2em;margin:0 0 -.1em}.s1c .cvh .cvt.cvy{font-size:56px;line-height:1.14}' +
     '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z),.s1b.cv:not(.ds-stuck) .sgb:not(#z#z#z){visibility:hidden!important;pointer-events:none!important}' +
-    '.s1op.cv .ss-r .sstv:not(#z#z){display:none!important}.s1op.cv .ss-r .ssn.cvon:not(#z#z#z){color:#F2CF62!important}.s1op.cv .ss-r .ssn.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
+    '.s1op.cv .ss-r .sstv:not(#z#z#z#z#z){display:none!important}.s1op.cv .ss-r .ssn.cvon:not(#z#z#z#z#z){color:#F2CF62!important;-webkit-text-fill-color:#F2CF62!important}.s1op.cv .ss-r .ssn.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
+    '.s1op.cv .gl-nm .gl-nk:not(#z#z#z#z){display:none!important}.s1op.cv .gl-nm>b.cvon:not(#z#z#z#z){color:#F2CF62!important}.s1op.cv .gl-nm>b.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
     '.s1lu.cv>.s1cap:not(#z#z#z#z){color:transparent!important}.s1lu.cv>.s1sp:not(#z#z){height:30px!important}' +
     '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48))}' +
     '.s1n0 .lub-n{display:none!important}' +
@@ -149,7 +150,7 @@
     var cb = Math.round(f.op.getBoundingClientRect().bottom - C.getBoundingClientRect().top + 14) + 'px'; if (f.cb !== cb) { f.cb = cb; f.op.style.setProperty('--ds-capb', cb); }
   }
   /* the cover: the band on screen is the lit name in the bill; the photo changes by itself, so this looks again twice a second */
-  function lit(f) { var who = ((f.op.querySelector('.gl-pf b,.sx-glpf b') || {}).textContent || '').trim().toLowerCase(); if (f.who === who) return; f.who = who; [].forEach.call(f.op.querySelectorAll('.ss-r .ssn'), function (q) { q.classList.toggle('cvon', !!who && (q.getAttribute('data-an') || q.textContent || '').trim().toLowerCase() === who); }); }
+  function lit(f) { var who = ((f.op.querySelector('.gl-pf b,.sx-glpf b') || {}).textContent || '').trim().toLowerCase(); if (f.who === who) return; f.who = who; [].forEach.call(f.op.querySelectorAll('.ss-r .ssn,.gl-nm>b'), function (q) { q.classList.toggle('cvon', !!who && (q.getAttribute('data-an') || q.textContent || '').trim().toLowerCase() === who); }); }
   setInterval(function () { if (document.hidden) return; L.forEach(function (f) { if (f.h && f.op.isConnected && f.op.offsetHeight) lit(f); }); }, 500);
   var S = window.__s1LkS = { any: false, ns: false, pm: 0 };
   function move(f) {

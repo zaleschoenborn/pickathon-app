@@ -51,7 +51,7 @@
     /* THE COVER (Zale Dec 23 02:30 "Yes"; design_specs/cover_standard_dec23_draft1.md): a poster, not a panel. The bill top right with the band on screen lit,
        ring and band bottom left, the gold line and the headline; the sheet's edge and the tops of the first row peek in, frosted gray. The sheet slides up over
        the poster (the poster stays), its edge fills in as the bar, and the tiles come up in color. --cv runs 0 (open) to 1 (locked). */
-    '.d1op.cv:not(#z#z#z){position:sticky!important;top:var(--d1h,89px)!important;z-index:0!important;height:calc(100svh - var(--d1h,89px) - 116px - var(--d1b,0px))!important}' +
+    '.d1op.cv:not(#z#z#z){position:sticky!important;top:var(--d1h,89px)!important;z-index:0!important;height:calc(100svh - var(--d1h,89px) - 72px - var(--d1b,0px))!important}' +
     '.d1op.cv .ss-r .sstv:not(#z#z){display:none!important}' +
     '.d1op.cv .ss-r .ssn.cvon:not(#z#z#z){color:#F2CF62!important}.d1op.cv .ss-r .ssn.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
     '.d1op.cv .ss-fd:not(#z#z),.d1op.cv .sx-glfd:not(#z#z){background:linear-gradient(180deg,rgba(10,8,9,.38),rgba(10,8,9,0) 24%,rgba(10,8,9,0) 46%,rgba(20,16,17,.92) 88%)!important}' +
@@ -190,7 +190,7 @@
     if (f.on !== on) { f.on = on; f.B.classList.toggle('d1on', on); f.B.classList.toggle('ds-stuck', on); }
     if (f.up !== up) { f.up = up; f.B.classList.toggle('d1up', up); }
     /* the cover: how far the sheet has travelled, 0 at rest to 1 over its first 170px; the bar fills in and the tiles take their color with it */
-    var rest = window.innerHeight - 116, cv = Math.max(0, Math.min(1, (rest - r.top) / 170)), cz = Math.round(cv * 100) / 100;
+    var rest = window.innerHeight - 72, cv = Math.max(0, Math.min(1, (rest - r.top) / 170)), cz = Math.round(cv * 100) / 100;
     if (f.cv !== cz) { f.cv = cz; f.lu.style.setProperty('--cv', cz); f.B.classList.toggle('cv0', cz === 0); f.lu.classList.toggle('cv1', cz === 1); }
   }
   function pass() { L = L.filter(function (f) { return f.op.isConnected; }); L.forEach(move); }
