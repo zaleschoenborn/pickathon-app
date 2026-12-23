@@ -1,19 +1,19 @@
 {
  "art_id": "ART-001368",
  "name": "Zephaniah OHora",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/zephaniahohora.html"
  },
  "counts": {
-  "beats": 4,
+  "beats": 6,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -150,6 +150,46 @@
    "ital": [
     "Listening to the Music"
    ],
+   "show": true
+  },
+  {
+   "date": "2024-09",
+   "y": 2024,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Makes Texas debut in Austin.",
+   "copy_text": "",
+   "source": "RET:D21A-0009",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Makes Texas debut in Austin.",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2025-02",
+   "y": 2025,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Skinny Dennis Nashville opens Mar 1 2025 at 2635 Gallatin Pike.",
+   "copy_text": "",
+   "source": "RET:D21A-0010",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Skinny Dennis Nashville opens Mar 1 2025 at 2635 Gallatin Pike.",
+   "ital": [],
    "show": true
   }
  ],

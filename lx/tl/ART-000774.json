@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000774",
  "name": "Makaya McCraven",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/makayamccraven.html"
  },
  "counts": {
-  "beats": 10,
-  "repeats": 1,
+  "beats": 13,
+  "repeats": 2,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
@@ -159,6 +159,46 @@
    "date": "2020",
    "y": 2020,
    "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Makaya McCraven won Rising Star Drums and Rising Star Producer in DownBeat's 2020 Critics Poll.",
+   "copy_text": "",
+   "source": "RET:D21E-0046",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Makaya McCraven's Universal Beings became a short documentary film.",
+   "copy_text": "",
+   "source": "RET:D21F-0003",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Makaya McCraven's Universal Beings became a short documentary film.",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
    "kind": "list",
    "rank": 6,
    "checked": "yes",
@@ -247,7 +287,7 @@
    "copy_text": "Four EPs, collected as Off the Record",
    "source": "YE:2019:ART-000774:ALB-006523:2025",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:AOT1-0107",
    "copy_date": "2025",
    "when": "past",
    "future": false,
@@ -257,7 +297,29 @@
    "ital": [
     "Four EPs"
    ],
-   "show": true
+   "show": false
+  },
+  {
+   "date": "2025-10",
+   "y": 2025,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Off The Record (released October 31, 2025) holds a critic score of 80 on Album of the Year from 5 reviews; top reviews:, The Line of Best Fit 80, Clash 80.",
+   "copy_text": "",
+   "source": "RET:AOT1-0107",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Off The Record (released October 31"
+   ],
+   "show": false
   }
  ],
  "rooms": [

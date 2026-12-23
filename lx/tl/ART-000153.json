@@ -1,23 +1,23 @@
 {
  "art_id": "ART-000153",
  "name": "C.W. Stoneking",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2009,
   2016
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/cwstoneking.html"
  },
  "counts": {
-  "beats": 10,
+  "beats": 12,
   "repeats": 1,
-  "rooms": 5,
-  "first_reach": 5,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
@@ -269,6 +269,28 @@
    "show": true
   },
   {
+   "date": "2018-03",
+   "y": 2018,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "C.W. Stoneking appears on Jack White's album Boarding House Reach.",
+   "copy_text": "",
+   "source": "RET:D21H-0004",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "C.W. Stoneking appears on Jack White's album Boarding House Reach.",
+   "ital": [
+    "C.W. Stoneking appears"
+   ],
+   "show": true
+  },
+  {
    "date": "2026",
    "y": 2026,
    "m": null,
@@ -286,6 +308,26 @@
    "glyph": "flag",
    "bold": [],
    "line": "A 23-date European tour",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2026-02",
+   "y": 2026,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "C.W. Stoneking played the Perth Festival.",
+   "copy_text": "",
+   "source": "RET:D21H-0005",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "C.W. Stoneking played the Perth Festival.",
    "ital": [],
    "show": true
   }
@@ -318,26 +360,6 @@
    "word": "Theaters",
    "label": "Now playing theaters",
    "evidence_venue": "Metro Theatre",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2018-09-01",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Hordern Pavilion",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000153"
-  },
-  {
-   "date": "2018-09-12",
-   "tier": 4,
-   "word": "Arenas",
-   "label": "Now playing arenas",
-   "evidence_venue": "RAC Arena",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000153"

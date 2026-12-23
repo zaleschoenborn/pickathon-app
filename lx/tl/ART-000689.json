@@ -1,13 +1,13 @@
 {
  "art_id": "ART-000689",
  "name": "Kurt Vile",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/kurtvile.html"
@@ -15,8 +15,8 @@
  "counts": {
   "beats": 23,
   "repeats": 0,
-  "rooms": 5,
-  "first_reach": 5,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 4
  },
  "story": null,
@@ -460,40 +460,38 @@
    "kind": "list",
    "rank": 6,
    "checked": "yes",
-   "text": "Smoke Ring for My Halo made year-end lists at Pitchfork",
+   "text": "Philadelphia's been good to me made year-end lists at MOJO",
    "copy_text": "",
-   "source": "YE:2013:ART-000689:ALB-000179:2026",
+   "source": "YE:2013:ART-000689:ALB-007034:2026",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "Smoke Ring for My Halo made year-end lists at Pitchfork",
+   "line": "Philadelphia's been good to me made year-end lists at MOJO",
    "ital": [],
    "show": true
   },
   {
-   "date": "2026",
+   "date": "2026-05",
    "y": 2026,
-   "m": null,
-   "kind": "list",
-   "rank": 6,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
    "checked": "yes",
-   "text": "Philadelphia's been good to me made year-end lists at MOJO",
+   "text": "Kurt Vile recorded his 2026 album Philadelphia's Been Good to Me at OKV Central, his home studio in the Northern Liberties section of Philadelphia.",
    "copy_text": "Philadelphia's been good to me, on Verve",
-   "source": "YE:2013:ART-000689:ALB-007034:2026",
+   "source": "RET:D22J-0004",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
    "future": false,
-   "glyph": "chart",
+   "glyph": "flag",
    "bold": [],
    "line": "Philadelphia's been good to me, on Verve",
-   "ital": [
-    "Philadelphia's been good to me"
-   ],
+   "ital": [],
    "show": true
   },
   {
@@ -545,26 +543,6 @@
    "word": "Theaters",
    "label": "Now playing theaters",
    "evidence_venue": "Knitting Factory",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000689"
-  },
-  {
-   "date": "2016-08-17",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Red Rocks Amphitheatre",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000689"
-  },
-  {
-   "date": "2022-10-16",
-   "tier": 4,
-   "word": "Arenas",
-   "label": "Now playing arenas",
-   "evidence_venue": "Andrew J. Brady Music Center",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000689"

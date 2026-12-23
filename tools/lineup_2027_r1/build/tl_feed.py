@@ -245,6 +245,10 @@ def build(art, name, slug, pts, rooms, copy):
     rm = []
     for r in sorted(rooms.get(art, []), key=lambda r: (r['date'], TIERS.index(r['tier']) if r['tier'] in TIERS else 9)):
         if r['tier'] not in TIERS or r['kind'] != 'first_reach': continue
+        # Dec 22 (artist_classification-436, Sharon Van Etten): a first reach counts as a step only when the act's typical top room
+        # (year_tier) reaches that tier in that year or later. A one-off peak, often a support slot or a shared bill, is not a step.
+        if not any(q['kind'] == 'year_tier' and q['tier'] in TIERS and TIERS.index(q['tier']) >= TIERS.index(r['tier']) and q['date'][:4] >= r['date'][:4]
+                   for q in rooms.get(art, [])): continue
         rm.append({'date': r['date'], 'tier': TIERS.index(r['tier']), 'word': r['tier'], 'label': 'Now playing ' + r['tier'].lower(),
                    'evidence_venue': r['venue'], 'first': True, 'kind': 'room_step', 'art_id': art})
     # v2: each beat says which glyph the master draws in its ring, and which words print bold (titles, chart places)
@@ -257,7 +261,7 @@ def build(art, name, slug, pts, rooms, copy):
         b['show'] = bool(b['line']) and not b['dup_of'] and b.get('printable', True) is not False and (b['kind'] == 'pickathon' or bool(b['copy_text']) or b['checked'] == 'yes')
     # the first room tier is where the line starts: no step is drawn for it (the master opens on the first color, then "Now playing theaters")
     if rm: rm[0]['baseline'] = True
-    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)', 'pickathon': sorted(int(y) for y in visits),
+    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)', 'pickathon': sorted(int(y) for y in visits),
             'sources': {'career_points': 'sha ' + sha(CP), 'room_steps': os.path.basename(RS) + ' sha ' + sha(RS),
                         'shelf_copy': os.path.basename(SC) + ' sha ' + sha(SC), 'shelf_page': 'lx/a/%s.html' % slug if slug else ''},
             'counts': {'beats': len(beats), 'repeats': sum(1 for b in beats if b['dup_of']), 'rooms': len(rm), 'first_reach': sum(1 for r in rm if r['first']),

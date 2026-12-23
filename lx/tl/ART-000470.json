@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000470",
  "name": "Garrett T Capps",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/garretttcapps.html"
  },
  "counts": {
-  "beats": 4,
+  "beats": 5,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -140,6 +140,28 @@
    "line": "Rolling Stone, with NASA Country",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Garrett T. Capps released I Still Love San Antone, a love letter to his hometown.",
+   "copy_text": "",
+   "source": "RET:D21O-0003",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Garrett T. Capps"
+   ],
+   "show": false
   }
  ],
  "rooms": [

@@ -1,14 +1,14 @@
 {
  "art_id": "ART-001255",
  "name": "Tift Merritt",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2014
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/tiftmerritt.html"
@@ -16,8 +16,8 @@
  "counts": {
   "beats": 18,
   "repeats": 0,
-  "rooms": 4,
-  "first_reach": 4,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 5
  },
  "story": null,
@@ -410,22 +410,20 @@
    "date": "2026-06",
    "y": 2026,
    "m": 6,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Sugar on One Riot Records",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Tift Merritt stepped back from the music business to raise her daughter and work at Duke University. Sugar, in 2026, was her first new album in nine years.",
    "copy_text": "",
-   "source": "ALB-007008",
+   "source": "RET:D22M-0004",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "record",
    "bold": [],
-   "line": "Released Sugar on One Riot Records",
-   "ital": [
-    "Released Sugar"
-   ],
+   "line": "",
+   "ital": [],
    "show": false
   }
  ],
@@ -457,16 +455,6 @@
    "word": "Theaters",
    "label": "Now playing theaters",
    "evidence_venue": "Grote Zaal, Paradiso",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001255"
-  },
-  {
-   "date": "2007-09-02",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Koka Booth Amphitheatre",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-001255"

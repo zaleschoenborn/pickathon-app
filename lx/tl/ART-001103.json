@@ -1,19 +1,19 @@
 {
  "art_id": "ART-001103",
  "name": "Southeast Engine",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2012
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/southeastengine.html"
  },
  "counts": {
-  "beats": 9,
+  "beats": 10,
   "repeats": 0,
   "rooms": 1,
   "first_reach": 1,
@@ -217,6 +217,26 @@
     "The band split around 2012; Remnant"
    ],
    "show": true
+  },
+  {
+   "date": "2023-04",
+   "y": 2023,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Adam Remnant of Southeast Engine runs an after-school music program at Stuart's Opera House in Ohio.",
+   "copy_text": "",
+   "source": "RET:D21G-0016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2024-09",

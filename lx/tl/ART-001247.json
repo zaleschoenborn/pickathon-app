@@ -1,20 +1,20 @@
 {
  "art_id": "ART-001247",
  "name": "Thee Sinseers",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2023,
   2026
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/theesinseers.html"
  },
  "counts": {
-  "beats": 11,
+  "beats": 12,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -130,6 +130,26 @@
    "glyph": "pickathon",
    "bold": [],
    "line": "Their first farm visit",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2023-08",
+   "y": 2023,
+   "m": 8,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Thee Sinseers and The Altons share singers Adriana Flores and Bryan Ponce..",
+   "copy_text": "",
+   "source": "RET:D22G-0007",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Thee Sinseers and The Altons share singers Adriana Flores and Bryan Ponce..",
    "ital": [],
    "show": true
   },

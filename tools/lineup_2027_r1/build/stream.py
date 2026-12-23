@@ -58,7 +58,7 @@ KC = {'Discovery': 'D', 'Legend': 'L', 'Deep cut': 'C'}
 # other sites; the player then shows "Sorry, because of its privacy settings, this video cannot be played here" (Julia Jacklin, Leadlight).
 # stream/vimeo_embed_check_dec7.csv: every Vimeo id Watch used, checked Dec 7 from zaleschoenborn.github.io (200 plays, 403 blocked, 404 gone).
 def _vst():
-    f = IN + 'vimeo_embed_check_dec7.csv'
+    f = IN + 'vimeo_embed_check_dec22.csv' if os.path.exists(IN + 'vimeo_embed_check_dec22.csv') else IN + 'vimeo_embed_check_dec7.csv'   # Dec 22: re-read from Vimeo's own privacy settings; the Dec 7 oEmbed check had gone stale (1,200 false 403s)
     return {r['vimeo_id']: r['oembed_status'] for r in csv.DictReader(open(f, encoding='utf-8-sig'))} if os.path.exists(f) else {}
 VST = _vst()
 
@@ -73,7 +73,7 @@ def embed_ok(r):
         if not m: return False, 'vimeo url without an id'
         if r.get('platform_privacy') == 'unlisted' and not m.group(2): return False, 'unlisted vimeo without its hash'
         s = VST.get(m.group(1))
-        if s is None: return False, 'vimeo id not checked'
+        if s is None: return (r.get('status') == 'primary'), 'vimeo not in the Dec 7 check; ledger primary'   # Dec 22 (Zale 15:23, design_studio-1084): Video Catalog's Vimeo-first switch
         return s == '200', 'vimeo ' + s
     return False, 'not youtube or vimeo'
 
@@ -412,7 +412,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         c = [IDX[v] for v in TWINS.get(r['vid'], []) if v in IDX]
         if r['art_id'] and fold(r['song']): c += BYSONG.get((r['art_id'].split(';')[0].strip(), r['year'], fold(r['song'])), [])
         c = [x for x in c if x['vid'] != r['vid'] and x['status'] in ('primary', 'good') and embed_ok(x)[0]]
-        c.sort(key=lambda x: (x['platform'] != 'YouTube', x['vid']))
+        c.sort(key=lambda x: (x['platform'] != 'Vimeo', x['vid']))   # Dec 22: our Vimeo copy first (Zale 15:23)
         return c[0] if c else None
     for r in rows:
         if r['status'] not in ('primary', 'good'): continue

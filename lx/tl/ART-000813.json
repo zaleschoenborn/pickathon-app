@@ -1,22 +1,22 @@
 {
  "art_id": "ART-000813",
  "name": "Mereba",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/mereba.html"
  },
  "counts": {
-  "beats": 11,
+  "beats": 13,
   "repeats": 0,
-  "rooms": 3,
-  "first_reach": 3,
+  "rooms": 2,
+  "first_reach": 2,
   "with_copy_text": 4
  },
  "story": null,
@@ -216,6 +216,26 @@
    "show": true
   },
   {
+   "date": "2021-11",
+   "y": 2021,
+   "m": 11,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Mereba's music was on the season 5 soundtrack of HBO's Insecure.",
+   "copy_text": "",
+   "source": "RET:D21E-0100",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Mereba's music was on the season 5 soundtrack of HBO's Insecure.",
+   "ital": [],
+   "show": true
+  },
+  {
    "date": "2024",
    "y": 2024,
    "m": null,
@@ -240,21 +260,21 @@
    "date": "2025-02",
    "y": 2025,
    "m": 2,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released The Breeze Grew A Fire on Secretly Canadian",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The Breeze Grew A Fire (released February 14, 2025) holds a critic score of 83 on Album of the Year from 4 reviews; top reviews: Clash 90, Earmilk 85.",
    "copy_text": "",
-   "source": "ALB-005593",
+   "source": "RET:AOT1-0114",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "record",
    "bold": [],
-   "line": "Released The Breeze Grew A Fire on Secretly Canadian",
+   "line": "",
    "ital": [
-    "Released The Breeze Grew A Fire"
+    "The Breeze Grew A Fire (released February 14"
    ],
    "show": false
   },
@@ -281,20 +301,29 @@
     "Released God Does Like Ugly"
    ],
    "show": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "the color of rain (released May 22, 2026) holds a critic score of 82 on Album of the Year from 5 reviews; top reviews:, The Line of Best Fit 80.",
+   "copy_text": "",
+   "source": "RET:AOT1-0115",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
-  {
-   "date": "2022-06-09",
-   "tier": 2,
-   "word": "Theaters",
-   "label": "Now playing theaters",
-   "evidence_venue": "Melkweg",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000813",
-   "baseline": true
-  },
   {
    "date": "2022-06-10",
    "tier": 0,
@@ -303,7 +332,8 @@
    "evidence_venue": "Kulturkirche",
    "first": true,
    "kind": "room_step",
-   "art_id": "ART-000813"
+   "art_id": "ART-000813",
+   "baseline": true
   },
   {
    "date": "2023-07-16",

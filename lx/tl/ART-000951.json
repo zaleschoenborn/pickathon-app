@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000951",
  "name": "Pokey LaFarge",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2008,
   2011
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/pokeylafarge.html"
  },
  "counts": {
-  "beats": 13,
+  "beats": 14,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -294,6 +294,26 @@
    "show": true
   },
   {
+   "date": "2020-09",
+   "y": 2020,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Pokey LaFarge played Theodore, half of a gospel-singing preacher duo, in the Netflix film The Devil All the Time.",
+   "copy_text": "",
+   "source": "RET:D22L-0007",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2021-10",
    "y": 2021,
    "m": 10,
@@ -319,22 +339,20 @@
    "date": "2024-05",
    "y": 2024,
    "m": 5,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Rhumba Country on New West",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Pokey LaFarge moved to Maine and worked long days on a farm. Songs for his album Rhumba Country came to him while he pushed a plow and scattered seed.",
    "copy_text": "",
-   "source": "ALB-004948",
+   "source": "RET:D22L-0008",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "record",
    "bold": [],
-   "line": "Released Rhumba Country on New West",
-   "ital": [
-    "Released Rhumba Country"
-   ],
+   "line": "",
+   "ital": [],
    "show": false
   },
   {

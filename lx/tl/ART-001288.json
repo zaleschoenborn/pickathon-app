@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001288",
  "name": "Ty Segall",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2015,
@@ -10,16 +10,16 @@
   2017
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/tysegall.html"
  },
  "counts": {
-  "beats": 42,
+  "beats": 44,
   "repeats": 1,
-  "rooms": 4,
-  "first_reach": 4,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 7
  },
  "story": null,
@@ -568,7 +568,7 @@
    "kind": "list",
    "rank": 6,
    "checked": "yes",
-   "text": "Emotional Mugger made year-end lists at Crack Magazine, Drift and Earbuddy",
+   "text": "Emotional Mugger made year-end lists at Drift, Earbuddy and The Needle Drop",
    "copy_text": "",
    "source": "YE:2013:ART-001288:ALB-001040:2016",
    "from": "career_points",
@@ -577,9 +577,9 @@
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "Emotional Mugger made year-end lists at Crack Magazine, Drift and Earbuddy",
+   "line": "Emotional Mugger made year-end lists at Drift, Earbuddy and The Needle Drop",
    "ital": [
-    "Emotional Mugger made year-end lists at Crack Magazine"
+    "Emotional Mugger made year-end lists at Drift"
    ],
    "show": true
   },
@@ -748,6 +748,26 @@
     "Released Fudge Sandwich"
    ],
    "show": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Ty Segall wrote the theme for Jordan Klepper's series Klepper.",
+   "copy_text": "",
+   "source": "RET:D21E-0087",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Ty Segall wrote the theme for Jordan Klepper's series Klepper.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2019",
@@ -963,6 +983,28 @@
    "show": true
   },
   {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Possession (released May 30, 2025) holds a critic score of 83 on Album of the Year from 11 reviews; top reviews: New Noise Magazine 100, Northern Transmissions 90.",
+   "copy_text": "",
+   "source": "RET:AOT1-0140",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Possession (released May 30"
+   ],
+   "show": false
+  },
+  {
    "date": "2026",
    "y": 2026,
    "m": null,
@@ -1032,16 +1074,6 @@
    "word": "Halls",
    "label": "Now playing halls",
    "evidence_venue": "Mezzanine",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001288"
-  },
-  {
-   "date": "2025-06-18",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Michigan Lottery Amphitheatre at Freedom Hill",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-001288"

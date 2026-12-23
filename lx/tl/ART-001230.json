@@ -1,20 +1,20 @@
 {
  "art_id": "ART-001230",
  "name": "The Wailin' Jennys",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": ""
  },
  "counts": {
-  "beats": 9,
+  "beats": 12,
   "repeats": 0,
-  "rooms": 5,
-  "first_reach": 5,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 3
  },
  "story": null,
@@ -37,26 +37,6 @@
    "glyph": "record",
    "bold": [],
    "line": "A Winnipeg music shop brings them together",
-   "ital": [],
-   "show": true
-  },
-  {
-   "date": "2003",
-   "y": 2003,
-   "m": null,
-   "kind": "award_nom",
-   "rank": 5,
-   "checked": "yes",
-   "text": "Nominated for Roots & Traditional Album of the Year: Group (2003, Juno",
-   "copy_text": "",
-   "source": "AWD:AWDM00107",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "award",
-   "bold": [],
-   "line": "Nominated for Roots & Traditional Album of the Year: Group (2003, Juno",
    "ital": [],
    "show": true
   },
@@ -122,6 +102,26 @@
    "show": false
   },
   {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Won the Juno Award for Roots &amp; Traditional Album of the Year (: Group 40 Days).",
+   "copy_text": "",
+   "source": "RET:JUN2-0092",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2006-06",
    "y": 2006,
    "m": 6,
@@ -141,6 +141,26 @@
    "ital": [
     "Released Firecracker"
    ],
+   "show": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Roots &amp; Traditional Album of the Year (: Group Firecracker).",
+   "copy_text": "",
+   "source": "RET:JUN2-0094",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
    "show": false
   },
   {
@@ -205,6 +225,46 @@
    "line": "A Juno for Bright Morning Stars",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Won the Juno Award for Roots &amp; Traditional Album of the Year (: Group Bright Morning Stars).",
+   "copy_text": "",
+   "source": "RET:JUN2-0091",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Traditional Roots Album of the Year (Fifteen).",
+   "copy_text": "",
+   "source": "RET:JUN2-0093",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for the Juno Award for Traditional Roots Album of the Year (Fifteen).",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -230,31 +290,11 @@
    "art_id": "ART-001230"
   },
   {
-   "date": "2005-03-30",
-   "tier": 4,
-   "word": "Arenas",
-   "label": "Now playing arenas",
-   "evidence_venue": "Canada Life Centre",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001230"
-  },
-  {
    "date": "2005-05-21",
    "tier": 2,
    "word": "Theaters",
    "label": "Now playing theaters",
    "evidence_venue": "Overture Center for the Arts",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001230"
-  },
-  {
-   "date": "2025-09-13",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "The Ogden Amphitheater",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-001230"

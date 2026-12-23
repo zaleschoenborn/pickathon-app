@@ -1,8 +1,8 @@
 {
  "art_id": "ART-000794",
  "name": "Martha Scanlan",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2006,
   2007,
@@ -11,13 +11,13 @@
   2019
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/marthascanlan.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 11,
   "repeats": 0,
   "rooms": 2,
   "first_reach": 2,
@@ -288,6 +288,68 @@
    "glyph": "pickathon",
    "bold": [],
    "line": "Back nine years on",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Martha Scanlan and Jon Neufeld released Save It for Later, covers from Guy Clark and Willie Nelson to Beyoncé and Radiohead.",
+   "copy_text": "",
+   "source": "RET:D21G-0001",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Martha Scanlan and Jon Neufeld"
+   ],
+   "show": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Robert Plant recorded Martha Scanlan's song Higher Rock with his band Saving Grace, then performed it at NPR's Tiny Desk.",
+   "copy_text": "",
+   "source": "RET:D22L-0016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "tv",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Martha Scanlan and Jon Neufeld played Hardly Strictly Bluegrass in San Francisco.",
+   "copy_text": "",
+   "source": "RET:D21G-0002",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Martha Scanlan and Jon Neufeld played Hardly Strictly Bluegrass in San Francisco.",
    "ital": [],
    "show": true
   }

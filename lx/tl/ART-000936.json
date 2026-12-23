@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000936",
  "name": "Phil Cook",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/philcook.html"
  },
  "counts": {
-  "beats": 9,
-  "repeats": 1,
+  "beats": 11,
+  "repeats": 2,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
@@ -216,25 +216,65 @@
    "date": "2025-03",
    "y": 2025,
    "m": 3,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Appalachia Borealis on Psychic Hotline",
-   "copy_text": "Appalachia Borealis comes out on Psychic Hotline",
-   "source": "ALB-005798",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Phil Cook released Appalachia Borealis, piano pieces shaped by birdsong and produced by his friend Justin Vernon.",
+   "copy_text": "",
+   "source": "RET:D22A-0007",
    "from": "career_points",
-   "dup_of": "",
-   "copy_date": "Mar 2025",
+   "dup_of": "RET:D22L-0019",
    "when": "past",
    "future": false,
    "glyph": "record",
-   "bold": [
-    "Appalachia Borealis comes"
-   ],
-   "line": "Appalachia Borealis comes out on Psychic Hotline",
+   "bold": [],
+   "line": "",
    "ital": [
-    "Appalachia Borealis comes"
+    "Phil Cook"
    ],
+   "show": false
+  },
+  {
+   "date": "2025-03",
+   "y": 2025,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Phil Cook made Appalachia Borealis, a solo piano album built around birdsong, with his childhood friend Justin Vernon of Bon Iver.",
+   "copy_text": "",
+   "source": "RET:D22L-0019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Phil Cook made Appalachia Borealis"
+   ],
+   "show": false
+  },
+  {
+   "date": "2025-03",
+   "y": 2025,
+   "m": 3,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Appalachia Borealis comes out on Psychic Hotline",
+   "copy_text": "Appalachia Borealis comes out on Psychic Hotline",
+   "copy_date": "Mar 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Appalachia Borealis comes out on Psychic Hotline",
+   "ital": [],
    "show": true
   }
  ],

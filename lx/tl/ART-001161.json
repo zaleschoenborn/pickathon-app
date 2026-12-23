@@ -1,17 +1,17 @@
 {
  "art_id": "ART-001161",
  "name": "The Blind Boys of Alabama",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": ""
  },
  "counts": {
-  "beats": 32,
+  "beats": 33,
   "repeats": 1,
   "rooms": 5,
   "first_reach": 5,
@@ -300,26 +300,6 @@
    "date": "2004",
    "y": 2004,
    "m": null,
-   "kind": "award_nom",
-   "rank": 5,
-   "checked": "yes",
-   "text": "Nominated for Best Traditional Soul Gospel Album, Grammy",
-   "copy_text": "",
-   "source": "AWD:AWDM02120",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "award",
-   "bold": [],
-   "line": "Nominated for Best Traditional Soul Gospel Album, Grammy",
-   "ital": [],
-   "show": true
-  },
-  {
-   "date": "2004",
-   "y": 2004,
-   "m": null,
    "kind": "fest",
    "rank": 6,
    "checked": "no",
@@ -583,6 +563,26 @@
    "show": false
   },
   {
+   "date": "2019-10",
+   "y": 2019,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Jason Isbell chose the Blind Boys of Alabama to join his Ryman Auditorium residency.",
+   "copy_text": "",
+   "source": "RET:D21E-0123",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Jason Isbell chose the Blind Boys of Alabama to join his Ryman Auditorium residency.",
+   "ital": [],
+   "show": true
+  },
+  {
    "date": "2023",
    "y": 2023,
    "m": null,
@@ -686,6 +686,28 @@
     "Owls"
    ],
    "show": true
+  },
+  {
+   "date": "2025-07",
+   "y": 2025,
+   "m": 7,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Ain't Done With The Blues (released July 30, 2025) holds a critic score of 83 on Album of the Year from 3 reviews; top reviews: Spill Magazine 90, Record Collector 80.",
+   "copy_text": "",
+   "source": "RET:AOT1-0132",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Ain't Done With The Blues (released July 30"
+   ],
+   "show": false
   }
  ],
  "rooms": [

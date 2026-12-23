@@ -1,13 +1,13 @@
 {
  "art_id": "ART-000759",
  "name": "Low Cut Connie",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/lowcutconnie.html"
@@ -15,8 +15,8 @@
  "counts": {
   "beats": 16,
   "repeats": 1,
-  "rooms": 5,
-  "first_reach": 5,
+  "rooms": 4,
+  "first_reach": 4,
   "with_copy_text": 5
  },
  "story": {
@@ -363,22 +363,20 @@
    "date": "2026-07",
    "y": 2026,
    "m": 7,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Livin In The USA on Contender",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Low Cut Connie singer Adam Weiner called off the band's Kennedy Center show in 2025, then released the album Livin' in the USA the day before the Fourth of July in 2026.",
    "copy_text": "",
-   "source": "ALB-006852",
+   "source": "RET:D22A-0006",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "record",
    "bold": [],
-   "line": "Released Livin In The USA on Contender",
-   "ital": [
-    "Released Livin In The USA"
-   ],
+   "line": "",
+   "ital": [],
    "show": false
   }
  ],
@@ -410,16 +408,6 @@
    "word": "Theaters",
    "label": "Now playing theaters",
    "evidence_venue": "Knitting Factory",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000759"
-  },
-  {
-   "date": "2019-03-30",
-   "tier": 4,
-   "word": "Arenas",
-   "label": "Now playing arenas",
-   "evidence_venue": "Lakefront Arena",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000759"

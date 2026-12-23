@@ -1,13 +1,13 @@
 {
  "art_id": "ART-001316",
  "name": "W.I.T.C.H.",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2023
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/witch.html"
@@ -121,41 +121,45 @@
    "date": "2023",
    "y": 2023,
    "m": null,
-   "kind": "copy_beats",
-   "rank": 3,
-   "checked": "copy",
-   "text": "Zango, made with Sampa the Great",
-   "copy_text": "Zango, made with Sampa the Great",
-   "copy_date": "2023",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_beats",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "flag",
-   "bold": [],
-   "line": "Zango, made with Sampa the Great",
-   "ital": [],
-   "show": true
-  },
-  {
-   "date": "2023",
-   "y": 2023,
-   "m": null,
    "kind": "list",
    "rank": 6,
    "checked": "yes",
-   "text": "a record made year-end lists at Far Out Magazine, KCRW and Norman Records",
-   "copy_text": "",
+   "text": "Zango made year-end lists at Far Out Magazine, KCRW and Norman Records",
+   "copy_text": "Zango, made with Sampa the Great",
    "source": "YE:2023:ART-001316::2023",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Zango, made with Sampa the Great",
+   "ital": [
+    "Zango"
+   ],
+   "show": true
+  },
+  {
+   "date": "2025-06",
+   "y": 2025,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "W.I.T.C.H. recorded their next album, Sogolo, in Berlin during a short break from touring.",
+   "copy_text": "",
+   "source": "RET:D22L-0011",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "record",
    "bold": [],
-   "line": "a record made year-end lists at Far Out Magazine and KCRW",
-   "ital": [],
+   "line": "W.I.T.C.H. recorded their next album, Sogolo, in Berlin during a short break from touring.",
+   "ital": [
+    "W.I.T.C.H. recorded their next album"
+   ],
    "show": true
   },
   {
