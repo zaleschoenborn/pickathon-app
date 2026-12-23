@@ -89,9 +89,13 @@
       var lb = (on && on.getAttribute('data-cls')) || '', xl = x.querySelector('.cvxl'); if (xl.textContent !== lb) xl.textContent = lb;
       if (x.getAttribute('data-n') !== nm) { x.setAttribute('data-n', nm); x.querySelector('.cvxn').textContent = nm; var hk = x.querySelector('.cvxh'); hk.textContent = '';
         /* the hero text is the hook that heads the act's liner-notes story (Zale Dec 23 14:28: "I prefer the hooks from the stories in the liner notes"):
-           story.title in Copy's live shelf story, read through pkArtist (Lineup & Watch's bundle). Nothing typed here and no other stand-in. */
-        hk.textContent = '';
-        if (on && window.pkArtist && window.pkArtist.timeline) (function (x, hk, nm, sl) { window.pkArtist.timeline(sl).then(function (t) { var h = t && t.story && t.story.title; if (x.getAttribute('data-n') === nm) hk.textContent = h || ''; }, function () {}); })(x, hk, nm, on.getAttribute('data-art')); }
+           story.title in Copy's live shelf story, read through pkArtist (Lineup & Watch's bundle). Nothing typed here and no other stand-in.
+           Dec 23 15:20 (design_lineup_watch-489): where the row carries data-hook (Lineup & Watch's merged hook, 70 characters or less; draft 1, not yet
+           approved by Zale) that line shows first; story.title only where the row has none. data-hs on the block says which is showing (row or story). */
+        hk.textContent = ''; x.removeAttribute('data-hs');
+        var rh = on && on.getAttribute('data-hook');
+        if (rh) { hk.textContent = rh; x.setAttribute('data-hs', 'row'); }
+        else if (on && window.pkArtist && window.pkArtist.timeline) (function (x, hk, nm, sl) { window.pkArtist.timeline(sl).then(function (t) { var h = t && t.story && t.story.title; if (x.getAttribute('data-n') === nm) { hk.textContent = h || ''; if (h) x.setAttribute('data-hs', 'story'); } }, function () {}); })(x, hk, nm, on.getAttribute('data-art')); }
     }
   }
   /* the cover is drawn inside the page's own root (.lx-host), so the rules go there; written once per root, nothing is written again at rest */
