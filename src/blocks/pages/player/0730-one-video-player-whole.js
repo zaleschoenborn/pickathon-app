@@ -4415,6 +4415,10 @@
     F.kick = tx(d.querySelector('.ap2f-k')).split(' \u00b7 ')[0];
     F.hook = tx(d.querySelector('.ap2f-hook'));
     F.story = [].map.call(d.querySelectorAll('.ap2f-story p'), tx).filter(Boolean);
+    /* a food stand, a class, a build, a DJ: a short page with its own few words */
+    if (!F.story.length) F.story = [].map.call(d.querySelectorAll('.pv-bio,.ap2-bio,.ap2-b p'), tx).filter(Boolean);
+    if (!F.kick) F.kick = tx(d.querySelector('.pv-ol')) || tx(d.querySelector('.ap2-kick'));
+    var PLS = d.querySelector('.ap2-pls'); F.pl = PLS ? { y: (tx(PLS.querySelector('.ap2-plk')).match(/\b(?:19|20)\d\d\b/g) || []), s: [].map.call(PLS.querySelectorAll('.ap2-pr'), function (a) { return a.getAttribute('data-sstage') || tx(a.querySelector('.ap2-pw b')); }).filter(function (n, k, A) { return n && A.indexOf(n) === k; }) } : null;
     var t = 0, pend = null;
     [].forEach.call(d.querySelectorAll('ol.ap2-line-l>li'), function (li) {
       var c = li.className || '';
@@ -5395,7 +5399,7 @@
   function sdUp(noResume) {
     if (!o) return; o.classList.remove('sd-rest'); void o.offsetWidth; o.classList.remove('ds-dbar'); SD.up = true;
     try { document.documentElement.classList.add('pk-dcblur'); document.documentElement.classList.remove('ds-dbar-on'); } catch (x) {}
-    o.setAttribute('aria-modal', 'true'); if (SD.yt && !noResume) { SD.yt = false; if (PH.paused) phPP(); } SD.yt = false; dcWake(); sdPaint();
+    o.setAttribute('aria-modal', 'true'); if (SD.yt && !noResume) { SD.yt = false; if (PH.paused) { if (fr) phPP(); else { PH.paused = false; play(); } } } SD.yt = false; dcWake(); sdPaint();
     if (!VD) { hpush(); }
   }
   function sdDown(popped) {
@@ -5403,7 +5407,7 @@
     if (document.fullscreenElement) try { document.exitFullscreen(); } catch (x) {}
     if (VD > 0 && !popped) { skipApp(); PH._sdpop = 1; try { history.go(-VD); } catch (x) {} setTimeout(function () { PH._sdpop = 0; }, 700); }
     VD = 0; VS = []; PH.dcStk = []; SD.up = false;
-    SD.yt = sdYT(i) && !PH.paused && !o.classList.contains('pk-vo-cue'); if (SD.yt) phPP();
+    SD.yt = sdYT(i) && !PH.paused && !o.classList.contains('pk-vo-cue'); if (SD.yt) { phPP(); if (!PH.paused) { sdHush(); PH.paused = true; PH.uz = Date.now() + 3000; } }
     o.classList.add('ds-dbar'); o.setAttribute('aria-modal', 'false'); try { document.documentElement.classList.remove('pk-dcblur'); document.documentElement.classList.add('ds-dbar-on'); unlock(); } catch (x) {}
     var o0 = o; clearTimeout(SD.rt); SD.rt = setTimeout(function () { if (o === o0 && o.classList.contains('ds-dbar')) { o.classList.add('sd-rest'); o.scrollTop = 0; } }, 460);
     sdPaint();
@@ -5434,7 +5438,7 @@
     q('.pp').disabled = !!w.still; q('.pp').style.visibility = w.still ? 'hidden' : ''; q('.pv').disabled = sdLive() ? i === 0 : !(SD.P && SD.P.i > 0); var up = sdLive() && !sdDwn(); d.classList.toggle('up', up); q('.t').setAttribute('aria-label', up ? 'Put the artist card away' : 'Open the artist card');
     q('.x').hidden = up || !w.pz; q('.fs').hidden = !sdLive() || !!w.still;
     document.documentElement.classList.toggle('sd-tk', /^#\/(tickets|checkout|buy)/.test(location.hash));
-    if (sdLive() && !w.still && !o.classList.contains('pk-vo-cue')) { var now = Date.now(); if (now - (SD.sv || 0) > 4000) { SD.sv = now; try { var a = Math.max(0, i - 3), c = {}; Object.keys(shm || {}).forEach(function (k) { var v = shm[k]; if (v == null || /^(string|number|boolean)$/.test(typeof v)) c[k] = v; }); localStorage.setItem('pk-last', JSON.stringify({ Q: Q.slice(a, a + 40), i: i - a, lab: curLab, yr: typeof curYr === 'object' ? null : curYr, nm: w.n, sg: w.s, im: w.im, po: w.po, ctx: c, t: Math.round(nowT() || 0) })); } catch (x) {} } }
+    if (sdLive() && !w.still && !o.classList.contains('pk-vo-cue')) { var now = Date.now(); if (now - (SD.sv || 0) > 4000) { SD.sv = now; try { var a = Math.max(0, i - 3), c = {}; Object.keys(shm || {}).forEach(function (k) { var v = shm[k]; if (v == null || /^(string|number|boolean)$/.test(typeof v)) c[k] = v; }); SD.P = { Q: Q.slice(a, a + 40), i: i - a, lab: curLab, yr: typeof curYr === 'object' ? null : curYr, nm: w.n, sg: w.s, im: w.im, po: w.po, ctx: c, t: Math.round(nowT() || 0) }; localStorage.setItem('pk-last', JSON.stringify(SD.P)); } catch (x) {} } }
   }
   /* the remembered player: its first press brings the real one back */
   function sdWake(k) {
@@ -5457,14 +5461,17 @@
     var h = mid.querySelector('.sdh');
     if (!h) { h = document.createElement('div'); h.className = 'sdh'; h.innerHTML = '<button type="button" class="sdser"><img alt=""><b></b><span></span>' + sdV('r', 0).replace(/<svg.*<\/svg>/, '') + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><h2 class="sdn"></h2><p class="sds"><em style="font-style:normal"></em><u></u></p>'; mid.insertBefore(h, mid.firstChild); var wz = document.createElement('div'); wz.className = 'sdw'; wz.innerHTML = '<i></i>'; mid.insertBefore(wz, h); h.querySelector('.sdser').onclick = sdSeries; }
     var pb = o.querySelector('.pk-dc-pb'), hk = pb && pb.querySelector('.hk'), q = Q[i] || {}, w = sdWho() || {}, im = h.querySelector('.sdser img'), i0 = hk && hk.querySelector('img');
+    var nm0 = w.n || '';
     if (i0 && !i0.hidden && i0.getAttribute('src')) { im.src = i0.getAttribute('src'); im.hidden = false; } else im.hidden = true;
     var ln = hk ? hk.querySelector('b').textContent : '', ct = hk ? hk.querySelector('i').textContent : '', lk = /^lu(\d{4})$/.exec((shm && shm.key) || '');
     /* Discoveries, Legends, Deep cuts: the series that is playing and its own count, never the stage the song was filmed on with this list's number */
-    if (shm && shm.epic) { ln = shm.show; ct = 'Episode ' + (i + 1) + ' of ' + Q.length; im.src = 'i/y27-player-tile.png'; im.hidden = false; if (pb) { pb.querySelector('.r1 b').textContent = ln; pb.querySelector('.r1 .se').textContent = (i + 1) + ' of ' + Q.length; pb.querySelector('.r1 img').hidden = true; } }
+    var tot = 0; if (/^lu/.test((shm && shm.key) || '')) try { var LP = window.__s1DeskL && window.__s1DeskL().filter(function (f) { return f.op.isConnected; }).slice(-1)[0], LT = LP ? [].slice.call(LP.lu.querySelectorAll('.ss-c[data-an]:not([hidden])')) : [], at = LT.findIndex(function (c) { return dkFold(c.getAttribute('data-an')) === dkFold(q.a || nm0); }); if (at >= 0) { tot = LT.length; ct = (at + 1) + ' of ' + tot; } } catch (x) {}
+    if (shm && shm.show && !shm.epic && !shm.artist && !tot && !/^lu/.test(shm.key || '') && !/^(plc|place|placeyr):/.test(shm.key || '')) ln = shm.show;
+    if (shm && (shm.epic || /^(Discoveries|Legends|Deep cuts)$/.test(shm.show || ''))) { ln = shm.show; ct = 'Episode ' + (i + 1) + ' of ' + Q.length; im.src = 'i/y27-player-tile.png'; im.hidden = false; if (pb) { pb.querySelector('.r1 b').textContent = ln; pb.querySelector('.r1 .se').textContent = (i + 1) + ' of ' + Q.length; pb.querySelector('.r1 img').hidden = true; } }
     if (!ln && lk) { ln = 'Pickathon ' + lk[1]; im.src = 'i/ytile/y' + lk[1] + '.png'; im.hidden = false; } if (!ln) ln = curLab || ''; if (!ct && Q.length > 1) ct = (i + 1) + ' of ' + Q.length;
     o.classList.toggle('sd-still', !!q.still);
     h.querySelector('.sdser b').textContent = ln; h.querySelector('.sdser span').textContent = ct; h.querySelector('.sdser').hidden = !ln;
-    var nm = pb ? pb.querySelector('.hb').textContent : w.n; h.querySelector('.sdn').textContent = nm || w.n || ''; h.querySelector('.sds em').textContent = w.s || ''; h.querySelector('.sds u').textContent = q.g || (pb && pb.querySelector('.hs u').textContent) || (DC.feed[PH.k] || {}).kick || '';
+    var nm = pb ? pb.querySelector('.hb').textContent : w.n; h.querySelector('.sdn').textContent = nm || w.n || ''; h.querySelector('.sds em').textContent = w.s || ''; h.querySelector('.sds u').textContent = q.g || (pb && pb.querySelector('.hs u').textContent) || (DC.feed[PH.k] || {}).kick || ''; var uu = h.querySelector('.sds u'); if (uu.textContent && String(w.s || '').toLowerCase().indexOf(uu.textContent.toLowerCase()) >= 0) uu.textContent = '';
     mid.querySelector('.sdw i').style.backgroundImage = w.im ? 'url("' + String(w.im).replace(/"/g, '%22') + '")' : '';
     var ke = W.querySelector('.pk-dc-ke');
     if (!W.querySelector('.sdun')) { var u = document.createElement('section'); u.className = 'sdsec sdun'; u.innerHTML = '<div class="hd"><h3>Up next</h3><button type="button" class="sdshf" aria-pressed="false">Shuffle<i></i></button></div><div class="sdq"></div><button type="button" class="sdmore" hidden></button>'; u.querySelector('.sdshf').onclick = function () { GB.shuf = !GB.shuf; sdQ(); }; u.querySelector('.sdmore').onclick = function () { SD.n += 12; sdQ(); }; W.insertBefore(u, ke || null); SD.n = 6; }
@@ -5472,8 +5479,8 @@
   }
   /* the facts beside the story: At Pickathon, Played, Watch all and Listen, Follow */
   function sdFacts(F, nm, WD, k) {
-    var f = PH.dc && PH.dc.querySelector('.pk-dc-facts'); if (!f) return; var fo = f.querySelector('.fol'); [].slice.call(f.children).forEach(function (c) { if (c !== fo) c.remove(); }); var h = '';
-    var kd = (DC.feed[k] || {}).kick || '', su = PH.dc.querySelector('.sdh .sds u'); if (su && !su.textContent && kd) su.textContent = kd;
+    var f = PH.dc && PH.dc.querySelector('.pk-dc-facts'); if (!f) return; var fo = f.querySelector('.fol'); [].slice.call(f.children).forEach(function (c) { if (c !== fo) c.remove(); }); var h = ''; if (F.pl) { if (!F.years.length) F.years = F.pl.y; if (!F.stages.length) F.stages = F.pl.s; }
+    var kd = (DC.feed[k] || {}).kick || '', su = PH.dc.querySelector('.sdh .sds u'); if (su && !su.textContent && kd && String((sdWho() || {}).s || '').toLowerCase().indexOf(kd.toLowerCase()) < 0) su.textContent = kd;
     if (F.years.length) h += '<div class="sdf"><b>At Pickathon</b><span>' + dcEsc(F.years.filter(function (y, n) { return F.years.indexOf(y) === n; }).join(' \u00b7 ')) + '</span></div>';
     if (F.stages.length) h += '<div class="sdf"><b>Played</b><span>' + F.stages.map(function (n) { var s = String(n).toLowerCase().trim(), sl = ABS[s] || s.replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); return '<i><img src="tools/lineup_2027_r1/img/series_svg/gold/' + dcEsc(sl) + '.svg" alt="" onerror="this.remove()">' + dcEsc(String(n).replace(/ Stage$/, '')) + '</i>'; }).join(' ') + '</span></div>';
     var t = document.createElement('div'); t.innerHTML = h + '<div class="sdb"></div>'; var bx = t.querySelector('.sdb'), L = []; try { L = artList(WD, nm); } catch (x) {}
@@ -5485,7 +5492,7 @@
     ke.innerHTML = '<h3></h3><div class="sdy">' + Y.map(function (a) { return '<button type="button"><img alt="" loading="lazy" src="' + dcEsc(a.img) + '" style="object-position:' + dcEsc(a.po || '50% 35%') + '"><span><i>' + (a.y ? 'Pickathon ' + dcEsc(a.y) : '') + '</i><b>' + dcEsc(a.n) + '</b></span></button>'; }).join('') + '</div>'; ke.querySelector('h3').textContent = 'If you like ' + nm; [].forEach.call(ke.querySelectorAll('button'), function (b, n) { b.onclick = function () { dcArtist(Y[n].n, ''); }; });
   }
   /* the way down: a card opened from another card goes back to that one first */
-  function sdPut() { if (PH.dcPrev) { var p = PH.dcPrev; PH.dcPrev = null; show(p.Q, p.lab, true, p.yr, p.ctx, p.i); dcTop(); return; } if ((Q[i] || {}).still && !(SD.bar && SD.P)) { PH._dbarX = 1; try { close(); } finally { PH._dbarX = 0; } SD.up = false; return; } sdDown(); }
+  function sdPut() { if (PH.dcPrev) { var p = PH.dcPrev; PH.dcPrev = null; show(p.Q, p.lab, true, p.yr, p.ctx, p.i); dcTop(); return; } if ((Q[i] || {}).still) {   /* nothing to play here: the card closes and the bar goes back to what was played last */ PH._dbarX = 1; try { close(); } finally { PH._dbarX = 0; } SD.up = false; sdPaint(); return; } sdDown(); }
   /* the gold line: the card goes down and the page is that series, at its top; the music plays on in the bar */
   function sdSeries() {
     if (PH.dcPrev) { sdPut(); return; } var k = (shm && shm.key) || '', s = shm && shm.show, y = shm && shm.y; sdDown();
@@ -5495,9 +5502,9 @@
       if (!s || shm.artist) return; if (!/^#\/watch/.test(location.hash)) location.hash = '#/watch'; var n = 0, t = setInterval(function () { if (window.__sxOpenShow) { clearInterval(t); try { window.__sxOpenShow(s, y); } catch (x) {} window.scrollTo(0, 0); } else if (++n > 40) clearInterval(t); }, 150);
     } catch (x) {} }, 120);
   }
-  if (S1) {
-    setInterval(function () { try { if (!sdLive()) SD.up = false; sdPaint(); } catch (x) {} }, 400);
-    addEventListener('hashchange', function () { try { if (sdOn() && sdLive() && !sdDwn() && !PH._sdpop) sdDown(true); sdPaint(); } catch (x) {} }, true);
+  if (window.__S1) {   /* S1 itself is set further down this file */
+    setInterval(function () { try { if (!sdLive()) SD.up = false; else if (sdDwn() && !PH.paused && sdYT(i)) { SD.yt = true; sdHush(); PH.paused = true; PH.uz = Date.now() + 3000; } sdPaint(); } catch (x) {} }, 400);
+    addEventListener('hashchange', function () { try { sdPaint(); } catch (x) {} }, true);
     setTimeout(function () { try { if (!dskMQ() || sdLive()) return; var P = JSON.parse(localStorage.getItem('pk-last') || 'null'); if (P && P.Q && P.Q.length && P.nm) { SD.P = P; sdPaint(); } } catch (x) {} }, 0);
   }
   function phBuild() {
@@ -9643,7 +9650,7 @@
       try {
         /* Zale 00:31: a mini player on other pages would cover their buttons, so leaving the page stops the music and closes the player
            (a small now-playing mark in the header comes later) */
-        if (S1 && dskMQ()) { if (sdLive() && !sdDwn() && !PH._sdpop) sdDown(true); return; }   /* the music plays on in the bar, on every page */
+        if (S1 && dskMQ()) { if (sdLive() && !sdDwn() && !PH._sdpop) { if ((Q[i] || {}).still) { VD = 0; sdPut(); } else sdDown(true); } return; }   /* the music plays on in the bar, on every page */
         if (dskMQ() && o && o.classList.contains('ds-dbar')) { PH._dbarX = 1; try { close(true); } catch (x) {} PH._dbarX = 0; return; }
         if (!o || !o.isConnected || o.classList.contains('pk-vo-idle') || dskMQ()) { if (!dskMQ() && PH.live && PH.live.rt === rtOld && Date.now() - PH.live.at < 2500) PH.park = PH.live; parkBack(rt); return; }
         /* Zale Dec 21 16:24 (newer than 11:20 below): on the phone the music keeps playing as you move around the site. The player
