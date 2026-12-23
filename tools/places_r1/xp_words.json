@@ -148,7 +148,7 @@
    },
    "paddock": {
     "lead": "The big stage, where Mt. Hood sits behind the band and the field fills with people.",
-    "keep": "The Paddock stage was drawn from skateparks and built as a kit of parts, made to move on after the festival. Scott Edwards Architecture and Bremik Construction designed it. Its parts are going to a flower market, Oasis seating and Q-Side Skatepark. Food trucks and maker booths line the field around it.",
+    "keep": "The Paddock stage was drawn from skateparks and built as a kit of parts, made to move on after the festival. Scott Edwards Architecture and Bremik Construction designed it. Its parts are going to a flower market and seats at the Oasis Day Center. Food trucks and maker booths line the field around it.",
     "day": "Mt. Hood sits behind the band by day. After sunset the field fills for the farm's biggest stage."
    },
    "cherryhill": {
@@ -390,7 +390,7 @@
   "southcamp": "Vehicle camping right beside the main entrance, for anyone who wants their rig close."
  },
  "cn": {
-  "paddock": "Scott Edwards Architecture built the 2026 stage from modular parts made for Portland’s Q-Side Skatepark.",
+  "paddock": "Scott Edwards Architecture designed the 2026 stage as a kit of parts, made to move on after the festival.",
   "windmill": "Built in 2026 by architects, students and Sabin CDC as a kit of parts made to move on to Sabin’s work across Portland.",
   "farmhouse": "Bora Architecture & Interiors and Dream Big City built the 2026 pieces for Dream Plaza 2.0, a skate and arts space in Portland.",
   "orchard": "The 2026 story poles and archways, by Bora Architecture & Interiors and Dream Big City, were made for Dream Plaza 2.0.",
