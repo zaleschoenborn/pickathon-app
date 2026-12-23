@@ -100,7 +100,7 @@
     /* one season and nothing to choose: the panel is its title (Zale 16:26, series with and without seasons) */
     var ch = B.querySelector('.ds-wch'), nr = !!ch && ch.querySelectorAll('.sx-chip').length < 2;
     if (f.nr !== nr) { f.nr = nr; B.classList.toggle('s1nr', nr); [C, f.lu].forEach(function (e) { e.style.setProperty('--s1rw', nr ? '0px' : (GAP + ROW) + 'px'); }); }
-    var sc = f.lu.classList.contains('sch'), n = (C.textContent || '').match(/(\d+)\s+(acts|sets|episodes|films|videos|classes|dinners|vendors)/i), c2 = B.querySelector('.lub-c'), m = c2 && /of (\d+)/.exec(c2.textContent || '');
+    var sc = f.lu.classList.contains('sch'), n = (C.textContent || '').match(/(\d+)\s+(acts?|sets?|episodes?|films?|videos?|classes|dinners?|vendors?)\b/i), c2 = B.querySelector('.lub-c'), m = c2 && /of (\d+)/.exec(c2.textContent || '');
     var day = sc && B.querySelector('.pkpl-gsbj.on'), cp = day ? (day.getAttribute('aria-label') || '').split(' ')[0] : m ? 'All ' + m[1] + ' acts' : n ? n[0] : '';
     if (cp && f.cap.textContent !== cp) f.cap.textContent = cp;
     B.classList.toggle('s1sc', sc);
