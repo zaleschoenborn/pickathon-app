@@ -5963,6 +5963,7 @@
       }
       try {
         if (window.__pkTkReaim) window.__pkTkReaim(); /* same frame as the redraw, so the page never paints at the top */
+        if (window.__pkTkPin) window.__pkTkPin(); /* Dec 23: and the locked panel keeps its place after every redraw */
       } catch (err) {}
       return out;
     };
