@@ -7,7 +7,7 @@
   2016
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/palehound.html"
@@ -119,15 +119,15 @@
     },
     {
      "stage": "Slab Sessions",
-     "when": "Molly",
+     "when": "Healthier Folk",
      "photo": "tools/lineup_2027_r1/img/fa1121b091c5.jpg",
-     "play": "V184038586/980630d332"
+     "play": "V1257574873/d9fb5f8d7a"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Psycho Speak",
      "photo": "https://i.ytimg.com/vi/Mu-BIVBZyTA/maxres3.jpg",
-     "play": "YMu-BIVBZyTA"
+     "play": "V1257575067/4647d77164"
     }
    ],
    "when": "pickathon",

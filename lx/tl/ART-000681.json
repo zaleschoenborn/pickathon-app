@@ -8,7 +8,7 @@
   2015
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/kingtuff.html"
@@ -131,13 +131,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/9461fab38038.jpg",
-   "play": "YJAUgXUMPhuo",
+   "play": "V1257566970/4af94f3237",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 11:20 pm",
      "photo": "tools/lineup_2027_r1/img/9461fab38038.jpg",
-     "play": "YJAUgXUMPhuo"
+     "play": "V1257566970/4af94f3237"
     },
     {
      "stage": "Mountain View Stage",
@@ -371,22 +371,20 @@
    "date": "2026-03",
    "y": 2026,
    "m": 3,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released MOO on Thirty Tigers",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "King Tuff moved home to Vermont and made Moo on the same tape machine he used for his first album.",
    "copy_text": "",
-   "source": "ALB-006821",
+   "source": "RET:D23A-0008",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "record",
    "bold": [],
-   "line": "Released MOO on Thirty Tigers",
-   "ital": [
-    "Released MOO"
-   ],
+   "line": "",
+   "ital": [],
    "show": false
   }
  ],

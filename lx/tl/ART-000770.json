@@ -8,13 +8,13 @@
   2016
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/macdemarco.html"
  },
  "counts": {
-  "beats": 25,
+  "beats": 28,
   "repeats": 1,
   "rooms": 4,
   "first_reach": 4,
@@ -240,6 +240,30 @@
    "show": false
   },
   {
+   "date": "2014-03",
+   "y": 2014,
+   "m": 3,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Mac DeMarco was born in Duncan, British Columbia and raised in Edmonton; his mother changed his name when he was five.",
+   "copy_text": "",
+   "source": "RET:D23C-0008",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Mac DeMarco was born in Duncan"
+   ],
+   "line": "",
+   "ital": [
+    "Mac DeMarco was born in Duncan"
+   ],
+   "show": false
+  },
+  {
    "date": "2014-04",
    "y": 2014,
    "m": 4,
@@ -322,6 +346,26 @@
    "glyph": "tv",
    "bold": [],
    "line": "On Conan",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2015-03",
+   "y": 2015,
+   "m": 3,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Mac DeMarco's mother Agnes raised him and his brother Hank herself after leaving their father.",
+   "copy_text": "",
+   "source": "RET:D23C-0009",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
    "ital": [],
    "show": false
   },
@@ -494,28 +538,6 @@
    "show": false
   },
   {
-   "date": "2021-04",
-   "y": 2021,
-   "m": 4,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Music on Stones Throw",
-   "copy_text": "",
-   "source": "ALB-003092",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released Music on Stones Throw",
-   "ital": [
-    "Released Music"
-   ],
-   "show": false
-  },
-  {
    "date": "2023-01",
    "y": 2023,
    "m": 1,
@@ -536,6 +558,26 @@
     "Released Five Easy Hot Dogs"
    ],
    "show": false
+  },
+  {
+   "date": "2023-05",
+   "y": 2023,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "In 2023 Mac DeMarco said he had cut out nicotine and caffeine.",
+   "copy_text": "",
+   "source": "RET:D23C-0011",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "In 2023 Mac DeMarco said he had cut out nicotine and caffeine.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2025",
@@ -572,6 +614,26 @@
    "when": "past",
    "future": false,
    "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2025-08",
+   "y": 2025,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "In August 2025 Mac DeMarco was living in a farmhouse on British Columbia's Gulf Islands, getting ready for a world tour.",
+   "copy_text": "",
+   "source": "RET:D23C-0012",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
    "bold": [],
    "line": "",
    "ital": [],

@@ -7,13 +7,13 @@
   2019
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/lucius.html"
  },
  "counts": {
-  "beats": 20,
+  "beats": 18,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -291,52 +291,6 @@
    "line": "Saturday evening on Mt Hood",
    "ital": [],
    "show": true
-  },
-  {
-   "date": "2021-10",
-   "y": 2021,
-   "m": 10,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released I Don't Live Here Anymore on Atlantic",
-   "copy_text": "",
-   "source": "ALB-003282",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released I Don't Live Here Anymore on Atlantic",
-   "ital": [
-    "Released I Don't Live Here Anymore"
-   ],
-   "show": false
-  },
-  {
-   "date": "2021-10",
-   "y": 2021,
-   "m": 10,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released In These Silent Days on Columbia, Low Country Sound / Elektra",
-   "copy_text": "",
-   "source": "ALB-003289",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [
-    "Released In These Silent Days on Columbia"
-   ],
-   "line": "Released In These Silent Days on Columbia, Low Country Sound / Elektra",
-   "ital": [
-    "Released In These Silent Days"
-   ],
-   "show": false
   },
   {
    "date": "2022",

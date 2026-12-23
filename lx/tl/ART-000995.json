@@ -7,13 +7,13 @@
   2012
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/reverendkmwilliams.html"
  },
  "counts": {
-  "beats": 3,
+  "beats": 4,
   "repeats": 0,
   "rooms": 0,
   "first_reach": 0,
@@ -117,6 +117,26 @@
    "line": "One string, a whole band&#x27;s worth",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2016-12",
+   "y": 2016,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "By 2016 Reverend KM Williams had made some two dozen CDs and toured Europe seven times, yet few people at home in North Texas knew his name.",
+   "copy_text": "",
+   "source": "RET:D22N-0018",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": []

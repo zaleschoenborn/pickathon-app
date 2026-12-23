@@ -7,13 +7,13 @@
   2023
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/shivas.html"
  },
  "counts": {
-  "beats": 7,
+  "beats": 6,
   "repeats": 0,
   "rooms": 2,
   "first_reach": 2,
@@ -66,26 +66,6 @@
     "Whiteout!"
    ],
    "show": true
-  },
-  {
-   "date": "2016-05",
-   "y": 2016,
-   "m": 5,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released A Tribute to Pet Sounds",
-   "copy_text": "",
-   "source": "ALB-001182",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released A Tribute to Pet Sounds",
-   "ital": [],
-   "show": false
   },
   {
    "date": "2021-09",

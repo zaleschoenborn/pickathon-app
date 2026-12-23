@@ -7,13 +7,13 @@
   2024
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/durandjones.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 9,
   "repeats": 0,
   "rooms": 2,
   "first_reach": 2,
@@ -85,6 +85,30 @@
    "show": true
   },
   {
+   "date": "2023-05",
+   "y": 2023,
+   "m": 5,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Durand Jones is from Hillaryville, Louisiana, and first left at 17.",
+   "copy_text": "",
+   "source": "RET:D23C-0014",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Durand Jones is from Hillaryville"
+   ],
+   "line": "Durand Jones is from Hillaryville, Louisiana, and first left at 17.",
+   "ital": [
+    "Durand Jones is from Hillaryville"
+   ],
+   "show": true
+  },
+  {
    "date": "2024",
    "y": 2024,
    "m": null,
@@ -97,13 +121,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "https://i.ytimg.com/vi/weUHo9-SsFQ/maxres2.jpg",
-   "play": "YweUHo9-SsFQ",
+   "play": "V1257593049/ac5d91a955",
    "sets": [
     {
      "stage": "On The Farm",
      "when": "Thu 4:30 pm",
      "photo": "https://i.ytimg.com/vi/weUHo9-SsFQ/maxres2.jpg",
-     "play": "YweUHo9-SsFQ"
+     "play": "V1257593049/ac5d91a955"
     },
     {
      "stage": "Paddock",

@@ -8,13 +8,13 @@
   2014
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/warondrugs.html"
  },
  "counts": {
-  "beats": 22,
+  "beats": 24,
   "repeats": 1,
   "rooms": 5,
   "first_reach": 5,
@@ -393,6 +393,26 @@
    "show": false
   },
   {
+   "date": "2017-08",
+   "y": 2017,
+   "m": 8,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Adam Granduciel was living in Oakland in 2003 when he moved to Philadelphia looking for a music community; he worked part-time jobs, including as a bouncer at a sports bar, and found a kindred spirit in Kurt Vile.",
+   "copy_text": "",
+   "source": "RET:D23E-0003",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2018",
    "y": 2018,
    "m": null,
@@ -509,6 +529,26 @@
    "glyph": "flag",
    "bold": [],
    "line": "Played Newport Folk Festival",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2026-04",
+   "y": 2026,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "In April 2026 Adam Granduciel said he was almost done making the next War on Drugs record.",
+   "copy_text": "",
+   "source": "RET:D23C-0013",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
    "ital": [],
    "show": false
   }

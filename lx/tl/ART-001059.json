@@ -8,7 +8,7 @@
   2026
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/sgtpapers.html"
@@ -103,13 +103,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "https://i.ytimg.com/vi/VKu7RN1-paI/maxres3.jpg",
-   "play": "YVKu7RN1-paI",
+   "play": "V1257589487/c3278728a7",
    "sets": [
     {
      "stage": "Slab",
      "when": "Thu 5 pm",
      "photo": "https://i.ytimg.com/vi/VKu7RN1-paI/maxres3.jpg",
-     "play": "YVKu7RN1-paI"
+     "play": "V1257589487/c3278728a7"
     },
     {
      "stage": "Cherry Hill",
@@ -139,18 +139,18 @@
    "show": true
   },
   {
-   "date": "2024",
+   "date": "2024-11",
    "y": 2024,
-   "m": null,
-   "kind": "copy_after",
+   "m": 11,
+   "kind": "after",
    "rank": 3,
-   "checked": "copy",
-   "text": "A first record for In the Red",
+   "checked": "yes",
+   "text": "The Garcia brothers of Sgt. Papers wrote, played and mixed Fuga! themselves in their Hermosillo studio. It was their first record for the garage-punk label In the Red.",
    "copy_text": "A first record for In the Red",
-   "copy_date": "2024",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_after",
+   "source": "RET:D22N-0005",
+   "from": "career_points",
    "dup_of": "",
+   "copy_date": "2024",
    "when": "past",
    "future": false,
    "glyph": "record",

@@ -7,7 +7,7 @@
   2025
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/benseretan.html"
@@ -132,7 +132,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/83816710b08a.jpg",
-   "play": "YOMMLRRGYCZY",
+   "play": "V1257597304/ecdbf061c2",
    "sets": [
     {
      "stage": "Windmill",
@@ -162,7 +162,7 @@
      "stage": "Galaxy Barn",
      "when": "Sun 11 pm",
      "photo": "tools/lineup_2027_r1/img/aa131fc3c476.jpg",
-     "play": "YOMMLRRGYCZY"
+     "play": "V1257597304/ecdbf061c2"
     }
    ],
    "when": "pickathon",

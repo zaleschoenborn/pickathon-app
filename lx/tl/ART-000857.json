@@ -7,13 +7,13 @@
   2019
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/mountainman.html"
  },
  "counts": {
-  "beats": 9,
+  "beats": 10,
   "repeats": 1,
   "rooms": 3,
   "first_reach": 3,
@@ -231,6 +231,28 @@
    "line": "",
    "ital": [
     "Nonesuch"
+   ],
+   "show": false
+  },
+  {
+   "date": "2022-07",
+   "y": 2022,
+   "m": 7,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Alexandra Sauser-Monnig and Amelia Meath of Mountain Man released the album Fruit in 2022 as The A's, a duo they first performed as in 2013.",
+   "copy_text": "",
+   "source": "RET:D23J-0002",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Alexandra Sauser-Monnig and Amelia Meath of Mountain Man"
    ],
    "show": false
   }

@@ -9,7 +9,7 @@
   2017
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/hissgoldenmessenger.html"
@@ -636,25 +636,21 @@
    "date": "2026-05",
    "y": 2026,
    "m": 5,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released I'm People on Chrysalis",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Hiss Golden Messenger made I'm People, M.C. Taylor's first album for Chrysalis.",
    "copy_text": "I'm People, on Chrysalis",
-   "source": "ALB-006864",
+   "source": "RET:D22P-0015",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
    "future": false,
-   "glyph": "record",
-   "bold": [
-    "I'm People"
-   ],
+   "glyph": "flag",
+   "bold": [],
    "line": "I'm People, on Chrysalis",
-   "ital": [
-    "I'm People"
-   ],
+   "ital": [],
    "show": true
   }
  ],

@@ -7,13 +7,13 @@
   2014
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/sonlittle.html"
  },
  "counts": {
-  "beats": 14,
+  "beats": 13,
   "repeats": 0,
   "rooms": 4,
   "first_reach": 4,
@@ -21,28 +21,6 @@
  },
  "story": null,
  "beats": [
-  {
-   "date": "2010-01",
-   "y": 2010,
-   "m": 1,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released The Colossus on RJ's Electrical Connections",
-   "copy_text": "",
-   "source": "ALB-000446",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released The Colossus on RJ's Electrical Connections",
-   "ital": [
-    "Released The Colossus"
-   ],
-   "show": false
-  },
   {
    "date": "2014",
    "y": 2014,
@@ -56,7 +34,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/877f6e6e1cb4.jpg",
-   "play": "Yex3VR3vBWF4",
+   "play": "V1257569265/84a44960f8",
    "sets": [
     {
      "stage": "Tree Line Stage",
@@ -68,7 +46,7 @@
      "stage": "Lucky Barn",
      "when": "Sun 6:30 pm",
      "photo": "tools/lineup_2027_r1/img/2580f7cc8f16.jpg",
-     "play": "Yex3VR3vBWF4"
+     "play": "V1257569265/84a44960f8"
     },
     {
      "stage": "On The Farm Sessions",

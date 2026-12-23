@@ -7,13 +7,13 @@
   2011
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/billcallahan.html"
  },
  "counts": {
-  "beats": 16,
+  "beats": 15,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -300,26 +300,6 @@
    "line": "Resuscitate! made year-end lists at Uproxx",
    "ital": [],
    "show": true
-  },
-  {
-   "date": "2025-07",
-   "y": 2025,
-   "m": 7,
-   "kind": "after",
-   "rank": 3,
-   "checked": "yes",
-   "text": "I WANT MY LOVED ONES TO GO WITH ME (released July 11, 2025) holds a critic score of 85 on Album of the Year from 3 reviews; top reviews: Sputnikmusic 100, Rolling Stone 80, Hot Press 75.",
-   "copy_text": "",
-   "source": "RET:AOT1-0065",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "",
-   "ital": [],
-   "show": false
   },
   {
    "date": "2026",

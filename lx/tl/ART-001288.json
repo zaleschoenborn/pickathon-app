@@ -10,7 +10,7 @@
   2017
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/tysegall.html"
@@ -264,7 +264,7 @@
      "stage": "Galaxy Barn",
      "when": "Sun 9:40 pm",
      "photo": "tools/lineup_2027_r1/img/aff453952835.jpg",
-     "play": "YPMfy9P1fA1w"
+     "play": "V1257598877/5183cd3df6"
     },
     {
      "stage": "Bunny Glade",
@@ -856,28 +856,6 @@
    "show": false
   },
   {
-   "date": "2024-09",
-   "y": 2024,
-   "m": 9,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Glossolalia on Joyful Noise",
-   "copy_text": "",
-   "source": "ALB-005428",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released Glossolalia on Joyful Noise",
-   "ital": [
-    "Released Glossolalia"
-   ],
-   "show": false
-  },
-  {
    "date": "2025",
    "y": 2025,
    "m": null,
@@ -1044,6 +1022,30 @@
    "line": "Chrome made year-end lists at Uncut",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2026-08",
+   "y": 2026,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Ty Segall announced the album Chrome, with the single \"Black Paint\", for August 28, 2026.",
+   "copy_text": "",
+   "source": "RET:D23F-0004",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Black Paint"
+   ],
+   "line": "",
+   "ital": [
+    "Ty Segall announced the album Chrome"
+   ],
+   "show": false
   }
  ],
  "rooms": [

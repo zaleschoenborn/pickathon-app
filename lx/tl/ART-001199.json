@@ -7,13 +7,13 @@
   2019
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/maras.html"
  },
  "counts": {
-  "beats": 18,
+  "beats": 17,
   "repeats": 0,
   "rooms": 4,
   "first_reach": 4,
@@ -218,28 +218,6 @@
    "bold": [],
    "line": "Played Austin City Limits Festival",
    "ital": [],
-   "show": false
-  },
-  {
-   "date": "2022-05",
-   "y": 2022,
-   "m": 5,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Un Verano Sin Ti on Rimas",
-   "copy_text": "",
-   "source": "ALB-003851",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released Un Verano Sin Ti on Rimas",
-   "ital": [
-    "Released Un Verano Sin Ti"
-   ],
    "show": false
   },
   {

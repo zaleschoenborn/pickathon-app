@@ -13,7 +13,7 @@
   2022
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/jackstraw.html"
@@ -342,8 +342,8 @@
     {
      "stage": "On The Farm Sessions",
      "when": "",
-     "photo": "",
-     "play": "V86869807/b42d7dee20"
+     "photo": "https://i.ytimg.com/vi/4LCCb5fkkrI/maxres3.jpg",
+     "play": "V1257566881/2036474706"
     }
    ],
    "when": "pickathon",
@@ -414,15 +414,15 @@
    "date": "2026-10",
    "y": 2026,
    "m": 10,
-   "kind": "copy_after",
+   "kind": "after",
    "rank": 3,
-   "checked": "copy",
-   "text": "Bluegrass happy hour at the Laurelthirst",
+   "checked": "yes",
+   "text": "Jackstraw still hold down a Tuesday happy hour at the Laurelthirst in Portland.",
    "copy_text": "Bluegrass happy hour at the Laurelthirst",
-   "copy_date": "Oct 2026",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_after",
+   "source": "RET:D23A-0009",
+   "from": "career_points",
    "dup_of": "",
+   "copy_date": "Oct 2026",
    "when": "past",
    "future": false,
    "glyph": "flag",

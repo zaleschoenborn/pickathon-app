@@ -8,7 +8,7 @@
   2011
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/wilders.html"
@@ -104,13 +104,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/3b78089c5a1d.jpg",
-   "play": "Y7zVrygtGIbw",
+   "play": "V1257564913/d14402a941",
    "sets": [
     {
      "stage": "Mountain View",
      "when": "Sat 5:30 pm",
      "photo": "tools/lineup_2027_r1/img/3b78089c5a1d.jpg",
-     "play": "Y7zVrygtGIbw"
+     "play": "V1257564913/d14402a941"
     },
     {
      "stage": "Galaxy Barn",
@@ -122,7 +122,7 @@
      "stage": "Set",
      "when": "",
      "photo": "",
-     "play": "YRjCAnifLkEY"
+     "play": "V1257560766/b42585f5e2"
     }
    ],
    "when": "pickathon",

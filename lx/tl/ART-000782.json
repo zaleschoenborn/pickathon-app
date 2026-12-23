@@ -8,7 +8,7 @@
   2014
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/marcobenevento.html"
@@ -391,25 +391,21 @@
    "date": "2026-07",
    "y": 2026,
    "m": 7,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Glera on Big Crown",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Marco Benevento announced the album Glera for July 2026, his first on Big Crown Records.",
    "copy_text": "Glera, on Big Crown",
-   "source": "ALB-007054",
+   "source": "RET:D23I-0001",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "2026",
    "when": "past",
    "future": false,
-   "glyph": "record",
-   "bold": [
-    "Glera"
-   ],
+   "glyph": "flag",
+   "bold": [],
    "line": "Glera, on Big Crown",
-   "ital": [
-    "Glera"
-   ],
+   "ital": [],
    "show": true
   }
  ],

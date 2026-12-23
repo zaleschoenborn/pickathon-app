@@ -7,13 +7,13 @@
   2023
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/nikkinair.html"
  },
  "counts": {
-  "beats": 6,
+  "beats": 5,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -140,28 +140,6 @@
    "line": "Released City of Careless Angels on Pizzaslime",
    "ital": [
     "Released City of Careless Angels"
-   ],
-   "show": false
-  },
-  {
-   "date": "2026-10",
-   "y": 2026,
-   "m": 10,
-   "kind": "after",
-   "rank": 3,
-   "checked": "yes",
-   "text": "No Bad Memories (released October 16, 2026) holds a critic score of 80 on Album of the Year from 16 reviews; top reviews: DIY 100, Record Collector 100, Slant Magazine 90.",
-   "copy_text": "",
-   "source": "RET:AOT1-0117",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "",
-   "ital": [
-    "No Bad Memories (released October 16"
    ],
    "show": false
   }

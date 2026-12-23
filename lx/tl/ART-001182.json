@@ -8,7 +8,7 @@
   2016
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/easyleaves.html"
@@ -97,7 +97,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/6ccdec746084.jpg",
-   "play": "Yqy4poZIjA0s",
+   "play": "V1257571250/c25b65c808",
    "sets": [
     {
      "stage": "Treeline Stage",
@@ -115,7 +115,7 @@
      "stage": "Pumphouse Sessions",
      "when": "Eleven Hours",
      "photo": "tools/lineup_2027_r1/img/60b22714e275.jpg",
-     "play": "Yqy4poZIjA0s"
+     "play": "V1257571250/c25b65c808"
     },
     {
      "stage": "On The Farm Sessions",
@@ -169,19 +169,19 @@
      "stage": "Edge Sessions",
      "when": "The Wheels",
      "photo": "tools/lineup_2027_r1/img/d28561139baa.jpg",
-     "play": "YiXJJzfwK2Mg"
+     "play": "V1257575721/681d3b0ef6"
     },
     {
      "stage": "Old Growth Sessions",
-     "when": "Too Much Gin",
-     "photo": "https://i.vimeocdn.com/video/591411441-24bccf096018297a8f4a3a219379253f43b6a5eb53f5b0f4b92dba23687208bb-d_1280x720.jpg",
-     "play": "V182497670/36e8a2b344"
+     "when": "Travelin&#x27; Life",
+     "photo": "https://i.ytimg.com/vi/nMG2UINh9h0/maxres3.jpg",
+     "play": "V1257575585/28d0465357"
     },
     {
      "stage": "Seriously?",
      "when": "with The Easy Leaves",
      "photo": "https://i.ytimg.com/vi/nizbHq7e97A/maxres1.jpg",
-     "play": "YnizbHq7e97A"
+     "play": "V1257612757/840ea65c53"
     }
    ],
    "when": "pickathon",

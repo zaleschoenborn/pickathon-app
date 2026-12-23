@@ -7,13 +7,13 @@
   2017
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/dorifreeman.html"
  },
  "counts": {
-  "beats": 10,
+  "beats": 9,
   "repeats": 0,
   "rooms": 2,
   "first_reach": 2,
@@ -107,7 +107,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/ce7705128456.jpg",
-   "play": "V231026163/3ea07a6f36",
+   "play": "V1257576446/d6bdfad7a6",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -123,9 +123,9 @@
     },
     {
      "stage": "Pumphouse Sessions",
-     "when": "",
+     "when": "Ern &amp; Zorry&#x27;s Sneakin&#x27; Bitin&#x27; Dog",
      "photo": "tools/lineup_2027_r1/img/a2df2546b919.jpg",
-     "play": "V231026163/3ea07a6f36"
+     "play": "V1257576446/d6bdfad7a6"
     },
     {
      "stage": "On The Farm Sessions",
@@ -227,28 +227,6 @@
    "bold": [],
    "line": "Released Do You Recall",
    "ital": [],
-   "show": false
-  },
-  {
-   "date": "2024-06",
-   "y": 2024,
-   "m": 6,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Proxy Music on StorySound",
-   "copy_text": "",
-   "source": "ALB-005194",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released Proxy Music on StorySound",
-   "ital": [
-    "Released Proxy Music"
-   ],
    "show": false
   },
   {

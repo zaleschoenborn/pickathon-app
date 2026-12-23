@@ -7,13 +7,13 @@
   2013
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/howegelb.html"
  },
  "counts": {
-  "beats": 11,
+  "beats": 10,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -190,30 +190,6 @@
    "line": "Two years before Giant Sand came",
    "ital": [],
    "show": true
-  },
-  {
-   "date": "2013-06",
-   "y": 2013,
-   "m": 6,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Invisible Empire // Crescent Moon on Virgin, EMI",
-   "copy_text": "",
-   "source": "ALB-000386",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [
-    "Released Invisible Empire // Crescent Moon on Virgin"
-   ],
-   "line": "Released Invisible Empire // Crescent Moon on Virgin, EMI",
-   "ital": [
-    "Released Invisible Empire // Crescent Moon"
-   ],
-   "show": false
   },
   {
    "date": "2013-11",

@@ -8,13 +8,13 @@
   2017
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/billystrings.html"
  },
  "counts": {
-  "beats": 44,
+  "beats": 43,
   "repeats": 1,
   "rooms": 5,
   "first_reach": 5,
@@ -210,7 +210,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/9a4123e0a4a3.jpg",
-   "play": "YQ6eQ2bu47mY",
+   "play": "V1257602056/730373c1b7",
    "sets": [
     {
      "stage": "Mt Hood Stage",
@@ -228,7 +228,7 @@
      "stage": "Pumphouse Sessions",
      "when": "Turmoil &amp; Tinfoil",
      "photo": "https://i.ytimg.com/vi/Q6eQ2bu47mY/maxres2.jpg",
-     "play": "YQ6eQ2bu47mY"
+     "play": "V1257602056/730373c1b7"
     }
    ],
    "when": "pickathon",
@@ -642,28 +642,6 @@
    "bold": [],
    "line": "On The Late Show with Stephen Colbert",
    "ital": [],
-   "show": false
-  },
-  {
-   "date": "2022-04",
-   "y": 2022,
-   "m": 4,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Crooked Tree on Nonesuch",
-   "copy_text": "",
-   "source": "ALB-003686",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released Crooked Tree on Nonesuch",
-   "ital": [
-    "Released Crooked Tree"
-   ],
    "show": false
   },
   {

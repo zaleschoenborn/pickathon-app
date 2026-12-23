@@ -7,7 +7,7 @@
   2018
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/sierrahull.html"
@@ -141,12 +141,12 @@
    "date": "2016",
    "y": 2016,
    "m": null,
-   "kind": "award_won",
+   "kind": "award",
    "rank": 1,
    "checked": "yes",
-   "text": "Won Mandolin Player of the Year, IBMA",
+   "text": "In 2016 Sierra Hull became the first woman to win the IBMA's Mandolin Player of the Year award. By 2026 she had won it eight times.",
    "copy_text": "First woman IBMA Mandolin Player of the Year",
-   "source": "AWD:AWDM02053",
+   "source": "RET:D22P-0017",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "2016",

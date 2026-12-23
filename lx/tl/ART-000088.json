@@ -7,13 +7,13 @@
   2017
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/bigthief.html"
  },
  "counts": {
-  "beats": 23,
+  "beats": 22,
   "repeats": 1,
   "rooms": 4,
   "first_reach": 4,
@@ -437,26 +437,6 @@
    "glyph": "award",
    "bold": [],
    "line": "Grammy nominations (Best Alternative Music Album for Dragon New Warm Mountain, 2023)",
-   "ital": [],
-   "show": false
-  },
-  {
-   "date": "2024-10",
-   "y": 2024,
-   "m": 10,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Dance of Love on 4AD",
-   "copy_text": "",
-   "source": "ALB-005458",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released Dance of Love on 4AD",
    "ital": [],
    "show": false
   },

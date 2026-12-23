@@ -7,7 +7,7 @@
   2023
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/natmyers.html"
@@ -33,14 +33,14 @@
    "source": "lineup:natmyers:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/e702e8a9f6b8.jpg",
-   "play": "V862502487/35a329a35a",
+   "photo": "https://i.ytimg.com/vi/Wx5UDm-6ntU/maxres1.jpg",
+   "play": "V1257589172/a37a8dea58",
    "sets": [
     {
      "stage": "On The Farm",
      "when": "Thu noon",
-     "photo": "tools/lineup_2027_r1/img/e702e8a9f6b8.jpg",
-     "play": "V862502487/35a329a35a"
+     "photo": "https://i.ytimg.com/vi/Wx5UDm-6ntU/maxres1.jpg",
+     "play": "V1257589172/a37a8dea58"
     },
     {
      "stage": "Grove",
