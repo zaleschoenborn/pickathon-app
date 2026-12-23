@@ -71,8 +71,8 @@
   function add(op, C, B, lu, X) {
     var f = op._s1l; X = X || {};
     if (!f) {
-      if (!matchMedia('(max-width:899px)').matches) return null;
-      var R = op.getRootNode(); if (!(R.getElementById && R.getElementById('s1-lock'))) { var st = document.createElement('style'); st.id = 's1-lock'; st.textContent = CSS; (R.head || R).appendChild(st); }
+      if (!X.any && !matchMedia('(max-width:899px)').matches) return null;
+      var R = op.getRootNode(); if (!(R.getElementById && R.getElementById('s1-lock'))) { var st = document.createElement('style'); st.id = 's1-lock'; st.textContent = X.any ? CSS.replace('@media (max-width:899px){', '@media all{') : CSS; (R.head || R).appendChild(st); }
       f = op._s1l = { op: op, C: C, B: B, lu: lu, T: X.T || C.querySelector('.ds-grow'), sc: X.sc || null, X: X };
       lu.style.setProperty('--s1bg', col(lu)); lu.style.setProperty('--s1lp', (parseFloat(getComputedStyle(lu).paddingLeft) || 0) + 'px');
       f.dim = document.createElement('i'); f.dim.className = 's1dim'; f.dim.style.background = col(lu); op.insertBefore(f.dim, op.firstChild);
@@ -122,9 +122,9 @@
   var S = window.__s1LkS = { any: false, ns: false, pm: 0 };
   function move(f) {
     if (!f.op.isConnected || !f.op.offsetHeight || !f.T) return;
-    var or = f.op.getBoundingClientRect(), br = f.B.getBoundingClientRect(), y = Math.max(0, Math.round(-or.top));
+    var O = f.X.any && f.sc && innerWidth >= 900 ? f.sc.getBoundingClientRect().top : 0, or = f.op.getBoundingClientRect(), br = f.B.getBoundingClientRect(), y = Math.max(0, Math.round(O - or.top));   /* O: on a computer the Farm's column starts lower than the window */
     /* the panel's bottom edge is where the bar's own row ends: locked when the bar has reached its place */
-    var P = parseFloat(getComputedStyle(f.B).top) || 0, hl = HL - (f.nr ? GAP + ROW : 0), b0 = or.bottom - (hl + GAP), on = y > 0 && b0 <= P + 0.5, h0 = f.C.offsetHeight, y1 = or.height - GAP - h0 - P, y2 = or.height - hl - GAP - P;
+    var P = parseFloat(getComputedStyle(f.B).top) || 0, hl = HL - (f.nr ? GAP + ROW : 0), b0 = or.bottom - O - (hl + GAP), on = y > 0 && b0 <= P + 0.5, h0 = f.C.offsetHeight, y1 = or.height - GAP - h0 - P, y2 = or.height - hl - GAP - P;
     f.y = y; f.y1 = y1; f.y2 = y2;
     if (f.oy !== y) {
       f.oy = y;
@@ -153,7 +153,7 @@
   function cur() { return L.filter(function (f) { return f.op.isConnected && f.op.offsetHeight; })[0]; }
   function go(f, lock) { var s = f.sc || scr(); if (!s) return; var top = s.scrollTop - f.y + (lock ? Math.ceil(f.y2) + 1 : 0); busy = Date.now() + 700; s.scrollTo({ top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
   function rest() {
-    if (tch || Date.now() < busy || window.__s1Hold) return;
+    if (tch || Date.now() < busy || window.__s1Hold || innerWidth >= 900) return;   /* no pulling to a stop on a computer */
     var f = cur(); if (!f || (f.X.still && f.X.still()) || f.y <= 1 || f.y >= f.y2) return;
     var p = f.y / f.y2; go(f, dir > 0 ? p > .12 : p > .88);
   }

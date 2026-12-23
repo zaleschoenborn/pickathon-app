@@ -46,7 +46,25 @@
     'html.s1small #pkgl#pkgl .s1c' + X + '{height:calc(70px + var(--s1bn,0)*72px)!important}' + 'html.s1small #pkgl#pkgl .s1c>*' + X + ':not(.pkgl-r1){visibility:hidden!important}' +
     '#pkgl .pkgl-ph.s1on:not(#z#z#z){visibility:visible!important;transition:none!important}' +
   '}';
-  var st = document.createElement('style'); st.id = 's1-farm'; st.textContent = css; document.head.appendChild(st);
+  /* the computer (Zale Dec 22 18:38, computer_3_dec22_draft1.png): the same panel in the column at the left, the map beside it. One height,
+     no handle; the title locks at the top of the column. Nothing here is a second copy: it is the phone's rules, sized to the column */
+  var PF = 'html.s1.pkgl-on #pkgl#pkgl ';
+  var big = css.replace(M, '@media (min-width:900px){').replace(/html\.s1\.pkgl-on \.pk-fpbk[^}]*}/, '').slice(0, -1) +
+    'html.s1.pkgl-on #pkgl#pkgl' + X + '{top:calc(var(--d1h,89px) + 14px)!important;bottom:calc(16px + var(--d1b,0px))!important;transition:bottom .3s ease}' +
+    'html.s1.pkgl-on.pkgl-full #pkgl#pkgl .s1op' + X + '{height:calc(var(--s1fh,700px) - 58px)!important;min-height:0!important}' +
+    'html.s1.pkgl-on.pkgl-front.pkgl-full #pkgl#pkgl .s1op' + X + '{height:var(--s1fh,700px)!important}' +
+    PF + '.s1lu' + X + '{min-height:var(--s1fh,700px)!important;padding-bottom:40px!important}' +
+    PF + '.s1c .pkgl-r1' + X + '::before,' + PF + '.s1b .ds-wr1' + X + '::before,' + PF + '.s1cap' + X + '::before{display:none!important}' +
+    PF + '.s1c .ds-gt' + X + ',' + PF + '.s1b .ds-wser' + X + '{font-size:var(--s1tf,22px)!important}' +
+    PF + '.s1b' + X + '{top:0!important}' + PF + '.s1c .pkgl-r1' + X + '{top:14px}' +
+    PF + '.pkgl-top' + X + '{top:14px!important;left:14px!important;right:14px!important}' +
+    PF + '.s1fd button' + X + '{cursor:pointer}' + PF + '.s1k button' + X + '{cursor:pointer}' +
+  '}';
+  var st = document.createElement('style'); st.id = 's1-farm'; st.textContent = css + big; document.head.appendChild(st);
+  var fh = 0; function fhSet() { var g = document.getElementById('pkgl'); if (!g || innerWidth < 900) return; var h = g.clientHeight; if (h && h !== fh) { fh = h; H.style.setProperty('--s1fh', h + 'px'); if (W && W.f) window.__s1LockMove(W.f); } }
+  /* a guide with no neighborhood picked: scrolling on opens the one in the photo, as a pull up does on the phone */
+  document.addEventListener('scroll', function (e) { if (innerWidth < 900 || !W || e.target !== W.sc || W.sc.scrollTop < 24 || W.picking) return; if (S().mode !== 'xp' || !G().pick) return; W.picking = 1; try { G().pick(); if (W.f) window.__s1LockMove(W.f); } catch (x) {} setTimeout(function () { if (W) W.picking = 0; }, 900); }, true);
+  addEventListener('resize', fhSet); setInterval(fhSet, 400);
   var FL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>', SH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
   var W = null;   /* what we hold on the Farm now */
   function G() { return window.__pkGlass || {}; }
@@ -80,7 +98,7 @@
     return s.timed ? ls : ls.replace(/ schedule$/i, ' lineup');
   }
   window.__s1Farm = function (g, C, sc, hero, front) {
-    if (!phone()) return;
+    fhSet();
     if (!W || W.C !== C || !C.isConnected) {
       var lu = g.querySelector('.pkgl-list'), B = document.createElement('div'); B.className = 's1b s1nr ds-fold';
       B.innerHTML = '<div class="ds-wr1"><span class="ds-glogo"></span><p class="ds-wser"></p></div><div class="s1fd" role="tablist" aria-label="Days"></div>';
@@ -90,7 +108,7 @@
       new MutationObserver(function () { if (!W || W.lu !== lu) return; keep(); }).observe(lu, { childList: true });
       new MutationObserver(function () { if (window.__dsFarm) window.__dsFarm(); dress(); }).observe(C, { childList: true });   /* a redraw is dressed before it is ever painted */
       keep(); dress();
-      W.f = window.__s1Lock(hero, C, B, lu, { T: row(C), sc: sc, nr: true, cap: cap, sp: function () { return B.querySelector('.s1fd button') ? '16px' : ''; }, still: function () { return !H.classList.contains('pkgl-full') || S().mode !== 'place'; } });
+      W.f = window.__s1Lock(hero, C, B, lu, { any: 1, T: row(C), sc: sc, nr: true, cap: cap, sp: function () { return B.querySelector('.s1fd button') ? '16px' : ''; }, still: function () { return !H.classList.contains('pkgl-full') || S().mode !== 'place'; } });
       keep();
     }
     dress(); if (W.f) { W.f = window.__s1Lock(hero, C, W.B, W.lu, { T: row(C) }) || W.f; }
