@@ -126,8 +126,14 @@
     {
      "stage": "Pumphouse",
      "when": "Sun 5 pm",
-     "photo": "tools/lineup_2027_r1/img/3e6a8af42899.jpg",
+     "photo": "tools/lineup_2027_r1/img/80f5b3b1f62f.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/3e6a8af42899.jpg",
+     "play": "YrljarJvXkgM"
     }
    ],
    "when": "pickathon",

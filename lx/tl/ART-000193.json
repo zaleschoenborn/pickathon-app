@@ -207,8 +207,8 @@
    "source": "lineup:chathamcountyline:2010",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/RgOQktFZI4w/maxres3.jpg",
-   "play": "YRgOQktFZI4w",
+   "photo": "https://i.ytimg.com/vi/smlLeUgEqO8/maxres3.jpg",
+   "play": "YsmlLeUgEqO8",
    "sets": [
     {
      "stage": "Mountain View Stage",
@@ -223,9 +223,15 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/smlLeUgEqO8/maxres3.jpg",
+     "play": "YsmlLeUgEqO8"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Ringing in my Ears",
-     "photo": "https://i.ytimg.com/vi/RgOQktFZI4w/maxres3.jpg",
+     "photo": "",
      "play": "YRgOQktFZI4w"
     }
    ],

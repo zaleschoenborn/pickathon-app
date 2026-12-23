@@ -217,7 +217,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/a1b5defde84f.jpg",
-   "play": "V305886540/b61fd79f7d",
+   "play": "V334786559/f5a88d319a",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -232,9 +232,15 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/c1b8b21948bd.jpg",
+     "play": "V334786559/f5a88d319a"
+    },
+    {
      "stage": "Edge Sessions",
      "when": "Blue as My Name",
-     "photo": "tools/lineup_2027_r1/img/c1b8b21948bd.jpg",
+     "photo": "https://i.ytimg.com/vi/5nKyYuFgE-A/maxres2.jpg",
      "play": "V305886540/b61fd79f7d"
     },
     {

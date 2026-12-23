@@ -173,7 +173,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/a4a40648a1db.jpg",
-   "play": "V767457875/9c5f73a176",
+   "play": "V767451710/a5dc17a004",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -188,9 +188,15 @@
      "play": ""
     },
     {
-     "stage": "Slab Sessions",
+     "stage": "Set",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/1b3428e6322b.jpg",
+     "play": "V767451710/a5dc17a004"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/0affc06e6281.jpg",
      "play": "V767457875/9c5f73a176"
     }
    ],

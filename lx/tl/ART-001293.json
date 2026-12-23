@@ -112,10 +112,16 @@
      "play": "V222056172/04e4f14755"
     },
     {
-     "stage": "Slab Sessions",
-     "when": "Song For Brian Jones",
-     "photo": "tools/lineup_2027_r1/img/2a5a08c04e33.jpg",
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/5a1f7c032539.jpg",
      "play": "Yjj36m3gukaM"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Bills",
+     "photo": "",
+     "play": "V184033414/cd6853abe6"
     }
    ],
    "when": "pickathon",

@@ -95,7 +95,7 @@
     {
      "stage": "Pumphouse",
      "when": "Fri 3 pm",
-     "photo": "tools/lineup_2027_r1/img/f976f2d9788a.jpg",
+     "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
      "play": "V1245564930/87dbf6621e"
     },
     {
@@ -103,6 +103,12 @@
      "when": "Fri 6 pm",
      "photo": "tools/lineup_2027_r1/img/9a95e9addbd8.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/f976f2d9788a.jpg",
+     "play": "V1245564466/6741f70d88"
     }
    ],
    "when": "pickathon",

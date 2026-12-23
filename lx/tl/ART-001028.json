@@ -34,8 +34,8 @@
    "source": "lineup:sallieford:2010",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/wFtWYIYbKUg/maxres1.jpg",
-   "play": "YwFtWYIYbKUg",
+   "photo": "https://i.ytimg.com/vi/nPQaOhtrg_o/maxres2.jpg",
+   "play": "YnPQaOhtrg_o",
    "sets": [
     {
      "stage": "Fir Meadows Stage",
@@ -48,6 +48,12 @@
      "when": "Sat 11:30 am",
      "photo": "",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/nPQaOhtrg_o/maxres2.jpg",
+     "play": "YnPQaOhtrg_o"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -175,9 +181,15 @@
      "play": "YCBb8HyC5fKQ"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/dyKD7iERVFs/maxres3.jpg",
+     "play": "YdyKD7iERVFs"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "They Told Me",
-     "photo": "https://i.ytimg.com/vi/dyKD7iERVFs/maxres3.jpg",
+     "photo": "",
      "play": "YLM4EuiboXV8"
     }
    ],

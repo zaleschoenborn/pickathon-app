@@ -388,6 +388,12 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/1LwBq75V6ww/maxres1.jpg",
+     "play": "YiuWPSvGpyxs"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Reuben&#x27;s Train",
      "photo": "https://i.ytimg.com/vi/SlI9DZNqoac/maxres2.jpg",
@@ -535,10 +541,16 @@
      "play": "V189859180/4c5a4044e1"
     },
     {
-     "stage": "Edge Sessions",
-     "when": "Fall On My Knees",
-     "photo": "tools/lineup_2027_r1/img/b22e0b717717.jpg",
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/82252931572e.jpg",
      "play": "YPmDnhnLZJ6g"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Newport Waltz-Edge-2016-Broadcast_Cut-001",
+     "photo": "",
+     "play": "V183738045/9d0ad45cb7"
     }
    ],
    "when": "pickathon",

@@ -108,7 +108,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/f62993d409ec.jpg",
-   "play": "Y7wi_deVms-k",
+   "play": "YC0RM86ARdxg",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -123,9 +123,15 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/C0RM86ARdxg/maxres1.jpg",
+     "play": "YC0RM86ARdxg"
+    },
+    {
      "stage": "Slab Sessions",
      "when": "",
-     "photo": "https://i.ytimg.com/vi/7wi_deVms-k/maxres1.jpg",
+     "photo": "tools/lineup_2027_r1/img/6c716a97431f.jpg",
      "play": "Y7wi_deVms-k"
     }
    ],

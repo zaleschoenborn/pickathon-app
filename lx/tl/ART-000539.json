@@ -88,9 +88,15 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/NBcqSh1-NSc/maxres2.jpg",
+     "play": "YNBcqSh1-NSc"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Mama Don&#x27;t Cry",
-     "photo": "https://i.ytimg.com/vi/NBcqSh1-NSc/maxres2.jpg",
+     "photo": "",
      "play": "YqAoSOAQB2_U"
     }
    ],

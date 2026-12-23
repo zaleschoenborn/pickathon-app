@@ -159,10 +159,16 @@
      "play": ""
     },
     {
-     "stage": "Edge Sessions",
-     "when": "Delirium and Persecution Paranoia",
+     "stage": "Set",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/yw9IDGvQR8Q/maxresdefault.jpg",
      "play": "Yyw9IDGvQR8Q"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Deliruim Persecution",
+     "photo": "tools/lineup_2027_r1/img/9aeb53e0045e.jpg",
+     "play": "V364179396/b8e328fbde"
     }
    ],
    "when": "pickathon",

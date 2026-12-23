@@ -103,7 +103,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/67b8efcf3ca0.jpg",
-   "play": "V764301370/5df35a177a",
+   "play": "V764317494/f2125f8d30",
    "sets": [
     {
      "stage": "Cherry Hill",
@@ -122,6 +122,12 @@
      "when": "Sun midnight",
      "photo": "tools/lineup_2027_r1/img/95153ba4d149.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/ebaaef142105.jpg",
+     "play": "V764317494/f2125f8d30"
     },
     {
      "stage": "Edge Sessions",

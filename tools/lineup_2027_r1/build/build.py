@@ -2499,7 +2499,7 @@ if STREAM_HOME:
         if i not in _wmap: _wmap[i] = len(_war); _war.append([_SD['ar'][i][0], _SD['ar'][i][1]])
         return _wmap[i]
     _EN = _SD.get('en') or []
-    _we = [[e_[0], e_[2], e_[3], e_[7], _wa(e_[8]) if isinstance(e_[8], int) else -1, e_[5], e_[6], (e_[9] if len(e_) > 9 and e_[9] != '_' else '')] for e_ in _SD['e']]
+    _we = [[e_[0], e_[2], e_[3], e_[7], _wa(e_[8]) if isinstance(e_[8], int) else -1, e_[5], e_[6], (e_[9] if len(e_) > 9 and e_[9] != '_' else (_SD.get('arch') or {}).get(e_[0], ''))] for e_ in _SD['e']]
     for _k_, _r_ in enumerate(_we): _r_.append(_EN[_k_] if _k_ < len(_EN) else 0)   # Dec 18: episode number (ds-540)
     _drop = set(k_ for k_, r_ in enumerate(_we) if r_[4] >= 0 and _war[r_[4]][0] == 'Robbie Parker' and _SD['sh'][r_[3]]['t'] == 'Woods Stage')   # Dec 19 audit: Robbie Parker is a literary reading (LCT-D008), not a Woods Stage music episode
     for k_, r_ in enumerate(_we):
@@ -2635,7 +2635,7 @@ if STREAM_HOME:
         extra = []
         for e_ in yev:
             sh = _wsh[e_[3]]['t'] if 0 <= e_[3] < len(_wsh) else ''
-            sh = '' if sh == '_' else sh
+            sh = (e_[7] or '') if sh == '_' else sh   # Dec 23: a session song kept for the archive only still rides as its session
             if sh and _SESS.search(sh):
                 # a session filmed at a place they also had a scheduled set (the Slab, the Edge) rides on that set's tile
                 hs = next((x for x in sets if x['p'] and (_w2(x['p']) & _w2(sh))), None)

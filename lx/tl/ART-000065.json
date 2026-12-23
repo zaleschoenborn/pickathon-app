@@ -136,7 +136,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/4530942fc604.jpg",
-   "play": "V781276606/b5c2581d3a",
+   "play": "V750144949/13a7f12501",
    "sets": [
     {
      "stage": "Cherry Hill",
@@ -153,8 +153,8 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "tools/lineup_2027_r1/img/ecad54c4b72c.jpg",
-     "play": "V781276606/b5c2581d3a"
+     "photo": "https://i.ytimg.com/vi/rmbb85-Vx9s/maxresdefault.jpg",
+     "play": "V750144949/13a7f12501"
     },
     {
      "stage": "Slab Sessions",
@@ -318,6 +318,12 @@
      "when": "Fri 7 pm",
      "photo": "tools/lineup_2027_r1/img/7eb9338625ad.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/44fcfdec826e.jpg",
+     "play": "V1245550355/6464f76ccc"
     }
    ],
    "when": "pickathon",

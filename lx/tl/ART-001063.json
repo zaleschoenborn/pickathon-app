@@ -143,16 +143,22 @@
      "play": "V86797517/dd03cf4ed6"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/T3k6mp85cj8/maxres3.jpg",
+     "play": "YT3k6mp85cj8"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Roll The Bones",
-     "photo": "https://i.ytimg.com/vi/ykS8Gqyx_Ig/maxres3.jpg",
+     "photo": "",
      "play": "YykS8Gqyx_Ig"
     },
     {
      "stage": "On The Farm Sessions",
-     "when": "Parliament",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/bbocrbib5Mo/hqdefault.jpg",
-     "play": "YT3k6mp85cj8"
+     "play": "V1244945809/b56013d585"
     }
    ],
    "when": "pickathon",
@@ -215,6 +221,12 @@
      "when": "",
      "photo": "https://i.ytimg.com/vi/5ExzcE7-xJk/maxres2.jpg",
      "play": "Y5ExzcE7-xJk"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/-wS9sMVp67U/maxres3.jpg",
+     "play": "Y-wS9sMVp67U"
     },
     {
      "stage": "Pumphouse Sessions",

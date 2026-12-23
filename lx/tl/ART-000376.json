@@ -34,7 +34,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/de3267f7d997.jpg",
-   "play": "V750109479/bff3b86f36",
+   "play": "V750107995/574ac63434",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -47,6 +47,12 @@
      "when": "Sun 3 pm",
      "photo": "tools/lineup_2027_r1/img/d8e42fa211c0.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/2dc44ecd0f0d.jpg",
+     "play": "V750107995/574ac63434"
     },
     {
      "stage": "Pumphouse Sessions",

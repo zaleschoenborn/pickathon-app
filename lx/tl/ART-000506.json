@@ -103,7 +103,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/b782708edc8d.jpg",
-   "play": "YIB-kWZQO-Eo",
+   "play": "YRBdn75lGjxs",
    "sets": [
     {
      "stage": "Lucky Barn",
@@ -116,6 +116,12 @@
      "when": "Sat 11:40 am",
      "photo": "tools/lineup_2027_r1/img/111d1157f350.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/RBdn75lGjxs/maxres1.jpg",
+     "play": "YRBdn75lGjxs"
     },
     {
      "stage": "Edge Sessions",

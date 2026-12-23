@@ -92,7 +92,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/8fe1a62426dd.jpg",
-   "play": "V311526375/1141e377d3",
+   "play": "V297530418/9b4312f5e8",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -107,9 +107,15 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/W5zAM9Vb-dM/maxres2.jpg",
+     "play": "V297530418/9b4312f5e8"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Take Your Love Out of Town",
-     "photo": "https://i.ytimg.com/vi/2ww7fX9PDYU/maxres2.jpg",
+     "photo": "",
      "play": "V311526375/1141e377d3"
     },
     {

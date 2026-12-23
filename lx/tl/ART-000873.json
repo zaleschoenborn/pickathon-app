@@ -33,14 +33,14 @@
    "source": "lineup:natmyers:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/Wx5UDm-6ntU/maxres1.jpg",
-   "play": "YWx5UDm-6ntU",
+   "photo": "tools/lineup_2027_r1/img/e702e8a9f6b8.jpg",
+   "play": "V862502487/35a329a35a",
    "sets": [
     {
      "stage": "On The Farm",
      "when": "Thu noon",
-     "photo": "https://i.ytimg.com/vi/Wx5UDm-6ntU/maxres1.jpg",
-     "play": "YWx5UDm-6ntU"
+     "photo": "tools/lineup_2027_r1/img/e702e8a9f6b8.jpg",
+     "play": "V862502487/35a329a35a"
     },
     {
      "stage": "Grove",
@@ -59,6 +59,12 @@
      "when": "Sun 4 pm",
      "photo": "tools/lineup_2027_r1/img/9bddfe5d0748.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/Wx5UDm-6ntU/maxres1.jpg",
+     "play": "YWx5UDm-6ntU"
     }
    ],
    "when": "pickathon",

@@ -300,6 +300,12 @@
      "play": "YuNcw7dlVwuM"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/eKZ10gUwGBs/maxres2.jpg",
+     "play": "YeKZ10gUwGBs"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "I Ain&#x27;t Proud",
      "photo": "https://i.ytimg.com/vi/zQAhOSe7gm0/maxres1.jpg",
@@ -348,9 +354,15 @@
      "play": "YsoPk6YoV9oE"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/dpUmQV9FR9Q/maxres1.jpg",
+     "play": "YSOGJCEMzAd4"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Again, Tonight",
-     "photo": "https://i.ytimg.com/vi/bsNZew_PAHU/maxres1.jpg",
+     "photo": "",
      "play": "YbsNZew_PAHU"
     }
    ],

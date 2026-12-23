@@ -75,8 +75,14 @@
     {
      "stage": "Galaxy Barn",
      "when": "Fri 1 pm",
-     "photo": "tools/lineup_2027_r1/img/f00fb6fd1a1f.jpg",
+     "photo": "",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/c1c770177802.jpg",
+     "play": "V764705341/ced2feae6e"
     },
     {
      "stage": "Pumphouse Sessions",

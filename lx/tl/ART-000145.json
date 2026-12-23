@@ -171,8 +171,8 @@
    "source": "lineup:brucemolsky:2012",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/lYh0LyhTj_Q/maxres1.jpg",
-   "play": "YlYh0LyhTj_Q",
+   "photo": "https://i.ytimg.com/vi/jpqVcK6LUV4/maxres3.jpg",
+   "play": "YjpqVcK6LUV4",
    "sets": [
     {
      "stage": "Workshop Barn",
@@ -191,6 +191,12 @@
      "when": "Sun 7 pm",
      "photo": "",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/jpqVcK6LUV4/maxres3.jpg",
+     "play": "YjpqVcK6LUV4"
     },
     {
      "stage": "Pumphouse Sessions",

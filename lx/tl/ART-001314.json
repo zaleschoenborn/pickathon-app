@@ -77,8 +77,8 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "tools/lineup_2027_r1/img/917bae0134b3.jpg",
-     "play": "YhiR2GerO2ag"
+     "photo": "tools/lineup_2027_r1/img/f68d71d29b36.jpg",
+     "play": "V357938605/37e33fcd2a"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -140,7 +140,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/47f6e48bc6ba.jpg",
-   "play": "V749761867/5d58fc7573",
+   "play": "V750083260/cdc38ff985",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -153,6 +153,12 @@
      "when": "Sun noon",
      "photo": "tools/lineup_2027_r1/img/15cea6515d77.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/23b52278a393.jpg",
+     "play": "V750083260/cdc38ff985"
     },
     {
      "stage": "Edge Sessions",

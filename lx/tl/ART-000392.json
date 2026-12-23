@@ -77,10 +77,16 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/1d13955f849e.jpg",
+     "play": "YhzWWIRTbazI"
+    },
+    {
      "stage": "Pumphouse Sessions",
-     "when": "Sola Soy",
+     "when": "Psicodelica",
      "photo": "tools/lineup_2027_r1/img/5c6d59bb4b3b.jpg",
-     "play": "YGoKhuzYBgSc"
+     "play": "V162728297/728702b148"
     },
     {
      "stage": "On The Farm Sessions",
@@ -90,9 +96,9 @@
     },
     {
      "stage": "Old Growth Sessions",
-     "when": "Sola Soy",
-     "photo": "tools/lineup_2027_r1/img/1d13955f849e.jpg",
-     "play": "YhzWWIRTbazI"
+     "when": "Volver",
+     "photo": "",
+     "play": "V148139813/dc44c0c5a9"
     }
    ],
    "when": "pickathon",

@@ -135,6 +135,12 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.vimeocdn.com/video/592992396-4b11c8484c7e2eca5491d658fa6d9350c20a8adf6432ff81e3334e5643c1e4d6-d_1280x720.jpg",
+     "play": "V183704684/cd933618d5"
+    },
+    {
      "stage": "On The Farm Sessions",
      "when": "Big Bad Good",
      "photo": "https://i.ytimg.com/vi/h4dwrl9pClo/hqdefault.jpg",
@@ -142,9 +148,9 @@
     },
     {
      "stage": "Old Growth Sessions",
-     "when": "Charm",
+     "when": "O My Stars",
      "photo": "tools/lineup_2027_r1/img/afda937e4d7a.jpg",
-     "play": "V183704684/cd933618d5"
+     "play": "V222046973/3edd00c2ac"
     }
    ],
    "when": "pickathon",
@@ -188,20 +194,26 @@
    "source": "lineup:mybubba:2017",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/Y6cCy8qmoWs/maxres2.jpg",
-   "play": "V254616878/7313d4e2e9",
+   "photo": "https://i.ytimg.com/vi/1R-xoDDyHHM/maxres2.jpg",
+   "play": "Y1R-xoDDyHHM",
    "sets": [
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/1R-xoDDyHHM/maxres2.jpg",
+     "play": "Y1R-xoDDyHHM"
+    },
     {
      "stage": "Edge Sessions",
      "when": "You&#x27;re Gonna Make Me Lonesome When You Go",
-     "photo": "https://i.ytimg.com/vi/Y6cCy8qmoWs/maxres2.jpg",
+     "photo": "",
      "play": "V254616878/7313d4e2e9"
     },
     {
      "stage": "Old Growth Sessions",
-     "when": "Sofdu unga astin min",
+     "when": "Sofðu unga ástin mín",
      "photo": "https://i.vimeocdn.com/video/706415691-a22d8cba43d043d39302db20a58336be404e2098519fe777670a5c2ecb97f533-d_1280x720.jpg",
-     "play": "Y1R-xoDDyHHM"
+     "play": "V274391461/74a7847f84"
     },
     {
      "stage": "Luna Sessions",

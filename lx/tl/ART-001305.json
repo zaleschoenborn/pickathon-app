@@ -258,8 +258,8 @@
    "source": "lineup:vetiver:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/9fc18b99ac1d.jpg",
-   "play": "V28069816/ca0d8c79f6",
+   "photo": "https://i.ytimg.com/vi/Dsx9Y7vAOOg/maxres3.jpg",
+   "play": "YDsx9Y7vAOOg",
    "sets": [
     {
      "stage": "Starlight Stage",
@@ -276,8 +276,8 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "tools/lineup_2027_r1/img/9fc18b99ac1d.jpg",
-     "play": "V28069816/ca0d8c79f6"
+     "photo": "https://i.ytimg.com/vi/Dsx9Y7vAOOg/maxres3.jpg",
+     "play": "YDsx9Y7vAOOg"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -340,6 +340,12 @@
      "when": "Sun 1:40 pm",
      "photo": "tools/lineup_2027_r1/img/0876bcfc89aa.jpg",
      "play": "V159642098/dedeb18718"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/x8iwVRHcauw/maxresdefault.jpg",
+     "play": "Yx8iwVRHcauw"
     },
     {
      "stage": "Old Growth Sessions",

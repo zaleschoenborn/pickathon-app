@@ -84,6 +84,12 @@
      "play": "YdW2KJR4i-mM"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/8TSz67LPs5U/maxres2.jpg",
+     "play": "Yv8tjJWvH8XU"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "The Neighbor&#x27;s Song",
      "photo": "https://i.ytimg.com/vi/HNNUgAVQjnQ/maxres1.jpg",
@@ -132,10 +138,16 @@
      "play": "V86705016/8753750346"
     },
     {
-     "stage": "Pumphouse Sessions",
-     "when": "Don&#x27;t Make Me Hold Your Hand",
+     "stage": "Set",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/mUdjk0wEqhI/maxresdefault.jpg",
      "play": "YmUdjk0wEqhI"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Let Me Roll It",
+     "photo": "https://i.vimeocdn.com/video/444330712-070b8c47a54dcd218c581d539e84240914e2f47156d75c82278bdd09691345d2-d_1280x720.jpg",
+     "play": "V70918575/5fe4843e77"
     },
     {
      "stage": "On The Farm Sessions",

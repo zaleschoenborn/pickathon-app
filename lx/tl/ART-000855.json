@@ -135,6 +135,12 @@
      "play": "YkngYkGE6kvA"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/282OXXkfXjw/maxresdefault.jpg",
+     "play": "Y282OXXkfXjw"
+    },
+    {
      "stage": "Old Growth Sessions",
      "when": "Precita",
      "photo": "https://i.ytimg.com/vi/4vqDs6cQzm8/maxres1.jpg",
@@ -142,9 +148,9 @@
     },
     {
      "stage": "Luna Sessions",
-     "when": "Miracle Temple Holiness",
-     "photo": "https://i.ytimg.com/vi/282OXXkfXjw/maxresdefault.jpg",
-     "play": "Y282OXXkfXjw"
+     "when": "Luna 2016- Broadcast Cut",
+     "photo": "https://i.vimeocdn.com/video/586299575-2fbf26a6f9e6dbac35b26df382573501b4d1429d4170b8c73364ea34aa6aad5e-d_1280x720.jpg",
+     "play": "V178606115/5506f3f9ca"
     }
    ],
    "when": "pickathon",

@@ -203,10 +203,16 @@
      "play": "V145351528/9db98fd9f2"
     },
     {
-     "stage": "Old Growth Sessions",
-     "when": "Crazy Horse",
+     "stage": "Set",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/G3LyBDTbC-c/maxres2.jpg",
      "play": "YG3LyBDTbC-c"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Bossy",
+     "photo": "https://i.ytimg.com/vi/IWPnBGp8SjM/maxresdefault.jpg",
+     "play": "V160405517/bb746119a8"
     }
    ],
    "when": "pickathon",

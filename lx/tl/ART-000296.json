@@ -83,8 +83,8 @@
    "source": "lineup:dawnlandes:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/p0g-Emb5hvI/maxres1.jpg",
-   "play": "Yp0g-Emb5hvI",
+   "photo": "https://i.ytimg.com/vi/Bn-GT4t9Ozk/maxres2.jpg",
+   "play": "YBn-GT4t9Ozk",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -97,6 +97,12 @@
      "when": "Sat 11 am",
      "photo": "",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/Bn-GT4t9Ozk/maxres2.jpg",
+     "play": "YBn-GT4t9Ozk"
     },
     {
      "stage": "Pumphouse Sessions",

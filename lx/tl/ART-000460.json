@@ -158,7 +158,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/f4ff5bd49f13.jpg",
-   "play": "YUW7bzddzk6g",
+   "play": "YOut7tbBNarU",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -171,6 +171,12 @@
      "when": "Sat 6 pm",
      "photo": "",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/Out7tbBNarU/maxres3.jpg",
+     "play": "YOut7tbBNarU"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -200,7 +206,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/abcd38cc5473.jpg",
-   "play": "V28122073/65c25adcb7",
+   "play": "YB9TJ0R4ZG5w",
    "sets": [
     {
      "stage": "Mountain View Stage",
@@ -217,8 +223,8 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "tools/lineup_2027_r1/img/5ac495eabdb1.jpg",
-     "play": "V28122073/65c25adcb7"
+     "photo": "https://i.ytimg.com/vi/B9TJ0R4ZG5w/maxres1.jpg",
+     "play": "YB9TJ0R4ZG5w"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -271,14 +277,14 @@
    "source": "lineup:fruitbats:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/b859491fdae5.jpg",
-   "play": "YSKpSnlhGabM",
+   "photo": "tools/lineup_2027_r1/img/d0665fb7efb9.jpg",
+   "play": "V140125738/7e193b9305",
    "sets": [
     {
      "stage": "Set",
      "when": "",
-     "photo": "tools/lineup_2027_r1/img/b859491fdae5.jpg",
-     "play": "YSKpSnlhGabM"
+     "photo": "tools/lineup_2027_r1/img/d0665fb7efb9.jpg",
+     "play": "V140125738/7e193b9305"
     },
     {
      "stage": "Slab Sessions",
@@ -342,6 +348,12 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/BylaA2U3W2g/maxres2.jpg",
+     "play": "YBylaA2U3W2g"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Absolute Loser",
      "photo": "",
@@ -349,9 +361,9 @@
     },
     {
      "stage": "Luna Sessions",
-     "when": "Baby Bluebird",
-     "photo": "https://i.ytimg.com/vi/BylaA2U3W2g/maxres2.jpg",
-     "play": "YBylaA2U3W2g"
+     "when": "Luna 2016- Broadcast Cut",
+     "photo": "https://i.vimeocdn.com/video/586298063-214314d18c9fddcfbcf48ed5c2890fc673f92f1fc300ee35f813e4aae4c2d3e7-d_1280x720.jpg",
+     "play": "V178606109/59db04c93f"
     }
    ],
    "when": "pickathon",

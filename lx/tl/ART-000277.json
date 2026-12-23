@@ -263,8 +263,8 @@
    "source": "lineup:damienjurado:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/4c57faddf10c.jpg",
-   "play": "V34296783/19ed2a2240",
+   "photo": "https://i.ytimg.com/vi/Y0WmVdg1NwE/maxres3.jpg",
+   "play": "YY0WmVdg1NwE",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -281,13 +281,13 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "tools/lineup_2027_r1/img/4c57faddf10c.jpg",
-     "play": "V34296783/19ed2a2240"
+     "photo": "https://i.ytimg.com/vi/Y0WmVdg1NwE/maxres3.jpg",
+     "play": "YY0WmVdg1NwE"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Notes of Season",
-     "photo": "https://i.ytimg.com/vi/fDUd_W6nRhU/maxres3.jpg",
+     "photo": "",
      "play": "YfDUd_W6nRhU"
     }
    ],

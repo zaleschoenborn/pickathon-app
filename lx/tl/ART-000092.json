@@ -102,21 +102,27 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/jpmst_6P15I/maxres3.jpg",
+     "play": "Yjpmst_6P15I"
+    },
+    {
      "stage": "Pumphouse Sessions",
-     "when": "Albino Skunk",
-     "photo": "https://i.ytimg.com/vi/j5uRXugQAYY/maxres3.jpg",
-     "play": "Yj5uRXugQAYY"
+     "when": "No More Paper Logs",
+     "photo": "https://i.ytimg.com/vi/TPr9IdL09Ao/maxres2.jpg",
+     "play": "V151718645/56f858a4dc"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "No More Paper Logs",
-     "photo": "https://i.ytimg.com/vi/ZU_OAC9pOZo/maxres2.jpg",
+     "photo": "tools/lineup_2027_r1/img/3eb4fbf1f9d8.jpg",
      "play": "V151718645/56f858a4dc"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "No More Paper Logs / Dust in a Baggie",
-     "photo": "https://i.ytimg.com/vi/-Aa5NREb318/maxres1.jpg",
+     "photo": "",
      "play": "YqRM48vescjg"
     }
    ],

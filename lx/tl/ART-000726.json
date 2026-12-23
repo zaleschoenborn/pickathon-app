@@ -126,14 +126,14 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "tools/lineup_2027_r1/img/999db08d6bac.jpg",
-     "play": "V392848949/85495d1632"
+     "photo": "https://i.ytimg.com/vi/PFgjLu0omi8/maxres1.jpg",
+     "play": "YPFgjLu0omi8"
     },
     {
      "stage": "Luna Sessions",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/PFgjLu0omi8/maxres1.jpg",
-     "play": "YPFgjLu0omi8"
+     "when": "Para Transcribir",
+     "photo": "tools/lineup_2027_r1/img/cd71c47d7d95.jpg",
+     "play": "V390039253/b0c0990d59"
     }
    ],
    "when": "pickathon",

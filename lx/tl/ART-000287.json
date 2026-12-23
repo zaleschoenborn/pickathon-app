@@ -83,8 +83,8 @@
    "source": "lineup:dannypaisleythesoutherngrass:2012",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/PXo12T-fJB4/maxres3.jpg",
-   "play": "YPXo12T-fJB4",
+   "photo": "https://i.ytimg.com/vi/kYQfJxUDLJg/maxres2.jpg",
+   "play": "YkYQfJxUDLJg",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -97,6 +97,12 @@
      "when": "Sat 11 am",
      "photo": "",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/kYQfJxUDLJg/maxres2.jpg",
+     "play": "YkYQfJxUDLJg"
     },
     {
      "stage": "Pumphouse Sessions",

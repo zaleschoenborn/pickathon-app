@@ -130,7 +130,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/23bf8e8ad87a.jpg",
-   "play": "V750470105/fbe3165a5d",
+   "play": "V750156305/789883cbd9",
    "sets": [
     {
      "stage": "Cherry Hill",
@@ -143,6 +143,12 @@
      "when": "Sat 9 pm",
      "photo": "tools/lineup_2027_r1/img/a84883eb7674.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/P8MQQqQL9cM/maxres1.jpg",
+     "play": "V750156305/789883cbd9"
     },
     {
      "stage": "Slab Sessions",

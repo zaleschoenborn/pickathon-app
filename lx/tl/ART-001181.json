@@ -54,9 +54,15 @@
    "source": "lineup:theearnestlovers:2014",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/tNJDPfAcvA8/maxres2.jpg",
-   "play": "YtNJDPfAcvA8",
+   "photo": "https://i.ytimg.com/vi/kV5cHk846cc/maxres1.jpg",
+   "play": "YkV5cHk846cc",
    "sets": [
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/kV5cHk846cc/maxres1.jpg",
+     "play": "YkV5cHk846cc"
+    },
     {
      "stage": "Pumphouse Sessions",
      "when": "Waltz Across Texas",

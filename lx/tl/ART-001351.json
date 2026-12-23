@@ -100,8 +100,8 @@
    "source": "lineup:woodypines:2010",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/g172k2flWZs/maxres2.jpg",
-   "play": "Yg172k2flWZs",
+   "photo": "https://i.ytimg.com/vi/7QibHLYovdA/maxres1.jpg",
+   "play": "Y7QibHLYovdA",
    "sets": [
     {
      "stage": "Fir Meadows Stage",
@@ -114,6 +114,12 @@
      "when": "Sun 7:30 pm",
      "photo": "",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/7QibHLYovdA/maxres1.jpg",
+     "play": "Y7QibHLYovdA"
     },
     {
      "stage": "Pumphouse Sessions",

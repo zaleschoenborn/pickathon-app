@@ -127,14 +127,14 @@
    "source": "lineup:dehd:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/dDIum1xZgA0/maxres3.jpg",
-   "play": "YdDIum1xZgA0",
+   "photo": "https://i.ytimg.com/vi/vo43C9bZUC0/maxresdefault.jpg",
+   "play": "V862196967/ee4c83f8ed",
    "sets": [
     {
      "stage": "Slab",
      "when": "Thu 6:30 pm",
-     "photo": "https://i.ytimg.com/vi/dDIum1xZgA0/maxres3.jpg",
-     "play": "YdDIum1xZgA0"
+     "photo": "https://i.ytimg.com/vi/vo43C9bZUC0/maxresdefault.jpg",
+     "play": "V862196967/ee4c83f8ed"
     },
     {
      "stage": "Paddock",
@@ -147,6 +147,12 @@
      "when": "Fri 11 pm",
      "photo": "tools/lineup_2027_r1/img/198e9eed6a43.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/dDIum1xZgA0/maxres3.jpg",
+     "play": "YdDIum1xZgA0"
     }
    ],
    "when": "pickathon",

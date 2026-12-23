@@ -61,15 +61,21 @@
      "play": "YBb8aIoGO48Y"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/6fc198eae88f.jpg",
+     "play": "V72418429/795bd2a7c8"
+    },
+    {
      "stage": "Pumphouse Sessions",
-     "when": "Vanished Frontier",
-     "photo": "https://i.ytimg.com/vi/k4mWvHbsi5E/maxres1.jpg",
-     "play": "Yk4mWvHbsi5E"
+     "when": "Young Men Of Promise",
+     "photo": "",
+     "play": "V86847745/8b1f2979f3"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Young Men of Promise",
-     "photo": "tools/lineup_2027_r1/img/6fc198eae88f.jpg",
+     "photo": "https://i.ytimg.com/vi/w470nFWfqvA/maxres1.jpg",
      "play": "V86847745/8b1f2979f3"
     }
    ],

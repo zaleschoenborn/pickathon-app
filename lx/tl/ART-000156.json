@@ -43,8 +43,8 @@
    "source": "lineup:cahalenmorrisoneliwest:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/ZBvdSQa6U5k/maxres2.jpg",
-   "play": "YZBvdSQa6U5k",
+   "photo": "https://i.ytimg.com/vi/kqWvrAHVs6M/maxres2.jpg",
+   "play": "YkqWvrAHVs6M",
    "sets": [
     {
      "stage": "Mountain View Stage",
@@ -59,9 +59,15 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/kqWvrAHVs6M/maxres2.jpg",
+     "play": "YkqWvrAHVs6M"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Fleeting Like The Days",
-     "photo": "https://i.ytimg.com/vi/ZBvdSQa6U5k/maxres2.jpg",
+     "photo": "",
      "play": "YZBvdSQa6U5k"
     },
     {
@@ -101,9 +107,15 @@
      "play": "YvqHojJ4Ly2E"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/FKCHq_4Tvrk/maxres2.jpg",
+     "play": "YFKCHq_4Tvrk"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Natural Thing To Do",
-     "photo": "https://i.ytimg.com/vi/a0nHYNvQ_q0/maxres2.jpg",
+     "photo": "",
      "play": "Ya0nHYNvQ_q0"
     }
    ],

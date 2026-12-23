@@ -215,9 +215,15 @@
      "play": "V225358373/0395cdd901"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.vimeocdn.com/video/586299493-7cf10512d1a1b241e56548aeaa58ee453579258c129c4e406a045651f96e9568-d_1280x720.jpg",
+     "play": "V178606111/ab5324f7d2"
+    },
+    {
      "stage": "Luna Sessions",
      "when": "Feel The Lightning",
-     "photo": "https://i.vimeocdn.com/video/586299493-7cf10512d1a1b241e56548aeaa58ee453579258c129c4e406a045651f96e9568-d_1280x720.jpg",
+     "photo": "tools/lineup_2027_r1/img/0722ed944b83.jpg",
      "play": "V214589435/194e229679"
     }
    ],

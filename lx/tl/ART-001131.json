@@ -70,9 +70,15 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/qplYbjqXnBo/maxres3.jpg",
+     "play": "V273395289/b0fb058144"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Dream Girl",
-     "photo": "https://i.ytimg.com/vi/rC8rLF5n3vU/maxres3.jpg",
+     "photo": "tools/lineup_2027_r1/img/fd7f0a33afb8.jpg",
      "play": "V261377380/fdb816e879"
     },
     {

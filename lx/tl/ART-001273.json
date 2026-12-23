@@ -357,6 +357,12 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/PZJWvEdlMR8/maxres1.jpg",
+     "play": "V209826337/7d0aba9f1e"
+    },
+    {
      "stage": "On The Farm Sessions",
      "when": "Pony Boy",
      "photo": "https://i.vimeocdn.com/video/586493816-9cb2b013ba6149b4f543e53ae6ef5d9f9b023ae60e4c292eebb4a23ba2578b48-d_1280x720.jpg",
@@ -489,10 +495,16 @@
      "play": "https://www.youtube.com/watch?v=RJ9L3OHXMC8"
     },
     {
-     "stage": "Edge Sessions",
+     "stage": "Set",
      "when": "",
      "photo": "https://i.ytimg.com/vi/qhJ04evbtpk/maxres3.jpg",
      "play": "YqhJ04evbtpk"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "New Freedom Blues",
+     "photo": "tools/lineup_2027_r1/img/743ebac8d1b4.jpg",
+     "play": "V384842947/9eca5b7426"
     }
    ],
    "when": "pickathon",

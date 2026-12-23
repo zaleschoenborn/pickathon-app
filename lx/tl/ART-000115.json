@@ -66,13 +66,13 @@
    "source": "lineup:bombino:2012",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/91e406bb0fc6.jpg",
-   "play": "YKf1ecEECpd4",
+   "photo": "https://i.ytimg.com/vi/gss4Fv9qFlk/maxres3.jpg",
+   "play": "Ygss4Fv9qFlk",
    "sets": [
     {
      "stage": "Mountain View Stage",
      "when": "Sat 8 pm",
-     "photo": "tools/lineup_2027_r1/img/91e406bb0fc6.jpg",
+     "photo": "",
      "play": ""
     },
     {
@@ -88,9 +88,15 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/gss4Fv9qFlk/maxres3.jpg",
+     "play": "Ygss4Fv9qFlk"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Tamiditine",
-     "photo": "https://i.ytimg.com/vi/Kf1ecEECpd4/maxres3.jpg",
+     "photo": "tools/lineup_2027_r1/img/91e406bb0fc6.jpg",
      "play": "YKf1ecEECpd4"
     }
    ],

@@ -102,10 +102,16 @@
      "play": "YGKIlYOvNg_s"
     },
     {
-     "stage": "Old Growth Sessions",
-     "when": "Swim Good (Frank Ocean cover)",
+     "stage": "Set",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/iis7UxoGmCA/maxresdefault.jpg",
      "play": "Yiis7UxoGmCA"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Swim Good",
+     "photo": "https://i.vimeocdn.com/video/673498478-007544528ada81a495a7203c085e3e3d6b84cc922af11f2e199cc31c369c656a-d_1280x720.jpg",
+     "play": "V248074905/4513aa0453"
     }
    ],
    "when": "pickathon",

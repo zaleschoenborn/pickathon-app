@@ -124,10 +124,16 @@
      "play": "V795424621/1487dace75"
     },
     {
-     "stage": "Edge Sessions",
-     "when": "Jamais Un Autre Chance",
+     "stage": "Set",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/ct3tvx76hs8/maxres1.jpg",
      "play": "Yct3tvx76hs8"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Commencement De La Fin",
+     "photo": "tools/lineup_2027_r1/img/009000d48d1c.jpg",
+     "play": "V762801448/4426051a63"
     }
    ],
    "when": "pickathon",

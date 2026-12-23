@@ -143,8 +143,8 @@
    "source": "lineup:califone:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/Wd5STJqHM94/maxres2.jpg",
-   "play": "YWd5STJqHM94",
+   "photo": "https://i.ytimg.com/vi/h4LhAm3008Y/maxres3.jpg",
+   "play": "Yh4LhAm3008Y",
    "sets": [
     {
      "stage": "Starlight Stage",
@@ -157,6 +157,12 @@
      "when": "Sat 6 pm",
      "photo": "",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/h4LhAm3008Y/maxres3.jpg",
+     "play": "Yh4LhAm3008Y"
     },
     {
      "stage": "Pumphouse Sessions",

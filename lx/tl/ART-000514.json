@@ -351,6 +351,12 @@
      "play": "V143326328/793b74447c"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/ZPSGJ6ZnODs/maxres2.jpg",
+     "play": "YZPSGJ6ZnODs"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Pocket Full Of Thirst",
      "photo": "https://i.ytimg.com/vi/RpglPVHeMv8/maxres3.jpg",
@@ -359,7 +365,7 @@
     {
      "stage": "Edge Sessions",
      "when": "Gates of Dawn",
-     "photo": "https://i.ytimg.com/vi/ZPSGJ6ZnODs/maxres2.jpg",
+     "photo": "",
      "play": "V154356324/9caa2761d2"
     }
    ],

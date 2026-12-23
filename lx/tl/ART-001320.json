@@ -161,14 +161,14 @@
     {
      "stage": "Tree Line Stage",
      "when": "Sun 7 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/e39f448f821c.jpg",
      "play": ""
     },
     {
      "stage": "Set",
      "when": "",
-     "photo": "tools/lineup_2027_r1/img/685a26ea3dc1.jpg",
-     "play": "V113219152/c68834c1bc"
+     "photo": "https://i.ytimg.com/vi/Si4ZGVexj-w/maxresdefault.jpg",
+     "play": "YSi4ZGVexj-w"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -259,9 +259,15 @@
      "play": "V146460724/0680fe038b"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/a0d0bd8a8a76.jpg",
+     "play": "Y87dDhh35PDA"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Daylight",
-     "photo": "tools/lineup_2027_r1/img/13211c361d3d.jpg",
+     "photo": "",
      "play": "V151716489/cc4ef1f72d"
     }
    ],

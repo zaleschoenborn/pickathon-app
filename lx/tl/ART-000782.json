@@ -210,7 +210,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/d824ce407c75.jpg",
-   "play": "YsCK1wtLO1e4",
+   "play": "V72418431/209b270acf",
    "sets": [
     {
      "stage": "Starlight Stage",
@@ -225,6 +225,12 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/10jbvHqGmBU/maxres2.jpg",
+     "play": "V72418431/209b270acf"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Escape Horse",
      "photo": "https://i.ytimg.com/vi/sCK1wtLO1e4/maxres3.jpg",
@@ -233,7 +239,7 @@
     {
      "stage": "On The Farm Sessions",
      "when": "Atari",
-     "photo": "https://i.ytimg.com/vi/10jbvHqGmBU/maxres2.jpg",
+     "photo": "",
      "play": "V86797514/71704c1fe0"
     }
    ],

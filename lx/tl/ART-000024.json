@@ -86,7 +86,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/174419a98191.jpg",
-   "play": "V231026081/adb2d2b19c",
+   "play": "V231026077/f94cea218d",
    "sets": [
     {
      "stage": "Lucky Barn",
@@ -101,9 +101,15 @@
      "play": ""
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/fc33e6a9ccbd.jpg",
+     "play": "V231026077/f94cea218d"
+    },
+    {
      "stage": "Pumphouse Sessions",
      "when": "Imagining My Man",
-     "photo": "tools/lineup_2027_r1/img/fc33e6a9ccbd.jpg",
+     "photo": "tools/lineup_2027_r1/img/35b289b0b21f.jpg",
      "play": "V231026081/adb2d2b19c"
     }
    ],
