@@ -2159,6 +2159,10 @@
   function glLift(im, p) {
     /* the photo frame ends just under the card's top edge, so every face in the shot sits above the glass (no focus data needed); the dark slide shows behind the card */
     var c = $('.pkgl-card', GL.el), C = window.__s1FarmTop && !glDesk() ? Math.round(window.__s1FarmTop()) + 28 : c ? Math.round(c.getBoundingClientRect().top) + 28 : 0;
+    if (glDesk()) {   /* Dec 23 (Zale 10:50, laptop: the band was under the panel): the same frame on computers, measured at rest inside the column; while the page is scrolled it keeps its size */
+      var sc = $('.pkgl-sc', GL.el), hd = $('.pkgl-ph', GL.el); if (sc && sc.scrollTop > 3) { var o = im.nextElementSibling; if (!im.style.height && o && o.style.height) { im.style.top = '0'; im.style.height = o.style.height; } return; }
+      var H = c && hd ? Math.round(c.getBoundingClientRect().top - hd.getBoundingClientRect().top) + 28 : 0; im.style.top = H > 200 ? '0' : ''; im.style.height = H > 200 ? H + 'px' : ''; return;
+    }
     if ((GL.mode !== 'place' && !(window.__s1FarmTop && (GL.mode === 'xp' || GL.mode === 'front'))) || glDesk() || C < 200) { im.style.top = ''; im.style.height = ''; return; }
     im.style.top = '0'; im.style.height = C + 'px';
   }
