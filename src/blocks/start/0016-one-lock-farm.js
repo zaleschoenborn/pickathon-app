@@ -76,6 +76,7 @@
     'html.s1.pkgl-on.pkgl-front #pkgl#pkgl .s1c :is(.s1mp,.s1pk)' + X + '{display:none!important}' +
     'html.s1.pkgl-on.pkgl-half:not(.pkgl-front) #pkgl#pkgl .s1c .s1pk' + X + '{display:none!important}' +
   '}';
+  low += '@media (min-width:900px){#pkgl#pkgl .s1c :is(.s1mp,.s1pk)' + X + '{display:none!important}}';   /* the computer keeps the photo beside the map and its full-size buttons: no switch */
   var st = document.createElement('style'); st.id = 's1-farm'; st.textContent = css + big + low; document.head.appendChild(st);
   var fh = 0; function fhSet() { var g = document.getElementById('pkgl'); if (!g || innerWidth < 900) return; var h = g.clientHeight; if (h && h !== fh) { fh = h; H.style.setProperty('--s1fh', h + 'px'); if (W && W.f) window.__s1LockMove(W.f); } }
   /* a guide with no neighborhood picked: scrolling on opens the one in the photo, as a pull up does on the phone */
