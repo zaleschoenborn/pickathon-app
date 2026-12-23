@@ -401,6 +401,7 @@
         if (B.classList.contains('ds-fold-in')) return;
         css(R); foldBar(B, lu); if (!B.classList.contains('ds-fold')) return; syncSel(B);
         var op = lu.parentNode && lu.parentNode.querySelector('.ss-op.gl'), C = op && op.querySelector('.gl-card');
+        if (C && window.__s1Desk && matchMedia('(min-width:900px)').matches) { sameRow(C.querySelector('.ds-glogo'), null, B.querySelector('.lub-fy'), null); window.__s1Desk(op, C, B, lu); return; }   /* the computer's lock (0017) */
         if (C && window.__s1Lock && matchMedia('(max-width:899px)').matches) { sameRow(C.querySelector('.ds-glogo'), null, B.querySelector('.lub-fy'), null); window.__s1Lock(op, C, B, lu); return; }   /* one lock (0015) */
         if (C) { foldCard(C, B); mirror(C, B); sameRow(C.querySelector('.ds-glogo'), C.querySelector('.gl-t'), B.querySelector('.lub-fy'), B.querySelector('.lub-ser')); setupFold(op, C, B, lu); }
       });
@@ -422,7 +423,7 @@
     var on = d.querySelector('.sx-chip[aria-selected="true"]'); if (on && on.scrollIntoView && (on.offsetLeft < d.scrollLeft || on.offsetLeft + on.offsetWidth > d.scrollLeft + d.clientWidth)) d.scrollLeft = on.offsetLeft - 8;
   }
   function watchBar(R) {
-    if (!R.querySelector || !matchMedia('(max-width:899px)').matches) return;
+    var big = matchMedia('(min-width:900px)').matches; if (!R.querySelector || (big && !window.__s1Desk)) return;
     var gl = R.querySelector('.sx-gl'), C = gl && gl.querySelector('.ds-gcard'), body = R.querySelector('.sx-body'), ch = body && body.querySelector('.sx-chips:not(.ds-wch)');
     if (!C || !ch) return;
     css(R);
@@ -444,6 +445,7 @@
     var gt = C.querySelector('.ds-gt'), sn2 = B.querySelector('.ds-wser'); if (gt && sn2.textContent !== gt.textContent) sn2.textContent = gt.textContent;
     var lc = (C.querySelector('.sx-gllc') || {}).textContent || '', m = lc.split(' \u00b7 '), sel = B.querySelector('.ds-wsel');
     var key = lc; if (sel._k !== key) { sel._k = key; sel.textContent = m[0] || ''; if (m[1]) { var sp = document.createElement('span'); sp.textContent = m[1]; sel.appendChild(sp); } }
+    if (big) { window.__s1Desk(gl, C, B, body); return; }
     if (window.__s1Lock) { window.__s1Lock(gl, C, B, body); return; }
     sameRow(null, C.querySelector('.ds-gt'), null, B.querySelector('.ds-wser'));
     setupFold(gl, C, B, body);

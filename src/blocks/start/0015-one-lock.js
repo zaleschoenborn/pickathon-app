@@ -58,8 +58,29 @@
     '.s1b .sgb .pkpl-gsbj.on:not(#z#z){border-color:#F2CF62!important;background:rgba(242,207,98,.16)!important;color:#F2CF62}' +
     '.s1b .sgb .pkpl-gsbj.on:not(#z#z)::after{display:none}.s1b .sgb .pkpl-gsbj b:not(#z#z){font-size:17px;color:inherit}.s1b .sgb .pkpl-gsbj small:not(#z#z){letter-spacing:.06em;color:inherit}' +
     '.s1b.s1sc:not(#z#z#z){padding-bottom:0!important}' +
+    /* Dec 22: the hours start after the stage column, so each label stands over its own sets (they stood a column too far left) */
+    '.s1b .sgb .pkpl-sgrw:not(#z#z){padding-left:var(--sgcol,86px)!important;box-sizing:border-box}' +
     /* Discoveries, Legends, Deep cuts: a tile carries year, series, band and song, so no ring on top of the words (R033, like the Lineup's own grid) */
     '.sx-glch~.sx-body .sx-er .sx-ring:not(#z#z),.sx-glch~.sx-body .sx-er .ds-card-play:not(#z#z){display:none!important}.sx-glch~.sx-body .sx-eps:not(#z){margin-top:0!important}' +
+    /* THE COVER on the phone (Zale Dec 23 02:30 "Yes"; design_specs/cover_standard_dec23_draft1.md): the panel is not glass any more. The gold line and the
+       headline stand on the poster and stay with it; the sheet slides up over them. The sheet's edge shows its handle and the first row, frosted gray;
+       the choices wait in the bar until it locks. --cv runs 0 (open) to 1 (the sheet has reached the headline's top). */
+    '.s1op.cv:not(#z#z#z#z){height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px) - 78px)!important}' +
+    '.s1c.cv:not(#z#z#z#z){left:20px!important;right:20px!important;bottom:16px!important;padding:0!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important}' +
+    '.s1c.cv::before,.s1c.cv::after{content:none!important}' +
+    '.s1c.cv>*:not(.cvk):not(.cvh):not(#z#z#z){display:none!important}' +
+    '.s1c.cv>.cvk{order:0;display:block;margin:0 0 8px;font:600 14px/1.25 var(--text,"Bricolage Grotesque",sans-serif);color:rgba(242,237,227,.94);text-shadow:0 1px 10px rgba(0,0,0,.7)}.s1c.cv>.cvk b{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}' +
+    '.s1c.cv>.cvh{order:1;display:flex;align-items:center;gap:12px;margin:0;color:#F2EDE3;text-shadow:0 2px 14px rgba(0,0,0,.55)}' +
+    '.cvh .cvm{flex:none;display:grid;place-items:center}.s1c .cvh .cvm img:not(#z#z){height:84px!important;width:auto!important;max-width:none;display:block}' +
+    '.s1c .cvh .cvm.tile{width:60px;height:60px;border-radius:14px;overflow:hidden;background:#F2EDE3}.s1c .cvh .cvm.tile img:not(#z#z#z){width:100%!important;height:100%!important;object-fit:contain}.s1c .cvh .cvm.tile i{display:block;width:82%;height:82%;background:#2B2628;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}' +
+    '.s1c .cvh .cvt{display:block;font:400 30px/1.04 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}' +
+    '.s1c .cvh .cvt .cvpk{display:block;font:400 19px/1.1 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.2em;margin:0 0 -.1em}.s1c .cvh .cvt.cvy{font-size:56px;line-height:1.14}' +
+    '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z),.s1b.cv:not(.ds-stuck) .sgb:not(#z#z#z){visibility:hidden!important;pointer-events:none!important}' +
+    '.s1op.cv .ss-r .sstv:not(#z#z#z#z#z){display:none!important}.s1op.cv .ss-r .ssn.cvon:not(#z#z#z#z#z){color:#F2CF62!important;-webkit-text-fill-color:#F2CF62!important}.s1op.cv .ss-r .ssn.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
+    '.s1op.cv .gl-nm .gl-nk:not(#z#z#z#z){display:none!important}.s1op.cv .gl-nm>b.cvon:not(#z#z#z#z){color:#F2CF62!important}.s1op.cv .gl-nm>b.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
+    '.s1lu.cv>.s1cap:not(#z#z#z#z){color:transparent!important}.s1lu.cv>.s1sp:not(#z#z){height:30px!important}' +
+    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48))}' +
+    '.s1n0 .lub-n{display:none!important}' +
     '.s1b .lub-dd:not(#z#z){top:calc(100% - var(--s1rl,0px) + 6px)!important;left:0!important;right:0!important;width:auto!important;pointer-events:auto}' +
     '}';
   var L = [];
@@ -68,14 +89,16 @@
   function add(op, C, B, lu, X) {
     var f = op._s1l; X = X || {};
     if (!f) {
-      if (!matchMedia('(max-width:899px)').matches) return null;
-      var R = op.getRootNode(); if (!(R.getElementById && R.getElementById('s1-lock'))) { var st = document.createElement('style'); st.id = 's1-lock'; st.textContent = CSS; (R.head || R).appendChild(st); }
+      if (!X.any && !matchMedia('(max-width:899px)').matches) return null;
+      var R = op.getRootNode(); if (!(R.getElementById && R.getElementById('s1-lock'))) { var st = document.createElement('style'); st.id = 's1-lock'; st.textContent = X.any ? CSS.replace('@media (max-width:899px){', '@media all{') : CSS; (R.head || R).appendChild(st); }
       f = op._s1l = { op: op, C: C, B: B, lu: lu, T: X.T || C.querySelector('.ds-grow'), sc: X.sc || null, X: X };
       lu.style.setProperty('--s1bg', col(lu)); lu.style.setProperty('--s1lp', (parseFloat(getComputedStyle(lu).paddingLeft) || 0) + 'px');
       f.dim = document.createElement('i'); f.dim.className = 's1dim'; f.dim.style.background = col(lu); op.insertBefore(f.dim, op.firstChild);
       f.cap = document.createElement('p'); f.cap.className = 's1cap'; f.sp = document.createElement('div'); f.sp.className = 's1sp';
       lu.insertBefore(f.sp, B.nextSibling); lu.insertBefore(f.cap, f.sp);
       op.classList.add('s1op'); C.classList.add('s1c'); B.classList.add('s1b'); lu.classList.add('s1lu'); lu.style.marginLeft = lu.style.marginLeft;
+      /* the cover (not the Farm's column, which keeps its panel) */
+      if (!X.any) { f.k = document.createElement('p'); f.k.className = 'cvk'; f.h = document.createElement('h2'); f.h.className = 'cvh'; C.appendChild(f.k); C.appendChild(f.h); [op, C, B, lu].forEach(function (e) { e.classList.add('cv'); }); }
       /* the filter opens from the locked panel, where it has the screen */
       B.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('.lub-f'); if (!b || f.on || f.pass) return;
@@ -90,7 +113,15 @@
   /* the title says what is picked; one size, whatever the page, that fits between Back and the ticket */
   function words(f) {
     var B = f.B, C = f.C, nm = B.querySelector('.lub-nm'), t = C.querySelector('.ds-gt'), s = B.querySelector('.lub-ser,.ds-wser'), x = nm ? (nm.textContent || '').trim() : t ? t.textContent : '';
-    if (nm) { x = x.replace(/^(\d{4}) (lineup|schedule)$/i, '$1 music $2'); }
+    if (nm) { x = x.replace(/^(\d{4}) (lineup|schedule)$/i, '$1 music $2'); if (f.h) x = x.replace(/^(\d{4}) (?:music )?(?:lineup|schedule)$/i, 'Pickathon $1'); }
+    if (f.h && x && f.hx !== x) {
+      f.hx = x; f.h.textContent = '';
+      var lg = C.querySelector('.ds-glogo,.sx-gllogo'), yr = /^pickathon (\d{4})$/i.exec(x), mk = document.createElement('span'), tt = document.createElement('span'); mk.className = 'cvm'; tt.className = 'cvt' + (yr ? ' cvy' : '');
+      if (f.op.classList.contains('ss-27')) mk.innerHTML = '<img src="logo27-bat-only.png" alt="">'; else if (lg) { mk.className = 'cvm tile'; mk.innerHTML = lg.innerHTML; }
+      if (mk.firstChild) f.h.appendChild(mk);
+      if (yr) { var sm = document.createElement('span'); sm.className = 'cvpk'; sm.textContent = 'Pickathon'; tt.appendChild(sm); tt.appendChild(document.createTextNode(yr[1])); } else tt.textContent = x;
+      f.h.appendChild(tt);
+    }
     if (x && t && t.textContent !== x) t.textContent = x;
     if (x && s && s.textContent !== x) s.textContent = x;
     if (t && x && (f.tx !== x || f.tw !== C.clientWidth) && C.clientWidth) {
@@ -102,25 +133,36 @@
     /* one season and nothing to choose: the panel is its title (Zale 16:26, series with and without seasons) */
     var ch = B.querySelector('.ds-wch'), nr = f.X.nr || (!!ch && ch.querySelectorAll('.sx-chip').length < 2);
     if (f.nr !== nr) { f.nr = nr; B.classList.toggle('s1nr', nr); [C, f.lu].forEach(function (e) { e.style.setProperty('--s1rw', nr ? '0px' : (GAP + ROW) + 'px'); }); }
+    /* nothing filtered: no number on the filter button (it counted 'Music' itself as a pick) */
+    var fb = B.querySelector('.lub-f'), ft = B.querySelector('.lub-t'); if (fb && ft) fb.classList.toggle('s1n0', /^(all music|music|everything)$/i.test((ft.textContent || '').trim()));
     var sc = f.lu.classList.contains('sch'), n = (C.textContent || '').match(/(\d+)\s+(acts?|sets?|episodes?|films?|videos?|classes|dinners?|vendors?)\b/i), c2 = B.querySelector('.lub-c'), m = c2 && /of (\d+)/.exec(c2.textContent || '');
+    /* every act on the page counts, with a video or without (2026 said 5 acts; it has 70) */
+    var tl = f.lu.querySelectorAll('.ss-c[data-an]:not([hidden])').length; if (tl) m = [0, tl];
     var day = sc && B.querySelector('.pkpl-gsbj.on'), cp = day ? (day.getAttribute('aria-label') || '').split(' ')[0] : m ? 'All ' + m[1] + ' acts' : n ? n[0] : '';
     if (f.X.cap) cp = f.X.cap(); if (cp && f.cap.textContent !== cp) f.cap.textContent = cp;
+    if (f.h) lit(f);
+    if (f.k) { var kn = tl ? tl + ' acts' : n ? n[0] : '', kt = (f.op.classList.contains('ss-27') ? 'Aug 5\u20138, 2027|' : '|') + kn; if (f.kt !== kt) { f.kt = kt; f.k.textContent = ''; var kb = document.createElement('b'); kb.textContent = f.op.classList.contains('ss-27') ? 'Aug 5\u20138, 2027' : kn; f.k.appendChild(kb); if (f.op.classList.contains('ss-27') && kn) f.k.appendChild(document.createTextNode(' \u00b7 ' + kn)); } }
     B.classList.toggle('s1sc', sc);
+    if (sc) { var cl = f.lu.querySelector('.pkpl-sgg .pkpl-sgs'), cw = cl ? Math.round(cl.getBoundingClientRect().width) : 0; if (cw && f.cw !== cw) { f.cw = cw; B.style.setProperty('--sgcol', cw + 'px'); } }
     var rail = sc && B.querySelector('.sgb .pkpl-sgrw'), rl = rail ? rail.offsetHeight : 0;
     if (f.rl !== rl) { f.rl = rl; B.style.setProperty('--s1rl', rl + 'px'); }
     var sp = sc ? '0px' : f.X.sp ? f.X.sp() : ''; if (f.sp.style.height !== sp) f.sp.style.height = sp;
     var cb = Math.round(f.op.getBoundingClientRect().bottom - C.getBoundingClientRect().top + 14) + 'px'; if (f.cb !== cb) { f.cb = cb; f.op.style.setProperty('--ds-capb', cb); }
   }
+  /* the cover: the band on screen is the lit name in the bill; the photo changes by itself, so this looks again twice a second */
+  function lit(f) { var who = ((f.op.querySelector('.gl-pf b,.sx-glpf b') || {}).textContent || '').trim().toLowerCase(); if (f.who === who) return; f.who = who; [].forEach.call(f.op.querySelectorAll('.ss-r .ssn,.gl-nm>b'), function (q) { q.classList.toggle('cvon', !!who && (q.getAttribute('data-an') || q.textContent || '').trim().toLowerCase() === who); }); }
+  setInterval(function () { if (document.hidden) return; L.forEach(function (f) { if (f.h && f.op.isConnected && f.op.offsetHeight) lit(f); }); }, 500);
   var S = window.__s1LkS = { any: false, ns: false, pm: 0 };
   function move(f) {
     if (!f.op.isConnected || !f.op.offsetHeight || !f.T) return;
-    var or = f.op.getBoundingClientRect(), br = f.B.getBoundingClientRect(), y = Math.max(0, Math.round(-or.top));
+    var O = f.X.any && f.sc && innerWidth >= 900 ? f.sc.getBoundingClientRect().top : 0, or = f.op.getBoundingClientRect(), br = f.B.getBoundingClientRect(), y = Math.max(0, Math.round(O - or.top));   /* O: on a computer the Farm's column starts lower than the window */
     /* the panel's bottom edge is where the bar's own row ends: locked when the bar has reached its place */
-    var P = parseFloat(getComputedStyle(f.B).top) || 0, hl = HL - (f.nr ? GAP + ROW : 0), b0 = or.bottom - (hl + GAP), on = y > 0 && b0 <= P + 0.5, h0 = f.C.offsetHeight, y1 = or.height - GAP - h0 - P, y2 = or.height - hl - GAP - P;
+    var P = parseFloat(getComputedStyle(f.B).top) || 0, hl = HL - (f.nr ? GAP + ROW : 0), b0 = or.bottom - O - (hl + GAP), on = y > 0 && b0 <= P + 0.5, h0 = f.C.offsetHeight, y1 = or.height - GAP - h0 - P, y2 = or.height - hl - GAP - P;
     f.y = y; f.y1 = y1; f.y2 = y2;
     if (f.oy !== y) {
       f.oy = y;
       [].forEach.call(f.op.children, function (k) { if (k !== f.C) k.style.transform = y ? 'translate3d(0,' + Math.min(y, y2 + 400) + 'px,0)' : ''; });
+      if (f.h) { f.C.style.translate = y ? '0 ' + Math.min(y, y2 + 400) + 'px' : ''; var cz = Math.round(Math.max(0, Math.min(1, y / 150)) * 100) / 100; if (f.cz !== cz) { f.cz = cz; f.lu.style.setProperty('--cv', cz); f.lu.classList.toggle('cv1', cz === 1); } }
       var a = Math.max(0, Math.min(1, y / Math.max(1, y1 * .7)));
       [].forEach.call(f.op.children, function (k) { if (k !== f.C && k !== f.dim && !/ss-ph|sx-glp|ss-fd/.test(k.className) && k.tagName !== 'IMG' && k.tagName !== 'VIDEO') k.style.opacity = y ? String(Math.max(0, 1 - a * 1.4)) : ''; });
       f.dim.style.opacity = String(y <= y1 ? (.3 * Math.max(0, y / Math.max(1, y1))).toFixed(3) : Math.min(1, .3 + .7 * (y - y1) / Math.max(1, y2 - y1)).toFixed(3));
@@ -145,7 +187,7 @@
   function cur() { return L.filter(function (f) { return f.op.isConnected && f.op.offsetHeight; })[0]; }
   function go(f, lock) { var s = f.sc || scr(); if (!s) return; var top = s.scrollTop - f.y + (lock ? Math.ceil(f.y2) + 1 : 0); busy = Date.now() + 700; s.scrollTo({ top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
   function rest() {
-    if (tch || Date.now() < busy || window.__s1Hold) return;
+    if (tch || Date.now() < busy || window.__s1Hold || innerWidth >= 900) return;   /* no pulling to a stop on a computer */
     var f = cur(); if (!f || (f.X.still && f.X.still()) || f.y <= 1 || f.y >= f.y2) return;
     var p = f.y / f.y2; go(f, dir > 0 ? p > .12 : p > .88);
   }

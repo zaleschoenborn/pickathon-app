@@ -17,6 +17,9 @@
   var st = document.createElement('style');
   st.id = 's1-css';
   st.textContent =
+    /* Dec 22 22:35: "A new version of the site is ready" sat under the player bar with its Refresh button hidden (Zale's phone stayed on an old build). It rests above the bar */
+    'html.s1 #pk-upd:not(#z),html.s1 #pk-toast:not(#z){bottom:calc(var(--s1tab,0px) + var(--s1bar,0px) + 12px)!important;z-index:2147483646!important}' +
+    '@media (min-width:900px){html.s1.sd-bar #pk-upd:not(#z),html.s1.sd-bar #pk-toast:not(#z){bottom:108px!important}}' +
     '@media (max-width:899px) and (orientation:portrait){' +
       /* the tabs, on every page; the ticket path hides them (R011) */
       'html.s1:not(.pk-tkframe) body #root#root#root nav[aria-label="App"]:not(#pkz#pkz#pkz){display:grid!important}' +
@@ -78,6 +81,25 @@
   function preOff() { if (PRE) { PRE.remove(); PRE = null; } }
   (function () {
     var P = null; try { P = JSON.parse(localStorage.getItem('pk-last') || 'null'); } catch (e) {}
+    if (P && P.Q && P.Q.length && P.nm && innerWidth >= 900 && innerHeight >= 521 && innerWidth > innerHeight) {   /* the computer's bar, drawn with the page the same way; the player (0730) puts its own in this exact place */
+      H.classList.add('sd-bar'); H.style.setProperty('--d1b', '92px');
+      var cd = document.createElement('style');
+      cd.textContent = '#s1pre{position:fixed;left:24px;right:24px;bottom:16px;height:76px;z-index:2147483600;box-sizing:border-box;padding:0 20px 0 12px;display:flex;align-items:center;gap:14px;border-radius:24px;color:#F2EDE3;background:rgba(43,34,36,.78);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);box-shadow:0 0 0 1px rgba(242,237,227,.16),0 16px 44px rgba(0,0,0,.5);font-family:"Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}' +
+        '#s1pre img{flex:none;width:92px;height:54px;border-radius:12px;object-fit:cover;object-position:50% 35%;background:#3a3436}#s1pre span{min-width:0;max-width:30%}#s1pre b{display:block;font-weight:700;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#s1pre small{display:block;margin-top:3px;font-size:15px;line-height:1.2;color:#C9C2B5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+        '#s1pre .c{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:16px}#s1pre button{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}#s1pre .pp{width:52px;height:52px;box-shadow:inset 0 0 0 2px #F2EDE3}html.pk-tkframe #s1pre,html.ds-dk-tk #s1pre{translate:0 130px}@media (max-width:899px){#s1pre{display:none}}';
+      document.head.appendChild(cd);
+      var sv = function (d, n) { return '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+      var md = function () {
+        if (document.getElementById('s1pre') || document.getElementById('s1dbar')) return;
+        var d = document.createElement('div'); d.id = 's1pre'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Last played');
+        d.innerHTML = '<img alt=""><span><b></b><small></small></span><div class="c"><button type="button" class="pv" aria-label="Previous">' + sv('<path d="M7 5v14M18 6l-8 6 8 6z"/>', 22) + '</button><button type="button" class="pp" aria-label="Play">' + sv('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>', 24) + '</button><button type="button" class="nx" aria-label="Next">' + sv('<path d="M17 5v14M6 6l8 6-8 6z"/>', 22) + '</button></div>';
+        if (P.im) d.querySelector('img').src = P.im; if (P.po) d.querySelector('img').style.objectPosition = P.po; d.querySelector('b').textContent = P.nm; d.querySelector('small').textContent = P.sg || '';
+        d.addEventListener('click', function (e) { var b = e.target.closest('button'); window.__s1Want = b ? b.className : 't'; if (window.__s1Wake) window.__s1Wake(); });
+        document.body.appendChild(d); setTimeout(function () { if (d.isConnected && !document.getElementById('s1dbar')) { d.remove(); H.classList.remove('sd-bar'); H.style.removeProperty('--d1b'); } }, 20000);
+      };
+      if (document.body) md(); else new MutationObserver(function (l, ob) { if (document.body) { ob.disconnect(); md(); } }).observe(H, { childList: true });
+      return;
+    }
     if (!P || !P.Q || !P.Q.length || !P.nm || !small()) return;
     lb = '76px'; H.style.setProperty('--s1bar', lb); H.style.setProperty('--s1bn', '1');
     var c = document.createElement('style');
@@ -120,7 +142,8 @@
       if (woke) return; woke = true;
       var P = null;
       try { P = JSON.parse(localStorage.getItem('pk-last') || 'null'); } catch (e) {}
-      if (!P || !P.Q || !P.Q.length || window.innerWidth > 899) return;
+      if (!P || !P.Q || !P.Q.length) return;
+      if (window.innerWidth > 899) { try { if (window.__pkPagesLoad) window.__pkPagesLoad('player'); } catch (e) {} return; }   /* on a computer the player draws its own bar (0730) */
       var go = function (k) { if (window.__s1Restore) return window.__s1Restore(P); if (k < 40) setTimeout(function () { go(k + 1); }, 250); };
       try { if (window.__pkPagesLoad) window.__pkPagesLoad('player'); } catch (e) {}
       go(0);
