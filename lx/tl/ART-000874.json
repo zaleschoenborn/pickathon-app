@@ -2,7 +2,7 @@
  "art_id": "ART-000874",
  "name": "Nate Smith + KINFOLK",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
@@ -173,7 +173,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/a4a40648a1db.jpg",
-   "play": "V767451710/a5dc17a004",
+   "play": "V767457875/9c5f73a176",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -186,12 +186,6 @@
      "when": "Sun 8 pm",
      "photo": "tools/lineup_2027_r1/img/1d05d76e1673.jpg",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/1b3428e6322b.jpg",
-     "play": "V767451710/a5dc17a004"
     },
     {
      "stage": "Slab Sessions",

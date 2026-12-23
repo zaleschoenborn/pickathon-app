@@ -19,6 +19,8 @@ if os.path.exists(ROOT + 'ledger/video_status_live.csv'):
         _k = _vidkey(_q.get('video_url'))
         if _k: (_bad if _q.get('status') == 'not usable' else _ok).add(_k)
     _NOTUSE = _bad - _ok
+    if os.path.exists(ROOT + 'stream/not_pickathon_videos_dec23.csv'):   # Dec 23 (ds-1106): not filmed at Pickathon, never on the site
+        _NOTUSE |= {_q['youtube_id'] for _q in csv.DictReader(open(ROOT + 'stream/not_pickathon_videos_dec23.csv', encoding='utf-8-sig')) if _q.get('youtube_id')}
     _n0 = len(d['videos'])
     d['videos'] = [v for v in d['videos'] if str(v.get('vm') or v.get('id') or '') not in _NOTUSE]
     print('ledger: dropped %d site clips the Video Ledger marks not usable' % (_n0 - len(d['videos'])))
@@ -2360,7 +2362,10 @@ def _vfx(u):
 for _k in _VSW: _VSW[_k] = _vfx(_VSW[_k])
 _Y2F = ROOT + 'stream/yt_to_vimeo_dec23.csv'
 _Y2V = {_q['yt_vid']: _q for _q in csv.DictReader(open(_Y2F, encoding='utf-8-sig'))} if os.path.exists(_Y2F) else {}
+_NPF = ROOT + 'stream/not_pickathon_videos_dec23.csv'
+_NOTPK = {_q['vid'] for _q in csv.DictReader(open(_NPF, encoding='utf-8-sig'))} if os.path.exists(_NPF) else set()   # Dec 23 (ds-1106): not filmed at Pickathon
 for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='utf-8-sig')):
+    if _r['vid'] in _NOTPK: continue
     if _r.get('video_url') and _vfx(_r['video_url']) != _r['video_url']: _r['video_url'] = _vfx(_r['video_url']); _r['platform_privacy'] = 'unlisted'
     _q = _Y2V.get(_r['vid'])
     if _q and _r.get('platform') == 'YouTube': _r['video_url'] = _q['vimeo_url']; _r['platform'] = 'Vimeo'; _r['platform_privacy'] = _q['vimeo_privacy']   # Dec 23 (Zale 00:30): same video on Vimeo plays from Vimeo

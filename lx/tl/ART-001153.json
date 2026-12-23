@@ -2,20 +2,23 @@
  "art_id": "ART-001153",
  "name": "The Avett Brothers",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2006,
+  2007
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/avettbrothers.html"
  },
  "counts": {
-  "beats": 33,
+  "beats": 35,
   "repeats": 1,
   "rooms": 5,
   "first_reach": 5,
-  "with_copy_text": 4
+  "with_copy_text": 6
  },
  "story": null,
  "beats": [
@@ -84,6 +87,48 @@
    "show": false
   },
   {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:avettbrothers:2006",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/ca95131868e9.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Fir Meadows",
+     "when": "Fri 7 pm",
+     "photo": "tools/lineup_2027_r1/img/ca95131868e9.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View",
+     "when": "Sat 8:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 1 am, late",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Their first farm visit",
+   "ital": [],
+   "show": true
+  },
+  {
    "date": "2006-02",
    "y": 2006,
    "m": 2,
@@ -106,6 +151,42 @@
     "Four Thieves Gone: The Robbinsville Sessions came"
    ],
    "show": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with Emotionalism",
+   "copy_text": "Back with Emotionalism",
+   "source": "lineup:avettbrothers:2007",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/febe67ceaa33.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mt. View Stage",
+     "when": "Sun 8:30 pm",
+     "photo": "tools/lineup_2027_r1/img/febe67ceaa33.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 1 am, late",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back with Emotionalism",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2007",

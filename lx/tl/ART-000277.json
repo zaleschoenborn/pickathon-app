@@ -2,7 +2,7 @@
  "art_id": "ART-000277",
  "name": "Damien Jurado",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2011,
   2019
@@ -263,8 +263,8 @@
    "source": "lineup:damienjurado:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/Y0WmVdg1NwE/maxres3.jpg",
-   "play": "YY0WmVdg1NwE",
+   "photo": "tools/lineup_2027_r1/img/4c57faddf10c.jpg",
+   "play": "V34296783/19ed2a2240",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -281,13 +281,13 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "https://i.ytimg.com/vi/Y0WmVdg1NwE/maxres3.jpg",
-     "play": "YY0WmVdg1NwE"
+     "photo": "tools/lineup_2027_r1/img/4c57faddf10c.jpg",
+     "play": "V34296783/19ed2a2240"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Notes of Season",
-     "photo": "",
+     "photo": "https://i.ytimg.com/vi/fDUd_W6nRhU/maxres3.jpg",
      "play": "YfDUd_W6nRhU"
     }
    ],

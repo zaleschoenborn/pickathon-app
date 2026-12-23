@@ -2,7 +2,7 @@
  "art_id": "ART-001273",
  "name": "Town Mountain",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2009,
   2010,
@@ -357,12 +357,6 @@
      "play": ""
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/PZJWvEdlMR8/maxres1.jpg",
-     "play": "V209826337/7d0aba9f1e"
-    },
-    {
      "stage": "On The Farm Sessions",
      "when": "Pony Boy",
      "photo": "https://i.vimeocdn.com/video/586493816-9cb2b013ba6149b4f543e53ae6ef5d9f9b023ae60e4c292eebb4a23ba2578b48-d_1280x720.jpg",
@@ -493,12 +487,6 @@
      "when": "Sat 2:40 pm",
      "photo": "tools/lineup_2027_r1/img/a5883539e4cf.jpg",
      "play": "https://www.youtube.com/watch?v=RJ9L3OHXMC8"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/qhJ04evbtpk/maxres3.jpg",
-     "play": "YqhJ04evbtpk"
     },
     {
      "stage": "Edge Sessions",

@@ -2,7 +2,7 @@
  "art_id": "ART-000927",
  "name": "Patrick Watson",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -325,12 +325,6 @@
      "when": "Sat 5:30 pm",
      "photo": "tools/lineup_2027_r1/img/94a357ed4e25.jpg",
      "play": "V208608950/cbb8495f78"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "",
-     "play": "V178606107/86f116b7ce"
     },
     {
      "stage": "Luna Sessions",

@@ -2,7 +2,7 @@
  "art_id": "ART-001344",
  "name": "William Tyler",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015,
   2017
@@ -157,12 +157,6 @@
      "when": "Sat 6:40 pm",
      "photo": "tools/lineup_2027_r1/img/952270da4ea4.jpg",
      "play": "V155093150/4930a0219b"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/4ea14955aa19.jpg",
-     "play": "V139986922/c001505f76"
     },
     {
      "stage": "On The Farm Sessions",

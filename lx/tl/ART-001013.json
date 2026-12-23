@@ -2,7 +2,7 @@
  "art_id": "ART-001013",
  "name": "Rodrigo Amarante",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -156,12 +156,6 @@
      "when": "Sat 1:30 pm",
      "photo": "tools/lineup_2027_r1/img/67a9b85e829f.jpg",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.vimeocdn.com/video/533843910-adab73a482f845530a4973329b9341c61b20768c631a244770ed786930f68694-d_1280x720.jpg",
-     "play": "V138476505/4e073d19ba"
     },
     {
      "stage": "Old Growth Sessions",

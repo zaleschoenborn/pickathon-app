@@ -2,7 +2,7 @@
  "art_id": "ART-000979",
  "name": "Rachel Baiman",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
@@ -84,7 +84,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/28f798c22d7d.jpg",
-   "play": "V750094479/ea9387d988",
+   "play": "V805671378/ad9f062803",
    "sets": [
     {
      "stage": "Grove",
@@ -101,8 +101,8 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "https://i.ytimg.com/vi/S7vOHRHvY4U/maxres3.jpg",
-     "play": "V750094479/ea9387d988"
+     "photo": "tools/lineup_2027_r1/img/9eccf744878d.jpg",
+     "play": "V805671378/ad9f062803"
     },
     {
      "stage": "On The Farm Sessions",

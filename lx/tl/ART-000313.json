@@ -2,7 +2,7 @@
  "art_id": "ART-000313",
  "name": "Diarrhea Planet",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014
  ],
@@ -97,12 +97,6 @@
      "when": "Sat 4:20 pm",
      "photo": "tools/lineup_2027_r1/img/ddb5136a7b56.jpg",
      "play": "V120746523/ba2230e741"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/VHqvA7V48Qg/maxres2.jpg",
-     "play": "YVHqvA7V48Qg"
     },
     {
      "stage": "Pumphouse Sessions",

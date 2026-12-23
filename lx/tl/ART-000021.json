@@ -2,7 +2,7 @@
  "art_id": "ART-000021",
  "name": "AgesandAges",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2011,
   2014
@@ -63,8 +63,8 @@
    "source": "lineup:agesandages:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/H7MbtpM9veg/maxres2.jpg",
-   "play": "YH7MbtpM9veg",
+   "photo": "https://i.ytimg.com/vi/jGzj3xdQYss/maxres1.jpg",
+   "play": "YjGzj3xdQYss",
    "sets": [
     {
      "stage": "Mountain View Stage",
@@ -77,12 +77,6 @@
      "when": "Sun 4 pm",
      "photo": "",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/H7MbtpM9veg/maxres2.jpg",
-     "play": "YH7MbtpM9veg"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -151,12 +145,6 @@
      "when": "",
      "photo": "https://i.ytimg.com/vi/SSrKTDsfsZk/maxres1.jpg",
      "play": "V123056519/d27478b978"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/SJuMOmhLNsk/maxres2.jpg",
-     "play": "YSJuMOmhLNsk"
     },
     {
      "stage": "Pumphouse Sessions",

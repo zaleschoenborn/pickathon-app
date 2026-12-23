@@ -2,7 +2,7 @@
  "art_id": "ART-000392",
  "name": "Edna Vazquez",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -77,12 +77,6 @@
      "play": ""
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/1d13955f849e.jpg",
-     "play": "YhzWWIRTbazI"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Psicodelica",
      "photo": "tools/lineup_2027_r1/img/5c6d59bb4b3b.jpg",
@@ -97,7 +91,7 @@
     {
      "stage": "Old Growth Sessions",
      "when": "Volver",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/1d13955f849e.jpg",
      "play": "V148139813/dc44c0c5a9"
     }
    ],

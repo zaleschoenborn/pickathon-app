@@ -2,7 +2,7 @@
  "art_id": "ART-001363",
  "name": "Young Jesus",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
@@ -131,12 +131,6 @@
      "when": "Sun 11:40 pm",
      "photo": "tools/lineup_2027_r1/img/80bd28d91704.jpg",
      "play": "V368113649/a79363a77f"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "",
-     "play": "V397224037/c833c3c1d2"
     },
     {
      "stage": "Slab Sessions",

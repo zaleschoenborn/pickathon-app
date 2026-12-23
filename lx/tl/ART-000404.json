@@ -2,7 +2,7 @@
  "art_id": "ART-000404",
  "name": "Emma Jean Thackray",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
@@ -130,7 +130,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/23bf8e8ad87a.jpg",
-   "play": "V750156305/789883cbd9",
+   "play": "V750470105/fbe3165a5d",
    "sets": [
     {
      "stage": "Cherry Hill",
@@ -143,12 +143,6 @@
      "when": "Sat 9 pm",
      "photo": "tools/lineup_2027_r1/img/a84883eb7674.jpg",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/P8MQQqQL9cM/maxres1.jpg",
-     "play": "V750156305/789883cbd9"
     },
     {
      "stage": "Slab Sessions",

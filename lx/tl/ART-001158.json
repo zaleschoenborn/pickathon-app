@@ -2,20 +2,22 @@
  "art_id": "ART-001158",
  "name": "The Beths",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2019
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/beths.html"
  },
  "counts": {
-  "beats": 11,
+  "beats": 12,
   "repeats": 1,
   "rooms": 3,
   "first_reach": 3,
-  "with_copy_text": 3
+  "with_copy_text": 4
  },
  "story": null,
  "beats": [
@@ -82,6 +84,48 @@
    "glyph": "record",
    "bold": [],
    "line": "Signed to Carpark",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Future Me Hates Me, a year out",
+   "copy_text": "Future Me Hates Me, a year out",
+   "source": "lineup:beths:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/827395ed3d71.jpg",
+   "play": "V369716582/eaaf0ac779",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 10 pm",
+     "photo": "tools/lineup_2027_r1/img/827395ed3d71.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 1 pm",
+     "photo": "tools/lineup_2027_r1/img/1e346a3febdb.jpg",
+     "play": "V369716582/eaaf0ac779"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Uptown Girl",
+     "photo": "https://i.ytimg.com/vi/nTCYGtvCXDA/maxresdefault.jpg",
+     "play": "V378902408/8ea30f38b0"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Future Me Hates Me, a year out",
    "ital": [],
    "show": true
   },

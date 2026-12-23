@@ -2,7 +2,7 @@
  "art_id": "ART-000921",
  "name": "Palehound",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -118,15 +118,9 @@
      "play": "V203217465/e0575d2b33"
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/f0c49857c21a.jpg",
-     "play": "YXRRt1_2x5Fo"
-    },
-    {
      "stage": "Slab Sessions",
      "when": "Molly",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/fa1121b091c5.jpg",
      "play": "V184038586/980630d332"
     },
     {

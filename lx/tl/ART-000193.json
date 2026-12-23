@@ -2,7 +2,7 @@
  "art_id": "ART-000193",
  "name": "Chatham County Line",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2007,
   2008,
@@ -207,8 +207,8 @@
    "source": "lineup:chathamcountyline:2010",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/smlLeUgEqO8/maxres3.jpg",
-   "play": "YsmlLeUgEqO8",
+   "photo": "https://i.ytimg.com/vi/RgOQktFZI4w/maxres3.jpg",
+   "play": "YRgOQktFZI4w",
    "sets": [
     {
      "stage": "Mountain View Stage",
@@ -223,15 +223,9 @@
      "play": ""
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/smlLeUgEqO8/maxres3.jpg",
-     "play": "YsmlLeUgEqO8"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Ringing in my Ears",
-     "photo": "",
+     "photo": "https://i.ytimg.com/vi/RgOQktFZI4w/maxres3.jpg",
      "play": "YRgOQktFZI4w"
     }
    ],

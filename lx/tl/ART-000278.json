@@ -2,7 +2,7 @@
  "art_id": "ART-000278",
  "name": "Dan Deacon",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -215,12 +215,6 @@
      "play": "V225358373/0395cdd901"
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.vimeocdn.com/video/586299493-7cf10512d1a1b241e56548aeaa58ee453579258c129c4e406a045651f96e9568-d_1280x720.jpg",
-     "play": "V178606111/ab5324f7d2"
-    },
-    {
      "stage": "Luna Sessions",
      "when": "Feel The Lightning",
      "photo": "tools/lineup_2027_r1/img/0722ed944b83.jpg",
@@ -233,7 +227,7 @@
    "bold": [],
    "line": "",
    "ital": [],
-   "show": false
+   "show": true
   },
   {
    "date": "2019-10",

@@ -2,7 +2,7 @@
  "art_id": "ART-000951",
  "name": "Pokey LaFarge",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2008,
   2011
@@ -124,8 +124,8 @@
    "source": "lineup:pokeylafarge:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/i1G74t7_JtU/maxres3.jpg",
-   "play": "Yi1G74t7_JtU",
+   "photo": "https://i.ytimg.com/vi/Mi3ZR0JgeQo/maxresdefault.jpg",
+   "play": "YMi3ZR0JgeQo",
    "sets": [
     {
      "stage": "Starlight Stage",
@@ -146,12 +146,6 @@
      "play": ""
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/i1G74t7_JtU/maxres3.jpg",
-     "play": "Yi1G74t7_JtU"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Sunny Side of The Street",
      "photo": "https://i.ytimg.com/vi/Mi3ZR0JgeQo/maxresdefault.jpg",
@@ -160,7 +154,7 @@
     {
      "stage": "On The Farm Sessions",
      "when": "Walk Your Way Out Of This Town",
-     "photo": "",
+     "photo": "https://i.ytimg.com/vi/yyiRewouPuw/maxres3.jpg",
      "play": "YyyiRewouPuw"
     }
    ],

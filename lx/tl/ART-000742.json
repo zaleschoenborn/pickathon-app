@@ -2,7 +2,7 @@
  "art_id": "ART-000742",
  "name": "Liz Vice",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -87,12 +87,6 @@
      "when": "Sun 11:20 am",
      "photo": "tools/lineup_2027_r1/img/6d1ae576f477.jpg",
      "play": "V152854897/20beae473e"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/kBFiqzPzFu4/maxres3.jpg",
-     "play": "V170569894/b9e2a3ffc5"
     },
     {
      "stage": "On The Farm Sessions",

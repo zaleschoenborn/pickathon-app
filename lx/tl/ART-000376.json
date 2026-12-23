@@ -2,7 +2,7 @@
  "art_id": "ART-000376",
  "name": "Dreckig",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
@@ -34,7 +34,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/de3267f7d997.jpg",
-   "play": "V750107995/574ac63434",
+   "play": "V750109479/bff3b86f36",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -47,12 +47,6 @@
      "when": "Sun 3 pm",
      "photo": "tools/lineup_2027_r1/img/d8e42fa211c0.jpg",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/2dc44ecd0f0d.jpg",
-     "play": "V750107995/574ac63434"
     },
     {
      "stage": "Pumphouse Sessions",

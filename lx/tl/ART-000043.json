@@ -2,7 +2,7 @@
  "art_id": "ART-000043",
  "name": "Andrew Bird",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
@@ -370,12 +370,6 @@
      "when": "",
      "photo": "https://i.ytimg.com/vi/2y8x1Dxx4JQ/maxresdefault.jpg",
      "play": "Y2y8x1Dxx4JQ"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/JinyqruKzdU/maxres3.jpg",
-     "play": "YJinyqruKzdU"
     }
    ],
    "when": "pickathon",

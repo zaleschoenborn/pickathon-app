@@ -2,7 +2,7 @@
  "art_id": "ART-000375",
  "name": "Dr. Dog",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2009,
   2010,
@@ -427,12 +427,6 @@
      "when": "",
      "photo": "https://i.ytimg.com/vi/XL7cE9oy2PY/maxres1.jpg",
      "play": "YXL7cE9oy2PY"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "",
-     "play": "YH9fAsqXo-B4"
     },
     {
      "stage": "Pumphouse Sessions",

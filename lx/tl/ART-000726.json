@@ -2,7 +2,7 @@
  "art_id": "ART-000726",
  "name": "Lido Pimienta",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
@@ -126,8 +126,8 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "https://i.ytimg.com/vi/PFgjLu0omi8/maxres1.jpg",
-     "play": "YPFgjLu0omi8"
+     "photo": "tools/lineup_2027_r1/img/999db08d6bac.jpg",
+     "play": "V392848949/85495d1632"
     },
     {
      "stage": "Luna Sessions",

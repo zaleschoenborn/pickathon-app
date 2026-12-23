@@ -2,7 +2,7 @@
  "art_id": "ART-000393",
  "name": "Eilen Jewell",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2011
  ],
@@ -125,8 +125,8 @@
    "source": "lineup:eilenjewell:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/ffBsjtEpAfk/maxres3.jpg",
-   "play": "YffBsjtEpAfk",
+   "photo": "https://i.ytimg.com/vi/rb6pVfvCAGs/maxres3.jpg",
+   "play": "Yrb6pVfvCAGs",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -141,15 +141,9 @@
      "play": ""
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/ffBsjtEpAfk/maxres3.jpg",
-     "play": "YffBsjtEpAfk"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Santa Fe",
-     "photo": "",
+     "photo": "https://i.ytimg.com/vi/rb6pVfvCAGs/maxres3.jpg",
      "play": "Yrb6pVfvCAGs"
     }
    ],
@@ -159,7 +153,7 @@
    "bold": [],
    "line": "",
    "ital": [],
-   "show": false
+   "show": true
   },
   {
    "date": "2011-06",

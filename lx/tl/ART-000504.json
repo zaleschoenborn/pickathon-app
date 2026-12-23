@@ -2,7 +2,7 @@
  "art_id": "ART-000504",
  "name": "Hannah Juanita",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2026
  ],
@@ -128,7 +128,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/469f53ee32d8.jpg",
-   "play": "V1245561722/7dabd6ea23",
+   "play": "V1245563167/1442d582f2",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -141,12 +141,6 @@
      "when": "Sat 6 pm",
      "photo": "tools/lineup_2027_r1/img/e55a79fb690f.jpg",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/eb7e43fe1fba.jpg",
-     "play": "V1245561722/7dabd6ea23"
     },
     {
      "stage": "Pumphouse Sessions",

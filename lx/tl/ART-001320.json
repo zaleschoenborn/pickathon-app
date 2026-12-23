@@ -2,12 +2,13 @@
  "art_id": "ART-001320",
  "name": "Mandolin Orange",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014,
   2015,
   2017,
-  2019
+  2019,
+  2023
  ],
  "sources": {
   "career_points": "sha a1254974",
@@ -16,7 +17,7 @@
   "shelf_page": "lx/a/mandolinorange.html"
  },
  "counts": {
-  "beats": 28,
+  "beats": 29,
   "repeats": 0,
   "rooms": 6,
   "first_reach": 6,
@@ -161,14 +162,14 @@
     {
      "stage": "Tree Line Stage",
      "when": "Sun 7 pm",
-     "photo": "tools/lineup_2027_r1/img/e39f448f821c.jpg",
+     "photo": "",
      "play": ""
     },
     {
      "stage": "Set",
      "when": "",
-     "photo": "https://i.ytimg.com/vi/Si4ZGVexj-w/maxresdefault.jpg",
-     "play": "YSi4ZGVexj-w"
+     "photo": "tools/lineup_2027_r1/img/685a26ea3dc1.jpg",
+     "play": "V113219152/c68834c1bc"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -259,15 +260,9 @@
      "play": "V146460724/0680fe038b"
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/a0d0bd8a8a76.jpg",
-     "play": "Y87dDhh35PDA"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Daylight",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/13211c361d3d.jpg",
      "play": "V151716489/cc4ef1f72d"
     }
    ],
@@ -642,6 +637,29 @@
    "line": "Released Watchhouse (Duo)",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:mandolinorange:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2024-01",

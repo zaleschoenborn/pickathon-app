@@ -2,7 +2,7 @@
  "art_id": "ART-000700",
  "name": "Lake Street Dive",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2012,
   2013
@@ -84,12 +84,6 @@
      "play": "YdW2KJR4i-mM"
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/8TSz67LPs5U/maxres2.jpg",
-     "play": "Yv8tjJWvH8XU"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "The Neighbor&#x27;s Song",
      "photo": "https://i.ytimg.com/vi/HNNUgAVQjnQ/maxres1.jpg",
@@ -136,12 +130,6 @@
      "when": "Sun 6:20 pm",
      "photo": "tools/lineup_2027_r1/img/cd9930564ca2.jpg",
      "play": "V86705016/8753750346"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/mUdjk0wEqhI/maxresdefault.jpg",
-     "play": "YmUdjk0wEqhI"
     },
     {
      "stage": "Pumphouse Sessions",

@@ -2,7 +2,7 @@
  "art_id": "ART-000024",
  "name": "Aldous Harding",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
  ],
@@ -86,7 +86,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/174419a98191.jpg",
-   "play": "V231026077/f94cea218d",
+   "play": "V231026081/adb2d2b19c",
    "sets": [
     {
      "stage": "Lucky Barn",
@@ -101,15 +101,9 @@
      "play": ""
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/fc33e6a9ccbd.jpg",
-     "play": "V231026077/f94cea218d"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Imagining My Man",
-     "photo": "tools/lineup_2027_r1/img/35b289b0b21f.jpg",
+     "photo": "tools/lineup_2027_r1/img/fc33e6a9ccbd.jpg",
      "play": "V231026081/adb2d2b19c"
     }
    ],

@@ -2,7 +2,7 @@
  "art_id": "ART-000655",
  "name": "Karl Blau",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
@@ -217,7 +217,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/a1b5defde84f.jpg",
-   "play": "V334786559/f5a88d319a",
+   "play": "V305886540/b61fd79f7d",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -232,15 +232,9 @@
      "play": ""
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/c1b8b21948bd.jpg",
-     "play": "V334786559/f5a88d319a"
-    },
-    {
      "stage": "Edge Sessions",
      "when": "Blue as My Name",
-     "photo": "https://i.ytimg.com/vi/5nKyYuFgE-A/maxres2.jpg",
+     "photo": "tools/lineup_2027_r1/img/c1b8b21948bd.jpg",
      "play": "V305886540/b61fd79f7d"
     },
     {

@@ -2,7 +2,7 @@
  "art_id": "ART-001259",
  "name": "Tobacco City",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
@@ -89,7 +89,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/5ba6d7515fb5.jpg",
-   "play": "V749760084/2fe3759658",
+   "play": "V792054421/9f390bc5fd",
    "sets": [
     {
      "stage": "Cherry Hill",
@@ -106,8 +106,8 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "tools/lineup_2027_r1/img/38d21d5b1c7d.jpg",
-     "play": "V749760084/2fe3759658"
+     "photo": "",
+     "play": "V792054421/9f390bc5fd"
     },
     {
      "stage": "Pumphouse Sessions",

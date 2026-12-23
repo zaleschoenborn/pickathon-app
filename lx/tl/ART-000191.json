@@ -2,7 +2,7 @@
  "art_id": "ART-000191",
  "name": "Charlie Parr",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2011,
   2014
@@ -155,8 +155,8 @@
    "source": "lineup:charlieparr:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/12dTeTosYtA/maxres2.jpg",
-   "play": "Y12dTeTosYtA",
+   "photo": "https://i.ytimg.com/vi/r2oHsVNCHtc/maxres1.jpg",
+   "play": "Yr2oHsVNCHtc",
    "sets": [
     {
      "stage": "Workshop Barn",
@@ -175,12 +175,6 @@
      "when": "Sun 1 am, late",
      "photo": "",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/12dTeTosYtA/maxres2.jpg",
-     "play": "Y12dTeTosYtA"
     },
     {
      "stage": "Pumphouse Sessions",

@@ -2,7 +2,7 @@
  "art_id": "ART-001103",
  "name": "Southeast Engine",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2012
  ],
@@ -182,15 +182,9 @@
      "play": "Yk4qNSovSYZ8"
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/opq27yTIjcU/maxres1.jpg",
-     "play": "Yopq27yTIjcU"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Adeline Of The Appalachian Mountains",
-     "photo": "",
+     "photo": "https://i.ytimg.com/vi/mGa1gYDPlDk/maxres1.jpg",
      "play": "YmGa1gYDPlDk"
     }
    ],

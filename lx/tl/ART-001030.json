@@ -2,7 +2,7 @@
  "art_id": "ART-001030",
  "name": "Sam Amidon",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015,
   2018
@@ -260,15 +260,9 @@
      "play": "V163364833/8e54fde5ae"
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/6c101c9f64da.jpg",
-     "play": "YHuE7pa2FQk0"
-    },
-    {
      "stage": "Old Growth Sessions",
      "when": "I See The Sign",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/6c101c9f64da.jpg",
      "play": "V143787901/6ecf15c731"
     }
    ],

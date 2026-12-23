@@ -2,7 +2,7 @@
  "art_id": "ART-001133",
  "name": "Sweeping Promises",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
@@ -86,7 +86,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/11dd81d7efd2.jpg",
-   "play": "V750517586/2b2d5c51bd",
+   "play": "V750520230/9f83e8edeb",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -101,15 +101,9 @@
      "play": ""
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/3cb4ce958905.jpg",
-     "play": "V750517586/2b2d5c51bd"
-    },
-    {
      "stage": "Slab Sessions",
      "when": "",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/7631eea9089c.jpg",
      "play": "V750520230/9f83e8edeb"
     }
    ],

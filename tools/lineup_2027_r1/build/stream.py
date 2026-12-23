@@ -80,7 +80,9 @@ def y2v(r):
         r['video_url'] = q['vimeo_url']; r['platform'] = 'Vimeo'; r['platform_privacy'] = q['vimeo_privacy']; r['vimeo_id'] = q['vimeo_id']; r['youtube_id'] = ''
     return r
 def rows_idx():
-    return [y2v(vfix(r)) for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))]
+    # Dec 23 (design_studio-1106): videos that weren't filmed at Pickathon never ride a series, shelf or playlist
+    _np = {q['vid'] for q in csv.DictReader(open(IN + 'not_pickathon_videos_dec23.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'not_pickathon_videos_dec23.csv') else set()
+    return [y2v(vfix(r)) for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')) if r['vid'] not in _np]
 
 
 def embed_ok(r):

@@ -2,7 +2,7 @@
  "art_id": "ART-000420",
  "name": "Ezra Furman",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016,
   2018
@@ -247,12 +247,6 @@
      "when": "Sun 3:50 pm",
      "photo": "tools/lineup_2027_r1/img/89e18081daaf.jpg",
      "play": "V216422138/8c083763a2"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.vimeocdn.com/video/593034933-8b45de95cafd719bc5c33bfa163595ea400f852cbb1c3ade0e2fa42972c24c65-d_1280x720.jpg",
-     "play": "V183738044/6666fab682"
     },
     {
      "stage": "Edge Sessions",

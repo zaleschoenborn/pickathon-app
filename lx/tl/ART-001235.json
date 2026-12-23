@@ -2,20 +2,23 @@
  "art_id": "ART-001235",
  "name": "The Weather Station",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
- "pickathon": [],
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "pickathon": [
+  2015,
+  2018
+ ],
  "sources": {
   "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
-  "shelf_page": ""
+  "shelf_page": "lx/a/weatherstation.html"
  },
  "counts": {
-  "beats": 20,
+  "beats": 22,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
-  "with_copy_text": 3
+  "with_copy_text": 5
  },
  "story": {
   "closed": "Tamara Lindeman was a child actor in Toronto before she was a songwriter, and she has made music as The Weather Station since 2006. In 2015 she made her Pendarvis Farm debut, a Canadian folk songwriter who had sung with Field Report and Doug Paisley.",
@@ -68,6 +71,54 @@
     "Released All of It Was Mine"
    ],
    "show": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Opening the first Slab Session",
+   "copy_text": "Opening the first Slab Session",
+   "source": "lineup:weatherstation:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/18a8347559da.jpg",
+   "play": "V151265079/351531b1d9",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Sat 3:40 pm",
+     "photo": "tools/lineup_2027_r1/img/18a8347559da.jpg",
+     "play": "V151265079/351531b1d9"
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 12:30 pm",
+     "photo": "tools/lineup_2027_r1/img/7d231f87e974.jpg",
+     "play": "V173108587/8b0f1aba10"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Loyalty",
+     "photo": "tools/lineup_2027_r1/img/a2668294c195.jpg",
+     "play": "V173108587/8b0f1aba10"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Floodplain",
+     "photo": "tools/lineup_2027_r1/img/2cf6d8131294.jpg",
+     "play": "V162734805/5e37fdabc5"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Opening the first Slab Session",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -178,6 +229,48 @@
     "The self-titled fourth album came out Oct 6"
    ],
    "show": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with a rock band",
+   "copy_text": "Back with a rock band",
+   "source": "lineup:weatherstation:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/6a409416f184.jpg",
+   "play": "V301895227/98836eb32d",
+   "sets": [
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sat 2:10 pm",
+     "photo": "tools/lineup_2027_r1/img/6a409416f184.jpg",
+     "play": "V301895227/98836eb32d"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 6:40 pm",
+     "photo": "tools/lineup_2027_r1/img/235d6acae65e.jpg",
+     "play": "V312655905/40b92d9992"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "You and I (On the Other Side of the World)",
+     "photo": "tools/lineup_2027_r1/img/1e10e93f1f67.jpg",
+     "play": "V323573829/dc1a238314"
+    }
+   ],
+   "when": "pickathon",
+   "future": false,
+   "glyph": "pickathon",
+   "bold": [],
+   "line": "Back with a rock band",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2018",

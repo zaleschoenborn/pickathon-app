@@ -2,7 +2,7 @@
  "art_id": "ART-001314",
  "name": "Vivian Leva & Riley Calcagno",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019,
   2022
@@ -77,8 +77,8 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "tools/lineup_2027_r1/img/f68d71d29b36.jpg",
-     "play": "V357938605/37e33fcd2a"
+     "photo": "tools/lineup_2027_r1/img/917bae0134b3.jpg",
+     "play": "YhiR2GerO2ag"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -140,7 +140,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/47f6e48bc6ba.jpg",
-   "play": "V750083260/cdc38ff985",
+   "play": "V749761867/5d58fc7573",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -153,12 +153,6 @@
      "when": "Sun noon",
      "photo": "tools/lineup_2027_r1/img/15cea6515d77.jpg",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/23b52278a393.jpg",
-     "play": "V750083260/cdc38ff985"
     },
     {
      "stage": "Edge Sessions",

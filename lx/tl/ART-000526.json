@@ -2,7 +2,7 @@
  "art_id": "ART-000526",
  "name": "Hooveriii",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2023
  ],
@@ -106,12 +106,6 @@
      "when": "Sat 7 pm",
      "photo": "tools/lineup_2027_r1/img/be3b3a99bd48.jpg",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/P9wwze0nZDM/maxres3.jpg",
-     "play": "YP9wwze0nZDM"
     }
    ],
    "when": "pickathon",

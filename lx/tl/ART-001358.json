@@ -2,7 +2,7 @@
  "art_id": "ART-001358",
  "name": "Yellowbirds",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
@@ -61,21 +61,15 @@
      "play": "YBb8aIoGO48Y"
     },
     {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/6fc198eae88f.jpg",
-     "play": "V72418429/795bd2a7c8"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Young Men Of Promise",
-     "photo": "",
+     "photo": "https://i.ytimg.com/vi/k4mWvHbsi5E/maxres1.jpg",
      "play": "V86847745/8b1f2979f3"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Young Men of Promise",
-     "photo": "https://i.ytimg.com/vi/w470nFWfqvA/maxres1.jpg",
+     "photo": "tools/lineup_2027_r1/img/6fc198eae88f.jpg",
      "play": "V86847745/8b1f2979f3"
     }
    ],

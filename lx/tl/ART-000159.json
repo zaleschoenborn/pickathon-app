@@ -2,7 +2,7 @@
  "art_id": "ART-000159",
  "name": "Cajun Country Revival",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2012
  ],
@@ -109,7 +109,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/0eae81938ad1.jpg",
-   "play": "YTLTdSwEV-t0",
+   "play": "V48533417/5a578ca659",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -126,8 +126,8 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "https://i.ytimg.com/vi/TLTdSwEV-t0/maxresdefault.jpg",
-     "play": "YTLTdSwEV-t0"
+     "photo": "tools/lineup_2027_r1/img/901312ba6466.jpg",
+     "play": "V48533417/5a578ca659"
     },
     {
      "stage": "Pumphouse Sessions",

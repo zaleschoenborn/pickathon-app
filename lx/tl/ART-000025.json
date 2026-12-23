@@ -2,7 +2,7 @@
  "art_id": "ART-000025",
  "name": "Alela Diane",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2007,
   2009,
@@ -520,12 +520,6 @@
      "when": "Fri 11 am",
      "photo": "tools/lineup_2027_r1/img/86c406bb0d6c.jpg",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/76c5aece8eba.jpg",
-     "play": "V1245292495/06335f6f66"
     }
    ],
    "when": "pickathon",

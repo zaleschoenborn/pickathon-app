@@ -2,7 +2,7 @@
  "art_id": "ART-000368",
  "name": "Dom Flemons",
  "built": "2026-12-23",
- "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -93,19 +93,13 @@
     {
      "stage": "Meadow Stage",
      "when": "Sun 12:30 pm",
-     "photo": "tools/lineup_2027_r1/img/d6ed4e672587.jpg",
+     "photo": "",
      "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/83fd838fcc18.jpg",
-     "play": "YEOjuEiy1WbY"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Lonesome Old River Blues",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/83fd838fcc18.jpg",
      "play": "V160798168/a3fd093b98"
     },
     {
