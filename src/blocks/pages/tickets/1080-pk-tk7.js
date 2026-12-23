@@ -1167,7 +1167,10 @@
             (sold('p3') ? '3\u2011Day sold out' : '3\u2011Day\u00a0' + money(unit('p3'))) +
             ' · ' +
             (sold('p4') ? '4\u2011Day sold out' : '4\u2011Day\u00a0' + money(unit('p4'))) +
-            '. Tent camping included, kids 12 and under free, fee included in every price.</p></div>';
+            '.' +
+            /* Dec 23 (Zale 15:30): the pass price is a big number to meet cold; when the payment plan switch is on, say so here */
+            (o.planOffer ? ' Orders over ' + esc(o.planMinS) + ' can be paid monthly.' : '') +
+            ' Tent camping included, kids 12 and under free, fee included in every price.</p></div>';
       var wed8 = gone.w
         ? t8row({ id: 'w', ic: 'sun', k: 'so', t: 'Arrive Wednesday', l: 'Aug 4' })
         : t8row({

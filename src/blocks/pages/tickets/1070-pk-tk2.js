@@ -1262,6 +1262,9 @@
       sub: t.sub,
       hasPlan: hasPlan(t),
       plan: hasPlan(t) ? planLine(t.total) : '',
+      /* the payment plan is offered in this round (before anything is picked): step one says so beside the prices */
+      planOffer: !!(T.plans && window.PK_PAY_LATER !== false),
+      planMinS: money(T.planMin),
       strip: strip(S),
       dates: dates(S),
       summary: short(S),
