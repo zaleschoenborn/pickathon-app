@@ -65,7 +65,7 @@
     /* THE COVER on the phone (Zale Dec 23 02:30 "Yes"; design_specs/cover_standard_dec23_draft1.md): the panel is not glass any more. The gold line and the
        headline stand on the poster and stay with it; the sheet slides up over them. The sheet's edge shows its handle and the first row, frosted gray;
        the choices wait in the bar until it locks. --cv runs 0 (open) to 1 (the sheet has reached the headline's top). */
-    '.s1op.cv:not(#z#z#z#z){height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px) - 78px)!important}' +
+    '.s1op.cv:not(#z#z#z#z){height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px) - 58px)!important}' +
     '.s1c.cv:not(#z#z#z#z){left:20px!important;right:20px!important;bottom:16px!important;padding:0!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important}' +
     '.s1c.cv::before,.s1c.cv::after{content:none!important}' +
     '.s1c.cv>*:not(.cvk):not(.cvh):not(#z#z#z){display:none!important}' +
@@ -79,7 +79,7 @@
     '.s1op.cv .ss-r .sstv:not(#z#z#z#z#z){display:none!important}.s1op.cv .ss-r .ssn.cvon:not(#z#z#z#z#z){color:#F2CF62!important;-webkit-text-fill-color:#F2CF62!important}.s1op.cv .ss-r .ssn.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
     '.s1op.cv .gl-nm .gl-nk:not(#z#z#z#z){display:none!important}.s1op.cv .gl-nm>b.cvon:not(#z#z#z#z){color:#F2CF62!important}.s1op.cv .gl-nm>b.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
     '.s1lu.cv>.s1cap:not(#z#z#z#z){color:transparent!important}.s1lu.cv>.s1sp:not(#z#z){height:30px!important}' +
-    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48))}' +
+    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48));opacity:calc(var(--cv,0)*5)}'   /* at rest the peek is the handle on a clean strip: a third of one photo read as a broken picture (fresh eyes, Dec 23) */ +
     '.s1n0 .lub-n{display:none!important}' +
     '.s1b .lub-dd:not(#z#z){top:calc(100% - var(--s1rl,0px) + 6px)!important;left:0!important;right:0!important;width:auto!important;pointer-events:auto}' +
     '}';
