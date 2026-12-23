@@ -157,7 +157,7 @@
       tm = u.match(/[?&#](?:t|start)=(\d+)s?/),
       st = tm ? +tm[1] : 0;
     var yp =
-      'autoplay=1&rel=0&playsinline=1&controls=1&fs=1&disablekb=0&cc_load_policy=0&iv_load_policy=3&modestbranding=1&enablejsapi=1&origin=' +
+      'autoplay=1&rel=0&playsinline=1&controls=' + (window.__S1 && matchMedia('(min-width:900px)').matches ? 0 : 1) + '&fs=1&disablekb=0&cc_load_policy=0&iv_load_policy=3&modestbranding=1&enablejsapi=1&origin=' +
       encodeURIComponent(location.origin);
     if (pl) return { y: 1, s: 'https://www.youtube-nocookie.com/embed/videoseries?list=' + pl[1] + '&' + yp };
     if (m)
@@ -4659,6 +4659,7 @@
              once it has gone, the episode header folds into the slim bar pinned at the top (series, season and episode, band, song). */
           var st0 = o.scrollTop, was1 = o.classList.contains('pk-dc-nar');
           var FR0 = o.querySelector('.pk-vo-col > .pk-vo-fr'), th = (FR0 ? FR0.offsetHeight : 400) + 90;
+          if (S1 && dskMQ() && FR0) { th = FR0.offsetHeight - 64 + (was1 ? 50 : 0); }   /* the slim header takes over the moment the video has left, so the corner buttons are only ever on the video */
           var t = was1 ? (st0 < th - 70 ? 0 : 1) : (st0 > th ? 1 : 0);
           o.classList.toggle('pk-dc-nar', t === 1);
           var w = wmax, C = o.querySelector('.pk-vo-col');
@@ -4943,6 +4944,17 @@
   }
   /* the sound meter beside Now moves only while a video is playing with sound; paused or muted it rests flat */
   setInterval(function () { try { if (o && o.isConnected) o.classList.toggle('pk-vo-snding', !PH.paused && !muted && !!started); } catch (x) {} }, 400);
+  /* Dec 22: YouTube says how long a video is only once, in its first message, often while the frame is still warming up behind the scenes.
+     Keep it on the frame, so the gold line knows how far along the song is on YouTube too */
+  addEventListener('message', function (e) {
+    if (String(e.origin).indexOf('youtube') < 0) return;
+    try {
+      var d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data, n = d && d.info && d.info.duration; if (!(n > 0)) return;
+      [].forEach.call(document.querySelectorAll('iframe'), function (f) { if (f.contentWindow === e.source) f._du = n; });
+    } catch (x) {}
+  });
+  function ytDur() { if (!(dur > 0) && fr && fr._k === 'y' && fr._du > 0) dur = fr._du; }
+  setInterval(function () { try { ytDur(); } catch (x) {} }, 400);
   setInterval(phTick, 500);
   function dcTick() {
     if (!dcOn() || o.classList.contains('pk-vo-idle')) return;
@@ -4950,7 +4962,7 @@
     try {
       if (nvEl && nvEl.isConnected && nvEl.duration > 0) p = nvEl.currentTime / nvEl.duration;
       else if (scrEl && scrEl.isConnected && scrEl.style.getPropertyValue('--p')) p = +scrEl.style.getPropertyValue('--p') || 0;
-      else if (dur > 0) p = lastT / dur;
+      if (!p && dur > 0) p = lastT / dur;   /* the phone's own scrubber keeps no time on a computer when the video is YouTube's */
     } catch (x) {}
     var bar = box.querySelector('.pk-dc-pr i');
     if (bar) bar.style.width = Math.max(0, Math.min(100, p * 100)).toFixed(2) + '%';
@@ -5315,9 +5327,16 @@
       R + '.ds-dbar{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important;overflow:hidden!important}' + R + '.ds-dbar .pk-vo-col{translate:0 110vh!important;pointer-events:none!important}' + R + '.ds-dbar.sd-rest .pk-vo-col{visibility:hidden!important}' +
       /* nothing written on the video; the way down and Share in its top corners, resting while it plays */
       R + ' .pk-dc-ov .in,' + R + ' .pk-dc-ov::before,' + R + ' .pk-dc-tg,' + R + ' .pk-dc-ovs{display:none!important}' + R + ' .pk-dc-pr{height:4px!important;opacity:1!important}' +
-      R + ' .pk-dc-tb .pk-dc-x' + X + '{display:grid!important;top:16px!important;width:44px!important;height:44px!important;border:0!important;background:rgba(20,17,18,.8)!important;box-shadow:0 0 0 1px rgba(242,237,227,.22)!important}' + R + ' .pk-dc-tb .pk-dc-x:not(.pk-dc-bk):not(.sdsh)' + X + '{left:-58px!important;right:auto!important}' +   /* beside the card, never on the video (YouTube writes its own title there) */
-      R + ' .pk-dc-tb .pk-dc-bk' + X + '{display:none!important}' + R + ' .pk-dc-tb .sdsh' + X + '{left:auto!important;right:-58px!important}' + R + ' .pk-dc-tb .sdsh[hidden]' + X + '{display:none!important}' + R + ' .pk-dc-tb' + X + '::before{display:none!important}' +
-      R + '.pk-dc-nar .pk-dc-pb{border-radius:0!important;padding-left:44px!important;padding-right:44px!important}' +
+      R + ' .pk-dc-tb .pk-dc-x' + X + '{display:grid!important;top:16px!important;width:44px!important;height:44px!important;border:0!important;background:rgba(20,17,18,.8)!important;box-shadow:0 0 0 1px rgba(242,237,227,.22)!important}' + R + ' .pk-dc-tb .pk-dc-x:not(.pk-dc-bk):not(.sdsh):not(.sdfs)' + X + '{left:16px!important;right:auto!important}' +
+      R + ' .pk-dc-tb .pk-dc-bk' + X + '{display:none!important}' + R + ' .pk-dc-tb .sdsh' + X + '{left:auto!important;right:16px!important}' + R + ' .pk-dc-tb .sdfs' + X + '{left:auto!important;right:70px!important}' + R + ' .pk-dc-tb .sdsh[hidden]' + X + '+.sdfs' + X + '{right:16px!important}' + R + ' .pk-dc-tb .pk-dc-x[hidden]' + X + '{display:none!important}' +
+      R + '.sd-yt:not(.pk-dc-nar) .pk-dc-tb .pk-dc-x:not(.pk-dc-bk):not(.sdsh):not(.sdfs)' + X + '{left:auto!important;right:124px!important}' +   /* YouTube writes its own title in the top left corner, and nothing of ours may cover it */
+      /* they rest while it plays (computer_4 picture); in the slim header the arrow sits in the line and the other two go */
+      R + ' .pk-dc-tb .pk-dc-x' + X + '{transition:opacity .35s!important}' + R + '.pk-dc-idle:not(.pk-dc-nar) .pk-dc-tb:not(:focus-within) .pk-dc-x:not(:hover)' + X + '{opacity:0!important}' +
+      R + '.pk-dc-nar .pk-dc-tb .sdsh' + X + ',' + R + '.pk-dc-nar .pk-dc-tb .sdfs' + X + '{display:none!important}' + R + '.pk-dc-nar .pk-dc-tb .pk-dc-x:not(.sdsh):not(.sdfs)' + X + '{top:10px!important;background:none!important;box-shadow:none!important}' +
+      /* the gold line is the video's own progress bar: click it to move in the song */
+      R + ' .pk-dc-pr' + X + '{pointer-events:auto!important;cursor:pointer;overflow:visible!important;transition:height .16s!important}' + R + ' .pk-dc-pr' + X + '::before{content:"";position:absolute;left:0;right:0;bottom:0;height:22px}' + R + ' .pk-dc-pr:hover' + X + '{height:8px!important}' + '' + R + ' .pk-dc-tb' + X + '::before{display:none!important}' +
+      R + '.pk-dc-nar .pk-dc-pb{border-radius:0!important;padding-left:72px!important;padding-right:44px!important}' +
+      R + ' .pk-dc-pb .r1>img' + X + '{width:30px!important;height:30px!important;border-radius:8px!important;background:#F2EDE3!important;object-fit:contain;cursor:pointer}' + R + ' .pk-dc-pb .r1>img[src*="/gold/"]' + X + '{background:none!important}' + R + ' .pk-dc-pb .r1>img[hidden]' + X + '{display:none!important}' + R + ' .pk-dc-pb .r1>b' + X + '{font:800 14px/1.2 ' + B + '!important;letter-spacing:.12em!important;color:#F2CF62!important;cursor:pointer}' + R + ' .pk-dc-pb .r1 .se' + X + '{font:600 15px/1.2 ' + B + '!important;color:#C9C2B5!important;cursor:pointer}' + R + ' .pk-dc-pb .r1 .se:not(:empty)' + X + '::after{content:"\\00a0\\203A"}' + R + ' .pk-dc-pb .wh b' + X + '{margin-left:14px!important}' + R + ' .pk-dc-pb .wh em' + X + '{display:none!important}' +
       R + '.sd-still .pk-vo-spn' + X + ',' + R + '.sd-still .pk-vo-covp' + X + ',' + R + '.sd-still .pk-vo-cvr' + X + ',' + R + '.sd-still .pk-dc-pr' + X + '{display:none!important}' +
       /* the body, in the phone's order */
       C + '>.pk-dc-ah,' + C + '>.pk-dc-tog,' + C + '>.pk-dc-eps,' + C + '>.pk-dc-s1,' + C + '>.pk-dc-s2,' + C + ' .pk-dc-tl .end{display:none!important}' +
@@ -5360,7 +5379,7 @@
     var pre = document.getElementById('s1pre'); if (pre) { d.className = ''; }
     d.innerHTML = '<div class="w"><i></i></div><button type="button" class="t" aria-label="Open the artist card"><img alt=""><span><b></b><small></small></span></button>' +
       '<div class="c"><button type="button" class="pv" aria-label="Previous">' + sdV('l') + '</button><button type="button" class="pp" aria-label="Play">' + sdV('pl') + '</button><button type="button" class="nx" aria-label="Next">' + sdV('r') + '</button></div>' +
-      '<div class="r"><button type="button" class="sn" aria-label="Mute">' + sdV('snd') + '</button><button type="button" class="fs" aria-label="Full screen">' + sdV('fs', 20) + '</button><button type="button" class="qu" aria-label="Up next">' + sdV('q') + '</button><button type="button" class="x" aria-label="Clear the player" hidden>' + sdV('x', 20) + '</button></div>';
+      '<div class="r"><button type="button" class="sn" aria-label="Mute">' + sdV('snd') + '</button><button type="button" class="qu" aria-label="Up next">' + sdV('q') + '</button><button type="button" class="x" aria-label="Clear the player" hidden>' + sdV('x', 20) + '</button></div>';
     d.addEventListener('click', function (e) {
       var B = e.target.closest('button'), k = B ? B.className : ''; e.stopPropagation(); if (!B) return;
       if (k === 'x') { SD.P = null; try { localStorage.removeItem('pk-last'); } catch (x) {} if (sdLive()) { PH._dbarX = 1; try { close(true); } catch (x) {} PH._dbarX = 0; } sdGone(); return; }
@@ -5370,7 +5389,6 @@
       else if (k === 'pv') { if (sdDwn() && sdYT(i - 1)) { i--; sdWait(); } else step(-1); }
       else if (k === 'nx') sdNext();
       else if (k === 'sn') { if (muted) unmute(); else muteAll(); }
-      else if (k === 'fs') { var go = function () { try { if (document.fullscreenElement) document.exitFullscreen(); else box.requestFullscreen(); } catch (x) {} }; if (sdDwn()) { sdUp(); setTimeout(go, 460); } else go(); }
       else if (k === 'qu') { var at = function () { var u = PH.dc && PH.dc.querySelector('.sdun'); if (u) o.scrollTo({ top: o.scrollTop + u.getBoundingClientRect().top - 90, behavior: 'smooth' }); }; if (sdDwn()) { sdUp(); setTimeout(at, 460); } else at(); }
       sdPaint();
     });
@@ -5436,7 +5454,7 @@
     if (d._pz !== w.pz) { d._pz = w.pz; q('.pp').innerHTML = sdV(w.pz ? 'pl' : 'pa', 24); q('.pp').setAttribute('aria-label', w.pz ? 'Play' : 'Pause'); }
     var mu = sdLive() && !!muted; if (d._mu !== mu) { d._mu = mu; q('.sn').innerHTML = sdV(mu ? 'mu' : 'snd'); q('.sn').setAttribute('aria-label', mu ? 'Turn the sound on' : 'Mute'); }
     q('.pp').disabled = !!w.still; q('.pp').style.visibility = w.still ? 'hidden' : ''; q('.pv').disabled = sdLive() ? i === 0 : !(SD.P && SD.P.i > 0); var up = sdLive() && !sdDwn(); d.classList.toggle('up', up); q('.t').setAttribute('aria-label', up ? 'Put the artist card away' : 'Open the artist card');
-    q('.x').hidden = up || !w.pz; q('.fs').hidden = !sdLive() || !!w.still;
+    q('.x').hidden = up || !w.pz;
     document.documentElement.classList.toggle('sd-tk', /^#\/(tickets|checkout|buy)/.test(location.hash));
     if (sdLive() && !w.still && !o.classList.contains('pk-vo-cue')) { var now = Date.now(); if (now - (SD.sv || 0) > 4000) { SD.sv = now; try { var a = Math.max(0, i - 3), c = {}; Object.keys(shm || {}).forEach(function (k) { var v = shm[k]; if (v == null || /^(string|number|boolean)$/.test(typeof v)) c[k] = v; }); SD.P = { Q: Q.slice(a, a + 40), i: i - a, lab: curLab, yr: typeof curYr === 'object' ? null : curYr, nm: w.n, sg: w.s, im: w.im, po: w.po, ctx: c, t: Math.round(nowT() || 0) }; localStorage.setItem('pk-last', JSON.stringify(SD.P)); } catch (x) {} } }
   }
@@ -5457,7 +5475,9 @@
     var tb = o.querySelector('.pk-dc-tb'), x = tb && tb.querySelector('.pk-dc-x:not(.pk-dc-bk):not(.sdsh)');
     if (x && !x._sd) { x._sd = 1; x.innerHTML = sdV('dn', 24); x.setAttribute('aria-label', 'Put the artist card away'); x.onclick = function (e) { e.stopPropagation(); sdPut(); }; }
     if (tb && !tb.querySelector('.sdsh')) { var s = document.createElement('button'); s.type = 'button'; s.className = 'pk-dc-x sdsh'; s.setAttribute('aria-label', 'Share'); s.innerHTML = sdV('sh', 20); s.onclick = function (e) { e.stopPropagation(); var lk = epLink(), q9 = Q[i] || {}; if (lk) shareNow((q9.a || 'Pickathon') + (shm && shm.show ? ' \u00b7 ' + shm.show : ''), lk); }; tb.appendChild(s); }
-    if (tb) tb.querySelector('.sdsh').hidden = !epLink();
+    if (tb && !tb.querySelector('.sdfs')) { var fs9 = document.createElement('button'); fs9.type = 'button'; fs9.className = 'pk-dc-x sdfs'; fs9.setAttribute('aria-label', 'Full screen'); fs9.innerHTML = sdV('fs', 20); fs9.onclick = function (e) { e.stopPropagation(); try { if (document.fullscreenElement) document.exitFullscreen(); else box.requestFullscreen(); } catch (x) {} }; tb.querySelector('.sdsh').after(fs9); }
+    if (tb) { tb.querySelector('.sdsh').hidden = !epLink(); tb.querySelector('.sdfs').hidden = !!(Q[i] || {}).still; }
+    var pr9 = box && box.querySelector('.pk-dc-pr'); if (pr9 && !pr9._sd) { pr9._sd = 1; pr9.addEventListener('click', function (e) { e.stopPropagation(); var r = pr9.getBoundingClientRect(), d = nvEl && nvEl.isConnected && nvEl.duration ? nvEl.duration : scrEl && scrEl.isConnected && scrEl._d ? scrEl._d : dur; if (d > 0 && r.width) seekTo(d * Math.max(0, Math.min(.995, (e.clientX - r.left) / r.width))); }); }
     var h = mid.querySelector('.sdh');
     if (!h) { h = document.createElement('div'); h.className = 'sdh'; h.innerHTML = '<button type="button" class="sdser"><img alt=""><b></b><span></span>' + sdV('r', 0).replace(/<svg.*<\/svg>/, '') + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><h2 class="sdn"></h2><p class="sds"><em style="font-style:normal"></em><u></u></p>'; mid.insertBefore(h, mid.firstChild); var wz = document.createElement('div'); wz.className = 'sdw'; wz.innerHTML = '<i></i>'; mid.insertBefore(wz, h); h.querySelector('.sdser').onclick = sdSeries; }
     var pb = o.querySelector('.pk-dc-pb'), hk = pb && pb.querySelector('.hk'), q = Q[i] || {}, w = sdWho() || {}, im = h.querySelector('.sdser img'), i0 = hk && hk.querySelector('img');
@@ -5469,7 +5489,9 @@
     if (shm && shm.show && !shm.epic && !shm.artist && !tot && !/^lu/.test(shm.key || '') && !/^(plc|place|placeyr):/.test(shm.key || '')) ln = shm.show;
     if (shm && (shm.epic || /^(Discoveries|Legends|Deep cuts)$/.test(shm.show || ''))) { ln = shm.show; ct = 'Episode ' + (i + 1) + ' of ' + Q.length; im.src = 'i/y27-player-tile.png'; im.hidden = false; if (pb) { pb.querySelector('.r1 b').textContent = ln; pb.querySelector('.r1 .se').textContent = (i + 1) + ' of ' + Q.length; pb.querySelector('.r1 img').hidden = true; } }
     if (!ln && lk) { ln = 'Pickathon ' + lk[1]; im.src = 'i/ytile/y' + lk[1] + '.png'; im.hidden = false; } if (!ln) ln = curLab || ''; if (!ct && Q.length > 1) ct = (i + 1) + ' of ' + Q.length;
-    o.classList.toggle('sd-still', !!q.still);
+    o.classList.toggle('sd-still', !!q.still); o.classList.toggle('sd-yt', sdYT(i));
+    if (pb) { var r1 = pb.querySelector('.r1'), i1 = r1.querySelector('img'); if (!im.hidden) { i1.src = im.getAttribute('src'); } i1.hidden = im.hidden; r1.querySelector('b').textContent = ln; r1.querySelector('.se').textContent = ct;   /* the slim header says the same series line as the one under the video */
+      if (!r1._sd) { r1._sd = 1; r1.addEventListener('click', function (e) { if (e.target.closest('.wh')) return; e.stopPropagation(); sdSeries(); }); } }
     h.querySelector('.sdser b').textContent = ln; h.querySelector('.sdser span').textContent = ct; h.querySelector('.sdser').hidden = !ln;
     var nm = pb ? pb.querySelector('.hb').textContent : w.n; h.querySelector('.sdn').textContent = nm || w.n || ''; h.querySelector('.sds em').textContent = w.s || ''; h.querySelector('.sds u').textContent = q.g || (pb && pb.querySelector('.hs u').textContent) || (DC.feed[PH.k] || {}).kick || ''; var uu = h.querySelector('.sds u'); if (uu.textContent && String(w.s || '').toLowerCase().indexOf(uu.textContent.toLowerCase()) >= 0) uu.textContent = '';
     mid.querySelector('.sdw i').style.backgroundImage = w.im ? 'url("' + String(w.im).replace(/"/g, '%22') + '")' : '';
