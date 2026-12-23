@@ -68,6 +68,7 @@
     '.d1b.cv:not(#z#z#z)::before{opacity:var(--cv,0);border-radius:calc((1 - var(--cv,0))*22px) calc((1 - var(--cv,0))*22px) 0 0;box-shadow:inset 0 calc(-1px*var(--cv,0)) 0 rgba(255,255,255,.1)}' +
     '.d1b.cv:not(#z#z#z)::after{content:""!important;position:absolute;left:50%;top:10px;width:56px;height:5px;margin-left:-28px;border-radius:3px;background:rgba(242,237,227,.42);opacity:calc(1 - var(--cv,0));pointer-events:none}' +
     '.d1b.cv>*:not(#z#z){opacity:var(--cv,0)}.d1b.cv.cv0>*:not(#z#z){visibility:hidden}' +
+    '.d1b.cv .d1m:not(#z#z#z#z){margin-left:6px;padding:10px 0;font-size:15px;white-space:nowrap}.d1b.cv .d1sh:not(#z#z){margin:0 -8px 0 0;flex:none}' +
     '.d1lu.cv>.d1cap:not(#z#z){display:none!important}' +
     '.d1lu.cv:not(.cv1)>*:not(.d1b):not(#z#z#z){position:relative!important;top:calc((1 - var(--cv,0))*-58px)!important;filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48))}' +
     '.d1lu.cv .ss-q:not(#z#z),.d1lu.cv .sx-eps:not(#z#z#z){margin-top:14px!important}' +
@@ -133,6 +134,8 @@
       /* the cover: the headline stands on the poster itself */
       f.h = el('h2', 'cvh'); f.k.parentNode.insertBefore(f.h, f.k.nextSibling);
       [op, C, B, lu].forEach(function (e) { e.classList.add('cv'); }); B.classList.add('cv0');
+      /* Share and the series' own story lived in the panel; on the cover they ride in the bar: the story beside the title, Share at the far right */
+      var t2 = B.querySelector('.lub2,.ds-wr1'), r2 = B.querySelector('.lub1'); if (m && t2) { m.textContent = 'Liner notes'; t2.appendChild(m); } if (s2 && (r2 || t2)) (r2 || t2).appendChild(s2);
       var pw = op.closest('.phone'); if (pw) pw.classList.add('d1ph');
       var sx = op.closest('.sx'); if (sx) { f.sx = sx; sx.classList.add('d1sx'); }
       /* Lineup or Schedule picked while the row is still low: the page glides up until the row is under the header. A season or a style stays put: its photo, count and first tiles change right there */
