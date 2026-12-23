@@ -3287,6 +3287,32 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   height: auto;
   min-height: 160px;
 }
+/* Dec 23 (Zale 13:18): a short screen (a phone browser with its toolbars) can't hold a 160px photo plus the days, the pass and the bar.
+   There the photo gives up more (never under 104px), and if the choices still don't fit they scroll inside the frame, so Continue
+   always stays on screen at the foot. */
+@media (max-height: 760px) {
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-hero {
+    min-height: 104px;
+  }
+  /* the short photo has room for the title only; the gold progress line under it already says which step this is */
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-strip .t8-where {
+    display: none;
+  }
+}
+#pkh2 .h2-s6-t8 #tk7.t7-hm .t8-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+#pkh2 .h2-s6-t8 #tk7.t7-hm .t8-body::-webkit-scrollbar {
+  display: none;
+}
+#pkh2 .h2-s6-t8 #tk7.t7-hm .t8-askl,
+#pkh2 .h2-s6-t8 #tk7.t7-hm .t8-bar {
+  flex: 0 0 auto;
+}
 #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-bar {
   position: static;
   margin-top: auto;

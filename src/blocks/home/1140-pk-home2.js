@@ -338,6 +338,87 @@ window.pkClimbRank = function (C, dd) {
      section under the header (wider screens). It scrolls only the page's own scroller, never the app frame (iPhone slid the
      header off and the tabs under the bar). One quiet correction if the page was still drawing; never once they touch it. */
   if (window.__pkLandHash == null) window.__pkLandHash = location.hash || '';
+  /* Dec 23 (Zale Dec 21 17:15 pick): Back from a Summer camp guide returns to Home where you were, on the same slide. The spot is kept
+     when the slide is tapped and put back once, when Back lands on Home again. */
+  function homeKeepSpot(btn) {
+    try {
+      var sc = document.querySelector('#pk-scroll-phone') || document.scrollingElement,
+        row = btn.closest('[data-h2="xcards"]');
+      var spot = { y: sc.scrollTop, i: btn.getAttribute('data-i') };
+      var back = function () {
+        window.removeEventListener('popstate', back);
+        if (!/^#?\/?$/.test(location.hash || '')) return;
+        var tries = 0;
+        (function put() {
+          var s2 = document.querySelector('#pk-scroll-phone') || document.scrollingElement,
+            r2 = document.querySelector('.h2-s3 [data-h2="xcards"]');
+          if (r2 && s2 && s2.scrollHeight > spot.y + s2.clientHeight - 2) {
+            s2.scrollTop = spot.y;
+            var b2 = [].slice.call(r2.querySelectorAll('button[data-h2="xcard"][data-i="' + spot.i + '"]')).filter(function (e) {
+                return !e.closest('.h2-cc-cl');
+              })[0],
+              c2 = b2 && (b2.closest('article') || b2);
+            if (c2) {
+              var rr = r2.getBoundingClientRect(),
+                cr = c2.getBoundingClientRect();
+              r2.scrollLeft = Math.max(0, Math.round(r2.scrollLeft + cr.left - rr.left - (rr.width - cr.width) / 2)); /* the same slide, centered as the row rests */
+            }
+            if (++tries < 6) setTimeout(put, 120); /* hold it through Home's redraws */
+          } else if (++tries < 40) setTimeout(put, 100);
+        })();
+      };
+      window.addEventListener('popstate', back);
+    } catch (e) {}
+  }
+  /* Dec 23 (Zale 13:18): the locked ticket panel stays put when it redraws. Picking a day redraws the whole page; the sections above the
+     panel come back a different height, so the panel slid down and Continue left the screen (phone browser). While the ticket frame is
+     locked (html.pk-tkframe), every redraw re-pins the panel's top to the header's bottom edge for about a second, unless the visitor
+     is scrolling. Called by the ticket code (1080) after each draw. */
+  (function () {
+    var until = 0,
+      raf = 0,
+      off = false,
+      H = document.documentElement;
+    function scroller(el) {
+      for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        var oy = getComputedStyle(p).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight + 1) return p;
+      }
+      return document.scrollingElement || H;
+    }
+    function pinNow() {
+      var tk = document.querySelector('#tk7.t7-hm');
+      if (!tk || !tk.offsetHeight) return;
+      var p = scroller(tk),
+        se = document.scrollingElement || H,
+        hd = document.querySelector('#root header'),
+        top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0),
+        y = Math.max(0, Math.round(p.scrollTop + tk.getBoundingClientRect().top - top));
+      if (Math.abs(p.scrollTop - y) > 1) p.scrollTop = y;
+    }
+    function tick() {
+      raf = 0;
+      if (off || Date.now() > until || !H.classList.contains('pk-tkframe')) return;
+      pinNow();
+      raf = requestAnimationFrame(tick);
+    }
+    window.__pkTkPin = function () {
+      if (!H.classList.contains('pk-tkframe')) return;
+      off = false;
+      until = Date.now() + 1200;
+      pinNow();
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    ['touchmove', 'wheel'].forEach(function (ev) {
+      window.addEventListener(
+        ev,
+        function () {
+          off = true;
+        },
+        { passive: true, capture: true }
+      );
+    });
+  })();
   function toStep3() {
     /* Dec 11 (Zale): past the days already? The Tickets tab drops you back into the step you left (People, Sleep, Travel, Extras, Checkout). */
     try {
@@ -5471,13 +5552,23 @@ window.pkClimbRank = function (C, dd) {
         /* R022 (Zale Dec 20 18:12, design_studio-866; Zale Dec 20 22:43 "none of these guides go to the right spot on the farm"):
            a Summer camp card opens its own Farm guide (window.__pkGlass.xp with the card's experience key, exactly as written) */
         var xe = xc.xe;
+        homeKeepSpot(b);
         if (window.__pkGoFarm) window.__pkGoFarm();
         else go('hoods');
         (function w(n) {
           /* the Farm's own guide picker button for this experience (data-xp), so it opens exactly as a tap there does */
-          var pb = [].slice.call(document.querySelectorAll('button[data-xp]')).filter(function (e) {
-            return e.getAttribute('data-xp') === xe && e.offsetParent;
+          /* Dec 23 (Zale 13:18): the Farm's guide tiles are the glass card's now (button.pkgl-xp, data-glx); the older data-xp
+             buttons still exist but no longer open a guide, so every slide landed on the Farm with nothing picked */
+          var pb = [].slice.call(document.querySelectorAll('button.pkgl-xp[data-glx]')).filter(function (e) {
+            return e.getAttribute('data-glx') === xe && e.offsetParent;
           })[0];
+          if (!pb && n >= 12 && document.querySelector('button.pkgl-xp[data-glx]') && window.__pkGlass && window.__pkGlass.xp) {
+            /* the Farm is up but has no tile for this experience (Camping): ask the glass card for it directly */
+            try {
+              window.__pkGlass.xp(xe);
+            } catch (x) {}
+            return;
+          }
           if (pb) {
             try {
               pb.click();
