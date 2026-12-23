@@ -8,6 +8,7 @@
     /* the panel lives in the page now, so the page's own scroll carries it */
     P + '.pkgl-sc' + X + '{touch-action:auto}' +
     'html.s1.pkgl-on.pkgl-half #pkgl#pkgl .s1op' + X + '{height:100%!important;min-height:0!important}' +
+    'html.s1.pkgl-on.pkgl-front.pkgl-full #pkgl#pkgl .s1op' + X + '{height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px))!important}' +   /* the opening guide has no list under it: the panel rests on the bar, map or photo behind */
     P + '.s1c' + X + '{width:auto!important;max-width:none!important;pointer-events:auto!important;animation:none!important;gap:0!important}' +
     P + '.s1c' + X + '::after{display:none!important}' +
     'html.s1.pkgl-half #pkgl#pkgl .s1c' + X + '{bottom:6px!important;padding-bottom:calc(12px + var(--s1bn,0)*72px)!important;overflow:hidden!important}' +
@@ -39,7 +40,9 @@
     /* Back and the ticket are the site's own, as on every page; Share moved into the panel */
     P + '.pkgl-top' + X + '{display:flex!important;top:calc(12px + env(safe-area-inset-top,0px))!important;left:12px!important;right:12px!important;z-index:14!important}' + P + '.pkgl-top .pkgl-sh' + X + '{display:none!important}' + P + '.pkgl-top .pkgl-bk' + X + '{width:44px!important;height:44px!important;background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' + 'html.s1.pkgl-on .pk-fpbk:not(#z#z#z){z-index:2147482500!important;display:grid!important;visibility:visible!important}' +
     /* half and smallest rest on the player bar as one piece of glass */
-    'html.s1.pkgl-on.pkgl-half body .pk-gbc .gdk:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 1px 0 rgba(242,237,227,.16)!important;border-radius:0 0 26px 26px!important}' +
+    'html.s1.pkgl-on.pkgl-half body .pk-vo.pk-vo-dock .pk-gbc .gdk:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-radius:0 0 26px 26px!important}' + 'html.s1.pkgl-on.pkgl-half #s1pre{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}' +
+    'html.s1.pkgl-half #pkgl#pkgl .s1c' + X + '::after{display:block!important;content:""!important;position:absolute!important;left:14px!important;right:14px!important;top:auto!important;bottom:calc(var(--s1bn,0)*72px)!important;width:auto!important;height:1px!important;margin:0!important;border-radius:0!important;background:rgba(242,237,227,.16)!important;opacity:var(--s1bn,0)!important}' +
+    'html.s1.pkgl-half #pkgl#pkgl .s1c .pkgl-r1' + X + '{position:relative!important;top:0!important}' +   /* the title keeps its exact place in the panel at every height */
     'html.s1small #pkgl#pkgl .s1c' + X + '{height:calc(70px + var(--s1bn,0)*72px)!important}' + 'html.s1small #pkgl#pkgl .s1c>*' + X + ':not(.pkgl-r1){visibility:hidden!important}' +
     '#pkgl .pkgl-ph.s1on:not(#z#z#z){visibility:visible!important;transition:none!important}' +
   '}';
@@ -52,7 +55,7 @@
   function row(C) { var h = C.querySelector('.pkgl-hd'); if (h) h.classList.add('pkgl-r1'); return C.querySelector('.pkgl-r1'); }   /* the guide's opening card names its title row differently */
   /* where the open panel's top edge rests at full height, whatever the page is doing now: the photo's frame ends just under it (Zale Dec 21 15:30) */
   window.__s1FarmTop = function () { if (!W || !W.C.offsetHeight) return 0; var cs = getComputedStyle(H), v = function (n) { return parseFloat(cs.getPropertyValue(n)) || 0; }, half = H.classList.contains('pkgl-half'), bn = v('--s1bar') ? 1 : 0; if (H.classList.contains('s1small') || W.C.style.height) return W.top || 0;
-    return (W.top = Math.max(500 - bn * 76, innerHeight - v('--s1tab') - v('--s1bar') - (58 - bn * 36)) - 10 - (W.C.offsetHeight - (half ? bn * 72 : 0))); };
+    return (W.top = Math.max(500 - bn * 76, innerHeight - v('--s1tab') - v('--s1bar') - (H.classList.contains('pkgl-front') ? 0 : 58 - bn * 36)) - 10 - (W.C.offsetHeight - (half ? bn * 72 : 0))); };
   function dress() {   /* our small line and our copy of the title; run again whenever the Farm redraws its card */
     if (!W) return; var C = W.C, s = S(), gt = C.querySelector('.ds-gt'), r1 = row(C); if (!gt || !r1) return;
     var k = C.querySelector('.s1k');
@@ -96,7 +99,7 @@
   window.__s1FarmTap = function () { if (H.classList.contains('s1small')) { small(false); return true; } return false; };
   /* ---- heights ---- */
   var EZ = 'cubic-bezier(.32,.72,.2,1)', D = null;
-  function geo() { var A = W.g.clientHeight, cs = getComputedStyle(H), b = parseFloat(cs.getPropertyValue('--s1bar')) ? 1 : 0; return { A: A, b: b, step: (b ? 22 : 58) + 4 + 4 * b, sm: 70 + 72 * b }; }
+  function geo() { var A = W.g.clientHeight, cs = getComputedStyle(H), b = parseFloat(cs.getPropertyValue('--s1bar')) ? 1 : 0; return { A: A, b: b, step: (H.classList.contains('pkgl-front') ? 0 : b ? 22 : 58) + 4 + 4 * b, sm: 70 + 72 * b }; }
   function clear() { [W.C, W.ph, W.lu].forEach(function (e) { ['transform', 'transition', 'opacity', 'height'].forEach(function (k) { e.style.removeProperty(k); }); }); W.ph.classList.remove('s1on'); [].forEach.call(W.C.children, function (k) { k.style.opacity = ''; k.style.transition = ''; }); }
   function tr(on) { var t = on ? 'transform .3s ' + EZ + ',opacity .3s ease,height .3s ' + EZ : 'none'; [W.C, W.ph, W.lu].forEach(function (e) { e.style.setProperty('transition', t, 'important'); }); [].forEach.call(W.C.children, function (k) { k.style.transition = on ? 'opacity .25s ease' : 'none'; }); }
   function show(d, v) {   /* v: how far down from full (kind a) or from half (kind b), in pixels */
@@ -104,12 +107,27 @@
     if (d.k === 'a') { p = Math.max(0, Math.min(1, v / g.step)); W.ph.classList.add('s1on'); W.ph.style.setProperty('opacity', String(1 - p), 'important'); W.C.style.setProperty('transform', 'translateY(' + (d.from === 'full' ? v : v - g.step).toFixed(1) + 'px)', 'important'); if (d.from === 'full') { W.lu.style.setProperty('transform', 'translateY(' + (v * 1.6).toFixed(1) + 'px)', 'important'); W.lu.style.setProperty('opacity', String(1 - p), 'important'); } }
     else { p = Math.max(0, Math.min(1, v / d.run)); W.C.style.setProperty('height', (d.h - v).toFixed(1) + 'px', 'important'); [].forEach.call(W.C.children, function (k) { if (!k.classList.contains('pkgl-r1')) { k.style.setProperty('visibility', 'visible', 'important'); k.style.opacity = String(Math.max(0, 1 - p * 1.5)); } }); }
   }
+  /* a tap (a guide, a neighborhood, Back) moves the panel the way a finger would: from where it was to where it rests, words fading in */
+  var RM = matchMedia('(prefers-reduced-motion:reduce)');
+  window.__s1FarmFlip = function () {
+    if (!W || !W.C.isConnected || !phone() || W.noflip || (D && D.on) || !W.seen) { if (W) W.seen = H.classList.contains('pkgl-on'); return null; }
+    var a = W.C.getBoundingClientRect(), s0 = S(), k0 = [s0.mode, s0.e, s0.n0].join('|'), t0 = (W.C.querySelector('.ds-gt') || {}).textContent, wasHalf = H.classList.contains('pkgl-half');
+    return function () {
+      if (RM.matches || !W.C.animate || !a.height) return; if (wasHalf && !H.classList.contains('pkgl-half')) H.classList.remove('s1small');
+      var b = W.C.getBoundingClientRect(), d = a.top - b.top, t1 = (W.C.querySelector('.ds-gt') || {}).textContent; if (!b.height) return;
+      if (W.an) { try { W.an.cancel(); } catch (x) {} W.an = null; b = W.C.getBoundingClientRect(); d = a.top - b.top; }
+      if (Math.abs(d) > 1 && Math.abs(d) < 520) { W.busy = Date.now() + 340; W.C.style.setProperty('animation', 'none', 'important'); W.an = W.C.animate([{ translate: '0 ' + d + 'px' }, { translate: '0 0' }], { duration: 320, easing: EZ }); W.an.onfinish = function () { W.an = null; }; }
+      if (t0 !== t1) [].forEach.call(W.C.children, function (k) { k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' }); });
+      if (wasHalf && !H.classList.contains('pkgl-half')) W.lu.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    };
+  };
   function small(on) { [].forEach.call(W.C.children, function (k) { k.style.removeProperty('visibility'); }); H.classList.toggle('s1small', !!on); }
   function soft(v, max) { return v < 0 ? v * .25 : v > max ? max + (v - max) * .25 : v; }
   function begin(k, from) {
     var g = geo(); D.k = k; D.from = from; D.g = g; D.on = true;
     if (k === 'b') { var was = H.classList.contains('s1small'); if (was) { H.classList.remove('s1small'); } D.h = W.C.offsetHeight; D.run = Math.max(1, D.h - g.sm); D.v0 = was ? D.run : 0; D.max = D.run; }
     else { D.v0 = from === 'full' ? 0 : g.step; D.max = g.step; }
+    D.r = k === 'a' ? Math.min(1, g.step / 130) : 1;   /* full and half can sit close together: the pull is still a real pull, and it never overshoots and springs back */
     tr(false); if (G().hold) G().hold(); show(D, D.v0);
   }
   function mv(e) {
@@ -119,12 +137,12 @@
       var s = S(), full = H.classList.contains('pkgl-full'), sm = H.classList.contains('s1small'); D.y = t.clientY; dy = 0;
       var up = t.clientY < D.y0;
       if (full) { if (up) { if (s.mode === 'xp' && G().pick && G().pick()) { D.pull = 1; if (W.f) window.__s1LockMove(W.f); } else { D.no = 1; return; } } else if (W.sc.scrollTop <= 1) begin('a', 'full'); else { D.no = 1; return; } }
-      else if (sm) begin('b', 'small'); else if (up) { if (s.mode === 'front') { D.no = 1; return; } begin('a', 'half'); } else begin('b', 'half');
+      else if (sm) begin('b', 'small'); else if (up) begin('a', 'half'); else begin('b', 'half');
     }
     if (e.cancelable) e.preventDefault();
     var now = Date.now(); D.vy = (t.clientY - D.ly) / Math.max(1, now - D.lt); D.ly = t.clientY; D.lt = now;
     if (D.pull) { W.sc.scrollTop = Math.max(0, D.y - t.clientY); return; }
-    D.v = soft(D.v0 + dy, D.max); show(D, D.v);
+    D.v = soft(D.v0 + dy * D.r, D.max); show(D, D.v);
   }
   function up() {
     var d = D; D = null; if (!d) return; d.t.removeEventListener('touchmove', mv); d.t.removeEventListener('touchend', up); d.t.removeEventListener('touchcancel', up);
@@ -133,7 +151,7 @@
     void W.C.offsetWidth; tr(true); show(d, end); W.busy = Date.now() + 340;
     setTimeout(function () {
       if (D && D.on) return; tr(false);
-      if (d.k === 'a') { var half = end > 0; if (half !== H.classList.contains('pkgl-half') && G().half) G().half(half ? 1 : 0); clear(); if (d.from === 'half' && !half) [W.lu, W.g.querySelector('.pkgl-cap'), W.g.querySelector('.pkgl-dots')].forEach(function (e) { if (e && e.animate) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); }); }
+      if (d.k === 'a') { var half = end > 0; if (half !== H.classList.contains('pkgl-half') && G().half) { W.noflip = 1; try { G().half(half ? 1 : 0); } finally { W.noflip = 0; } } clear(); if (d.from === 'half' && !half) [W.lu, W.g.querySelector('.pkgl-cap'), W.g.querySelector('.pkgl-dots')].forEach(function (e) { if (e && e.animate) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); }); }
       else { clear(); small(end > 0); }
       if (W.f) window.__s1LockMove(W.f);
     }, 310);
@@ -145,5 +163,5 @@
     t.addEventListener('touchmove', mv, { passive: false }); t.addEventListener('touchend', up); t.addEventListener('touchcancel', up);   /* on the thing touched, so a redraw can't lose the pull */
   }, { capture: true, passive: true });
   /* leaving the map, or a new guide or place: never left at the smallest height by accident */
-  setInterval(function () { if (H.classList.contains('s1small') && !H.classList.contains('pkgl-half')) H.classList.remove('s1small'); }, 300);
+  setInterval(function () { if (W && !H.classList.contains('pkgl-on')) W.seen = false; if (H.classList.contains('s1small') && !H.classList.contains('pkgl-half')) H.classList.remove('s1small'); }, 300);
 })();

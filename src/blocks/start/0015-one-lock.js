@@ -95,7 +95,7 @@
     if (x && s && s.textContent !== x) s.textContent = x;
     if (t && x && (f.tx !== x || f.tw !== C.clientWidth) && C.clientWidth) {
       f.tx = x; f.tw = C.clientWidth; var room = C.clientWidth - 32 - 76 - 58;
-      f.op.style.setProperty('--s1tf', '21px'); var w = t.scrollWidth, z = w > room ? Math.max(13, Math.floor(21 * room / w * 10) / 10) : 21;
+      f.op.style.setProperty('--s1tf', '21px'); var w = t.scrollWidth, z = w > room ? Math.max(12, Math.floor(21 * room / w * 10) / 10) : 21;
       f.op.style.setProperty('--s1tf', z + 'px'); f.lu.style.setProperty('--s1tf', z + 'px');
       if (document.fonts && document.fonts.status !== 'loaded') f.tx = '';
     }

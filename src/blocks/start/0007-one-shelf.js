@@ -19,8 +19,11 @@
   st.textContent =
     '@media (max-width:899px) and (orientation:portrait){' +
       /* the tabs, on every page; the ticket path hides them (R011) */
-      'html.s1.pk-fullpg:not(.pk-tkframe) body #root#root#root nav[aria-label="App"]:not(#pkz#pkz#pkz),html.s1.pkgl-on:not(.pk-tkframe) body #root#root#root nav[aria-label="App"]:not(#pkz#pkz#pkz){display:grid!important}' +
-      N + '{position:relative;z-index:70;padding-bottom:max(6px,env(safe-area-inset-bottom,0px))!important}' +
+      'html.s1:not(.pk-tkframe) body #root#root#root nav[aria-label="App"]:not(#pkz#pkz#pkz){display:grid!important}' +
+      /* Zale Dec 22 17:27 ("sometimes there and then sometimes not"): the tabs used to be the last row of the page's column, so every page
+         change pushed them off the screen for a moment. They are pinned to the glass now and the page ends above them */
+      'html.s1:not(.pk-tkframe):not(.pk-tkback) #pk-scroll-phone#pk-scroll-phone{margin-bottom:var(--s1tab,67px)!important}' +
+      N + '{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;z-index:70;padding-bottom:max(6px,env(safe-area-inset-bottom,0px))!important}' +
       /* first visit: the cookie strip sits above the player bar, never under it */
       'html.s1 .pk-ckbar:not(#pkz#pkz#pkz){margin-bottom:var(--s1bar,0px)!important}' +
       /* the Farm is its own full screen: it ends where the tabs begin */
@@ -38,12 +41,22 @@
       }
     } catch (e) {}
     if (H.classList.contains('pk-tkframe') || H.classList.contains('pk-tkback')) return;   /* sunk: the bar sinks with them and keeps its place */
+    if (!h && window.innerWidth < 900 && matchMedia('(orientation:portrait)').matches) return;   /* not drawn yet: keep the last known height, never 0 */
+    if (h) try { localStorage.setItem('pk-s1tab', h + '|' + innerWidth + '|' + (navigator.standalone ? 1 : 0)); } catch (e) {}
     if (last !== h + 'px') { last = h + 'px'; H.style.setProperty('--s1tab', last); }
+  }
+  /* very early the browser can still report a desktop width: the phone's own screen decides */
+  function small() { var w = Math.min(window.innerWidth || 9999, (window.screen && screen.width) || 9999); return w < 900 && (!window.screen || screen.height >= screen.width || matchMedia('(orientation:portrait)').matches); }
+  /* the first frame already knows how tall the tabs are on this phone, so nothing moves when they arrive */
+  if (small()) {
+    var t9 = 67; try { var r9 = (localStorage.getItem('pk-s1tab') || '').split('|'); if (+r9[0] > 40 && +r9[2] === (navigator.standalone ? 1 : 0)) t9 = +r9[0]; } catch (e) {}
+    last = t9 + 'px'; H.style.setProperty('--s1tab', last);
   }
   /* --s1bar: the room the player bar takes while it is up. The opening cards (Lineup, past summers, series) end above it, never under it */
   var lb = '0px';
   function bar() {
     if (H.classList.contains('pk-tkframe') || H.classList.contains('pk-tkback')) return;
+    if (PRE) return;
     var v = '0px';
     /* Zale Dec 22 17:12: the page behind never shifts while the artist page moves over it. Its room for the bar changes only when the
        artist page covers it completely, or is down */
@@ -59,6 +72,38 @@
     requestAnimationFrame(function () { try { dispatchEvent(new Event('resize')); } catch (e) {} });   /* the folds measure themselves again */
   }
   window.__s1Bar = bar;
+  /* the remembered player is drawn with the page, not seconds later: the same bar, from what was saved. A tap is kept and done the moment
+     the real player is there; the real one then takes its place in the same frame (Zale Dec 22 17:27) */
+  var PRE = null, want = '';
+  function preOff() { if (PRE) { PRE.remove(); PRE = null; } }
+  (function () {
+    var P = null; try { P = JSON.parse(localStorage.getItem('pk-last') || 'null'); } catch (e) {}
+    if (!P || !P.Q || !P.Q.length || !P.nm || !small()) return;
+    lb = '76px'; H.style.setProperty('--s1bar', lb); H.style.setProperty('--s1bn', '1');
+    var c = document.createElement('style');
+    c.textContent = '#s1pre{position:fixed;left:8px;right:8px;bottom:calc(var(--s1tab,67px) + 6px);height:66px;box-sizing:border-box;padding:0 6px 0 12px;display:flex;align-items:center;gap:10px;z-index:2147482600;border-radius:22px;color:#F2EDE3;background:rgba(43,34,36,.74);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);box-shadow:0 0 0 1px rgba(242,237,227,.16),0 10px 28px rgba(0,0,0,.42);font-family:var(--ds-font,"Bricolage Grotesque",system-ui,sans-serif);transition:translate .38s cubic-bezier(.32,.72,.2,1)}' +
+      '#s1pre img{flex:none;width:76px;height:44px;border-radius:10px;object-fit:cover;background:#3a3436}#s1pre span{flex:1;min-width:0}#s1pre b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:15px;line-height:1.12}#s1pre small{display:block;margin-top:2px;font-size:13px;line-height:1.2;color:#C9C2B5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#s1pre button{flex:none;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center}#s1pre .pp{border-radius:50%;box-shadow:inset 0 0 0 2px #F2EDE3}@media (max-width:379px){#s1pre img{width:62px}#s1pre b{font-size:14px}}' +
+      'html.pk-tkframe #s1pre,html.ds-dk-tk #s1pre{translate:0 160px}@media (min-width:900px),(orientation:landscape){#s1pre{display:none}}';
+    document.head.appendChild(c);
+    var mk = function () {
+      if (PRE || !document.body || document.querySelector('.pk-gbc .gdk')) return;
+      PRE = document.createElement('div'); PRE.id = 's1pre'; PRE.setAttribute('role', 'group'); PRE.setAttribute('aria-label', 'Last played');
+      PRE.innerHTML = '<img alt=""><span><b></b><small></small></span><button type="button" class="pp" aria-label="Play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><button type="button" class="nx" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 5v14l10-7zM19 5v14"/></svg></button><button type="button" class="x" aria-label="Put the player away"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      if (P.im) PRE.querySelector('img').src = P.im; PRE.querySelector('b').textContent = P.nm; PRE.querySelector('small').textContent = P.sg || '';
+      PRE.addEventListener('click', function (e) {
+        var b = e.target.closest('button'), k = b ? b.className : 'open';
+        if (k === 'x') { try { localStorage.removeItem('pk-last'); } catch (y) {} preOff(); bar(); return; }
+        want = k; if (window.__s1Wake) window.__s1Wake();
+      });
+      document.body.appendChild(PRE);
+    };
+    if (document.body) mk(); else new MutationObserver(function (l, ob) { if (document.body) { ob.disconnect(); mk(); } }).observe(H, { childList: true });
+  })();
+  window.__s1Real = function () {   /* the player calls this once its own bar is on the screen */
+    preOff(); bar(); var k = want; want = ''; if (!k) return;
+    var g = document.querySelector('.pk-gbc .gdk'), t = g && (k === 'pp' ? g.querySelector('.pp') : k === 'nx' ? g.querySelector('.nx,[aria-label="Next"]') : g); if (t) t.click();
+  };
   setInterval(function () { if (!document.hidden) bar(); }, 700);
   window.__s1Tab = measure;
   addEventListener('resize', measure);
@@ -68,14 +113,18 @@
   document.addEventListener('DOMContentLoaded', measure);
   setInterval(function () { if (!document.hidden) measure(); }, 700);
   /* next visit: the last thing played is waiting in the bar, paused (Zale 13:25). The player's code loads once the page is at rest. */
-  addEventListener('load', function () {
+  var woke = false;
+  addEventListener('load', function () { setTimeout(function () { window.__s1Wake(); }, 1500); });
+  window.__s1Wake = function () {
     setTimeout(function () {
+      if (woke) return; woke = true;
       var P = null;
       try { P = JSON.parse(localStorage.getItem('pk-last') || 'null'); } catch (e) {}
       if (!P || !P.Q || !P.Q.length || window.innerWidth > 899) return;
       var go = function (k) { if (window.__s1Restore) return window.__s1Restore(P); if (k < 40) setTimeout(function () { go(k + 1); }, 250); };
       try { if (window.__pkPagesLoad) window.__pkPagesLoad('player'); } catch (e) {}
       go(0);
-    }, 2500);
-  });
+      setTimeout(function () { if (PRE && !document.querySelector('.pk-gbc .gdk')) { preOff(); bar(); } }, 15000);   /* the player never came: give the room back once */
+    }, 0);
+  };
 })();

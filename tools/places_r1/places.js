@@ -2108,7 +2108,7 @@
   function glEmb(k, on) { return '<span class="pkgl-em' + (on ? ' on' : '') + '" style="-webkit-mask-image:url(i/' + (on ? 'embf/' + k + '.svg' : 'embl/' + k + '-line.svg') + ');mask-image:url(i/' + (on ? 'embf/' + k + '.svg' : 'embl/' + k + '-line.svg') + ')" aria-hidden="true"></span>'; }
   function glSlides() {
     if (GL.mode === 'xp') return glPlaces(GL.e).map(function (k) { var g = glGal(GL.e, k), z = g.filter(function (q) { return q.lead; })[0] || g[0]; return { i: z.i, p: z.p, y: z.y, who: z.who, k: k }; });
-    if (GL.mode === 'front' && glDesk()) {   /* Dec 21 (Studio -934): with no half map behind it, the front shows the farm: one lead photo per place, on its main activity */
+    if (GL.mode === 'front' && (glDesk() || !GL.half)) {   /* Dec 21 (Studio -934): with no half map behind it, the front shows the farm: one lead photo per place, on its main activity */
       return ['paddock', 'woods', 'galaxy', 'cherryhill', 'lucky', 'grove', 'windmill', 'courtyard', 'market', 'coyote'].filter(function (k) { return glMain(k); }).map(function (k) { var g = glGal(glMain(k), k), z = g.filter(function (q) { return q.lead; })[0] || g[0]; return { i: z.i, p: z.p, y: z.y, who: z.who, k: k }; });
     }
     if (GL.mode === 'place') return glGal(GL.none ? glMain(GL.k) : GL.e, GL.k).map(function (z) { return { i: z.i, p: z.p, y: z.y, who: z.who, k: GL.k }; });
@@ -2159,7 +2159,7 @@
   function glLift(im, p) {
     /* the photo frame ends just under the card's top edge, so every face in the shot sits above the glass (no focus data needed); the dark slide shows behind the card */
     var c = $('.pkgl-card', GL.el), C = window.__s1FarmTop && !glDesk() ? Math.round(window.__s1FarmTop()) + 28 : c ? Math.round(c.getBoundingClientRect().top) + 28 : 0;
-    if ((GL.mode !== 'place' && !(window.__s1FarmTop && GL.mode === 'xp')) || glDesk() || C < 200) { im.style.top = ''; im.style.height = ''; return; }
+    if ((GL.mode !== 'place' && !(window.__s1FarmTop && (GL.mode === 'xp' || GL.mode === 'front'))) || glDesk() || C < 200) { im.style.top = ''; im.style.height = ''; return; }
     im.style.top = '0'; im.style.height = C + 'px';
   }
   function glLiftAll() { $$('#pkgl .pkgl-sl img').forEach(function (im) { glLift(im); }); }
@@ -2231,7 +2231,8 @@
     b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + (glLk(GL.e) === 'art' ? (GL.n === 1 ? ' build' : ' builds') : ' sets') : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
     b.setAttribute('aria-label', 'Open the schedule');
   }
-  function glPaint() { if (glDesk()) GL.half = 0;
+  function glPaint() { var fl9 = window.__s1FarmFlip && GL.on ? window.__s1FarmFlip() : null; glPaint0(); if (window.__dsFarm && GL.on && !glDesk()) window.__dsFarm(); if (fl9) fl9(); }   /* Dec 22 17:20: dressed before it is painted, and it moves to its new place instead of jumping there */
+  function glPaint0() { if (glDesk()) GL.half = 0;
     if (!GL.on) return; var el = glEl(); HT9().classList.toggle('pkgl-half', !!GL.half); HT9().classList.toggle('pkgl-full', !GL.half); HT9().classList.toggle('pkgl-front', GL.mode === 'front');
     var tk9 = GL.mode + '|' + GL.e + '|' + GL.k + '|' + (GL.none ? 1 : 0); if (GL._tk !== tk9) { GL._tk = tk9; GL.first = null; GL.n = 0; HT9().classList.remove('pkgl-con'); var sc8 = $('.pkgl-sc', el); if (sc8) sc8.scrollTop = 0; GL.dayOn = ''; }
     glCard(); glPhoto(); if (GL.mode !== 'front') glList(); glSer();
