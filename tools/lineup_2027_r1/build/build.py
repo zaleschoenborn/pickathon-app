@@ -2352,7 +2352,14 @@ _ser = {}
 _VST = {_q['vid']: _q['status'] for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + 'ledger/video_status_live.csv') else {}   # Dec 5 (Zale: be discerning): the live Video Ledger status (primary / good / unchecked / not usable)
 _VL = {_q['vid']: _q for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + 'ledger/video_status_live.csv') else {}
 _VSW = {_k: _VL[_q['same_as_vid']]['video_url'] for _k, _q in _VL.items() if _q['status'] == 'good' and _q.get('same_as_vid') in _VL and _VL[_q['same_as_vid']]['status'] == 'primary' and _VL[_q['same_as_vid']]['video_url'] and _VL[_q['same_as_vid']]['video_url'] != _q['video_url']}
+_VHF = ROOT + 'stream/vimeo_unlisted_hashes_dec22.csv'   # Dec 22 (Zale 22:14): 288 public Vimeo videos set unlisted; hashes laid over the index
+_VHASH = {_q['vimeo_id']: _q['hash'] for _q in csv.DictReader(open(_VHF, encoding='utf-8-sig'))} if os.path.exists(_VHF) else {}
+def _vfx(u):
+    _m = _re.match(r'https?://(?:www\.)?vimeo\.com/(\d+)/?$', (u or '').strip())
+    return 'https://vimeo.com/%s/%s' % (_m.group(1), _VHASH[_m.group(1)]) if _m and _m.group(1) in _VHASH else u
+for _k in _VSW: _VSW[_k] = _vfx(_VSW[_k])
 for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='utf-8-sig')):
+    if _r.get('video_url') and _vfx(_r['video_url']) != _r['video_url']: _r['video_url'] = _vfx(_r['video_url']); _r['platform_privacy'] = 'unlisted'
     if _VST.get(_r['vid']) == 'not usable': continue
     _sw = _VSW.get(_r['vid'])   # Dec 6 (video_catalog-49/-50): a YouTube copy whose same-as twin is the primary (Vimeo) copy plays the twin
     if _sw: _r = dict(_r); _r['_thu'] = _r['video_url']; _r['video_url'] = _sw

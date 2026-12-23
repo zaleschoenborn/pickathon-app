@@ -104,7 +104,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/be36ee21ee2c.jpg",
-   "play": "V387083697",
+   "play": "V387083697/298479afb3",
    "sets": [
     {
      "stage": "Lucky Barn",
@@ -116,13 +116,13 @@
      "stage": "Galaxy Barn",
      "when": "Sun noon",
      "photo": "tools/lineup_2027_r1/img/c67698c7aef5.jpg",
-     "play": "V387083697"
+     "play": "V387083697/298479afb3"
     },
     {
      "stage": "Luna Sessions",
      "when": "A Game",
      "photo": "https://i.ytimg.com/vi/R2MvasArNn4/maxres1.jpg",
-     "play": "V368372402"
+     "play": "V368372402/76503845d1"
     }
    ],
    "when": "pickathon",

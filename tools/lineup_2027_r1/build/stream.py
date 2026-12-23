@@ -61,6 +61,20 @@ def _vst():
     f = IN + 'vimeo_embed_check_dec22.csv' if os.path.exists(IN + 'vimeo_embed_check_dec22.csv') else IN + 'vimeo_embed_check_dec7.csv'   # Dec 22: re-read from Vimeo's own privacy settings; the Dec 7 oEmbed check had gone stale (1,200 false 403s)
     return {r['vimeo_id']: r['oembed_status'] for r in csv.DictReader(open(f, encoding='utf-8-sig'))} if os.path.exists(f) else {}
 VST = _vst()
+# Dec 22 (Zale 22:14 "Unlisted"): the 288 usable videos that were public on Vimeo were set to unlisted; their hashes live here
+# (read back from the Vimeo API) and are laid over the ledger index rows until Video Catalog carries them itself.
+def _vhash():
+    f = IN + 'vimeo_unlisted_hashes_dec22.csv'
+    return {r['vimeo_id']: r['hash'] for r in csv.DictReader(open(f, encoding='utf-8-sig'))} if os.path.exists(f) else {}
+VHASH = _vhash()
+def vfix(r):
+    u = (r.get('video_url') or '').strip()
+    m = re.match(r'https?://(?:www\.)?vimeo\.com/(\d+)/?$', u)
+    if m and m.group(1) in VHASH:
+        r['video_url'] = 'https://vimeo.com/%s/%s' % (m.group(1), VHASH[m.group(1)]); r['platform_privacy'] = 'unlisted'
+    return r
+def rows_idx():
+    return [vfix(r) for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))]
 
 
 def embed_ok(r):
@@ -334,14 +348,14 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         except Exception: v = ''
         _FC[fn] = v; return v
     TWINS = defaultdict(list)
-    for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')):
+    for r in rows_idx():
         if r['same_as_vid']: TWINS[r['vid']].append(r['same_as_vid']); TWINS[r['same_as_vid']].append(r['vid'])
     plev = Counter()
     PROV = []
     CROPFIX = []
     # ---- Home's "Before they were big" sets (Zale Dec 7 07:28): Watch's featured slots never use them. A Home set = act + year + set
     # (set_id, or art+year+ply), every copy: same_as twins and the unlinked copies listed in stream/home_sets.csv
-    IDX = {r['vid']: r for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))}
+    IDX = {r['vid']: r for r in rows_idx()}
     HOME_V = set(); HOME_K = set(); HOME_ACTS = set()
     hf = IN + 'home_sets.csv'
     if os.path.exists(hf):
@@ -368,7 +382,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         for r in csv.DictReader(open(spf, encoding='utf-8')): spk[(r['art_id'], r['year'], r['ply_id'])] = (r['file'], r['stage'])
     known = set(names)
 
-    rows = list(csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')))
+    rows = rows_idx()
     st = Counter()
     shows = OrderedDict()
     for sn in SESS: shows[sn] = 'ses'
