@@ -1,8 +1,24 @@
-src/.mincache.json
-src/.lastbuild.json
-__pycache__/
-*.pyc
-tests/out/
-node_modules/
-.DS_Store
-_site/
+
+# Dec 23 2026 (Site Build, with Planning Hub): unpublished mock-ups and picture drafts live in Dropbox _catalogs/archive/site_code/dec23/, not here.
+/_mk/
+/_mock/
+/zz_mock/
+/lab/
+/review-shots/
+/shots/
+/mock_*.html
+/tools/lineup_2027_r1/posters/
+/tools/lineup_2027_r1/mocks/
+/tools/lineup_2027_r1/art/
+
+# Dec 23 2026 (Site Build, with Planning Hub): unpublished mock-ups and picture drafts live in Dropbox _catalogs/archive/site_code/dec23/, not here.
+/_mk/
+/_mock/
+/zz_mock/
+/lab/
+/review-shots/
+/shots/
+/mock_*.html
+/tools/lineup_2027_r1/posters/
+/tools/lineup_2027_r1/mocks/
+/tools/lineup_2027_r1/art/
