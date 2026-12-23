@@ -33,6 +33,8 @@
     /* 2027: nothing grows, the bill is just shown; the act on screen is gold at its own size (B8) */
     '.s1op.ss-27.cv .ss-r .ssn.cvon:not(#z#z#z#z#z#z#z){font-size:clamp(13px,calc(var(--zt,20)*.62px),19px)!important;margin:0!important}' +
     '@media (min-width:900px){.d1op.ss-27.cv .ss-r .ssn.cvon:not(#z#z#z#z#z#z#z){font-size:clamp(18px,calc(var(--zt,20)*.95px),30px)!important;margin:0!important}}' +
+    /* the sheet edge under the phone cover (Zale Dec 23 14:34): the first row is there to be seen at rest, gray and dim, and comes up to full color as the sheet is pulled (--cv 0 to 1). One faded treatment, no tint taken from the photo. */
+    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z#z#z){filter:grayscale(calc((1 - var(--cv,0))*.9)) brightness(calc(.6 + var(--cv,0)*.4))!important;opacity:1!important}' +
     /* phone bottom block: series name on one line, then the band on screen in gold and its hook; the count moves to the bill */
     '.s1c.cv>.cvk:not(#z#z#z#z){display:none!important}' +
     '.s1c.cv .cvh .cvt.cvy:not(#z#z){font-size:30px!important;line-height:1.04!important}.s1c.cv .cvh .cvt .cvpk:not(#z#z){display:inline!important;font-size:inherit!important;letter-spacing:.02em!important;margin:0!important}.s1c.cv .cvh .cvt .cvpk::after{content:" "}' +
