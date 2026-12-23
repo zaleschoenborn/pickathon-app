@@ -73,8 +73,14 @@ def vfix(r):
     if m and m.group(1) in VHASH:
         r['video_url'] = 'https://vimeo.com/%s/%s' % (m.group(1), VHASH[m.group(1)]); r['platform_privacy'] = 'unlisted'
     return r
+_Y2V = {q['yt_vid']: q for q in csv.DictReader(open(IN + 'yt_to_vimeo_dec23.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'yt_to_vimeo_dec23.csv') else {}
+def y2v(r):
+    q = _Y2V.get(r.get('vid'))
+    if q and r.get('platform') == 'YouTube':
+        r['video_url'] = q['vimeo_url']; r['platform'] = 'Vimeo'; r['platform_privacy'] = q['vimeo_privacy']; r['vimeo_id'] = q['vimeo_id']; r['youtube_id'] = ''
+    return r
 def rows_idx():
-    return [vfix(r) for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))]
+    return [y2v(vfix(r)) for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))]
 
 
 def embed_ok(r):

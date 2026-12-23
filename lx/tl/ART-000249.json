@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000249",
  "name": "Colter Wall",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
@@ -107,7 +107,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/247d97e39783.jpg",
-   "play": "YE7_k9X9SFOg",
+   "play": "V313859677/1adea5677b",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -125,13 +125,13 @@
      "stage": "On The Farm Sessions",
      "when": "Railroad Bill",
      "photo": "https://i.ytimg.com/vi/E7_k9X9SFOg/maxres1.jpg",
-     "play": "YE7_k9X9SFOg"
+     "play": "V313859677/1adea5677b"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "When the Work&#x27;s All Done This Fall",
      "photo": "https://i.ytimg.com/vi/guWeziT4rnc/maxresdefault.jpg",
-     "play": "YguWeziT4rnc"
+     "play": "V302950146/c48edcc836"
     }
    ],
    "when": "pickathon",

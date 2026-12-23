@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001063",
  "name": "Shakey Graves",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
@@ -196,13 +196,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/34bca862e75d.jpg",
-   "play": "YNCWWlkv98V4",
+   "play": "V115738454/260875de9c",
    "sets": [
     {
      "stage": "Fir Meadows Stage",
      "when": "Fri 7:40 pm",
      "photo": "tools/lineup_2027_r1/img/34bca862e75d.jpg",
-     "play": "YNCWWlkv98V4"
+     "play": "V115738454/260875de9c"
     },
     {
      "stage": "Woods Stage",
@@ -476,13 +476,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/08b1de614c59.jpg",
-   "play": "YPMTzhu4ta0I",
+   "play": "V315980336/2b5a92ca65",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Sat 8:50 pm",
      "photo": "tools/lineup_2027_r1/img/08b1de614c59.jpg",
-     "play": "YPMTzhu4ta0I"
+     "play": "V315980336/2b5a92ca65"
     },
     {
      "stage": "Galaxy Barn",
@@ -494,13 +494,13 @@
      "stage": "Slab Sessions",
      "when": "Big Bad Wolf",
      "photo": "https://i.ytimg.com/vi/aB-Tn_8YknY/maxres1.jpg",
-     "play": "YaB-Tn_8YknY"
+     "play": "V336927819/f7c3a36a1a"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Mansion Door",
      "photo": "tools/lineup_2027_r1/img/eea3e856e6b7.jpg",
-     "play": "Y-7okE-jOUfU"
+     "play": "V322377572/2a49bf976b"
     }
    ],
    "when": "pickathon",

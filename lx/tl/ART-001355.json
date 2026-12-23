@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001355",
  "name": "Xenia Rubinos",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
@@ -124,25 +124,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/faaf438f25bf.jpg",
-   "play": "YU-x9FPqJh0Y",
+   "play": "V273247470/afdcab1841",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 8:10 pm",
      "photo": "tools/lineup_2027_r1/img/faaf438f25bf.jpg",
-     "play": "YU-x9FPqJh0Y"
+     "play": "V273247470/afdcab1841"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sat 5:30 pm",
      "photo": "tools/lineup_2027_r1/img/349c1ce1ddbf.jpg",
-     "play": "YOoyR8IfFkKo"
+     "play": "V248088029/fcebdfe760"
     },
     {
      "stage": "Edge Sessions",
      "when": "Cherry Tree",
      "photo": "tools/lineup_2027_r1/img/97d1b43698e5.jpg",
-     "play": "Y3FO4SEAnbFo"
+     "play": "V238236898/d861b61998"
     },
     {
      "stage": "Seriously?",

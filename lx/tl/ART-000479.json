@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000479",
  "name": "Glorietta",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
@@ -63,7 +63,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/945ac8f12061.jpg",
-   "play": "Y5dtahJoq5cE",
+   "play": "V294468921/96882ae762",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -75,7 +75,7 @@
      "stage": "Mt Hood Stage",
      "when": "Sat 3:50 pm",
      "photo": "tools/lineup_2027_r1/img/032ff23ace10.jpg",
-     "play": "Y5dtahJoq5cE"
+     "play": "V294468921/96882ae762"
     },
     {
      "stage": "Edge Sessions",

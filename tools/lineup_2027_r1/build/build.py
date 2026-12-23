@@ -2358,8 +2358,12 @@ def _vfx(u):
     _m = _re.match(r'https?://(?:www\.)?vimeo\.com/(\d+)/?$', (u or '').strip())
     return 'https://vimeo.com/%s/%s' % (_m.group(1), _VHASH[_m.group(1)]) if _m and _m.group(1) in _VHASH else u
 for _k in _VSW: _VSW[_k] = _vfx(_VSW[_k])
+_Y2F = ROOT + 'stream/yt_to_vimeo_dec23.csv'
+_Y2V = {_q['yt_vid']: _q for _q in csv.DictReader(open(_Y2F, encoding='utf-8-sig'))} if os.path.exists(_Y2F) else {}
 for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='utf-8-sig')):
     if _r.get('video_url') and _vfx(_r['video_url']) != _r['video_url']: _r['video_url'] = _vfx(_r['video_url']); _r['platform_privacy'] = 'unlisted'
+    _q = _Y2V.get(_r['vid'])
+    if _q and _r.get('platform') == 'YouTube': _r['video_url'] = _q['vimeo_url']; _r['platform'] = 'Vimeo'; _r['platform_privacy'] = _q['vimeo_privacy']   # Dec 23 (Zale 00:30): same video on Vimeo plays from Vimeo
     if _VST.get(_r['vid']) == 'not usable': continue
     _sw = _VSW.get(_r['vid'])   # Dec 6 (video_catalog-49/-50): a YouTube copy whose same-as twin is the primary (Vimeo) copy plays the twin
     if _sw: _r = dict(_r); _r['_thu'] = _r['video_url']; _r['video_url'] = _sw

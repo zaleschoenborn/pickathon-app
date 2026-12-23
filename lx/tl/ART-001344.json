@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001344",
  "name": "William Tyler",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015,
@@ -144,19 +144,19 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/417490283389.jpg",
-   "play": "Ytx77qPXnH1U",
+   "play": "V173981978/5c327c0c08",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 5:10 pm",
      "photo": "tools/lineup_2027_r1/img/417490283389.jpg",
-     "play": "Ytx77qPXnH1U"
+     "play": "V173981978/5c327c0c08"
     },
     {
      "stage": "Lucky Barn",
      "when": "Sat 6:40 pm",
      "photo": "tools/lineup_2027_r1/img/952270da4ea4.jpg",
-     "play": "YQla7lF5FHYo"
+     "play": "V155093150/4930a0219b"
     },
     {
      "stage": "On The Farm Sessions",
@@ -221,6 +221,12 @@
      "when": "Fri 7:40 pm",
      "photo": "tools/lineup_2027_r1/img/3438c69273ef.jpg",
      "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/4c809acbb53d.jpg",
+     "play": "V250552748/0cee840b57"
     }
    ],
    "when": "pickathon",

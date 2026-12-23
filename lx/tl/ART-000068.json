@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000068",
  "name": "B Boys",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
@@ -128,13 +128,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/8bb5cc0e7597.jpg",
-   "play": "Yu8BONDVdsjg",
+   "play": "V457895845/ff510dd25b",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Sat 3:10 pm",
      "photo": "tools/lineup_2027_r1/img/8bb5cc0e7597.jpg",
-     "play": "Yu8BONDVdsjg"
+     "play": "V457895845/ff510dd25b"
     },
     {
      "stage": "Galaxy Barn",
@@ -146,7 +146,7 @@
      "stage": "Pumphouse Sessions",
      "when": "No",
      "photo": "https://i.ytimg.com/vi/co3amomUScQ/maxres3.jpg",
-     "play": "Yco3amomUScQ"
+     "play": "V366325172/1a64623042"
     }
    ],
    "when": "pickathon",

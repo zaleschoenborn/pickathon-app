@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000262",
  "name": "Courtney Marie Andrews",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017,
@@ -87,7 +87,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/56291943dd48.jpg",
-   "play": "Y1Y5T0J39vUo",
+   "play": "V241958100/ad444c68f3",
    "sets": [
     {
      "stage": "Lucky Barn",
@@ -99,19 +99,19 @@
      "stage": "Woods Stage",
      "when": "Sat 11:20 am",
      "photo": "tools/lineup_2027_r1/img/e26845c20bfe.jpg",
-     "play": "Y1Y5T0J39vUo"
+     "play": "V241958100/ad444c68f3"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Table for One",
      "photo": "https://i.ytimg.com/vi/SY997vHQf5A/maxres3.jpg",
-     "play": "YSY997vHQf5A"
+     "play": "V267329763/1c5f5fa3f0"
     },
     {
      "stage": "Luna Sessions",
      "when": "Two Cold Nights in Buffalo",
      "photo": "https://i.ytimg.com/vi/KCs0MAXSUkE/maxresdefault.jpg",
-     "play": "YKCs0MAXSUkE"
+     "play": "V268310370/7df4bd5d85"
     }
    ],
    "when": "pickathon",
@@ -216,13 +216,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/01e81dba9008.jpg",
-   "play": "Y8rCl9AZErrU",
+   "play": "V363888223/71a9157bdd",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 6:30 pm",
      "photo": "tools/lineup_2027_r1/img/01e81dba9008.jpg",
-     "play": "Y8rCl9AZErrU"
+     "play": "V363888223/71a9157bdd"
     },
     {
      "stage": "Mt Hood Stage",

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000465",
  "name": "Futurebirds",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
@@ -137,13 +137,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/1685dadd94af.jpg",
-   "play": "YKS8N9u079KY",
+   "play": "V191068425/a75d300a44",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Fri 10:15 pm",
      "photo": "tools/lineup_2027_r1/img/1685dadd94af.jpg",
-     "play": "YKS8N9u079KY"
+     "play": "V191068425/a75d300a44"
     },
     {
      "stage": "Galaxy Barn",
@@ -166,7 +166,7 @@
     {
      "stage": "Edge Sessions",
      "when": "Olive Garden Daydream",
-     "photo": "",
+     "photo": "https://i.vimeocdn.com/video/617448815-e1bf1d7d7ce425b5af55104f9b4af5175932787aa8b2fc5f6b3199e207ea17c3-d_1280x720.jpg",
      "play": "YqpfuaEciDFY"
     },
     {

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000277",
  "name": "Damien Jurado",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2011,
@@ -437,13 +437,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/fe17d25f7dd7.jpg",
-   "play": "YpXyaL1q4Bqg",
+   "play": "V365125230/bdb92fbf25",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Sat 4:20 pm",
      "photo": "tools/lineup_2027_r1/img/fe17d25f7dd7.jpg",
-     "play": "YpXyaL1q4Bqg"
+     "play": "V365125230/bdb92fbf25"
     },
     {
      "stage": "Woods Stage",

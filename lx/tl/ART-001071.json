@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001071",
  "name": "Sheer Mag",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
@@ -187,7 +187,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/0b29089f698a.jpg",
-   "play": "YgxWYEf1HwXY",
+   "play": "V304709595/397e26d76b",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -199,7 +199,7 @@
      "stage": "Galaxy Barn",
      "when": "Sun 11:40 pm",
      "photo": "tools/lineup_2027_r1/img/d434f079316d.jpg",
-     "play": "YgxWYEf1HwXY"
+     "play": "V304709595/397e26d76b"
     }
    ],
    "when": "pickathon",

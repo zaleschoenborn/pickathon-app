@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000283",
  "name": "Daniel Norgren",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016,
@@ -153,10 +153,16 @@
      "play": "V216062147/531cfe4571"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "",
+     "play": "V199912505/97a256d912"
+    },
+    {
      "stage": "On The Farm Sessions",
      "when": "Are We Running Out of Love?",
      "photo": "https://i.ytimg.com/vi/vKmBhY3lxok/maxres1.jpg",
-     "play": "YJHY5jO3xBag"
+     "play": "V205277990/12db40f3c8"
     },
     {
      "stage": "Old Growth Sessions",

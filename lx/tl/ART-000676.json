@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000676",
  "name": "Khruangbin",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
@@ -146,7 +146,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/c7ae8d921f7f.jpg",
-   "play": "YLfQp8XIpL84",
+   "play": "V454616906/da3a69c7e4",
    "sets": [
     {
      "stage": "Mt Hood Stage",
@@ -158,13 +158,13 @@
      "stage": "Woods Stage",
      "when": "Sat 9:20 pm",
      "photo": "tools/lineup_2027_r1/img/02e2fa6af5e5.jpg",
-     "play": "YLfQp8XIpL84"
+     "play": "V454616906/da3a69c7e4"
     },
     {
      "stage": "Slab Sessions",
      "when": "Rules",
      "photo": "tools/lineup_2027_r1/img/d2d545b16771.jpg",
-     "play": "YVAe5SvE62XE"
+     "play": "V389605905/b68c5ed7e3"
     }
    ],
    "when": "pickathon",

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000011",
  "name": "A-WA",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
@@ -109,13 +109,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/d5cf5a4e5268.jpg",
-   "play": "YswHjg6HUIfM",
+   "play": "V278843144/512e45ad16",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sun 6 pm",
      "photo": "tools/lineup_2027_r1/img/d5cf5a4e5268.jpg",
-     "play": "YswHjg6HUIfM"
+     "play": "V278843144/512e45ad16"
     },
     {
      "stage": "Galaxy Barn",
@@ -127,7 +127,7 @@
      "stage": "Edge Sessions",
      "when": "Lau Ma Al Mahaba",
      "photo": "tools/lineup_2027_r1/img/7d7859b172c3.jpg",
-     "play": "YvPjs_7v-4y8"
+     "play": "V258727730/ecbf35c129"
     }
    ],
    "when": "pickathon",

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000100",
  "name": "Black Pumas",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
@@ -63,7 +63,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/adaa6a862a0f.jpg",
-   "play": "Y1vmKQnhNkKo",
+   "play": "V304960454/d252a84e96",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -75,13 +75,13 @@
      "stage": "Woods Stage",
      "when": "Sun 4:20 pm",
      "photo": "tools/lineup_2027_r1/img/1cfbd1c0da98.jpg",
-     "play": "Y1vmKQnhNkKo"
+     "play": "V304960454/d252a84e96"
     },
     {
      "stage": "Seriously?",
      "when": "with Black Pumas",
      "photo": "https://i.vimeocdn.com/video/740876577-2fd397a66e401a3ef0624dc00203153531561d4b97bff18a4fa850d1e158cc35-d_1280x720.jpg",
-     "play": "YZMSG5pD3ub4"
+     "play": "V301922778/1910506e92"
     }
    ],
    "when": "pickathon",

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000460",
  "name": "Fruit Bats",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2010,
@@ -302,7 +302,7 @@
      "stage": "Old Growth Sessions",
      "when": "Humbug Mountain Song",
      "photo": "tools/lineup_2027_r1/img/9659402be866.jpg",
-     "play": "Ylql7pzOBtfY"
+     "play": "V146829157/6c7c5f5763"
     }
    ],
    "copy_from": "visit_caption",
@@ -345,7 +345,7 @@
      "stage": "Pumphouse Sessions",
      "when": "Absolute Loser",
      "photo": "",
-     "play": "YmYPRZ7Q-amg"
+     "play": "V197225334/4c4b409511"
     },
     {
      "stage": "Luna Sessions",

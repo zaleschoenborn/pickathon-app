@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000794",
  "name": "Martha Scanlan",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2006,
@@ -256,7 +256,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/8cd61434bd18.jpg",
-   "play": "YExEIFk5KZ_s",
+   "play": "V461983981/1de9206b7a",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -268,7 +268,7 @@
      "stage": "Lucky Barn",
      "when": "Sun 7:40 pm",
      "photo": "tools/lineup_2027_r1/img/138ea5985739.jpg",
-     "play": "YExEIFk5KZ_s"
+     "play": "V461983981/1de9206b7a"
     },
     {
      "stage": "On The Farm Sessions",
@@ -280,7 +280,7 @@
      "stage": "Edge Sessions",
      "when": "The Shape of Things Gone Missing...",
      "photo": "https://i.vimeocdn.com/video/866402144-128b00d54791a6274434e9fdfcf6f5e40ae5b6ea5cb2e6180be7b0036fa61071-d_1280x720.jpg",
-     "play": "YL-_w4DlChjc"
+     "play": "V398675450/d1161e1890"
     }
    ],
    "when": "pickathon",

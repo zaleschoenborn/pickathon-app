@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000245",
  "name": "Coco Columbia",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
@@ -42,7 +42,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/745524b49baa.jpg",
-   "play": "YeuDoBAL_Qbk",
+   "play": "V261421906/758ee8ce78",
    "sets": [
     {
      "stage": "Treeline Stage",
@@ -60,13 +60,13 @@
      "stage": "Old Growth Sessions",
      "when": "Running Up That Hill",
      "photo": "https://i.ytimg.com/vi/euDoBAL_Qbk/maxres2.jpg",
-     "play": "YeuDoBAL_Qbk"
+     "play": "V261421906/758ee8ce78"
     },
     {
      "stage": "Luna Sessions",
      "when": "Theta Cruise",
      "photo": "https://i.ytimg.com/vi/OTT_v6pxXSg/maxresdefault.jpg",
-     "play": "YOTT_v6pxXSg"
+     "play": "V256487454/fbd0ff8584"
     }
    ],
    "when": "pickathon",

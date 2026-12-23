@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000961",
  "name": "Preservation Hall Jazz Band",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
@@ -281,19 +281,19 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/263d9035f48f.jpg",
-   "play": "Ybn6ZVxAaHJQ",
+   "play": "V374504291/96eecb99a5",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Fri 10:15 pm",
      "photo": "tools/lineup_2027_r1/img/263d9035f48f.jpg",
-     "play": "Ybn6ZVxAaHJQ"
+     "play": "V374504291/96eecb99a5"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sat 5:30 pm",
      "photo": "tools/lineup_2027_r1/img/88d41ce213ce.jpg",
-     "play": "Yn5ln3NIKDMI"
+     "play": "V371777259/bd91b9c1e4"
     }
    ],
    "when": "pickathon",

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000826",
  "name": "Mike and the Moonpies",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019,
@@ -101,7 +101,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/9b522dd05fde.jpg",
-   "play": "YgJ26Vm5-kpE",
+   "play": "V383601691/7cfedc4399",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -113,7 +113,7 @@
      "stage": "Mt Hood Stage",
      "when": "Fri 12:30 pm",
      "photo": "tools/lineup_2027_r1/img/8da6726e9d5f.jpg",
-     "play": "YgJ26Vm5-kpE"
+     "play": "V383601691/7cfedc4399"
     }
    ],
    "when": "pickathon",

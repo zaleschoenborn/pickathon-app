@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000434",
  "name": "Flasher",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
@@ -152,7 +152,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/637d91fd6734.jpg",
-   "play": "",
+   "play": "V363685199/339eec1d59",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -165,6 +165,12 @@
      "when": "Sat 6:30 pm",
      "photo": "tools/lineup_2027_r1/img/3915f7c3fcd2.jpg",
      "play": ""
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Pressure",
+     "photo": "https://i.vimeocdn.com/video/818909232-2c4b450dacb74bfd6e77c773059add54f502f4fafb9164d059d0fe8a1953bdf7-d_1280x720.jpg",
+     "play": "V363685199/339eec1d59"
     }
    ],
    "when": "pickathon",

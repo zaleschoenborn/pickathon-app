@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001349",
  "name": "Wolf People",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015,
@@ -124,7 +124,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/c13dba9580be.jpg",
-   "play": "YEfPUm94M1A8",
+   "play": "V152784875/b9156f1433",
    "sets": [
     {
      "stage": "Starlight Stage",
@@ -136,25 +136,25 @@
      "stage": "Galaxy Barn",
      "when": "Fri 1 am, late",
      "photo": "tools/lineup_2027_r1/img/542c40c329bd.jpg",
-     "play": "YEfPUm94M1A8"
+     "play": "V152784875/b9156f1433"
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 6 pm",
      "photo": "tools/lineup_2027_r1/img/7fc464f07fa5.jpg",
-     "play": "YZQZEtktDw18"
+     "play": "V170324721/e6d33ed50d"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Hesperus",
      "photo": "tools/lineup_2027_r1/img/eab1bc333296.jpg",
-     "play": "YVmKalQ3k9zg"
+     "play": "V162884293/f4a8570029"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "Cotton Strands",
      "photo": "tools/lineup_2027_r1/img/f1d38e58fd51.jpg",
-     "play": "YXe7rXM2ebKI"
+     "play": "V167688457/a7ab9c6a22"
     }
    ],
    "when": "pickathon",
@@ -202,25 +202,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/a39f54078cb2.jpg",
-   "play": "YX8-_F9yaIQ4",
+   "play": "V241449719/1dfb64734a",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 10 pm",
      "photo": "tools/lineup_2027_r1/img/a39f54078cb2.jpg",
-     "play": "YX8-_F9yaIQ4"
+     "play": "V241449719/1dfb64734a"
     },
     {
      "stage": "Starlight Stage",
      "when": "Sun 11:40 pm",
      "photo": "tools/lineup_2027_r1/img/4c283fb728a9.jpg",
-     "play": "YHkcvw08A6d8"
+     "play": "V264342368/d9fab93f4e"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "Kingfisher",
      "photo": "https://i.ytimg.com/vi/IJjk-u9rfCU/maxres2.jpg",
-     "play": "YIJjk-u9rfCU"
+     "play": "V272465212/cc1322efd1"
     }
    ],
    "when": "pickathon",

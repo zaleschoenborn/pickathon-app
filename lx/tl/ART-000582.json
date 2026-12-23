@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000582",
  "name": "JD McPherson",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
@@ -188,19 +188,19 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/5eb827d9a29e.jpg",
-   "play": "YdgtLszteEYU",
+   "play": "V169036823/67b32f8386",
    "sets": [
     {
      "stage": "Mountain Stage",
      "when": "Sat 5 pm",
      "photo": "tools/lineup_2027_r1/img/5eb827d9a29e.jpg",
-     "play": "YdgtLszteEYU"
+     "play": "V169036823/67b32f8386"
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 4:20 pm",
      "photo": "tools/lineup_2027_r1/img/1e3e7a9467ce.jpg",
-     "play": "YAbExRhGtFn4"
+     "play": "V145351528/9db98fd9f2"
     },
     {
      "stage": "Old Growth Sessions",

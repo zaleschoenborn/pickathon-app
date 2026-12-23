@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000046",
  "name": "Andy Shauf",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
@@ -149,25 +149,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/29414379e215.jpg",
-   "play": "YBIkKl_7dltk",
+   "play": "V248237507/8ba71f770f",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Sat 7:40 pm",
      "photo": "tools/lineup_2027_r1/img/29414379e215.jpg",
-     "play": "YBIkKl_7dltk"
+     "play": "V248237507/8ba71f770f"
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 4:20 pm",
      "photo": "tools/lineup_2027_r1/img/2d98d58fe6b1.jpg",
-     "play": "YEI8NDO7wVOM"
+     "play": "V274024534/ca3befec71"
     },
     {
      "stage": "Luna Sessions",
      "when": "Twist Your Ankle",
      "photo": "https://i.ytimg.com/vi/vkkctCxPzIU/maxres2.jpg",
-     "play": "YvkkctCxPzIU"
+     "play": "V264531936/98e854907c"
     }
    ],
    "when": "pickathon",

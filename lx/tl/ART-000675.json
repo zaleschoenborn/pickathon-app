@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000675",
  "name": "Kevin Morby",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015,
@@ -126,7 +126,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/e53d14561a20.jpg",
-   "play": "YBZuRAa3k7fc",
+   "play": "V161886624/14a5c3826f",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -138,13 +138,19 @@
      "stage": "Woods Stage",
      "when": "Sun 11:20 am",
      "photo": "tools/lineup_2027_r1/img/f0fd4ed9b39d.jpg",
-     "play": "YBZuRAa3k7fc"
+     "play": "V161886624/14a5c3826f"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "If You Leave and if You Marry",
+     "photo": "https://i.vimeocdn.com/video/547313286-1dbf16d868ed339490871972d866aebeec007efc91f861e4d2c73c18ce51a1c9-d_1280x720.jpg",
+     "play": "V148384891/ac23e50136"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "Miles, Miles, Miles",
      "photo": "tools/lineup_2027_r1/img/28a02e9bc877.jpg",
-     "play": "YSmrCO4C9-Q8"
+     "play": "V171023320/174785b145"
     }
    ],
    "when": "pickathon",
@@ -180,7 +186,7 @@
      "stage": "Treeline Stage",
      "when": "Fri 3:10 pm",
      "photo": "tools/lineup_2027_r1/img/12df0e4d5512.jpg",
-     "play": "YLJF5vpl50eo"
+     "play": "V194778126/c745a3f2ff"
     },
     {
      "stage": "Slab Sessions",

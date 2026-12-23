@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001319",
  "name": "Warpaint",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014
@@ -130,6 +130,12 @@
      "when": "Sun 9:20 pm",
      "photo": "tools/lineup_2027_r1/img/428a9895950c.jpg",
      "play": "Yj-6hVhnOWD0"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "",
+     "play": "V109335934/1c0782579b"
     }
    ],
    "when": "pickathon",

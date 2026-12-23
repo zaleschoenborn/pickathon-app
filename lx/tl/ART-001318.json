@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001318",
  "name": "Wand",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015,
@@ -132,13 +132,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/4d1d1045dc43.jpg",
-   "play": "YlgoMmLOqcDM",
+   "play": "V151469388/3b10e16c49",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 6:20 pm",
      "photo": "tools/lineup_2027_r1/img/4d1d1045dc43.jpg",
-     "play": "YlgoMmLOqcDM"
+     "play": "V151469388/3b10e16c49"
     },
     {
      "stage": "Treeline Stage",
@@ -214,25 +214,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/a57dd4e01347.jpg",
-   "play": "YRKkzaS8JJNs",
+   "play": "V337212039/bd890034ba",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Sat 8:10 pm",
      "photo": "tools/lineup_2027_r1/img/a57dd4e01347.jpg",
-     "play": "YRKkzaS8JJNs"
+     "play": "V337212039/bd890034ba"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 3:50 pm",
      "photo": "tools/lineup_2027_r1/img/adb6cd3d4caf.jpg",
-     "play": "YrkXjuKrgyt4"
+     "play": "V325303139/571ee50f6e"
     },
     {
      "stage": "Luna Sessions",
      "when": "I Will Keep You Up",
      "photo": "tools/lineup_2027_r1/img/7221dc06c16e.jpg",
-     "play": "YdgyDKae-3mg"
+     "play": "V310212000/91052bfdf7"
     }
    ],
    "when": "pickathon",

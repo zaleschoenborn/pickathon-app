@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000251",
  "name": "Cordovas",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
@@ -91,25 +91,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/5ec1b85eaa72.jpg",
-   "play": "YeoL4B3tzBeQ",
+   "play": "V364381514/d266c15d79",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Fri 3:50 pm",
      "photo": "tools/lineup_2027_r1/img/5ec1b85eaa72.jpg",
-     "play": "YeoL4B3tzBeQ"
+     "play": "V364381514/d266c15d79"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sat 8:20 pm",
      "photo": "tools/lineup_2027_r1/img/24c5e9181daa.jpg",
-     "play": "YqvztIvyyHvg"
+     "play": "V460343035/91445274de"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "Fine Life",
      "photo": "https://i.ytimg.com/vi/kBM_gd3Pu5g/maxres1.jpg",
-     "play": "YkBM_gd3Pu5g"
+     "play": "V378913910/4453f2de33"
     }
    ],
    "when": "pickathon",

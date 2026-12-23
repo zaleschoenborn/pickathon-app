@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000968",
  "name": "Protomartyr",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
@@ -153,7 +153,7 @@
      "stage": "Woods Stage",
      "when": "Sun 4:20 pm",
      "photo": "tools/lineup_2027_r1/img/df2ae7eb06ee.jpg",
-     "play": "Y-kigTkkwKpY"
+     "play": "V211232592/3728f1dc2b"
     }
    ],
    "when": "pickathon",

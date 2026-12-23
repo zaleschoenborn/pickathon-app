@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000668",
  "name": "Kelsey Waldon",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
@@ -63,7 +63,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/a7df86082158.jpg",
-   "play": "Y8hXCQ1GSnJ0",
+   "play": "V249030992/661074d781",
    "sets": [
     {
      "stage": "Mt Hood Stage",
@@ -75,13 +75,13 @@
      "stage": "Treeline Stage",
      "when": "Sun 6:10 pm",
      "photo": "tools/lineup_2027_r1/img/03209d5af613.jpg",
-     "play": "Y8hXCQ1GSnJ0"
+     "play": "V249030992/661074d781"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Lived and Let Go",
      "photo": "https://i.ytimg.com/vi/iDOl4W5gEnY/maxres2.jpg",
-     "play": "YiDOl4W5gEnY"
+     "play": "V262113927/581d0da14a"
     }
    ],
    "when": "pickathon",

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001056",
  "name": "Sera Cahoone",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
@@ -192,13 +192,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/7bbee6f2923f.jpg",
-   "play": "Y-63T_R43UUY",
+   "play": "V294216959/ed5bc5cfac",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 6 pm",
      "photo": "tools/lineup_2027_r1/img/7bbee6f2923f.jpg",
-     "play": "Y-63T_R43UUY"
+     "play": "V294216959/ed5bc5cfac"
     },
     {
      "stage": "Galaxy Barn",
@@ -210,7 +210,7 @@
      "stage": "Luna Sessions",
      "when": "Baker Lake",
      "photo": "https://i.ytimg.com/vi/EDbSyPaAhVw/maxres2.jpg",
-     "play": "YEDbSyPaAhVw"
+     "play": "V322128096/6895e9abad"
     }
    ],
    "when": "pickathon",

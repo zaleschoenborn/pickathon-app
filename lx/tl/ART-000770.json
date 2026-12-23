@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000770",
  "name": "Mac DeMarco",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014,
@@ -126,7 +126,7 @@
     {
      "stage": "Starlight Stage",
      "when": "Sun 11:30 pm",
-     "photo": "tools/lineup_2027_r1/img/5620b6def905.jpg",
+     "photo": "tools/lineup_2027_r1/img/e5e554ee9aec.jpg",
      "play": ""
     },
     {
@@ -136,10 +136,16 @@
      "play": "Ycoj-FN61qMw"
     },
     {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/5620b6def905.jpg",
+     "play": "V113521927/b63b0b9df8"
+    },
+    {
      "stage": "On The Farm Sessions",
      "when": "Salad Days",
      "photo": "https://i.ytimg.com/vi/VoGNw78eYzc/maxres3.jpg",
-     "play": "YVoGNw78eYzc"
+     "play": "V118218120/43ddfb96a0"
     }
    ],
    "when": "pickathon",
@@ -332,19 +338,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/3ccd6c083a9f.jpg",
-   "play": "YgDZMmExtbyA",
+   "play": "V195249040/b838bff8c5",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Fri 7:10 pm",
      "photo": "tools/lineup_2027_r1/img/3ccd6c083a9f.jpg",
-     "play": "YgDZMmExtbyA"
+     "play": "V195249040/b838bff8c5"
     },
     {
      "stage": "Treeline Stage",
      "when": "Sun 10 pm",
      "photo": "tools/lineup_2027_r1/img/6f63a30db255.jpg",
      "play": ""
+    },
+    {
+     "stage": "Seriously?",
+     "when": "with Mac DeMarco",
+     "photo": "https://i.vimeocdn.com/video/632924084-fcb01befcd376f5271f72248dadde300ecd9f50237462ac0bfe5c0bbb424c073-d_1280x720.jpg",
+     "play": "V216051525/c7fba19e7f"
     }
    ],
    "when": "pickathon",

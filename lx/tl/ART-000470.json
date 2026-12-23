@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000470",
  "name": "Garrett T Capps",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
@@ -62,7 +62,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/19fa20281ebb.jpg",
-   "play": "YHQtIAcojsTI",
+   "play": "V383196081/7346451715",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -74,19 +74,19 @@
      "stage": "Starlight Stage",
      "when": "Sun 1:05 am, late",
      "photo": "tools/lineup_2027_r1/img/a7377648d6b5.jpg",
-     "play": "YHQtIAcojsTI"
+     "play": "V383196081/7346451715"
     },
     {
      "stage": "Old Growth Sessions",
      "when": "All Right, All Night",
      "photo": "https://i.ytimg.com/vi/wz2nRmiHf6o/maxres2.jpg",
-     "play": "Ywz2nRmiHf6o"
+     "play": "V363690198/a2135dd26c"
     },
     {
      "stage": "Luna Sessions",
      "when": "Alone With You",
      "photo": "",
-     "play": "Yxkxsb6bNBmM"
+     "play": "V396816415/a11c45b4bb"
     }
    ],
    "when": "pickathon",

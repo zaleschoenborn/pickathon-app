@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000257",
  "name": "Cotton Jones",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2010,
@@ -247,25 +247,25 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/705539820a75.jpg",
-   "play": "YJionz0V0HNw",
+   "play": "V311531980/b8eeddc3f2",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/705539820a75.jpg",
-     "play": "YJionz0V0HNw"
+     "play": "V311531980/b8eeddc3f2"
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "Can&#x27;t Take One",
      "photo": "https://i.ytimg.com/vi/-WtYWPXdH_o/maxres3.jpg",
-     "play": "Y-WtYWPXdH_o"
+     "play": "V301731230/a58ec8afe4"
     },
     {
      "stage": "On The Farm Sessions",
      "when": "Leave Me Here",
      "photo": "https://i.ytimg.com/vi/VJkZS056akU/maxres1.jpg",
-     "play": "YVJkZS056akU"
+     "play": "V330846629/8be0eaaf98"
     }
    ],
    "when": "pickathon",
