@@ -4510,16 +4510,9 @@
     }
     return false;
   }
-  function dcTLIdx() {
-    if (!DC.tix) DC.tix = fetch('lx/tl/_index.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
-    return DC.tix;
-  }
+  /* Dec 23: timelines come from the letter bundles through pkArtist (0728-artist-bundles.js); lx/tl/_index.json is retired */
   function dcTLLoad(sl) {
-    return dcTLIdx().then(function (I) {
-      var a = I[sl];
-      if (!a) return null;
-      return fetch('lx/tl/' + a + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    });
+    return window.pkArtist.timeline(sl);
   }
   /* Dec 21 (L&W template draft 1): beat text with the feed's bold words and italic titles */
   function dcRich(b) {
@@ -5531,7 +5524,8 @@
       g.addEventListener('scroll', function () { sdQEnds(g, hd); if (g._to < Q.length && g.scrollLeft + g.clientWidth > g.scrollWidth - 600) sdQAdd(g, g._to, Math.min(Q.length, g._to + 18)); }, { passive: true });
     }
     g.textContent = ''; g._to = from; sdQAdd(g, from, Math.min(Q.length, i + 19));
-    var cur = g.querySelector('.now'); if (cur) g.scrollTo({ left: Math.max(0, cur.offsetLeft - 44 - Math.round(cur.offsetWidth * 0.42)), behavior: 'instant' });
+    var cur = g.querySelector('.now'), pv = cur && cur.previousElementSibling;   /* one whole act from before, and a third of the one before that, so you can see what is behind (Zale Dec 23 10:34) */
+    if (cur) g.scrollTo({ left: Math.max(0, (pv || cur).offsetLeft - 44 - (pv ? Math.round(pv.offsetWidth * 0.34) : 0)), behavior: 'instant' });
     setTimeout(function () { sdQEnds(g, hd); }, 60);
   }
   function sdQEnds(g, hd) { var bs = hd.querySelectorAll('.ar'); if (bs.length < 2) return; bs[0].disabled = g.scrollLeft < 8; bs[1].disabled = g._to >= Q.length && g.scrollLeft + g.clientWidth > g.scrollWidth - 8; }
@@ -6776,7 +6770,7 @@
         return r.text();
       });
     };
-    return Promise.all([LNF[k] ? LNF[k] : get('lx/' + k + '.html'), LNC ? LNC : get('lx/lx.css')]).then(function (v) {
+    return Promise.all([LNF[k] ? LNF[k] : window.pkArtist.page(k).then(function (h) { if (!h) throw new Error('no page ' + k); return h; }), LNC ? LNC : get('lx/lx.css')]).then(function (v) {
       LNF[k] = v[0];
       LNC = v[1];
       if (!PH.tm[k]) {

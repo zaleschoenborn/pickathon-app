@@ -1754,9 +1754,7 @@
     var sl = String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
     if (!sl) return Promise.resolve('');
     if (HK[sl] != null) return Promise.resolve(HK[sl]);
-    return fetch('lx/a/' + sl + '.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-      var m = /ap2f-hook">([^<]*)</.exec(t || ''), x = document.createElement('textarea'); x.innerHTML = m ? m[1] : ''; HK[sl] = x.value.trim(); return HK[sl];
-    }).catch(function () { HK[sl] = ''; return ''; });
+    return window.pkArtist.hook(sl).then(function (h) { HK[sl] = h; return h; });
   }
   window.__pkPlaceDesk = function (id, o) {
     o = o || {}; css();
