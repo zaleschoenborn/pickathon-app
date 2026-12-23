@@ -9284,7 +9284,7 @@
     var r = document.createElement('button'); r.type = 'button'; r.className = 'qr' + (j === i ? ' on' : '');
     var P = gbPhotos(t), im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = P[0] || ''; if (t.po) im.style.objectPosition = t.po;
     var tx = document.createElement('span'); tx.className = 'qt';
-    var k = document.createElement('small'); k.textContent = j === i ? (GB.st === 'play' && fr && !PH.paused ? 'Now playing' : 'Now showing') : (j + 1) + ' of ' + Q.length;
+    var k = document.createElement('small'); k.textContent = j === i ? (GB.st === 'play' && fr && !PH.paused ? 'Now playing' : 'Now showing') : (j + 1) + ' of ' + Q.length; if (k.textContent === 'Now playing') k.className = 'pl';   /* moving bars beside Now playing, as on the computer card (Zale Dec 23 03:10) */
     var b = document.createElement('b'); b.textContent = (t && t.a) || meta(t).a || '';
     var h = document.createElement('em'); h.textContent = gbHook(t) || '';
     tx.appendChild(k); tx.appendChild(b); if (h.textContent) tx.appendChild(h);
@@ -9331,6 +9331,9 @@
       '.pk-gbq .ql::-webkit-scrollbar{display:none}',
       '.pk-gbq .qr{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:8px;border:0;border-radius:14px;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}',
       '.pk-gbq .qr.on{background:rgba(255,255,255,.08)}',
+      '.pk-gbq .qr .qt small.pl::before{content:"";display:inline-block;width:13px;height:11px;margin-right:6px;vertical-align:-1px;background:linear-gradient(currentColor,currentColor) 0 100%/3px 30% no-repeat,linear-gradient(currentColor,currentColor) 5px 100%/3px 90% no-repeat,linear-gradient(currentColor,currentColor) 10px 100%/3px 50% no-repeat;animation:pkGbqB 1.1s ease-in-out infinite alternate}',
+      '@keyframes pkGbqB{0%{background-size:3px 30%,3px 90%,3px 50%}50%{background-size:3px 90%,3px 40%,3px 100%}100%{background-size:3px 50%,3px 70%,3px 30%}}',
+      '@media (prefers-reduced-motion:reduce){.pk-gbq .qr .qt small.pl::before{animation:none}}',
       '.pk-gbq .qr img{flex:none;width:56px;height:56px;border-radius:10px;object-fit:cover;background:#3a3436}',
       '.pk-gbq .qt{display:flex;flex-direction:column;gap:3px;min-width:0}',
       '.pk-gbq .qt small{font:800 12px/1 var(--ds-font);letter-spacing:.08em;text-transform:uppercase;color:rgba(246,239,228,.62)}',
