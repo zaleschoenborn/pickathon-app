@@ -5514,10 +5514,10 @@
     ke.innerHTML = '<h3></h3><div class="sdy">' + Y.map(function (a) { return '<button type="button"><img alt="" loading="lazy" src="' + dcEsc(a.img) + '" style="object-position:' + dcEsc(a.po || '50% 35%') + '"><span><i>' + (a.y ? 'Pickathon ' + dcEsc(a.y) : '') + '</i><b>' + dcEsc(a.n) + '</b></span></button>'; }).join('') + '</div>'; ke.querySelector('h3').textContent = 'If you like ' + nm; [].forEach.call(ke.querySelectorAll('button'), function (b, n) { b.onclick = function () { dcArtist(Y[n].n, ''); }; });
   }
   /* the way down: a card opened from another card goes back to that one first */
-  function sdPut() { if (PH.dcPrev) { var p = PH.dcPrev; PH.dcPrev = null; show(p.Q, p.lab, true, p.yr, p.ctx, p.i); dcTop(); return; } if ((Q[i] || {}).still) {   /* nothing to play here: the card closes and the bar goes back to what was played last */ PH._dbarX = 1; try { close(); } finally { PH._dbarX = 0; } SD.up = false; sdPaint(); return; } sdDown(); }
+  function sdPut() { PH.dcPrev = null; if ((Q[i] || {}).still) {   /* nothing to play here: the card closes and the bar goes back to what was played last */ PH._dbarX = 1; try { close(); } finally { PH._dbarX = 0; } SD.up = false; sdPaint(); return; } sdDown(); }
   /* the gold line: the card goes down and the page is that series, at its top; the music plays on in the bar */
   function sdSeries() {
-    if (PH.dcPrev) { sdPut(); return; } var k = (shm && shm.key) || '', s = shm && shm.show, y = shm && shm.y; sdDown();
+    PH.dcPrev = null; var k = (shm && shm.key) || '', s = shm && shm.show, y = shm && shm.y; sdDown();
     setTimeout(function () { try {
       var m = /^lu(\d{4}|27)$/.exec(k); if (m) { location.hash = m[1] === '27' || m[1] === '2027' ? '#/lineup' : '#/' + m[1]; window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       if (shm && shm.place) return;   /* the Farm is already under the card */
@@ -8118,8 +8118,9 @@
       /* Zale 01:00: a play button on the video's picture too (not only the one in the bar); either one plays */
       /* Dec 21 14:52 (Zale): the poster's play ring sits at the right of the band name, like the Lineup and series openers, so it never covers a face;
          the same ring as Watch (white ring, see-through dark disc, no frosted blur). The whole photo still plays on a tap. */
-      '.pk-gbc:not(.is-play) .gplay:not(#pkz#pkz) svg{display:block!important;position:absolute;left:auto;top:auto;right:16px;bottom:18px;width:52px;height:52px;margin:0;padding:15px 13px 15px 17px;box-sizing:border-box;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(21,17,15,.35);color:#fff;fill:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}',
-      '.pk-gbc .bgs b,.pk-gbc .bgs span,.pk-gbc .bgs em{padding-right:68px!important;box-sizing:border-box}',
+      /* Dec 22 22:35 (Zale: "now that we put the video title lower, the right side play button doesn't make any sense. Go back to the very center of the video") */
+      '.pk-gbc:not(.is-play) .gplay:not(#pkz#pkz) svg{display:block!important;position:absolute;left:50%;top:50%;right:auto;bottom:auto;width:68px;height:68px;margin:-34px 0 0 -34px;padding:20px 17px 20px 23px;box-sizing:border-box;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(21,17,15,.35);color:#fff;fill:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}',
+      
       '.pk-gbc .top .hdl:not(#pkz){display:block;top:calc(env(safe-area-inset-top,0px) + 8px);width:40px;height:5px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.45)}',   /* Zale 01:02: the handle sits on the picture itself (the universal pull-down mark), not in a strip above it */
       '.pk-gbc .top .gc:not(#pkz){top:calc(env(safe-area-inset-top,0px) + 12px);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.5),0 4px 14px rgba(0,0,0,.35);background:rgba(20,17,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
       'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',
@@ -8414,12 +8415,15 @@
        whole player down with the finger and, past 110px or a quick flick, docks it to the mini player at the bottom (Spotify, Apple Music) */
     var vb = o.querySelector('.pk-vo-fr');
     gbSwipe(vb);
+    if (vb && !vb._s1tap) { vb._s1tap = 1; vb.addEventListener('click', function (e) {   /* one shelf: the sheet lies over the picture's own play button, so the picture passes the tap on (Zale Dec 22 22:35: "anywhere I click on the video should play") */
+      if (!s1On() || o.classList.contains('pk-vo-dock') || g.classList.contains('is-play') || (e.target.closest && e.target.closest('button,a,.pk-vo-snd'))) return;
+      if (Date.now() - (gp._pkSwT || 0) < 350) return; e.stopPropagation(); gp.click(); }); }
     try { vcSetup(vb); } catch (x) {}
     if (vb && !vb._pkDn) {
       vb._pkDn = 1;
       var vy0 = 0, vt0 = 0, vd = 0, von = false;
       vb.addEventListener('touchstart', function (e) {
-        von = GB.st === 'play' && !o.classList.contains('pk-vo-dock') && e.touches.length === 1 && !(e.target.closest && e.target.closest('.pk-vo-snd'));
+        von = (GB.st === 'play' || s1On()) && !o.classList.contains('pk-vo-dock') && e.touches.length === 1 && !(e.target.closest && e.target.closest('.pk-vo-snd'));
         if (!von) return;
         vy0 = e.touches[0].clientY; vt0 = Date.now(); vd = 0;
       }, { passive: true });
@@ -8582,7 +8586,7 @@
     var pk0 = ((Q[i] || {}).u || '') + '|' + ((shm && shm.key) || '') + '|' + Q.length;
     if (GB.pk !== pk0) { GB.pk = pk0; g.querySelector('.sc').scrollTop = 0; }
     gbSer(g);
-    g.classList.toggle('ds-hasbk', !!(PH.dcStk && PH.dcStk.length));
+    g.classList.toggle('ds-hasbk', !S1 && !!(PH.dcStk && PH.dcStk.length));
   }
   /* Zale 01:21-01:45 and 03:24 (R032 one pattern): on the phone a series (Watch, a stage series, an artist series like
      'Lake Street Dive at Pickathon') carries the same parts as the desktop card after the band's notes: the series and this
@@ -8962,7 +8966,7 @@
   function s1Down(v, popped) {
     if (!o || o.classList.contains('pk-vo-dock')) return;
     /* a card opened from inside another goes back to that one first */
-    if ((PH.dcStk || []).length) { s1Y(0, true); gbDown(); return; }
+    PH.dcStk = [];   /* Dec 22 22:35 (Zale: X opened from If you like, shrunk, and Viagra Boys came back): down always minimizes what is playing; it never returns to an earlier band */
     var ms = v > 1 ? 280 : 400, o0 = o;
     if (!popped && VD > 0) { PH._s1pop = 1; try { history.go(-VD); } catch (x) { PH._s1pop = 0; } setTimeout(function () { PH._s1pop = 0; }, 700); }
     s1Y(s1H(), true, ms);
@@ -9081,7 +9085,7 @@
       B + ' .gdk .dn b' + K + '{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;font-size:15px!important;line-height:1.12!important}@media (max-width:379px){' + B + ' .gdk .dn b' + K + '{font-size:14px!important}' + B + ' .gdk .tb' + K + '{width:62px!important}}' +   /* the band whole (two lines at most), the song on one line: the bar keeps one height */
       B + ' .gdk>.pr' + K + '{display:none!important}' +
       /* loading: the circling ring sits where the play ring sits; with the page down it circles the bar's own button (Zale 15:27) */
-      B + ' .pk-vo-fr.pk-vo-ld>.pk-vo-spn' + K + '{left:auto;top:auto;right:16px;bottom:18px;width:52px;height:52px;margin:0}' +
+      B + ' .pk-vo-fr.pk-vo-ld>.pk-vo-spn' + K + '{left:50%;top:50%;right:auto;bottom:auto;width:68px;height:68px;margin:-34px 0 0 -34px}' +
       B + ' .pk-vo-fr.pk-vo-ld .pk-vo-snd' + K + '{opacity:0!important;pointer-events:none!important}' +
       B + ' .gdk .ctl .pp' + K + '{position:relative}' +
       D + ':has(.pk-vo-fr.pk-vo-ldv) .gdk .ctl .pp::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:#F2CF62;border-right-color:#F2CF62;animation:pkvospn 1s linear infinite;pointer-events:none}' +

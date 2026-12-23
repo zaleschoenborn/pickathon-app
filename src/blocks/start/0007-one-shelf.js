@@ -17,6 +17,9 @@
   var st = document.createElement('style');
   st.id = 's1-css';
   st.textContent =
+    /* Dec 22 22:35: "A new version of the site is ready" sat under the player bar with its Refresh button hidden (Zale's phone stayed on an old build). It rests above the bar */
+    'html.s1 #pk-upd:not(#z),html.s1 #pk-toast:not(#z){bottom:calc(var(--s1tab,0px) + var(--s1bar,0px) + 12px)!important;z-index:2147483646!important}' +
+    '@media (min-width:900px){html.s1.sd-bar #pk-upd:not(#z),html.s1.sd-bar #pk-toast:not(#z){bottom:108px!important}}' +
     '@media (max-width:899px) and (orientation:portrait){' +
       /* the tabs, on every page; the ticket path hides them (R011) */
       'html.s1:not(.pk-tkframe) body #root#root#root nav[aria-label="App"]:not(#pkz#pkz#pkz){display:grid!important}' +
