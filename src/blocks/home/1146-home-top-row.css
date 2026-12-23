@@ -1,0 +1,118 @@
+/* Home's top row on phones: logo, when and where, the ticket disc (design_home; Zale Dec 23 13:31 and 14:57, design_studio-1149).
+   It replaces the site header (phone browser) and the app's floating Search and Tickets buttons on Home only. No solid bar: a soft
+   shade from the top. It leaves when the ticket panel locks (html.pk-tkframe). The markup is in Home's hero (1140). */
+.pg-home-toprow {
+  display: none;
+}
+@media (max-width: 767px) {
+  .pg-home-toprow {
+    position: fixed;
+    z-index: var(--ds-z-bars);
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 22px 10px;
+    background: linear-gradient(rgba(21, 17, 15, 0.78), rgba(21, 17, 15, 0.42) 58%, rgba(21, 17, 15, 0));
+    pointer-events: none;
+    transition: opacity 0.28s ease, translate 0.38s cubic-bezier(0.32, 0.72, 0.2, 1);
+  }
+  .pg-home-toprow > * {
+    pointer-events: auto;
+  }
+  .pg-home-toprow-logo {
+    flex: none;
+    width: 104px;
+    height: auto;
+  }
+  .pg-home-toprow-ww {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+  }
+  .pg-home-toprow-when,
+  .pkh2 .pg-home-toprow .pg-home-toprow-where {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 2px 0;
+    font: 700 14px/1.15 var(--ds-font);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+    cursor: pointer;
+  }
+  .pkh2 .pg-home-toprow .pg-home-toprow-when {
+    color: var(--ds-gold);
+  }
+  .pkh2 .pg-home-toprow .pg-home-toprow-where {
+    color: var(--ds-text);
+  }
+  .pkh2 .pg-home-toprow .pg-home-toprow-tix {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(30, 26, 27, 0.6);
+    color: var(--ds-gold);
+    box-shadow: inset 0 0 0 1.5px rgba(242, 237, 227, 0.5), 0 4px 14px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+  }
+  .pg-home-toprow-when:focus-visible,
+  .pg-home-toprow-where:focus-visible,
+  .pg-home-toprow-tix:focus-visible {
+    outline: 2px solid var(--ds-gold);
+    outline-offset: 2px;
+  }
+  /* the row leaves when the ticket panel arrives: that panel says the dates and place itself */
+  html.pk-tkframe .pg-home-toprow {
+    opacity: 0;
+    translate: 0 -10px;
+    visibility: hidden;
+  }
+  html.pk-tkframe .pg-home-toprow > * {
+    pointer-events: none;
+  }
+  /* narrow phones: the logo gives up room so the place line never touches it */
+  @media (max-width: 374px) {
+    .pg-home-toprow-logo {
+      width: 84px;
+    }
+    .pg-home-toprow-when,
+    .pkh2 .pg-home-toprow .pg-home-toprow-where {
+      letter-spacing: 0.02em;
+    }
+  }
+  /* while Home is the page, its row stands in for the site header (browser) and the app's floating buttons */
+  html:has(.pg-home-toprow) #pk-apptop {
+    display: none;
+  }
+  /* the site header sets its own display inline, so it is taken out of the flow and hidden rather than display:none */
+  html:has(.pg-home-toprow) #root .pkp > header {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  /* the row says when and where, so the hero sentence stops at the farm, and the bat lives in the row's logo */
+  .pkh2 .pg-home-what-more {
+    display: none;
+  }
+  .pkh2 .h2-oh-bat.h2-oh-bat {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .pkh2 .pg-home-what-dot {
+    display: none;
+  }
+}

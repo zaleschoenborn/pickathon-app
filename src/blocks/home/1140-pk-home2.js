@@ -392,7 +392,8 @@ window.pkClimbRank = function (C, dd) {
       var p = scroller(tk),
         se = document.scrollingElement || H,
         hd = document.querySelector('#root header'),
-        top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0),
+        hb = hd && getComputedStyle(hd).visibility !== 'hidden' ? Math.max(0, hd.getBoundingClientRect().bottom) : 0, /* Home's top row hides the site header on phones */
+        top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hb),
         y = Math.max(0, Math.round(p.scrollTop + tk.getBoundingClientRect().top - top));
       if (Math.abs(p.scrollTop - y) > 1) p.scrollTop = y;
     }
@@ -530,7 +531,7 @@ window.pkClimbRank = function (C, dd) {
         if (!tk || !p || !tk.offsetHeight) return false;
         var se = document.scrollingElement || document.documentElement,
           hd = document.querySelector('#root header'),
-          top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0),
+          top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hd && getComputedStyle(hd).visibility !== 'hidden' ? Math.max(0, hd.getBoundingClientRect().bottom) : 0),
           y = Math.max(0, Math.round(p.scrollTop + tk.getBoundingClientRect().top - top));
         if (Math.abs(p.scrollTop - y) > 1) p.scrollTop = y;
         return true;
@@ -828,10 +829,16 @@ window.pkClimbRank = function (C, dd) {
       '</div><div class="h2-oh-g" aria-hidden="true"></div>' +
       '<img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" decoding="async" aria-hidden="true">' +
       /* Zale, Nov 15: one button on the hero; Photo tour removed from Home */
+      /* Dec 23 (Zale 13:31 and 14:57, design_studio-1149): Home's top row on phones: logo, when and where, the ticket disc. Styles and
+         the rules for when it shows are in home-top-row (1146). The dates open Tickets; the place opens Plan your trip. */
+      '<div class="pg-home-toprow" data-h2="toprow"><img class="pg-home-toprow-logo" src="logo27-bat.png" alt="Pickathon 2027" width="700" height="260" decoding="async">' +
+      '<p class="pg-home-toprow-ww"><button type="button" class="pg-home-toprow-when" data-h2tix="1">Aug 5\u20138, 2027</button>' +
+      '<button type="button" class="pg-home-toprow-where" data-h2="toplan">Happy Valley, Oregon</button></p>' +
+      '<button type="button" class="pg-home-toprow-tix" data-h2tix="1" aria-label="Tickets"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg></button></div>' +
       '<div class="h2-oh-in"><h1 class="h2-d h2-oh-h1 pkp-head" id="h2-h1"><span class="h2-oh-s">Your new favorite band is playing.</span> <span class="h2-oh-s">You just haven’t met them yet.</span></h1>' +
-      '<p class="h2-oh-what">A four-day music festival on a forest farm in Happy Valley, Oregon<span> · </span><b>' +
+      '<p class="h2-oh-what">A four-day music festival on a forest farm<span class="pg-home-what-dot">.</span><span class="pg-home-what-more"> in Happy Valley, Oregon<span> · </span><b>' +
       DATES +
-      '</b></p>' +
+      '</b></span></p>' +
       '<div class="h2-oh-cta" data-h2="cta1"></div></div></section>';
     /* Zale Nov 19 00:17: the press line left the hero; it is now its own rotating section after Summer camp (hPress) */ /* Nov 15 review: the press line sits right under the hero, where a first-time visitor sees it; it no longer closes Home */
     var hP = h;
@@ -5481,6 +5488,10 @@ window.pkClimbRank = function (C, dd) {
       }
       return;
     } /* Zale Nov 12: the photo opens that neighborhood's own page (#/hood/<key>) */
+    if (a === 'toplan') {
+      go('info'); /* the top row's place line: Getting here lives in Plan your trip for now (design_studio-1149) */
+      return;
+    }
     if (a === 'allhoods') {
       /* Zale Nov 22 00:38: from Summer camp, the map opens on the chosen experience (Design Neighborhoods reads window.__pkMapXP, design_home-34) */ window.__pkMapXP =
         b.closest && b.closest('.h2-s3c') && XPF ? XPF : '';
