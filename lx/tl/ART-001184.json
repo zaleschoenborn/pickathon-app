@@ -2,7 +2,7 @@
  "art_id": "ART-001184",
  "name": "The Felice Brothers",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
@@ -208,7 +208,7 @@
     {
      "stage": "On The Farm Sessions",
      "when": "",
-     "photo": "",
+     "photo": "https://i.vimeocdn.com/video/446272164-107316dada4421c6c0aae7b81f038e7526c578784712e857c9c6d26ee5b9e543-d_1280x720?&r=pad&region=us",
      "play": "V72420666/b060f51082"
     }
    ],

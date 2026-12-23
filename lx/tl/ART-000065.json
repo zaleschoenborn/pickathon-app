@@ -2,7 +2,7 @@
  "art_id": "ART-000065",
  "name": "Automatic",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022,
   2026
@@ -15,7 +15,7 @@
  },
  "counts": {
   "beats": 12,
-  "repeats": 1,
+  "repeats": 2,
   "rooms": 2,
   "first_reach": 2,
   "with_copy_text": 4
@@ -87,7 +87,7 @@
    "copy_text": "Signal, their Stones Throw debut",
    "source": "RET:D14l-0008",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:01869",
    "copy_date": "2019",
    "when": "past",
    "future": false,
@@ -97,7 +97,7 @@
    "ital": [
     "Signal"
    ],
-   "show": true
+   "show": false
   },
   {
    "date": "2019-09",
@@ -298,13 +298,13 @@
    "source": "lineup:automatic:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
+   "photo": "https://i.vimeocdn.com/video/2224708634-32c443b6bcf05d3e0447c0370d38574a5ec8b1e53ac2e90d8f8aeeceb5fe5e3e-d_1280x720?&r=pad&region=us",
    "play": "V1245550357/d24e6a71ba",
    "sets": [
     {
      "stage": "Pumphouse",
      "when": "Thu 3 pm",
-     "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
+     "photo": "https://i.vimeocdn.com/video/2224708634-32c443b6bcf05d3e0447c0370d38574a5ec8b1e53ac2e90d8f8aeeceb5fe5e3e-d_1280x720?&r=pad&region=us",
      "play": "V1245550357/d24e6a71ba"
     },
     {

@@ -2,7 +2,7 @@
  "art_id": "ART-000262",
  "name": "Courtney Marie Andrews",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017,
   2019,
@@ -110,7 +110,7 @@
     {
      "stage": "Luna Sessions",
      "when": "Two Cold Nights in Buffalo",
-     "photo": "https://i.ytimg.com/vi/KCs0MAXSUkE/maxresdefault.jpg",
+     "photo": "https://i.vimeocdn.com/video/700756122-8cbc7274c73f19e2a6f00f22b22fec0ab5bb4dd51d767c199620c0f0ac3f1e98-d_1280x720?&r=pad&region=us",
      "play": "V268310370/7df4bd5d85"
     }
    ],

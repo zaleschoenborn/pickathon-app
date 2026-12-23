@@ -2,7 +2,7 @@
  "art_id": "ART-001307",
  "name": "Viagra Boys",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
@@ -14,7 +14,7 @@
  },
  "counts": {
   "beats": 18,
-  "repeats": 2,
+  "repeats": 3,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
@@ -56,7 +56,7 @@
    "copy_text": "Street Worms, their debut",
    "source": "RET:ORGB1-1622",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:00796",
    "copy_date": "2018",
    "when": "past",
    "future": false,
@@ -66,7 +66,7 @@
    "ital": [
     "Street Worms"
    ],
-   "show": true
+   "show": false
   },
   {
    "date": "2018",

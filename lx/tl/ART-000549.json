@@ -2,7 +2,7 @@
  "art_id": "ART-000549",
  "name": "Imarhan",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2023
  ],
@@ -14,7 +14,7 @@
  },
  "counts": {
   "beats": 8,
-  "repeats": 0,
+  "repeats": 1,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
@@ -166,7 +166,7 @@
    "copy_text": "Essam, their fourth album",
    "source": "RET:AOT1-0091",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:C88a-0007",
    "copy_date": "Jan 2026",
    "when": "past",
    "future": false,
@@ -176,7 +176,7 @@
    "ital": [
     "Essam"
    ],
-   "show": true
+   "show": false
   },
   {
    "date": "2026-01",

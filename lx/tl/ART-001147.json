@@ -2,7 +2,7 @@
  "art_id": "ART-001147",
  "name": "Terror/Cactus",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2026
  ],
@@ -66,7 +66,7 @@
     {
      "stage": "Pumphouse",
      "when": "Sun 1:30 pm",
-     "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
+     "photo": "https://i.vimeocdn.com/video/2224737215-f9807847969b588ef49dac765305c43e2af2c87a8bbf8d53aaf5b9863cf4bbe8-d_1280x720?&r=pad&region=us",
      "play": "V1245573225/50a80be1b2"
     },
     {

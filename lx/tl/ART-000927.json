@@ -2,7 +2,7 @@
  "art_id": "ART-000927",
  "name": "Patrick Watson",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
@@ -329,7 +329,7 @@
     {
      "stage": "Luna Sessions",
      "when": "Big Bird In A Small Cage",
-     "photo": "tools/lineup_2027_r1/img/0722ed944b83.jpg",
+     "photo": "https://i.vimeocdn.com/video/609189169-03ae76b315e4b70a1ccff99dd8bf0a894fbb84976dfce2768303959b6609d04c-d_1280x720?&r=pad&region=us",
      "play": "V193976348/62cc43cc6a"
     }
    ],

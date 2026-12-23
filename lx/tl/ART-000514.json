@@ -2,7 +2,7 @@
  "art_id": "ART-000514",
  "name": "Heartless Bastards",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2010,
   2012,
@@ -16,7 +16,7 @@
  },
  "counts": {
   "beats": 16,
-  "repeats": 1,
+  "repeats": 2,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 7
@@ -265,7 +265,7 @@
    "copy_text": "Arrow, the loud breakthrough, comes out",
    "source": "RET:01078",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:01167",
    "copy_date": "Feb 2012",
    "when": "past",
    "future": false,
@@ -277,7 +277,7 @@
    "ital": [
     "Arrow"
    ],
-   "show": true
+   "show": false
   },
   {
    "date": "2012-02",
