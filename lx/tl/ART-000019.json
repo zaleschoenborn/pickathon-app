@@ -2,19 +2,19 @@
  "art_id": "ART-000019",
  "name": "Adia Victoria",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/adiavictoria.html"
  },
  "counts": {
   "beats": 12,
-  "repeats": 0,
+  "repeats": 1,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
@@ -74,7 +74,7 @@
      "stage": "Treeline Stage",
      "when": "Sat 3:10 pm",
      "photo": "tools/lineup_2027_r1/img/8a3b2d51a50b.jpg",
-     "play": "YGSfEmiUWo08"
+     "play": "V1257571793/23fff8f312"
     }
    ],
    "when": "pickathon",
@@ -116,7 +116,7 @@
    "copy_text": "",
    "source": "RET:D11d-0003",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:01820",
    "when": "past",
    "future": false,
    "glyph": "record",
@@ -125,7 +125,7 @@
    "ital": [
     "First album"
    ],
-   "show": true
+   "show": false
   },
   {
    "date": "2016-05",

@@ -2,12 +2,12 @@
  "art_id": "ART-000079",
  "name": "Being Dead",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2025
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/beingdead.html"
@@ -147,20 +147,20 @@
    "source": "lineup:beingdead:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/VAe5SvE62XE/maxres2.jpg",
+   "photo": "https://i.vimeocdn.com/video/2113226389-8abfff72b3c2eeb6ae2164c5c9cc53beafbe1c468c78976e5595f3c66f66dd46-d_1280x720?&r=pad&region=us",
    "play": "V1159004667/76f4512c2d",
    "sets": [
     {
      "stage": "Slab",
      "when": "Fri 6 pm",
-     "photo": "https://i.ytimg.com/vi/VAe5SvE62XE/maxres2.jpg",
+     "photo": "https://i.vimeocdn.com/video/2113226389-8abfff72b3c2eeb6ae2164c5c9cc53beafbe1c468c78976e5595f3c66f66dd46-d_1280x720?&r=pad&region=us",
      "play": "V1159004667/76f4512c2d"
     },
     {
      "stage": "Paddock",
      "when": "Fri midnight",
      "photo": "tools/lineup_2027_r1/img/710a9153ca33.jpg",
-     "play": "Y5QAwB6BnWmA"
+     "play": "V1257596946/8ca1ff3762"
     },
     {
      "stage": "Galaxy Barn",

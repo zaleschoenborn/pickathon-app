@@ -2,19 +2,19 @@
  "art_id": "ART-000098",
  "name": "Black Mountain",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2011,
   2016
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/blackmountain.html"
  },
  "counts": {
-  "beats": 14,
+  "beats": 15,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -221,7 +221,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/b15cd2ce85bc.jpg",
-   "play": "YBv0haOXpuKc",
+   "play": "V1257572055/bdf27d97cb",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -233,13 +233,13 @@
      "stage": "Galaxy Barn",
      "when": "Sat 11:40 pm",
      "photo": "tools/lineup_2027_r1/img/b15cd2ce85bc.jpg",
-     "play": "YBv0haOXpuKc"
+     "play": "V1257572055/bdf27d97cb"
     },
     {
      "stage": "Seriously?",
      "when": "with Black Mountain",
      "photo": "https://i.ytimg.com/vi/ZTF3ugQG1_w/maxres1.jpg",
-     "play": "YZTF3ugQG1_w"
+     "play": "V1257613231/e7a879b908"
     }
    ],
    "when": "pickathon",
@@ -353,6 +353,26 @@
    "line": "Nominated for the Juno Award for Alternative Album of the Year (Destroyer).",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2022-05",
+   "y": 2022,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Stephen McBean brought back his other band, Pink Mountaintops, for Peacock Pools, with Black Mountain bandmates playing on it.",
+   "copy_text": "",
+   "source": "RET:D22P-0009",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [

@@ -2,19 +2,19 @@
  "art_id": "ART-001231",
  "name": "The War and Treaty",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/warandtreaty.html"
  },
  "counts": {
-  "beats": 21,
-  "repeats": 0,
+  "beats": 19,
+  "repeats": 1,
   "rooms": 4,
   "first_reach": 4,
   "with_copy_text": 7
@@ -63,7 +63,7 @@
    "copy_text": "Down to the River, their first EP",
    "source": "RET:02162",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:D11d-0113",
    "copy_date": "2017",
    "when": "past",
    "future": false,
@@ -73,7 +73,7 @@
    "ital": [
     "Down to the River"
    ],
-   "show": true
+   "show": false
   },
   {
    "date": "2017",
@@ -367,30 +367,6 @@
    "show": true
   },
   {
-   "date": "2023-08",
-   "y": 2023,
-   "m": 8,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Zach Bryan on Belting Bronco, Warner",
-   "copy_text": "",
-   "source": "ALB-004579",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [
-    "Released Zach Bryan on Belting Bronco"
-   ],
-   "line": "Released Zach Bryan on Belting Bronco, Warner",
-   "ital": [
-    "Released Zach Bryan"
-   ],
-   "show": false
-  },
-  {
    "date": "2025-02",
    "y": 2025,
    "m": 2,
@@ -474,28 +450,6 @@
    "line": "Released The Story of Michael and Tanya on Atlantic Outpost",
    "ital": [
     "Released The Story of Michael and Tanya"
-   ],
-   "show": false
-  },
-  {
-   "date": "2026-10",
-   "y": 2026,
-   "m": 10,
-   "kind": "after",
-   "rank": 3,
-   "checked": "yes",
-   "text": "The Hard Truth (released October 2, 2026) holds a critic score of 80 on Album of the Year from 5 reviews; top reviews:, Uncut 90, PopMatters 80.",
-   "copy_text": "",
-   "source": "RET:AOT1-0135",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "",
-   "ital": [
-    "The Hard Truth (released October 2"
    ],
    "show": false
   }

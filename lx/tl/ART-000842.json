@@ -2,19 +2,19 @@
  "art_id": "ART-000842",
  "name": "MJ Lenderman",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2023
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/mjlenderman.html"
  },
  "counts": {
-  "beats": 17,
-  "repeats": 1,
+  "beats": 19,
+  "repeats": 2,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 5
@@ -99,13 +99,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "https://i.ytimg.com/vi/ShrsOtNw52E/maxres1.jpg",
-   "play": "YShrsOtNw52E",
+   "play": "V1257588398/f081b9bfa8",
    "sets": [
     {
      "stage": "Slab",
      "when": "Fri noon",
      "photo": "https://i.ytimg.com/vi/ShrsOtNw52E/maxres1.jpg",
-     "play": "YShrsOtNw52E"
+     "play": "V1257588398/f081b9bfa8"
     },
     {
      "stage": "Woods Stage",
@@ -123,7 +123,7 @@
      "stage": "Edge Sessions",
      "when": "Wrist Watch",
      "photo": "https://i.ytimg.com/vi/MZpYms_iWS0/maxres3.jpg",
-     "play": "YMZpYms_iWS0"
+     "play": "V1257605405/9ed9d80204"
     }
    ],
    "when": "pickathon",
@@ -224,6 +224,27 @@
    "date": "2025",
    "y": 2025,
    "m": null,
+   "kind": "award_won",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Won Emerging Act of the Year, Americana Music Association",
+   "copy_text": "Americana's Emerging Act of the Year",
+   "source": "AWD:AWDM02705",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Americana's Emerging Act of the Year",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
    "kind": "tv",
    "rank": 2,
    "checked": "no",
@@ -244,20 +265,19 @@
    "date": "2025",
    "y": 2025,
    "m": null,
-   "kind": "copy_beats",
-   "rank": 3,
-   "checked": "copy",
-   "text": "Americana's Emerging Act of the Year",
-   "copy_text": "Americana's Emerging Act of the Year",
-   "copy_date": "2025",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_beats",
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Album of the Year, Americana Music Association",
+   "copy_text": "",
+   "source": "AWD:AWDM02704",
+   "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
-   "glyph": "flag",
+   "glyph": "award",
    "bold": [],
-   "line": "Americana's Emerging Act of the Year",
+   "line": "Nominated for Album of the Year, Americana Music Association",
    "ital": [],
    "show": true
   },
@@ -302,6 +322,26 @@
    "show": false
   },
   {
+   "date": "2025-02",
+   "y": 2025,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "In February 2025 it was reported that MJ Lenderman would no longer tour with Wednesday, though he would still play on their records.",
+   "copy_text": "",
+   "source": "RET:D23C-0026",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2025-04",
    "y": 2025,
    "m": 4,
@@ -319,28 +359,6 @@
    "bold": [],
    "line": "Three sold-out nights at Brooklyn Steel (1,800 cap) Apr 2025",
    "ital": [],
-   "show": false
-  },
-  {
-   "date": "2025-05",
-   "y": 2025,
-   "m": 5,
-   "kind": "after",
-   "rank": 3,
-   "checked": "yes",
-   "text": "Cover The Mirrors (released May 30, 2025) holds a critic score of 80 on Album of the Year from 3 reviews; top reviews:, New Noise Magazine 80, Uncut 70.",
-   "copy_text": "",
-   "source": "RET:AOT1-0105",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "",
-   "ital": [
-    "Cover The Mirrors (released May 30"
-   ],
    "show": false
   },
   {
@@ -382,6 +400,28 @@
    "line": "MJ Lenderman played drums on Thomas Dollbaum's album Birds of Paradise.",
    "ital": [
     "MJ Lenderman played drums"
+   ],
+   "show": false
+  },
+  {
+   "date": "2026-04",
+   "y": 2026,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "MJ Lenderman produced Tracey Nelson's album Hercules, announced in April 2026.",
+   "copy_text": "",
+   "source": "RET:D23C-0027",
+   "from": "career_points",
+   "dup_of": "RET:D21E-0051",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "MJ Lenderman produced Tracey Nelson's album Hercules, announced in April 2026.",
+   "ital": [
+    "MJ Lenderman produced Tracey Nelson's album Hercules"
    ],
    "show": false
   },

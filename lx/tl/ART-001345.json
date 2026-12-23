@@ -2,19 +2,19 @@
  "art_id": "ART-001345",
  "name": "Willie Watson",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/williewatson.html"
  },
  "counts": {
-  "beats": 10,
-  "repeats": 0,
+  "beats": 9,
+  "repeats": 1,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
@@ -98,7 +98,7 @@
    "copy_text": "",
    "source": "RET:D11d-0133",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:00407",
    "when": "past",
    "future": false,
    "glyph": "record",
@@ -107,7 +107,7 @@
    "ital": [
     "Debut solo album Folk Singer Vol. 1"
    ],
-   "show": true
+   "show": false
   },
   {
    "date": "2014",
@@ -221,15 +221,15 @@
    "date": "2024",
    "y": 2024,
    "m": null,
-   "kind": "copy_beats",
+   "kind": "after",
    "rank": 3,
-   "checked": "copy",
-   "text": "A self-titled album of original songs",
+   "checked": "yes",
+   "text": "Willie Watson's self-titled album, released in late 2024, is his first solo album with original songs.",
    "copy_text": "A self-titled album of original songs",
-   "copy_date": "2024",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_beats",
+   "source": "RET:D23J-0001",
+   "from": "career_points",
    "dup_of": "",
+   "copy_date": "2024",
    "when": "past",
    "future": false,
    "glyph": "record",
@@ -237,30 +237,6 @@
    "line": "A self-titled album of original songs",
    "ital": [],
    "show": true
-  },
-  {
-   "date": "2024-09",
-   "y": 2024,
-   "m": 9,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Willie Watson on Little Operation Records, Thirty Tigers",
-   "copy_text": "",
-   "source": "ALB-005446",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [
-    "Released Willie Watson on Little Operation Records"
-   ],
-   "line": "Released Willie Watson on Little Operation Records, Thirty Tigers",
-   "ital": [
-    "Released Willie Watson"
-   ],
-   "show": false
   }
  ],
  "rooms": [

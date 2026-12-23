@@ -2,19 +2,19 @@
  "art_id": "ART-001307",
  "name": "Viagra Boys",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/viagraboys.html"
  },
  "counts": {
   "beats": 18,
-  "repeats": 2,
+  "repeats": 3,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
@@ -56,7 +56,7 @@
    "copy_text": "Street Worms, their debut",
    "source": "RET:ORGB1-1622",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:00796",
    "copy_date": "2018",
    "when": "past",
    "future": false,
@@ -66,7 +66,7 @@
    "ital": [
     "Street Worms"
    ],
-   "show": true
+   "show": false
   },
   {
    "date": "2018",
@@ -363,27 +363,6 @@
    "date": "2025",
    "y": 2025,
    "m": null,
-   "kind": "copy_after",
-   "rank": 3,
-   "checked": "copy",
-   "text": "Their own label, Shrimptech",
-   "copy_text": "Their own label, Shrimptech",
-   "copy_date": "2025",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_after",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "flag",
-   "bold": [],
-   "line": "Their own label, Shrimptech",
-   "ital": [],
-   "show": true
-  },
-  {
-   "date": "2025",
-   "y": 2025,
-   "m": null,
    "kind": "list",
    "rank": 6,
    "checked": "yes",
@@ -419,6 +398,27 @@
    "line": "",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2025-04",
+   "y": 2025,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Viagra Boys run their own label and company, Shrimptech Enterprises; their 2025 world tour began at Coachella and ended 60 dates later at London's Alexandra Palace.",
+   "copy_text": "Their own label, Shrimptech",
+   "source": "RET:D23C-0020",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Their own label, Shrimptech",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [

@@ -2,18 +2,18 @@
  "art_id": "ART-000878",
  "name": "Nathaniel Rateliff & The Night Sweats",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/nathanielrateliffthenightsweats.html"
  },
  "counts": {
-  "beats": 19,
+  "beats": 20,
   "repeats": 0,
   "rooms": 5,
   "first_reach": 5,
@@ -292,7 +292,7 @@
      "stage": "Woods Stage",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/4c2a4479d811.jpg",
-     "play": "YtQmZaxper00"
+     "play": "V1257580161/e37bea606e"
     },
     {
      "stage": "Set",
@@ -304,7 +304,7 @@
      "stage": "On The Farm Sessions",
      "when": "And It&#x27;s Still Alright",
      "photo": "https://i.ytimg.com/vi/PZ2zFF-I7e0/maxresdefault.jpg",
-     "play": "YPZ2zFF-I7e0"
+     "play": "V1257603800/f37a56bf0d"
     }
    ],
    "when": "pickathon",
@@ -332,6 +332,26 @@
    "glyph": "tv",
    "bold": [],
    "line": "On Saturday Night Live",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2020-02",
+   "y": 2020,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Nathaniel Rateliff started his solo album And It's Still Alright at the Cottage Grove, Oregon, studio of Richard Swift, the late friend who was meant to produce it.",
+   "copy_text": "",
+   "source": "RET:D22O-0003",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
    "ital": [],
    "show": false
   },

@@ -2,18 +2,18 @@
  "art_id": "ART-000397",
  "name": "Elephant Revival",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2024
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/elephantrevival.html"
  },
  "counts": {
-  "beats": 5,
+  "beats": 6,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -43,18 +43,38 @@
    "show": true
   },
   {
+   "date": "2016-06",
+   "y": 2016,
+   "m": 6,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Elephant Revival's tour bus caught fire in North Carolina in June 2016.",
+   "copy_text": "",
+   "source": "RET:D23C-0023",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Elephant Revival's tour bus caught fire in North Carolina in June 2016.",
+   "ital": [],
+   "show": true
+  },
+  {
    "date": "2018-05",
    "y": 2018,
    "m": 5,
-   "kind": "copy_before",
+   "kind": "before",
    "rank": 3,
-   "checked": "copy",
-   "text": "A goodbye night at Red Rocks",
+   "checked": "yes",
+   "text": "Elephant Revival closed an era with a farewell show at Red Rocks in May 2018.",
    "copy_text": "A goodbye night at Red Rocks",
-   "copy_date": "May 2018",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_before",
+   "source": "RET:D23C-0024",
+   "from": "career_points",
    "dup_of": "",
+   "copy_date": "May 2018",
    "when": "past",
    "future": false,
    "glyph": "flag",
@@ -97,7 +117,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/427a27587d57.jpg",
-   "play": "YMrqlI3mk818",
+   "play": "V1257593177/68bdef7196",
    "sets": [
     {
      "stage": "Paddock",
@@ -115,7 +135,7 @@
      "stage": "Edge",
      "when": "Sat 11 pm",
      "photo": "https://i.ytimg.com/vi/MrqlI3mk818/maxres1.jpg",
-     "play": "YMrqlI3mk818"
+     "play": "V1257593177/68bdef7196"
     },
     {
      "stage": "Woods Stage",

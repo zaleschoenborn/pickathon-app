@@ -2,13 +2,13 @@
  "art_id": "ART-000446",
  "name": "Forty Feet Tall",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2025,
   2026
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/fortyfeettall.html"
@@ -42,20 +42,20 @@
    "source": "lineup:fortyfeettall:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/VAe5SvE62XE/maxres2.jpg",
+   "photo": "https://i.vimeocdn.com/video/2113206497-1ebc207a032cf565d4ff7c85075818fc75d7d6406ea644727a7cbab94ae0e7c0-d_1280x720?&r=pad&region=us",
    "play": "V1158990823/c173732c7b",
    "sets": [
     {
      "stage": "Slab",
      "when": "Fri 3 pm",
-     "photo": "https://i.ytimg.com/vi/VAe5SvE62XE/maxres2.jpg",
+     "photo": "https://i.vimeocdn.com/video/2113206497-1ebc207a032cf565d4ff7c85075818fc75d7d6406ea644727a7cbab94ae0e7c0-d_1280x720?&r=pad&region=us",
      "play": "V1158990823/c173732c7b"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sat 1 pm",
      "photo": "tools/lineup_2027_r1/img/1d706329355e.jpg",
-     "play": "Yukxe92vbnTU"
+     "play": "V1257597529/aa3379b5fc"
     },
     {
      "stage": "Cherry Hill",

@@ -2,12 +2,12 @@
  "art_id": "ART-000855",
  "name": "Mount Moriah",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/mountmoriah.html"
@@ -120,7 +120,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/6a5ed7049b44.jpg",
-   "play": "YkngYkGE6kvA",
+   "play": "V1257574528/6fe9a1b463",
    "sets": [
     {
      "stage": "Woods Stage",
@@ -132,7 +132,7 @@
      "stage": "Mt Hood Stage",
      "when": "Sun 2:10 pm",
      "photo": "tools/lineup_2027_r1/img/b22ce5b8da07.jpg",
-     "play": "YkngYkGE6kvA"
+     "play": "V1257574528/6fe9a1b463"
     },
     {
      "stage": "Old Growth Sessions",
@@ -142,9 +142,9 @@
     },
     {
      "stage": "Luna Sessions",
-     "when": "Luna 2016- Broadcast Cut",
-     "photo": "https://i.vimeocdn.com/video/586299575-2fbf26a6f9e6dbac35b26df382573501b4d1429d4170b8c73364ea34aa6aad5e-d_1280x720.jpg",
-     "play": "V178606115/5506f3f9ca"
+     "when": "Miracle Temple Holiness",
+     "photo": "https://i.ytimg.com/vi/282OXXkfXjw/maxresdefault.jpg",
+     "play": "V1257574357/38424bf434"
     }
    ],
    "when": "pickathon",

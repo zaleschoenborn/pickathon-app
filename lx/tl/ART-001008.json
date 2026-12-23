@@ -2,18 +2,18 @@
  "art_id": "ART-001008",
  "name": "Robbie Fulks",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/robbiefulks.html"
  },
  "counts": {
-  "beats": 14,
+  "beats": 15,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -323,6 +323,28 @@
     "Now Then comes"
    ],
    "show": true
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Robbie Fulks released Now Then and wrote about how each song on it came together on his own site.",
+   "copy_text": "",
+   "source": "RET:D22O-0004",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Robbie Fulks"
+   ],
+   "show": false
   },
   {
    "date": "2026-11",

@@ -2,12 +2,12 @@
  "art_id": "ART-000786",
  "name": "Margo Cilker",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/margocilker.html"
@@ -87,13 +87,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/3bf983588123.jpg",
-   "play": "YuWornRxbsJE",
+   "play": "V1257584987/b89d44346b",
    "sets": [
     {
      "stage": "Paddock",
      "when": "Fri 8 pm",
      "photo": "tools/lineup_2027_r1/img/3bf983588123.jpg",
-     "play": "YuWornRxbsJE"
+     "play": "V1257584987/b89d44346b"
     },
     {
      "stage": "Woods Stage",
@@ -111,7 +111,7 @@
      "stage": "Lucky Barn",
      "when": "Sun 2 pm",
      "photo": "tools/lineup_2027_r1/img/3d9f2c09e136.jpg",
-     "play": "YCgTq89wbEC0"
+     "play": "V1257585160/02ce316932"
     },
     {
      "stage": "Pumphouse Sessions",

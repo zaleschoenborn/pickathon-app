@@ -2,18 +2,18 @@
  "art_id": "ART-001067",
  "name": "Sharon Van Etten",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/sharonvanetten.html"
  },
  "counts": {
-  "beats": 23,
+  "beats": 24,
   "repeats": 1,
   "rooms": 4,
   "first_reach": 4,
@@ -225,7 +225,7 @@
      "stage": "Set",
      "when": "",
      "photo": "",
-     "play": "YbcZSlhtG0mY"
+     "play": "V1257567405/3d96da4486"
     }
    ],
    "when": "pickathon",
@@ -402,28 +402,6 @@
    "show": false
   },
   {
-   "date": "2021-03",
-   "y": 2021,
-   "m": 3,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released OH NO on Polyvinyl",
-   "copy_text": "",
-   "source": "ALB-003029",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Released OH NO on Polyvinyl",
-   "ital": [
-    "Released OH NO"
-   ],
-   "show": false
-  },
-  {
    "date": "2022",
    "y": 2022,
    "m": null,
@@ -462,6 +440,46 @@
    "line": "",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2022-05",
+   "y": 2022,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Sharon Van Etten has said she was about to pursue a psychology degree at Brooklyn College when she was asked to audition for The OA.",
+   "copy_text": "",
+   "source": "RET:D23C-0005",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2022-05",
+   "y": 2022,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "By 2022 Sharon Van Etten had made Los Angeles her adoptive home.",
+   "copy_text": "",
+   "source": "RET:D23E-0004",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "By 2022 Sharon Van Etten had made Los Angeles her adoptive home.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2023-02",

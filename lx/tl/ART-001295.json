@@ -2,18 +2,18 @@
  "art_id": "ART-001295",
  "name": "Unknown Mortal Orchestra",
  "built": "2026-12-23",
- "rules": "tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "rules": "tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014
  ],
  "sources": {
-  "career_points": "sha a1254974",
+  "career_points": "sha 104c18c6",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/unknownmortalorchestra.html"
  },
  "counts": {
-  "beats": 20,
+  "beats": 19,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -313,30 +313,6 @@
    "line": "Released IC-01 Hanoi on Jagjaguwar",
    "ital": [
     "Released IC-01 Hanoi"
-   ],
-   "show": false
-  },
-  {
-   "date": "2019-12",
-   "y": 2019,
-   "m": 12,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Free Nationals on OBE, EMPIRE",
-   "copy_text": "",
-   "source": "ALB-002417",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [
-    "Released Free Nationals on OBE"
-   ],
-   "line": "Released Free Nationals on OBE, EMPIRE",
-   "ital": [
-    "Released Free Nationals"
    ],
    "show": false
   },
