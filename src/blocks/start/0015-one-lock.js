@@ -65,12 +65,12 @@
   var L = [];
   function scr() { return document.getElementById('pk-scroll-phone'); }
   function col(e) { while (e) { var c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; e = e.parentElement || (e.getRootNode && e.getRootNode().host); } return '#2B2628'; }
-  function add(op, C, B, lu) {
-    var f = op._s1l;
+  function add(op, C, B, lu, X) {
+    var f = op._s1l; X = X || {};
     if (!f) {
-      if (!matchMedia('(max-width:899px)').matches) return;
+      if (!matchMedia('(max-width:899px)').matches) return null;
       var R = op.getRootNode(); if (!(R.getElementById && R.getElementById('s1-lock'))) { var st = document.createElement('style'); st.id = 's1-lock'; st.textContent = CSS; (R.head || R).appendChild(st); }
-      f = op._s1l = { op: op, C: C, B: B, lu: lu, T: C.querySelector('.ds-grow') };
+      f = op._s1l = { op: op, C: C, B: B, lu: lu, T: X.T || C.querySelector('.ds-grow'), sc: X.sc || null, X: X };
       lu.style.setProperty('--s1bg', col(lu)); lu.style.setProperty('--s1lp', (parseFloat(getComputedStyle(lu).paddingLeft) || 0) + 'px');
       f.dim = document.createElement('i'); f.dim.className = 's1dim'; f.dim.style.background = col(lu); op.insertBefore(f.dim, op.firstChild);
       f.cap = document.createElement('p'); f.cap.className = 's1cap'; f.sp = document.createElement('div'); f.sp.className = 's1sp';
@@ -83,7 +83,9 @@
       }, true);
       L.push(f);
     }
+    if (X.T) f.T = X.T;
     words(f); move(f);
+    return f;
   }
   /* the title says what is picked; one size, whatever the page, that fits between Back and the ticket */
   function words(f) {
@@ -92,26 +94,26 @@
     if (x && t && t.textContent !== x) t.textContent = x;
     if (x && s && s.textContent !== x) s.textContent = x;
     if (t && x && (f.tx !== x || f.tw !== C.clientWidth) && C.clientWidth) {
-      f.tx = x; f.tw = C.clientWidth; var room = C.clientWidth - 32 - 76 - 46;
-      f.op.style.setProperty('--s1tf', '21px'); var w = t.scrollWidth, z = w > room ? Math.max(15, Math.floor(21 * room / w * 10) / 10) : 21;
+      f.tx = x; f.tw = C.clientWidth; var room = C.clientWidth - 32 - 76 - 58;
+      f.op.style.setProperty('--s1tf', '21px'); var w = t.scrollWidth, z = w > room ? Math.max(13, Math.floor(21 * room / w * 10) / 10) : 21;
       f.op.style.setProperty('--s1tf', z + 'px'); f.lu.style.setProperty('--s1tf', z + 'px');
       if (document.fonts && document.fonts.status !== 'loaded') f.tx = '';
     }
     /* one season and nothing to choose: the panel is its title (Zale 16:26, series with and without seasons) */
-    var ch = B.querySelector('.ds-wch'), nr = !!ch && ch.querySelectorAll('.sx-chip').length < 2;
+    var ch = B.querySelector('.ds-wch'), nr = f.X.nr || (!!ch && ch.querySelectorAll('.sx-chip').length < 2);
     if (f.nr !== nr) { f.nr = nr; B.classList.toggle('s1nr', nr); [C, f.lu].forEach(function (e) { e.style.setProperty('--s1rw', nr ? '0px' : (GAP + ROW) + 'px'); }); }
     var sc = f.lu.classList.contains('sch'), n = (C.textContent || '').match(/(\d+)\s+(acts?|sets?|episodes?|films?|videos?|classes|dinners?|vendors?)\b/i), c2 = B.querySelector('.lub-c'), m = c2 && /of (\d+)/.exec(c2.textContent || '');
     var day = sc && B.querySelector('.pkpl-gsbj.on'), cp = day ? (day.getAttribute('aria-label') || '').split(' ')[0] : m ? 'All ' + m[1] + ' acts' : n ? n[0] : '';
-    if (cp && f.cap.textContent !== cp) f.cap.textContent = cp;
+    if (f.X.cap) cp = f.X.cap(); if (cp && f.cap.textContent !== cp) f.cap.textContent = cp;
     B.classList.toggle('s1sc', sc);
     var rail = sc && B.querySelector('.sgb .pkpl-sgrw'), rl = rail ? rail.offsetHeight : 0;
     if (f.rl !== rl) { f.rl = rl; B.style.setProperty('--s1rl', rl + 'px'); }
-    var sp = sc ? '0px' : ''; if (f.sp.style.height !== sp) f.sp.style.height = sp;
+    var sp = sc ? '0px' : f.X.sp ? f.X.sp() : ''; if (f.sp.style.height !== sp) f.sp.style.height = sp;
     var cb = Math.round(f.op.getBoundingClientRect().bottom - C.getBoundingClientRect().top + 14) + 'px'; if (f.cb !== cb) { f.cb = cb; f.op.style.setProperty('--ds-capb', cb); }
   }
   var S = window.__s1LkS = { any: false, ns: false, pm: 0 };
   function move(f) {
-    if (!f.op.isConnected || !f.op.offsetHeight) return;
+    if (!f.op.isConnected || !f.op.offsetHeight || !f.T) return;
     var or = f.op.getBoundingClientRect(), br = f.B.getBoundingClientRect(), y = Math.max(0, Math.round(-or.top));
     /* the panel's bottom edge is where the bar's own row ends: locked when the bar has reached its place */
     var P = parseFloat(getComputedStyle(f.B).top) || 0, hl = HL - (f.nr ? GAP + ROW : 0), b0 = or.bottom - (hl + GAP), on = y > 0 && b0 <= P + 0.5, h0 = f.C.offsetHeight, y1 = or.height - GAP - h0 - P, y2 = or.height - hl - GAP - P;
@@ -136,17 +138,19 @@
   }
   window.__s1LockPass = pass;
   window.__s1Lock = add;
+  window.__s1Rest = function () { clearTimeout(idle); idle = setTimeout(rest, 60); };
+  window.__s1LockMove = function (f) { f.oy = null; words(f); move(f); };
   /* two resting places. When the scroll has come to rest between them, it goes on to the one it was heading for */
   var tch = false, last = 0, dir = 1, idle = 0, busy = 0;
   function cur() { return L.filter(function (f) { return f.op.isConnected && f.op.offsetHeight; })[0]; }
-  function go(f, lock) { var s = scr(); if (!s) return; var top = s.scrollTop - f.y + (lock ? Math.ceil(f.y2) + 1 : 0); busy = Date.now() + 700; s.scrollTo({ top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+  function go(f, lock) { var s = f.sc || scr(); if (!s) return; var top = s.scrollTop - f.y + (lock ? Math.ceil(f.y2) + 1 : 0); busy = Date.now() + 700; s.scrollTo({ top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
   function rest() {
     if (tch || Date.now() < busy || window.__s1Hold) return;
-    var f = cur(); if (!f || f.y <= 1 || f.y >= f.y2) return;
+    var f = cur(); if (!f || (f.X.still && f.X.still()) || f.y <= 1 || f.y >= f.y2) return;
     var p = f.y / f.y2; go(f, dir > 0 ? p > .12 : p > .88);
   }
   document.addEventListener('scroll', function (e) {
-    var s = scr(); if (!s || e.target !== s) return;
+    var f0 = cur(), s = f0 && f0.sc || scr(); if (!s || e.target !== s) return;
     var t = s.scrollTop; if (t !== last) dir = t > last ? 1 : -1; last = t;
     clearTimeout(idle); idle = setTimeout(rest, 130);
   }, { capture: true, passive: true });

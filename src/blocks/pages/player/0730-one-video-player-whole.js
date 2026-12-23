@@ -2833,7 +2833,7 @@
        stopped at; a finished episode starts the next one */
     RS = null;
     try {
-      if (!(i0 > 0) && ctx && ctx.key && !/^lu/.test(ctx.key)) {
+      if (i0 == null && ctx && ctx.key && !/^lu/.test(ctx.key)) {
         var rs0 = JSON.parse(localStorage.getItem('pk-res-' + ctx.key) || 'null');
         if (rs0 && rs0.u && Date.now() - (rs0.at || 0) < 1000 * 60 * 60 * 24 * 60) {
           for (var r0 = 0; r0 < Q.length; r0++) if (Q[r0] && Q[r0].u === rs0.u) { i = r0; if (rs0.t > 20) RS = { u: rs0.u, t: rs0.t }; break; }
@@ -3909,7 +3909,7 @@
     try {
       k = window.__lxKey('act', { n: a, y: shm && (shm.key === 'lu27' || shm.place) ? '' : y || '' }) || '';   /* Dec 13 (Zale): in the lineup player the notes are the act's whole-career liner notes */
     } catch (e) {}
-    return k;
+    return k === 'wait' ? k : k.replace(/-y\d{4}$/, '');   /* Dec 22: one page per act, whatever year it was opened from */
   }
   function phSlug(k) {
     return String(k || '')
@@ -6439,6 +6439,7 @@
   }
   /* the liner notes: the artist page's own notes (story, dated points, room markers, the Pickathon year card with its sets), in place */
   function phLnLoad(k) {
+    k = String(k || '').replace(/-y\d{4}$/, '');   /* Dec 22: one page per act. The pages for a single year still wear the first liner notes design */
     if (LNF[k] && LNC) return Promise.resolve(LNF[k]);
     var get = function (u) {
       return fetch(u).then(function (r) {
@@ -6900,7 +6901,7 @@
   function phFitAll() {
     try { [].forEach.call(o.querySelectorAll('.pk-vo-shf.lu .t b, .pk-vo-ln .pk-vo-lnh.lu .t b'), phFit); } catch (x) {}
   }
-  function phTLMerge(root, k) {
+  function phTLMerge(root, k, html) {
     if (dskOn() || dskMQ()) return;
     dcTLLoad(String(k || '').replace(/^a\//, '')).then(function (T) {
       var ol = root.querySelector('ol.ap2-line-l');
@@ -6909,8 +6910,9 @@
          feed; the timeline here is whole, so the drawer goes and any later Pickathon year it held takes its place by date. */
       var old = ol.querySelectorAll(':scope > li.ap2-m').length, rst = root.querySelector('details.ap2f-rest');
       if (rst) { [].forEach.call(rst.querySelectorAll('ol>li'), function (li) { ol.appendChild(li); }); rst.remove(); }
-      if (!T) return;
-      var it = dcFromTL(T, { beats: [] });
+      /* Dec 22: an act without its own timeline file wears the same line, rings and room steps, from the beats its page holds */
+      var it = T ? dcFromTL(T, { beats: [] }) : [].concat.apply([], dcParse(html || '').beats.map(function (b) { var tl = { kind: 'tier', t: b.t, tier: b.tier, label: 'Now playing ' + String(b.tier || '').toLowerCase() }; return b.kind === 'tier' ? [tl] : b.tier ? [tl, b] : [b]; }));
+      if (!it || !it.length) return;
       var pk = {};
       [].forEach.call(ol.querySelectorAll(':scope > li.ap2-s'), function (li) { pk[li.getAttribute('data-sy')] = li; });
       var pys = Object.keys(pk).sort(), first = pys[0] || '9999';
@@ -6929,6 +6931,8 @@
         return !recs.some(function (r) { var yr = +String(r.y).slice(-4); if (Math.abs(yr - yb) > 1) return false; var tr = toks(r.tx); return tb.some(function (w) { return tr.indexOf(w) >= 0; }); });
       });
       it = it.filter(function (b) { if (b.kind !== 'rec') return true; var key = b.y; if (seenRec[key]) { if (String(b.tx).length > String(seenRec[key].tx).length) seenRec[key].tx = b.tx; return false; } seenRec[key] = b; return true; });
+      /* the rooms only ever grow, and steps in a row are one step: the biggest (Zale Dec 22 12:41) */
+      var tm9 = 0; it = it.filter(function (b, n) { if (b.kind !== 'tier') return true; for (var q = n + 1; q < it.length && it[q].kind === 'tier'; q++) if ((it[q].t || 0) >= (b.t || 0)) return false; for (q = n - 1; q >= 0 && it[q].kind === 'tier'; q--) if ((it[q].t || 0) > (b.t || 0)) return false; if ((b.t || 0) <= tm9) return false; tm9 = b.t || 0; return true; });
       it.forEach(function (b) {
         if (b.kind === 'pk') {
           var li = pk[b.y];
@@ -7153,7 +7157,7 @@
      act's notes read like the desktop card. "About <act>", the one-line headline over the story, then the facts: the Pickathon years,
      the places they played with each place's mark (two lines at most, however many summers), Follow in the one round style, and Watch
      all beside Listen as one row. The timeline and If you like follow as before. */
-  var ABS = { 'mt hood stage': 'mountain_stage', 'mt. hood stage': 'mountain_stage', 'mountain stage': 'mountain_stage', 'the slab': 'slab', 'the edge': 'edge', 'on the farm': 'on_the_farm', 'on the farm sessions': 'on_the_farm' };
+  var ABS = { 'mt hood stage': 'mountain_stage', 'mt. hood stage': 'mountain_stage', 'mountain stage': 'mountain_stage', 'mountain view stage': 'mountain_stage', 'mountain view': 'mountain_stage', 'mt hood': 'mountain_stage', 'starlight': 'starlight_stage', 'treeline': 'treeline_stage', 'woods': 'woods_stage', 'lucky': 'lucky_barn', 'the slab': 'slab', 'the edge': 'edge', 'on the farm': 'on_the_farm', 'on the farm sessions': 'on_the_farm' };
   /* Zale Dec 21 15:36: Listen remembers the visitor's music app. The first tap asks once (the sitewide chooser), every tap after opens
      the act's Pickathon year playlist in that app, and the button carries that app's mark. With no year playlist the act's own link opens */
   var LSV = { sp: 'Spotify', am: 'Apple Music', yt: 'YouTube Music', az: 'Amazon Music', td: 'Tidal' };
@@ -7206,10 +7210,13 @@
       if (k) k.style.display = 'none';
     } catch (x) {}
   }
+  /* ONE ARTIST BODY (Zale Dec 22 16:57; drawn Dec 21, "artist page phone" and picture 4). Whatever feed an act has, the notes always read:
+     headline, story and Read more, At Pickathon, Played, Follow, Watch all and Listen, The road so far, timeline, If you like.
+     A part with nothing to say is not there; nothing ever changes place. One headline heads the story; a second, different one heads the road. */
   function phAbout(root, html, host) {
     try { gbStyle(root); } catch (x) {}
-    var top = root.querySelector('.ap2-top'), story = root.querySelector('.ap2f-story');
-    if (!top || !story || root.querySelector('.ds-ab-f')) return;
+    var S = root.querySelector('section.ap2'), top = root.querySelector('.ap2-top');
+    if (!S || !top || root.querySelector('.ds-ab')) return;
     var F = dcParse(html), E = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var nm = ((root.querySelector('.ap2-htx h1') || {}).textContent || '').trim();
     var st = document.createElement('style'); st.textContent =
@@ -7226,38 +7233,67 @@
       '.ds-ab-b{display:flex;gap:10px;margin:20px 0 30px}'+'.ap2f-tk.ds-ab-rd{padding-top:22px;border-top:1px solid #5A5254}' + '.ds-ab-b{display:flex}.ds-ab-b>*:not(#pkz){flex:1 1 0!important;min-width:0!important;height:50px!important;margin:0!important;border-radius:25px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;padding:0 12px!important;white-space:nowrap}' +
       '.ds-ab-b .ap2f-all:not(#pkz){background:#F2CF62!important;color:#1E1A1C!important;border:0!important}.ds-ab-b .ap2f-all svg{fill:#1E1A1C!important}' +
       '.ds-ab-b .ap2f-ls:not(#pkz){background:transparent!important;color:#F2EDE3!important;border:0!important;box-shadow:inset 0 0 0 1.5px #F2EDE3!important}' +
-      '.ap2f-fol.ds-ab-moved,.ap2f-act.ds-ab-moved{display:none!important}';
+      '.ap2f-fol.ds-ab-moved,.ap2f-act.ds-ab-moved{display:none!important}' +
+      '.ds-ab{display:block;padding:2px 0 0}.ds-ab-h:not(#pkz#pkz){margin:6px 0 10px!important}.ds-ab .ap2f-story{margin:0!important;padding:0!important}.ds-ab .ap2f-story:empty{display:none}' +
+      '.ds-ab>.ds-ab-f:first-child{margin-top:4px;border-top:0}.ds-ab-f:empty{display:none}.ds-ab-old:not(#pkz#pkz#pkz#pkz){display:none!important}' +
+      '.ds-ab-rh:not(#pkz#pkz){margin:6px 0 24px!important;font:800 22px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;color:#F2EDE3!important;letter-spacing:-.005em!important;text-transform:none!important}.ap2f-tk.ds-ab-rd:not(#pkz#pkz){display:block!important;margin:30px 0 6px!important;padding:24px 0 0!important}.ds-ab-b:not(#pkz){margin:20px 0 0!important}.ds-ab .ap2f-more>p{margin:12px 0 0}.ap2f-tk.ds-ab-rd.solo:not(#pkz#pkz){margin-bottom:22px!important}';
     root.appendChild(st);
-    var f = document.createElement('div'); f.className = 'ds-ab-f';
-    var h = '';
-    var yrs = F.years.filter(function (y, k) { return y && F.years.indexOf(y) === k; });
+    var B = document.createElement('div'); B.className = 'ds-ab'; top.parentNode.insertBefore(B, top);
+    /* 1 and 2: headline and story */
+    var story = root.querySelector('.ap2f-story');
+    if (!story) {   /* a DJ, a class or a dinner carries its words as a short bio */
+      story = document.createElement('div'); story.className = 'ap2f-story';
+      var bio = [].slice.call(S.querySelectorAll('.pv-bio')), rest = [];
+      bio.forEach(function (p, k) { p.className = ''; if (k) rest.push(p); else story.appendChild(p); });
+      /* the first timelines carried the story as paragraphs on the line: it belongs up here */
+      if (!bio.length) [].forEach.call(S.querySelectorAll('ol.ap2-line-l>li.ap2-b'), function (li, k) { [].slice.call(li.querySelectorAll('p')).forEach(function (p) { if (story.firstChild) rest.push(p); else story.appendChild(p); }); li.remove(); });
+      if (rest.length) { var dt = document.createElement('details'); dt.className = 'ap2f-more'; dt.innerHTML = '<summary><span class="o">Read more</span><span class="c">Show less</span></summary>'; rest.forEach(function (p) { dt.appendChild(p); }); story.appendChild(dt); }
+      var ol0 = S.querySelector('.pv-ol'); if (ol0) { var sy = GB.el && GB.el.querySelector('.ds-gsty'); if (sy && !(sy.textContent || '').trim()) { sy.textContent = ol0.textContent.trim(); gbFit(); } ol0.classList.add('ds-ab-old'); }
+    }
+    B.appendChild(story);
+    /* 3: the facts */
+    var f = document.createElement('div'); f.className = 'ds-ab-f'; var h = '';
+    var yrs = F.years.filter(function (y, k) { return y && F.years.indexOf(y) === k; }), stg = F.stages.slice();
+    var pls = S.querySelector('.ap2-pls');
+    if (pls) {   /* an older feed names its years and places only in its set list */
+      if (!yrs.length) { yrs = ((pls.querySelector('.ap2-plk') || {}).textContent || '').match(/\b(?:19|20)\d\d\b/g) || []; if (!yrs.length) { var sy2 = PH.k && /-y(\d{4})$/.exec(PH.k); if (sy2) yrs = [sy2[1]]; } }
+      if (!stg.length) [].forEach.call(pls.querySelectorAll('.ap2-pr[data-sstage]'), function (r) { var n = r.getAttribute('data-sstage'); if (n && stg.indexOf(n) < 0) stg.push(n); });
+    }
     if (yrs.length) h += '<div class="ds-ab-r"><b>At Pickathon</b><span>' + E(yrs.join(' \u00b7 ')) + '</span></div>';
-    if (F.stages.length) {
-      h += '<div class="ds-ab-r"><b>Played</b><span class="ds-ab-pl">' + F.stages.map(function (n) {
+    if (stg.length) {
+      h += '<div class="ds-ab-r"><b>Played</b><span class="ds-ab-pl">' + stg.map(function (n) {
         var k = String(n).toLowerCase().trim(), sl = ABS[k] || k.replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
         return '<i><img src="tools/lineup_2027_r1/img/series_svg/gold/' + E(sl) + '.svg" alt="" onerror="this.remove()">' + E(String(n).replace(/ Stage$/, '')) + '</i>';
       }).join('') + '</span></div>';
     }
     f.innerHTML = h;
-    var soc = root.querySelectorAll('.ap2f-fol .ap2-sc');
-    if (soc.length) { var fo = document.createElement('div'); fo.className = 'ds-ab-fo'; fo.innerHTML = '<b>Follow</b>'; [].forEach.call(soc, function (a) { fo.appendChild(a); }); f.appendChild(fo); var fs = root.querySelector('.ap2f-fol'); if (fs) fs.classList.add('ds-ab-moved'); }
-    story.parentNode.insertBefore(f, story.nextSibling);
-    var all = root.querySelector('.ap2f-all'), ls = root.querySelector('.ap2f-ls'), act = root.querySelector('.ap2f-act');
+    var soc = root.querySelectorAll('.ap2f-fol .ap2-sc,.ap2-soc a.ap2-sc');
+    if (soc.length) { var fo = document.createElement('div'); fo.className = 'ds-ab-fo'; fo.innerHTML = '<b>Follow</b>'; [].forEach.call(soc, function (a) { var t = a.querySelector('span'); if (t) { a.setAttribute('aria-label', a.getAttribute('aria-label') || t.textContent); t.remove(); } fo.appendChild(a); }); f.appendChild(fo); }
+    B.appendChild(f);
+    /* 4: Watch all and Listen */
+    var all = root.querySelector('.ap2f-all'), ls = root.querySelector('.ap2f-ls');
+    if (!all) { var pb = root.querySelector('.ap2-hero .ap2-play[data-aplay]'), pn = pb && +((/(\d+)/.exec(pb.textContent) || [])[1] || 0); if (pn > 1) { all = pb; all.className = 'ap2f-all'; all.querySelector('span').textContent = 'Watch all ' + pn; } }
+    if (all && +((/(\d+)/.exec(all.textContent) || [])[1] || 2) < 2) { all.classList.add('ds-ab-old'); all = null; }   /* one video: it is the one playing */
     if (all || ls) {
       var b = document.createElement('div'); b.className = 'ds-ab-b';
       if (all) { var sp = all.querySelector('span'); if (sp) sp.textContent = sp.textContent.replace(/\s*videos?$/i, ''); b.appendChild(all); }
       if (ls) { b.appendChild(ls); try { lsWire(ls, yrs); } catch (x) {} }
-      f.parentNode.insertBefore(b, f.nextSibling);
-      if (act && !act.children.length) act.classList.add('ds-ab-moved');
+      B.appendChild(b);
     }
-    var tk = root.querySelector('.ap2f-tk'); if (tk) { tk.textContent = 'The road so far'; tk.classList.add('ds-ab-rd'); }   /* the desktop card's name for the timeline */
-    /* the label outside reads "About <act>"; the headline comes from the act's story record */
+    ['.ap2f-fol', '.ap2f-act', '.ap2-soc', '.ap2-pls'].forEach(function (q) { [].forEach.call(S.querySelectorAll(q), function (e) { e.classList.add('ds-ab-old'); }); });
+    /* 5: the road. The label is always there when a timeline is */
+    var line = S.querySelector('ol.ap2-line-l'), tk = S.querySelector('.ap2-kick'), hk = S.querySelector('.ap2f-hook'), hx = hk ? (hk.textContent || '').trim() : '';
+    if (hk) hk.classList.add('ds-ab-old');
+    if (tk) { if (line) { tk.textContent = 'The road so far'; tk.className = 'ap2-kick ap2f-tk ds-ab-rd solo'; } else tk.classList.add('ds-ab-old'); }
+    S.classList.add('ap2f');
     try { var lk = host.closest('.nts') || (host.parentNode && host.parentNode.closest && host.parentNode.closest('.nts')); var kp = lk && lk.querySelector(':scope > p.k'); if (kp && nm) kp.textContent = 'About ' + nm; } catch (x) {}
+    var heads = function (ti) {
+      if (!B.isConnected || B.querySelector('.ds-ab-h')) return;
+      var t1 = ti || hx; if (t1 && story.firstChild) { var hh = document.createElement('h2'); hh.className = 'ds-ab-h'; hh.textContent = t1; B.insertBefore(hh, B.firstChild); }
+      var t2 = ti || !story.firstChild ? hx : ''; if (t2 && t2 !== ti && tk && line) { var h2 = document.createElement('h2'); h2.className = 'ds-ab-rh'; h2.textContent = t2; tk.classList.remove('solo'); tk.parentNode.insertBefore(h2, tk.nextSibling); }
+    };
     var sl0 = String(PH.k || '').replace(/^a\//, '').replace(/-y\d{4}$/, '');
-    dcTLLoad(sl0).then(function (T) {
-      var ti = T && T.story && T.story.title; if (!ti || !story.isConnected || root.querySelector('.ds-ab-h')) return;
-      var hh = document.createElement('h2'); hh.className = 'ds-ab-h'; hh.textContent = ti; story.parentNode.insertBefore(hh, story);
-    });
+    dcTLLoad(sl0).then(function (T) { heads(T && T.story && T.story.title); }, function () { heads(''); });
   }
   function phLnPaint(host, html) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
@@ -7284,7 +7320,7 @@
       '.ap2-pr small{display:none!important}.ap2-pr{pointer-events:none;cursor:default}.ap2-shr,.ap2-share{display:none!important}</style><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +   /* Dec 13: the 2027 lineup holds back hidden-stage sets */
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
       '</div>';
-    try { phTLMerge(root, PH.k); } catch (e) {}
+    try { phTLMerge(root, PH.k, html); } catch (e) {}
     try {
       var lnh0 = host.closest && host.closest('.pk-vo-ln'), mh = lnh0 && lnh0.querySelector('.pk-vo-lnh.mast');
       if (mh) {
@@ -8197,7 +8233,7 @@
   function gbOneCss() {
     if (document.getElementById('ds-one')) return;
     var st = document.createElement('style'); st.id = 'ds-one';
-    st.textContent = 'html body .pk-vo .pk-gbc .ds-gcard:not(#pkz#pkz#pkz#pkz){left:0;right:0;padding:16px 18px 0;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}html body .pk-vo .pk-gbc .ds-gcard::before,html body .pk-vo .pk-gbc .ds-gcard::after{display:none!important}html body .pk-vo .pk-gbc .sc:not(#pkz#pkz#pkz#pkz){background:linear-gradient(to bottom,rgba(20,17,18,.22) 0,rgba(20,17,18,.6) 170px,rgba(20,17,18,.9) 370px,rgba(20,17,18,.94) 100%)!important}html body .pk-vo .pk-gbc .nts:not(#pkz#pkz#pkz#pkz){padding-top:0;border:0!important;border-radius:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}html body .pk-vo .pk-gbc .nts>.k:not(#pkz#pkz#pkz#pkz){display:none!important}html body .pk-vo .pk-gbc .kk:not(#pkz#pkz#pkz#pkz){position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:24px;margin:0 0 9px!important;padding:0;text-align:left;text-transform:none;letter-spacing:0}html body .pk-vo .pk-gbc .kk img:not(#pkz#pkz#pkz#pkz){position:static;width:24px!important;height:24px!important;flex:none;padding:0!important;border-radius:0!important;background:none!important;object-fit:contain}html body .pk-vo .pk-gbc .kk img[src*="-line.svg"]:not(#pkz#pkz#pkz#pkz){filter:brightness(0) invert(84%) sepia(35%) saturate(900%) hue-rotate(347deg)}html body .pk-vo .pk-gbc .kk span:not(#pkz#pkz#pkz#pkz){flex:1;min-width:0;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:clip;color:var(--ds-gold,#F2CF62);font:700 13px/1.25 var(--ds-font)!important;letter-spacing:0}html body .pk-vo .pk-gbc .kk span b:not(#pkz#pkz#pkz#pkz){font:700 13px/1.25 var(--ds-font)!important;letter-spacing:.09em!important;text-transform:uppercase!important;color:var(--ds-gold,#F2CF62)!important}html body .pk-vo .pk-gbc .kk span em:not(#pkz#pkz#pkz#pkz){margin-left:4px;font:500 13px/1.25 var(--ds-font)!important;font-style:normal!important;letter-spacing:0!important;text-transform:none!important;color:#CFC8BD!important}html body .pk-vo .pk-gbc .kk .kc:not(#pkz#pkz#pkz#pkz){flex:none;color:#CFC8BD}html body .pk-vo .pk-gbc .nm:not(#pkz#pkz#pkz#pkz){margin:0;min-height:44px}html body .pk-vo .pk-gbc .nm .ds-gt:not(#pkz#pkz#pkz#pkz){font-size:36px;line-height:1.02;margin:0;padding:0}html body .pk-vo .pk-gbc .nm .stb:not(#pkz#pkz#pkz#pkz){margin-right:-10px}html body .pk-vo .pk-gbc .sg:not(#pkz#pkz#pkz#pkz){margin:2px 0 0;font:500 18px/1.3 var(--ds-font);color:var(--ds-text,#F2EDE3)}html body .pk-vo .pk-gbc .ds-gsty:not(#pkz#pkz#pkz#pkz){min-height:16px;margin:9px 0 0!important;font:700 12px/1.35 var(--ds-font)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#B9B1A5!important}html body .pk-vo .pk-gbc .ds-ghook:not(#pkz#pkz#pkz#pkz){margin:20px 0 0!important;padding:0!important;max-width:none!important;font:800 22px/1.2 var(--ds-font)!important;color:#F2EDE3!important;opacity:1}html body .pk-vo .pk-gbc .ds-ghook:empty:not(#pkz#pkz#pkz#pkz){display:none!important}html body .pk-vo .pk-gbc .bgs .gth b:not(#pkz#pkz#pkz#pkz),html body .pk-vo .pk-gbc .bgs .gth span:not(#pkz#pkz#pkz#pkz){display:none!important}html body .pk-vo .pk-gbc .gdk .tb:not(#pkz#pkz#pkz#pkz){width:64px;height:44px}html body .pk-vo .pk-gbc .gdk .dn:not(#pkz#pkz#pkz#pkz){display:flex;flex-direction:column;justify-content:center}html body .pk-vo .pk-gbc .gdk .dn b:not(#pkz#pkz#pkz#pkz){order:0;font:700 15px/1.2 var(--ds-font)!important;letter-spacing:0!important;text-transform:none!important}html body .pk-vo .pk-gbc .gdk .dn .dk:not(#pkz#pkz#pkz#pkz){order:1;margin:2px 0 0;font:500 14px/1.25 var(--ds-font)!important;letter-spacing:0!important;text-transform:none!important;color:#CFC8BD!important;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}';
+    st.textContent = '.pk-gbc .ds-gsty:empty:not(#pkz#pkz#pkz#pkz#pkz){display:none!important}html body .pk-vo .pk-gbc .ds-gcard:not(#pkz#pkz#pkz#pkz){left:0;right:0;padding:16px 18px 0;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}html body .pk-vo .pk-gbc .ds-gcard::before,html body .pk-vo .pk-gbc .ds-gcard::after{display:none!important}html body .pk-vo .pk-gbc .sc:not(#pkz#pkz#pkz#pkz){background:linear-gradient(to bottom,rgba(20,17,18,.22) 0,rgba(20,17,18,.6) 170px,rgba(20,17,18,.9) 370px,rgba(20,17,18,.94) 100%)!important}html body .pk-vo .pk-gbc .nts:not(#pkz#pkz#pkz#pkz){padding-top:0;border:0!important;border-radius:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}html body .pk-vo .pk-gbc .nts>.k:not(#pkz#pkz#pkz#pkz){display:none!important}html body .pk-vo .pk-gbc .kk:not(#pkz#pkz#pkz#pkz){position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:24px;margin:0 0 9px!important;padding:0;text-align:left;text-transform:none;letter-spacing:0}html body .pk-vo .pk-gbc .kk img:not(#pkz#pkz#pkz#pkz){position:static;width:24px!important;height:24px!important;flex:none;padding:0!important;border-radius:0!important;background:none!important;object-fit:contain}html body .pk-vo .pk-gbc .kk img[src*="-line.svg"]:not(#pkz#pkz#pkz#pkz){filter:brightness(0) invert(84%) sepia(35%) saturate(900%) hue-rotate(347deg)}html body .pk-vo .pk-gbc .kk span:not(#pkz#pkz#pkz#pkz){flex:1;min-width:0;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:clip;color:var(--ds-gold,#F2CF62);font:700 13px/1.25 var(--ds-font)!important;letter-spacing:0}html body .pk-vo .pk-gbc .kk span b:not(#pkz#pkz#pkz#pkz){font:700 13px/1.25 var(--ds-font)!important;letter-spacing:.09em!important;text-transform:uppercase!important;color:var(--ds-gold,#F2CF62)!important}html body .pk-vo .pk-gbc .kk span em:not(#pkz#pkz#pkz#pkz){margin-left:4px;font:500 13px/1.25 var(--ds-font)!important;font-style:normal!important;letter-spacing:0!important;text-transform:none!important;color:#CFC8BD!important}html body .pk-vo .pk-gbc .kk .kc:not(#pkz#pkz#pkz#pkz){flex:none;color:#CFC8BD}html body .pk-vo .pk-gbc .nm:not(#pkz#pkz#pkz#pkz){margin:0;min-height:44px}html body .pk-vo .pk-gbc .nm .ds-gt:not(#pkz#pkz#pkz#pkz){font-size:36px;line-height:1.02;margin:0;padding:0}html body .pk-vo .pk-gbc .nm .stb:not(#pkz#pkz#pkz#pkz){margin-right:-10px}html body .pk-vo .pk-gbc .sg:not(#pkz#pkz#pkz#pkz){margin:2px 0 0;font:500 18px/1.3 var(--ds-font);color:var(--ds-text,#F2EDE3)}html body .pk-vo .pk-gbc .ds-gsty:not(#pkz#pkz#pkz#pkz){min-height:16px;margin:9px 0 0!important;font:700 12px/1.35 var(--ds-font)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#B9B1A5!important}html body .pk-vo .pk-gbc .ds-ghook:not(#pkz#pkz#pkz#pkz){margin:20px 0 0!important;padding:0!important;max-width:none!important;font:800 22px/1.2 var(--ds-font)!important;color:#F2EDE3!important;opacity:1}html body .pk-vo .pk-gbc .ds-ghook:empty:not(#pkz#pkz#pkz#pkz){display:none!important}html body .pk-vo .pk-gbc .bgs .gth b:not(#pkz#pkz#pkz#pkz),html body .pk-vo .pk-gbc .bgs .gth span:not(#pkz#pkz#pkz#pkz){display:none!important}html body .pk-vo .pk-gbc .gdk .tb:not(#pkz#pkz#pkz#pkz){width:64px;height:44px}html body .pk-vo .pk-gbc .gdk .dn:not(#pkz#pkz#pkz#pkz){display:flex;flex-direction:column;justify-content:center}html body .pk-vo .pk-gbc .gdk .dn b:not(#pkz#pkz#pkz#pkz){order:0;font:700 15px/1.2 var(--ds-font)!important;letter-spacing:0!important;text-transform:none!important}html body .pk-vo .pk-gbc .gdk .dn .dk:not(#pkz#pkz#pkz#pkz){order:1;margin:2px 0 0;font:500 14px/1.25 var(--ds-font)!important;letter-spacing:0!important;text-transform:none!important;color:#CFC8BD!important;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}';
     document.head.appendChild(st);
   }
   function gbPaint() {
@@ -8645,7 +8681,18 @@
       o.classList.add('s1-go'); void o.offsetWidth;
       o._s1T = setTimeout(function () { o.classList.remove('s1-go'); }, (ms || 420) + 40);
     } else o.classList.remove('s1-go');
-    o.style.setProperty('--sy', Math.max(0, Math.round(px)) + 'px');
+    var y9 = Math.max(0, Math.round(px)), u9 = Math.max(0, Math.min(1, 1 - y9 / Math.max(1, s1H())));
+    o.style.setProperty('--sy', y9 + 'px');
+    /* picture 4: the page behind dims as this one comes up, its top corners are round until it fills the screen, and the bar takes on the
+       artist's color. All three are the same number as the finger's, so they reverse exactly */
+    o.style.setProperty('--su', u9.toFixed(3)); o.style.setProperty('--sr', Math.min(22, y9 / 3).toFixed(1) + 'px');
+    if (!o.querySelector(':scope>.s1dm')) { var dm = document.createElement('i'); dm.className = 's1dm'; dm.setAttribute('aria-hidden', 'true'); o.insertBefore(dm, o.firstChild); }
+    s1Wash();
+  }
+  function s1Wash() {
+    var k = GB.el && GB.el.querySelector('.gdk'), t = k && k.querySelector('.tb'); if (!t) return;
+    var w = k.querySelector('.s1w'); if (!w) { w = document.createElement('i'); w.className = 's1w'; w.setAttribute('aria-hidden', 'true'); w.innerHTML = '<i></i>'; k.insertBefore(w, k.firstChild); new MutationObserver(s1Wash).observe(t, { attributes: true, attributeFilter: ['src'] }); }
+    var u = t.getAttribute('src') || ''; if (w._u !== u) { w._u = u; w.firstChild.style.backgroundImage = u ? 'url("' + u.replace(/"/g, '%22') + '")' : 'none'; }
   }
   function s1Up() {
     if (!o) return;
@@ -8744,7 +8791,12 @@
     st.textContent = '@media (max-width:899px) and (orientation:portrait){' +
       B + ',' + D + '{position:fixed!important;inset:0 0 var(--s1tab,0px) 0!important;left:0!important;right:0!important;width:auto!important;height:auto!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;overflow:hidden!important;pointer-events:none!important}' +
       /* the sheet: a dark floor, the video and the card move together; the bar does not */
-      B + '::before{content:"";position:absolute;inset:0;background:#141112;translate:0 var(--sy,0px);pointer-events:auto;z-index:0}' +
+      B + '::before{content:"";position:absolute;inset:0;background:#141112;translate:0 var(--sy,0px);pointer-events:auto;z-index:0;border-radius:var(--sr,0px) var(--sr,0px) 0 0}' +
+      B + '>.s1dm' + K + '{position:absolute!important;inset:0!important;z-index:-1!important;translate:none!important;background:#0b0909!important;opacity:calc(var(--su,1)*.62)!important;pointer-events:none!important}' + D + '>.s1dm' + K + '{opacity:0!important}' +
+      B + '.s1-go>.s1dm' + K + '{transition:opacity var(--s1ms,420ms) ' + E + '!important}' +
+      B + ':not(.pk-vo-dock) .pk-vo-fr' + K + ',' + B + ':not(.pk-vo-dock)>.pk-vo-col' + K + '{border-radius:var(--sr,0px) var(--sr,0px) 0 0!important}' + B + '.s1-go .pk-vo-fr' + K + '{transition:border-radius var(--s1ms,420ms) ' + E + '!important}' +
+      B + ' .gdk .s1w' + K + '{position:absolute!important;inset:0!important;z-index:-1;border-radius:inherit;overflow:hidden;opacity:calc(var(--su,1)*.5);pointer-events:none;width:auto!important;height:auto!important;margin:0!important;display:block!important}' + D + ' .gdk .s1w' + K + '{opacity:0}' + B + '.s1-go .gdk .s1w' + K + '{transition:opacity var(--s1ms,420ms) ' + E + '}' +
+      B + ' .gdk .s1w>i{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(30px) saturate(1.7) brightness(.75);display:block}' +
       B + '>*:not(.pk-gbc):not(.pk-gbm),' + B + ' .pk-gbc>*:not(.gdk):not(.gsl):not(.gpin):not(.s1q){translate:0 var(--sy,0px)}' +
       B + '.s1-go::before,' + B + '.s1-go>*:not(.pk-gbc),' + B + '.s1-go .pk-gbc>*:not(.gdk):not(.s1q){transition:translate var(--s1ms,420ms) ' + E + '!important}' +
       B + '>.pk-vo-col{pointer-events:auto}' + B + ' .pk-gbc>.top' + K + '{position:absolute!important}' +

@@ -45,6 +45,14 @@
   function bar() {
     if (H.classList.contains('pk-tkframe') || H.classList.contains('pk-tkback')) return;
     var v = '0px';
+    /* Zale Dec 22 17:12: the page behind never shifts while the artist page moves over it. Its room for the bar changes only when the
+       artist page covers it completely, or is down */
+    var up = document.querySelector('.pk-vo.pk-gb:not(.pk-vo-dock):not(.pk-vo-idle)');
+    if (up && window.innerWidth < 900) {
+      if (up.classList.contains('s1-go') || (parseFloat(up.style.getPropertyValue('--sy')) || 0) > 0 || !up.querySelector('.pk-gbc.has-played,.pk-gbc.is-play')) return;
+      var g2 = up.querySelector('.gdk'), h2 = g2 ? g2.getBoundingClientRect().height : 0; if (!(h2 > 30 && h2 < 160)) return;
+      v = Math.round(h2 + 10) + 'px';
+    } else
     try { if (window.innerWidth < 900) { var g = document.querySelector('.pk-vo.pk-vo-dock:not(.pk-vo-idle) .gdk'); if (g) { var h = g.getBoundingClientRect().height; if (h > 30 && h < 160) v = Math.round(h + 10) + 'px'; } } } catch (e) {}
     if (v === lb) return;
     lb = v; H.style.setProperty('--s1bar', v); H.style.setProperty('--s1bn', v === '0px' ? '0' : '1');

@@ -596,6 +596,7 @@
     var ns = false; F.forEach(function (f) { if (f.op.isConnected && (f.B.classList.contains('ds-stuck') || f.C.getBoundingClientRect().top < 110)) ns = true; });
     if (S1L && S1L.ns) ns = true;
     __dsT(document.documentElement, 'ds-noscrim', ns);
+    if (window.__s1Farm) __dsT(document.documentElement, 'ds-fpin', !!(any && document.documentElement.classList.contains('pkgl-on')));
     if (!document.getElementById('ds-noscrim-css')) { var ncs = document.createElement('style'); ncs.id = 'ds-noscrim-css'; ncs.textContent = 'html.ds-noscrim body::after{opacity:0!important}'; document.head.appendChild(ncs); }
     /* Zale 00:57: search and tickets bow out early as the card rises, so the title never passes under them */
     try {
@@ -679,7 +680,8 @@
     if (!document.getElementById('ds-farm-css')) { var st = document.createElement('style'); st.id = 'ds-farm-css'; st.textContent = FCSS; document.head.appendChild(st); }
     dsCls(C, 'ds-farm', true);   /* the named neighborhoods and the selection line hold everywhere the card shows */
     var half = document.documentElement.classList.contains('pkgl-half');   /* the map half view keeps its own place: no fold there */
-    if (half) { if (FM && FM.C === C) { C.classList.remove('ds-ffold', 'ds-pin'); farmP(FM, 0); C.style.top = ''; document.documentElement.classList.remove('ds-fpin'); } FM = null; }
+    if (window.__s1Farm) FM = null;
+    else if (half) { if (FM && FM.C === C) { C.classList.remove('ds-ffold', 'ds-pin'); farmP(FM, 0); C.style.top = ''; document.documentElement.classList.remove('ds-fpin'); } FM = null; }
     else dsCls(C, 'ds-ffold', true);
     var fresh = !half && (!FM || FM.C !== C);
     var ew = C.querySelector('.pkgl-embw'), emb = ew && ew.querySelector('.pkgl-emb');
@@ -707,7 +709,9 @@
       tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
       (gt.querySelector('.ds-tlw') || gt).appendChild(tb);
       var sb = document.createElement('p'); sb.className = 'ds-tsub'; tt.appendChild(sb);
-      [tb, gt, sb].forEach(function (el) { el.addEventListener('click', function (e) { e.stopPropagation(); fSheet(true, C); }); });
+      [tb, gt, sb].forEach(function (el) { el.addEventListener('click', function (e) { e.stopPropagation(); if (window.__s1FarmTap && window.__s1FarmTap()) return; fSheet(true, C); }); });
+      window.__s1Pick = function () { fSheet(true, C); };
+
     }
     var sbl = tt && tt.querySelector('.ds-tsub');
     if (sbl) { var cnt = (((C.querySelector('.pkgl-schrow span') || {}).textContent || '').match(/\d+\s+(sets|acts|events|classes|things)/) || [''])[0]; var gd2 = st0.e || ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim(); var kk2 = gd2 + '|' + cnt; kk2 += '|' + place; if (sbl._k !== kk2) { sbl._k = kk2; sbl.textContent = place ? place : 'The whole farm'; if (cnt) { var cs2 = document.createElement('span'); cs2.textContent = cnt; sbl.appendChild(cs2); } } }
@@ -731,6 +735,7 @@
       var key = real.innerHTML; if (dd._k !== key) { dd._k = key; dd.innerHTML = '';
         [].forEach.call(real.querySelectorAll('.pkgl-dd'), function (r) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = r.dataset.gldj; b.className = r.classList.contains('on') ? 'on' : ''; b.setAttribute('aria-selected', r.classList.contains('on') ? 'true' : 'false'); b.innerHTML = '<i style="font-style:normal">' + (r.querySelector('i') || {}).textContent + '</i><b>' + (r.querySelector('b') || {}).textContent + '</b>'; dd.appendChild(b); }); }
     }
+    if (window.__s1Farm) { window.__s1Farm(g, C, sc, hero, front); return; }   /* one lock (0016) */
     if (half) return;
     if (fresh) { FM = { g: g, C: C, sc: sc, hero: hero }; farmMeasure(); }
     else if (!C.classList.contains('ds-pin') && FM.p0 && C.offsetHeight) {   /* re-measure at rest, but only when what the card holds or its width changed (Farm -405) */
@@ -760,6 +765,7 @@
     FS._C = C; fFill(); FS._dim.classList.add('on'); void FS.offsetWidth; FS.classList.add('on');
   }
   window.addEventListener('hashchange', function () { try { if (FS && FS.classList.contains('on')) fSheet(false); } catch (x) {} });   /* the Farm picker never follows you to another page */
+  window.__dsPlace = dsPlace; window.__dsFarm = function () { try { farm(); } catch (x) {} };
   function dsPlace(n) { return n === 'Lucky' ? 'Lucky Barn' : n; }
   function dsGw(g) { return g === 'DJs' ? 'DJ' : String(g).toLowerCase(); }
   function fFill() {
@@ -870,7 +876,7 @@
     document.head.appendChild(st);
     setInterval(function () {
       var dock = document.querySelector('.pk-vo.pk-gb.pk-vo-dock');
-      var on = innerWidth < 900 && H.classList.contains('pkgl-on') && !!dock && !!document.querySelector('#pkgl .pkgl-card');
+      var on = !window.__s1Farm && innerWidth < 900 && H.classList.contains('pkgl-on') && !!dock && !!document.querySelector('#pkgl .pkgl-card');
       __dsT(H, 'ds-unit', on);
       if ((!on || !H.classList.contains('pkgl-half')) && H.classList.contains('ds-ufold')) H.classList.remove('ds-ufold');
     }, 250);

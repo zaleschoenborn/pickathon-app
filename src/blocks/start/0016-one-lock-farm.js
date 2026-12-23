@@ -1,0 +1,149 @@
+/* ONE LOCK, the Farm (Zale Dec 22 12:58 to 16:34; standard section 5). The same panel and the same lock as every series (0015), plus the
+   Farm's own heights: full (photo), half (map) and smallest (handle, title and the player bar). Every step follows the finger, one step a
+   pull, and the reverse is the same move backward. Nothing picked: the shelf names the neighborhood in the photo and a pull up opens it. */
+(function () {
+  if (!window.__S1 || !window.__s1Lock) return;
+  var H = document.documentElement, X = ':not(#z#z#z#z)', P = 'html.s1.pkgl-on #pkgl#pkgl ', M = '@media (max-width:899px){';
+  var css = M +
+    /* the panel lives in the page now, so the page's own scroll carries it */
+    P + '.pkgl-sc' + X + '{touch-action:auto}' +
+    'html.s1.pkgl-on.pkgl-half #pkgl#pkgl .s1op' + X + '{height:100%!important;min-height:0!important}' +
+    P + '.s1c' + X + '{width:auto!important;max-width:none!important;pointer-events:auto!important;animation:none!important;gap:0!important}' +
+    P + '.s1c' + X + '::after{display:none!important}' +
+    'html.s1.pkgl-half #pkgl#pkgl .s1c' + X + '{bottom:6px!important;padding-bottom:calc(12px + var(--s1bn,0)*72px)!important;overflow:hidden!important}' +
+    /* title row: icon and title, centered, one line */
+    P + '.s1c .pkgl-r1' + X + '{order:0;position:sticky!important;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:3;display:flex!important;flex:0 0 44px;height:44px;align-items:center!important;justify-content:center!important;gap:10px!important;margin:0!important;padding:0 38px!important;box-sizing:border-box;min-width:0}' +
+    P + '.s1c .pkgl-r1' + X + '::before{content:"";position:absolute;left:50%;top:-8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(242,237,227,.42)}' +
+    P + '.s1c .pkgl-tt' + X + '{flex:0 1 auto!important;display:block!important;min-width:0;width:auto!important;text-align:left}' +
+    P + '.s1c .ds-gt' + X + '{display:block!important;margin:0!important;font:400 var(--s1tf,21px)/1.1 var(--display,"Pickathon 2014"),sans-serif!important;letter-spacing:.02em!important;white-space:nowrap!important;overflow:visible!important;-webkit-line-clamp:unset!important;max-height:none!important}' +
+    P + '.s1c .pkgl-r1 .ds-gk' + X + ',' + P + '.s1c .ds-tsub' + X + ',' + P + '.s1c .ds-tbtn' + X + ',' + P + '.s1c .ds-fsel' + X + ',' + P + '.s1c .ds-fdays' + X + ',' + P + '.s1c .pkgl-schrow' + X + ',' + P + '.s1c .pkgl-up' + X + ',' + P + '.s1c .pkgl-play' + X + ',' + P + '.s1c .pkgl-pill' + X + ',' + P + '.s1c .pkgl-xpk' + X + '{display:none!important}' +
+    P + '.s1c .ds-glogo' + X + '{flex:0 0 36px!important;width:36px!important;height:36px!important;border-radius:9px!important;margin:0!important}' + P + '.s1c .ds-glogo' + X + ' :is(svg,img,.pkgl-em){width:26px!important;height:26px!important}' +
+    P + '.s1c.ds-front .pkgl-r1' + X + '{height:auto!important;flex:0 0 auto!important;min-height:48px;padding:0!important}' + P + '.s1c.ds-front .ds-gt' + X + '{font-size:21px!important;white-space:normal!important;max-width:270px;text-wrap:balance}' +
+    /* the small line: share, where and how many, the filter */
+    P + '.s1k' + X + '{order:1;display:flex;align-items:center;justify-content:space-between;margin:0 -8px!important;min-height:44px}' +
+    P + '.s1k p' + X + '{display:block!important;margin:0!important;flex:1;text-align:center;font:800 13px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62;white-space:nowrap!important}' +
+    P + '.s1k p span' + X + '{margin-left:6px;font-weight:600;font-size:14px;letter-spacing:0;text-transform:none;color:#C9C2B5}' +
+    P + '.s1k button' + X + '{flex:none;width:44px;height:44px;padding:0;border:0;background:none;color:#F2EDE3;display:grid;place-items:center}' + P + '.s1k .fl' + X + '{color:#F2CF62}' +
+    P + '.s1k .fl svg' + X + '{width:34px;height:34px;padding:7px;box-sizing:border-box;border-radius:50%;box-shadow:inset 0 0 0 1.5px #F2CF62}' +
+    P + '.s1c.ds-front .s1k button' + X + '{visibility:hidden}' + P + '.s1c.ds-front .s1k' + X + '{min-height:28px;margin-top:4px!important}' + P + '.s1c.ds-front .s1k button' + X + '{height:28px}' +
+    P + '.s1c :is(.pkgl-hk,.ds-ghook)' + X + '{order:2;margin:0!important;padding:0 6px!important;text-align:center!important;text-wrap:balance}' + P + '.s1c .pkgl-embw' + X + '{order:3;margin:10px -16px 0!important}' + P + '.s1c .pkgl-emb' + X + '{margin:0!important;padding:0 16px!important}' + P + '.s1c .pkgl-grid' + X + '{order:4;margin-top:12px!important}' + P + '.s1c .pkgl-nol' + X + '{order:2}' +
+    /* the shelf */
+    P + '.s1lu' + X + '{padding:0 0 130px!important;border-radius:0!important;box-shadow:none!important;clip-path:none!important}' + P + '.s1lu' + X + '[data-dsh]::before{content:""!important;padding:0!important;font-size:0!important}' +
+    P + '.s1lu .pkgl-pickp' + X + '{display:none!important}' +
+    P + '.s1cap' + X + '{font:400 20px/1.1 var(--display,"Pickathon 2014"),sans-serif!important}' + P + '.s1cap' + X + ' small{display:block;margin-top:5px;font:500 14px/1.3 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:0;text-transform:none;color:#C9C2B5}' +
+    /* the locked panel's days, then the filter */
+    P + '.s1fd' + X + '{order:3;display:flex!important;gap:8px;height:48px;margin:10px 0 0!important;align-items:center;visibility:hidden}' + P + '.s1b.ds-stuck .s1fd' + X + '{visibility:visible;pointer-events:auto}' + P + '.s1fd' + X + ':empty{display:none!important}' +
+    P + '.s1fd button' + X + '{flex:1 1 0;min-width:0;height:44px;padding:0;border-radius:12px;border:1px solid rgba(242,237,227,.24);background:none;color:#CFC9BC;font:700 14px/1 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.06em;text-transform:uppercase}' + P + '.s1fd button b' + X + '{margin-left:6px;font:400 17px/1 var(--display,"Pickathon 2014"),sans-serif}' +
+    P + '.s1fd button.on' + X + '{border-color:#F2CF62;background:rgba(242,207,98,.16);color:#F2CF62}' + P + '.s1fd .fl' + X + '{flex:0 0 44px;border-radius:50%;border-color:#F2CF62;color:#F2CF62;display:grid;place-items:center}' + P + '.s1fd .fl svg' + X + '{width:20px;height:20px}' +
+    P + '.s1b .ds-glogo' + X + ' :is(svg,img,.pkgl-em){width:26px!important;height:26px!important}' + P + '.s1b .ds-glogo .pkgl-em' + X + '{background:#2B2628!important}' + P + '.s1b .ds-glogo' + X + '{display:grid;place-items:center;background:#F2EDE3;color:#2B2628}' +
+    /* Back and the ticket are the site's own, as on every page; Share moved into the panel */
+    P + '.pkgl-top' + X + '{display:flex!important;top:calc(12px + env(safe-area-inset-top,0px))!important;left:12px!important;right:12px!important;z-index:14!important}' + P + '.pkgl-top .pkgl-sh' + X + '{display:none!important}' + P + '.pkgl-top .pkgl-bk' + X + '{width:44px!important;height:44px!important;background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' + 'html.s1.pkgl-on .pk-fpbk:not(#z#z#z){z-index:2147482500!important;display:grid!important;visibility:visible!important}' +
+    /* half and smallest rest on the player bar as one piece of glass */
+    'html.s1.pkgl-on.pkgl-half body .pk-gbc .gdk:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 1px 0 rgba(242,237,227,.16)!important;border-radius:0 0 26px 26px!important}' +
+    'html.s1small #pkgl#pkgl .s1c' + X + '{height:calc(70px + var(--s1bn,0)*72px)!important}' + 'html.s1small #pkgl#pkgl .s1c>*' + X + ':not(.pkgl-r1){visibility:hidden!important}' +
+    '#pkgl .pkgl-ph.s1on:not(#z#z#z){visibility:visible!important;transition:none!important}' +
+  '}';
+  var st = document.createElement('style'); st.id = 's1-farm'; st.textContent = css; document.head.appendChild(st);
+  var FL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>', SH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
+  var W = null;   /* what we hold on the Farm now */
+  function G() { return window.__pkGlass || {}; }
+  function S() { try { return G().state(); } catch (x) { return {}; } }
+  function phone() { return matchMedia('(max-width:899px)').matches; }
+  function row(C) { var h = C.querySelector('.pkgl-hd'); if (h) h.classList.add('pkgl-r1'); return C.querySelector('.pkgl-r1'); }   /* the guide's opening card names its title row differently */
+  /* where the open panel's top edge rests at full height, whatever the page is doing now: the photo's frame ends just under it (Zale Dec 21 15:30) */
+  window.__s1FarmTop = function () { if (!W || !W.C.offsetHeight) return 0; var cs = getComputedStyle(H), v = function (n) { return parseFloat(cs.getPropertyValue(n)) || 0; }, half = H.classList.contains('pkgl-half'), bn = v('--s1bar') ? 1 : 0; if (H.classList.contains('s1small') || W.C.style.height) return W.top || 0;
+    return (W.top = Math.max(500 - bn * 76, innerHeight - v('--s1tab') - v('--s1bar') - (58 - bn * 36)) - 10 - (W.C.offsetHeight - (half ? bn * 72 : 0))); };
+  function dress() {   /* our small line and our copy of the title; run again whenever the Farm redraws its card */
+    if (!W) return; var C = W.C, s = S(), gt = C.querySelector('.ds-gt'), r1 = row(C); if (!gt || !r1) return;
+    var k = C.querySelector('.s1k');
+    if (!k) { k = document.createElement('div'); k.className = 's1k'; k.innerHTML = '<button type="button" class="sh" aria-label="Share">' + SH + '</button><p>The Farm \u00b7 2027<span></span></p><button type="button" class="fl" aria-label="Choose a neighborhood and a guide">' + FL + '</button>';
+      k.querySelector('.sh').onclick = function (e) { e.stopPropagation(); var u = location.href; try { if (navigator.share) navigator.share({ title: 'Pickathon \u00b7 The Farm', url: u }); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (x) {} };
+      k.querySelector('.fl').onclick = function (e) { e.stopPropagation(); if (window.__s1Pick) window.__s1Pick(); };
+      r1.parentNode.insertBefore(k, r1.nextSibling); }
+    var art = /Art|Mission|Sustain|Archit/.test(s.e || ''), n = s.mode === 'front' ? '' : s.mode === 'xp' ? 'The whole farm' : s.n ? s.n + (art ? (s.n === 1 ? ' build' : ' builds') : s.timed ? (/Well|Family/.test(s.e) ? ' events' : ' sets') : '') : '';
+    n = n ? '\u00b7 ' + n : ''; var sp = k.querySelector('span'); if (sp.textContent !== n) sp.textContent = n;
+    C.classList.add('s1c');
+    if (W.f) W.f.T = r1;
+    var B = W.B, t = (gt.textContent || '').trim(), w = B.querySelector('.ds-wser'); if (w.textContent !== t) w.textContent = t;
+    var lg = C.querySelector('.ds-glogo'), l2 = B.querySelector('.ds-glogo'); if (lg && l2._h !== lg.innerHTML) { l2._h = lg.innerHTML; l2.innerHTML = lg.innerHTML; }
+    var D = s.mode === 'place' && G().days ? G().days() : [], sig = D.map(function (d) { return d.id + (d.on ? '*' : ''); }).join('|'), fd = B.querySelector('.s1fd');
+    if (fd._s !== sig) { fd._s = sig; fd.innerHTML = ''; D.forEach(function (d) { var b = document.createElement('button'); b.type = 'button'; b.className = d.on ? 'on' : ''; b.innerHTML = '<i style="font-style:normal"></i><b></b>'; b.firstChild.textContent = d.w[0]; b.lastChild.textContent = d.w[1]; b.onclick = function () { day(d.id); }; fd.appendChild(b); });
+      if (D.length) { var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'fl'; fb.setAttribute('aria-label', 'Choose a neighborhood and a guide'); fb.innerHTML = FL; fb.onclick = function () { if (window.__s1Pick) window.__s1Pick(); }; fd.appendChild(fb); } }
+  }
+  function day(id) { var sec = G().day && G().day(id); if (!sec || !W) return; var top = W.sc.scrollTop + sec.getBoundingClientRect().top - W.B.getBoundingClientRect().bottom - 8; W.sc.scrollTo({ top: top, behavior: 'smooth' }); }
+  function cap() {
+    var s = S(); if (s.mode === 'front') return ''; var ls = W.lu.getAttribute('data-dsh') || '';
+    if (s.mode === 'xp') { var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJ' : (s.e || '').toLowerCase(); return nm ? nm + ' ' + (/art|mission|sustain|archit/.test(g) ? g : g + ' schedule') : ls; }
+    return s.timed ? ls : ls.replace(/ schedule$/i, ' lineup');
+  }
+  window.__s1Farm = function (g, C, sc, hero, front) {
+    if (!phone()) return;
+    if (!W || W.C !== C || !C.isConnected) {
+      var lu = g.querySelector('.pkgl-list'), B = document.createElement('div'); B.className = 's1b s1nr ds-fold';
+      B.innerHTML = '<div class="ds-wr1"><span class="ds-glogo"></span><p class="ds-wser"></p></div><div class="s1fd" role="tablist" aria-label="Days"></div>';
+      hero.appendChild(C);   /* into the page: its own scroll carries the panel */
+      W = { g: g, C: C, sc: sc, hero: hero, lu: lu, B: B, ph: g.querySelector('.pkgl-ph') };
+      /* the Farm rewrites the list; our bar, heading and spacer go back in the same breath */
+      new MutationObserver(function () { if (!W || W.lu !== lu) return; keep(); }).observe(lu, { childList: true });
+      new MutationObserver(function () { if (window.__dsFarm) window.__dsFarm(); dress(); }).observe(C, { childList: true });   /* a redraw is dressed before it is ever painted */
+      keep(); dress();
+      W.f = window.__s1Lock(hero, C, B, lu, { T: row(C), sc: sc, nr: true, cap: cap, sp: function () { return B.querySelector('.s1fd button') ? '16px' : ''; }, still: function () { return !H.classList.contains('pkgl-full') || S().mode !== 'place'; } });
+      keep();
+    }
+    dress(); if (W.f) { W.f = window.__s1Lock(hero, C, W.B, W.lu, { T: row(C) }) || W.f; }
+  };
+  function keep() { var L = W.lu, f = W.f; if (L.firstChild !== W.B) L.insertBefore(W.B, L.firstChild); if (f) { if (f.sp.parentNode !== L || f.sp.previousSibling !== f.cap) { L.insertBefore(f.cap, W.B.nextSibling); L.insertBefore(f.sp, f.cap.nextSibling); } } }
+  window.__s1FarmTap = function () { if (H.classList.contains('s1small')) { small(false); return true; } return false; };
+  /* ---- heights ---- */
+  var EZ = 'cubic-bezier(.32,.72,.2,1)', D = null;
+  function geo() { var A = W.g.clientHeight, cs = getComputedStyle(H), b = parseFloat(cs.getPropertyValue('--s1bar')) ? 1 : 0; return { A: A, b: b, step: (b ? 22 : 58) + 4 + 4 * b, sm: 70 + 72 * b }; }
+  function clear() { [W.C, W.ph, W.lu].forEach(function (e) { ['transform', 'transition', 'opacity', 'height'].forEach(function (k) { e.style.removeProperty(k); }); }); W.ph.classList.remove('s1on'); [].forEach.call(W.C.children, function (k) { k.style.opacity = ''; k.style.transition = ''; }); }
+  function tr(on) { var t = on ? 'transform .3s ' + EZ + ',opacity .3s ease,height .3s ' + EZ : 'none'; [W.C, W.ph, W.lu].forEach(function (e) { e.style.setProperty('transition', t, 'important'); }); [].forEach.call(W.C.children, function (k) { k.style.transition = on ? 'opacity .25s ease' : 'none'; }); }
+  function show(d, v) {   /* v: how far down from full (kind a) or from half (kind b), in pixels */
+    var g = d.g, p;
+    if (d.k === 'a') { p = Math.max(0, Math.min(1, v / g.step)); W.ph.classList.add('s1on'); W.ph.style.setProperty('opacity', String(1 - p), 'important'); W.C.style.setProperty('transform', 'translateY(' + (d.from === 'full' ? v : v - g.step).toFixed(1) + 'px)', 'important'); if (d.from === 'full') { W.lu.style.setProperty('transform', 'translateY(' + (v * 1.6).toFixed(1) + 'px)', 'important'); W.lu.style.setProperty('opacity', String(1 - p), 'important'); } }
+    else { p = Math.max(0, Math.min(1, v / d.run)); W.C.style.setProperty('height', (d.h - v).toFixed(1) + 'px', 'important'); [].forEach.call(W.C.children, function (k) { if (!k.classList.contains('pkgl-r1')) { k.style.setProperty('visibility', 'visible', 'important'); k.style.opacity = String(Math.max(0, 1 - p * 1.5)); } }); }
+  }
+  function small(on) { [].forEach.call(W.C.children, function (k) { k.style.removeProperty('visibility'); }); H.classList.toggle('s1small', !!on); }
+  function soft(v, max) { return v < 0 ? v * .25 : v > max ? max + (v - max) * .25 : v; }
+  function begin(k, from) {
+    var g = geo(); D.k = k; D.from = from; D.g = g; D.on = true;
+    if (k === 'b') { var was = H.classList.contains('s1small'); if (was) { H.classList.remove('s1small'); } D.h = W.C.offsetHeight; D.run = Math.max(1, D.h - g.sm); D.v0 = was ? D.run : 0; D.max = D.run; }
+    else { D.v0 = from === 'full' ? 0 : g.step; D.max = g.step; }
+    tr(false); if (G().hold) G().hold(); show(D, D.v0);
+  }
+  function mv(e) {
+    if (!D || D.no || e.touches.length > 1) return; var t = e.touches[0], dx = t.clientX - D.x, dy = t.clientY - D.y;
+    if (!D.on && !D.pull) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; if (Math.abs(dx) > Math.abs(dy)) { D.no = 1; return; }
+      var s = S(), full = H.classList.contains('pkgl-full'), sm = H.classList.contains('s1small'); D.y = t.clientY; dy = 0;
+      var up = t.clientY < D.y0;
+      if (full) { if (up) { if (s.mode === 'xp' && G().pick && G().pick()) { D.pull = 1; if (W.f) window.__s1LockMove(W.f); } else { D.no = 1; return; } } else if (W.sc.scrollTop <= 1) begin('a', 'full'); else { D.no = 1; return; } }
+      else if (sm) begin('b', 'small'); else if (up) { if (s.mode === 'front') { D.no = 1; return; } begin('a', 'half'); } else begin('b', 'half');
+    }
+    if (e.cancelable) e.preventDefault();
+    var now = Date.now(); D.vy = (t.clientY - D.ly) / Math.max(1, now - D.lt); D.ly = t.clientY; D.lt = now;
+    if (D.pull) { W.sc.scrollTop = Math.max(0, D.y - t.clientY); return; }
+    D.v = soft(D.v0 + dy, D.max); show(D, D.v);
+  }
+  function up() {
+    var d = D; D = null; if (!d) return; d.t.removeEventListener('touchmove', mv); d.t.removeEventListener('touchend', up); d.t.removeEventListener('touchcancel', up);
+    if (d.pull) { window.__s1Rest(); return; } if (!d.on) return;
+    var v = d.v == null ? d.v0 : d.v, end = Math.abs(d.vy || 0) > .35 ? (d.vy > 0 ? d.max : 0) : (v > d.max / 2 ? d.max : 0);
+    void W.C.offsetWidth; tr(true); show(d, end); W.busy = Date.now() + 340;
+    setTimeout(function () {
+      if (D && D.on) return; tr(false);
+      if (d.k === 'a') { var half = end > 0; if (half !== H.classList.contains('pkgl-half') && G().half) G().half(half ? 1 : 0); clear(); if (d.from === 'half' && !half) [W.lu, W.g.querySelector('.pkgl-cap'), W.g.querySelector('.pkgl-dots')].forEach(function (e) { if (e && e.animate) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); }); }
+      else { clear(); small(end > 0); }
+      if (W.f) window.__s1LockMove(W.f);
+    }, 310);
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (!W || !W.C.isConnected || !H.classList.contains('pkgl-on') || !phone() || e.touches.length > 1 || Date.now() < (W.busy || 0)) return;
+    var t = e.target; if (!t.closest || !(t.closest('#pkgl .s1c') || t.closest('#pkgl .pkgl-hero') || t.closest('#pkgl .pkgl-ph'))) return;
+    var p = e.touches[0]; D = { t: t, x: p.clientX, y: p.clientY, y0: p.clientY, ly: p.clientY, lt: Date.now() };
+    t.addEventListener('touchmove', mv, { passive: false }); t.addEventListener('touchend', up); t.addEventListener('touchcancel', up);   /* on the thing touched, so a redraw can't lose the pull */
+  }, { capture: true, passive: true });
+  /* leaving the map, or a new guide or place: never left at the smallest height by accident */
+  setInterval(function () { if (H.classList.contains('s1small') && !H.classList.contains('pkgl-half')) H.classList.remove('s1small'); }, 300);
+})();
