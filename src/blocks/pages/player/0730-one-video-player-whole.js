@@ -298,6 +298,7 @@
     /* a slow photo doesn't hold the window empty: after 2.5 s the video's own still is tried instead */
     setTimeout(function () { if (im.isConnected && !im.naturalWidth && n === 0 && L[1]) { n = 1; im.src = L[1]; } }, 2500);
     im.src = L[0];
+    if (im.complete && im.naturalWidth) { im.style.transition = 'none'; im.style.opacity = 1; }   /* already here (loaded ahead): no dip through black */
     covEl.insertBefore(im, covEl.firstChild);
   }
   /* Nothing playing yet. Still loading: keep the picture and the spinner. The host has answered but didn't start (iPhone in Low Power
@@ -350,13 +351,14 @@
     }, 400);
   }
   var ldT = 0, ldV = 0;
-  /* Zale Dec 21 01:47: moving to the next video crossfades into its picture; the spinner only shows if loading runs past 2.2 s */
+  /* Zale Dec 21 01:47: moving to the next video crossfades into its picture. Dec 22 15:27 (newest): photo and title stay up with the
+     circling play ring until the video really plays, then the photo fades into it; a warm video is there before the ring needs to show */
   function ldOn() {
     if (!box) return;
     box.classList.add('pk-vo-ld');
     box.classList.remove('pk-vo-ldv');
     clearTimeout(ldT); clearTimeout(ldV);
-    var b0 = box; ldV = setTimeout(function () { if (b0.classList.contains('pk-vo-ld')) b0.classList.add('pk-vo-ldv'); }, 2200);
+    var b0 = box; ldV = setTimeout(function () { if (b0.classList.contains('pk-vo-ld')) b0.classList.add('pk-vo-ldv'); }, 350);
     ldT = setTimeout(ldOff, 15000);   /* never spin forever */
   }
   function ldOff() {
@@ -413,6 +415,7 @@
     if (!d) return;
     var on = (d.event === 'onStateChange' && d.info === 1) || d.event === 'play' || d.event === 'playProgress' || d.event === 'timeupdate' ||
       (d.event === 'infoDelivery' && d.info && d.info.playerState === 1);
+    if (pk._k === 'y' && WM && WM.f === pk && !WM.ready && (d.event === 'onReady' || d.event === 'initialDelivery' || d.event === 'infoDelivery')) WM.ready = Date.now();   /* YouTube: loaded and waiting */
     if (!on) return;
     try { setTimeout(function () { wmSeen(pk); }, 60); } catch (x) {}
     try {
@@ -525,7 +528,11 @@
     ) {
       /* Dec 15 (video rules): YouTube's own controls and links stay visible while it is paused or ended (its embed terms); only our own
          Vimeo videos get the cover and our play ring back */
-      if (Date.now() > guard && !(fr && fr._k === 'y')) covPause();
+      if (Date.now() > guard && !(fr && fr._k === 'y')) {
+        /* a host's own hiccup (pause and play again within a moment, as when the sound comes on) must not flash the photo back */
+        if (Date.now() - (covEl && covEl._t0 || 0) < 6000) { var fp = fr; setTimeout(function () { if (fr === fp && PH.paused) covPause(); }, 450); }
+        else covPause();
+      }
       if (Date.now() > guard) ldOff();
       PH.paused = true;
       phPPsync();
@@ -612,6 +619,24 @@
   }
   function wmDrop(z) { if (z && z.f && z.f !== fr && engs[z.f._k] !== z.f) { try { z.f.remove(); } catch (x) {} } }
   function wmClear() { wmDrop(WM); wmDrop(BK); WM = BK = null; wmTry = ''; }
+  /* the next band's photo is fetched ahead everywhere (it is what the visitor sees while the video starts) */
+  var nxPic = '', nxIm = null;
+  function nxNext() { var j = (i + 1) % Q.length, g0 = 0; while (Q[j] && Q[j].still && g0++ < Q.length) j = (j + 1) % Q.length; return j === i ? null : Q[j]; }
+  function nxTick() {
+    if (!o || !started || Q.length < 2 || o.classList.contains('pk-vo-idle')) return;
+    var t = nxNext(); if (!t) return;
+    var S = src(t.u), th = t.th || (S && S.y && S.id ? 'https://i.ytimg.com/vi/' + S.id + '/hqdefault.jpg' : '');
+    if (th && th !== nxPic) { nxPic = th; nxIm = new Image(); nxIm.src = th; }
+    /* iPhone: one frame per host holds the visitor's sound. When the next video lives on the other host, that waiting frame gets it now */
+    if (IOS && S && !S.sp && !S.nv && fr && !PH.paused) {
+      var kk = S.y ? 'y' : 'v', e2 = engs[kk], id = wmId(S);
+      if (e2 && e2 !== fr && e2.isConnected && id && e2._cue !== id) {
+        e2._cue = id; e2._cueT = Date.now();
+        try { e2.contentWindow.postMessage(JSON.stringify(S.y ? { event: 'command', func: 'cueVideoById', args: [{ videoId: S.id, startSeconds: S.st || 0 }] } : { method: 'loadVideo', value: S.vh ? { id: +S.vid, h: S.vh } : +S.vid }), '*'); } catch (x) {}
+      }
+    }
+  }
+  setInterval(function () { try { nxTick(); } catch (x) {} }, 1500);
   function wmTick() {
     if (!o || !box || !fr || !started || PH.paused || document.hidden || Q.length < 2 || !wmOK() || castOn()) return;
     if (wmF !== fr || wmI !== i) { wmF = fr; wmI = i; wmAt = Date.now(); return; }
@@ -624,7 +649,9 @@
     wmTry = i + '|' + id;
     wmDrop(WM);
     var f = document.createElement('iframe');
-    f.src = S.y ? S.s.replace('autoplay=1', 'autoplay=1&mute=1') : S.s.replace('autoplay=1', 'autoplay=1&muted=1');
+    /* our own video runs silently to its first picture and stops. YouTube does not allow playing out of sight, so its player only
+       loads and waits; it starts when it is on the screen */
+    f.src = S.y ? S.s.replace('autoplay=1', 'autoplay=0') : S.s.replace('autoplay=1', 'autoplay=1&muted=1');
     f.title = 'Next video';
     f.setAttribute('aria-hidden', 'true');
     f.tabIndex = -1;
@@ -682,8 +709,7 @@
     guard = Date.now() + 2500;
     rmu = null;
     mg = Date.now() + 2200;
-    if (covEl) { covEl._lift = 0; covEl.classList.remove('on', 'pz'); }
-    clearTimeout(covT);
+    covShow(t.th || (S.y && S.id ? 'https://i.ytimg.com/vi/' + S.id + '/hqdefault.jpg' : ''));   /* the next band's photo, until its video moves (Zale 15:27) */
     muted = !!mu;
     if (sndEl) sndEl.hidden = !mu;
     /* the sound comes up over half a second, so the change is soft and never a click */
@@ -697,8 +723,10 @@
     PH.paused = false;
     try { phPPsync(); } catch (x) {}
     /* a spare that won't start is thrown away and the song loads the usual way */
-    stT = setTimeout(function () {
+    var wt0 = Date.now();
+    stT = setTimeout(function late() {
       if (fr !== f || started) return;
+      if (f._st === 3 && Date.now() - wt0 < 10000) { stT = setTimeout(late, 500); return; }   /* it has started loading: starting over would only take longer */
       wmClear();
       f._k0 = f._k; delete engs[f._k]; f._k = '';
       play(mu);
@@ -946,9 +974,15 @@
       var w0 = fr.contentWindow,
         cur = fr;
       try {
+        var cued = cur._cue === String(S.y ? S.id : S.vid) && Date.now() - (cur._cueT || 0) > 1500;
+        cur._cue = '';
+        if (cued) cur._has = String(S.y ? S.id : S.vid);
         /* the last band stops first, so it can never keep playing under the new one */
         if (S.y && cur._has && cur._has !== String(S.id)) w0.postMessage(JSON.stringify({ event: 'command', func: 'stopVideo', args: [] }), '*');
-        if (S.y) {
+        if (S.y && cued) {
+          w0.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+          if (!muted) w0.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+        } else if (S.y) {
           w0.postMessage(
             JSON.stringify({
               event: 'command',
@@ -961,7 +995,8 @@
             w0.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
           }
         } else {
-          w0.postMessage(JSON.stringify({ method: 'loadVideo', value: S.vh ? { id: +S.vid, h: S.vh } : +S.vid }), '*');
+          if (cued) w0.postMessage(JSON.stringify({ method: 'play' }), '*');
+          else w0.postMessage(JSON.stringify({ method: 'loadVideo', value: S.vh ? { id: +S.vid, h: S.vh } : +S.vid }), '*');
           if (!muted) w0.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');   /* a stray-muted engine gets its sound back */
           [700, 1500, 2600].forEach(function (ms) {
             setTimeout(function () {
@@ -987,6 +1022,7 @@
           else cur.contentWindow.postMessage(JSON.stringify({ method: 'loadVideo', value: S.vh ? { id: +S.vid, h: S.vh } : +S.vid }), '*');
         } catch (x) {}
       };
+      if (cued) setTimeout(function () { if (fr === cur && !started && cur._want === want) resend(); }, 3200);   /* loaded ahead but didn't start: load it the usual way */
       stT = setTimeout(function () {
         if (fr === cur && !started) {
           cur._k = '';
@@ -8735,6 +8771,11 @@
       B + ' .gdk .dn .dk' + K + '{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}' +
       B + ' .gdk .dn b' + K + '{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;font-size:15px!important;line-height:1.12!important}@media (max-width:379px){' + B + ' .gdk .dn b' + K + '{font-size:14px!important}' + B + ' .gdk .tb' + K + '{width:62px!important}}' +   /* the band whole (two lines at most), the song on one line: the bar keeps one height */
       B + ' .gdk>.pr' + K + '{display:none!important}' +
+      /* loading: the circling ring sits where the play ring sits; with the page down it circles the bar's own button (Zale 15:27) */
+      B + ' .pk-vo-fr.pk-vo-ld>.pk-vo-spn' + K + '{left:auto;top:auto;right:16px;bottom:18px;width:52px;height:52px;margin:0}' +
+      B + ' .pk-vo-fr.pk-vo-ld .pk-vo-snd' + K + '{opacity:0!important;pointer-events:none!important}' +
+      B + ' .gdk .ctl .pp' + K + '{position:relative}' +
+      D + ':has(.pk-vo-fr.pk-vo-ldv) .gdk .ctl .pp::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:#F2CF62;border-right-color:#F2CF62;animation:pkvospn 1s linear infinite;pointer-events:none}' +
       B + ' .gdk .s1x{display:none;width:44px;height:44px;place-items:center;padding:0;border:0;background:none;color:var(--ds-text)}' +
       D + '.ds-mp .gdk .s1x' + K + '{display:grid!important}' + D + '.ds-mp .gdk .qu' + K + '{display:none!important}' +
       /* the progress line sits on the video's bottom edge, always (Zale 13:25). Our own videos carry the scrubber there already; YouTube
