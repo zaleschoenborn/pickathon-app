@@ -58,7 +58,7 @@ KC = {'Discovery': 'D', 'Legend': 'L', 'Deep cut': 'C'}
 # other sites; the player then shows "Sorry, because of its privacy settings, this video cannot be played here" (Julia Jacklin, Leadlight).
 # stream/vimeo_embed_check_dec7.csv: every Vimeo id Watch used, checked Dec 7 from zaleschoenborn.github.io (200 plays, 403 blocked, 404 gone).
 def _vst():
-    f = IN + 'vimeo_embed_check_dec7.csv'
+    f = IN + 'vimeo_embed_check_dec22.csv' if os.path.exists(IN + 'vimeo_embed_check_dec22.csv') else IN + 'vimeo_embed_check_dec7.csv'   # Dec 22: re-read from Vimeo's own privacy settings; the Dec 7 oEmbed check had gone stale (1,200 false 403s)
     return {r['vimeo_id']: r['oembed_status'] for r in csv.DictReader(open(f, encoding='utf-8-sig'))} if os.path.exists(f) else {}
 VST = _vst()
 
