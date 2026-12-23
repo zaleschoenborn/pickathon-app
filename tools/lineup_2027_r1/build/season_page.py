@@ -1,3 +1,4 @@
+POSTER_ORDER_YEARS = set()   # summers whose real printed poster order we hold (none yet)
 # Dec 11 (Zale, 14:56-16:18 "Let's build it for both"): a past summer is a season you can play.
 # Spec: photo-catalog/design_specs/year_season_format_dec11_draft1.md. exec'd by build.py after year_page() (shares its globals).
 _SVN = {}
@@ -116,14 +117,35 @@ def season_page(y):
     # today = its newest point magnitude_dec, both from the live Class path by window file (CURRENT.md), extracted to
     # stream/tn_booking_vs_now_all_v1.json. No booking row counts as 1. Gold + up mark when today - billed >= 1.0 (no today value, no gold).
     # One shared size scale for both views (2.0 to the year's biggest value), names 20px to 50px on desktop; never a smaller name above a bigger one.
-    global _TN
-    if '_TN' not in globals():
-        try: _TN = json.load(open(ROOT + 'stream/tn_booking_vs_now_all_v1.json', encoding='utf-8'))['years']
-        except Exception: _TN = {}
-    _ty = {k.lower(): v for k, v in (_TN.get(str(y)) or {}).items()}
+    # Dec 23 (design_studio-1093, artist_classification-459..474): then and now come from Artist Classification's then-and-now
+    # extract (newest stream/then_now_all_years_v*.csv, built from the class table and path pointers), joined by ART through
+    # the live class table, never by name. then = booking rooms ladder, now = peak magnitude (never the newest window).
+    # A "5 floor" value (no sized room held) only places an act; it never earns the gold up mark. Cautions rows stay out of the order.
+    global _TN6, _TNC, _YART
+    if '_TN6' not in globals():
+        import glob as _g, csv as _c
+        _TN6, _TNC, _YART = {}, set(), {}
+        _fs = sorted(_g.glob(ROOT + 'stream/then_now_all_years_v*.csv'), key=lambda f: int(re.search(r'_v(\d+)\.csv$', f).group(1)))
+        if _fs:
+            for _r in _c.DictReader(open(_fs[-1], encoding='utf-8-sig')):
+                _f = lambda v: float(v) if v not in ('', None) else None
+                _TN6[(_r['year'], _r['art_id'])] = (_f(_r['then_dec']), _f(_r['now_dec']), 'floor' in (_r['then_basis'] or ''), 'floor' in (_r['now_basis'] or ''))
+            _cf = _fs[-1].replace('then_now_all_years_', 'then_now_cautions_')
+            if os.path.exists(_cf):
+                _TNC = {(_r['year'], _r['art_id']) for _r in _c.DictReader(open(_cf, encoding='utf-8-sig')) if 'soft' in _r.get('caution', '').lower() or 'hold' in _r.get('caution', '').lower()}
+        _ctf = _CT
+        if os.path.exists(_ctf):
+            for _r in _c.DictReader(open(_ctf, encoding='utf-8-sig')):
+                if _r.get('art_id'): _YART[(_r['year'], (_r['act'] or '').strip().lower())] = _r['art_id'].split(';')[0].strip()
+    def _art(n):
+        return _YART.get((str(y), n.lower())) or _YART.get((str(y), _ORIG.get(n, n).lower()))
     def _tv(n):
-        v = _ty.get(n.lower()) or _ty.get(_ORIG.get(n, n).lower())
-        return (v[0], v[1]) if v else (None, None)
+        v = _TN6.get((str(y), _art(n) or ''))
+        if not v: return (None, None)
+        return (v[0], None if (str(y), _art(n)) in _TNC else v[1])
+    def _tfloor(n):
+        v = _TN6.get((str(y), _art(n) or ''))
+        return bool(v and v[2])
     measured = ranked and int(y) >= 2009 and any(_tv(x['n']) != (None, None) for x in music)
     TB = {x['n']: (_tv(x['n'])[0] or 1.0) for x in music}
     TNw = {x['n']: _tv(x['n'])[1] for x in music}
@@ -132,6 +154,12 @@ def season_page(y):
     # Dec 21 (Zale 00:03-00:09 via ds-917): '%s bill' is the year's printed poster order: data.json yearBill (Lineup's poster order,
     # which already uses the at-festival ranking for alphabetical posters). 'Today' stays the newest magnitude from the class path file.
     thenL = [x['n'] for x in music]
+    # Dec 23 (Zale 13:19, 13:26): as billed = the printed poster where we hold the real printed order; otherwise each act's size
+    # when we booked them (then_dec from Artist Classification's then-and-now extract; ties keep the bill order).
+    # data.json yearBill is NOT the printed order (2019 starts Tyler Childers; the poster starts Nathaniel Rateliff, Phil Lesh),
+    # and 2015's poster is A to Z, so no year is in POSTER_ORDER_YEARS yet: add a year when Lineup supplies its printed order.
+    if measured and str(y) not in POSTER_ORDER_YEARS:
+        thenL = [x['n'] for x in sorted(music, key=lambda x: (-(TB[x['n']] or 0), _po[x['n']]))]
     nowL = [x['n'] for x in sorted(music, key=lambda x: (-(TNw[x['n']] or 0), _po[x['n']]))] if measured else [x['n'] for x in music]
     names = []
     for n in (thenL[:9] + (nowL[:9] if measured else thenL[9:11])):   # Dec 20 (ds-801 #4): the phone shows nine each way, as the mock  # phone shows the top four (clear of the ring)
@@ -155,7 +183,7 @@ def season_page(y):
     pT, pHt = tops(tr, zT, .6, lambda n: tr[n] < 9); pN, pHn = tops(nrk, zN, .6, lambda n: nrk[n] < 9)
     sp = ''
     for n in names:
-        up = measured and TNw[n] is not None and TNw[n] - TB[n] >= 1.0
+        up = measured and TNw[n] is not None and TNw[n] - TB[n] >= 1.0 and not _tfloor(n)
         pmax = 16 + (max(zT[n], zN[n]) - 20) * .45
         sp += ('<a class="ssn%s%s%s" href="#" data-t="' + str(_tier.get(n, 4)) + '" data-art="%s" data-an="%s" data-ay="%s" '
                'style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
