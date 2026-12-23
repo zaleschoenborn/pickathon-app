@@ -148,7 +148,7 @@ def add_store(by, names):
         lab = (label or '').strip()
         put(a, y, mo, 'album', 'Released ' + alb.strip() + (' on ' + lab if lab and lab.lower() not in ('no label', 'none', '-', 'self-released') else ''), fid)
     # TV, sessions, the big festivals
-    for a, ctx, iy, wac, fid in c.execute("select art_id, context, item_year, wrong_act_check, fact_id from facts where kind='evidence: TV / session / festival'"):
+    for a, ctx, iy, wac, fid in c.execute("select art_id, context, item_year, wrong_act_check, fact_id from facts where kind='evidence: TV / session / festival' and coalesce(alb_id,'') not in (select alb_id from alb where act_match in ('denied','suspect'))"):
         if not iy or 'deny' in (wac or '') or 'suspect' in (wac or ''): continue
         head = (ctx or '').split(' - ')[0].strip()
         mo = None
@@ -159,7 +159,7 @@ def add_store(by, names):
         for key, line in FEST:
             if head == key: put(a, int(iy), mo, 'fest', line, fid)
     # charts, certifications, headline shows and TV from the research notes (unchecked; Zale Dec 2 18:21)
-    for a, iy, txt, wac, fid in c.execute("select art_id, item_year, coalesce(nullif(print_text,''), text, ''), wrong_act_check, fact_id from facts where kind in ('evidence: research: peak moment','evidence: research: latest positive fact','evidence: story pack: since')"):
+    for a, iy, txt, wac, fid in c.execute("select art_id, item_year, coalesce(nullif(print_text,''), text, ''), wrong_act_check, fact_id from facts where kind in ('evidence: research: peak moment','evidence: research: latest positive fact','evidence: story pack: since') and coalesce(alb_id,'') not in (select alb_id from alb where act_match in ('denied','suspect'))"):
         if 'deny' in (wac or '') or 'suspect' in (wac or ''): continue
         for seg in re.split(r';\s+|\s+\|\s+|(?<=[a-z0-9)])\.\s+(?=[A-Z*])', txt or ''):
             t = clean_seg(seg)
@@ -183,7 +183,12 @@ def load_titles():
         lt = (txt or '').split(' | ')[0].strip().lower()
         if lt: YE_TITLE[(a, lt)] = ctx.strip().replace('\u2019', "'")
 
+BAD_ALB = set()   # Dec 23 (artist_classification-452): albums the store marks as another act's (denied, suspect); nothing tied to them prints
+
 def main():
+    if DB:
+        c = sqlite3.connect(DB)
+        BAD_ALB.update(r[0] for r in c.execute("select alb_id from alb where act_match in ('denied','suspect') and alb_id is not null and alb_id<>''"))
     load_titles()
     raw = open(SRC, 'rb').read()
     sha = hashlib.sha256(raw).hexdigest()[:12]
@@ -192,6 +197,7 @@ def main():
     names = defaultdict(set)
     for r in rows:
         if r.get('printable') != 'yes' or not r.get('art_id'): continue
+        if (r.get('alb_id') or '') in BAD_ALB: continue
         k = KEEP.get(r.get('kind', ''))
         if not k: continue
         y, mo = yr_mon(r)

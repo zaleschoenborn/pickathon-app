@@ -382,7 +382,9 @@
        and the card jumped 60px twice. Only a new page or an empty host paints. */
     if (host._k === key && host.shadowRoot && host.shadowRoot.childElementCount) { fpSync(host); return; }
     if (FR[key] && CSS) { paint(host, key, FR[key], CSS); return; }   // cached: draw in the same frame, no flash
-    var need = FR[key] ? Promise.resolve(FR[key]) : fetchText(BASE + key + '.html').then(function (h) { FR[key] = h; return h; });
+    /* Dec 23: artist pages ('a/<slug>') come from the letter bundles through pkArtist (src/blocks/lineup/0728-artist-bundles.js); year and lineup pages are still one file each */
+    var got = key.slice(0, 2) === 'a/' ? window.pkArtist.page(key).then(function (h) { if (!h) throw new Error('no artist page ' + key); return h; }) : fetchText(BASE + key + '.html');
+    var need = FR[key] ? Promise.resolve(FR[key]) : got.then(function (h) { FR[key] = h; return h; });
     var ready = CSS ? Promise.resolve(CSS) : fetchText(BASE + 'lx.css').then(function (c) { CSS = c; return c; });
     Promise.all([need, ready]).then(function (v) {
       if (host.getAttribute('data-k') !== key || !host.isConnected) { rerender(); return; }

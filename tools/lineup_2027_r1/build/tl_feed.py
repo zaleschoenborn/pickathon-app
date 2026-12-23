@@ -50,10 +50,12 @@ def nk(s): return re.sub(r'[^a-z0-9]', '', (s or '').lower())
 # Dec 23 (design_studio-1106, Zale 01:08 "the timelines lost the past Pickathons"): every lineup year is a visit, even when the
 # shelf page has no visit row (John Doe, Destroyer). Years come from the live class table (one row per act-year on a lineup).
 LYEARS = {}
+_BLANK_ART = {'caleb & reeb': 'ART-000161', 'caleb klauder & reeb willms': 'ART-000161'}   # artist_classification-484: lineup alias of ART-000161; the class table row is stamped next version
 try:
-    _ctf = os.environ.get('PK_CLASS_TABLE') or os.path.join(HERE, 'class_table_dec20_v206.csv')
+    _ctf = os.environ.get('PK_CLASS_TABLE') or max(__import__('glob').glob(os.path.join(HERE, 'class_table_*_v*.csv')), key=lambda f: int(re.search(r'_v(\d+)\.csv$', f).group(1)))
     for _r in csv.DictReader(open(_ctf, encoding='utf-8-sig')):
         if 'merged into' in (_r.get('status') or '') or not (_r.get('year') or '').isdigit(): continue
+        if not (_r.get('art_id') or '').strip() and (_r.get('act') or '').strip().lower() in _BLANK_ART: _r['art_id'] = _BLANK_ART[_r['act'].strip().lower()]
         for _a in (_r.get('art_id') or '').split(';'):
             if _a.strip(): LYEARS.setdefault(_a.strip(), set()).add(_r['year'])
 except Exception as _x: print('class table not read for visit years:', _x)
@@ -288,9 +290,20 @@ def build(art, name, slug, pts, rooms, copy):
         # show: what the painter prints. The master prints Copy's short lines; a raw fact prints only when it is checked, dated,
         # not a repeat and short enough to read as one beat. Future beats print only when a second source confirmed them.
         b['show'] = (b['kind'] == 'pickathon' and not b['dup_of']) or bool(b['line']) and not b['dup_of'] and b.get('printable', True) is not False and (b['kind'] == 'pickathon' or bool(b['copy_text']) or b['checked'] == 'yes')
+    # Dec 23 (design_studio-533: Viagra Boys' Street Worms debut twice): one record, one beat a year. When two shown record beats of a
+    # year name the same title, the one with the month (then the longer line) stays; the other is marked a repeat.
+    _rec = [b for b in beats if b.get('show') and glyph_of(b) == 'record' and b['kind'] != 'pickathon']
+    for a_ in _rec:
+        t_ = (a_.get('ital') or [''])[0].strip()
+        if len(t_) < 4 or a_.get('dup_of'): continue
+        for b_ in _rec:
+            if b_ is a_ or b_.get('dup_of') or b_['y'] != a_['y'] or t_.lower() not in (b_.get('line') or '').lower(): continue
+            lose = a_ if (len(a_['date']), len(a_.get('line') or '')) < (len(b_['date']), len(b_.get('line') or '')) else b_
+            keep = b_ if lose is a_ else a_
+            lose['dup_of'] = keep.get('source') or keep['date']; lose['show'] = False
     # the first room tier is where the line starts: no step is drawn for it (the master opens on the first color, then "Now playing theaters")
     if rm: rm[0]['baseline'] = True
-    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v3.3 (visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)', 'pickathon': sorted(int(y) for y in visits),
+    return {'art_id': art, 'name': name, 'slug': slug or '', 'built': TODAY, 'rules': 'tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)', 'pickathon': sorted(int(y) for y in visits),
             'sources': {'career_points': 'sha ' + sha(CP), 'room_steps': os.path.basename(RS) + ' sha ' + sha(RS),
                         'shelf_copy': os.path.basename(SC) + ' sha ' + sha(SC), 'shelf_page': 'lx/a/%s.html' % slug if slug else ''},
             'counts': {'beats': len(beats), 'repeats': sum(1 for b in beats if b['dup_of']), 'rooms': len(rm), 'first_reach': sum(1 for r in rm if r['first']),
