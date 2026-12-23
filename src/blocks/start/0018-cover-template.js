@@ -28,11 +28,11 @@
       sel + ' .ss-r .ssn>i:not(#z#z#z),' + sel + ' .ss-r .ssn::before,' + sel + ' .ss-r .ssn::after{display:none!important;content:none!important}' +
       sel + ' .ss-r .ssns[data-more]::after{content:attr(data-more);font:800 ' + (lo - 2) + 'px/1 var(--text,"Bricolage Grotesque",sans-serif);letter-spacing:.14em;text-transform:uppercase;color:' + G + ';text-shadow:' + TS + ';margin-top:2px}';
   }
-  CSS += bill('.s1op.cv', 13, 19, .62, 25, 236, 6) + '@media (min-width:900px){' + bill('.d1op.cv', 16, 24, .78, 34, 380, 7) + '}' +
+  CSS += bill('.s1op.cv', 13, 19, .62, 25, 236, 6) + '@media (min-width:900px){' + bill('.d1op.cv', 18, 30, .95, 42, 520, 9) + '}' +
     /* phone bottom block: series name on one line, then the band on screen in gold and its hook; the count moves to the bill */
     '.s1c.cv>.cvk:not(#z#z#z#z){display:none!important}' +
     '.s1c.cv .cvh .cvt.cvy:not(#z#z){font-size:30px!important;line-height:1.04!important}.s1c.cv .cvh .cvt .cvpk:not(#z#z){display:inline!important;font-size:inherit!important;letter-spacing:.02em!important;margin:0!important}.s1c.cv .cvh .cvt .cvpk::after{content:" "}' +
-    '.s1c.cv>.cvx:not(#z#z#z#z){display:block!important;order:2;margin:8px 0 0 72px}' +
+    '.s1c.cv>.cvx:not(#z#z#z#z){display:block!important;order:2;margin:-14px 0 0 72px}' +
     '.cvx .cvxl{display:block;font:800 12px/1 var(--text,"Bricolage Grotesque",sans-serif);letter-spacing:.16em;text-transform:uppercase;color:' + C0 + ';margin:0 0 6px;text-shadow:' + TS + '}.cvx .cvxl:empty{display:none}' +
     '.cvx .cvxn{display:block;font:400 19px/1 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.04em;text-transform:uppercase;color:' + G + ';text-shadow:' + TS + '}' +
     '.cvx .cvxh{display:block;margin:6px 0 0;font:600 15px/1.3 var(--text,"Bricolage Grotesque",sans-serif);color:' + C0 + ';text-shadow:' + TS + ';max-width:300px}.cvx .cvxh:empty{display:none}' +
