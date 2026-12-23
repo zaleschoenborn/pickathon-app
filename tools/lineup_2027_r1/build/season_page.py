@@ -1,4 +1,4 @@
-ALPHA_POSTER_YEARS = {'2015'}   # summers whose printed poster lists acts A to Z
+POSTER_ORDER_YEARS = set()   # summers whose real printed poster order we hold (none yet)
 # Dec 11 (Zale, 14:56-16:18 "Let's build it for both"): a past summer is a season you can play.
 # Spec: photo-catalog/design_specs/year_season_format_dec11_draft1.md. exec'd by build.py after year_page() (shares its globals).
 _SVN = {}
@@ -154,9 +154,11 @@ def season_page(y):
     # Dec 21 (Zale 00:03-00:09 via ds-917): '%s bill' is the year's printed poster order: data.json yearBill (Lineup's poster order,
     # which already uses the at-festival ranking for alphabetical posters). 'Today' stays the newest magnitude from the class path file.
     thenL = [x['n'] for x in music]
-    # Dec 23 (Zale 13:19): as billed = the printed poster, except a year whose poster is alphabetical (2015), where the order is
-    # each act's size when we booked them (then_dec from Artist Classification's then-and-now extract); ties keep the bill order.
-    if str(y) in ALPHA_POSTER_YEARS and measured:
+    # Dec 23 (Zale 13:19, 13:26): as billed = the printed poster where we hold the real printed order; otherwise each act's size
+    # when we booked them (then_dec from Artist Classification's then-and-now extract; ties keep the bill order).
+    # data.json yearBill is NOT the printed order (2019 starts Tyler Childers; the poster starts Nathaniel Rateliff, Phil Lesh),
+    # and 2015's poster is A to Z, so no year is in POSTER_ORDER_YEARS yet: add a year when Lineup supplies its printed order.
+    if measured and str(y) not in POSTER_ORDER_YEARS:
         thenL = [x['n'] for x in sorted(music, key=lambda x: (-(TB[x['n']] or 0), _po[x['n']]))]
     nowL = [x['n'] for x in sorted(music, key=lambda x: (-(TNw[x['n']] or 0), _po[x['n']]))] if measured else [x['n'] for x in music]
     names = []
