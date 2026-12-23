@@ -1,11 +1,11 @@
 {
  "art_id": "ART-001167",
  "name": "The Cairo Gang",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": ""
@@ -13,8 +13,8 @@
  "counts": {
   "beats": 6,
   "repeats": 0,
-  "rooms": 2,
-  "first_reach": 2,
+  "rooms": 1,
+  "first_reach": 1,
   "with_copy_text": 3
  },
  "story": null,
@@ -134,15 +134,15 @@
    "date": "2024",
    "y": 2024,
    "m": null,
-   "kind": "copy_beats",
+   "kind": "after",
    "rank": 3,
-   "checked": "copy",
-   "text": "Kelly joins the Hard Quartet with Stephen Malkmus",
+   "checked": "yes",
+   "text": "Emmett Kelly of The Cairo Gang started The Hard Quartet with Stephen Malkmus, Matt Sweeney and Jim White.",
    "copy_text": "Kelly joins the Hard Quartet with Stephen Malkmus",
-   "copy_date": "2024",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_beats",
+   "source": "RET:D21F-0001",
+   "from": "career_points",
    "dup_of": "",
+   "copy_date": "2024",
    "when": "past",
    "future": false,
    "glyph": "flag",
@@ -163,16 +163,6 @@
    "kind": "room_step",
    "art_id": "ART-001167",
    "baseline": true
-  },
-  {
-   "date": "2017-10-28",
-   "tier": 1,
-   "word": "Halls",
-   "label": "Now playing halls",
-   "evidence_venue": "The Corner",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001167"
   }
  ]
 }

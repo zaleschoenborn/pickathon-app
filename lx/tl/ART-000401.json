@@ -1,22 +1,22 @@
 {
  "art_id": "ART-000401",
  "name": "ELUCID",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/elucid.html"
  },
  "counts": {
-  "beats": 9,
+  "beats": 10,
   "repeats": 0,
-  "rooms": 3,
-  "first_reach": 3,
+  "rooms": 2,
+  "first_reach": 2,
   "with_copy_text": 0
  },
  "story": {
@@ -184,6 +184,28 @@
    "show": false
   },
   {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "GOLLIWOG (released May 9, 2025) holds a critic score of 87 on Album of the Year from 21 reviews; top reviews: The Skinny 100, The Skinny 100, Still Listening 92.",
+   "copy_text": "",
+   "source": "RET:AOT1-0069",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "GOLLIWOG (released May 9"
+   ],
+   "show": false
+  },
+  {
    "date": "2026-03",
    "y": 2026,
    "m": 3,
@@ -244,16 +266,6 @@
    "word": "Halls",
    "label": "Now playing halls",
    "evidence_venue": "Botanique",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000401"
-  },
-  {
-   "date": "2025-09-25",
-   "tier": 2,
-   "word": "Theaters",
-   "label": "Now playing theaters",
-   "evidence_venue": "Knockdown Center",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000401"

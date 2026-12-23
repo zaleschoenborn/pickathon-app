@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000803",
  "name": "McKinley Dixon",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2024
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/mckinleydixon.html"
  },
  "counts": {
-  "beats": 7,
+  "beats": 8,
   "repeats": 0,
   "rooms": 2,
   "first_reach": 2,
@@ -174,12 +174,12 @@
    "date": "2025-06",
    "y": 2025,
    "m": 6,
-   "kind": "record",
-   "rank": 4,
+   "kind": "after",
+   "rank": 3,
    "checked": "yes",
-   "text": "Released the album Magic, Alive! on City Slang.",
+   "text": "Magic, Alive! (released June 6, 2025) holds a critic score of 88 on Album of the Year from 7 reviews; top reviews: New Noise Magazine 100, Paste 94, Sputnikmusic 90.",
    "copy_text": "Magic, Alive!, The Independent's No. 2",
-   "source": "RET:P15b-0048",
+   "source": "RET:AOT1-0112",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "Jun 2025",
@@ -187,12 +187,35 @@
    "future": false,
    "glyph": "chart",
    "bold": [
-    "Magic",
     "No. 2"
    ],
    "line": "Magic, Alive!, The Independent's No. 2",
    "ital": [
     "Magic"
+   ],
+   "show": true
+  },
+  {
+   "date": "2025-06",
+   "y": 2025,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Released the album Magic, Alive! on City Slang.",
+   "copy_text": "",
+   "source": "RET:P15b-0048",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [
+    "Released the album Magic"
+   ],
+   "line": "Released the album Magic, Alive! on City Slang.",
+   "ital": [
+    "Released the album Magic"
    ],
    "show": true
   }

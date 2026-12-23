@@ -1,23 +1,23 @@
 {
  "art_id": "ART-000622",
  "name": "Jonathan Richman",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014,
   2017
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/jonathanrichman.html"
  },
  "counts": {
-  "beats": 31,
-  "repeats": 1,
-  "rooms": 4,
-  "first_reach": 4,
+  "beats": 32,
+  "repeats": 2,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
@@ -719,7 +719,7 @@
    "copy_text": "Only Frozen Sky Anyway, on Blue Arrow",
    "source": "YE:2014:ART-000622:ALB-006261:2025",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:AOT1-0097",
    "copy_date": "2025",
    "when": "past",
    "future": false,
@@ -729,7 +729,29 @@
    "ital": [
     "Only Frozen Sky Anyway"
    ],
-   "show": true
+   "show": false
+  },
+  {
+   "date": "2025-07",
+   "y": 2025,
+   "m": 7,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Only Frozen Sky Anyway (released July 4, 2025) holds a critic score of 83 on Album of the Year from 6 reviews; top reviews: Spill Magazine 90, Far Out Magazine 90, PopMatters 80.",
+   "copy_text": "",
+   "source": "RET:AOT1-0097",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Only Frozen Sky Anyway (released July 4"
+   ],
+   "show": false
   }
  ],
  "rooms": [
@@ -760,16 +782,6 @@
    "word": "Clubs",
    "label": "Now playing clubs",
    "evidence_venue": "The Roxy Theatre",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000622"
-  },
-  {
-   "date": "1998-10-17",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Shoreline Amphitheatre",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000622"

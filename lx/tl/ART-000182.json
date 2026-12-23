@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000182",
  "name": "Cedric Watson & Bijou Creole",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/cedricwatsonbijoucreole.html"
  },
  "counts": {
-  "beats": 10,
+  "beats": 11,
   "repeats": 0,
   "rooms": 2,
   "first_reach": 2,
@@ -190,6 +190,28 @@
    "line": "The Le Troubadour Creole year",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2025-10",
+   "y": 2025,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Cedric Watson and Courtney Granger's duo album, Cajun & Creole Music of Louisiana, came out, recorded at Dockside Studio in Maurice, Louisiana.",
+   "copy_text": "",
+   "source": "RET:D21O-0011",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Cedric Watson and Courtney Granger's duo album"
+   ],
+   "show": false
   },
   {
    "date": "2026-04",

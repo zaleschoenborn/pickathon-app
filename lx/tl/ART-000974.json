@@ -1,22 +1,22 @@
 {
  "art_id": "ART-000974",
  "name": "Quasi",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2026
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/quasi.html"
  },
  "counts": {
-  "beats": 13,
+  "beats": 14,
   "repeats": 0,
-  "rooms": 5,
-  "first_reach": 5,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 5
  },
  "story": null,
@@ -327,6 +327,26 @@
    "line": "",
    "ital": [],
    "show": false
+  },
+  {
+   "date": "2026-06",
+   "y": 2026,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Announced and toured fall North American dates with Built to Spill (including Music Hall of Williamsburg, The Sinclair, and Williams Center Black Box Theatre through Nov 7, 2026).",
+   "copy_text": "",
+   "source": "RET:RB1-0029",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -357,26 +377,6 @@
    "word": "Halls",
    "label": "Now playing halls",
    "evidence_venue": "Black Cat",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000974"
-  },
-  {
-   "date": "2003-04-29",
-   "tier": 4,
-   "word": "Arenas",
-   "label": "Now playing arenas",
-   "evidence_venue": "Memorial Stadium",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000974"
-  },
-  {
-   "date": "2010-06-25",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000974"

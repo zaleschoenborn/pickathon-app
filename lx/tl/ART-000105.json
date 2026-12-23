@@ -1,23 +1,23 @@
 {
  "art_id": "ART-000105",
  "name": "Blossom",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016,
   2018
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/blossom.html"
  },
  "counts": {
-  "beats": 7,
+  "beats": 9,
   "repeats": 1,
-  "rooms": 4,
-  "first_reach": 4,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 3
  },
  "story": {
@@ -198,6 +198,26 @@
    "show": true
   },
   {
+   "date": "2020-07",
+   "y": 2020,
+   "m": 7,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Blossom, Portland singer Keisha Chiddick, became co-owner of a produce farm and makes weekly deliveries.",
+   "copy_text": "",
+   "source": "RET:D21H-0002",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2021",
    "y": 2021,
    "m": null,
@@ -216,6 +236,28 @@
    "bold": [],
    "line": "Singing in the Mercury Music Series",
    "ital": [],
+   "show": true
+  },
+  {
+   "date": "2021-01",
+   "y": 2021,
+   "m": 1,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Blossom released her debut album, Maybe.",
+   "copy_text": "",
+   "source": "RET:D21H-0003",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Blossom released her debut album, Maybe.",
+   "ital": [
+    "Blossom"
+   ],
    "show": true
   }
  ],
@@ -237,16 +279,6 @@
    "word": "Halls",
    "label": "Now playing halls",
    "evidence_venue": "O2 ABC Glasgow",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000105"
-  },
-  {
-   "date": "2021-11-20",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Shoreline Amphitheatre",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000105"

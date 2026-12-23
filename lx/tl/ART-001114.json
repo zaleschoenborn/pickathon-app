@@ -1,23 +1,23 @@
 {
  "art_id": "ART-001114",
  "name": "Steve Gunn",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014,
   2017
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/stevegunn.html"
  },
  "counts": {
-  "beats": 17,
-  "repeats": 2,
-  "rooms": 4,
-  "first_reach": 4,
+  "beats": 18,
+  "repeats": 3,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 5
  },
  "story": null,
@@ -386,14 +386,14 @@
    "copy_date": "2025",
    "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "from": "copy_beats",
-   "dup_of": "",
+   "dup_of": "RET:AOT1-0128",
    "when": "past",
    "future": false,
    "glyph": "flag",
    "bold": [],
    "line": "Daylight Daylight comes out on No Quarter",
    "ital": [],
-   "show": true
+   "show": false
   },
   {
    "date": "2025",
@@ -406,7 +406,7 @@
    "copy_text": "",
    "source": "YE:2014:ART-001114:ALB-006430:2025",
    "from": "career_points",
-   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "dup_of": "RET:AOT1-0128",
    "when": "past",
    "future": false,
    "glyph": "chart",
@@ -434,6 +434,28 @@
    "line": "Released Music for Writers on Three Lobed Recordings",
    "ital": [
     "Released Music for Writers"
+   ],
+   "show": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Daylight Daylight (released November 7, 2025) holds a critic score of 84 on Album of the Year from 6 reviews; top reviews: Mojo 100, Clash 80.",
+   "copy_text": "",
+   "source": "RET:AOT1-0128",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Daylight Daylight (released November 7"
    ],
    "show": false
   }
@@ -466,16 +488,6 @@
    "word": "Theaters",
    "label": "Now playing theaters",
    "evidence_venue": "Werkstätten- & Kulturhaus (WUK)",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001114"
-  },
-  {
-   "date": "2019-09-17",
-   "tier": 4,
-   "word": "Arenas",
-   "label": "Now playing arenas",
-   "evidence_venue": "London Arena",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-001114"

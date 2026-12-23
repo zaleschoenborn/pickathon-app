@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000801",
  "name": "Mavis Staples",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2011
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/mavisstaples.html"
  },
  "counts": {
   "beats": 40,
-  "repeats": 0,
+  "repeats": 1,
   "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 5
@@ -801,7 +801,7 @@
    "copy_text": "Sad and Beautiful World comes out",
    "source": "YE:2011:ART-000801:ALB-006411:2025",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:AOT1-0111",
    "copy_date": "Nov 2025",
    "when": "past",
    "future": false,
@@ -809,45 +809,50 @@
    "bold": [],
    "line": "Sad and Beautiful World comes out",
    "ital": [],
-   "show": true
+   "show": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Sad and Beautiful World (released November 7, 2025) holds a critic score of 82 on Album of the Year from 12 reviews; top reviews: Mojo 100, PopMatters 90, Uncut 90.",
+   "copy_text": "",
+   "source": "RET:AOT1-0111",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Sad and Beautiful World (released November 7"
+   ],
+   "show": false
   },
   {
    "date": "2026",
    "y": 2026,
    "m": null,
-   "kind": "award_won",
+   "kind": "award",
    "rank": 1,
    "checked": "yes",
-   "text": "Won Best Americana Performance, Grammy",
+   "text": "Mavis Staples won two Grammys in 2026: Best Americana Performance for \"Godspeed\" and Best American Roots Performance for \"Beautiful Strangers\".",
    "copy_text": "",
-   "source": "AWD:AWDM00569",
+   "source": "RET:D22A-0004",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "award",
-   "bold": [],
-   "line": "Won Best Americana Performance, Grammy",
-   "ital": [],
-   "show": true
-  },
-  {
-   "date": "2026",
-   "y": 2026,
-   "m": null,
-   "kind": "moment",
-   "rank": 1,
-   "checked": "no",
-   "text": "Won two Grammys in 2026 (Beautiful Strangers, Godspeed)",
-   "copy_text": "",
-   "source": "EV:RM0014810",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "flag",
-   "bold": [],
-   "line": "Won two Grammys in 2026 (Beautiful Strangers, Godspeed)",
+   "bold": [
+    "Godspeed",
+    "Beautiful Strangers"
+   ],
+   "line": "",
    "ital": [],
    "show": false
   },

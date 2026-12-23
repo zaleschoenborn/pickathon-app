@@ -1,20 +1,20 @@
 {
  "art_id": "ART-001285",
  "name": "Turnpike Troubadours",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/turnpiketroubadours.html"
  },
  "counts": {
   "beats": 17,
-  "repeats": 0,
+  "repeats": 1,
   "rooms": 5,
   "first_reach": 5,
   "with_copy_text": 4
@@ -227,38 +227,18 @@
    "show": false
   },
   {
-   "date": "2022",
+   "date": "2022-05",
    "y": 2022,
-   "m": null,
-   "kind": "moment",
+   "m": 5,
+   "kind": "after",
    "rank": 3,
-   "checked": "no",
-   "text": "Headlined about 20,000 at Under The Big Sky 2022",
-   "copy_text": "",
-   "source": "EV:RM0037216",
+   "checked": "yes",
+   "text": "Turnpike Troubadours stopped playing in 2019. Singer Evan Felker worked as a ranch hand in Texas. When the band came back in 2022, it headlined Red Rocks.",
+   "copy_text": "Back from hiatus",
+   "source": "RET:D22J-0001",
    "from": "career_points",
    "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "flag",
-   "bold": [],
-   "line": "Headlined about 20,000 at Under The Big Sky 2022",
-   "ital": [],
-   "show": false
-  },
-  {
-   "date": "2022",
-   "y": 2022,
-   "m": null,
-   "kind": "copy_after",
-   "rank": 3,
-   "checked": "copy",
-   "text": "Back from hiatus",
-   "copy_text": "Back from hiatus",
    "copy_date": "2022",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_after",
-   "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "flag",
@@ -320,14 +300,14 @@
    "copy_text": "",
    "source": "YE:2015:ART-001285:ALB-004386:2023",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:D22J-0002",
    "when": "past",
    "future": false,
    "glyph": "chart",
    "bold": [],
    "line": "A Cat in the Rain made year-end lists at A.V. Club and Rolling Stone",
    "ital": [],
-   "show": true
+   "show": false
   },
   {
    "date": "2023",
@@ -347,6 +327,28 @@
    "bold": [],
    "line": "Played Newport Folk Festival",
    "ital": [],
+   "show": false
+  },
+  {
+   "date": "2023-08",
+   "y": 2023,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "A Cat in the Rain, the first Turnpike Troubadours album in six years, was produced by Shooter Jennings.",
+   "copy_text": "",
+   "source": "RET:D22J-0002",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "A Cat in the Rain"
+   ],
    "show": false
   },
   {

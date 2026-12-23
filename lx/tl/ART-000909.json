@@ -1,22 +1,22 @@
 {
  "art_id": "ART-000909",
  "name": "Orkesta Mendoza",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/orkestamendoza.html"
  },
  "counts": {
-  "beats": 7,
+  "beats": 8,
   "repeats": 0,
-  "rooms": 3,
-  "first_reach": 3,
+  "rooms": 2,
+  "first_reach": 2,
   "with_copy_text": 4
  },
  "story": null,
@@ -193,6 +193,26 @@
    "line": "Curandero earns a Songlines Best Group nomination",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2026-06",
+   "y": 2026,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Orkesta Mendoza played a free dance night at Lincoln Center in New York.",
+   "copy_text": "",
+   "source": "RET:D22K-0011",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Orkesta Mendoza played a free dance night at Lincoln Center in New York.",
+   "ital": [],
+   "show": true
   }
  ],
  "rooms": [
@@ -213,16 +233,6 @@
    "word": "Clubs",
    "label": "Now playing clubs",
    "evidence_venue": "ABClub, Ancienne Belgique",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000909"
-  },
-  {
-   "date": "2016-10-30",
-   "tier": 2,
-   "word": "Theaters",
-   "label": "Now playing theaters",
-   "evidence_venue": "TivoliVredenburg",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000909"

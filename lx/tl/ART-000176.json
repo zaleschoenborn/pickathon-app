@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000176",
  "name": "Cat Clyde",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2023
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/catclyde.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 9,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -197,24 +197,42 @@
    "date": "2026-03",
    "y": 2026,
    "m": 3,
-   "kind": "record",
-   "rank": 4,
+   "kind": "after",
+   "rank": 3,
    "checked": "yes",
-   "text": "Released the album Mud Blood Bone on Concord Records.",
+   "text": "Cat Clyde's fourth album, Mud Blood Bone, was her first for Concord Records. She drew on her Métis roots while writing it.",
    "copy_text": "Mud Blood Bone, on Concord",
-   "source": "RET:C88a-0009",
+   "source": "RET:D22M-0001",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "Mar 2026",
    "when": "past",
    "future": false,
-   "glyph": "record",
-   "bold": [
-    "Mud Blood Bone"
-   ],
+   "glyph": "flag",
+   "bold": [],
    "line": "Mud Blood Bone, on Concord",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2026-03",
+   "y": 2026,
+   "m": 3,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Released the album Mud Blood Bone on Concord Records.",
+   "copy_text": "",
+   "source": "RET:C88a-0009",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Released the album Mud Blood Bone on Concord Records.",
    "ital": [
-    "Mud Blood Bone"
+    "Released the album Mud Blood Bone"
    ],
    "show": true
   }

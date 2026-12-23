@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000968",
  "name": "Protomartyr",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/protomartyr.html"
  },
  "counts": {
-  "beats": 14,
-  "repeats": 2,
+  "beats": 15,
+  "repeats": 3,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
@@ -299,14 +299,14 @@
    "copy_date": "2026",
    "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "from": "copy_beats",
-   "dup_of": "",
+   "dup_of": "RET:AOT1-0121",
    "when": "past",
    "future": false,
    "glyph": "flag",
    "bold": [],
    "line": "Hotel Usona, then tours on two continents",
    "ital": [],
-   "show": true
+   "show": false
   },
   {
    "date": "2026",
@@ -319,13 +319,35 @@
    "copy_text": "",
    "source": "YE:2016:ART-000968:ALB-007316:2026",
    "from": "career_points",
-   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "dup_of": "RET:AOT1-0121",
    "when": "past",
    "future": false,
    "glyph": "chart",
    "bold": [],
    "line": "Hotel Usona made year-end lists at Uncut",
    "ital": [],
+   "show": false
+  },
+  {
+   "date": "2026-09",
+   "y": 2026,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Hotel Usona (released September 25, 2026) holds a critic score of 84 on Album of the Year from 15 reviews; top reviews:, The Line of Best Fit 90, Uncut 90.",
+   "copy_text": "",
+   "source": "RET:AOT1-0121",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Hotel Usona (released September 25"
+   ],
    "show": false
   }
  ],

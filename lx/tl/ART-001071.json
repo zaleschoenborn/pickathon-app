@@ -1,19 +1,19 @@
 {
  "art_id": "ART-001071",
  "name": "Sheer Mag",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/sheermag.html"
  },
  "counts": {
-  "beats": 12,
+  "beats": 14,
   "repeats": 2,
   "rooms": 3,
   "first_reach": 3,
@@ -254,6 +254,28 @@
    "show": true
   },
   {
+   "date": "2019-10",
+   "y": 2019,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Bernie Sanders walked out to Sheer Mag's \"Expect the Bayonet\" at a 2019 rally in Queens.",
+   "copy_text": "",
+   "source": "RET:D21E-0071",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [
+    "Expect the Bayonet"
+   ],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2024",
    "y": 2024,
    "m": null,
@@ -281,19 +303,37 @@
    "rank": 6,
    "checked": "yes",
    "text": "Playing Favorites made year-end lists at Slant Magazine and The Forty-Five",
-   "copy_text": "Playing Favorites on Third Man",
+   "copy_text": "",
    "source": "YE:2018:ART-001071:ALB-004745:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "chart",
+   "bold": [],
+   "line": "Playing Favorites made year-end lists at Slant Magazine and The Forty-Five",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2024-03",
+   "y": 2024,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Sheer Mag signed to Jack White's Third Man Records after a decade of doing it their own way, and released Playing Favorites.",
+   "copy_text": "Playing Favorites on Third Man",
+   "source": "RET:D22A-0010",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "2024",
    "when": "past",
    "future": false,
-   "glyph": "chart",
+   "glyph": "flag",
    "bold": [],
    "line": "Playing Favorites on Third Man",
-   "ital": [
-    "Playing Favorites"
-   ],
+   "ital": [],
    "show": true
   }
  ],

@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000582",
  "name": "JD McPherson",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2015
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/jdmcpherson.html"
  },
  "counts": {
-  "beats": 13,
+  "beats": 14,
   "repeats": 1,
   "rooms": 5,
   "first_reach": 5,
@@ -279,6 +279,26 @@
    "ital": [
     "Undivided Heart & Soul (October 6"
    ],
+   "show": false
+  },
+  {
+   "date": "2022-06",
+   "y": 2022,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "JD McPherson joined Robert Plant and Alison Krauss on tour as lead guitarist and opening act.",
+   "copy_text": "",
+   "source": "RET:D21E-0117",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
    "show": false
   },
   {

@@ -1,22 +1,22 @@
 {
  "art_id": "ART-000445",
  "name": "Folk Bitch Trio",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2026
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/folkbitchtrio.html"
  },
  "counts": {
-  "beats": 8,
-  "repeats": 0,
-  "rooms": 3,
-  "first_reach": 3,
+  "beats": 9,
+  "repeats": 1,
+  "rooms": 2,
+  "first_reach": 2,
   "with_copy_text": 4
  },
  "story": {
@@ -81,7 +81,7 @@
    "copy_text": "NME, Far Out and Double J list the debut",
    "source": "YE:2026:ART-000445:ALB-006113:2025",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:AOT1-0085",
    "copy_date": "2025",
    "when": "past",
    "future": false,
@@ -91,7 +91,7 @@
    "ital": [
     "NME"
    ],
-   "show": true
+   "show": false
   },
   {
    "date": "2025-07",
@@ -112,6 +112,26 @@
    "line": "Released debut studio album Now Would Be a Good Time via Jagjaguwar.",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2025-07",
+   "y": 2025,
+   "m": 7,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Now Would Be A Good Time (released July 25, 2025) holds a critic score of 82 on Album of the Year from 13 reviews; top reviews: NME 100, Spill Magazine 90.",
+   "copy_text": "",
+   "source": "RET:AOT1-0085",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-07",
@@ -241,16 +261,6 @@
    "word": "Clubs",
    "label": "Now playing clubs",
    "evidence_venue": "The John Curtin Hotel",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000445"
-  },
-  {
-   "date": "2023-10-07",
-   "tier": 2,
-   "word": "Theaters",
-   "label": "Now playing theaters",
-   "evidence_venue": "Northcote Theatre",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000445"

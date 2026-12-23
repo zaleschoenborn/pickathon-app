@@ -1,23 +1,23 @@
 {
  "art_id": "ART-000527",
  "name": "Horse Feathers",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2007,
   2009
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/horsefeathers.html"
  },
  "counts": {
-  "beats": 11,
+  "beats": 12,
   "repeats": 0,
-  "rooms": 4,
-  "first_reach": 4,
+  "rooms": 2,
+  "first_reach": 2,
   "with_copy_text": 5
  },
  "story": {
@@ -92,28 +92,24 @@
    "show": true
   },
   {
-   "date": "2008-09",
+   "date": "2008",
    "y": 2008,
-   "m": 9,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released House With No Home on Kill Rock Stars",
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Signed to Kill Rock Stars and released breakthrough second album House With No Home in 2008.",
    "copy_text": "House with No Home, on Kill Rock Stars",
-   "source": "ALB-000666",
+   "source": "RET:CH20a-0140",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "2008",
    "when": "past",
    "future": false,
-   "glyph": "record",
-   "bold": [
-    "House with No Home"
-   ],
+   "glyph": "flag",
+   "bold": [],
    "line": "House with No Home, on Kill Rock Stars",
-   "ital": [
-    "House with No Home"
-   ],
+   "ital": [],
    "show": true
   },
   {
@@ -310,6 +306,26 @@
     "Appreciation comes"
    ],
    "show": true
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Justin Ringle noted that early days in Portland involved high unemployment, tough going, and everything being close to the bone.",
+   "copy_text": "",
+   "source": "RET:CH20a-0141",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [
@@ -325,31 +341,11 @@
    "baseline": true
   },
   {
-   "date": "2008-10-27",
-   "tier": 2,
-   "word": "Theaters",
-   "label": "Now playing theaters",
-   "evidence_venue": "Knitting Factory",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000527"
-  },
-  {
    "date": "2009-05-09",
    "tier": 1,
    "word": "Halls",
    "label": "Now playing halls",
    "evidence_venue": "The Bell House",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000527"
-  },
-  {
-   "date": "2019-06-20",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Levitt Pavilion Dayton",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000527"

@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000770",
  "name": "Mac DeMarco",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014,
   2016
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/macdemarco.html"
  },
  "counts": {
-  "beats": 24,
+  "beats": 25,
   "repeats": 1,
   "rooms": 4,
   "first_reach": 4,
@@ -22,26 +22,6 @@
  },
  "story": null,
  "beats": [
-  {
-   "date": "2003",
-   "y": 2003,
-   "m": null,
-   "kind": "award_nom",
-   "rank": 5,
-   "checked": "yes",
-   "text": "Nominated for Alternative Album of the Year (2003–present), Juno",
-   "copy_text": "",
-   "source": "AWD:AWDM01000",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "award",
-   "bold": [],
-   "line": "Nominated for Alternative Album of the Year (2003–present), Juno",
-   "ital": [],
-   "show": true
-  },
   {
    "date": "2012",
    "y": 2012,
@@ -119,26 +99,6 @@
    "glyph": "award",
    "bold": [],
    "line": "Nominated for Polaris Music Prize, Polaris Prize",
-   "ital": [],
-   "show": true
-  },
-  {
-   "date": "2013",
-   "y": 2013,
-   "m": null,
-   "kind": "award_nom",
-   "rank": 5,
-   "checked": "yes",
-   "text": "Nominated for Breakthrough Artist of the Year (2013–2024), Juno",
-   "copy_text": "",
-   "source": "AWD:AWDM01005",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "award",
-   "bold": [],
-   "line": "Nominated for Breakthrough Artist of the Year (2013–2024), Juno",
    "ital": [],
    "show": true
   },
@@ -296,6 +256,26 @@
     "Salad Days (Apr 1"
    ],
    "show": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Breakthrough Artist of the Year.",
+   "copy_text": "",
+   "source": "RET:JUN2-0068",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for the Juno Award for Breakthrough Artist of the Year.",
+   "ital": [],
+   "show": true
   },
   {
    "date": "2015",
@@ -482,6 +462,26 @@
    "show": true
   },
   {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Alternative Album of the Year (Here Comes The Cowboy).",
+   "copy_text": "",
+   "source": "RET:JUN2-0067",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2021-04",
    "y": 2021,
    "m": 4,
@@ -544,6 +544,26 @@
    "line": "Guitar made year-end lists at Hot Press",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2025-08",
+   "y": 2025,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Mac DeMarco made his 2025 album Guitar alone at his house in Los Angeles in November 2024. He played every instrument, shot the cover himself and put it out on his own label.",
+   "copy_text": "",
+   "source": "RET:D22J-0016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026-11",

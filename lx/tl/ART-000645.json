@@ -1,14 +1,14 @@
 {
  "art_id": "ART-000645",
  "name": "Justin Townes Earle",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2008,
   2009
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/justintownesearle.html"
@@ -16,8 +16,8 @@
  "counts": {
   "beats": 19,
   "repeats": 0,
-  "rooms": 4,
-  "first_reach": 4,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
@@ -502,16 +502,6 @@
    "word": "Theaters",
    "label": "Now playing theaters",
    "evidence_venue": "Stubb's Bar-B-Q",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000645"
-  },
-  {
-   "date": "2012-09-28",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Huntington Bank Pavilion at Northerly Island",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000645"

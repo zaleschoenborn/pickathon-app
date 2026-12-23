@@ -1,11 +1,11 @@
 {
  "art_id": "ART-001197",
  "name": "The Lone Bellow",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": ""
@@ -13,8 +13,8 @@
  "counts": {
   "beats": 19,
   "repeats": 1,
-  "rooms": 4,
-  "first_reach": 4,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 3
  },
  "story": null,
@@ -342,22 +342,20 @@
    "date": "2022-11",
    "y": 2022,
    "m": 11,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Love Songs for Losers on Dualtone",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The Lone Bellow spent eight weeks in Roy Orbison's old house on Old Hickory Lake near Nashville and came out with Love Songs for Losers.",
    "copy_text": "",
-   "source": "ALB-004052",
+   "source": "RET:D22K-0013",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
-   "glyph": "record",
+   "glyph": "flag",
    "bold": [],
-   "line": "Released Love Songs for Losers on Dualtone",
-   "ital": [
-    "Released Love Songs for Losers"
-   ],
+   "line": "",
+   "ital": [],
    "show": false
   },
   {
@@ -452,16 +450,6 @@
    "word": "Halls",
    "label": "Now playing halls",
    "evidence_venue": "Terminal West",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001197"
-  },
-  {
-   "date": "2016-07-29",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-001197"

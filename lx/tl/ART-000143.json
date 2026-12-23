@@ -1,13 +1,13 @@
 {
  "art_id": "ART-000143",
  "name": "BRONCHO",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/broncho.html"
@@ -15,8 +15,8 @@
  "counts": {
   "beats": 8,
   "repeats": 1,
-  "rooms": 4,
-  "first_reach": 4,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
@@ -197,25 +197,21 @@
    "date": "2025-04",
    "y": 2025,
    "m": 4,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Natural Pleasure on Broncho Worldwide",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Natural Pleasure (released April 25, 2025) holds a critic score of 82 on Album of the Year from 5 reviews; top reviews: Spill Magazine 90, New Noise Magazine 90.",
    "copy_text": "Natural Pleasure, on Kung Fu Records",
-   "source": "ALB-005856",
+   "source": "RET:AOT1-0061",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "2025",
    "when": "past",
    "future": false,
-   "glyph": "record",
-   "bold": [
-    "Natural Pleasure"
-   ],
+   "glyph": "flag",
+   "bold": [],
    "line": "Natural Pleasure, on Kung Fu Records",
-   "ital": [
-    "Natural Pleasure"
-   ],
+   "ital": [],
    "show": true
   }
  ],
@@ -247,16 +243,6 @@
    "word": "Theaters",
    "label": "Now playing theaters",
    "evidence_venue": "Stubb's Bar-B-Q",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000143"
-  },
-  {
-   "date": "2016-05-10",
-   "tier": 4,
-   "word": "Arenas",
-   "label": "Now playing arenas",
-   "evidence_venue": "Bell Centre",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-000143"

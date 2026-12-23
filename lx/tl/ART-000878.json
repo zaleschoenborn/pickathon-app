@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000878",
  "name": "Nathaniel Rateliff & The Night Sweats",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/nathanielrateliffthenightsweats.html"
  },
  "counts": {
-  "beats": 18,
+  "beats": 19,
   "repeats": 0,
   "rooms": 5,
   "first_reach": 5,
@@ -28,16 +28,16 @@
    "kind": "list",
    "rank": 6,
    "checked": "yes",
-   "text": "a record made year-end lists at Amazon",
+   "text": "Falling Faster Than You Can Run made year-end lists at Amazon",
    "copy_text": "",
    "source": "YE:2019:ART-000878::2013",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
-   "glyph": "record",
+   "glyph": "chart",
    "bold": [],
-   "line": "a record made year-end lists at Amazon",
+   "line": "Falling Faster Than You Can Run made year-end lists at Amazon",
    "ital": [],
    "show": true
   },
@@ -420,6 +420,26 @@
     "Americana Album of the Year"
    ],
    "show": true
+  },
+  {
+   "date": "2025-03",
+   "y": 2025,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Nathaniel Rateliff & The Night Sweats went from theaters to their first arena tour, ending at Madison Square Garden.",
+   "copy_text": "",
+   "source": "RET:D22J-0020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   }
  ],
  "rooms": [

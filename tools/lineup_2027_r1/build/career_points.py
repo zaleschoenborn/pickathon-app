@@ -67,9 +67,16 @@ def pub(name):
     return n
 
 def list_line(t):
+    """Dec 22 (artist_classification-436): no title, no line."""
     m = re.match(r'^(.*?): on \d+ year-end lists? (?:for (\d{4})|\(all-time or undated lists\)): (.*)$', t.strip())
     if not m: return None
-    rec, lists = m.group(1).strip(), [pub(x) for x in m.group(3).split(';') if x.strip()]
+    rec = m.group(1).strip()
+    raw = [x for x in m.group(3).split(';') if x.strip()]
+    # Dec 22 (artist_classification-436): an all-time, genre or "last N years" list carries no year of its own; it never dates a beat.
+    # A year-end beat names only lists whose own title holds that year ("Best Albums of 2012", "Pazz & Jop 2012").
+    if m.group(2): raw = [x for x in raw if m.group(2) in x and not re.search(r'\b(last|past)\s+\d+\s+years|all[- ]time|greatest|decade|by user score', x, re.I)]
+    if not rec or rec.lower() in ('untitled', 'unknown', 'album', 'record'): return None
+    lists = [pub(x) for x in raw]
     seen = []
     for p_ in lists:
         if p_ and p_ not in seen: seen.append(p_)
@@ -167,7 +174,17 @@ def add_store(by, names):
             kind = 'chart' if re.search(r'billboard|\bno\. ?\d|#\d|chart|riaa|gold|platinum|certified', t, re.I) else ('tv' if re.search(r'tiny desk|tonight show|colbert|fallon|kimmel|letterman|conan|saturday night live|jools|austin city limits', t, re.I) else 'moment')
             put(a, y, mo, kind, t, fid)
 
+YE_TITLE = {}
+def load_titles():
+    """(art_id, list title) -> record title, from year_end_placement facts in the store whose alb_id is blank"""
+    if not DB: return
+    c = sqlite3.connect(DB)
+    for a, ctx, txt in c.execute("select art_id, context, text from facts where kind='year_end_placement' and (alb_id is null or alb_id='') and context is not null and context<>''"):
+        lt = (txt or '').split(' | ')[0].strip().lower()
+        if lt: YE_TITLE[(a, lt)] = ctx.strip().replace('\u2019', "'")
+
 def main():
+    load_titles()
     raw = open(SRC, 'rb').read()
     sha = hashlib.sha256(raw).hexdigest()[:12]
     rows = list(csv.DictReader(open(SRC, encoding='utf-8')))
@@ -182,7 +199,14 @@ def main():
         t = (r.get('print_text') or '').strip() or ((r.get('text') or '').strip() if k not in ('award_row', 'list') else '')
         won = None
         if k == 'award_row': t, won = award_line(t)
-        elif k == 'list': t = list_line(t)
+        elif k == 'list':
+            if t.lower().startswith('a record:'):   # Dec 22 (artist_classification-436): no alb_id: the record's title comes from the store row's context; none, no line
+                ttl = ''
+                for ln in re.split(r';\s*', t.split(': ', 2)[-1] if t.count(': ') >= 2 else ''):
+                    ttl = YE_TITLE.get((r['art_id'], ln.strip().lower()), '')
+                    if ttl: break
+                t = (ttl + t[len('a record'):]) if ttl else ''
+            t = list_line(t) if t else None
         if t:   # scores never print (site rule): drop a score clause, keep the sentence
             t = re.sub(r'[;,]?\s*(?:a\s+)?(?:Metacritic|Pitchfork|AllMusic)(?: score(?: of)?)?\s+\d+(?:\.\d)?(?:/\d+)?(?:\s*\(\d+ reviews\))?', '', t)
             t = re.sub(r'\s+([.;,])', r'\1', t).strip()
@@ -227,7 +251,7 @@ def main():
     for p in out:   # a clause about Pickathon goes (the visit card already says it); a line that is only about Pickathon goes too
         p['text'] = re.sub(r',?\s*[^,.;]*\bPickathon\b[^,.;]*(?=[.;]|$)', '', p['text']).strip(' ,;')
         if p['text'] and not p['text'].endswith(('.', '!', '?')) and p['kind'] in ('after', 'before', 'record', 'turn', 'origin', 'award', 'press'): p['text'] += '.'
-    out = [p for p in out if not re.search(r'[_=]|\b(TODO|tbd|n/a)\b', p['text']) and (len(p['text']) >= 18 or p['kind'] == 'tv') and 'pickathon' not in p['text'].lower()]
+    out = [p for p in out if p['text'].count('(') == p['text'].count(')') and not re.search(r'[_=]|\b(TODO|tbd|n/a)\b', p['text']) and (len(p['text']) >= 18 or p['kind'] == 'tv') and 'pickathon' not in p['text'].lower()]
     out.sort(key=lambda p: (p['art_id'], p['year'], p['month'] or 6, p['rank']))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8', newline='') as f:
