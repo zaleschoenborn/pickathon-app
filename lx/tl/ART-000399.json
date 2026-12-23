@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000399",
  "name": "Elliott Brood",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2010,
   2011
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/elliottbrood.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 11,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -30,26 +30,6 @@
   "file": "shelf_story_live.csv"
  },
  "beats": [
-  {
-   "date": "2003",
-   "y": 2003,
-   "m": null,
-   "kind": "award_nom",
-   "rank": 5,
-   "checked": "yes",
-   "text": "Nominated for Roots & Traditional Album of the Year: Group (2003, Juno",
-   "copy_text": "",
-   "source": "AWD:AWDM00242",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "award",
-   "bold": [],
-   "line": "Nominated for Roots & Traditional Album of the Year: Group (2003, Juno",
-   "ital": [],
-   "show": true
-  },
   {
    "date": "2005-10",
    "y": 2005,
@@ -71,6 +51,26 @@
    "show": false
   },
   {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Roots &amp; Traditional Album of the Year (: Group Ambassador).",
+   "copy_text": "",
+   "source": "RET:JUN2-0035",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2008-06",
    "y": 2008,
    "m": 6,
@@ -87,6 +87,26 @@
    "glyph": "record",
    "bold": [],
    "line": "Released Mountain Meadows",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Roots &amp; Traditional Album of the Year (: Group Mountain Meadows).",
+   "copy_text": "",
+   "source": "RET:JUN2-0034",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
    "ital": [],
    "show": false
   },
@@ -209,6 +229,26 @@
    "show": false
   },
   {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Won the Juno Award for Roots &amp; Traditional Album of the Year (: Group Days Into Years).",
+   "copy_text": "",
+   "source": "RET:JUN2-0032",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2014-10",
    "y": 2014,
    "m": 10,
@@ -228,6 +268,26 @@
    "ital": [
     "Released Work and Love"
    ],
+   "show": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Roots &amp; Traditional Album of the Year (: Group Work and Love).",
+   "copy_text": "",
+   "source": "RET:JUN2-0033",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
    "show": false
   }
  ],

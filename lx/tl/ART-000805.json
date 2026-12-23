@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000805",
  "name": "Mdou Moctar",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/mdoumoctar.html"
  },
  "counts": {
-  "beats": 13,
-  "repeats": 1,
+  "beats": 15,
+  "repeats": 2,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 4
@@ -225,6 +225,26 @@
    "show": false
   },
   {
+   "date": "2023-08",
+   "y": 2023,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Mdou Moctar and his band could not return home to Niger after the 2023 coup, and asked fans for help staying in the U.S.",
+   "copy_text": "",
+   "source": "RET:D21E-0049",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
    "date": "2024",
    "y": 2024,
    "m": null,
@@ -295,14 +315,36 @@
    "copy_text": "",
    "source": "YE:2019:ART-000805:ALB-005563:2025",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:AOT1-0113",
    "when": "past",
    "future": false,
    "glyph": "chart",
    "bold": [],
    "line": "Tears of Injustice made year-end lists at PopMatters",
    "ital": [],
-   "show": true
+   "show": false
+  },
+  {
+   "date": "2025-02",
+   "y": 2025,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Tears of Injustice (released February 28, 2025) holds a critic score of 82 on Album of the Year from 8 reviews; top reviews: musicOMH 100, PopMatters 80.",
+   "copy_text": "",
+   "source": "RET:AOT1-0113",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Tears of Injustice (released February 28"
+   ],
+   "show": false
   }
  ],
  "rooms": [

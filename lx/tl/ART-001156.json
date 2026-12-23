@@ -1,20 +1,20 @@
 {
  "art_id": "ART-001156",
  "name": "The Barr Brothers",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": ""
  },
  "counts": {
-  "beats": 10,
+  "beats": 14,
   "repeats": 0,
-  "rooms": 4,
-  "first_reach": 4,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 3
  },
  "story": null,
@@ -131,6 +131,26 @@
    "date": "2013",
    "y": 2013,
    "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Adult Alternative Album of the Year (The Barr Brothers).",
+   "copy_text": "",
+   "source": "RET:JUN2-0082",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
    "kind": "moment",
    "rank": 3,
    "checked": "no",
@@ -169,6 +189,26 @@
    "show": true
   },
   {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Adult Alternative Album of the Year (Sleeping Operator).",
+   "copy_text": "",
+   "source": "RET:JUN2-0081",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for the Juno Award for Adult Alternative Album of the Year (Sleeping Operator).",
+   "ital": [],
+   "show": true
+  },
+  {
    "date": "2017",
    "y": 2017,
    "m": null,
@@ -187,6 +227,26 @@
    "line": "Queens of the Breakers made year-end lists at Exclaim! and Gigwise",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Adult Alternative Album of the Year (Queens Of The Breakers).",
+   "copy_text": "",
+   "source": "RET:JUN2-0080",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-10",
@@ -208,6 +268,26 @@
    "ital": [
     "Released Let it Hiss"
    ],
+   "show": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Adult Alternative Album of the Year (Let it Hiss).",
+   "copy_text": "",
+   "source": "RET:JUN2-0079",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
+   "ital": [],
    "show": false
   },
   {
@@ -259,16 +339,6 @@
    "word": "Clubs",
    "label": "Now playing clubs",
    "evidence_venue": "Bearsville Theater",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001156"
-  },
-  {
-   "date": "2014-10-31",
-   "tier": 4,
-   "word": "Arenas",
-   "label": "Now playing arenas",
-   "evidence_venue": "Bizkaia Arena",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-001156"

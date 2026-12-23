@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000111",
  "name": "Bodega",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/bodega.html"
  },
  "counts": {
-  "beats": 10,
+  "beats": 12,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -29,6 +29,26 @@
   "file": "shelf_story_live.csv"
  },
  "beats": [
+  {
+   "date": "1999",
+   "y": 1999,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Best Alternative Album Bring Yourself Up.",
+   "copy_text": "",
+   "source": "RET:JUN2-0013",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for the Juno Award for Best Alternative Album Bring Yourself Up.",
+   "ital": [],
+   "show": true
+  },
   {
    "date": "2016",
    "y": 2016,
@@ -180,6 +200,26 @@
    "glyph": "chart",
    "bold": [],
    "line": "Shiny New Model makes year-end lists",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Ben Hozie of Bodega directed the film PVT Chat, starring Julia Fox.",
+   "copy_text": "",
+   "source": "RET:D21E-0012",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Ben Hozie of Bodega directed the film PVT Chat, starring Julia Fox.",
    "ital": [],
    "show": true
   },

@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000701",
  "name": "Lambchop",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/lambchop.html"
  },
  "counts": {
-  "beats": 24,
-  "repeats": 0,
+  "beats": 25,
+  "repeats": 1,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
@@ -546,14 +546,36 @@
    "copy_text": "",
    "source": "YE:2019:ART-000701:ALB-007109:2026",
    "from": "career_points",
-   "dup_of": "",
+   "dup_of": "RET:AOT1-0101",
    "when": "past",
    "future": false,
    "glyph": "chart",
    "bold": [],
    "line": "Punching the Clown made year-end lists at Rough Trade",
    "ital": [],
-   "show": true
+   "show": false
+  },
+  {
+   "date": "2026-08",
+   "y": 2026,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Punching the Clown (released August 21, 2026) holds a critic score of 83 on Album of the Year from 12 reviews; top reviews: PopMatters 90, Uncut 90, Spectrum Culture 87.",
+   "copy_text": "",
+   "source": "RET:AOT1-0101",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Punching the Clown (released August 21"
+   ],
+   "show": false
   }
  ],
  "rooms": [

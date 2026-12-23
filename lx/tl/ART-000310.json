@@ -1,18 +1,18 @@
 {
  "art_id": "ART-000310",
  "name": "Destroyer",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/destroyer.html"
  },
  "counts": {
-  "beats": 22,
-  "repeats": 2,
+  "beats": 25,
+  "repeats": 3,
   "rooms": 3,
   "first_reach": 3,
   "with_copy_text": 3
@@ -140,26 +140,6 @@
     "Released This Night"
    ],
    "show": false
-  },
-  {
-   "date": "2003",
-   "y": 2003,
-   "m": null,
-   "kind": "award_nom",
-   "rank": 5,
-   "checked": "yes",
-   "text": "Nominated for Alternative Album of the Year (2003–present), Juno",
-   "copy_text": "",
-   "source": "AWD:AWDM00977",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "award",
-   "bold": [],
-   "line": "Nominated for Alternative Album of the Year (2003–present), Juno",
-   "ital": [],
-   "show": true
   },
   {
    "date": "2004-03",
@@ -319,6 +299,26 @@
    "show": false
   },
   {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Alternative Album of the Year (Kaputt).",
+   "copy_text": "",
+   "source": "RET:JUN2-0031",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for the Juno Award for Alternative Album of the Year (Kaputt).",
+   "ital": [],
+   "show": true
+  },
+  {
    "date": "2015",
    "y": 2015,
    "m": null,
@@ -384,6 +384,26 @@
    "show": false
   },
   {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Alternative Album of the Year (Poison Season).",
+   "copy_text": "",
+   "source": "RET:JUN2-0030",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for the Juno Award for Alternative Album of the Year (Poison Season).",
+   "ital": [],
+   "show": true
+  },
+  {
    "date": "2017",
    "y": 2017,
    "m": null,
@@ -400,6 +420,26 @@
    "glyph": "chart",
    "bold": [],
    "line": "ken made year-end lists at Drowned in Sound, Pitchfork and SPIN",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Alternative Album of the Year (ken).",
+   "copy_text": "",
+   "source": "RET:JUN2-0029",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for the Juno Award for Alternative Album of the Year (ken).",
    "ital": [],
    "show": true
   },
@@ -479,14 +519,14 @@
    "copy_date": "2025",
    "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "from": "copy_beats",
-   "dup_of": "",
+   "dup_of": "RET:AOT1-0080",
    "when": "past",
    "future": false,
    "glyph": "flag",
    "bold": [],
    "line": "Dan's Boogie, then a tour with Father John Misty",
    "ital": [],
-   "show": true
+   "show": false
   },
   {
    "date": "2025",
@@ -499,7 +539,7 @@
    "copy_text": "",
    "source": "YE:2014:ART-000310:ALB-005721:2025",
    "from": "career_points",
-   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "dup_of": "RET:AOT1-0080",
    "when": "past",
    "future": false,
    "glyph": "chart",
@@ -507,6 +547,28 @@
    "line": "Dan's Boogie made year-end lists at Northern Transmissions, Pitchfork and Rolling Stone",
    "ital": [
     "Dan's Boogie made year-end lists at Northern Transmissions"
+   ],
+   "show": false
+  },
+  {
+   "date": "2025-03",
+   "y": 2025,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Dan's Boogie (released March 28, 2025) holds a critic score of 81 on Album of the Year from 16 reviews; top reviews: The Guardian 100, Spill Magazine 100, Under the Radar 90.",
+   "copy_text": "",
+   "source": "RET:AOT1-0080",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Dan's Boogie (released March 28"
    ],
    "show": false
   }

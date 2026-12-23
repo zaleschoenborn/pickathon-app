@@ -1,13 +1,13 @@
 {
  "art_id": "ART-001077",
  "name": "Sierra Hull",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2018
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/sierrahull.html"
@@ -15,8 +15,8 @@
  "counts": {
   "beats": 21,
   "repeats": 0,
-  "rooms": 4,
-  "first_reach": 4,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 5
  },
  "story": {
@@ -378,7 +378,7 @@
    "kind": "award_nom",
    "rank": 5,
    "checked": "yes",
-   "text": "Nominated for Best American Roots Song and Best Boxed or Special Limited Edition Package, Grammy",
+   "text": "Nominated for Best American Roots Song, Grammy",
    "copy_text": "",
    "source": "AWD:AWDM02065",
    "from": "career_points",
@@ -387,9 +387,9 @@
    "future": false,
    "glyph": "award",
    "bold": [],
-   "line": "",
+   "line": "Nominated for Best American Roots Song, Grammy",
    "ital": [],
-   "show": false
+   "show": true
   },
   {
    "date": "2025",
@@ -412,26 +412,6 @@
    "show": false
   },
   {
-   "date": "2025",
-   "y": 2025,
-   "m": null,
-   "kind": "award_nom",
-   "rank": 5,
-   "checked": "yes",
-   "text": "Nominated for Best Arrangement, Instrumental or a Cappella, Grammy",
-   "copy_text": "",
-   "source": "AWD:AWDM02083",
-   "from": "career_points",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "award",
-   "bold": [],
-   "line": "Nominated for Best Arrangement, Instrumental or a Cappella, Grammy",
-   "ital": [],
-   "show": true
-  },
-  {
    "date": "2025-03",
    "y": 2025,
    "m": 3,
@@ -448,6 +428,26 @@
    "glyph": "record",
    "bold": [],
    "line": "Released A Tip Toe High Wire",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Sierra Hull has won IBMA Mandolin Player of the Year eight times: 2016, 2017, 2018, 2021, 2022, 2023, 2025 and 2026.",
+   "copy_text": "",
+   "source": "RET:D22A-0001",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "",
    "ital": [],
    "show": false
   },
@@ -520,16 +520,6 @@
    "word": "Halls",
    "label": "Now playing halls",
    "evidence_venue": "Stewart Theatre",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001077"
-  },
-  {
-   "date": "2022-10-01",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Red Hat Amphitheater",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-001077"

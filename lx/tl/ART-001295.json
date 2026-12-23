@@ -1,22 +1,22 @@
 {
  "art_id": "ART-001295",
  "name": "Unknown Mortal Orchestra",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/unknownmortalorchestra.html"
  },
  "counts": {
-  "beats": 18,
+  "beats": 20,
   "repeats": 0,
-  "rooms": 5,
-  "first_reach": 5,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 5
  },
  "story": null,
@@ -364,6 +364,26 @@
    "date": "2023",
    "y": 2023,
    "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Ruban Nielson of Unknown Mortal Orchestra and his brother Kody helped their mother move back to Hawaii after 40 years away.",
+   "copy_text": "",
+   "source": "RET:D22J-0008",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
    "kind": "list",
    "rank": 6,
    "checked": "yes",
@@ -381,6 +401,26 @@
     "V made year-end lists at Double J"
    ],
    "show": true
+  },
+  {
+   "date": "2023-03",
+   "y": 2023,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Unknown Mortal Orchestra's album V is a family record. Ruban Nielson's brother Kody plays drums, his father Chris plays saxophone and flute, and his mother dances hula to I Killed Captain Cook.",
+   "copy_text": "",
+   "source": "RET:D22J-0007",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2025-03",
@@ -456,26 +496,6 @@
    "word": "Halls",
    "label": "Now playing halls",
    "evidence_venue": "The Orange Peel",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2018-10-27",
-   "tier": 4,
-   "word": "Arenas",
-   "label": "Now playing arenas",
-   "evidence_venue": "Bilbao Exhibition Centre",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001295"
-  },
-  {
-   "date": "2023-04-01",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Hollywood Palladium",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-001295"

@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000649",
  "name": "Kaia Kater",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/kaiakater.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 11,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -123,7 +123,7 @@
    "kind": "after",
    "rank": 3,
    "checked": "yes",
-   "text": "Grenades (Oct 26, 2018) earned a Juno nomination and a Polaris long list spot; Strange Medicine (2024) was a 2025 Juno nominee for Contemporary Roots Album.",
+   "text": "Grenades (Oct 26, 2018) earned a Juno nomination and a Polaris long list spot; Strange Medicine (2024) won the 2025 Juno for Contemporary Roots Album of the Year.",
    "copy_text": "Grenades, a Juno nominee",
    "source": "RET:01206",
    "from": "career_points",
@@ -154,6 +154,46 @@
    "glyph": "chart",
    "bold": [],
    "line": "Grenades made year-end lists at PopMatters",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2018-07",
+   "y": 2018,
+   "m": 7,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Rolling Stone put Kaia Kater among the best things it saw at the 2018 Newport Folk Festival.",
+   "copy_text": "",
+   "source": "RET:D21E-0035",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for the Juno Award for Contemporary Roots Album of the Year (Grenades).",
+   "copy_text": "",
+   "source": "RET:JUN2-0061",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Nominated for the Juno Award for Contemporary Roots Album of the Year (Grenades).",
    "ital": [],
    "show": true
   },
@@ -218,6 +258,26 @@
    "ital": [
     "Strange Medicine"
    ],
+   "show": true
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Won the Juno Award for Contemporary Roots Album of the Year (Strange Medicine).",
+   "copy_text": "",
+   "source": "RET:JUN2-0060",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "award",
+   "bold": [],
+   "line": "Won the Juno Award for Contemporary Roots Album of the Year (Strange Medicine).",
+   "ital": [],
    "show": true
   }
  ],

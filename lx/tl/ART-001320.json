@@ -1,8 +1,8 @@
 {
  "art_id": "ART-001320",
  "name": "Mandolin Orange",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014,
   2015,
@@ -10,7 +10,7 @@
   2019
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/mandolinorange.html"
@@ -18,8 +18,8 @@
  "counts": {
   "beats": 28,
   "repeats": 0,
-  "rooms": 9,
-  "first_reach": 9,
+  "rooms": 6,
+  "first_reach": 6,
   "with_copy_text": 8
  },
  "story": null,
@@ -675,29 +675,6 @@
    "date": "2025",
    "y": 2025,
    "m": null,
-   "kind": "copy_beats",
-   "rank": 3,
-   "checked": "copy",
-   "text": "Rituals, their eighth album, comes out",
-   "copy_text": "Rituals, their eighth album, comes out",
-   "copy_date": "2025",
-   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
-   "from": "copy_beats",
-   "dup_of": "",
-   "when": "past",
-   "future": false,
-   "glyph": "record",
-   "bold": [],
-   "line": "Rituals, their eighth album, comes out",
-   "ital": [
-    "Rituals"
-   ],
-   "show": true
-  },
-  {
-   "date": "2025",
-   "y": 2025,
-   "m": null,
    "kind": "list",
    "rank": 6,
    "checked": "yes",
@@ -712,6 +689,29 @@
    "bold": [],
    "line": "Rituals made year-end lists at Rolling Stone",
    "ital": [],
+   "show": true
+  },
+  {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Watchhouse spent three years making Rituals, their first album of new songs since 2021.",
+   "copy_text": "Rituals, their eighth album, comes out",
+   "source": "RET:D22J-0015",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Rituals, their eighth album, comes out",
+   "ital": [
+    "Rituals"
+   ],
    "show": true
   }
  ],
@@ -768,41 +768,11 @@
    "art_id": "ART-001320"
   },
   {
-   "date": "2017-05-21",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Red Rocks Amphitheatre",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001320"
-  },
-  {
    "date": "2017-07-22",
    "tier": 2,
    "word": "Theaters",
    "label": "Now playing theaters",
    "evidence_venue": "North Carolina Museum of Art",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2019-09-21",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Koka Booth Amphitheatre",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-001320"
-  },
-  {
-   "date": "2024-07-19",
-   "tier": 4,
-   "word": "Arenas",
-   "label": "Now playing arenas",
-   "evidence_venue": "The Gallivan Center",
    "first": true,
    "kind": "room_step",
    "art_id": "ART-001320"

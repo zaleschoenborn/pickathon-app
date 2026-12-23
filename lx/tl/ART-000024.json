@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000024",
  "name": "Aldous Harding",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/aldousharding.html"
  },
  "counts": {
-  "beats": 13,
+  "beats": 14,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -186,6 +186,26 @@
    "date": "2019",
    "y": 2019,
    "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Harding shared in an interview that she had her first live show in over 11 months ahead of her Designer promo run.",
+   "copy_text": "",
+   "source": "RET:CH20a-0012",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
    "kind": "copy_after",
    "rank": 3,
    "checked": "copy",
@@ -292,21 +312,21 @@
    "date": "2025-03",
    "y": 2025,
    "m": 3,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Glory on Matador",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Glory (released March 28, 2025) holds a critic score of 84 on Album of the Year from 25 reviews; top reviews: musicOMH 100, The Skinny 100, Paste 98.",
    "copy_text": "",
-   "source": "ALB-005745",
+   "source": "RET:AOT1-0058",
    "from": "career_points",
    "dup_of": "",
    "when": "past",
    "future": false,
    "glyph": "record",
    "bold": [],
-   "line": "Released Glory on Matador",
+   "line": "",
    "ital": [
-    "Released Glory"
+    "Glory (released March 28"
    ],
    "show": false
   },
@@ -314,25 +334,21 @@
    "date": "2026-05",
    "y": 2026,
    "m": 5,
-   "kind": "album",
-   "rank": 2,
-   "checked": "no",
-   "text": "Released Train on the Island on 4AD, Flying Nun",
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Train on the Island (released May 8, 2026) holds a critic score of 83 on Album of the Year from 20 reviews; top reviews: Still Listening 92, Paste 91.",
    "copy_text": "Train on the Island, on 4AD",
-   "source": "ALB-006920",
+   "source": "RET:AOT1-0057",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "May 2026",
    "when": "past",
    "future": false,
-   "glyph": "record",
-   "bold": [
-    "Train on the Island"
-   ],
+   "glyph": "flag",
+   "bold": [],
    "line": "Train on the Island, on 4AD",
-   "ital": [
-    "Train on the Island"
-   ],
+   "ital": [],
    "show": true
   }
  ],

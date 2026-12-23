@@ -2819,7 +2819,7 @@ if STREAM_HOME:
         pt = -1
         for w_ in L:
             t_ = -1 if w_[3] is None else w_[3]
-            if t_ > pt and t_ >= 0: ev.append((_km_(w_[0]), 2, ('d', t_)))
+            if t_ > pt and t_ >= 0 and any((w2_[3] if w2_[3] is not None else -1) >= t_ for w2_ in L[L.index(w_) + 1:]): ev.append((_km_(w_[0]), 2, ('d', t_)))   # Dec 22 (AC-436): a step only when a later window holds that room again
             if t_ > pt: pt = t_
         ev.sort(key=lambda e_: (e_[0], e_[1]))
         def tier_at(t):

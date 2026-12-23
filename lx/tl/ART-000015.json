@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000015",
  "name": "Acid King",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2026
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/acidking.html"
  },
  "counts": {
-  "beats": 7,
+  "beats": 9,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -159,6 +159,26 @@
    "show": true
   },
   {
+   "date": "2025-03",
+   "y": 2025,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "12-inch 45 RPM vinyl edition of Acid King EP listed on RidingEasy Records.",
+   "copy_text": "",
+   "source": "RET:RB1-0003",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "12-inch 45 RPM vinyl edition of Acid King EP listed on RidingEasy Records.",
+   "ital": [],
+   "show": true
+  },
+  {
    "date": "2026",
    "y": 2026,
    "m": null,
@@ -199,6 +219,28 @@
    "line": "Busse Woods, played whole",
    "ital": [],
    "show": true
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Toured Europe in spring 2026, playing their 1999 album Busse Woods in full each night, the first time they had done so in Europe.",
+   "copy_text": "",
+   "source": "RET:BEA1-0003",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "",
+   "ital": [
+    "Toured Europe in spring 2026"
+   ],
+   "show": false
   }
  ],
  "rooms": [

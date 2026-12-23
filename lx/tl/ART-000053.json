@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000053",
  "name": "Anna Tivel",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2024
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/annativel.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 9,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 3,
@@ -185,6 +185,26 @@
    "ital": [
     "Living Thing"
    ],
+   "show": true
+  },
+  {
+   "date": "2025-07",
+   "y": 2025,
+   "m": 7,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Nathaniel Rateliff invited Anna Tivel to play the 2025 Newport Folk Festival.",
+   "copy_text": "",
+   "source": "RET:D21E-0006",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "Nathaniel Rateliff invited Anna Tivel to play the 2025 Newport Folk Festival.",
+   "ital": [],
    "show": true
   },
   {

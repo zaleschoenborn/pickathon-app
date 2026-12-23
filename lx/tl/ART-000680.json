@@ -1,11 +1,11 @@
 {
  "art_id": "ART-000680",
  "name": "King Sunny Adé",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": ""
@@ -13,8 +13,8 @@
  "counts": {
   "beats": 8,
   "repeats": 0,
-  "rooms": 4,
-  "first_reach": 4,
+  "rooms": 3,
+  "first_reach": 3,
   "with_copy_text": 4
  },
  "story": {
@@ -207,16 +207,6 @@
    "kind": "room_step",
    "art_id": "ART-000680",
    "baseline": true
-  },
-  {
-   "date": "1983-02-27",
-   "tier": 3,
-   "word": "Amphitheaters",
-   "label": "Now playing amphitheaters",
-   "evidence_venue": "Hollywood Palladium",
-   "first": true,
-   "kind": "room_step",
-   "art_id": "ART-000680"
   },
   {
    "date": "1987-05-06",

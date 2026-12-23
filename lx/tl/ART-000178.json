@@ -1,19 +1,19 @@
 {
  "art_id": "ART-000178",
  "name": "Cat Hoch",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/cathoch.html"
  },
  "counts": {
-  "beats": 4,
+  "beats": 5,
   "repeats": 0,
   "rooms": 0,
   "first_reach": 0,
@@ -124,15 +124,15 @@
    "show": true
   },
   {
-   "date": "2019-09",
+   "date": "2019",
    "y": 2019,
-   "m": 9,
+   "m": null,
    "kind": "after",
    "rank": 3,
    "checked": "yes",
-   "text": "Temptations release show was Sept 29 2019 at Music Millennium on Amplus Records.",
+   "text": "Released debut solo record Temptations via Amplus Records with a release show at Mississippi Studios in October 2019.",
    "copy_text": "Temptations, on Amplus Records",
-   "source": "RET:00752",
+   "source": "RET:CH20a-0040",
    "from": "career_points",
    "dup_of": "",
    "copy_date": "2019",
@@ -141,6 +141,26 @@
    "glyph": "flag",
    "bold": [],
    "line": "Temptations, on Amplus Records",
+   "ital": [],
+   "show": true
+  },
+  {
+   "date": "2019-09",
+   "y": 2019,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Temptations release show was Sept 29 2019 at Music Millennium on Amplus Records.",
+   "copy_text": "",
+   "source": "RET:00752",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "record",
+   "bold": [],
+   "line": "Temptations release show was Sept 29 2019 at Music Millennium on Amplus Records.",
    "ital": [],
    "show": true
   }

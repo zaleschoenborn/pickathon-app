@@ -1,20 +1,20 @@
 {
  "art_id": "ART-000639",
  "name": "Julia Jacklin",
- "built": "2026-12-21",
- "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
+ "built": "2026-12-22",
+ "rules": "tl_feed v3.2 (sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017,
   2019
  ],
  "sources": {
-  "career_points": "sha aa8a5057",
+  "career_points": "sha a1254974",
   "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
   "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/juliajacklin.html"
  },
  "counts": {
-  "beats": 16,
+  "beats": 17,
   "repeats": 1,
   "rooms": 4,
   "first_reach": 4,
@@ -398,6 +398,26 @@
     "Pre Pleasure"
    ],
    "show": true
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Julia Jacklin's garage-pop band Phantastic Ferniture returned with its first new songs in seven years.",
+   "copy_text": "",
+   "source": "RET:D21E-0034",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false,
+   "glyph": "flag",
+   "bold": [],
+   "line": "",
+   "ital": [],
+   "show": false
   },
   {
    "date": "2026",
