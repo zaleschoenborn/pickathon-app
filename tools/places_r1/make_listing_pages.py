@@ -9,7 +9,7 @@ D = J(R + '/data.json'); A = D['artists']; K = J(T + 'kinds_2026.json'); BC = J(
 sl = lambda s: re.sub('[^a-z0-9]', '', unicodedata.normalize('NFKD', s.lower()).encode('ascii', 'ignore').decode())
 e = lambda s: html.escape(str(s or ''), quote=True)
 for f in glob.glob(R + '/lx/a/farm-*.html'): os.remove(f)
-have = {os.path.basename(f)[:-5] for f in glob.glob(R + '/lx/a/*.html')}
+have = set(J(R + '/lx/index.json')['names'])   # every artist page Lineup & Watch makes; the pages themselves are bundled in lx/artists
 HN = {k: v.get('n', k) for k, v in D['hoods'].items()} if isinstance(D['hoods'], dict) else {h['id']: h['n'] for h in D['hoods']}
 PT = {'cherryhill': 'cherry_hill', 'lushcamp': 'lush_camp', 'wildcamp': 'wild_camp', 'southcamp': 'south_camp', 'quailtrail': 'quail_trail', 'welcomelot': 'welcome_lot', 'willowcamp': 'willow_camp'}
 CSS = '<style>.pv-ol{margin:14px 0 0;font:700 14px/1.35 var(--sans,inherit);letter-spacing:.06em;text-transform:uppercase;color:#F2CF62}.pv-bio{margin:10px 0 0;font:500 16px/1.5 var(--sans,inherit);color:#E8E2D5}</style>'
