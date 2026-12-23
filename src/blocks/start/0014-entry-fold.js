@@ -301,6 +301,7 @@
       var roots = [document]; var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) roots.push(lh.shadowRoot);
       roots.forEach(function (r) {
         [].forEach.call(r.querySelectorAll('.lub.ds-fold.ds-fold-on .lub-ser,.ds-wser'), function (el) {
+          if (el.closest('.s1b')) return;   /* one lock sizes its own title */
           /* Dec 21 12:39: with the ticket back in the top row the title has less room; it first shrinks a little (to 19px at most), and
              only a title still too long after that scrolls, so a short one like "Pickathon 2027" sits still */
           var pin = el.closest('.ds-stuck');
@@ -400,6 +401,7 @@
         if (B.classList.contains('ds-fold-in')) return;
         css(R); foldBar(B, lu); if (!B.classList.contains('ds-fold')) return; syncSel(B);
         var op = lu.parentNode && lu.parentNode.querySelector('.ss-op.gl'), C = op && op.querySelector('.gl-card');
+        if (C && window.__s1Lock && matchMedia('(max-width:899px)').matches) { sameRow(C.querySelector('.ds-glogo'), null, B.querySelector('.lub-fy'), null); window.__s1Lock(op, C, B, lu); return; }   /* one lock (0015) */
         if (C) { foldCard(C, B); mirror(C, B); sameRow(C.querySelector('.ds-glogo'), C.querySelector('.gl-t'), B.querySelector('.lub-fy'), B.querySelector('.lub-ser')); setupFold(op, C, B, lu); }
       });
     });
@@ -437,11 +439,12 @@
       body.insertBefore(B, body.firstChild); ch.classList.add('ds-hide');
       body.style.minHeight = '100svh';   /* a short season can still scroll far enough to pin */
     }
-    if (!C.querySelector('.ds-wch')) { var row = chipsClone(ch, 'ds-wch ds-fold-in'), pl2 = C.querySelector('.sx-glpl'); C.insertBefore(row, pl2 ? pl2.nextSibling : C.querySelector('.sx-gllr')); }
+    if (!window.__s1Lock && !C.querySelector('.ds-wch')) { var row = chipsClone(ch, 'ds-wch ds-fold-in'), pl2 = C.querySelector('.sx-glpl'); C.insertBefore(row, pl2 ? pl2.nextSibling : C.querySelector('.sx-gllr')); }
     [].forEach.call(R.querySelectorAll('.ds-wch'), function (d) { syncChips(d, ch); });
     var gt = C.querySelector('.ds-gt'), sn2 = B.querySelector('.ds-wser'); if (gt && sn2.textContent !== gt.textContent) sn2.textContent = gt.textContent;
     var lc = (C.querySelector('.sx-gllc') || {}).textContent || '', m = lc.split(' \u00b7 '), sel = B.querySelector('.ds-wsel');
     var key = lc; if (sel._k !== key) { sel._k = key; sel.textContent = m[0] || ''; if (m[1]) { var sp = document.createElement('span'); sp.textContent = m[1]; sel.appendChild(sp); } }
+    if (window.__s1Lock) { window.__s1Lock(gl, C, B, body); return; }
     sameRow(null, C.querySelector('.ds-gt'), null, B.querySelector('.ds-wser'));
     setupFold(gl, C, B, body);
   }
@@ -586,15 +589,18 @@
       f.B.classList.toggle('ds-stuck', stuck); if (stuck) any = true;
       f.C.classList.toggle('ds-gone', stuck);
     });
+    var S1L = window.__s1LkS; if (window.__s1LockPass) { window.__s1LockPass(); if (S1L.any) any = true; }
     /* the floating back button stays over the pinned bar's first row (the bar leaves it room) */
     __dsT(document.documentElement, 'pk-dsfold', any);
     /* Dec 21 14:50 (Zale): the header's top shade must not dim the card's title as it rides into the pinned bar; the card and bar are their own backing */
     var ns = false; F.forEach(function (f) { if (f.op.isConnected && (f.B.classList.contains('ds-stuck') || f.C.getBoundingClientRect().top < 110)) ns = true; });
+    if (S1L && S1L.ns) ns = true;
     __dsT(document.documentElement, 'ds-noscrim', ns);
     if (!document.getElementById('ds-noscrim-css')) { var ncs = document.createElement('style'); ncs.id = 'ds-noscrim-css'; ncs.textContent = 'html.ds-noscrim body::after{opacity:0!important}'; document.head.appendChild(ncs); }
     /* Zale 00:57: search and tickets bow out early as the card rises, so the title never passes under them */
     try {
       var pm = 0; F.forEach(function (f) { if (f.op.isConnected) pm = Math.max(pm, f.B.classList.contains('ds-stuck') ? 1 : (f.p || 0)); });
+      if (S1L) pm = Math.max(pm, S1L.pm);
       var rg = document.querySelector('#pk-apptop .g:last-child .sr');   /* Dec 21 12:39: only the extra button bows out; the ticket stays (the bar leaves it room) */
       if (rg) { var ro = Math.max(0, 1 - pm * 3); rg.style.opacity = ro < 1 ? ro.toFixed(3) : ''; rg.style.pointerEvents = ro < .5 ? 'none' : ''; }
     } catch (x) {}
