@@ -4510,16 +4510,9 @@
     }
     return false;
   }
-  function dcTLIdx() {
-    if (!DC.tix) DC.tix = fetch('lx/tl/_index.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
-    return DC.tix;
-  }
+  /* Dec 23: timelines come from the letter bundles through pkArtist (0728-artist-bundles.js); lx/tl/_index.json is retired */
   function dcTLLoad(sl) {
-    return dcTLIdx().then(function (I) {
-      var a = I[sl];
-      if (!a) return null;
-      return fetch('lx/tl/' + a + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    });
+    return window.pkArtist.timeline(sl);
   }
   /* Dec 21 (L&W template draft 1): beat text with the feed's bold words and italic titles */
   function dcRich(b) {
@@ -6777,7 +6770,7 @@
         return r.text();
       });
     };
-    return Promise.all([LNF[k] ? LNF[k] : get('lx/' + k + '.html'), LNC ? LNC : get('lx/lx.css')]).then(function (v) {
+    return Promise.all([LNF[k] ? LNF[k] : window.pkArtist.page(k).then(function (h) { if (!h) throw new Error('no page ' + k); return h; }), LNC ? LNC : get('lx/lx.css')]).then(function (v) {
       LNF[k] = v[0];
       LNC = v[1];
       if (!PH.tm[k]) {
