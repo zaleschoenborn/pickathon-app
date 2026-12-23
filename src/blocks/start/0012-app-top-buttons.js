@@ -1,7 +1,7 @@
 /* Installed phone app top buttons (Zale, Dec 20 00:40, ruling R001 in work/design_studio/rulings_feed.csv; Design: Sitewide Rules owns it).
    In the installed app on a phone there is no site header: the bottom tabs already carry Home. Every page gets two round glass buttons
    top right instead, search then tickets; on Home the tickets button is wide and says "Tickets" with the icon. Top left is a back button
-   on pages that have no back of their own (none on Home). A browser tab and desktop keep the header as before.
+   on pages that have no back of their own (none on Home). Desktop keeps the header; a phone browser gets the app's top too (Dec 23).
    Search opens the header's own search; tickets goes where the ticket buttons go. Hidden while the player is open (it is a layer). */
 (function () {
   var H = document.documentElement;
@@ -156,7 +156,10 @@
     });
   }
   setInterval(bgSync, 500);
-  if (!isApp()) return;
+  /* Dec 23 (Zale 14:26 through design_home-357: "That header is not supposed to exist"): a phone BROWSER gets the same top as the installed app,
+     the round buttons over the photo and no full-width header. Decided once at load by width, like the rest of this file (under 900). */
+  function phoneTab() { try { return window.innerWidth < 900; } catch (e) { return false; } }
+  if (!isApp() && !phoneTab()) return;
   var SV = {
     s: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
     t: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>',
