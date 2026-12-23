@@ -194,7 +194,7 @@ def season_page(y):
         _c = _cd(n)   # data-cls, data-then, data-now, data-feat and data-id are the cover's data, straight from cover_data (never typed)
         sp += ('<a class="ssn%s%s%s" href="#" data-t="' + str(_tier.get(n, 4)) + '" data-art="%s" data-an="%s" data-ay="%s" '
                + 'data-id="%s" data-cls="%s" data-then="%s" data-now="%s"%s%s ' % (_c.get('art_id', ''), E(_c.get('cls', '')), _c.get('then', ''), '' if _c.get('now') is None else _c.get('now', ''), ' data-feat="1"' if n in _feat else '',
-                 (' data-hook="%s"' % E(_HOOK[(_c.get('art_id'), str(year))])) if (_c.get('art_id'), str(year)) in _HOOK else '')
+                 (' data-hook="%s"' % E(_HOOK[(_c.get('art_id'), str(y))])) if (_c.get("art_id"), str(y)) in _HOOK else '')
                + 'style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
             ' up' if up else '', ' xt' if tr[n] >= 9 else '', ' xn' if nrk[n] >= 9 else '', _aslug(n), E(n), y,
             min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * max(zT[n], zN[n]) + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.8 * pmax + 1)), zT[n], zN[n], dT[n], dN[n], pT[n], pN[n], E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
