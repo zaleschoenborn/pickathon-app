@@ -60,14 +60,15 @@
     '.d1c.cv>.ds-grow:not(#z#z#z),.d1c.cv>.d1w:not(#z#z){display:none!important}' +
     '.d1c.cv>.d1k:not(#z#z){order:0;margin:0 0 10px!important;font-size:17px;color:rgba(242,237,227,.92);text-shadow:0 1px 10px rgba(0,0,0,.7)}.d1c.cv>.d1k b{font-size:14px;letter-spacing:.16em}' +
     '.cvh{order:1;display:flex;align-items:center;gap:20px;margin:0;color:#F2EDE3;text-shadow:0 2px 18px rgba(0,0,0,.55)}' +
-    '.cvh .cvm{flex:none;display:grid;place-items:center}.cvh .cvm img:not(#z#z){height:clamp(84px,15vh,140px)!important;width:auto!important;max-width:none;display:block}.cvh .cvm.tile{aspect-ratio:1;border-radius:18px;overflow:hidden;background:#F2EDE3;height:clamp(64px,10vh,96px)}.cvh .cvm.tile img:not(#z#z#z){width:100%!important;height:100%!important;object-fit:contain}.cvh .cvm.tile i{display:block;width:82%;height:82%;background:#2B2628;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}' +
-    '.cvh .cvt{display:block;font:400 clamp(40px,7vh,68px)/1 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}' +
-    '.cvh .cvt .cvpk{display:block;font:400 clamp(20px,3.400vh,32px)/1.1 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.22em;margin:0 0 4px}.cvh .cvt.cvy{font-size:clamp(60px,11vh,98px);line-height:1.16}.cvh .cvt.cvy .cvpk{margin-bottom:-.12em}' +
+    '.cvh .cvm{flex:none;display:grid;place-items:center}.cvh .cvm img:not(#z#z){height:clamp(120px,22vh,200px)!important;width:auto!important;max-width:none;display:block}.cvh .cvm.tile{aspect-ratio:1;border-radius:18px;overflow:hidden;background:#F2EDE3;height:clamp(88px,14vh,132px)}.cvh .cvm.tile img:not(#z#z#z){width:100%!important;height:100%!important;object-fit:contain}.cvh .cvm.tile i{display:block;width:82%;height:82%;background:#2B2628;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}' +
+    '.cvh .cvt{display:block;font:400 clamp(56px,10vh,96px)/1 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}' +
+    '.cvh .cvt .cvpk{display:block;font:400 clamp(30px,5vh,48px)/1.1 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.22em;margin:0 0 4px}.cvh .cvt.cvy{font-size:clamp(90px,16.500vh,148px);line-height:1.16}.cvh .cvt.cvy .cvpk{margin-bottom:-.12em}' +
     /* the sheet: its edge is the bar's own row, empty but for the handle until it travels */
     '.d1lu.cv:not(#z#z#z){z-index:2!important;background:var(--d1bg,#2B2628)!important;border-radius:calc((1 - var(--cv,0))*22px) calc((1 - var(--cv,0))*22px) 0 0;margin-top:calc(-22px*(1 - var(--cvr,0)))}' +
     '.d1b.cv:not(#z#z#z)::before{opacity:var(--cv,0);border-radius:calc((1 - var(--cv,0))*22px) calc((1 - var(--cv,0))*22px) 0 0;box-shadow:inset 0 calc(-1px*var(--cv,0)) 0 rgba(255,255,255,.1)}' +
     '.d1b.cv:not(#z#z#z)::after{content:""!important;position:absolute;left:50%;top:10px;width:56px;height:5px;margin-left:-28px;border-radius:3px;background:rgba(242,237,227,.42);opacity:calc(1 - var(--cv,0));pointer-events:none}' +
     '.d1b.cv>*:not(#z#z){opacity:var(--cv,0)}.d1b.cv.cv0>*:not(#z#z){visibility:hidden}' +
+    '.d1b.cv .d1m:not(#z#z#z#z){margin-left:6px;padding:10px 0;font-size:15px;white-space:nowrap}.d1b.cv .d1sh:not(#z#z){margin:0 -8px 0 0;flex:none}' +
     '.d1lu.cv>.d1cap:not(#z#z){display:none!important}' +
     '.d1lu.cv:not(.cv1)>*:not(.d1b):not(#z#z#z){position:relative!important;top:calc((1 - var(--cv,0))*-58px)!important;filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48))}' +
     '.d1lu.cv .ss-q:not(#z#z),.d1lu.cv .sx-eps:not(#z#z#z){margin-top:14px!important}' +
@@ -133,6 +134,8 @@
       /* the cover: the headline stands on the poster itself */
       f.h = el('h2', 'cvh'); f.k.parentNode.insertBefore(f.h, f.k.nextSibling);
       [op, C, B, lu].forEach(function (e) { e.classList.add('cv'); }); B.classList.add('cv0');
+      /* Share and the series' own story lived in the panel; on the cover they ride in the bar: the story beside the title, Share at the far right */
+      var t2 = B.querySelector('.lub2,.ds-wr1'), r2 = B.querySelector('.lub1'); if (m && t2) { m.textContent = 'Liner notes'; t2.appendChild(m); } if (s2 && (r2 || t2)) (r2 || t2).appendChild(s2);
       var pw = op.closest('.phone'); if (pw) pw.classList.add('d1ph');
       var sx = op.closest('.sx'); if (sx) { f.sx = sx; sx.classList.add('d1sx'); }
       /* Lineup or Schedule picked while the row is still low: the page glides up until the row is under the header. A season or a style stays put: its photo, count and first tiles change right there */
