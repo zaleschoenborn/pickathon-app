@@ -52,7 +52,7 @@ def _n(x):
     if x.startswith('the '): x = x[4:]
     return _re.sub(r'[^a-z0-9]', '', x)
 _CAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cap_colors.json')))  # caption color per year, sampled for 4.5:1 on that year's panel
-_CT = os.environ.get('PK_CLASS_TABLE') or max(__import__('glob').glob(ROOT + 'class_table_*_v*.csv'), key=lambda f: int(re.search(r'_v(\d+)\.csv$', f).group(1)))   # Dec 23: the newest copied class table (copy of the one master/CLASS_TABLE_CURRENT.txt names; v207 now)   # Dec 21: v206, named by master/CLASS_TABLE_CURRENT.txt  # Dec 15 (design_lineup_watch audit): copy of the live table named by _catalogs/master/CLASS_TABLE_CURRENT.txt (v198)  # r96: copy of the live table named by _catalogs/master/CLASS_TABLE_CURRENT.txt (v196, Dropbox server_modified 2026-12-01 04:43Z); refresh from the pointer every build
+_CT = os.environ.get('PK_CLASS_TABLE', ROOT + 'class_table_dec20_v206.csv')   # Dec 21: v206, named by master/CLASS_TABLE_CURRENT.txt  # Dec 15 (design_lineup_watch audit): copy of the live table named by _catalogs/master/CLASS_TABLE_CURRENT.txt (v198)  # r96: copy of the live table named by _catalogs/master/CLASS_TABLE_CURRENT.txt (v196, Dropbox server_modified 2026-12-01 04:43Z); refresh from the pointer every build
 _IDX = {(_n(r['act']), r['year']): r for r in csv.DictReader(open(_CT, encoding='utf-8-sig'))}
 _M = {'Discovery': 'disc', 'Legend': 'leg', 'Deep cut': 'deep'}
 _ALIAS = {'shainbrendan': 'shainbrenden',   # one act, ART-001062; Lineup (re #90, Dec 1): Shain Brenden prints, Brendan is a WordPress typo

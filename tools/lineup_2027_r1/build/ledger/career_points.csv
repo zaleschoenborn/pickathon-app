@@ -182,7 +182,6 @@ ART-000041,Anaïs Mitchell,2023,,award,1,"Grammy page lists 1 win and 5 nominati
 ART-000042,Andrew Alli,2016,12,before,3,"The Richmond harmonica player, who picked up the instrument at 20 after hearing a busker, was featured in Living Blues' Breaking Out column in December 2016.",RET:02205,yes
 ART-000042,Andrew Alli,2020,,after,3,Released his debut album Hard Workin' Man on EllerSoul Records alongside ongoing touring with band Andrew Alli and the Mainline and duo partner Jontavious Willis.,RET:CH20a-0007,yes
 ART-000042,Andrew Alli,2020,,after,3,Said in an interview that making music required social sacrifices and working a day job alongside pursuing music rather than playing full-time immediately.,RET:CH20a-0008,yes
-ART-000042,Andrew Alli,2026,2,after,3,The public radio show American Routes featured Andrew Alli in an hour on the Piedmont blues.,RET:D22P-0011,yes
 ART-000043,Andrew Bird,1996,,album,2,Released Music of Hair,ALB-001460,no
 ART-000043,Andrew Bird,2003,4,album,2,Released Weather Systems on Righteous Babe,ALB-000591,no
 ART-000043,Andrew Bird,2005,,list,6,The Mysterious Production of Eggs made year-end lists at No Ripcord,YE:2013:ART-000043:ALB-000064:2005,yes
@@ -275,7 +274,7 @@ ART-000053,Anna Tivel,2022,12,after,3,Outsiders was Ann Powers' No. 1 album of 2
 ART-000053,Anna Tivel,2023,5,after,3,Played an NPR Tiny Desk Concert.,RET:P15a-0005,yes
 ART-000053,Anna Tivel,2024,5,album,2,Released Living Thing on Fluff & Gravy Records,ALB-004983,no
 ART-000053,Anna Tivel,2025,7,after,3,Nathaniel Rateliff invited Anna Tivel to play the 2025 Newport Folk Festival.,RET:D21E-0006,yes
-ART-000053,Anna Tivel,2025,8,after,3,Anna Tivel released Animal Poem on the Portland label Fluff & Gravy.,RET:D22P-0010,yes
+ART-000053,Anna Tivel,2025,8,album,2,Released Animal Poem on Fluff & Gravy Records,ALB-006222,no
 ART-000055,Annelyse Gelman,2014,,before,3,First book: Everyone I Love Is a Stranger to Someone (Write Bloody).,RET:D11-0096,yes
 ART-000055,Annelyse Gelman,2022,,before,1,"Won the 2022 James Laughlin Award (Academy of American Poets) for Vexations, a national prize for a second book.",RET:D11-0097,yes
 ART-000055,Annelyse Gelman,2023,3,festival,5,Vexations published by University of Chicago Press (Phoenix Poets),RET:D11-0098,yes
@@ -289,6 +288,8 @@ ART-000059,Armand Hammer,2020,,list,6,"Shrines made year-end lists at BrooklynVe
 ART-000059,Armand Hammer,2021,3,album,2,Released Haram on Backwoodz,ALB-003082,no
 ART-000059,Armand Hammer,2023,,list,6,"We Buy Diabetic Test Strips made year-end lists at Beats Per Minute, BrooklynVegan and Clash",YE:2022:ART-000059:ALB-004548:2023,yes
 ART-000059,Armand Hammer,2024,,list,6,BLK LBL made year-end lists at Gorilla vs. Bear,YE:2022:ART-000059:ALB-004882:2024,yes
+ART-000059,Armand Hammer,2025,5,album,2,Released Black Hole Superette on Rhymesayers,ALB-006000,no
+ART-000059,Armand Hammer,2025,7,album,2,Released Beside Myself on Hyperdub,ALB-006094,no
 ART-000059,Armand Hammer,2025,8,album,2,Released Sortilège on Backwoodz,ALB-006296,no
 ART-000059,Armand Hammer,2025,9,album,2,Released Absurd Matter 2 on Weight Looming,ALB-006428,no
 ART-000059,Armand Hammer,2026,6,album,2,Released Sir Render on Freedom Sounds,ALB-007062,no
@@ -339,7 +340,6 @@ ART-000074,Beach House,2020,1,after,3,Beach House scored the trailers that ran b
 ART-000074,Beach House,2022,2,chart,1,"Once Twice Melody (Feb 2022) No. 12 and Space Song platinum (Jan 2022, TikTok)",EV:RM0038819,no
 ART-000074,Beach House,2022,5,after,3,"Beach House played ""Superstar"" on The Late Show with Stephen Colbert.",RET:D21E-0104,yes
 ART-000074,Beach House,2022,,list,6,"Once Twice Melody made year-end lists at A.V. Club, Albumism and BrooklynVegan",YE:2016:ART-000074:ALB-003538:2022,yes
-ART-000074,Beach House,2025,5,after,3,"After Primavera Sound in June 2025, Beach House stepped off the road and told fans they hoped the next year would bring a new record and more shows.",RET:D23A-0001,yes
 ART-000076,Becky Braunstein,2018,,after,3,"Half-hour stand-up and documentary episode on EPIX's Unprotected Sets (season 1, episode 7, Nov 16 2018), produced by Wanda Sykes; Anchorage Daily News called it a national TV special.",RET:D11b-0011,yes
 ART-000076,Becky Braunstein,2019,,after,3,"Guest role in Netflix's Trinkets (season 1, episode 6, Jun 14 2019).",RET:D11b-0012,yes
 ART-000077,Bedouine,2017,6,tv,2,"NPR Tiny Desk, Songs We Love ('Solitary Daughter') and a debut review ('On Her Quiet Folk Debut', Jun 2017)",EV:RM0051450,no
@@ -389,6 +389,7 @@ ART-000088,Big Thief,2021,7,after,3,Buck Meek of Big Thief played in Bob Dylan's
 ART-000088,Big Thief,2022,3,tv,2,On The Tonight Show Starring Jimmy Fallon,EV:RM0045909,no
 ART-000088,Big Thief,2022,,list,6,"Dragon New Warm Mountain I Believe In You made year-end lists at A.V. Club, Beats Per Minute and Billboard",YE:2017:ART-000088:ALB-003539:2022,yes
 ART-000088,Big Thief,2023,,moment,3,"Grammy nominations (Best Alternative Music Album for Dragon New Warm Mountain, 2023)",EV:RM0045750,no
+ART-000088,Big Thief,2024,10,album,2,Released Dance of Love on 4AD,ALB-005458,no
 ART-000088,Big Thief,2025,,list,6,"Double Infinity made year-end lists at Beats Per Minute, BrooklynVegan and Clash",YE:2017:ART-000088:ALB-006159:2025,yes
 ART-000088,Big Thief,2025,9,after,3,"Double Infinity (released September 5, 2025) holds a critic score of 82 on Album of the Year from 28 reviews; top reviews: Record Collector 100, The Independent 100, The Guardian 100.",RET:AOT1-0062,yes
 ART-000088,Big Thief,2026,8,after,3,Big Thief played the whole of their album Horsepower for the first time at Nashville's Ryman Auditorium.,RET:D21E-0108,yes
@@ -403,6 +404,7 @@ ART-000089,Bill Callahan,2020,,list,6,"Gold Record made year-end lists at Gotham
 ART-000089,Bill Callahan,2022,,list,6,"YTI⅃AƎЯ made year-end lists at Beats Per Minute, KCRW and OOR",YE:2011:ART-000089:ALB-004002:2022,yes
 ART-000089,Bill Callahan,2023,1,album,2,Released Deep Is the Way on Dot Dash,ALB-004199,no
 ART-000089,Bill Callahan,2024,,list,6,Resuscitate! made year-end lists at Uproxx,YE:2011:ART-000089:ALB-005285:2024,yes
+ART-000089,Bill Callahan,2025,7,after,3,"I WANT MY LOVED ONES TO GO WITH ME (released July 11, 2025) holds a critic score of 85 on Album of the Year from 3 reviews; top reviews: Sputnikmusic 100, Rolling Stone 80, Hot Press 75.",RET:AOT1-0065,yes
 ART-000089,Bill Callahan,2026,2,after,3,"My Days of 58 (released February 27, 2026) holds a critic score of 80 on Album of the Year from 17 reviews; top reviews: The Skinny 100, Northern Transmissions 92, The Needle Drop 90.",RET:AOT1-0064,yes
 ART-000089,Bill Callahan,2026,,after,3,Released the double album My Days of 58 via Drag City in 2026 and announced a 2026 U.S. tour in January 2026.,RET:CH20a-0019,yes
 ART-000089,Bill Callahan,2026,10,album,2,"Released Synonym on Universal USA, Blue Note",ALB-007307,no
@@ -435,6 +437,7 @@ ART-000092,Billy Strings,2021,,moment,3,"Grammy wins for Home, Live Vol",EV:RM00
 ART-000092,Billy Strings,2021,,award_nom,5,"Nominated for Artist of the Year, Americana Music Association",AWD:AWDM01151,yes
 ART-000092,Billy Strings,2021,9,album,2,Released Renewal on Rounder,ALB-003443,no
 ART-000092,Billy Strings,2022,3,tv,2,On The Late Show with Stephen Colbert,EV:RM0031828,no
+ART-000092,Billy Strings,2022,4,album,2,Released Crooked Tree on Nonesuch,ALB-003686,no
 ART-000092,Billy Strings,2022,,award_won,1,"Won IBMA Song of the Year, IBMA",AWD:AWDM01173,yes
 ART-000092,Billy Strings,2022,6,tv,2,On Late Night with Seth Meyers,EV:RM0031829,no
 ART-000092,Billy Strings,2022,,award_nom,5,"Nominated for Best Bluegrass Album, Grammy",AWD:AWDM01162,yes
@@ -467,6 +470,7 @@ ART-000093,Billy Woods,2022,,list,6,"Aethiopes made year-end lists at Beats Per 
 ART-000093,Billy Woods,2022,9,album,2,Released Church on Backwoodz,ALB-004069,no
 ART-000093,Billy Woods,2023,5,album,2,Released Maps on Backwoodz,ALB-004324,no
 ART-000093,Billy Woods,2025,,list,6,"Golliwog made year-end lists at Beats Per Minute, BrooklynVegan and Clash",YE:2022:ART-000093:ALB-007845:2025,yes
+ART-000093,Billy Woods,2026,1,after,3,"My Ghosts Go Ghost (released January 30, 2026) holds a critic score of 81 on Album of the Year from 9 reviews; top reviews: The Needle Drop 90, Still Listening 90, Beats Per Minute 84.",RET:AOT1-0072,yes
 ART-000093,Billy Woods,2026,2,after,3,"URGH (released February 6, 2026) holds a critic score of 84 on Album of the Year from 24 reviews; top reviews: Rolling Stone UK 100, The Guardian 100, Far Out Magazine 90.",RET:AOT1-0071,yes
 ART-000094,bingo,1995,,origin,7,"No Depression's Dec 1996 profile said Golden Delicious had formed about a year earlier and had a rabid local following with high-energy acoustic shows mixing bluegrass, swing, country and folk.",RET:02285,yes
 ART-000094,bingo,1997,,record,4,"Golden Delicious released Old School, Cavity Search (1998, split with Pete Krebs solo tracks) and Live at the Laurelthirst (1999), all on Cavity Search Records.",RET:02284,yes
@@ -480,7 +484,6 @@ ART-000096,Black Belt Eagle Scout,2019,8,record,4,"Katherine Paul, under the nam
 ART-000096,Black Belt Eagle Scout,2023,2,after,3,"The Land, the Water, the Sky came out on Saddle Creek.",RET:01913,yes
 ART-000096,Black Belt Eagle Scout,2023,2,record,4,"Black Belt Eagle Scout released The Land, The Water, The Sky on Saddle Creek, written after Katherine Paul moved home to the Swinomish community; Paste and Treble called it her best.",RET:D14j-0008,yes
 ART-000096,Black Belt Eagle Scout,2023,,list,6,"The Land, the Water, the Sky made year-end lists at Beats Per Minute, PopMatters and The Alternative",YE:2019:ART-000096:ALB-004113:2023,yes
-ART-000096,Black Belt Eagle Scout,2026,11,after,3,The Metropolitan Museum of Art in New York booked Black Belt Eagle Scout for a concert of new work drawing on traditional Native music and rock.,RET:D22P-0002,yes
 ART-000097,Black Milk & Nat Turner,2016,,record,4,The live instrumental album The Rebellion Sessions with Nat Turner; FEVER followed Feb 23 2018 on Mass Appeal.,RET:00703,yes
 ART-000098,Black Mountain,2005,1,album,2,Released Black Mountain on Jagjaguwar,ALB-000740,no
 ART-000098,Black Mountain,2008,,tv,2,On Late Night with Conan O'Brien,EV:RM0012714,no
@@ -494,7 +497,6 @@ ART-000098,Black Mountain,2016,,list,6,IV made year-end lists at Under the Radar
 ART-000098,Black Mountain,2017,,award,1,Nominated for the Juno Award for Alternative Album of the Year (IV).,RET:JUN2-0011,yes
 ART-000098,Black Mountain,2019,5,after,3,"Destroyer (Jagjaguwar, May 24, 2019) was named for a 1985 Dodge; Stephen McBean had just gotten his first driver's license in his late 40s.",RET:02100,yes
 ART-000098,Black Mountain,2020,,award,1,Nominated for the Juno Award for Alternative Album of the Year (Destroyer).,RET:JUN2-0010,yes
-ART-000098,Black Mountain,2022,5,after,3,"Stephen McBean brought back his other band, Pink Mountaintops, for Peacock Pools, with Black Mountain bandmates playing on it.",RET:D22P-0009,yes
 ART-000099,Black Prairie,2007,,origin,7,"Portland string band begun in 2007 by Decemberists Chris Funk and Nate Query, with Jenny Conlee, Annalisa Tornfelt and Jon Neufeld.",RET:00252,yes
 ART-000099,Black Prairie,2010,4,record,4,"Debut Feast of the Hunters' Moon on Sugar Hill, produced by Tucker Martine.",RET:00253,yes
 ART-000099,Black Prairie,2012,,after,3,"Followed with A Tear in the Eye Is a Wound in the Heart, then Fortune, a turn to garage folk-rock.",RET:00255,yes
@@ -548,7 +550,6 @@ ART-000103,Blitzen Trapper,2017,11,album,2,Released Wild and Reckless,ALB-001680
 ART-000103,Blitzen Trapper,2018,9,after,3,Furr got a 10th anniversary deluxe edition from Sub Pop in 2018.,RET:00855,yes
 ART-000103,Blitzen Trapper,2020,9,album,2,Released Holy Smokes Future Jokes on Yep Roc,ALB-002637,no
 ART-000103,Blitzen Trapper,2024,5,album,2,"Released 100's of 1000's, Millions of Billions on Yep Roc",ALB-004949,no
-ART-000103,Blitzen Trapper,2024,5,after,3,Eric Earley of Blitzen Trapper has worked full time at a Portland homeless shelter since 2018. The band's 2024 album grew out of a box of his four-track tapes from the nineties.,RET:D23A-0006,yes
 ART-000105,Blossom,2016,1,before,3,"Portland R&B singer Keisha Chiddick was already on the city's big local bills, PDX Pop Now in July 2015 and Girl Fest NW in January 2016.",RET:02118,yes
 ART-000105,Blossom,2016,,origin,7,Portland R&B singer who opened the Mt..,RET:00741,yes
 ART-000105,Blossom,2017,3,after,3,"Willamette Week voters ranked her No. 3 in the 2017 Best New Band poll; her debut album, Maybe, came out May 30, 2019.",RET:02119,yes
@@ -627,7 +628,7 @@ ART-000118,Bonny Light Horseman,2022,,list,6,Rolling Golden Holy made year-end l
 ART-000118,Bonny Light Horseman,2024,,list,6,"Keep Me On Your Mind/See You Free made year-end lists at Rough Trade UK, Uncut and musicOMH",YE:2019:ART-000118:ALB-005087:2024,yes
 ART-000118,Bonny Light Horseman,2025,,after,3,Josh Kaufman of Bonny Light Horseman produced I'm With Her's 2025 album Wild & Clear & Blue.,RET:D21E-0013,yes
 ART-000121,Boulevards,2015,,origin,7,"Raleigh, North Carolina funk project of Jamil Rashad, who first released as Boulevards with a self-titled EP in 2015.",RET:01489,yes
-ART-000121,Boulevards,2016,5,record,4,"Debut album Groove! came out April 1, 2016 and plays as an all-night 1980s-style funk dance party.",RET:01490,yes
+ART-000121,Boulevards,2016,5,record,4,Debut album Groove! came out May 2016 and plays as an all-night 1980s-style funk dance party.,RET:01490,yes
 ART-000121,Boulevards,2016,,before,3,"First album, Groove!, released April 1, 2016 on Captured Tracks.",RET:D11d-0009,yes
 ART-000121,Boulevards,2017,,after,3,"Hurtown, USA came out in late 2017, Brother! on New West in December 2020, and Electric Cowboy: Born in Carolina Mud on Feb 11, 2022.",RET:01492,yes
 ART-000121,Boulevards,2022,2,album,2,Released Electric Cowboy: Born in Carolina Mud on Normaltown,ALB-003509,no
@@ -1036,7 +1037,6 @@ ART-000246,Colby T. Helms,2024,1,album,2,Released Tales of Misfortune on Photo F
 ART-000247,Coleman Stevenson,2020,,after,3,"Poet and artist: collections The Accidental Rarefication of Pattern #5609 (2012), Breakfast (2015) and Light Sleeper; author of The Dark Exact Tarot Guide; contributing editor at E-ratio; guest curator at Portland gallery spaces.",RET:D11b-0032,yes
 ART-000248,Color Green,2022,7,album,2,Released Color Green,ALB-003978,no
 ART-000248,Color Green,2024,7,album,2,Released Fool's Parade on New West,ALB-005321,no
-ART-000248,Color Green,2024,11,after,3,"Corey Madden of Color Green started a new band, Freckle, with Ty Segall.",RET:D22N-0010,yes
 ART-000249,Colter Wall,1995,,origin,7,"Born Jun 27, 1995 in Swift Current, Saskatchewan; worked cattle before music and studied at the University of Saskatchewan.",RET:01447,yes
 ART-000249,Colter Wall,2017,,list,6,Colter Wall made year-end lists at Rolling Stone and Stereogum,YE:2018:ART-000249:ALB-001493:2017,yes
 ART-000249,Colter Wall,2018,,list,6,"Songs of the Plains made year-end lists at American Songwriter, Digital Trends and Rolling Stone",YE:2018:ART-000249:ALB-001980:2018,yes
@@ -1056,7 +1056,6 @@ ART-000251,Cordovas,2018,8,record,4,"That Santa Fe Channel, their ATO debut, cam
 ART-000251,Cordovas,2020,,after,3,"Joe Firstman spoke publicly about losing his way after an early Atlantic Records deal and money, spending years figuring out what was real and recovering personally and creatively.",RET:ORGB1-2005,yes
 ART-000251,Cordovas,2023,,after,3,"Americana UK listed them in its Top 20 Albums of 2023, and The Rose of Aces became their fifth album.",RET:01117,yes
 ART-000253,Corinne West & Kelly Joe Phelps,1994,5,album,2,Released Lead Me On,ALB-004748,no
-ART-000253,Corinne West & Kelly Joe Phelps,2015,6,after,3,"Corinne West spent a year in Austria as an artist in residence, then came home and made Starlight Highway.",RET:D22N-0015,yes
 ART-000254,Cory Hanson,2016,11,album,2,Released The Unborn Capitalist From Limbo on Drag City,ALB-001274,no
 ART-000254,Cory Hanson,2021,4,album,2,Released Pale Horse Rider on Drag City,ALB-002942,no
 ART-000254,Cory Hanson,2023,6,album,2,Released Western Cum on Drag City,ALB-004245,no
@@ -1105,7 +1104,6 @@ ART-000260,Courtney Barnett,2018,10,tv,2,On Late Night with Seth Meyers,EV:RM002
 ART-000260,Courtney Barnett,2021,,list,6,"Things Take Time, Take Time made year-end lists at Consequence of Sound, Double J and Far Out Magazine",YE:2014:ART-000260:ALB-003260:2021,yes
 ART-000260,Courtney Barnett,2026,3,after,3,"Retreated to Joshua Tree for close to a year while writing her fourth studio album Creature of Habit, released in March 2026.",RET:ORGB1-0161,yes
 ART-000260,Courtney Barnett,2026,,list,6,Creature of Habit made year-end lists at Rough Trade and Uncut,YE:2014:ART-000260:ALB-006780:2026,yes
-ART-000261,Courtney Granger,2021,9,after,3,"Courtney Granger fiddled and sang with the Pine Leaf Boys for 13 years. Beneath Still Waters, his album of the country songs he grew up on, was his last. He passed away in 2021.",RET:D22N-0016,yes
 ART-000262,Courtney Marie Andrews,2011,12,album,2,Released No One's Slate is Clean,ALB-001806,no
 ART-000262,Courtney Marie Andrews,2016,,list,6,"Honest Life made year-end lists at American Songwriter, Paste and Rolling Stone",YE:2017:ART-000262:ALB-001276:2016,yes
 ART-000262,Courtney Marie Andrews,2017,,list,6,Honest Life made year-end lists at Rough Trade,YE:2017:ART-000262:ALB-001276:2017,yes
@@ -1117,7 +1115,7 @@ ART-000262,Courtney Marie Andrews,2020,,list,6,"Old Flowers made year-end lists 
 ART-000262,Courtney Marie Andrews,2021,,moment,3,"A Grammy nomination for Best Americana Album at the 63rd ceremony, for Old Flowers — verified at the primary source, which lists one nomination and no wins (grammy.com)",EV:RM0058137,no
 ART-000262,Courtney Marie Andrews,2022,,list,6,"Loose Future made year-end lists at Albumism, Good Morning America and Norman Records",YE:2017:ART-000262:ALB-003924:2022,yes
 ART-000262,Courtney Marie Andrews,2025,10,after,3,"Announced spring tour dates supporting her album Valentine, including a stop at New York's Bowery Ballroom on April 20.",RET:ORGB1-0203,yes
-ART-000262,Courtney Marie Andrews,2026,1,after,3,"Courtney Marie Andrews released Valentine, and The Bluegrass Situation made her its Artist of the Month.",RET:D23A-0005,yes
+ART-000262,Courtney Marie Andrews,2026,1,album,2,"Released Valentine on Loose Future, Thirty Tigers",ALB-006582,no
 ART-000266,Crooked Still,2004,,fest,6,Played Newport Folk Festival,EV:RM0005411,no
 ART-000266,Crooked Still,2006,8,album,2,Released Shaken By A Low Sound,ALB-002100,no
 ART-000266,Crooked Still,2008,4,album,2,Released Still Crooked,ALB-003912,no
@@ -1184,7 +1182,6 @@ ART-000277,Damien Jurado,2021,5,album,2,Released The Monster Who Hated Pennsylva
 ART-000277,Damien Jurado,2022,6,album,2,Released Reggae Film Star on Maraqopa,ALB-003930,no
 ART-000277,Damien Jurado,2023,3,album,2,Released Sometimes You Hurt The Ones You Hate on Maraqopa Records,ALB-004265,no
 ART-000277,Damien Jurado,2025,,list,6,Private Hospital made year-end lists at MAGNET,YE:2011:ART-000277:ALB-006589:2025,yes
-ART-000277,Damien Jurado,2025,10,after,3,"Damien Jurado released Private Hospital as a book, not a record. It closed a run of five linked albums he began in 2023.",RET:D23A-0007,yes
 ART-000277,Damien Jurado,2026,5,album,2,Released Did Something In Me Break,ALB-007100,no
 ART-000278,Dan Deacon,1981,8,origin,7,"Baltimore electronic musician and composer, born 28 Aug 1981 in West Babylon, New York; known for audience-participation live shows.",RET:01723,yes
 ART-000278,Dan Deacon,2007,,list,6,"Spiderman of the Rings made year-end lists at No Ripcord, Paste and Pitchfork",YE:2016:ART-000278:ALB-000104:2007,yes
@@ -1219,7 +1216,6 @@ ART-000283,Daniel Norgren,2019,4,after,3,"Wooh Dang (April 19 2019, Superpuma, U
 ART-000283,Daniel Norgren,2019,,after,3,Wooh Dang was recorded live and all-analog in a 19th-century Swedish farmhouse and was his first album with wide international release; songs from Alabursy were used in the 2022 film The Eight Mountains.,RET:01314,yes
 ART-000283,Daniel Norgren,2020,,tv,2,Played an NPR Tiny Desk concert,EV:RM0039715,no
 ART-000284,Daniel Villarreal,2022,,list,6,Panamá 77 made year-end lists at Treble,YE:2024:ART-000284:ALB-003792:2022,yes
-ART-000284,Daniel Villarreal,2026,8,after,3,"Daniel Villarreal's Chicago band, Dos Santos, released a new album, Es Amor.",RET:D22N-0012,yes
 ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barnes Band;danny barnes and the piano throwers,1961,,origin,7,"Banjo player born Dec 21, 1961 in Temple, Texas; studied audio production at the University of Texas (1985) and in 1990 formed the Austin trio Bad Livers with bassist Mark Rubin and fiddler Ralph White.",RET:00044,yes
 ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barnes Band;danny barnes and the piano throwers,1961,12,origin,7,"Danny Barnes was born in Temple, Texas, on December 21, 1961, raised in Belton, and founded the Austin trio Bad Livers in 1990 with Mark Rubin and Ralph White; the band toured and recorded until 2000.",RET:02296,yes
 ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barnes Band;danny barnes and the piano throwers,1990,,origin,7,"Born Dec 21, 1961 in Temple, Texas; formed the Bad Livers in Austin in 1990 with Mark Rubin and Ralph White; moved to the Pacific Northwest after the band ended in 2000.",RET:00011,yes
@@ -1231,7 +1227,6 @@ ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barn
 ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barnes Band;danny barnes and the piano throwers,2003,,record,4,Get Myself Together came out on Terminus in 2005 and drew a No Depression review that fall; it followed Dirt on the Angel and the live Livin' Large in a Little Bitty Room (2004).,RET:00089,yes
 ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barnes Band;danny barnes and the piano throwers,2010,1,album,2,Released Pizza Box,ALB-000630,no
 ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barnes Band;danny barnes and the piano throwers,2015,9,after,3,"He won the Steve Martin Prize for Excellence in Banjo and Bluegrass (announced Sept 11, 2015) and re-recorded the album as Got Myself Together (Ten Years Later), released Nov 27, 2015 on Eight 30 Records.",RET:00090,yes
-ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barnes Band;danny barnes and the piano throwers,2019,,after,3,"Danny Barnes joined mandolin legend David Grisman and Grisman's son Sam in the Dawg Trio, and three of his songs are on their first record.",RET:D23A-0002,yes
 ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barnes Band;danny barnes and the piano throwers,2020,3,album,2,Released Man On Fire on ATO,ALB-002487,no
 ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barnes Band;danny barnes and the piano throwers,2020,,moment,3,"Man on Fire (ATO, 2020) executive produced by Dave Matthews (Glide headline)",EV:RM0001923,no
 ART-000285,Danny Barnes;Danny Barnes Collective;Danny Barnes Trio;The Danny Barnes Band;danny barnes and the piano throwers,2021,,award_nom,5,"Nominated for Best Bluegrass Album, Grammy",AWD:AWDM00055,yes
@@ -1414,6 +1409,7 @@ ART-000372,Dori Freeman,2017,10,album,2,Released Letters Never Read,ALB-001672,n
 ART-000372,Dori Freeman,2019,,after,3,Every Single Star followed in 2019 on Blue Hens Music.,RET:01088,yes
 ART-000372,Dori Freeman,2021,9,album,2,Released Ten Thousand Roses on Blue Hens,ALB-003316,no
 ART-000372,Dori Freeman,2023,11,album,2,Released Do You Recall,ALB-004733,no
+ART-000372,Dori Freeman,2024,6,album,2,Released Proxy Music on StorySound,ALB-005194,no
 ART-000373,Doug Paisley,2008,,origin,7,Toronto-born singer-songwriter who spent a decade in bluegrass bands before his 2008 solo debut on Brooklyn label No Quarter.,RET:01222,yes
 ART-000373,Doug Paisley,2009,,list,6,Doug Paisley made year-end lists at MOJO,YE:2012:ART-000373:ALB-000103:2009,yes
 ART-000373,Doug Paisley,2010,,list,6,Constant Companion made year-end lists at MOJO,YE:2012:ART-000373:ALB-000169:2010,yes
@@ -1422,7 +1418,6 @@ ART-000373,Doug Paisley,2014,,after,3,"Strong Feelings came out Jan 21, 2014 () 
 ART-000373,Doug Paisley,2014,,list,6,"Strong Feelings made year-end lists at American Songwriter, Grantland and Rolling Stone",YE:2012:ART-000373:ALB-000493:2014,yes
 ART-000373,Doug Paisley,2018,,list,6,Starter Home made year-end lists at Rolling Stone,YE:2012:ART-000373:ALB-002047:2018,yes
 ART-000373,Doug Paisley,2023,3,album,2,Released Say What You Like on Outside Music,ALB-004308,no
-ART-000373,Doug Paisley,2025,9,after,3,Doug Paisley released Streets of Heaven on his own.,RET:D22P-0012,yes
 ART-000374,Dougie Poole Band,2017,2,album,2,Released Wideass Highway,ALB-002916,no
 ART-000374,Dougie Poole Band,2020,,list,6,The Freelancer's Blues made year-end lists at Noisey,YE:2025:ART-000374::2020,yes
 ART-000374,Dougie Poole Band,2023,,list,6,"The Rainbow Wheel of Death made year-end lists at Beats Per Minute, Passion of the Weiss and PopMatters",YE:2025:ART-000374::2023,yes
@@ -1505,7 +1500,6 @@ ART-000384,Dungen,2020,,list,6,Dungen Live made year-end lists at Passion of the
 ART-000384,Dungen,2022,,list,6,En Är För Mycket och Tusen Aldrig Nog made year-end lists at PopMatters,YE:2017:ART-000384:ALB-003944:2022,yes
 ART-000384,Dungen,2022,10,after,3,En Är För Mycket och Tusen Aldrig Nog on Mexican Summer; Loud and Quiet gave 9/10.,RET:01892,yes
 ART-000385,Durand Jones,2018,,fest,6,Played Austin City Limits Festival,EV:RM0071830,no
-ART-000385,Durand Jones,2023,5,origin,7,"Durand Jones is from Hillaryville, Louisiana, and first left at 17.",RET:D23C-0014,yes
 ART-000385,Durand Jones,2023,,before,3,"Jones said it took him so long to release his personal solo music because he had to unpack deep-seated trauma, estrangement from his mother since around age three, and impostor syndrome.",RET:ORGB1-0808,yes
 ART-000385,Durand Jones,2023,,list,6,Wait Til I Get Over made year-end lists at The Sunday Times,YE:2024:ART-000385:ALB-004318:2023,yes
 ART-000385,Durand Jones,2024,,tv,2,Played an NPR Tiny Desk concert,EV:RM0071876,no
@@ -1529,6 +1523,7 @@ ART-000391,EDJ,2014,,after,3,"First album under the EDJ name, the self-titled ED
 ART-000391,EDJ,2015,,after,3,In 2015 he went back to the Fruit Bats name; Absolute Loser (2016) was the comeback and Gold Past Life (2019) was his first for Merge.,RET:01247,yes
 ART-000391,EDJ,2015,8,after,3,Eric D.. The next summer he was back on the farm as Fruit Bats.,RET:D22G-0003,yes
 ART-000391,EDJ,2021,,moment,3,Johnson's Bonny Light Horseman received two 2021 Grammy nominations,EV:RM0027111,no
+ART-000391,EDJ,2025,1,after,3,"Heard Noises (released January 24, 2025) holds a critic score of 82 on Album of the Year from 9 reviews; top reviews:, Louder Than War 90, Clash 80.",RET:AOT1-0081,yes
 ART-000392,Edna Vazquez,2011,,record,4,"A viral TV talent-show clip led Y La Bamba's Luz Elena Mendoza to champion her, moving her from Mexican restaurants to indie bills.",RET:00780,yes
 ART-000392,Edna Vazquez,2015,,origin,7,"Born in Jalisco, Mexico, and based in Portland; guitarist and singer who also led the rock band No Passengers.",RET:00779,yes
 ART-000392,Edna Vazquez,2017,,after,3,Toured as special guest singer with Pink Martini from 2017; an EP Besame Mucho with them followed; her album Te Esperaba came out in summer 2025.,RET:00781,yes
@@ -1545,8 +1540,6 @@ ART-000395,El Khat,2022,3,album,2,Released Albat Alawi Op​.​99,ALB-003797,no
 ART-000395,El Khat,2024,,list,6,mute made year-end lists at PopMatters,YE:2026:ART-000395:ALB-005513:2024,yes
 ART-000395,El Khat,2025,4,record,4,"El Khat, Eyal el Wahab's Yemeni-rooted Berlin band, released its third Glitterbeat album, Mute, in April 2025, and the live album El Khat tapes vol. 1 in April 2026.",RET:D15c-0004,yes
 ART-000395,El Khat,2026,10,after,3,"Booked at the Richmond Folk Festival (Virginia), October 2026, after the farm.",RET:02440,yes
-ART-000397,Elephant Revival,2016,6,before,3,Elephant Revival's tour bus caught fire in North Carolina in June 2016.,RET:D23C-0023,yes
-ART-000397,Elephant Revival,2018,5,before,3,Elephant Revival closed an era with a farewell show at Red Rocks in May 2018.,RET:D23C-0024,yes
 ART-000397,Elephant Revival,2022,8,before,3,"Elephant Revival headlined Red Rocks in May 2018 and then stopped. They came back in 2022 with one show at Planet Bluegrass in Lyons, Colorado.",RET:D22J-0012,yes
 ART-000399,Elliott Brood,2005,10,album,2,Released Ambassador,ALB-000674,no
 ART-000399,Elliott Brood,2006,,award,1,Nominated for the Juno Award for Roots &amp; Traditional Album of the Year (: Group Ambassador).,RET:JUN2-0035,yes
@@ -1646,6 +1639,7 @@ ART-000420,Ezra Furman,2018,2,record,4,"Transangelic Exodus came out Feb 9, 2018
 ART-000420,Ezra Furman,2018,,list,6,"Transangelic Exodus made year-end lists at Far Out Magazine, Gigwise and No Ripcord",YE:2016:ART-000420:ALB-001671:2018,yes
 ART-000420,Ezra Furman,2019,,after,3,Twelve Nudes followed in 2019.,RET:01214,yes
 ART-000420,Ezra Furman,2019,,list,6,"Twelve Nudes made year-end lists at Far Out Magazine, The Independent and Uncut",YE:2016:ART-000420:ALB-002231:2019,yes
+ART-000420,Ezra Furman,2021,4,album,2,Released Homecoming on Daemon T.V,ALB-003047,no
 ART-000420,Ezra Furman,2022,,list,6,"All of Us Flames made year-end lists at Gigwise, MOJO and Northern Transmissions Best Albums of",YE:2016:ART-000420:ALB-003879:2022,yes
 ART-000420,Ezra Furman,2025,,list,6,Goodbye Small Head made year-end lists at Far Out Magazine,YE:2016:ART-000420:ALB-005852:2025,yes
 ART-000421,Fabiano do Nascimento,2015,,list,6,Dança Do Tempos made year-end lists at The Vinyl Factory,YE:2026:ART-000421:ALB-000979:2015,yes
@@ -1678,6 +1672,7 @@ ART-000427,Federale,2020,,after,3,OPB reported the band was scoring major films 
 ART-000428,FEELS,2016,,record,4,"Self-titled 2016 debut was recorded with Ty Segall in one day-long session; Post Earth came out Feb 22, 2019 on Wichita, produced by Tim Green.",RET:00961,yes
 ART-000428,FEELS,2016,,origin,7,"Los Angeles band fronted by Laena Geronimo with Shannon Lay, Amy Allen and drummer Michael Perry Rudes; Rudes and Lay had played in Geronimo's solo project Raw Geronimo before it became FEELS.",RET:00960,yes
 ART-000428,FEELS,2019,2,album,2,Released Post Earth on Wichita,ALB-002057,no
+ART-000429,Feist,2002,4,album,2,Released Presidential Suite on Kitty-Yo,ALB-001089,no
 ART-000429,Feist,2004,5,album,2,"Released Let It Die on Arts & Crafts, Polydor, Cherrytree, Interscope",ALB-000222,no
 ART-000429,Feist,2005,,award,1,Won the Juno Award for New Artist of the Year.,RET:JUN2-0046,yes
 ART-000429,Feist,2005,,award,1,Won the Juno Award for Alternative Album of the Year (Let It Die).,RET:JUN2-0047,yes
@@ -1703,12 +1698,14 @@ ART-000429,Feist,2012,,award,1,"Nominated for the Juno Award for Songwriter of t
 ART-000429,Feist,2012,9,award,1,"Metals won the 2012 Polaris Music Prize, announced 24 Sept 2012, with a $30,000 prize.",RET:01813,yes
 ART-000429,Feist,2013,6,tv,2,On Late Night with Jimmy Fallon,EV:RM0021223,no
 ART-000429,Feist,2013,,fest,6,Played Newport Folk Festival,EV:RM0021222,no
+ART-000429,Feist,2013,9,album,2,Released And I'll Scratch Yours on Real World,ALB-000440,no
 ART-000429,Feist,2017,6,tv,2,On The Late Show with Stephen Colbert,EV:RM0021268,no
 ART-000429,Feist,2017,,list,6,"Pleasure made year-end lists at BrooklynVegan, Exclaim! and Les Inrocks",YE:2013:ART-000429:ALB-001435:2017,yes
 ART-000429,Feist,2023,,list,6,"Multitudes made year-end lists at BrooklynVegan, Exclaim! and MondoSonoro",YE:2013:ART-000429:ALB-004237:2023,yes
 ART-000429,Feist,2023,10,tv,2,On The Tonight Show Starring Jimmy Fallon,EV:RM0021337,no
 ART-000429,Feist,2024,,award,1,Won the Juno Award for Adult Alternative Album of the Year (Multitudes).,RET:JUN2-0036,yes
 ART-000429,Feist,2024,,tv,2,Played an NPR Tiny Desk concert,EV:RM0021351,no
+ART-000429,Feist,2026,8,album,2,"Released Hazel Eyes on Capitol UK, Polydor, Universal UK",ALB-007253,no
 ART-000430,Ferris Jabr,2023,,before,3,"Contributing writer, New York Times Magazine; anthologized in Best American Science and Nature Writing.",RET:D11-0158,yes
 ART-000430,Ferris Jabr,2024,6,after,3,"First book Becoming Earth (Random House), New York Times bestseller; Science Friday feature.",RET:D11-0159,yes
 ART-000431,Feufollet,2011,,award,1,"En Couleurs was nominated for the Grammy for Best Zydeco or Cajun Music Album (nomination, not a win) and won Best Cajun Band at New Orleans's Big Easy Music Awards.",RET:00965,yes
@@ -1830,7 +1827,6 @@ ART-000463,Fust,2025,6,award,1,Spangled on Paste's best songs of 2025 so far.,RE
 ART-000463,Fust,2025,,after,3,Toured with S.G. Goodman in fall 2025.,RET:CH20a-0126,yes
 ART-000463,Fust,2025,,list,6,"Big Ugly made year-end lists at Paste, Slant Magazine and TIME",YE:2024:ART-000463:ALB-005932:2025,yes
 ART-000463,Fust,2025,12,award,1,Spangled named on NPR Music's best songs of 2025.,RET:P15b-0041,yes
-ART-000463,Fust,2026,,after,3,Aaron Dowdy of Fust splits his days between writing songs and writing his literature dissertation at Duke University.,RET:D22P-0005,yes
 ART-000464,Future Islands,2008,8,album,2,"Released Wave Like Home on Upset! The Rhythm, Altin Village & Mine Records, 307 Knox",ALB-000235,no
 ART-000464,Future Islands,2010,,list,6,In Evening Air made year-end lists at Cokemachineglow and Tiny Mix Tapes,YE:2011:ART-000464:ALB-000180:2010,yes
 ART-000464,Future Islands,2011,,tv,2,Played an NPR Tiny Desk concert,EV:RM0013821,no
@@ -1848,7 +1844,6 @@ ART-000464,Future Islands,2021,1,tv,2,On Late Night with Seth Meyers,EV:RM001393
 ART-000464,Future Islands,2021,,fest,6,Played Austin City Limits Festival,EV:RM0013935,no
 ART-000464,Future Islands,2023,9,after,3,Samuel T. Herring of Future Islands made his acting debut in the Apple TV+ series The Changeling.,RET:D21E-0024,yes
 ART-000464,Future Islands,2024,,list,6,"People Who Aren't There Anymore made year-end lists at EARMILK, PopMatters and The Needle Drop",YE:2011:ART-000464:ALB-004718:2024,yes
-ART-000464,Future Islands,2026,3,after,3,In March 2026 Future Islands announced a compilation album marking their 20th anniversary.,RET:D23C-0022,yes
 ART-000465,Futurebirds,2008,,origin,7,"Athens, Georgia band formed in 2008 by University of Georgia students; debut Hampton's Lullaby came out July 27, 2010 on Autumn Tone.",RET:00881,yes
 ART-000465,Futurebirds,2010,7,album,2,Released Hampton's Lullaby,ALB-000157,no
 ART-000465,Futurebirds,2013,,record,4,"Baba Yaga (2013, Fat Possum) and Hotel Parties (2015, Easy Sound); Stereogum called Hotel Parties a meditation on life on the road.",RET:00882,yes
@@ -2000,9 +1995,8 @@ ART-000492,Grupo Fantasma,2009,,award_nom,5,"Nominated for Best Latin Rock or Al
 ART-000492,Grupo Fantasma,2010,6,album,2,Released El Existential,ALB-001022,no
 ART-000492,Grupo Fantasma,2011,,before,1,"Won the Grammy Award for Best Latin Rock, Alternative or Urban Album for El Existential.",RET:ORGB1-0571,yes
 ART-000492,Grupo Fantasma,2011,,chart,1,Nominated at the 51st for Sonidos Gold,EV:RM0014029,no
-ART-000492,Grupo Fantasma,2013,,after,3,Grupo Fantasma co-founder Adrian Quesada left the band in 2013 and later started Black Pumas with Eric Burton..,RET:D22G-0002,yes
-ART-000492,Grupo Fantasma,2013,,after,3,Grupo Fantasma co-founder Adrian Quesada left the band in 2013.,RET:D23G-0001,yes
 ART-000492,Grupo Fantasma,2015,10,album,2,Released Problemas,ALB-001023,no
+ART-000492,Grupo Fantasma,2017,,after,3,Grupo Fantasma co-founder Adrian Quesada left the band and later started Black Pumas with Eric Burton..,RET:D22G-0002,yes
 ART-000492,Grupo Fantasma,2019,3,after,3,NPR previewed Grupo Fantasma's American Music Vol. VII and heard in its guitar and horns the funk that once drew Prince to the band.,RET:D22L-0005,yes
 ART-000493,Guerilla Toss,2012,,album,2,Released Jeffrey Johnson on Feeding Tube,ALB-004520,no
 ART-000493,Guerilla Toss,2013,5,album,2,Released Guerilla Toss on Tzadik,ALB-004830,no
@@ -2153,7 +2147,7 @@ ART-000521,Hiss Golden Messenger,2021,,after,3,Quietly Blowing It came out in 20
 ART-000521,Hiss Golden Messenger,2021,,moment,3,"Terms of Surrender: Grammy nomination, Best Americana Album (2021 cycle)",EV:RM0033299,no
 ART-000521,Hiss Golden Messenger,2021,,list,6,Quietly Blowing It made year-end lists at MOJO,YE:2014:ART-000521:ALB-003104:2021,yes
 ART-000521,Hiss Golden Messenger,2023,,list,6,Jump For Joy made year-end lists at MAGNET,YE:2014:ART-000521:ALB-004528:2023,yes
-ART-000521,Hiss Golden Messenger,2026,5,after,3,"Hiss Golden Messenger made I'm People, M.C. Taylor's first album for Chrysalis.",RET:D22P-0015,yes
+ART-000521,Hiss Golden Messenger,2026,5,album,2,Released I'm People on Chrysalis,ALB-006864,no
 ART-000523,Hogslop String Band,2009,,origin,7,"Formed in Nashville in 2009 as a pickup band for a square dance; for ten years their motto was ""We are not a band,"" and they won string band contests across the South before writing their own songs from 2017.",RET:02468,yes
 ART-000523,Hogslop String Band,2025,5,album,2,Released Down The Road,ALB-006833,no
 ART-000524,Holly Brickley,2025,2,after,3,"Debut novel Deep Cuts (Crown): Indies Introduce and Indie Next pick, translated into 15 languages.",RET:D11-0162,yes
@@ -2201,6 +2195,7 @@ ART-000533,Howe Gelb,1980,,origin,7,"Born in Wilkes-Barre, Pennsylvania in 1956;
 ART-000533,Howe Gelb,2006,3,album,2,Released 'Sno Angel Like You on Thrill Jockey,ALB-000738,no
 ART-000533,Howe Gelb,2011,4,album,2,Released Alegrias on Fire,ALB-000198,no
 ART-000533,Howe Gelb,2011,,record,4,Gelb's solo albums include Snarl Some Piano; Giant Sand released Tucson: A Country Rock Opera in 2012.,RET:00835,yes
+ART-000533,Howe Gelb,2013,6,album,2,"Released Invisible Empire // Crescent Moon on Virgin, EMI",ALB-000386,no
 ART-000533,Howe Gelb,2013,11,album,2,Released The Coincidentalist on New West,ALB-000485,no
 ART-000533,Howe Gelb,2016,11,album,2,Released Future Standards on Fire,ALB-001361,no
 ART-000533,Howe Gelb,2018,,after,3,"Gelb returned to the Giant Sand name in 2018 with Returns to Valley of Rain, re-recording the 1985 debut.",RET:00836,yes
@@ -2213,7 +2208,6 @@ ART-000534,Hudson Freeman,2026,11,album,2,Released Doom Country on Mom+Pop,ALB-0
 ART-000535,Humbird,2019,8,album,2,Released Pharmakon,ALB-004107,no
 ART-000535,Humbird,2021,10,album,2,Released Still Life,ALB-004367,no
 ART-000535,Humbird,2024,4,album,2,Released Right On on Nettwerk,ALB-005025,no
-ART-000535,Humbird,2026,9,after,3,"Humbird released Morning When It Comes on Nettwerk, a new label for her.",RET:D22P-0007,yes
 ART-000536,Humble Pie Baking,2024,10,after,3,Tigard-based Humble Pie Baking Company vended personal-sized treats in connection with Portland Center Stage's Sweeney Todd production.,RET:ON5a-0003,yes
 ART-000537,Hurray for the Riff Raff,2007,,origin,7,"Alynda Segarra left the Puerto Rican Bronx at 17, traveled by freight train, and settled in New Orleans where she formed the band.",RET:01186,yes
 ART-000537,Hurray for the Riff Raff,2013,,fest,6,Played Newport Folk Festival,EV:RM0040162,no
@@ -2246,13 +2240,13 @@ ART-000540,I'm With Her,2018,2,turn,4,Sara Watkins and Aoife O'Donovan first met
 ART-000540,I'm With Her,2018,,tv,2,Played an NPR Tiny Desk concert,EV:RM0053533,no
 ART-000540,I'm With Her,2018,,list,6,See You Around made year-end lists at Paste and PopMatters,YE:2018:ART-000540:ALB-001711:2018,yes
 ART-000540,I'm With Her,2019,,award_won,1,"Won Duo/Group of the Year, Americana Music Association",AWD:AWDM01970,yes
-ART-000540,I'm With Her,2020,,award_won,1,"Won Best American Roots Song, Grammy",AWD:AWDM03203,yes
+ART-000540,I'm With Her,2020,1,moment,3,Grammy win Best American Roots Song for 'Call My Name' (Jan 26 2020),EV:RM0053551,no
 ART-000540,I'm With Her,2025,,after,3,They followed with Wild and Clear and Blue in 2025.,RET:01810,yes
-ART-000540,I'm With Her,2025,,after,3,"The house in Altadena where I'm With Her began writing the album, and wrote Standing on the Fault Line, later burned in the fires.",RET:D22P-0014,yes
 ART-000540,I'm With Her,2025,,list,6,Wild and Clear and Blue made year-end lists at PopMatters,YE:2018:ART-000540:ALB-005934:2025,yes
 ART-000540,I'm With Her,2025,11,tv,2,On The Tonight Show Starring Jimmy Fallon,EV:RM0053587,no
+ART-000540,I'm With Her,2026,2,album,2,Released Hen's Teeth on Sub Pop,ALB-006744,no
 ART-000540,I'm With Her,2026,2,tv,2,On The Late Show with Stephen Colbert,EV:RM0053617,no
-ART-000540,I'm With Her,2026,,after,3,"I'm With Her won two Grammys in 2026: Best Folk Album for Wild and Clear and Blue, and Best American Roots Song for Ancient Light.",RET:D22P-0013,yes
+ART-000540,I'm With Her,2026,,award_nom,5,"Nominated for Song of the Year, Americana Music Association",AWD:AWDM01977,yes
 ART-000542,Ian Karmel,2015,,before,3,"Debut album 9.2 on Pitchfork; founding writer, later co-head writer, The Late Late Show with James Corden (2015-2023).",RET:D11-0007,yes
 ART-000542,Ian Karmel,2016,,before,3,Emmy nomination for writing the 2016 Tony Awards.,RET:D11-0008,yes
 ART-000542,Ian Karmel,2018,7,before,3,Netflix The Comedy Lineup.,RET:D11-0009,yes
@@ -2325,7 +2319,6 @@ ART-000557,Israel Nash,2018,7,after,3,"His fifth album, Lifted (Loose, July 27, 
 ART-000557,Israel Nash,2021,,list,6,Topaz made year-end lists at Gaffa (Sweden) and Uncut,YE:2015:ART-000557:ALB-002619:2021,yes
 ART-000557,Israel Nash,2023,,list,6,Ozarker made year-end lists at God Is In The TV and Uncut,YE:2015:ART-000557:ALB-004644:2023,yes
 ART-000557,Israel Nash,2023,10,after,3,"Israel Nash recorded the basic tracks for Ozarker in ten days at the studio he built on his ranch in Dripping Springs, Texas.",RET:D22K-0018,yes
-ART-000557,Israel Nash,2026,11,after,3,In 2026 Israel Nash put out an expanded reissue of his 2014 album Rain Plans.,RET:D23F-0007,yes
 ART-000559,J.D. Simo,2020,8,album,2,Released One of Those Days,ALB-002784,no
 ART-000560,J. Mascis,2003,,before,3,"Mascis stated in a 2021 Stereogum interview that his house and studio in Amherst burned down in 2003 when a wood stove caught fire in the basement, destroying much studio gear.",RET:ORGB1-1919,yes
 ART-000560,J. Mascis,2005,,origin,7,"Dinosaur Jr. frontman and guitarist; the original lineup of Mascis, Lou Barlow and Murph reunited in 2005.",RET:01639,yes
@@ -2355,7 +2348,6 @@ ART-000564,Jackstraw,2003,2,record,4,"Jackstraw released a self-titled album on 
 ART-000564,Jackstraw,2012,4,after,3,"Their sixth album, Sunday Never Comes, came out in April 2012 with new banjo player Cory Goldman of the Water Tower Bucket Boys.",RET:00123,yes
 ART-000564,Jackstraw,2012,,origin,7,"Portland bluegrass quartet who, per their guitarist.",RET:00726,yes
 ART-000564,Jackstraw,2022,,origin,7,Listed on the 2022 lineup alongside Hurray for the Riff Raff and GZA.,RET:00727,yes
-ART-000564,Jackstraw,2026,10,after,3,Jackstraw still hold down a Tuesday happy hour at the Laurelthirst in Portland.,RET:D23A-0009,yes
 ART-000566,Jae Nichelle,2020,,before,3,Poems in Best New Poets 2020.,RET:D11-0125,yes
 ART-000566,Jae Nichelle,2023,3,festival,5,Debut collection God Themselves (Andrews McMeel); Ruth Lilly and Dorothy Sargent Rosenberg Fellowship finalist,RET:D11-0126,yes
 ART-000566,Jae Nichelle,2026,,after,3,2026 Oregon Literary Fellowship (Writer of Color); Grownfolk Blues due Oct 2026 (Host).,RET:D11-0127,yes
@@ -2393,7 +2385,6 @@ ART-000573,James Elkington,2020,4,after,3,"His second album, Ever-Roving Eye, re
 ART-000573,James Elkington,2023,12,album,2,Released Me Neither on No Quarter,ALB-004742,no
 ART-000573,James Elkington,2024,4,album,2,Released All Gist on Paradise of Bachelors,ALB-005082,no
 ART-000573,James Elkington,2025,3,album,2,Released Pastel De Nada on No Quarter,ALB-005928,no
-ART-000573,James Elkington,2025,9,after,3,"James Elkington and Jake Xerxes Fussell wrote their first film score together, for Rebuilding.",RET:D22N-0022,yes
 ART-000576,Jamila Woods,2012,,origin,7,"Chicago poet and singer from the far South Side, born Oct 6, 1989; her first chapbook, The Truth About Dolls, came out in 2012.",RET:01361,yes
 ART-000576,Jamila Woods,2016,,list,6,"HEAVN made year-end lists at Consequence of Sound, Esquire and Exclaim!",YE:2018:ART-000576:ALB-001232:2016,yes
 ART-000576,Jamila Woods,2016,7,record,4,"Debut Heavn came out Jul 11, 2016 on SoundCloud and landed on year-end lists at NPR, Esquire, Consequence of Sound and Pitchfork.",RET:01362,yes
@@ -2405,6 +2396,7 @@ ART-000576,Jamila Woods,2019,,list,6,"LEGACY! LEGACY! made year-end lists at Alb
 ART-000576,Jamila Woods,2021,1,tv,2,On The Late Show with Stephen Colbert,EV:RM0053749,no
 ART-000576,Jamila Woods,2023,,list,6,"Water Made Us made year-end lists at Consequence, Entertainment Weekly and PopMatters",YE:2018:ART-000576:ALB-004526:2023,yes
 ART-000576,Jamila Woods,2023,10,chart,1,"Water Made Us (Oct 13 2023, Jagjaguwar), 'Tiny Garden' No. 29 Adult Alternative Airplay",EV:RM0053785,no
+ART-000576,Jamila Woods,2026,6,album,2,Released You Are Spring! on Bayonet Records,ALB-007108,no
 ART-000577,Jaren George,2022,3,before,3,"Willamette Week Funniest Five (""most optimistic comedian""); OPB Think Out Loud interview.",RET:D11-0068,yes
 ART-000579,Jason Webley,1999,,album,2,Released Against the Night,ALB-001957,no
 ART-000579,Jason Webley,2004,,album,2,Released Only Just Beginning,ALB-001959,no
@@ -2431,6 +2423,7 @@ ART-000582,JD McPherson,2017,10,after,3,"Undivided Heart & Soul (October 6, 2017
 ART-000582,JD McPherson,2022,6,after,3,JD McPherson joined Robert Plant and Alison Krauss on tour as lead guitarist and opening act.,RET:D21E-0117,yes
 ART-000582,JD McPherson,2024,9,album,2,Released Nite Owls on New West,ALB-005380,no
 ART-000583,Jeff Tweedy,2005,,moment,3,Wilco's A Ghost Is Born won the Grammy for Best Alternative Album,EV:RM0040502,no
+ART-000583,Jeff Tweedy,2009,10,album,2,Released The List on Manhattan,ALB-000628,no
 ART-000583,Jeff Tweedy,2014,,fest,6,Played Newport Folk Festival,EV:RM0040519,no
 ART-000583,Jeff Tweedy,2014,10,tv,2,On The Tonight Show Starring Jimmy Fallon,EV:RM0040520,no
 ART-000583,Jeff Tweedy,2015,7,before,3,In July 2015 Wilco gave away Star Wars as a free surprise album on their own dBpm label.,RET:02098,yes
@@ -2479,7 +2472,6 @@ ART-000596,Jesse Sykes & The Sweet Hereafter,1999,,origin,7,"Jesse Sykes and gui
 ART-000596,Jesse Sykes & The Sweet Hereafter,2002,,record,4,"Reckless Burning on Barsuk (2002 or 2003), Oh, My Girl (2004 or 2005), Like, Love, Lust and the Open Halls of the Soul (Barsuk, Feb 6, 2007), then Marble Son (2011) on their own Station Grey label; Tucker Martine produced the first three.",RET:00172,yes
 ART-000596,Jesse Sykes & The Sweet Hereafter,2004,6,record,4,"Oh, My Girl came out on Barsuk in June 2004 and made a handful of Top 10 lists of 2004; the fourth album Marble Son arrived in 2011 and drew praise from the New York Times and Spin.",RET:00319,yes
 ART-000596,Jesse Sykes & The Sweet Hereafter,2025,11,after,3,"Forever, I've Been Being Born (released November 28, 2025) holds a critic score of 90 on Album of the Year from 3 reviews; top reviews:, Uncut 90, Distorted Sound 90.",RET:AOT1-0095,yes
-ART-000596,Jesse Sykes & The Sweet Hereafter,2025,11,after,3,"After a gap of about ten years, Jesse Sykes and the Sweet Hereafter released a fifth album, Forever, I've Been Being Born, on Southern Lord.",RET:D22N-0003,yes
 ART-000598,Jessica Lea Mayfield,2008,9,album,2,Released With Blasphemy So Heartfelt,ALB-001127,no
 ART-000598,Jessica Lea Mayfield,2011,,list,6,Tell Me made year-end lists at American Songwriter,YE:2008:ART-000598:ALB-000187:2011,yes
 ART-000598,Jessica Lea Mayfield,2014,,tv,2,Played an NPR Tiny Desk concert,EV:RM0005519,no
@@ -2495,7 +2487,7 @@ ART-000599,Jessica Pratt,2019,,list,6,"Quiet Signs made year-end lists at Albumi
 ART-000599,Jessica Pratt,2024,,list,6,"Here in the Pitch made year-end lists at A.V. Club, Beats Per Minute and BrooklynVegan",YE:2013:ART-000599:ALB-004945:2024,yes
 ART-000599,Jessica Pratt,2024,7,tv,2,On The Late Show with Stephen Colbert,EV:RM0022126,no
 ART-000599,Jessica Pratt,2025,,fest,6,Played Newport Folk Festival,EV:RM0022145,no
-ART-000599,Jessica Pratt,2026,2,after,3,Brooklyn musician Asher White covered Jessica Pratt's whole first album.,RET:D22P-0003,yes
+ART-000599,Jessica Pratt,2026,1,album,2,Released Don't Be Dumb on A$AP,ALB-004099,no
 ART-000600,Jill Andrews,2011,6,album,2,Released The Mirror on Liam,ALB-000206,no
 ART-000600,Jill Andrews,2018,,after,3,Jill Andrews started the duo Hush Kids with Peter Groenwald.,RET:D21E-0118,yes
 ART-000600,Jill Andrews,2023,8,album,2,Released Modern Age on Tone Tree,ALB-004620,no
@@ -2652,6 +2644,7 @@ ART-000641,Julianna Barwick,2013,8,record,4,"Nepenthe (Aug 20, 2013, Dead Oceans
 ART-000641,Julianna Barwick,2016,,after,3,Will followed in 2016 on Dead Oceans.,RET:01546,yes
 ART-000641,Julianna Barwick,2016,,list,6,"Will made year-end lists at Earbuddy, Gorilla vs. Bear and PopMatters",YE:2014:ART-000641:ALB-001133:2016,yes
 ART-000641,Julianna Barwick,2020,,list,6,"Healing Is a Miracle made year-end lists at Crack Magazine, Drowned in Sound and God Is In The TV",YE:2014:ART-000641:ALB-002665:2020,yes
+ART-000641,Julianna Barwick,2025,7,album,2,Released Disiniblud on Smugglers Way,ALB-005986,no
 ART-000641,Julianna Barwick,2026,1,album,2,Released Tragic Magic on InFiné,ALB-006541,no
 ART-000643,Jupiter & Okwess,1963,,origin,7,Jupiter Bokondji was born in Kinshasa Dec 16 1963; he came to wider notice in the 2006 documentary Jupiter's Dance.,RET:00587,yes
 ART-000643,Jupiter & Okwess,2012,,moment,3,"WOMAD 2012, Glastonbury 2013",EV:RM0059187,no
@@ -2688,7 +2681,6 @@ ART-000648,Kacy & Clayton,2016,,origin,7,"Second cousins Kacy Anderson and Clayt
 ART-000648,Kacy & Clayton,2017,,award,1,Nominated for the Juno Award for Contemporary Roots Album of the Year (Strange Country).,RET:JUN2-0059,yes
 ART-000648,Kacy & Clayton,2017,,after,3,"Wilco's Jeff Tweedy produced The Siren's Song and Carrying On (Oct 4, 2019) after they opened for Wilco.",RET:01567,yes
 ART-000648,Kacy & Clayton,2019,10,album,2,Released Carrying On on New West,ALB-002223,no
-ART-000648,Kacy & Clayton,2021,5,after,3,"Kacy & Clayton sing on Everything Reminds Me, from The Deep Dark Woods' album Changing Faces (May 14, 2021).",RET:D23G-0007,yes
 ART-000648,Kacy & Clayton,2021,,tv,2,Played an NPR Tiny Desk concert,EV:RM0041092,no
 ART-000649,Kaia Kater,1993,,origin,7,Montreal-born Grenadian-Canadian banjo player who studied Appalachian music in West Virginia; Nina Simone is a cited influence.,RET:01203,yes
 ART-000649,Kaia Kater,2016,,record,4,"Nine Pin was recorded in a single day in Toronto and produced with Chris Bartos, who also produced her 2015 album Sorrow Bound.",RET:01204,yes
@@ -2705,6 +2697,7 @@ ART-000651,Kamasi Washington,2015,5,record,4,"The Epic, a three-CD, 172-minute s
 ART-000651,Kamasi Washington,2015,,list,6,"The Epic made year-end lists at CraveOnline, MOJO and Mashable",YE:2015:ART-000651:ALB-000847:2015,yes
 ART-000651,Kamasi Washington,2017,,after,3,"Follow-up Harmony of Difference in 2017 and Heaven and Earth in 2018, the latter reviewed by Rolling Stone.",RET:01858,yes
 ART-000651,Kamasi Washington,2017,,list,6,"Harmony of Difference made year-end lists at ABC News, Clash and Consequence of Sound",YE:2015:ART-000651:ALB-001579:2017,yes
+ART-000651,Kamasi Washington,2018,2,album,2,Released Everything Is Recorded by Richard Russell on XL,ALB-001742,no
 ART-000651,Kamasi Washington,2018,,list,6,"Heaven and Earth made year-end lists at ABC News, Albumism and BBC Radio 6 Music",YE:2015:ART-000651:ALB-001826:2018,yes
 ART-000651,Kamasi Washington,2020,7,album,2,"Released Dinner Party on Sounds of Crenshaw, EMPIRE",ALB-002704,no
 ART-000651,Kamasi Washington,2021,,after,3,"Kamasi Washington covered ""My Friend of Misery"" for The Metallica Blacklist.",RET:D21E-0037,yes
@@ -2717,6 +2710,7 @@ ART-000651,Kamasi Washington,2025,5,after,3,Stereogum marked The Epic's 10th ann
 ART-000651,Kamasi Washington,2025,,after,3,Kamasi Washington wrote music for Shinichirō Watanabe's anime series Lazarus.,RET:D21E-0036,yes
 ART-000651,Kamasi Washington,2025,,list,6,Lazarus (Adult Swim Original Series Soundtrack) made year-end lists at Stereogum,YE:2015:ART-000651:ALB-006027:2025,yes
 ART-000651,Kamasi Washington,2025,8,album,2,Released The Prophet and the Madman on Brainfeeder,ALB-006201,no
+ART-000651,Kamasi Washington,2026,8,album,2,"Released Before the World Blows on Control Freaq, Young",ALB-007284,no
 ART-000652,Kara Jackson,2023,,before,3,Kara Jackson was named U.S. National Youth Poet Laureate and released her debut album Why Does the Earth Give Us People to Love? on September Recordings to broad critical acclaim.,RET:ORGB1-0847,yes
 ART-000652,Kara Jackson,2023,,list,6,"Why Does the Earth Give Us People to Love? made year-end lists at BrooklynVegan, Consequence and Crack Magazine",YE:2024:ART-000652:ALB-004255:2023,yes
 ART-000652,Kara Jackson,2026,2,after,3,"The Mountain (released February 27, 2026) holds a critic score of 82 on Album of the Year from 34 reviews; top reviews: Evening Standard 100, The Telegraph 100, The Independent 100.",RET:AOT1-0093,yes
@@ -2780,7 +2774,7 @@ ART-000675,Kevin Morby,2020,,list,6,"Sundowner made year-end lists at Les Inrock
 ART-000675,Kevin Morby,2022,,list,6,"This Is a Photograph made year-end lists at Far Out Magazine, MAGNET and MondoSonoro",YE:2015:ART-000675:ALB-007922:2022,yes
 ART-000675,Kevin Morby,2022,,fest,6,Played Austin City Limits Festival,EV:RM0034611,no
 ART-000675,Kevin Morby,2023,5,album,2,Released More Photographs (A Continuum) on Dead Oceans,ALB-004373,no
-ART-000675,Kevin Morby,2026,5,after,3,Kevin Morby released Little Wide Open and was Paste magazine's cover story that month.,RET:D22P-0006,yes
+ART-000675,Kevin Morby,2026,5,album,2,Released Little Wide Open on Dead Oceans,ALB-006862,no
 ART-000676,Khruangbin,2015,11,album,2,Released The Universe Smiles Upon You on Night Time Stories,ALB-001037,no
 ART-000676,Khruangbin,2018,1,record,4,"Con Todo El Mundo, their second album, came out on Dead Oceans.",RET:01894,yes
 ART-000676,Khruangbin,2018,,record,4,Houston Chronicle: the album took them from exotic curiosity to major festival draw; songs aired on Barry and The Blacklist.,RET:01896,yes
@@ -2830,7 +2824,7 @@ ART-000681,King Tuff,2018,,after,3,The Other followed in 2018.,RET:01412,yes
 ART-000681,King Tuff,2018,,after,3,The Other came out in 2018.,RET:01792,yes
 ART-000681,King Tuff,2018,,list,6,The Other made year-end lists at Piccadilly Records,YE:2013:ART-000681:ALB-001764:2018,yes
 ART-000681,King Tuff,2023,1,album,2,Released Smalltown Stardust on Sub Pop,ALB-004091,no
-ART-000681,King Tuff,2026,3,after,3,King Tuff moved home to Vermont and made Moo on the same tape machine he used for his first album.,RET:D23A-0008,yes
+ART-000681,King Tuff,2026,3,album,2,Released MOO on Thirty Tigers,ALB-006821,no
 ART-000683,Kitchen Syncopators,2007,,after,3,"Felix Hatfield of Kitchen Syncopators, then known as Bob Scarecrow. Fossils and the Cardboard Songsters.",RET:D21I-0008,yes
 ART-000683,Kitchen Syncopators,2015,,after,3,Woody Pines of Kitchen Syncopators kept going under his own name.,RET:D21H-0018,yes
 ART-000684,"Kitty, Daisy & Lewis",2006,,moment,3,"Played Bestival main stage 2006-09, 2011, 2014-16 and Glastonbury 2007, 2008, 2011, 2015",EV:RM0017722,no
@@ -2873,7 +2867,6 @@ ART-000691,Kyle Kinane,2012,,before,3,"First hour special Whiskey Icarus (Comedy
 ART-000691,Kyle Kinane,2018,,before,3,Netflix The Standups season 2.,RET:D11-0013,yes
 ART-000693,L'Rain,2017,,before,3,Taja Cheek experienced the death of her mother Lorraine while making her debut solo album and has addressed grief and exhaustion in her music.,RET:ORGB1-0253,yes
 ART-000693,L'Rain,2017,,list,6,L'Rain made year-end lists at Pitchfork,YE:2022:ART-000693:ALB-001646:2017,yes
-ART-000693,L'Rain,2021,6,before,3,"Taja Cheek, who records as L'Rain, has said her 2017 debut album centered on grief following the death of her mother.",RET:D23J-0003,yes
 ART-000693,L'Rain,2021,,list,6,"Fatigue made year-end lists at BrooklynVegan, Clash and Crack Magazine",YE:2022:ART-000693:ALB-003129:2021,yes
 ART-000693,L'Rain,2023,,list,6,"I Killed Your Dog made year-end lists at Beats Per Minute, Clash and Consequence",YE:2022:ART-000693:ALB-004602:2023,yes
 ART-000693,L'Rain,2026,,list,6,fata morgana made year-end lists at Uncut,YE:2022:ART-000693:ALB-007202:2026,yes
@@ -2898,7 +2891,6 @@ ART-000697,Lady,2013,,before,3,"Self-titled first album, Lady, released March 13
 ART-000697,Lady,2016,9,after,3,"Walker left, and Wray continued as Lady Wray with Queen Alone on Big Crown, Sept 23, 2016.",RET:01121,yes
 ART-000700,Lake Street Dive,2010,11,album,2,Released Lake Street Dive on Signature Sounds,ALB-001118,no
 ART-000700,Lake Street Dive,2014,2,record,4,Bad Self Portraits came out on Signature Sounds.,RET:01840,yes
-ART-000700,Lake Street Dive,2014,3,origin,7,Lake Street Dive took their name from a Minneapolis neighborhood of dive bars.,RET:D23C-0002,yes
 ART-000700,Lake Street Dive,2014,,award_nom,5,"Nominated for Duo/Group of the Year, Americana Music Association",AWD:AWDM00643,yes
 ART-000700,Lake Street Dive,2014,,fest,6,Played Newport Folk Festival,EV:RM0017774,no
 ART-000700,Lake Street Dive,2014,,fest,6,Played Austin City Limits Festival,EV:RM0017775,no
@@ -2910,7 +2902,6 @@ ART-000700,Lake Street Dive,2016,,list,6,Side Pony made year-end lists at Paste,
 ART-000700,Lake Street Dive,2018,,list,6,Free Yourself Up made year-end lists at PopMatters,YE:2012:ART-000700:ALB-001849:2018,yes
 ART-000700,Lake Street Dive,2018,9,chart,1,"Headline debut at Red Rocks Amphitheatre, Sep 6 2018, four months after Free Yourself Up (May 4 2018) reached US Billboard 200 #8",EV:RM0017802,no
 ART-000700,Lake Street Dive,2021,3,album,2,Released Obviously on Nonesuch,ALB-003018,no
-ART-000700,Lake Street Dive,2021,5,after,3,"Co-founder Mike Olson left Lake Street Dive; the band announced his departure on May 10, 2021.",RET:D23C-0003,yes
 ART-000700,Lake Street Dive,2024,6,moment,3,Good Together (Jun 21 2024) nominated for the 2025 Grammy for Best Traditional Pop Vocal Album,EV:RM0017829,no
 ART-000700,Lake Street Dive,2024,,list,6,Good Together made year-end lists at EARMILK,YE:2012:ART-000700:ALB-005235:2024,yes
 ART-000700,Lake Street Dive,2025,,award_nom,5,"Nominated for Best Traditional Pop Vocal Album, Grammy",AWD:AWDM00646,yes
@@ -3081,7 +3072,6 @@ ART-000731,Lindi Ortega,2012,10,album,2,Released Cigarettes & Truckstops,ALB-001
 ART-000731,Lindi Ortega,2013,,award_nom,5,"Nominated for 2013 Polaris Music Prize, Polaris Prize",AWD:AWDM01449,yes
 ART-000731,Lindi Ortega,2014,,award,1,Nominated for the Juno Award for Roots &amp; Traditional Album of the Year (: Solo Tin Star).,RET:JUN2-0064,yes
 ART-000731,Lindi Ortega,2015,,list,6,Faded Gloryville made year-end lists at Exclaim! and Rolling Stone,YE:2016:ART-000731:ALB-000975:2015,yes
-ART-000731,Lindi Ortega,2024,10,after,3,"Lindi Ortega left Nashville for Canada and all but retired. A walk through an Austin cemetery started the ghost songs on From the Ether, her first album in six years.",RET:D22N-0004,yes
 ART-000735,Lisa Wells,2018,,before,3,"Debut poetry collection The Fix, winner of the 2017 Iowa Poetry Prize.",RET:D11-0138,yes
 ART-000735,Lisa Wells,2021,,before,3,"Believers (Farrar, Straus & Giroux); finalist for the 2022 PEN/E.O. Wilson Literary Science Writing Award.",RET:D11-0139,yes
 ART-000735,Lisa Wells,2025,,festival,5,The Fire Passage won the Levis Prize in Poetry (Four Way Books); Oregon Book Award finalist 2026; Delinquents due from FSG 2027,RET:D11-0140,yes
@@ -3110,7 +3100,6 @@ ART-000742,Liz Vice,2015,9,record,4,Debut There's a Light came out Sept 25 2015 
 ART-000742,Liz Vice,2017,9,album,2,"Released Mercury & Lightning on Capitol, Lionhawk Records",ALB-001855,no
 ART-000742,Liz Vice,2018,6,after,3,Save Me came June 1 2018 on her own label; NPR's First Listen praised its mindfulness.,RET:00636,yes
 ART-000742,Liz Vice,2025,6,after,3,"Liz Vice went to Munich to record The Call with bassist Tim Lefebvre, who had written to her with an offer to make a jazz record.",RET:D22M-0002,yes
-ART-000743,Lo Steele,2026,,after,3,"Lo Steele made Only a Drop with guitarist Charlie Hunter producing. Her mother, LaRhonda Steele, sings on it.",RET:D22N-0017,yes
 ART-000745,Loch Lomond,2003,,origin,7,Portland project started in 2003 as Ritchie Young's solo recording; debut When We Were Mountains with drummer Rob Oberdorfer.,RET:00199,yes
 ART-000745,Loch Lomond,2007,,record,4,"Paper the Walls (Hush Records, 2007), then Little Me Will Start a Storm on Tender Loving Empire, released Feb 22, 2011.",RET:00200,yes
 ART-000745,Loch Lomond,2011,,after,3,Little Me Will Start a Storm got a UK release on Scottish label Chemikal Underground.,RET:00201,yes
@@ -3147,7 +3136,7 @@ ART-000756,Los Cojolites,2013,,award,1,Nominated for a Grammy in the regional Me
 ART-000756,Los Cojolites,2013,,after,3,Received their first Grammy nomination for Best Regional Mexican Music Album (Including Tejano) for Sembrando Flores.,RET:ORGB1-1734,yes
 ART-000756,Los Cojolites,2013,,award_nom,5,"Nominated for Best Música Mexicana Album (including Tejano) and Best Regional Mexican Music Album (including Tejano), Grammy",AWD:AWDM00650,yes
 ART-000756,Los Cojolites,2016,,award_nom,5,"Nominated for Best Latin Rock, Urban or Alternative Album, Grammy",AWD:AWDM00653,yes
-ART-000756,Los Cojolites,2021,5,album,2,"Released Un Canto por México, Vol. II on Sony",ALB-002681,no
+ART-000756,Los Cojolites,2020,5,album,2,"Released Un Canto por México, Vol. 1 on Sony",ALB-002498,no
 ART-000757,Lost Bayou Ramblers;Lost Bayou Ramblers ft Gordon Gano,1999,,origin,7,"Cajun band formed in 1999 by brothers André and Louis Michot of Pilette, Louisiana; their 2001 debut was Pilette Breakdown.",RET:01158,yes
 ART-000757,Lost Bayou Ramblers;Lost Bayou Ramblers ft Gordon Gano,2008,,award_nom,5,"Nominated for Best Zydeco or Cajun Music Album, Grammy",AWD:AWDM00284,yes
 ART-000757,Lost Bayou Ramblers;Lost Bayou Ramblers ft Gordon Gano,2017,9,record,4,"Kalenda came out Sept 26, 2017 on Rice Pump and was nominated for the Best Regional Roots Music Album Grammy.",RET:01159,yes
@@ -3163,7 +3152,6 @@ ART-000758,Love As Laughter,2020,12,after,3,Sam Jayne was found dead Dec 15 2020
 ART-000759,Low Cut Connie,2011,1,album,2,Released Get Out the Lotion,ALB-001876,no
 ART-000759,Low Cut Connie,2012,9,album,2,"Released Call Me Sylvia on Contender, SideOneDummy",ALB-001875,no
 ART-000759,Low Cut Connie,2015,4,album,2,Released Hi Honey on Contender,ALB-000813,no
-ART-000759,Low Cut Connie,2016,5,before,3,"In May 2016 Adam Weiner of Low Cut Connie was invited to the White House to meet President Obama, who had put Boozophilia on his summer playlist. Weiner had been close to quitting; Obama told him to keep it up.",RET:D23A-0004,yes
 ART-000759,Low Cut Connie,2017,,record,4,"Dirty Pictures (Part 1) came out in May 2017 and Part 2 on May 18, 2018, both on Contender Records.",RET:01109,yes
 ART-000759,Low Cut Connie,2017,,list,6,Dirty Pictures (Part 1) made year-end lists at Classic Rock Magazine and Rolling Stone,YE:2018:ART-000759:ALB-001504:2017,yes
 ART-000759,Low Cut Connie,2018,,list,6,Dirty Pictures (Part 2) made year-end lists at Classic Rock Magazine,YE:2018:ART-000759:ALB-001866:2018,yes
@@ -3185,6 +3173,8 @@ ART-000760,Lucius,2014,12,moment,3,"Sold out Terminal 5, New York, Dec 6 2014",E
 ART-000760,Lucius,2016,3,tv,2,On The Late Show with Stephen Colbert,EV:RM0060109,no
 ART-000760,Lucius,2016,,list,6,Good Grief made year-end lists at Paste,YE:2019:ART-000760:ALB-001058:2016,yes
 ART-000760,Lucius,2016,10,tv,2,On Late Night with Seth Meyers,EV:RM0060110,no
+ART-000760,Lucius,2021,10,album,2,Released I Don't Live Here Anymore on Atlantic,ALB-003282,no
+ART-000760,Lucius,2021,10,album,2,"Released In These Silent Days on Columbia, Low Country Sound / Elektra",ALB-003289,no
 ART-000760,Lucius,2022,4,record,4,"Lucius released Second Nature, produced by Brandi Carlile and Dave Cobb, and toured it through 2022 and 2023.",RET:D14i-0020,yes
 ART-000760,Lucius,2022,5,after,3,"Lucius played ""Dance Around It"" with Sheryl Crow and Celisse on The Late Show.",RET:D21E-0044,yes
 ART-000760,Lucius,2022,,list,6,Second Nature made year-end lists at Variety,YE:2019:ART-000760:ALB-003658:2022,yes
@@ -3197,7 +3187,6 @@ ART-000761,Lucy Dacus,2016,,record,4,"No Burden came out Feb 26, 2016 on Richmon
 ART-000761,Lucy Dacus,2016,,list,6,"No Burden made year-end lists at For The Win, Magnet and Paste",YE:2017:ART-000761:ALB-001125:2016,yes
 ART-000761,Lucy Dacus,2016,,fest,6,Played Austin City Limits Festival,EV:RM0049183,no
 ART-000761,Lucy Dacus,2016,9,turn,4,"No Burden began as a school project for her friend Jacob Blizard at Oberlin, cut in about a day in Nashville; Matador signed her and reissued it in September 2016.",RET:02320,yes
-ART-000761,Lucy Dacus,2016,11,origin,7,"Lucy Dacus is the adopted daughter of an elementary school music teacher and a graphic designer, and grew up in Mechanicsville outside Richmond.",RET:D23C-0017,yes
 ART-000761,Lucy Dacus,2018,,list,6,"Historian made year-end lists at ABC News, BrooklynVegan and Consequence of Sound",YE:2017:ART-000761:ALB-001716:2018,yes
 ART-000761,Lucy Dacus,2019,,list,6,2019 made year-end lists at The Alternative,YE:2017:ART-000761:ALB-002415:2019,yes
 ART-000761,Lucy Dacus,2019,,fest,6,Played Newport Folk Festival,EV:RM0049225,no
@@ -3221,6 +3210,7 @@ ART-000763,Luke Bell,2016,,origin,7,"Country singer raised in Wyoming from a fam
 ART-000763,Luke Bell,2018,,award,1,Named Best Male Honky Tonk Artist at the 2018 Ameripolitan Awards.,RET:01337,yes
 ART-000763,Luke Bell,2022,8,after,3,Luke Bell died in August 2022 at age 32.,RET:01339,yes
 ART-000763,Luke Bell,2025,,list,6,The King Is Back made year-end lists at Rolling Stone,YE:2017:ART-000763:ALB-006585:2025,yes
+ART-000767,Lyrics Born,2002,4,album,2,"Released Blazing Arrow on MCA, Universal, Quannum Projects, Geffen",ALB-000471,no
 ART-000767,Lyrics Born,2003,10,album,2,Released Later That Day on Quannum Projects,ALB-000805,no
 ART-000767,Lyrics Born,2005,4,album,2,Released Same !@#$ Different Day on Quannum Projects,ALB-000806,no
 ART-000767,Lyrics Born,2008,3,album,2,Released Everywhere at Once on Anti-,ALB-000808,no
@@ -3237,13 +3227,11 @@ ART-000770,Mac DeMarco,2012,,list,6,"2 made year-end lists at Beats Per Minute, 
 ART-000770,Mac DeMarco,2012,,list,6,Rock and Roll Night Club made year-end lists at Beats Per Minute,YE:2014:ART-000770:ALB-000307:2012,yes
 ART-000770,Mac DeMarco,2012,,origin,7,Canadian songwriter who recorded as Makeout Videotape before signing to Captured Tracks in 2012.,RET:01568,yes
 ART-000770,Mac DeMarco,2013,,award_nom,5,"Nominated for Polaris Music Prize, Polaris Prize",AWD:AWDM01002,yes
-ART-000770,Mac DeMarco,2014,3,origin,7,"Mac DeMarco was born in Duncan, British Columbia and raised in Edmonton; his mother changed his name when he was five.",RET:D23C-0008,yes
 ART-000770,Mac DeMarco,2014,4,record,4,"Salad Days (Apr 1, 2014, Captured Tracks) was recorded in his Brooklyn apartment from 27 reviews.",RET:01569,yes
 ART-000770,Mac DeMarco,2014,,before,3,DeMarco told The Guardian he felt burnout and heavy label and outside pressure while moving from Montreal to Brooklyn and writing the follow-up to 2.,RET:ORGB1-1452,yes
 ART-000770,Mac DeMarco,2014,,list,6,"Salad Days made year-end lists at A.V. Club, Amazon and American Songwriter",YE:2014:ART-000770:ALB-000504:2014,yes
 ART-000770,Mac DeMarco,2014,,fest,6,Played Austin City Limits Festival,EV:RM0028301,no
 ART-000770,Mac DeMarco,2015,3,tv,2,On Conan,EV:RM0028323,no
-ART-000770,Mac DeMarco,2015,3,origin,7,Mac DeMarco's mother Agnes raised him and his brother Hank herself after leaving their father.,RET:D23C-0009,yes
 ART-000770,Mac DeMarco,2015,,award,1,Nominated for the Juno Award for Breakthrough Artist of the Year.,RET:JUN2-0068,yes
 ART-000770,Mac DeMarco,2015,,list,6,"Another One made year-end lists at Blare, Crack Magazine and NME",YE:2014:ART-000770:ALB-000832:2015,yes
 ART-000770,Mac DeMarco,2017,6,tv,2,On The Tonight Show Starring Jimmy Fallon,EV:RM0028352,no
@@ -3252,11 +3240,10 @@ ART-000770,Mac DeMarco,2017,12,tv,2,On The Late Show with Stephen Colbert,EV:RM0
 ART-000770,Mac DeMarco,2019,,after,3,"The album went RIAA Gold, and DeMarco left Captured Tracks in 2019 to start his own label.",RET:01571,yes
 ART-000770,Mac DeMarco,2019,,list,6,Here Comes the Cowboy made year-end lists at Q Magazine,YE:2014:ART-000770:ALB-002159:2019,yes
 ART-000770,Mac DeMarco,2020,,award,1,Nominated for the Juno Award for Alternative Album of the Year (Here Comes The Cowboy).,RET:JUN2-0067,yes
+ART-000770,Mac DeMarco,2021,4,album,2,Released Music on Stones Throw,ALB-003092,no
 ART-000770,Mac DeMarco,2023,1,album,2,Released Five Easy Hot Dogs on Mac's Record Label,ALB-004130,no
-ART-000770,Mac DeMarco,2023,5,after,3,In 2023 Mac DeMarco said he had cut out nicotine and caffeine.,RET:D23C-0011,yes
 ART-000770,Mac DeMarco,2025,,list,6,Guitar made year-end lists at Hot Press,YE:2014:ART-000770:ALB-006169:2025,yes
 ART-000770,Mac DeMarco,2025,8,after,3,"Mac DeMarco made his 2025 album Guitar alone at his house in Los Angeles in November 2024. He played every instrument, shot the cover himself and put it out on his own label.",RET:D22J-0016,yes
-ART-000770,Mac DeMarco,2025,8,after,3,"In August 2025 Mac DeMarco was living in a farmhouse on British Columbia's Gulf Islands, getting ready for a world tour.",RET:D23C-0012,yes
 ART-000771,Madison Cunningham,2019,8,album,2,Released Who Are You Now on Verve Forecast,ALB-002311,no
 ART-000771,Madison Cunningham,2020,,award_nom,5,"Nominated for Best Americana Album, Grammy",AWD:AWDM02716,yes
 ART-000771,Madison Cunningham,2021,2,tv,2,On The Late Late Show with James Corden,EV:RM0068908,no
@@ -3319,7 +3306,7 @@ ART-000782,Marco Benevento,2016,4,album,2,Released The Story of Fred Short,ALB-0
 ART-000782,Marco Benevento,2019,9,album,2,Released Let It Slide,ALB-002376,no
 ART-000782,Marco Benevento,2020,,after,3,Later joined Joe Russo's Almost Dead; his ninth solo album Benevento (Royal Potato Family) was recorded alone at his Woodstock studio.,RET:00901,yes
 ART-000782,Marco Benevento,2022,6,album,2,Released Benevento on Royal Potato Family,ALB-003979,no
-ART-000782,Marco Benevento,2026,7,after,3,"Marco Benevento announced the album Glera for July 2026, his first on Big Crown Records.",RET:D23I-0001,yes
+ART-000782,Marco Benevento,2026,7,album,2,Released Glera on Big Crown,ALB-007054,no
 ART-000783,Marcos Valle,1963,,album,2,"Released Samba ""Demais"" on Odeon",ALB-002313,no
 ART-000783,Marcos Valle,1965,,album,2,Released O Compositor e o Cantor on Odeon,ALB-002314,no
 ART-000783,Marcos Valle,1968,,album,2,Released Viola Enluarada on Odeon,ALB-002273,no
@@ -3356,6 +3343,7 @@ ART-000787,Margo Price,2017,,list,6,"All American Made made year-end lists at AB
 ART-000787,Margo Price,2018,,award_nom,5,"Nominated for Album of the Year, Americana Music Association",AWD:AWDM01508,yes
 ART-000787,Margo Price,2019,2,album,2,"Released Bobbie Gentry's The Delta Sweete Revisited on Partisan, Bella Union",ALB-002061,no
 ART-000787,Margo Price,2020,,list,6,"That's How Rumors Get Started made year-end lists at Consequence of Sound, Double J and FLOOD",YE:2016:ART-000787:ALB-002571:2020,yes
+ART-000787,Margo Price,2021,3,album,2,Released Still Woman Enough on Legacy,ALB-002993,no
 ART-000787,Margo Price,2021,4,after,3,Margo Price joined the board of Farm Aid with Willie Nelson and Neil Young.,RET:D21E-0048,yes
 ART-000787,Margo Price,2023,2,tv,2,On The Late Late Show with James Corden,EV:RM0042208,no
 ART-000787,Margo Price,2023,,list,6,"Strays made year-end lists at Double J, PopMatters and Rolling Stone",YE:2016:ART-000787:ALB-007951:2023,yes
@@ -3505,17 +3493,17 @@ ART-000810,Melissa Ferrick,1999,,fest,6,Played Newport Folk Festival,EV:RM000617
 ART-000810,Melissa Ferrick,2013,,after,3,"Taught songwriting at Berklee from 2013 to 2019, then moved to Northeastern; signed to Kill Rock Stars in 2023.",RET:00204,yes
 ART-000812,mercury,2023,10,before,3,"mercury, Maddie Kerr's Nashville rock project, signed with Big Loud Records' rock imprint Big Loud Rock and released its label debut single, Trying, on October 27, 2023.",RET:D15e-0001,yes
 ART-000812,mercury,2026,,before,3,"Signed with Big Loud Rock and announced her debut album The Real Thing, The Determiner (produced by Alex Farrar) ahead of a 2026 release.",RET:ORGB1-1084,yes
-ART-000812,mercury,2026,,after,3,"mercury announced her debut album, The Real Thing, The Determiner, in 2026.",RET:D23I-0004,yes
 ART-000812,mercury,2027,2,after,3,"mercury announced her debut album, The Real Thing, The Determiner, on Big Loud Rock for February 2027.",RET:D15e-0003,yes
 ART-000813,Mereba,1990,,origin,7,"Atlanta-based singer, rapper and producer Marian Azeb Mereba, born Sept 19, 1990, with Ethiopian roots; she signed to Interscope in 2018.",RET:01162,yes
 ART-000813,Mereba,2013,,before,3,"Self-released EP Room for Living, February 14, 2013.",RET:D11d-0054,yes
 ART-000813,Mereba,2019,2,record,4,"Major-label debut The Jungle Is the Only Way Out came out Feb 27, 2019, with 6LACK and JID as guests.",RET:01163,yes
 ART-000813,Mereba,2019,,before,3,"First album, The Jungle Is the Only Way Out, released February 27, 2019 on Interscope.",RET:D11d-0053,yes
 ART-000813,Mereba,2019,,list,6,The Jungle Is The Only Way Out made year-end lists at DJBooth,YE:2019:ART-000813:ALB-002145:2019,yes
-ART-000813,Mereba,2020,,after,3,"She appeared on Spillage Village's Spilligion (Sept 25, 2020) and released The Breeze Grew a Fire on February 14, 2025, after the birth of her son.",RET:01165,yes
+ART-000813,Mereba,2020,,after,3,"She appeared on Spillage Village's Spilligion (Sept 25, 2020) and released The Breeze Grew a Fire in 2024, after the birth of her son.",RET:01165,yes
 ART-000813,Mereba,2021,11,after,3,Mereba's music was on the season 5 soundtrack of HBO's Insecure.,RET:D21E-0100,yes
 ART-000813,Mereba,2025,2,after,3,"The Breeze Grew A Fire (released February 14, 2025) holds a critic score of 83 on Album of the Year from 4 reviews; top reviews: Clash 90, Earmilk 85.",RET:AOT1-0114,yes
-ART-000813,Mereba,2025,2,after,3,"Mereba's second album, The Breeze Grew a Fire, came out February 14, 2025 on Secretly Canadian.",RET:D23G-0003,yes
+ART-000813,Mereba,2025,8,album,2,"Released God Does Like Ugly on Dreamville, Interscope",ALB-004613,no
+ART-000813,Mereba,2026,5,after,3,"the color of rain (released May 22, 2026) holds a critic score of 82 on Album of the Year from 5 reviews; top reviews:, The Line of Best Fit 80.",RET:AOT1-0115,yes
 ART-000814,Meridian Brothers,2012,9,album,2,Released Desesperanza on Soundway,ALB-001703,no
 ART-000814,Meridian Brothers,2014,4,album,2,Released Salvadora Robot,ALB-001055,no
 ART-000814,Meridian Brothers,2015,11,album,2,Released Los Suicidas on Soundway,ALB-001054,no
@@ -3552,7 +3540,6 @@ ART-000819,Michael Hurley,2025,,list,6,Broken Homes and Gardens made year-end li
 ART-000820,Michael Rault,2015,5,album,2,Released Living Daylight,ALB-000799,no
 ART-000820,Michael Rault,2018,,list,6,It’s A New Day Tonight made year-end lists at Digital Trends and Drift,YE:2022:ART-000820:ALB-001792:2018,yes
 ART-000820,Michael Rault,2022,6,album,2,Released Michael Rault on Wick Records,ALB-003825,no
-ART-000820,Michael Rault,2025,8,after,3,"Michael Rault played Field of Vision, King Gizzard & the Lizard Wizard's own festival in the Colorado mountains.",RET:D22N-0013,yes
 ART-000821,Michelle Ruiz Keil,2025,,award,1,Received a Spark Award for Oregon Artists from the Miller Foundation.,RET:ON7a-0250,yes
 ART-000823,Midtown Dickens,2009,,record,4,Second album Lanterns released 2009; third album Home 2012 with Will Hackney and Jonathan Henderson added.,RET:01944,yes
 ART-000823,Midtown Dickens,2012,,origin,7,"North Carolina band that began as the duo of best friends Catherine Edgerton and Kym Register and grew into a quartet by its third album, Home.",RET:01943,yes
@@ -3561,7 +3548,7 @@ ART-000824,Mikaela Davis,2015,,fest,6,Played Austin City Limits Festival,EV:RM00
 ART-000824,Mikaela Davis,2018,7,album,2,Released Delivery on Rounder,ALB-001914,no
 ART-000824,Mikaela Davis,2020,3,tv,2,Tiny Desk with Bob Weir and Wolf Bros on March 2 2020 as a side musician,EV:RM0069132,no
 ART-000824,Mikaela Davis,2023,8,album,2,Released And Southern Star on Kill Rock Stars,ALB-004565,no
-ART-000824,Mikaela Davis,2026,4,after,3,"Harpist Mikaela Davis drove across the country to record at a bandmate's home studio on Graceland Way in California, and named the album after the street.",RET:D22N-0008,yes
+ART-000824,Mikaela Davis,2026,4,album,2,Released Graceland Way on Kill Rock Stars,ALB-006907,no
 ART-000825,Mikal Cronin,2011,,list,6,"Mikal Cronin made year-end lists at Amazon, Consequence of Sound and Uncut",YE:2014:ART-000825:ALB-000242:2011,yes
 ART-000825,Mikal Cronin,2011,9,origin,7,Best known early on as bass player in the Ty Segall band; his self-titled solo debut came out in 2011 on Trouble in Mind.,RET:00865,yes
 ART-000825,Mikal Cronin,2013,5,record,4,"MCII, his first for Merge, came out May 7, 2013 with Ty Segall guesting.",RET:00866,yes
@@ -3576,7 +3563,6 @@ ART-000826,Mike and the moonpies,2014,,fest,6,Played Austin City Limits Festival
 ART-000826,Mike and the moonpies,2018,,record,4,"Steak Night at the Prairie Rose (Prairie Rose Records, Feb 2 2018, produced by Adam Odor, Billboard Heatseekers No. 22); Cheap Silver & Solid Country Gold followed in 2019.",RET:00417,yes
 ART-000826,Mike and the moonpies,2022,,after,3,Grand Ole Opry debut September 6 2022; renamed Silverada in January 2024.,RET:00419,yes
 ART-000826,Mike and the moonpies,2024,,list,6,Silverada made year-end lists at Rolling Stone,YE:2019:ART-000826::2024,yes
-ART-000826,Mike and the moonpies,2026,8,after,3,"The band, renamed Silverada in 2024, marked their album Living Proof with three hometown shows in Austin in August 2026.",RET:D23G-0013,yes
 ART-000827,Mike Bennett,2022,10,after,3,"Opened Wonderwood Springs cafe and Wonderwood immersive art display in St. Johns, Portland.",RET:ON11a-0160,yes
 ART-000827,Mike Bennett,2026,7,award,1,Won Best of Portland readers poll recognition in Willamette Week Arts and Entertainment.,RET:ON11a-0164,yes
 ART-000828,Mike Compton & David Grier,1956,,origin,7,Compton is a Bill Monroe-influenced mandolinist from Mississippi.,RET:00237,yes
@@ -3614,15 +3600,12 @@ ART-000842,MJ Lenderman,2022,,list,6,"Boat Songs made year-end lists at A.V. Clu
 ART-000842,MJ Lenderman,2024,3,tv,2,On The Late Show with Stephen Colbert,EV:RM0068775,no
 ART-000842,MJ Lenderman,2024,,list,6,"Manning Fireworks made year-end lists at A.V. Club, Beats Per Minute and Billboard",YE:2023:ART-000842:ALB-005249:2024,yes
 ART-000842,MJ Lenderman,2024,9,tv,2,On The Tonight Show Starring Jimmy Fallon,EV:RM0068776,no
-ART-000842,MJ Lenderman,2025,2,after,3,"In February 2025 it was reported that MJ Lenderman would no longer tour with Wednesday, though he would still play on their records.",RET:D23C-0026,yes
 ART-000842,MJ Lenderman,2025,4,moment,3,"Three sold-out nights at Brooklyn Steel (1,800 cap) Apr 2025",EV:RM0068815,no
-ART-000842,MJ Lenderman,2025,,award_won,1,"Won Emerging Act of the Year, Americana Music Association",AWD:AWDM02705,yes
+ART-000842,MJ Lenderman,2025,5,after,3,"Cover The Mirrors (released May 30, 2025) holds a critic score of 80 on Album of the Year from 3 reviews; top reviews:, New Noise Magazine 80, Uncut 70.",RET:AOT1-0105,yes
 ART-000842,MJ Lenderman,2025,,tv,2,Played an NPR Tiny Desk concert,EV:RM0068817,no
-ART-000842,MJ Lenderman,2025,,award_nom,5,"Nominated for Album of the Year, Americana Music Association",AWD:AWDM02704,yes
 ART-000842,MJ Lenderman,2025,,fest,6,Played Newport Folk Festival,EV:RM0068818,no
 ART-000842,MJ Lenderman,2025,,fest,6,Played Austin City Limits Festival,EV:RM0068819,no
 ART-000842,MJ Lenderman,2025,8,moment,3,"Headline London Roundhouse Aug 15 2025, billed 'biggest London headliner yet'",EV:RM0068815,no
-ART-000842,MJ Lenderman,2026,4,after,3,"MJ Lenderman produced Tracey Nelson's album Hercules, announced in April 2026.",RET:D23C-0027,yes
 ART-000842,MJ Lenderman,2026,,after,3,MJ Lenderman played drums on Thomas Dollbaum's album Birds of Paradise.,RET:D21E-0052,yes
 ART-000842,MJ Lenderman,2026,11,after,3,MJ Lenderman wrote the foreword to a Penguin Classics edition of Harry Crews's novel Body.,RET:D21E-0051,yes
 ART-000843,Mo Phillips;Mo Phillips and the Spaghetti Pants Dance Band,2024,10,record,4,"Mo Phillips released the 13-track album Sock Planet on Hey! Bacon!! Records on October 1, 2024.",RET:D14b-0023,yes
@@ -3678,7 +3661,6 @@ ART-000857,Mountain Man,2018,9,record,4,"Magic Ship, their first album in eight 
 ART-000857,Mountain Man,2019,,tv,2,Played an NPR Tiny Desk concert,EV:RM0060807,no
 ART-000857,Mountain Man,2019,,after,3,The trio released the EP Mountain Man Sings John Denver and Look at Me Don't Look at Me (2020).,RET:01385,yes
 ART-000857,Mountain Man,2020,8,record,4,"Nonesuch released Look at Me Don't Look at Me, a live album recorded in November 2018 at Saint Mark's Cathedral in Seattle, on August 7, 2020.",RET:D14a-0010,yes
-ART-000857,Mountain Man,2022,7,after,3,"Alexandra Sauser-Monnig and Amelia Meath of Mountain Man released the album Fruit in 2022 as The A's, a duo they first performed as in 2013.",RET:D23J-0002,yes
 ART-000858,Mr. Ben,2020,6,after,3,In June 2020 Mr. Ben was the special guest on Portland Sunday Parkways' livestreamed community show.,RET:D14b-0025,yes
 ART-000862,Music Together of Portland,1998,,origin,7,Bonnie Singer and Mary Beth Camp started Music Together of Portland in fall 1998 with 23 families at Central Lutheran Church in Northeast Portland.,RET:D14b-0009,yes
 ART-000865,My Bubba,2008,,origin,7,Swedish-Icelandic duo: Bubba Tomasdottir answered an ad for a room in My Larsdotter's Copenhagen apartment and they began singing together that day.,RET:00503,yes
@@ -3697,7 +3679,6 @@ ART-000872,Nap Eyes,2018,3,after,3,"I'm Bad Now followed in March 2018, which NP
 ART-000872,Nap Eyes,2018,,list,6,I'm Bad Now made year-end lists at musicOMH,YE:2019:ART-000872:ALB-001739:2018,yes
 ART-000872,Nap Eyes,2020,,list,6,Snapshot of a Beginner made year-end lists at Drift and Far Out Magazine,YE:2019:ART-000872:ALB-002494:2020,yes
 ART-000872,Nap Eyes,2024,,list,6,The Neon Gate made year-end lists at Exclaim! and The FADER,YE:2019:ART-000872:ALB-005382:2024,yes
-ART-000872,Nap Eyes,2024,10,after,3,"On The Neon Gate, Nap Eyes set poems by Pushkin and Yeats to music, next to a song about a jet ski video game.",RET:D22N-0014,yes
 ART-000873,Nat Myers,2023,,before,3,"First album, Yellow Peril, produced by Dan Auerbach and released June 23, 2023 on Easy Eye Sound.",RET:D11d-0059,yes
 ART-000873,Nat Myers,2025,2,after,3,"Announced he was fighting sarcoma, a rare cancer; in his words there is beauty and life in the struggle.",RET:P15a-0031,yes
 ART-000873,Nat Myers,2025,,after,3,PBS NewsHour Canvas featured his fight with a rare cancer.,RET:P15a-0032,yes
@@ -3724,7 +3705,6 @@ ART-000878,Nathaniel Rateliff & The Night Sweats,2015,11,tv,2,On The Late Show w
 ART-000878,Nathaniel Rateliff & The Night Sweats,2016,4,tv,2,On The Late Late Show with James Corden,EV:RM0060934,no
 ART-000878,Nathaniel Rateliff & The Night Sweats,2016,,fest,6,Played Austin City Limits Festival,EV:RM0060931,no
 ART-000878,Nathaniel Rateliff & The Night Sweats,2018,10,tv,2,On Late Night with Seth Meyers,EV:RM0060951,no
-ART-000878,Nathaniel Rateliff & The Night Sweats,2020,2,after,3,"Nathaniel Rateliff started his solo album And It's Still Alright at the Cottage Grove, Oregon, studio of Richard Swift, the late friend who was meant to produce it.",RET:D22O-0003,yes
 ART-000878,Nathaniel Rateliff & The Night Sweats,2020,,tv,2,On Saturday Night Live,EV:RM0060983,no
 ART-000878,Nathaniel Rateliff & The Night Sweats,2021,2,tv,2,He was the musical guest on Saturday Night Live on Feb 13 2021,EV:RM0060984,no
 ART-000878,Nathaniel Rateliff & The Night Sweats,2021,,after,3,"The Future (Stax) came out November 5 2021; at Newport Folk 2022 the band staged ""American Tune Revue"" with a surprise appearance by Paul Simon.",RET:00354,yes
@@ -3747,6 +3727,7 @@ ART-000880,Neko Case,2013,9,record,4,"The Worse Things Get, the Harder I Fight, 
 ART-000880,Neko Case,2014,2,tv,2,On Conan,EV:RM0018238,no
 ART-000880,Neko Case,2014,,award_nom,5,"Nominated for Best Alternative Music Album, Grammy",AWD:AWDM00660,yes
 ART-000880,Neko Case,2018,,list,6,"Hell-On made year-end lists at ABC News, Albumism and Double J",YE:2012:ART-000880:ALB-001788:2018,yes
+ART-000880,Neko Case,2023,6,album,2,Released supernatural thing on Anti-,ALB-004378,no
 ART-000880,Neko Case,2025,,list,6,"Neon Grey Midnight Green made year-end lists at Albumism, Mondo Sonoro and Pitchfork",YE:2012:ART-000880:ALB-006270:2025,yes
 ART-000880,Neko Case,2025,9,after,3,"Neon Grey Midnight Green (released September 26, 2025) holds a critic score of 81 on Album of the Year from 11 reviews; top reviews: musicOMH 90, Spectrum Culture 85.",RET:AOT1-0116,yes
 ART-000881,New Constellations,2026,5,record,4,It Comes in Waves (debut album) via Nettwerk.,RET:P15b-0027,yes
@@ -3783,6 +3764,7 @@ ART-000886,Nico’s Ice Cream,2024,10,after,3,"Nico's Ice Cream opened a locatio
 ART-000888,Nikki Nair,2024,3,award,1,Nominated with Hudson Mohawke for Best Dance Record at the 2024 Libera Awards for Set the Roof (Warp Records).,RET:C88a-0014,yes
 ART-000888,Nikki Nair,2024,5,record,4,Released the Snake EP on LuckyMe.,RET:C88a-0013,yes
 ART-000888,Nikki Nair,2026,4,album,2,Released City of Careless Angels on Pizzaslime,ALB-007017,no
+ART-000888,Nikki Nair,2026,10,after,3,"No Bad Memories (released October 16, 2026) holds a critic score of 80 on Album of the Year from 16 reviews; top reviews: DIY 100, Record Collector 100, Slant Magazine 90.",RET:AOT1-0117,yes
 ART-000889,Nikki Weaver,2008,,origin,7,"Nikki Weaver co-founded Portland Playhouse in 2008 with her husband Brian Weaver and his brother Michael, and for years ran its education program.",RET:D14g-0001,yes
 ART-000891,North Carolina All Stars,2025,,after,3,"Phil Cook, who put the North Carolina All Stars together, released the solo piano album Appalachia Borealis.",RET:D21H-0006,yes
 ART-000892,Novalima,2009,,moment,3,Coba Coba nominated Latin Grammy Best Alternative Album,EV:RM0069442,no
@@ -3926,7 +3908,6 @@ ART-000927,Patrick Watson,2015,,list,6,Love Songs For Robots made year-end lists
 ART-000927,Patrick Watson,2019,10,after,3,"Their sixth album, Wave, followed in October 2019 on Domino.",RET:00887,yes
 ART-000927,Patrick Watson,2020,,award,1,Nominated for the Juno Award for Adult Alternative Album of the Year (Wave).,RET:JUN2-0072,yes
 ART-000927,Patrick Watson,2022,4,album,2,Released Better in the Shade on Secret City,ALB-003815,no
-ART-000927,Patrick Watson,2024,12,after,3,"In December 2024 Patrick Watson's ""Je te laisserai des mots"" became the first French-language song to reach a billion streams on Spotify.",RET:D23D-0001,yes
 ART-000927,Patrick Watson,2025,,after,3,Patrick Watson discussed in a 2025 interview how his song Je te laisserai des mots became a massive hit during the Covid pandemic.,RET:ORGB1-1511,yes
 ART-000927,Patrick Watson,2025,9,album,2,Released Uh Oh on Secret City,ALB-006166,no
 ART-000927,Patrick Watson,2026,,award,1,Nominated for the Juno Award for Adult Alternative Album of the Year (Uh Oh).,RET:JUN2-0070,yes
@@ -3946,13 +3927,11 @@ ART-000930,Pearl Charles,2018,,list,6,Sleepless Dreamer made year-end lists at R
 ART-000930,Pearl Charles,2021,,after,3,She released the single Deja Vu in late 2021 and said another was due January 2022.,RET:01708,yes
 ART-000930,Pearl Charles,2021,,list,6,Magic Mirror made year-end lists at Rough Trade UK,YE:2022:ART-000930:ALB-002811:2021,yes
 ART-000930,Pearl Charles,2025,,after,3,"Released the album Desert Queen in 2025 on Last Night From Glasgow, produced by Lewis Pesacov and mixed by Michael Rault in Joshua Tree.",RET:ON8a-0001,yes
-ART-000932,People Under the Stairs,1996,,origin,7,"Thes One and Double K met in 1996 at Martin's Records on Pico Boulevard, when both were still in high school.",RET:D23G-0009,yes
 ART-000932,People Under the Stairs,1997,,origin,7,"Los Angeles hip-hop duo formed in 1997 by Thes One (Chris Portugal) and Double K (Michael Turner), who share rapping, DJing and producing.",RET:01074,yes
 ART-000932,People Under the Stairs,2000,,moment,3,Played Glastonbury in 2000 on the tour behind Question in the Form of an Answer,EV:RM0029197,no
 ART-000932,People Under the Stairs,2008,,chart,1,FUN DMC debuted No. 6 on Billboard Heatseekers,EV:RM0029197,no
 ART-000932,People Under the Stairs,2011,,record,4,"Highlighter (Sept 30, 2011), their eighth album, was their first on Thes One's own Piecelock 70 label; 12 Step Program followed in 2014.",RET:01075,yes
 ART-000932,People Under the Stairs,2019,,after,3,"The duo wrapped up with Sincerely, The P (Feb 1, 2019); Double K died in 2021.",RET:01077,yes
-ART-000932,People Under the Stairs,2023,1,after,3,"Thes One released the album Farewell, My Friend in January 2023, on the second anniversary of the death of his partner Double K.",RET:D23G-0008,yes
 ART-000934,Petunia and the Vipers,2004,,origin,7,"Vancouver, B.C. western-swing and roots band; Petunia built the Vipers from musicians who had backed rockabilly singer Ray Condo.",RET:00515,yes
 ART-000934,Petunia and the Vipers,2014,,record,4,Inside of You used three backing bands including the Vipers.,RET:00516,yes
 ART-000935,Pharis & Jason Romero,2007,,origin,7,"Husband-and-wife duo from Horsefly, British Columbia; Jason builds banjos as J. Romero Banjos.",RET:00861,yes
@@ -4035,7 +4014,7 @@ ART-000951,Pokey LaFarge,2020,,list,6,Rock Bottom Rhapsody made year-end lists a
 ART-000951,Pokey LaFarge,2020,9,after,3,"Pokey LaFarge played Theodore, half of a gospel-singing preacher duo, in the Netflix film The Devil All the Time.",RET:D22L-0007,yes
 ART-000951,Pokey LaFarge,2021,10,album,2,Released In the Blossom of Their Shade on New West,ALB-003294,no
 ART-000951,Pokey LaFarge,2024,5,after,3,Pokey LaFarge moved to Maine and worked long days on a farm. Songs for his album Rhumba Country came to him while he pushed a plow and scattered seed.,RET:D22L-0008,yes
-ART-000951,Pokey LaFarge,2026,10,after,3,Pokey LaFarge's album Rent Money came out in 2026.,RET:D23G-0012,yes
+ART-000951,Pokey LaFarge,2026,9,album,2,Released Rent Money on ONErpm,ALB-007263,no
 ART-000957,Portland Songwriters Guild: Zach Markezich,2025,12,before,3,"He plays solo and with his folk-rock band smilepile; his holiday song Sweet Baby J, written with Michelle Kicherer, aired on KPTV in December 2025.",RET:02236,yes
 ART-000958,Portugal. The Man,2010,,fest,6,Played Austin City Limits Festival,EV:RM0076319,no
 ART-000958,Portugal. The Man,2011,9,tv,2,On Conan,EV:RM0076333,no
@@ -4051,10 +4030,8 @@ ART-000958,Portugal. The Man,2025,12,moment,3,Denali tour Nov-Dec 2025 sold out 
 ART-000959,Possessed by Paul James,2005,,origin,7,"One-man band of Konrad Wert, born 26 July 1976 in Immokalee, Florida, working as Possessed by Paul James since 2005; the name combines his father's and grandfather's names.",RET:01667,yes
 ART-000959,Possessed by Paul James,2008,3,album,2,Released Cold and Blind,ALB-006030,no
 ART-000959,Possessed by Paul James,2013,10,album,2,Released There Will Be Nights When I'm Lonely,ALB-002690,no
-ART-000959,Possessed by Paul James,2020,1,after,3,"Konrad Wert, a special education teacher who records as Possessed by Paul James, had two vocal surgeries that lowered his range. He came back in 2020 with As We Go Wandering.",RET:D22N-0001,yes
 ART-000961,Preservation Hall Jazz Band,1963,,origin,7,"New Orleans band formed in the early 1960s by tuba player Allan Jaffe; his son Ben Jaffe, who runs the Hall as creative director and plays bass and tuba, took over after Allan died in 1987.",RET:01054,yes
 ART-000961,Preservation Hall Jazz Band,1966,,fest,6,Played Newport Folk Festival,EV:RM0061180,no
-ART-000961,Preservation Hall Jazz Band,2000,,before,3,"Ben Jaffe, Oberlin Conservatory class of 1993, took on the running of Preservation Hall, founded by his parents.",RET:D23D-0007,yes
 ART-000961,Preservation Hall Jazz Band,2007,,fest,6,Played Austin City Limits Festival,EV:RM0061190,no
 ART-000961,Preservation Hall Jazz Band,2010,,list,6,Preservation: An Album to Benefit Preservation Hall made year-end lists at American Songwriter and Paste,YE:2019:ART-000961::2010,yes
 ART-000961,Preservation Hall Jazz Band,2011,4,album,2,Released American Legacies,ALB-000252,no
@@ -4083,7 +4060,6 @@ ART-000965,Priests,2017,,list,6,"Nothing Feels Natural made year-end lists at Bi
 ART-000965,Priests,2019,,tv,2,Played an NPR Tiny Desk concert,EV:RM0049853,no
 ART-000965,Priests,2019,,after,3,The Seduction of Kansas followed in 2019 on Sister Polygon.,RET:01513,yes
 ART-000965,Priests,2019,,list,6,"The Seduction of Kansas made year-end lists at Magnet, Noisey and Rolling Stone",YE:2017:ART-000965:ALB-002099:2019,yes
-ART-000965,Priests,2026,4,after,3,"Katie Alice Greer of Priests announced a second solo album, Perfect Woman Sound Machine, Vol. 1, for April 3, 2026 on GAK Records.",RET:D23I-0003,yes
 ART-000967,Promised Land Sound,2012,,origin,7,"Nashville garage-psych band; members came from PUJOL, JEFF the Brotherhood and Those Darlins circles.",RET:00518,yes
 ART-000967,Promised Land Sound,2013,9,album,2,Released Promised Land Sound,ALB-001016,no
 ART-000967,Promised Land Sound,2013,9,record,4,"Self-titled debut on Paradise of Bachelors, Sept 24, 2013; For Use and Delight followed Oct 2, 2015.",RET:00519,yes
@@ -4133,7 +4109,6 @@ ART-000972,Pure Bathing Culture,2015,,list,6,Pray For Rain made year-end lists a
 ART-000972,Pure Bathing Culture,2017,,moment,3,"Opened for Death Cab for Cutie and The Shins 2017 (support slots, not headline)",EV:RM0023456,no
 ART-000972,Pure Bathing Culture,2018,6,after,3,"Pure Bathing Culture rerecorded a whole album they loved, the Blue Nile's Hats. Ben Gibbard of Death Cab for Cutie sings on two of the songs.",RET:D22L-0009,yes
 ART-000972,Pure Bathing Culture,2019,4,album,2,Released Night Pass,ALB-002207,no
-ART-000972,Pure Bathing Culture,2025,3,after,3,"Pure Bathing Culture released the album Chalice at the end of 2023 and two new songs, Wild Fillies and Cardinal, on March 6, 2025.",RET:D23G-0011,yes
 ART-000973,Quantic,2001,5,album,2,Released The 5th Exotic on Tru Thoughts,ALB-002151,no
 ART-000973,Quantic,2004,6,album,2,Released Mishaps Happening on [PIAS] America,ALB-002280,no
 ART-000973,Quantic,2006,7,album,2,Released An Announcement to Answer,ALB-002281,no
@@ -4210,9 +4185,7 @@ ART-000994,Revel in Dimes,2018,1,origin,7,New York blues-rock band;.,RET:00546,y
 ART-000994,Revel in Dimes,2018,10,after,3,Two months after the farm they recorded a full session for KEXP (Oct 20 2018).,RET:02171,yes
 ART-000995,Reverend KM Williams,1956,,origin,7,"Born Kelvin Mark Williams in Clarksville, Texas, October 19 1956; raised in Avery in Red River County; an ordained minister who plays a homemade single-string cigar-box guitar.",RET:01940,yes
 ART-000995,Reverend KM Williams,2010,,record,4,"When I Rise (Dialtone), reviewed by the Austin Chronicle December 2010.",RET:01942,yes
-ART-000995,Reverend KM Williams,2016,12,after,3,"By 2016 Reverend KM Williams had made some two dozen CDs and toured Europe seven times, yet few people at home in North Texas knew his name.",RET:D22N-0018,yes
 ART-000996,Revival Season,2024,,list,6,Golden Age Of Self Snitching made year-end lists at Consequence,YE:2025:ART-000996:ALB-004957:2024,yes
-ART-000996,Revival Season,2026,9,after,3,"Revival Season left their label and went fully independent, then wrote, produced and released a second album, This Machine.., themselves.",RET:D22Q-0001,yes
 ART-000997,Reyna Tropical,2024,,list,6,Malegría made year-end lists at PopMatters and TIME,YE:2025:ART-000997:ALB-005027:2024,yes
 ART-000997,Reyna Tropical,2024,,fest,6,Played Newport Folk Festival,EV:RM0076554,no
 ART-000998,Rhododendron,2021,5,album,2,Released Protozoan Battle Hymns on Happy Family Records,ALB-003205,no
@@ -4240,7 +4213,6 @@ ART-001002,Richmond Fontaine,2025,,after,3,"Willy Vlautin of Richmond Fontaine, 
 ART-001003,Riddy Arman,2021,9,album,2,Released Riddy Arman on La Honda Records,ALB-003412,no
 ART-001003,Riddy Arman,2021,9,record,4,"Her self-titled debut album came out on September 10, 2021 on La Honda Records (the Colter Wall and Vincent Neil Emerson label) with Thirty Tigers, produced by Bronson Tew and recorded in Portland.",RET:01946,yes
 ART-001003,Riddy Arman,2022,7,moment,3,GRAMMY.com feature Jul 19 2022 called it a 'powerful debut album',EV:RM0069674,no
-ART-001003,Riddy Arman,2026,12,after,3,"Riddy Arman went back on the road from Montana: a sold-out night in Bozeman in November 2025, then 2026 dates with Nick Shoulders and Two Runner.",RET:D22Q-0002,yes
 ART-001004,Riley Downing,2015,,origin,7,Missouri singer-songwriter and co-lead voice of the New Orleans group The Deslondes; he met Sam Doores at Woodyfest.,RET:00686,yes
 ART-001004,Riley Downing,2021,5,record,4,"Solo debut Start It Over came May 14 2021 on New West; Ways and Means, a Deslondes record, came July 8 2022.",RET:00687,yes
 ART-001004,Riley Downing,2026,,after,3,"Landfill Poetry is his second solo album, reviewed in 2026.",RET:00689,yes
@@ -4270,7 +4242,6 @@ ART-001008,Robbie Fulks,2017,,award_nom,5,"Nominated for Best Contemporary Folk 
 ART-001008,Robbie Fulks,2018,10,album,2,Released Wild! Wild! Wild! on Bloodshot,ALB-001930,no
 ART-001008,Robbie Fulks,2023,4,album,2,Released Bluegrass Vacation,ALB-004358,no
 ART-001008,Robbie Fulks,2025,,list,6,Now Then made year-end lists at Variety,YE:2014:ART-001008:ALB-006350:2025,yes
-ART-001008,Robbie Fulks,2025,9,after,3,Robbie Fulks released Now Then and wrote about how each song on it came together on his own site.,RET:D22O-0004,yes
 ART-001010,Robert Ellis,2009,,origin,7,"Houston, Texas native who made his name in Houston with a self-released 2009 debut, The Great Rearranger, before New West signed him in 2011.",RET:01778,yes
 ART-001010,Robert Ellis,2011,,record,4,Photographs (New West) mixed acoustic folk songs with up-tempo country; American Songwriter picked it as one of its top 50 albums of 2011.,RET:01779,yes
 ART-001010,Robert Ellis,2011,,list,6,Photographs made year-end lists at American Songwriter,YE:2012:ART-001010:ALB-000244:2011,yes
@@ -4347,7 +4318,6 @@ ART-001025,Ryley Walker,2019,11,album,2,Released Little Common Twist on Thrill J
 ART-001025,Ryley Walker,2021,,list,6,"Course In Fable made year-end lists at MOJO, Norman Records and Piccadilly Records",YE:2015:ART-001025:ALB-003055:2021,yes
 ART-001025,Ryley Walker,2021,9,album,2,Released A Tap On The Shoulder on Husky Pants,ALB-003284,no
 ART-001025,Ryley Walker,2022,,list,6,So Certain made year-end lists at Norman Records,YE:2015:ART-001025:ALB-003660:2022,yes
-ART-001025,Ryley Walker,2026,9,after,3,"Ryley Walker joined the electronic band Gift Horse on guitar and signed to a new label, AD 93, in the same month.",RET:D22N-0011,yes
 ART-001026,S.G. Goodman,2020,7,turn,4,"Raised in the river town of Hickman, Kentucky, living in Murray, she put out her debut Old Time Feeling on July 17, 2020, in the middle of the pandemic.",RET:02402,yes
 ART-001026,S.G. Goodman,2021,,fest,6,Played Newport Folk Festival,EV:RM0066112,no
 ART-001026,S.G. Goodman,2022,,award,1,S.G. Goodman is nominated at the 2026 Americana Honors and Awards for Album of the Year (Planting by the Signs) and Song of the Year (Snapping Turtle).,RET:D11f-0007,yes
@@ -4369,7 +4339,6 @@ ART-001027,Sa-Roc,2026,12,after,3,"After the farm she took her live show to Euro
 ART-001028,Sallie Ford;Sallie Ford & The Sound Outside,2011,,after,3,"First full-length with her band, Dirty Radio, released May 23, 2011 on Partisan, after a debut EP in 2009.",RET:D11d-0072,yes
 ART-001028,Sallie Ford;Sallie Ford & The Sound Outside,2011,,before,3,"First album Dirty Radio, May 2011, and the debut EP of 2009; the band was signed by Partisan in 2010.",RET:D11d-0073,yes
 ART-001028,Sallie Ford;Sallie Ford & The Sound Outside,2011,8,tv,2,Signed to Partisan Records and played Late Show with David Letterman Aug 2011,EV:RM0023501,no
-ART-001028,Sallie Ford;Sallie Ford & The Sound Outside,2013,7,origin,7,"Sallie Ford grew up in Asheville, North Carolina, and traveled the country with her father, the puppeteer Hobey Ford, as he performed.",RET:D23G-0006,yes
 ART-001028,Sallie Ford;Sallie Ford & The Sound Outside,2014,10,album,2,Released Slap Back on Vanguard,ALB-000657,no
 ART-001028,Sallie Ford;Sallie Ford & The Sound Outside,2017,,list,6,Soul Sick made year-end lists at Paste,YE:2010:ART-001028:ALB-001349:2017,yes
 ART-001028,Sallie Ford;Sallie Ford & The Sound Outside,2018,12,after,3,"Five years after they split, Sallie Ford and the Sound Outside announced two reunion shows at Mississippi Studios in Portland for March 2019.",RET:D22L-0014,yes
@@ -4393,7 +4362,6 @@ ART-001031,Sam Cohen,2013,,record,4,"After Apollo Sunshine ended, he formed Yell
 ART-001031,Sam Cohen,2015,,before,3,"Debut solo album Cool It, self-released; reviewed in May 2015.",RET:D11d-0074,yes
 ART-001031,Sam Cohen,2017,5,tv,2,On Conan,EV:RM0035695,no
 ART-001031,Sam Cohen,2019,5,album,2,Released The Future’s Still Ringing In My Ears,ALB-002225,no
-ART-001031,Sam Cohen,2022,5,after,3,"Sam Cohen built a studio, Slow Fawn, in upstate New York and produced Kevin Morby's This Is a Photograph there.",RET:D22N-0019,yes
 ART-001032,Sam Evian,2016,,record,4,"Premium (2016, Saddle Creek) was his debut; You, Forever followed in 2018, then Time to Melt in 2021.",RET:00953,yes
 ART-001032,Sam Evian,2016,,origin,7,"Sam Griffin Owens, a New York musician who helped build Brooklyn's Figure 8 studios and played in Celestial Shore before launching Sam Evian with the album Premium in 2016.",RET:02271,yes
 ART-001032,Sam Evian,2018,,list,6,"You, Forever made year-end lists at Digital Trends",YE:2019:ART-001032:ALB-001811:2018,yes
@@ -4446,6 +4414,7 @@ ART-001052,Sean Hayes,1999,,tv,2,On Late Night with Conan O'Brien,EV:RM0006407,n
 ART-001052,Sean Hayes,1999,,record,4,"Self-released albums: A Thousand Tiny Pieces (1999, Snail Blue), Lunar Lust (2002), Alabama Chicken (2004), Big Black Hole and the Little Baby Star (2006).",RET:00179,yes
 ART-001052,Sean Hayes,2000,,tv,2,On Saturday Night Live,EV:RM0006409,no
 ART-001052,Sean Hayes,2007,,record,4,Flowering Spade was one of his self-released albums NPR profiled; later Be Like Water.,RET:00287,yes
+ART-001052,Sean Hayes,2008,6,album,2,Released @#%&*! Smilers on SuperEgo,ALB-000073,no
 ART-001052,Sean Hayes,2010,,after,3,Run Wolves Run came out in 2010 and Before We Turn to Dust in 2012.,RET:00182,yes
 ART-001052,Sean Hayes,2010,,award_nom,5,"Nominated for Best Musical Theater Album, Grammy",AWD:AWDM00210,yes
 ART-001052,Sean Hayes,2011,,tv,2,On The Late Late Show with Craig Ferguson,EV:RM0006427,no
@@ -4471,7 +4440,6 @@ ART-001058,Setting,2023,,list,6,Shone a Rainbow Light On made year-end lists at 
 ART-001058,Setting,2026,4,after,3,"Setting (released April 24, 2026) holds a critic score of 87 on Album of the Year from 4 reviews; top reviews: Mojo 100, Uncut 80.",RET:AOT1-0125,yes
 ART-001058,Setting,2026,,list,6,Setting made year-end lists at MOJO and Uncut,YE:2026:ART-001058:ALB-006824:2026,yes
 ART-001059,Sgt. Papers,2021,11,album,2,Released SGTP on Devil In The Woods,ALB-003630,no
-ART-001059,Sgt. Papers,2024,11,after,3,"The Garcia brothers of Sgt. Papers wrote, played and mixed Fuga! themselves in their Hermosillo studio. It was their first record for the garage-punk label In the Red.",RET:D22N-0005,yes
 ART-001060,Shabazz Palaces,2009,,origin,7,"Seattle project founded in 2009 by Ishmael Butler of Digable Planets, who first appeared as Palaceer Lazaro; Sub Pop signed them in Sept 2010, its first hip-hop signing.",RET:01175,yes
 ART-001060,Shabazz Palaces,2009,,origin,7,"Seattle duo of Ishmael Butler (Butterfly of Digable Planets) and multi-instrumentalist Tendai Maraire, signed to Sub Pop.",RET:01618,yes
 ART-001060,Shabazz Palaces,2010,,list,6,Shabazz Palaces made year-end lists at Gorilla vs. Bear,YE:2013:ART-001060:ALB-000176:2010,yes
@@ -4536,8 +4504,7 @@ ART-001067,Sharon Van Etten,2019,,list,6,"Remind Me Tomorrow made year-end lists
 ART-001067,Sharon Van Etten,2019,12,tv,2,On The Late Show with Stephen Colbert,EV:RM0023990,no
 ART-001067,Sharon Van Etten,2020,,after,3,Sharon Van Etten acted in Eliza Hittman's film Never Rarely Sometimes Always.,RET:D21E-0069,yes
 ART-001067,Sharon Van Etten,2020,10,after,3,"Sharon Van Etten wrote ""Let Go"" for the documentary Feels Good Man.",RET:D21E-0070,yes
-ART-001067,Sharon Van Etten,2022,5,after,3,Sharon Van Etten has said she was about to pursue a psychology degree at Brooklyn College when she was asked to audition for The OA.,RET:D23C-0005,yes
-ART-001067,Sharon Van Etten,2022,5,after,3,By 2022 Sharon Van Etten had made Los Angeles her adoptive home.,RET:D23E-0004,yes
+ART-001067,Sharon Van Etten,2021,3,album,2,Released OH NO on Polyvinyl,ALB-003029,no
 ART-001067,Sharon Van Etten,2022,,list,6,"We've Been Going About This All Wrong made year-end lists at Beats Per Minute, BrooklynVegan and Clash",YE:2013:ART-001067:ALB-003823:2022,yes
 ART-001067,Sharon Van Etten,2022,,list,6,We've Been Going About This All Wrong (Deluxe Edition) made year-end lists at Good Morning America,YE:2013:ART-001067::2022,yes
 ART-001067,Sharon Van Etten,2023,2,tv,2,On The Late Late Show with James Corden,EV:RM0024073,no
@@ -4594,7 +4561,7 @@ ART-001077,Sierra Hull,2008,5,album,2,Released Secrets on Rounder,ALB-001614,no
 ART-001077,Sierra Hull,2009,,award_won,1,"Won Collaborative Recording of the Year (formerly Recorded Event of the Year), IBMA",AWD:AWDM02050,yes
 ART-001077,Sierra Hull,2011,3,album,2,Released Daybreak on Rounder,ALB-001613,no
 ART-001077,Sierra Hull,2016,1,record,4,"Weighted Mind came out 29 Jan 2016 on Rounder, produced by Béla Fleck, mostly just mandolin and bass.",RET:01765,yes
-ART-001077,Sierra Hull,2016,,award,1,In 2016 Sierra Hull became the first woman to win the IBMA's Mandolin Player of the Year award. By 2026 she had won it eight times.,RET:D22P-0017,yes
+ART-001077,Sierra Hull,2016,,award_won,1,"Won Mandolin Player of the Year, IBMA",AWD:AWDM02053,yes
 ART-001077,Sierra Hull,2017,,award_nom,5,"Nominated for Best Contemporary Folk Album and Best Folk Album, Grammy",AWD:AWDM02055,yes
 ART-001077,Sierra Hull,2018,,moment,3,"Newest: a Grammy nomination for Best American Roots Song for ""Spitfire"" at the 68th",EV:RM0055993,no
 ART-001077,Sierra Hull,2018,,turn,4,"From Byrdstown, Tennessee, she played the Opry with Alison Krauss at 11, signed to Rounder at 13, and won IBMA Mandolin Player of the Year in 2016, 2017 and 2018, the first woman to win it.",RET:02348,yes
@@ -4656,6 +4623,7 @@ ART-001096,Soft Kill,2016,11,album,2,Released Choke on Profound Lore,ALB-001341,
 ART-001096,Soft Kill,2020,11,record,4,"Portland's Soft Kill released Dead Kids, R.I.P. City in November 2020, then Escape Forever in April 2024, which Stereogum called awesome.",RET:D14j-0010,yes
 ART-001096,Soft Kill,2022,10,album,2,Released Canary Yellow on Cercle Social Records,ALB-004082,no
 ART-001096,Soft Kill,2024,9,record,4,"Soft Kill's 2024 album Escape Forever made Stereogum's Best Albums of 2024 So Far; a surprise EP, Roseland, followed on September 3, 2024.",RET:D14a-0005,yes
+ART-001099,Son Little,2010,1,album,2,Released The Colossus on RJ's Electrical Connections,ALB-000446,no
 ART-001099,Son Little,2014,,origin,7,"Aaron Livingston, born in Los Angeles and settled in Philadelphia, first drew notice singing with The Roots and RJD2 before recording as Son Little.",RET:01596,yes
 ART-001099,Son Little,2014,11,record,4,"The Things I Forgot EP (Nov 10, 2014, Anti-) came first; the self-titled debut LP followed Oct 16, 2015, with.",RET:01597,yes
 ART-001099,Son Little,2015,,tv,2,Played an NPR Tiny Desk concert,EV:RM0029589,no
@@ -4682,7 +4650,6 @@ ART-001101,Sons of Kemet,2022,6,after,3,"Announced on June 1, 2022 that their sc
 ART-001101,Sons of Kemet,2022,6,turn,4,"After ten years together they announced on June 1, 2022 that their scheduled 2022 shows would be their last; the summer tour was the send-off.",RET:02395,yes
 ART-001101,Sons of Kemet,2022,8,after,3,"Their final scheduled show was Pukkelpop in Hasselt, Belgium, on August 21, 2022.",RET:ON7a-0260,yes
 ART-001101,Sons of Kemet,2026,3,after,3,Shabaka Hutchings returned to the saxophone on his 2026 album Of The Earth.,RET:D22I-0001,yes
-ART-001101,Sons of Kemet,2026,3,after,3,"Shabaka Hutchings of Sons of Kemet set the saxophone aside to study flutes, then picked it up again on Of the Earth.",RET:D22P-0016,yes
 ART-001102,Soul Glo,2019,6,album,2,Released The Nigga In Me Is Me on SRA,ALB-002246,no
 ART-001102,Soul Glo,2020,,list,6,Songs to Yeet at the Sun made year-end lists at The Alternative and The Needle Drop,YE:2022:ART-001102:ALB-002908:2020,yes
 ART-001102,Soul Glo,2022,,list,6,"Diaspora Problems made year-end lists at Beats Per Minute, BrooklynVegan and Chorus.fm",YE:2022:ART-001102:ALB-008020:2022,yes
@@ -4724,6 +4691,7 @@ ART-001113,Steve Earle,1999,,fest,6,Played Newport Folk Festival,EV:RM0079882,no
 ART-001113,Steve Earle,2000,6,album,2,Released Transcendental Blues on E-Squared,ALB-000600,no
 ART-001113,Steve Earle,2000,,award_nom,5,"Nominated for Best Bluegrass Album, Grammy",AWD:AWDM02979,yes
 ART-001113,Steve Earle,2002,,list,6,Jerusalem made year-end lists at SPIN,YE:2026:ART-001113:ALB-000686:2002,yes
+ART-001113,Steve Earle,2003,3,album,2,Released Rules of Travel on Capitol,ALB-001010,no
 ART-001113,Steve Earle,2003,,fest,6,Played Austin City Limits Festival,EV:RM0079936,no
 ART-001113,Steve Earle,2004,,award_won,1,"Won Honors Spirit of Americana Free Speech Award, Americana Music Association",AWD:AWDM02986,yes
 ART-001113,Steve Earle,2004,,award_nom,5,"Nominated for First Amendment Center and Americana Music Association ""Spirit of Americana"" Free Speech Award/Inspiration Award, Americana Music Association",AWD:AWDM02988,yes
@@ -4770,7 +4738,6 @@ ART-001114,Steve Gunn,2023,3,album,2,Released Reflections Vol. 1: Let the Moon B
 ART-001114,Steve Gunn,2025,,list,6,Daylight Daylight made year-end lists at Uncut and Under the Radar,YE:2014:ART-001114:ALB-006430:2025,yes
 ART-001114,Steve Gunn,2025,8,album,2,Released Music for Writers on Three Lobed Recordings,ALB-006206,no
 ART-001114,Steve Gunn,2025,11,after,3,"Daylight Daylight (released November 7, 2025) holds a critic score of 84 on Album of the Year from 6 reviews; top reviews: Mojo 100, Clash 80.",RET:AOT1-0128,yes
-ART-001114,Steve Gunn,2025,11,after,3,"Steve Gunn made Daylight Daylight, his first studio album in four years, with James Elkington producing and arranging in Chicago.",RET:D22N-0002,yes
 ART-001116,Strand of Oaks,1982,,origin,7,"Strand of Oaks is Timothy Showalter, born July 20, 1982 in Goshen, Indiana; he moved to Pennsylvania after high school, taught school while writing, and his debut Leave Ruin grew out of a breakup and a house fire.",RET:00314,yes
 ART-001116,Strand of Oaks,2009,1,record,4,"Leave Ruin was released January 27, 2009 on the small Pennsylvania label La Société Expéditionnaire; Pope Killdragon followed in 2010 and was self-released, then Dark Shores in 2012.",RET:00315,yes
 ART-001116,Strand of Oaks,2010,11,album,2,"Released Pope Killdragon on eMusic, Ten Atoms",ALB-000565,no
@@ -4816,10 +4783,8 @@ ART-001119,Sturgill Simpson,2021,,award_nom,5,"Nominated for Best Rock Album and
 ART-001119,Sturgill Simpson,2021,,list,6,Cuttin' Grass - Vol. 2 (Cowboy Arms Sessions) made year-end lists at MOJO,YE:2013:ART-001119:ALB-002959:2021,yes
 ART-001119,Sturgill Simpson,2021,,list,6,"The Ballad of Dood & Juanita made year-end lists at Rolling Stone, Stereogum and Uncut",YE:2013:ART-001119:ALB-003291:2021,yes
 ART-001119,Sturgill Simpson,2022,,award_nom,5,"Nominated for Best Bluegrass Album and Best Country Album, Grammy",AWD:AWDM00874,yes
-ART-001119,Sturgill Simpson,2024,10,after,3,In 2017 Sturgill Simpson busked outside Nashville's Bridgestone Arena during the CMA Awards. Seven years later he sold the place out.,RET:D22O-0001,yes
 ART-001119,Sturgill Simpson,2025,8,chart,1,Opened for Dead & Company in Golden Gate Park Aug 2025 and ended his Johnny Blue Skies tour at Red Rocks Sept 2025,EV:RM0024621,no
 ART-001119,Sturgill Simpson,2026,4,after,3,"Sturgill Simpson now records as Johnny Blue Skies. A bartender named Dave in Lexington, Kentucky, used to greet him with that name.",RET:D22K-0002,yes
-ART-001119,Sturgill Simpson,2026,10,after,3,"Recording and touring as Johnny Blue Skies, Sturgill Simpson went back to Bridgestone Arena on a 2026 arena tour routed to end at Rupp Arena, in his home state of Kentucky.",RET:D22O-0002,yes
 ART-001120,Sudan Archives,2017,,record,4,"Two EPs, Sudan Archives and Sink (2018), came before the debut album Athena (Stones Throw, Nov 1, 2019).",RET:01654,yes
 ART-001120,Sudan Archives,2017,,list,6,Sudan Archives made year-end lists at FACT,YE:2019:ART-001120:ALB-001574:2017,yes
 ART-001120,Sudan Archives,2017,,origin,7,"Brittney Parks, born in Cincinnati and based in Los Angeles, learned violin by ear and was signed to Stones Throw after meeting Matthewdavid.",RET:01653,yes
@@ -4843,7 +4808,6 @@ ART-001122,Summer Cannibals,2015,,before,3,"Second album Show Us Your Mind, reco
 ART-001122,Summer Cannibals,2016,5,album,2,Released Full of It on Kill Rock Stars,ALB-001175,no
 ART-001122,Summer Cannibals,2016,,after,3,Toured nationally with the Thermals in 2016; Wikipedia lists the band as active 2012 to 2023.,RET:00616,yes
 ART-001122,Summer Cannibals,2019,6,album,2,Released Can't Tell Me No on Tiny Engines,ALB-002221,no
-ART-001122,Summer Cannibals,2025,8,after,3,"Summer Cannibals broke up in 2023. Jessica Boudreaux made a solo album and opened a Portland studio, then wrote songs that sounded like the band again and re-formed it in 2025 to open for L7.",RET:D22N-0021,yes
 ART-001124,sunbathe,2025,3,record,4,"Released the LP Myself To You on Time Release Records on March 14, 2025.",RET:ON11a-0179,yes
 ART-001125,Sunday Valley,2004,,origin,7,"Lexington, Kentucky band formed by Sturgill Simpson in 2004; played locally through 2008, then Simpson moved to Nashville and Utah before reviving it in 2010 as a trio with Gerald Evans (bass) and Edgar Purdom III (drums).",RET:00296,yes
 ART-001125,Sunday Valley,2011,,record,4,"The band's lone studio album, To the Wind and On to Heaven, came out in 2011 and is missing from streaming services.",RET:00297,yes
@@ -4937,7 +4901,7 @@ ART-001140,Tank and the Bangas,2018,,fest,6,Played Newport Folk Festival,EV:RM00
 ART-001140,Tank and the Bangas,2019,4,tv,2,On The Tonight Show Starring Jimmy Fallon,EV:RM0050538,no
 ART-001140,Tank and the Bangas,2019,,after,3,"Nominated for Best New Artist at the 2020 Grammys, with Green Balloon and Red Balloon (2022).",RET:01518,yes
 ART-001140,Tank and the Bangas,2024,11,tv,2,On The Late Show with Stephen Colbert,EV:RM0050552,no
-ART-001140,Tank and the Bangas,2025,2,award,1,"Tank and the Bangas won the 2025 Grammy for Best Spoken Word Poetry Album with The Heart, The Mind, The Soul.",RET:D23F-0001,yes
+ART-001140,Tank and the Bangas,2025,,moment,3,"First Grammy win, Best Spoken Word Poetry Album",EV:RM0050561,no
 ART-001143,Taylor Kingman and The Electric Skeleton,2019,5,origin,7,"A native Oregonian and Laurelthirst regular, Taylor Kingman led TK & The Holy Know-Nothings, his self-described ""psychedelic doom boogie"" band with Fruition's Jay Cobb Anderson; their debut Arguably OK (Mama Bird) came out May 24, 2019.",RET:02471,yes
 ART-001143,Taylor Kingman and The Electric Skeleton,2021,10,record,4,"The Incredible Heat Machine (Oct 15, 2021), cut live with no overdubs in Enterprise, Oregon; then a solo album, Hollow Sound, his first since 2017's Wannabe.",RET:02472,yes
 ART-001144,Ted Jones & The Tarheel Boys,2004,,origin,7,"Bluegrass and gospel band formed in 2004 by Smithfield, N.C. mandolinist Ted Jones at 18; cross-picks in the style of Jesse McReynolds.",RET:00528,yes
@@ -4959,7 +4923,6 @@ ART-001149,Thao & The Get Down Stay Down,2014,,fest,6,Played Newport Folk Festiv
 ART-001149,Thao & The Get Down Stay Down,2016,3,record,4,"A Man Alive, the fourth album, came out Mar 4, 2016 on Ribbon Music and was produced by Merrill Garbus of tUnE-yArDs.",RET:01321,yes
 ART-001149,Thao & The Get Down Stay Down,2020,5,after,3,"Temple, the fifth album, followed May 15, 2020 on Ribbon Music.",RET:01324,yes
 ART-001149,Thao & The Get Down Stay Down,2020,7,tv,2,Tiny Desk (Home) Concert Jul 28 2020,EV:RM0008736,no
-ART-001149,Thao & The Get Down Stay Down,2026,11,after,3,"Thao Nguyen's first album under the name Thao, Show Me (Kill Rock Stars, 2026), was self-produced with Nate Brenner and Merrill Garbus of Tune-Yards.",RET:D23F-0006,yes
 ART-001151,The Altons,2019,7,album,2,Released In The Meantime on Cosmica Records,ALB-005004,no
 ART-001151,The Altons,2025,3,before,3,"After a run of singles on Daptone's Penrose imprint, The Altons released their Daptone debut, Heartache in Room 14, on February 14, 2025, and filmed Float for The Late Show with Stephen Colbert's online music series that March.",RET:D15c-0007,yes
 ART-001151,The Altons,2025,3,moment,3,"Second leg of Club Heartache Tour, Belasco in Los Angeles (Mar 2025 review), Brooklyn Bowl Las Vegas co-headline Aug 29 2025",EV:RM0069915,no
@@ -5065,6 +5028,8 @@ ART-001161,The Blind Boys of Alabama,2023,,moment,3,Echoes of the South earned t
 ART-001161,The Blind Boys of Alabama,2023,,award_nom,5,"Nominated for Best Americana Performance, Grammy",AWD:AWDM02149,yes
 ART-001161,The Blind Boys of Alabama,2023,9,album,2,Released Echoes of the South,ALB-004664,no
 ART-001161,The Blind Boys of Alabama,2024,,award_won,1,"Won Best Roots Gospel Album, Grammy",AWD:AWDM02153,yes
+ART-001161,The Blind Boys of Alabama,2025,4,album,2,"Released Owls, Omens and Oracles on Concord",ALB-005819,no
+ART-001161,The Blind Boys of Alabama,2025,7,after,3,"Ain't Done With The Blues (released July 30, 2025) holds a critic score of 83 on Album of the Year from 3 reviews; top reviews: Spill Magazine 90, Record Collector 80.",RET:AOT1-0132,yes
 ART-001162,THE BOB,2010,,list,6,"B.o.B Presents: The Adventures of Bobby Ray made year-end lists at Amazon, Rhapsody SoundBoard and Spinner",YE:2023:ART-001162::2010,yes
 ART-001163,The Breakmen,2025,5,after,3,Ben Rogalsky of The Breakmen became technical director at Simon Fraser University's arts school.,RET:D21H-0012,yes
 ART-001164,The Brothers Comatose,2008,,origin,7,"San Francisco bluegrass and folk-rock band started in 2008 on Haight Street by brothers Ben and Alex Morrison with Phil Brezina; Ben says Alex's banjo playing sends him into a trance, hence the name.",RET:00435,yes
@@ -5131,7 +5096,7 @@ ART-001173,The Deep Dark Woods,2012,11,award,1,Won Contemporary Album of the Yea
 ART-001173,The Deep Dark Woods,2015,,award,1,Nominated for the Juno Award for Roots &amp; Traditional Album of the Year (: Group Jubilee).,RET:JUN2-0085,yes
 ART-001173,The Deep Dark Woods,2019,,award,1,Nominated for the Juno Award for Contemporary Roots Album of the Year (Yarrow).,RET:JUN2-0084,yes
 ART-001173,The Deep Dark Woods,2021,5,album,2,Released Changing Faces,ALB-003145,no
-ART-001173,The Deep Dark Woods,2025,10,after,3,"The Deep Dark Woods announced the album The Circle Remains for October 3, 2025, on Victory Pool Records.",RET:D23H-0002,yes
+ART-001173,The Deep Dark Woods,2025,10,album,2,Released The Circle Remains on Victory Pool,ALB-006298,no
 ART-001175,The Desert Kind,2014,,origin,7,Portland project of songwriter Chris Bigley; roots-minimalist sound in the vein of Shovels and Rope and Shakey Graves.,RET:00530,yes
 ART-001175,The Desert Kind,2017,3,record,4,"Bad Wolf, 2017 (tracks posted March 2017).",RET:00531,yes
 ART-001175,The Desert Kind,2017,5,festival,5,"Chris Bigley recorded the Bad Wolf EP at Pendarvis Farm and released it on May 30 2017, with a release show at the Fremont Theater that June.",RET:02156,yes
@@ -5183,7 +5148,6 @@ ART-001184,The Felice Brothers,2021,,list,6,From Dreams to Dust made year-end li
 ART-001184,The Felice Brothers,2023,12,album,2,Released Asylum on the Hill,ALB-004814,no
 ART-001184,The Felice Brothers,2024,6,album,2,Released Valley of Abandoned Songs on Million Stars,ALB-005233,no
 ART-001184,The Felice Brothers,2026,10,after,3,"The Lumineers, Bright Eyes and Nathaniel Rateliff were among the artists who covered Felice Brothers songs for a tribute album, Felice County Fair.",RET:D22L-0010,yes
-ART-001184,The Felice Brothers,2026,10,after,3,"Felice County Fair, a tribute album of other artists covering The Felice Brothers' songs, came out October 16, 2026.",RET:D23G-0015,yes
 ART-001185,The Freight Hoppers,1992,,origin,7,"Old-time string band that grew out of a gig at the Bryson City, NC train depot; led early by Cary Fridley's vocals.",RET:00218,yes
 ART-001185,The Freight Hoppers,1996,,record,4,"Two Rounder albums: Where'd You Come From, Where'd You Go? and Waiting on the Gravy Train (1998).",RET:00219,yes
 ART-001185,The Freight Hoppers,2007,,after,3,Reformed in 2007 after a five-year hiatus; third album Mile Marker (BTR Records) came out in 2010.,RET:00221,yes
@@ -5245,7 +5209,7 @@ ART-001195,The Kernal,2022,1,album,2,Released Listen to the Blood on Single Lock
 ART-001196,"The Last Artful, Dodgr",1987,,origin,7,"Alana Chenevert, born May 26, 1987 in Los Angeles; moved to Portland in 2013. The name is a nod to her LA hometown and a habit of dodging trouble.",RET:01149,yes
 ART-001196,"The Last Artful, Dodgr",2017,2,record,4,"Bone Music, with Portland producer Neill Von Tally on EYRST, came out Feb 3, 2017, following their Fractures EP.",RET:01150,yes
 ART-001196,"The Last Artful, Dodgr",2017,,before,3,"First full-length Bone Music with producer Neill Von Tally on EYRST, released February 3 2017.",RET:D11d-0098,yes
-ART-001196,"The Last Artful, Dodgr",2019,3,album,2,Released Black Beans on Dirty Science,ALB-002175,no
+ART-001196,"The Last Artful, Dodgr",2018,11,album,2,"Released Oxnard on Aftermath, OBE, 12Tone",ALB-002011,no
 ART-001196,"The Last Artful, Dodgr",2020,10,tv,2,On The Tonight Show Starring Jimmy Fallon,EV:RM0050591,no
 ART-001196,"The Last Artful, Dodgr",2022,8,after,3,"Her major-label album came Aug 19, 2022 on Unsociable/Interscope.",RET:01153,yes
 ART-001197,The Lone Bellow,2012,,origin,7,"Brooklyn trio of Zach Williams, Kanene Donehey Pipkin and Brian Elmquist, who signed to Sony's new Descendant imprint in 2012.",RET:01584,yes
@@ -5275,6 +5239,7 @@ ART-001199,The Marías,2019,5,turn,4,"Born in Puerto Rico and raised in Atlanta,
 ART-001199,The Marías,2021,,after,3,"Full-length debut CINEMA on Atlantic, released June 25 2021 and Grammy-nominated.",RET:D11d-0103,yes
 ART-001199,The Marías,2021,,list,6,CINEMA made year-end lists at KCRW and RIFF,YE:2019:ART-001199:ALB-003158:2021,yes
 ART-001199,The Marías,2021,9,after,3,"The Marías' ""Hush"" reached No. 1 on Billboard's Adult Alternative Airplay chart.",RET:D21E-0079,yes
+ART-001199,The Marías,2022,5,album,2,Released Un Verano Sin Ti on Rimas,ALB-003851,no
 ART-001199,The Marías,2022,,fest,6,Played Austin City Limits Festival,EV:RM0061867,no
 ART-001199,The Marías,2024,,chart,1,"No One Noticed reached No. 22 Hot 100, 6x Platinum",EV:RM0061880,no
 ART-001199,The Marías,2024,,chart,1,Submarine debuted at No. 17 US and is RIAA Platinum,EV:RM0061880,no
@@ -5365,13 +5330,13 @@ ART-001216,The Sadies,2023,,award,1,Won the Juno Award for Adult Alternative Alb
 ART-001216,The Sadies,2024,6,album,2,Released Rick White and The Sadies,ALB-005230,no
 ART-001217,The Shiftless Rounders,2004,,origin,7,"A duo of Benny Sidelinger and Phill Saylor Wisor, who met in western Massachusetts and were first based in Vermont; their albums include Ghost in the Radio, Places (2005 or 2006) and Warm Clothing Line (2008).",RET:00085,yes
 ART-001218,The Shivas,2013,4,album,2,"Released Whiteout! on K, Burger",ALB-000680,no
+ART-001218,The Shivas,2016,5,album,2,Released A Tribute to Pet Sounds,ALB-001182,no
 ART-001218,The Shivas,2021,9,album,2,Released Feels So Good // Feels So Bad on Tender Loving Empire,ALB-003442,no
 ART-001218,The Shivas,2024,7,record,4,Released the album Can't Stop Coming Around on Tender Loving Empire.,RET:C88a-0015,yes
 ART-001219,The Soul Rebels,2012,,fest,6,Played Austin City Limits Festival,EV:RM0074210,no
 ART-001219,The Soul Rebels,2018,2,tv,2,On The Late Show with Stephen Colbert,EV:RM0074213,no
 ART-001219,The Soul Rebels,2018,,tv,2,Played an NPR Tiny Desk concert,EV:RM0074212,no
 ART-001219,The Soul Rebels,2021,9,album,2,Released These Things Happen Too on RCA,ALB-002674,no
-ART-001219,The Soul Rebels,2024,11,after,3,"The Soul Rebels called past and present members together for a hometown reunion show, set for Tipitina's in New Orleans in November 2024.",RET:D22N-0006,yes
 ART-001220,The South Hill Experiment,2023,,list,6,MOONSHOTS made year-end lists at KCRW,YE:2026:ART-001220:ALB-004366:2023,yes
 ART-001220,The South Hill Experiment,2023,12,record,4,"The South Hill Experiment, the Baltimore-born Acheson brothers' studio project in Los Angeles, put out two albums in 2023, Moonshots and Sunstrikes; KCRW put Moonshots on its best albums of 2023.",RET:D14k-0016,yes
 ART-001220,The South Hill Experiment,2025,3,album,2,Released EARTHBREAKS,ALB-005938,no
@@ -5423,10 +5388,12 @@ ART-001231,The War and Treaty,2021,,tv,2,Taped Austin City Limits for PBS,EV:RM0
 ART-001231,The War and Treaty,2022,,award_won,1,"Won Duo/Group of the Year, Americana Music Association",AWD:AWDM02179,yes
 ART-001231,The War and Treaty,2023,,after,3,The War and Treaty became the first Black duo nominated for the CMA's Duo of the Year.,RET:D21E-0124,yes
 ART-001231,The War and Treaty,2023,,list,6,Lover's Game made year-end lists at Billboard,YE:2018:ART-001231:ALB-004295:2023,yes
+ART-001231,The War and Treaty,2023,8,album,2,"Released Zach Bryan on Belting Bronco, Warner",ALB-004579,no
 ART-001231,The War and Treaty,2025,2,album,2,Released Plus One on Universal USA,ALB-005806,no
 ART-001231,The War and Treaty,2025,2,tv,2,On The Late Show with Stephen Colbert,EV:RM0056413,no
 ART-001231,The War and Treaty,2026,6,album,2,Released The Story of Michael and Tanya on Atlantic Outpost,ALB-007208,no
 ART-001231,The War and Treaty,2026,,tv,2,Played an NPR Tiny Desk concert,EV:RM0056426,no
+ART-001231,The War and Treaty,2026,10,after,3,"The Hard Truth (released October 2, 2026) holds a critic score of 80 on Album of the Year from 5 reviews; top reviews:, Uncut 90, PopMatters 80.",RET:AOT1-0135,yes
 ART-001232,The War on Drugs,2008,,origin,7,Philadelphia band led by Adam Granduciel; co-founder Kurt Vile left after the 2008 debut Wagonwheel Blues.,RET:01547,yes
 ART-001232,The War on Drugs,2011,,list,6,"Slave Ambient made year-end lists at Amazon, American Songwriter and Bigger Than The Sound",YE:2012:ART-001232:ALB-000203:2011,yes
 ART-001232,The War on Drugs,2011,8,record,4,"Slave Ambient (Aug 16, 2011, Secretly Canadian) is the second album and the first without co-founder Kurt Vile.",RET:01551,yes
@@ -5441,14 +5408,12 @@ ART-001232,The War on Drugs,2015,,award_won,1,"Won Libera Award for Record of th
 ART-001232,The War on Drugs,2015,,tv,2,Taped Austin City Limits for PBS,EV:RM0019263,no
 ART-001232,The War on Drugs,2017,6,tv,2,On The Late Show with Stephen Colbert,EV:RM0019304,no
 ART-001232,The War on Drugs,2017,,list,6,"A Deeper Understanding made year-end lists at ABC News, American Songwriter and BBC News",YE:2012:ART-001232:ALB-001516:2017,yes
-ART-001232,The War on Drugs,2017,8,origin,7,"Adam Granduciel was living in Oakland in 2003 when he moved to Philadelphia looking for a music community; he worked part-time jobs, including as a bouncer at a sports bar, and found a kindred spirit in Kurt Vile.",RET:D23E-0003,yes
 ART-001232,The War on Drugs,2018,4,tv,2,On Late Night with Seth Meyers,EV:RM0019313,no
 ART-001232,The War on Drugs,2018,,award_won,1,"Won Best Rock Album, Grammy",AWD:AWDM00705,yes
 ART-001232,The War on Drugs,2021,,tv,2,Played an NPR Tiny Desk concert,EV:RM0019354,no
 ART-001232,The War on Drugs,2021,,list,6,"I Don't Live Here Anymore made year-end lists at Albumism, Beats Per Minute and Billboard",YE:2012:ART-001232:ALB-003424:2021,yes
 ART-001232,The War on Drugs,2023,,award_nom,5,"Nominated for Best Rock Song, Grammy",AWD:AWDM00707,yes
 ART-001232,The War on Drugs,2024,,fest,6,Played Newport Folk Festival,EV:RM0019404,no
-ART-001232,The War on Drugs,2026,4,after,3,In April 2026 Adam Granduciel said he was almost done making the next War on Drugs record.,RET:D23C-0013,yes
 ART-001233,The Water Tower Bucket Boys,2005,,origin,7,"Portland, Oregon bluegrass and old-time band formed in 2005 by guitarist Kenny Feinstein with neighbor Josh Rabie on fiddle; named for the water tower behind Feinstein's house; they began as a Foghorn Stringband tribute band.",RET:00162,yes
 ART-001233,The Water Tower Bucket Boys,2010,,record,4,"Self-released albums and EPs, including a 2010 UK tour; renamed Water Tower in late 2011 or 2012; later the first bluegrass band invited to the Vans Warped Tour.",RET:00163,yes
 ART-001233,The Water Tower Bucket Boys,2020,,after,3,Water Tower played the wedding band on the Netflix series Say I Do.,RET:D21E-0080,yes
@@ -5578,10 +5543,8 @@ ART-001250,These United States,2008,3,album,2,Released A Picture of the Three of
 ART-001250,These United States,2009,6,album,2,Released Everything Touches Everything,ALB-001903,no
 ART-001250,These United States,2010,7,album,2,Released What Lasts,ALB-000499,no
 ART-001250,These United States,2012,6,album,2,Released These United States,ALB-000891,no
-ART-001250,These United States,2016,,after,3,"Jesse Elliott, who led These United States and once toured so hard he kept no home, settled in Colorado to direct the Music District, a campus for musicians in Fort Collins.",RET:D22N-0009,yes
 ART-001251,They Hate Change,2015,7,album,2,Released Cycles on Deathbomb Arc,ALB-003210,no
 ART-001251,They Hate Change,2022,,list,6,"Finally, New made year-end lists at Clash, Consequence of Sound and Crack Magazine",YE:2023:ART-001251:ALB-003757:2022,yes
-ART-001251,They Hate Change,2024,1,after,3,"They Hate Change followed their breakthrough album with an EP, Wish You Were Here..., on Jagjaguwar.",RET:D22N-0007,yes
 ART-001252,This Is Lorelei,2013,,origin,7,"Started by singer, songwriter, and multi-instrumentalist Nate Amos after relocating from Burlington, Vermont to Chicago.",RET:ORGB1-0406,yes
 ART-001252,This Is Lorelei,2024,,list,6,"Box For Buddy, Box For Star made year-end lists at BrooklynVegan, No Ripcord and Northern Transmissions",YE:2024:ART-001252:ALB-004989:2024,yes
 ART-001252,This Is Lorelei,2025,,list,6,Holo Boy made year-end lists at Uproxx,YE:2024:ART-001252:ALB-006547:2025,yes
@@ -5613,7 +5576,6 @@ ART-001254,Thundercat,2021,,award_won,1,"Won Best Progressive R&B Album, Grammy"
 ART-001254,Thundercat,2024,3,after,3,A 10th anniversary edition of Apocalypse came out on Brainfeeder in March 2024.,RET:01625,yes
 ART-001254,Thundercat,2024,6,album,2,Released Head Rush on RCA,ALB-005148,no
 ART-001254,Thundercat,2024,12,album,2,Released Maybe in Nirvana on Zero Fatigue,ALB-005621,no
-ART-001254,Thundercat,2026,2,origin,7,Thundercat's parents were both musicians; his father drummed with the Temptations.,RET:D23C-0016,yes
 ART-001254,Thundercat,2026,4,album,2,Released Distracted on Brainfeeder,ALB-006835,no
 ART-001254,Thundercat,2027,,award_nom,5,"Nominated for Best Progressive R&B Album, Grammy",AWD:AWDM03324,yes
 ART-001255,Tift Merritt,1975,1,origin,7,Born 8 Jan 1975; North Carolina singer-songwriter who started in Chapel Hill and Raleigh bands.,RET:01744,yes
@@ -5739,9 +5701,10 @@ ART-001276,Trampled by Turtles,2010,4,album,2,Released Palomino on Banjodad Reco
 ART-001276,Trampled by Turtles,2010,,chart,1,Palomino #1 Bluegrass and #11 Alt,EV:RM0005221,no
 ART-001276,Trampled by Turtles,2011,,fest,6,Played Newport Folk Festival,EV:RM0005216,no
 ART-001276,Trampled by Turtles,2012,4,album,2,Released Stars and Satellites on Banjodad Records,ALB-000593,no
-ART-001276,Trampled by Turtles,2012,4,festival,5,"Trampled by Turtles made their network television debut on the Late Show with David Letterman on April 24, 2012.",RET:D23C-0001,yes
+ART-001276,Trampled by Turtles,2012,4,tv,2,Letterman debut Apr 24 2012,EV:RM0005221,no
 ART-001276,Trampled by Turtles,2012,,moment,3,"Coachella, Bonnaroo, Outside Lands, Lollapalooza, Newport Folk",EV:RM0005221,no
 ART-001276,Trampled by Turtles,2012,,fest,6,Played Austin City Limits Festival,EV:RM0005223,no
+ART-001276,Trampled by Turtles,2012,7,tv,2,On The Late Late Show with Craig Ferguson,EV:RM0005224,no
 ART-001276,Trampled by Turtles,2013,1,tv,2,On Conan,EV:RM0005227,no
 ART-001276,Trampled by Turtles,2014,,tv,2,Played an NPR Tiny Desk concert,EV:RM0005232,no
 ART-001276,Trampled by Turtles,2014,7,album,2,Released Wild Animals on Banjodad Records,ALB-000594,no
@@ -5822,13 +5785,13 @@ ART-001288,Ty Segall,2019,,list,6,First Taste made year-end lists at Piccadilly 
 ART-001288,Ty Segall,2021,8,album,2,Released Harmonizer on Drag City,ALB-003317,no
 ART-001288,Ty Segall,2022,,list,6,"""Hello, Hi"" made year-end lists at God Is In The TV and Uncut",YE:2013:ART-001288:ALB-003855:2022,yes
 ART-001288,Ty Segall,2024,1,album,2,Released Three Bells on Drag City,ALB-004738,no
+ART-001288,Ty Segall,2024,9,album,2,Released Glossolalia on Joyful Noise,ALB-005428,no
 ART-001288,Ty Segall,2025,5,tv,2,Possession (May 30 2025) and Tiny Desk Concert (Aug 22 2025) per Wikipedia and station mirrors,EV:RM0025423,no
 ART-001288,Ty Segall,2025,5,after,3,"Possession, billed as his 17th album, came out May 30, 2025 on Drag City.",RET:01045,yes
 ART-001288,Ty Segall,2025,5,after,3,"Possession (released May 30, 2025) holds a critic score of 83 on Album of the Year from 11 reviews; top reviews: New Noise Magazine 100, Northern Transmissions 90.",RET:AOT1-0140,yes
 ART-001288,Ty Segall,2025,,tv,2,Played an NPR Tiny Desk concert,EV:RM0025424,no
 ART-001288,Ty Segall,2025,,list,6,"Possession made year-end lists at Louder Than War, MOJO and Northern Transmissions",YE:2013:ART-001288:ALB-005948:2025,yes
 ART-001288,Ty Segall,2026,,list,6,Chrome made year-end lists at Uncut,YE:2013:ART-001288:ALB-007201:2026,yes
-ART-001288,Ty Segall,2026,8,after,3,"Ty Segall announced the album Chrome, with the single ""Black Paint"", for August 28, 2026.",RET:D23F-0004,yes
 ART-001289,Tye North Trio;toe,2000,9,origin,7,"Theory of Everything debuted at the Boulder Theater on Sept 7, 2000, with Tye North, Dave Watts, Ross Martin, Michael Kang and Kyle Hollingsworth.",RET:00020,yes
 ART-001289,Tye North Trio;toe,2000,9,origin,7,"North announced he was leaving Leftover Salmon after the Planet Salmon Fest on Sept 9 and 10, 2000, to pursue his own music.",RET:00021,yes
 ART-001290,Tyler Childers,2011,10,album,2,Released Bottles and Bibles,ALB-001963,no
@@ -5873,10 +5836,10 @@ ART-001291,Typhoon,2013,,chart,1,NPR Best Albums of 2013 #28,EV:RM0011969,no
 ART-001291,Typhoon,2013,,chart,1,"Billboard 200 #105, 'Young Fathers' on NPR's best songs of 2013",EV:RM0020089,no
 ART-001291,Typhoon,2013,,tv,2,Played an NPR Tiny Desk concert,EV:RM0011970,no
 ART-001291,Typhoon,2013,,list,6,"White Lighter made year-end lists at Amazon, Paste and Slant Magazine",YE:2010:ART-001291:ALB-000423:2013,yes
-ART-001291,Typhoon,2018,,after,3,Offerings came in January 2018 and Sympathetic Magic in January 2021 on Roll Call; the band played two shows in Jan 2026 to mark 20 years.,RET:01290,yes
+ART-001291,Typhoon,2018,,after,3,Offerings came in January 2018 and Sympathetic Magic in 2020 on Roll Call; the band played two shows in Jan 2026 to mark 20 years.,RET:01290,yes
 ART-001291,Typhoon,2018,,list,6,Offerings made year-end lists at God Is In The TV,YE:2010:ART-001291:ALB-001736:2018,yes
 ART-001291,Typhoon,2020,,list,6,Lichthuis made year-end lists at OOR,YE:2010:ART-001291::2020,yes
-ART-001291,Typhoon,2021,1,after,3,"Typhoon surprise-released their fifth album, Sympathetic Magic, on January 22, 2021.",RET:D23D-0012,yes
+ART-001291,Typhoon,2021,1,album,2,Released Sympathetic Magic on Roll Call,ALB-003027,no
 ART-001291,Typhoon,2022,4,album,2,Released Underground Complex No. 1 on Roll Call,ALB-003839,no
 ART-001291,Typhoon,2026,1,after,3,Played two concerts in January 2026 for their 20th anniversary.,RET:00285,yes
 ART-001292,Tyus,2016,12,before,3,"Portland-raised R&B singer Tyus Strickland's self-made tracks spread online from 2014, reaching a national audience before most of his hometown knew him.",RET:02140,yes
@@ -5901,6 +5864,7 @@ ART-001295,Unknown Mortal Orchestra,2015,8,tv,2,On Conan,EV:RM0030675,no
 ART-001295,Unknown Mortal Orchestra,2015,8,tv,2,On Late Night with Seth Meyers,EV:RM0030676,no
 ART-001295,Unknown Mortal Orchestra,2018,,list,6,"Sex & Food made year-end lists at Double J, Drift and KCRW",YE:2014:ART-001295:ALB-001766:2018,yes
 ART-001295,Unknown Mortal Orchestra,2018,10,album,2,Released IC-01 Hanoi on Jagjaguwar,ALB-001991,no
+ART-001295,Unknown Mortal Orchestra,2019,12,album,2,"Released Free Nationals on OBE, EMPIRE",ALB-002417,no
 ART-001295,Unknown Mortal Orchestra,2023,3,after,3,"Unknown Mortal Orchestra's album V is a family record. Ruban Nielson's brother Kody plays drums, his father Chris plays saxophone and flute, and his mother dances hula to I Killed Captain Cook.",RET:D22J-0007,yes
 ART-001295,Unknown Mortal Orchestra,2023,,tv,2,Played an NPR Tiny Desk concert,EV:RM0030746,no
 ART-001295,Unknown Mortal Orchestra,2023,,after,3,Ruban Nielson of Unknown Mortal Orchestra and his brother Kody helped their mother move back to Hawaii after 40 years away.,RET:D22J-0008,yes
@@ -5914,6 +5878,7 @@ ART-001296,Ural Thomas & the Pain,2022,6,after,3,"Third album Dancing Dimensions
 ART-001296,Ural Thomas & the Pain,2022,,after,3,"Quickly returned to the spotlight in Portland and beyond across multiple albums, including 2022's 'Dancing Dimensions' on Bella Union.",RET:ORGB1-1818,yes
 ART-001296,Ural Thomas & the Pain,2026,11,after,3,Appeared on OPB's 'Think Out Loud' in November 2026 performing songs from their forthcoming fourth studio album.,RET:ORGB1-1819,yes
 ART-001298,Valerie June,2000,,origin,7,"Valerie June Hockett began performing in Memphis around age 19 after relocating from Tennessee, starting in the duo Bella Sun before launching a solo roots career.",RET:ORGB1-0167,yes
+ART-001298,Valerie June,2012,10,album,2,Released Pour une ame souveraine - A dedication to Nina Simone on naïve,ALB-001812,no
 ART-001298,Valerie June,2013,,tv,2,Played an NPR Tiny Desk concert,EV:RM0030827,no
 ART-001298,Valerie June,2013,,list,6,"Pushin' Against a Stone made year-end lists at American Songwriter, Rolling Stone and eMusic",YE:2014:ART-001298:ALB-000411:2013,yes
 ART-001298,Valerie June,2013,,fest,6,Played Austin City Limits Festival,EV:RM0030828,no
@@ -5938,7 +5903,6 @@ ART-001299,Valley Queen,2014,,origin,7,"Los Angeles band formed 2014 around sing
 ART-001299,Valley Queen,2016,,tv,2,Played an NPR Tiny Desk concert,EV:RM0056996,no
 ART-001299,Valley Queen,2017,,list,6,Destroyer made year-end lists at Digital Trends,YE:2018:ART-001299:ALB-001710:2017,yes
 ART-001299,Valley Queen,2018,7,record,4,"Debut Supergiant came out July 13 2018 on Roll Call, produced by Lewis Pesacov.",RET:00611,yes
-ART-001299,Valley Queen,2026,1,after,3,"Valley Queen put out a new song, Open Hand.",RET:D22P-0008,yes
 ART-001305,Vetiver,2002,,origin,7,"San Francisco band led by songwriter Andy Cabic, formed in 2002.",RET:00241,yes
 ART-001305,Vetiver,2002,,origin,7,"Vetiver formed in San Francisco, led by Cabic, and was swept into the freak-folk wave through friends Devendra Banhart and Joanna Newsom.",RET:00344,yes
 ART-001305,Vetiver,2002,,origin,7,"Andy Cabic's San Francisco project, formed in 2002 and tied to the early-2000s freak-folk scene.",RET:00874,yes
@@ -5966,7 +5930,6 @@ ART-001307,Viagra Boys,2022,,moment,3,"Coachella and Primavera followed in 2022,
 ART-001307,Viagra Boys,2022,,list,6,"Cave World made year-end lists at Dazed, Gigwise and MondoSonoro",YE:2019:ART-001307:ALB-003848:2022,yes
 ART-001307,Viagra Boys,2023,,moment,3,"Glastonbury, a Grammis Rock of the Year award and a Queens of the Stone Age North American support run came in 2023",EV:RM0062433,no
 ART-001307,Viagra Boys,2025,4,after,3,"viagr aboys (released April 25, 2025) holds a critic score of 83 on Album of the Year from 22 reviews; top reviews: New Noise Magazine 100, Dork 100, The Line of Best Fit 90.",RET:AOT1-0142,yes
-ART-001307,Viagra Boys,2025,4,after,3,"Viagra Boys run their own label and company, Shrimptech Enterprises; their 2025 world tour began at Coachella and ended 60 dates later at London's Alexandra Palace.",RET:D23C-0020,yes
 ART-001307,Viagra Boys,2025,,after,3,"Fourth album viagr aboys out Apr 25 2025 on their own Shrimptech Enterprises label; The Line of Best Fit 9/10, Hot Press 8/10, DIY 4 stars, AV Club review.",RET:D11c-0021,yes
 ART-001307,Viagra Boys,2025,,after,3,"Coachella both weekends (Apr 12 and 19 2025) opened the Infinite Anxiety Tour of Europe, UK and North America; Alexandra Palace London date for March 2026.",RET:D11c-0022,yes
 ART-001307,Viagra Boys,2025,,after,3,"Sebastian Murphy spoke publicly about past struggles with amphetamines, pills, and Valium.",RET:ORGB1-1623,yes
@@ -6025,7 +5988,6 @@ ART-001318,Wand,2024,,chart,1,Vertigo and Help Desk/Goldfish EP,EV:RM0037873,no
 ART-001318,Wand,2024,,after,3,"Stereogum made Vertigo (Drag City, 2024) Album of the Week, calling them the most underrated rock band working.",RET:01084,yes
 ART-001318,Wand,2024,,list,6,"Vertigo made year-end lists at No Ripcord, Treble and Uproxx",YE:2015:ART-001318::2024,yes
 ART-001318,Wand,2024,7,after,3,"Stereogum made Vertigo (Drag City, July 26 2024) Album of the Week and called Wand among the most underrated rock bands working.",RET:00401,yes
-ART-001319,Warpaint,2004,2,origin,7,"Warpaint formed on Valentine's Day, February 14, 2004.",RET:D23C-0025,yes
 ART-001319,Warpaint,2004,,origin,7,"Los Angeles band formed in 2004: Emily Kokal, Theresa Wayman, Jenny Lee Lindberg and drummer Stella Mozgawa.",RET:01132,yes
 ART-001319,Warpaint,2010,,list,6,"The Fool made year-end lists at American Songwriter, Cokemachineglow and Consequence of Sound",YE:2014:ART-001319:ALB-000164:2010,yes
 ART-001319,Warpaint,2010,,fest,6,Played Austin City Limits Festival,EV:RM0030969,no
@@ -6037,6 +5999,7 @@ ART-001319,Warpaint,2016,,after,3,Heads Up came out in 2016 and Radiate Like Thi
 ART-001319,Warpaint,2016,,list,6,"Heads Up made year-end lists at American Songwriter, BLARE and Drift",YE:2014:ART-001319:ALB-001241:2016,yes
 ART-001319,Warpaint,2016,12,tv,2,On The Tonight Show Starring Jimmy Fallon,EV:RM0031038,no
 ART-001319,Warpaint,2017,,moment,3,Opened four Depeche Mode Hollywood Bowl shows in 2017 (support),EV:RM0030975,no
+ART-001319,Warpaint,2022,4,album,2,"Released Heart Tax on Jennys, Caroline",ALB-003847,no
 ART-001319,Warpaint,2022,,list,6,"Radiate Like This made year-end lists at Les Inrocks, NME and Rough Trade UK",YE:2014:ART-001319:ALB-003693:2022,yes
 ART-001319,Warpaint,2026,10,after,3,"Announced the live album Artifact in October 2026 ahead of a December 2026 release, drawing on live performances including 2024 shows in Phoenix and Dallas.",RET:ORGB1-1465,yes
 ART-001320,Mandolin Orange;Watchhouse,2009,,turn,4,"Married couple Andrew Marlin and Emily Frantz started in 2009 on the backyards and front porches of Carrboro; their daughter Ruby was born in 2018, and in 2021 they became Watchhouse.",RET:02323,yes
@@ -6069,7 +6032,6 @@ ART-001321,Water From Your Eyes,2021,,list,6,Structure made year-end lists at St
 ART-001321,Water From Your Eyes,2023,,list,6,"Everyone's Crushed made year-end lists at Beats Per Minute, Consequence and Crack Magazine",YE:2024:ART-001321:ALB-004266:2023,yes
 ART-001321,Water From Your Eyes,2025,,list,6,"It's A Beautiful Place made year-end lists at Beats Per Minute, Crack Magazine and Exclaim!",YE:2024:ART-001321:ALB-006157:2025,yes
 ART-001321,Water From Your Eyes,2025,8,after,3,"It's A Beautiful Place (released August 22, 2025) holds a critic score of 83 on Album of the Year from 19 reviews; top reviews: Spill Magazine 100, The Forty-Five 90, Still Listening 88.",RET:AOT1-0143,yes
-ART-001321,Water From Your Eyes,2026,4,after,3,Hayley Williams brought Rachel Brown of Water From Your Eyes on stage at her Chicago show in April 2026.,RET:D23I-0005,yes
 ART-001322,Wayne Graham,2024,9,album,2,Released Bastion on Hickman Holler,ALB-005501,no
 ART-001323,"Wayne ""The Train"" Hancock",1965,,origin,7,"Born May 1 1965 in Texas; joined the Marines in 1983, wrote Cold Lonesome Wind on deployment in Okinawa, moved to Austin in 1990.",RET:00579,yes
 ART-001323,"Wayne ""The Train"" Hancock",1995,,record,4,"Debut Thunderstorms and Neon Signs, produced by Lloyd Maines, came out on Dejadisc in 1995 and was reissued on Ark 21 in 1998.",RET:00580,yes
@@ -6155,7 +6117,6 @@ ART-001334,Whitey Morgan & the 78’s,2008,,record,4,"Their self-titled second a
 ART-001334,Whitey Morgan & the 78’s,2014,12,record,4,"Born, Raised & Live from Flint, recorded at the Machine Shop in Flint on Nov 25, 2011, came out Dec 2, 2014 on Bloodshot.",RET:00878,yes
 ART-001334,Whitey Morgan & the 78’s,2018,10,after,3,"Hard Times and White Lines (October 26, 2018), self-produced at Sonic Ranch in Texas, came three years after Sonic Ranch.",RET:02085,yes
 ART-001334,Whitey Morgan & the 78’s,2026,,after,3,"Whitey Morgan and the 78's made Hell on the Highway, their first studio album in eight years.",RET:D22J-0011,yes
-ART-001334,Whitey Morgan & the 78’s,2026,9,after,3,"In September 2026 Whitey Morgan announced Hell on the Highway, his first new album in eight years, due December 4.",RET:D23D-0002,yes
 ART-001336,Widowspeak,2011,8,album,2,Released Widowspeak on Captured Tracks,ALB-000226,no
 ART-001336,Widowspeak,2013,1,album,2,Released Almanac on Captured Tracks,ALB-000302,no
 ART-001336,Widowspeak,2015,9,album,2,Released All Yours on Captured Tracks,ALB-000906,no
@@ -6205,7 +6166,7 @@ ART-001345,Willie Watson,2014,,list,6,"Folk Singer, Vol. 1 made year-end lists a
 ART-001345,Willie Watson,2014,,fest,6,Played Newport Folk Festival,EV:RM0031125,no
 ART-001345,Willie Watson,2017,,after,3,"Folksinger Vol. 2 (Acony, Sept 15 2017); plays in Dave Rawlings Machine; Newport Folk appearances.",RET:00409,yes
 ART-001345,Willie Watson,2018,,after,3,Willie Watson played The Kid in the Coen brothers' film The Ballad of Buster Scruggs. He sings its Oscar-nominated song with Tim Blake Nelson.,RET:D22M-0005,yes
-ART-001345,Willie Watson,2024,,after,3,"Willie Watson's self-titled album, released in late 2024, is his first solo album with original songs.",RET:D23J-0001,yes
+ART-001345,Willie Watson,2024,9,album,2,"Released Willie Watson on Little Operation Records, Thirty Tigers",ALB-005446,no
 ART-001346,Willy Vlautin,1994,,before,3,Founded Richmond Fontaine (to 2016); The Delines from 2014.,RET:D11-0147,yes
 ART-001346,Willy Vlautin,2006,,before,3,First novel The Motel Life (Harper); later a film.,RET:D11-0148,yes
 ART-001346,Willy Vlautin,2011,4,before,3,Lean on Pete won the Oregon Book Award (Ken Kesey) and People's Choice; IMPAC shortlist; A24 film.,RET:D11-0149,yes
@@ -6258,7 +6219,6 @@ ART-001353,Wye Oak,2014,,list,6,Shriek made year-end lists at Stereogum and musi
 ART-001353,Wye Oak,2016,,list,6,Tween made year-end lists at Earbuddy,YE:2011:ART-001353:ALB-001201:2016,yes
 ART-001353,Wye Oak,2018,,list,6,"The Louder I Call, The Faster It Runs made year-end lists at MOJO and The Skinny",YE:2011:ART-001353:ALB-001757:2018,yes
 ART-001353,Wye Oak,2019,6,after,3,Jenn Wasner of Wye Oak joined Bon Iver's live band in 2019.,RET:D22L-0012,yes
-ART-001353,Wye Oak,2025,10,after,3,"Jenn Wasner of Wye Oak released The Life You Save as Flock of Dimes on October 10, 2025, on Sub Pop.",RET:D23G-0014,yes
 ART-001354,X,1977,,origin,7,"Los Angeles punk band founded in 1977 by bassist John Doe and guitarist Billy Zoom, who found each other through want ads; Doe's partner Exene Cervenka became co-lead singer, with drummer D.J. Bonebrake.",RET:01038,yes
 ART-001354,X,1977,,origin,7,"Formed in Los Angeles in 1977 by bassist-singer John Doe, guitarist Billy Zoom, poet-vocalist Exene Cervenka, and drummer D. J. Bonebrake.",RET:ORGB1-1471,yes
 ART-001354,X,1978,,before,3,Released their debut single Adult Books backed with We're Desperate on independent label Dangerhouse in 1978.,RET:ORGB1-1472,yes
@@ -6307,7 +6267,6 @@ ART-001357,Yasmin Williams,2025,,list,6,Acadia made year-end lists at PopMatters
 ART-001358,Yellowbirds,2013,5,record,4,"Songs from the Vanished Frontier on Royal Potato Family, May 28, 2013, after the debut The Color.",RET:00538,yes
 ART-001358,Yellowbirds,2013,,before,3,Sam Cohen stated in a 2013 interview that he hates playing solo despite Yellowbirds functioning largely as his songwriting and production project.,RET:ORGB1-1770,yes
 ART-001358,Yellowbirds,2013,,origin,7,"Project of Brooklyn guitarist-songwriter Sam Cohen, formerly of the Boston psychedelic group Apollo Sunshine.",RET:00537,yes
-ART-001358,Yellowbirds,2022,5,after,3,"Sam Cohen of Yellowbirds became a record producer. He made Singing Saw, Oh My God and This Is a Photograph with Kevin Morby.",RET:D22N-0020,yes
 ART-001359,Yemen Blues,2010,,origin,7,Founded in 2010 by Israeli singer Ravid Kahalani (born 1978 to a Yemenite family) with bassist Omer Avital; Kahalani had sung for five years with Idan Raichel's project.,RET:00413,yes
 ART-001359,Yemen Blues,2015,,record,4,Yemen Blues (2011) and Insaniya; DownBeat review of Insaniya December 2016.,RET:00414,yes
 ART-001359,Yemen Blues,2024,,after,3,"Only Love Remains (Kartel Music Group); in-studio at WNYC Soundcheck, Sept 16 2024.",RET:00415,yes
@@ -6351,7 +6310,6 @@ ART-001361,YOB,2018,6,record,4,"Our Raw Heart (Relapse, June 8 2018), eighth alb
 ART-001361,YOB,2018,6,record,4,Eugene doom trio Yob released Our Raw Heart on Relapse; Consequence of Sound named it the top metal album of 2018.,RET:D14i-0015,yes
 ART-001361,YOB,2018,,list,6,"Our Raw Heart made year-end lists at Consequence of Sound, Decibel and Loudwire",YE:2019:ART-001361:ALB-001794:2018,yes
 ART-001361,YOB,2021,11,after,3,"They used the pandemic to remix and remaster their 2009 album Atma for a 2021 deluxe reissue on Relapse, then booked their first tour since 2019; in 2023 Dave French took over the drums.",RET:02206,yes
-ART-001361,YOB,2025,10,award,1,"YOB are in the Oregon Music Hall of Fame, class of 2025.",RET:D23F-0002,yes
 ART-001362,Yot Club,2022,6,album,2,Released off the grid,ALB-003902,no
 ART-001362,Yot Club,2022,11,chart,1,YKWIM? certified RIAA platinum (cited Nov 2 2022) and BPI silver (2023),EV:RM0070671,no
 ART-001362,Yot Club,2024,3,album,2,Released Rufus on amuse,ALB-004912,no

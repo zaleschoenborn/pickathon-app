@@ -1206,20 +1206,6 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if ai >= 0 and e[1] == ART[ai][0]: e[1] = ''
         if len(e) > 11 and e[11] in ARCH: ARCHU[short(e[0])] = ARCH[e[11]]   # Dec 23: archive-only session songs keep their session's name
         e[:] = [short(e[0]), e[1], e[2], e[3], e[4], e[5], e[6], e[7], ai] + ([e[12]] if len(e) > 12 and e[12] else [])
-    # Dec 23 (design_studio-1090: "Slab Sessions 2025 shows one photo on three tiles"): an episode never borrows another band's
-    # picture inside one season. When two acts in a show-season share a picture, each takes its own video still: Vimeo's
-    # thumbnail (stream/vimeo_thumbs_dec23.csv, read from the Vimeo API) or the YouTube still of its own id.
-    _VT = {r['vimeo_id']: r['thumb'] for r in csv.DictReader(open(IN + 'vimeo_thumbs_dec23.csv', encoding='utf-8-sig')) if r.get('thumb')} if os.path.exists(IN + 'vimeo_thumbs_dec23.csv') else {}
-    _pg = {}
-    for e in eps:
-        if e[5]: _pg.setdefault((e[7], e[3], e[5]), set()).add(e[8])
-    _own = 0
-    for e in eps:
-        if e[5] and len(_pg[(e[7], e[3], e[5])]) > 1:
-            u = str(e[0])
-            t = _VT.get(u[1:].split('/')[0]) if u.startswith('V') else ('y:' + u[1:12] if u.startswith('Y') else '')
-            if t: e[5] = t; e[6] = '50% 40%'; _own += 1
-    print('episodes given their own still (were sharing another band\'s picture in a season):', _own)
     for h in heroes: h['ai'] = aix.get(h.pop('sl'), -1); h.pop('vid', None)
     for o in SH:
         if 'pv' in o: o['pv']['u'] = short(o['pv']['u'])
