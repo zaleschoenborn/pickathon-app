@@ -102,4 +102,8 @@
   function put(R) { if (!R || (R.getElementById && R.getElementById('pk-cover-template-css'))) return; var st = document.createElement('style'); st.id = 'pk-cover-template-css'; st.textContent = CSS; (R.head || R).appendChild(st); }
   function pass() { put(document); var hs = document.querySelectorAll('.lx-host'); for (var i = 0; i < hs.length; i++) if (hs[i].shadowRoot) { put(hs[i].shadowRoot); try { draw(hs[i].shadowRoot); } catch (e) {} } }
   pass(); setInterval(pass, 700);
+  /* A5 click rule (Zale Dec 23 12:22): a name in the bill opens that act's page and does not play; only the photo or the ring plays.
+     The page's own row click (lx.js, Lineup & Watch) opens the act; this only tells the player, just before, to open it without playing
+     (window.__pkQuietNext, player block 0730). When lx.js makes the call itself this listener can go (design_studio mail to L&W). */
+  document.addEventListener('click', function (e) { try { var p = e.composedPath ? e.composedPath() : [], k; for (k = 0; k < p.length && k < 6; k++) if (p[k] && p[k].matches && p[k].matches('a.ssn')) { if (window.__pkQuietNext) window.__pkQuietNext(); return; } } catch (x) {} }, true);
 })();
