@@ -60,12 +60,31 @@
     PF + '.pkgl-top' + X + '{top:14px!important;left:14px!important;right:14px!important}' +
     PF + '.s1fd button' + X + '{cursor:pointer}' + PF + '.s1k button' + X + '{cursor:pointer}' +
   '}';
-  var st = document.createElement('style'); st.id = 's1-farm'; st.textContent = css + big; document.head.appendChild(st);
+  /* THE LOW BAR (Zale Dec 22 23:20, cover_6_farm_map_dec22_draft3.png; phone only). With the photo up the bar is the title and one row of
+     neighborhoods with the picker at its end. On the map the bar is the title alone, because the map is the picker. One button switches
+     between the two; nothing to pull and no heights to learn. The opening guide keeps its own card. */
+  var N = 'html.s1.pkgl-on:not(.pkgl-front) #pkgl#pkgl ';
+  var low = M +
+    N + '.s1c .s1k' + X + ',' + N + '.s1c :is(.pkgl-hk,.ds-ghook)' + X + '{display:none!important}' +
+    N + '.s1c' + X + '{overflow:visible!important}' +
+    N + '.s1c .pkgl-embw' + X + '{position:relative;margin:8px -16px 0!important;height:48px!important;min-height:0!important}' +
+    N + '.s1c .pkgl-emb' + X + '{display:flex!important;align-items:center!important;gap:8px!important;height:48px!important;padding:0 66px 0 16px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 84px),transparent calc(100% - 56px));mask-image:linear-gradient(90deg,#000 calc(100% - 84px),transparent calc(100% - 56px))}' +
+    N + '.s1c .pkgl-emb>button' + X + '{flex:0 0 auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:auto!important;min-width:0!important;height:44px!important;min-height:0!important;padding:0 15px 0 9px!important;border-radius:22px!important;font:700 15px/1 var(--text,"Bricolage Grotesque"),sans-serif!important;white-space:nowrap!important}' +
+    N + '.s1c .pkgl-emb>button .pkgl-em' + X + '{flex:0 0 26px!important;width:26px!important;height:26px!important;margin:0!important}' +
+    N + '.s1c .s1pk' + X + '{position:absolute;right:14px;top:2px;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid #F2CF62;background:rgba(30,26,28,.6);color:#F2CF62;display:grid;place-items:center;z-index:2}' + N + '.s1c .s1pk svg' + X + '{width:20px;height:20px}' +
+    N + '.s1c .s1mp' + X + '{position:absolute;right:6px;top:-58px;height:44px;padding:0 16px 0 13px;border-radius:22px;border:1.5px solid rgba(242,237,227,.5);background:rgba(30,26,28,.93);box-shadow:0 4px 14px rgba(0,0,0,.4);color:#F2EDE3;display:flex!important;align-items:center;gap:7px;font:700 15px/1 var(--text,"Bricolage Grotesque"),sans-serif;visibility:visible!important;opacity:1!important;z-index:3}' + N + '.s1c .s1mp svg' + X + '{width:19px;height:19px;flex:none}' +
+    'html.s1.pkgl-on.pkgl-front #pkgl#pkgl .s1c :is(.s1mp,.s1pk)' + X + '{display:none!important}' +
+    'html.s1.pkgl-on.pkgl-half:not(.pkgl-front) #pkgl#pkgl .s1c .s1pk' + X + '{display:none!important}' +
+  '}';
+  var st = document.createElement('style'); st.id = 's1-farm'; st.textContent = css + big + low; document.head.appendChild(st);
   var fh = 0; function fhSet() { var g = document.getElementById('pkgl'); if (!g || innerWidth < 900) return; var h = g.clientHeight; if (h && h !== fh) { fh = h; H.style.setProperty('--s1fh', h + 'px'); if (W && W.f) window.__s1LockMove(W.f); } }
   /* a guide with no neighborhood picked: scrolling on opens the one in the photo, as a pull up does on the phone */
   document.addEventListener('scroll', function (e) { if (innerWidth < 900 || !W || e.target !== W.sc || W.sc.scrollTop < 24 || W.picking) return; if (S().mode !== 'xp' || !G().pick) return; W.picking = 1; try { G().pick(); if (W.f) window.__s1LockMove(W.f); } catch (x) {} setTimeout(function () { if (W) W.picking = 0; }, 900); }, true);
   addEventListener('resize', fhSet); setInterval(fhSet, 400);
   var FL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>', SH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
+  var MP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/></svg>', PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><circle cx="9" cy="10" r="1.600"/><path d="M5 17l4.500-4 3.500 3 2.500-2 3.500 3"/></svg>';
+  /* Map or Photos: one tap, and the bar follows (the title alone on the map) */
+  function flip() { if (!W || !G().half || S().mode === 'front') return; var to = H.classList.contains('pkgl-half') ? 0 : 1; try { G().half(to); } catch (x) {} if (phone()) small(!!to); dress(); if (W.f) window.__s1LockMove(W.f); }
   var W = null;   /* what we hold on the Farm now */
   function G() { return window.__pkGlass || {}; }
   function S() { try { return G().state(); } catch (x) { return {}; } }
@@ -81,6 +100,11 @@
       k.querySelector('.sh').onclick = function (e) { e.stopPropagation(); var u = location.href; try { if (navigator.share) navigator.share({ title: 'Pickathon \u00b7 The Farm', url: u }); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (x) {} };
       k.querySelector('.fl').onclick = function (e) { e.stopPropagation(); if (window.__s1Pick) window.__s1Pick(); };
       r1.parentNode.insertBefore(k, r1.nextSibling); }
+    var ew = C.querySelector('.pkgl-embw'), pk = C.querySelector('.s1pk');
+    if (ew && (!pk || pk.parentNode !== ew)) { if (pk) pk.remove(); pk = document.createElement('button'); pk.type = 'button'; pk.className = 's1pk'; pk.setAttribute('aria-label', 'Choose a neighborhood and a guide'); pk.innerHTML = FL; pk.onclick = function (e) { e.stopPropagation(); if (window.__s1Pick) window.__s1Pick(); }; ew.appendChild(pk); }
+    var mp = C.querySelector('.s1mp'), hf = H.classList.contains('pkgl-half');
+    if (!mp) { mp = document.createElement('button'); mp.type = 'button'; mp.className = 's1mp'; mp.onclick = function (e) { e.stopPropagation(); flip(); }; C.appendChild(mp); }
+    if (mp._h !== hf) { mp._h = hf; mp.innerHTML = (hf ? PH : MP) + '<span>' + (hf ? 'Photos' : 'Map') + '</span>'; mp.setAttribute('aria-label', hf ? 'Show the photos' : 'Show the map'); }
     var art = /Art|Mission|Sustain|Archit/.test(s.e || ''), n = s.mode === 'front' ? '' : s.mode === 'xp' ? 'The whole farm' : s.n ? s.n + (art ? (s.n === 1 ? ' build' : ' builds') : s.timed ? (/Well|Family/.test(s.e) ? ' events' : ' sets') : '') : '';
     n = n ? '\u00b7 ' + n : ''; var sp = k.querySelector('span'); if (sp.textContent !== n) sp.textContent = n;
     C.classList.add('s1c');
@@ -114,7 +138,7 @@
     dress(); if (W.f) { W.f = window.__s1Lock(hero, C, W.B, W.lu, { T: row(C) }) || W.f; }
   };
   function keep() { var L = W.lu, f = W.f; if (L.firstChild !== W.B) L.insertBefore(W.B, L.firstChild); if (f) { if (f.sp.parentNode !== L || f.sp.previousSibling !== f.cap) { L.insertBefore(f.cap, W.B.nextSibling); L.insertBefore(f.sp, f.cap.nextSibling); } } }
-  window.__s1FarmTap = function () { if (H.classList.contains('s1small')) { small(false); return true; } return false; };
+  window.__s1FarmTap = function () { if (H.classList.contains('s1small')) { if (phone() && S().mode !== 'front') flip(); else small(false); return true; } return false; };
   /* ---- heights ---- */
   var EZ = 'cubic-bezier(.32,.72,.2,1)', D = null;
   function geo() { var A = W.g.clientHeight, cs = getComputedStyle(H), b = parseFloat(cs.getPropertyValue('--s1bar')) ? 1 : 0; return { A: A, b: b, step: (H.classList.contains('pkgl-front') ? 0 : b ? 22 : 58) + 4 + 4 * b, sm: 70 + 72 * b }; }
@@ -154,6 +178,7 @@
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; if (Math.abs(dx) > Math.abs(dy)) { D.no = 1; return; }
       var s = S(), full = H.classList.contains('pkgl-full'), sm = H.classList.contains('s1small'); D.y = t.clientY; dy = 0;
       var up = t.clientY < D.y0;
+      if (s.mode !== 'front' && !(full && up)) { D.no = 1; return; }   /* the low bar has no heights: Map and Photos are a button */
       if (full) { if (up) { if (s.mode === 'xp' && G().pick && G().pick()) { D.pull = 1; if (W.f) window.__s1LockMove(W.f); } else { D.no = 1; return; } } else if (W.sc.scrollTop <= 1) begin('a', 'full'); else { D.no = 1; return; } }
       else if (sm) begin('b', 'small'); else if (up) begin('a', 'half'); else begin('b', 'half');
     }
@@ -181,5 +206,5 @@
     t.addEventListener('touchmove', mv, { passive: false }); t.addEventListener('touchend', up); t.addEventListener('touchcancel', up);   /* on the thing touched, so a redraw can't lose the pull */
   }, { capture: true, passive: true });
   /* leaving the map, or a new guide or place: never left at the smallest height by accident */
-  setInterval(function () { if (W && !H.classList.contains('pkgl-on')) W.seen = false; if (H.classList.contains('s1small') && !H.classList.contains('pkgl-half')) H.classList.remove('s1small'); }, 300);
+  setInterval(function () { if (W && !H.classList.contains('pkgl-on')) W.seen = false; if (H.classList.contains('s1small') && !H.classList.contains('pkgl-half')) H.classList.remove('s1small'); if (W && phone() && H.classList.contains('pkgl-on') && H.classList.contains('pkgl-half') && !H.classList.contains('s1small') && S().mode !== 'front' && !(D && D.on)) { small(true); dress(); } }, 300);
 })();
