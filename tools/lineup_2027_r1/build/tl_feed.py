@@ -50,6 +50,7 @@ def nk(s): return re.sub(r'[^a-z0-9]', '', (s or '').lower())
 # Dec 23 (design_studio-1106, Zale 01:08 "the timelines lost the past Pickathons"): every lineup year is a visit, even when the
 # shelf page has no visit row (John Doe, Destroyer). Years come from the live class table (one row per act-year on a lineup).
 LYEARS = {}
+ANAME = {}   # art_id -> the act's name in the class table (its newest lineup year)
 _BLANK_ART = {'caleb & reeb': 'ART-000161', 'caleb klauder & reeb willms': 'ART-000161'}   # artist_classification-484: lineup alias of ART-000161; the class table row is stamped next version
 try:
     _ctf = os.environ.get('PK_CLASS_TABLE') or max(__import__('glob').glob(os.path.join(HERE, 'class_table_*_v*.csv')), key=lambda f: int(re.search(r'_v(\d+)\.csv$', f).group(1)))
@@ -57,7 +58,7 @@ try:
         if 'merged into' in (_r.get('status') or '') or not (_r.get('year') or '').isdigit(): continue
         if not (_r.get('art_id') or '').strip() and (_r.get('act') or '').strip().lower() in _BLANK_ART: _r['art_id'] = _BLANK_ART[_r['act'].strip().lower()]
         for _a in (_r.get('art_id') or '').split(';'):
-            if _a.strip(): LYEARS.setdefault(_a.strip(), set()).add(_r['year'])
+            if _a.strip(): LYEARS.setdefault(_a.strip(), set()).add(_r['year']); ANAME[_a.strip()] = _r['act']
 except Exception as _x: print('class table not read for visit years:', _x)
 
 
@@ -327,6 +328,13 @@ def main():
             n = (st.get('subject') or '').strip()
             if not n: continue
             targets.append((a, n, page_slug(n)))
+        # Dec 23 (project rule 11: every subject on a lineup has one timeline): an act with career points or an artist page
+        # gets its timeline even before Copy has written its row (Yo La Tengo, Neko Case, Future Islands had none).
+        have = {x[0] for x in targets}
+        for a in sorted(set(pts) | set(LYEARS)):
+            if a in have or a not in ANAME: continue
+            sl = page_slug(ANAME[a])
+            if a in pts or sl: targets.append((a, ANAME[a], sl))
     else:
         for s in args:
             if s not in byslug: sys.exit('no Copy row for slug ' + s)

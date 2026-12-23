@@ -1,0 +1,1080 @@
+year,art_id,act,then,now,cls,floor,then_basis,now_basis
+1999,ART-000094,bingo,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-000109,bob schumaker,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-000119,bossanba,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-000233,chuck & Dave show,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-000268,cul an ti,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-000314,Dickel Brothers,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-000432,fiddlin dave's cajun band,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-000508,Harebrained,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-000525,Holy Modal Rounders,1.0,,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-000686,knott bros,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-000740,Little Sue & Lynn Conover,1.0,,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-001051,Seamus Eagan,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+1999,ART-001129,surefire,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2000,ART-000006,78rpm,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2000,ART-000173,Casey Neill Trio,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 2 peak counted window on the path
+2000,ART-000258,Countrypolitans,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2000,ART-000452,Freak Mountain Ramblers,1.0,3.8,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2000,ART-000508,Harebrained,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2000,ART-000667,Kelly Joe Phelps,2.1,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2000,ART-000688,kung pow chickens,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2000,ART-000740,Little Sue & Lynn Conover,1.0,,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2000,ART-001051,Seamus Eagan,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2000,ART-001269,TooLoose Cajun Band,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2000,ART-001289,toe,1.0,4.7,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2000,ART-001341,Wildcat Wrasslers,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2001,ART-000160,Caleb Klauder Band,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2001,ART-000243,Clumsy Lovers,1.0,4.4,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2001,ART-000290,Darol Anger / Scott Nygaard / and Tye North,1.0,4.3,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2001,ART-000314,Dickel Brothers,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2001,ART-000508,Harebrained,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2001,ART-000564,Jackstraw,1.0,2.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2001,ART-000714,Laurie Lewis,3.5,4.1,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2001,ART-000740,Lynn Conover,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2001,ART-000941,Pig Iron,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2001,ART-001034,Sam Hill,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2001,ART-001074,Shorty and the Mustangs,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2001,ART-001148,Terry Robb,1.0,2.8,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2002,ART-000070,Baby Gramps,1.0,3.5,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2002,ART-000236,Circus Contraption,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2002,ART-000285,The Danny Barnes Band,1.0,4.0,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2002,ART-000317,"Dirk Powell, Courtney Granger & the Cajun Crew",1.0,3.5,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 2 peak counted window on the path
+2002,ART-000444,Foghorn Stringband,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2002,ART-000508,Harebrained,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2002,ART-000672,Kevin Burke & Casey Neill,1.0,3.6,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2002,ART-000714,"Laurie Lewis, Tom Rozum, and Tom Sauber",3.5,4.1,Legend,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),then-and-now extract: 2 peak counted window on the path
+2002,ART-001034,Sam Hill,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2002,ART-001106,Spigot,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2002,ART-001148,Terry Robb,1.0,2.8,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2002,ART-001268,Tony Furtado,4.0,4.4,Legend,,class path booking window_dec,class path magnitude_dec
+2003,ART-000172,Casey MacGill's Blue 4 Trio,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2003,ART-000285,danny barnes and the piano throwers,1.0,4.0,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2003,ART-000387,dylan thomas vance,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2003,ART-000396,El Son del Pueblo,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2003,ART-000444,Foghorn Stringband,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2003,ART-000564,Jackstraw,1.0,2.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2003,ART-000616,Johnny B. Connolly,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2003,ART-000683,Kitchen Syncopators,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2003,ART-000738,Little Joe,1.0,7.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2003,ART-000740,Little Sue & Lynn Conover,1.0,,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2003,ART-000911,Otis Taylor,4.1,4.4,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2003,ART-000993,Retta and the Smart Fellas,1.0,2.4,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 4 peak of thin windows (under 3 sized shows)
+2003,ART-001022,Roy Kay Trio,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2003,ART-001170,The Crooked Jades,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2003,ART-001277,Trashcan Joe,1.0,2.4,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2004,ART-000170,Cascade Colonels,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2004,ART-000267,Cross-Eyed Rosie,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2004,ART-000285,Danny Barnes Collective,3.8,4.0,Legend,,class path booking window_dec,class path magnitude_dec
+2004,ART-000452,Freak Mountain Ramblers,1.0,3.8,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2004,ART-000520,Hillstomp,1.0,3.6,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2004,ART-000604,Jo Miller & Her Burly Roughnecks,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2004,ART-000616,Johnny B. Connolly,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2004,ART-000715,Leah Larson Band,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2004,ART-000791,Mark Lemhouse,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2004,ART-000946,Po' Girl,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2004,ART-001106,Spigot,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2004,ART-001187,The Government Issue Orchestra,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2004,ART-001194,The Kenton County Regulators,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2004,ART-001217,The Shiftless Rounders,1.0,1.9,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2004,ART-001225,The Tallboys,1.0,3.3,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2005,ART-000285,Danny Barnes Collective,3.8,4.0,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2005,ART-000314,Dickel Brothers,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2005,ART-000319,Dirty Martini,1.0,3.3,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2005,ART-000379,Sandy River Belle,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2005,ART-000444,Foghorn Stringband,3.4,3.3,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2005,ART-000453,Freakwater,3.0,3.2,Legend,,class path booking window_dec,class path magnitude_dec
+2005,ART-000497,Hacienda Brothers,1.0,3.4,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2005,ART-000564,Jackstraw,1.0,2.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2005,ART-000620,Jolie Holland,3.6,4.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2005,ART-000634,Jug Free America,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2005,ART-000796,Mary Flower,1.0,3.6,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2005,ART-001021,Rosie Brown,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2005,ART-001157,The Be Good Tanyas,4.2,4.6,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2005,ART-001170,The Crooked Jades,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2005,ART-001180,The Earl Brothers,1.0,2.4,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2005,ART-001192,The Hunger Mountain Boys,1.0,1.9,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2005,ART-001217,The Shiftless Rounders,1.0,2.2,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2005,ART-001275,Tracy Grammer,2.3,2.7,,,class path booking window_dec,class path magnitude_dec
+2006,ART-000063,Ashleigh Flynn Trio,1.0,3.5,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2006,ART-000239,CJ Chenier & the Red Hot Louisiana Band,1.0,3.4,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2006,ART-000285,Danny Barnes,3.8,4.0,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2006,ART-000290,Darol Anger,4.3,4.3,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2006,ART-000488,Greg Brown,3.6,4.4,Legend,,class path booking window_dec,class path magnitude_dec
+2006,ART-000555,Iris DeMent,4.2,4.4,Legend,,class path booking window_dec,class path magnitude_dec
+2006,ART-000633,Juanita Family Band,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2006,ART-000667,Kelly Joe Phelps,3.0,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2006,ART-000687,Kris Delmhorst,2.1,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2006,ART-000740,Little Sue,1.0,,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2006,ART-000794,Martha Scanlan,1.0,3.8,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2006,ART-001153,The Avett Brothers,3.4,10.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2006,ART-001180,The Earl Brothers,2.4,2.4,,,class path booking window_dec,class path magnitude_dec
+2006,ART-001183,the everybodyfields,1.9,3.7,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2006,ART-001208,The Packway Handle Band,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2006,ART-001221,The Stairwell Sisters,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2006,ART-001230,The Wailin' Jennys,3.1,4.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2006,ART-001237,The Wilders,2.5,3.3,,,class path booking window_dec,class path magnitude_dec
+2006,ART-001240,The Wood Brothers,2.9,5.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2006,ART-001277,Trashcan Joe,2.4,2.4,,,class path booking window_dec,class path magnitude_dec
+2006,ART-001331,Whisky Puppy,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2007,ART-000025,Alela Diane,1.0,4.3,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-000160,Caleb Klauder,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2007,ART-000193,Chatham County Line,3.2,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2007,ART-000275,Dale Watson,3.3,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2007,ART-000285,Danny Barnes,3.8,4.0,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2007,ART-000378,Drunken Prayer,1.0,3.4,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-000412,Erin McKeown,2.5,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2007,ART-000435,Flat Mountain Girls,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2007,ART-000491,Gregory and the Hawk,1.0,3.2,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-000497,Hacienda Brothers,2.8,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2007,ART-000527,Horse Feathers,3.0,3.3,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2007,ART-000543,Ian Thomas,1.0,2.8,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-000564,Jackstraw,1.0,2.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-000579,Jason Webley,3.2,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2007,ART-000704,Langhorne Slim,3.1,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2007,ART-000736,Little Country Giants,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2007,ART-000794,Martha Scanlan,3.8,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2007,ART-000914,Oz St. Fossils,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2007,ART-000946,Po' Girl,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-000982,Raina Rose,1.0,3.3,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-001046,Sassparilla,1.0,2.5,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-001073,Shinyribs,1.0,4.3,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-001153,The Avett Brothers,3.6,10.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2007,ART-001163,The Breakmen,1.0,2.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-001170,The Crooked Jades,3.3,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2007,ART-001186,The Gourds,3.6,4.1,Legend,,class path booking window_dec,class path magnitude_dec
+2007,ART-001189,The Handsome Family,3.4,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2007,ART-001192,The Hunger Mountain Boys,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2007,ART-001213,The Reverend Peyton's Big Damn Band,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2007,ART-001225,The Tallboys,1.0,3.3,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-001229,The Two Man Gentlemen Band,1.0,3.1,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2007,ART-001234,The Weary Boys,3.6,3.6,,,class path booking window_dec,class path magnitude_dec
+2007,ART-001240,The Wood Brothers,3.0,5.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2007,ART-001276,Trampled by Turtles,3.7,6.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2008,ART-000071,Bad Livers,3.8,3.8,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2008,ART-000113,Bombadil,1.2,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2008,ART-000193,Chatham County Line,3.3,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2008,ART-000266,Crooked Still,2.8,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2008,ART-000267,Cross-Eyed Rosie,1.0,3.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2008,ART-000290,Darol Anger and Scott Law,3.2,3.2,Legend,,class path booking window_dec,class path magnitude_dec
+2008,ART-000543,Ian Thomas,1.0,2.8,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2008,ART-000598,Jessica Lea Mayfield,1.0,3.6,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2008,ART-000616,Johnny B. Connolly,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2008,ART-000620,Jolie Holland,3.2,4.4,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2008,ART-000645,Justin Townes Earle,3.2,4.4,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2008,ART-000667,Kelly Joe Phelps,2.4,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2008,ART-000704,Langhorne Slim,3.1,3.8,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2008,ART-000709,Laura Gibson,3.1,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2008,ART-000745,Loch Lomond,3.0,3.2,,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2008,ART-000794,Martha Scanlan,3.6,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2008,ART-000810,Melissa Ferrick,3.2,3.3,Legend,,class path booking window_dec,class path magnitude_dec
+2008,ART-000914,Oz St. Fossils,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2008,ART-000920,Paleface,1.0,4.0,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2008,ART-000951,Pokey LaFarge,1.0,4.0,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2008,ART-000989,Red Stick Ramblers,3.0,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2008,ART-001037,Samantha Crain,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2008,ART-001046,Sassparilla,1.0,2.5,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2008,ART-001050,Scott Law,3.3,3.4,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2008,ART-001052,Sean Hayes,3.3,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2008,ART-001073,Shinyribs,1.0,4.3,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2008,ART-001142,Tarbox Ramblers,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2008,ART-001168,The Cave Singers,2.9,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2008,ART-001183,the everybodyfields,3.1,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2008,ART-001186,The Gourds,3.5,4.1,Legend,,class path booking window_dec,class path magnitude_dec
+2008,ART-001188,The Hackensaw Boys,3.0,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2008,ART-001206,The Old Believers,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2008,ART-001222,The Stuart Brothers,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2008,ART-001265,Tom Heinl,3.0,3.0,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2008,ART-001276,Trampled by Turtles,3.3,6.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2008,ART-001323,"Wayne ""The Train"" Hancock",1.0,3.3,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2008,ART-001351,Woody Pines,1.0,3.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2009,ART-000025,Alela Diane,3.2,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-000028,Alex Leach,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2009,ART-000036,Alvin Youngblood Hart,2.9,3.7,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2009,ART-000087,Big Sandy & His Fly-Rite Boys,1.0,3.1,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2009,ART-000103,Blitzen Trapper,3.3,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-000129,Breathe Owl Breathe,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2009,ART-000153,C.W. Stoneking,2.4,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-000273,Daisy May & Seth Bernard,1.0,2.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 2 peak counted window on the path
+2009,ART-000275,Dale Watson,3.3,3.6,Legend,,class path booking window_dec,class path magnitude_dec
+2009,ART-000303,Dehlia Low,1.0,3.4,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2009,ART-000375,Dr. Dog,3.4,5.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-000444,Foghorn Stringband,3.2,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2009,ART-000448,Frank Fairfield,1.0,2.8,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2009,ART-000520,Hillstomp,3.0,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-000527,Horse Feathers,2.4,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2009,ART-000564,Jackstraw,1.0,2.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2009,ART-000581,Jaymay,2.7,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2009,ART-000610,Joe Pug,3.2,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2009,ART-000613,John Doe,3.5,3.5,Legend,,class path booking window_dec,class path magnitude_dec
+2009,ART-000645,Justin Townes Earle,2.9,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-000706,Larry Gillis Band,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2009,ART-000709,Laura Gibson,2.9,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2009,ART-000757,Lost Bayou Ramblers,2.7,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-000828,Mike Compton & David Grier,1.0,,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2009,ART-000920,Paleface,2.5,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-000923,Pancake Breakfast,1.0,2.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2009,ART-001035,Sam Quinn + Japan Ten,1.0,3.2,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 2 peak counted window on the path
+2009,ART-001037,Samantha Crain,2.2,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2009,ART-001149,Thao & The Get Down Stay Down,3.1,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-001173,The Deep Dark Woods,2.3,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-001185,The Freight Hoppers,1.0,3.0,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2009,ART-001188,The Hackensaw Boys,4.0,4.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2009,ART-001216,The Sadies,3.0,4.6,Legend,,class path booking window_dec,class path magnitude_dec
+2009,ART-001238,The Wiyos,2.1,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2009,ART-001273,Town Mountain,2.5,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2009,ART-001305,Vetiver,3.0,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-000041,Anaïs Mitchell,2.1,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-000099,Black Prairie,1.0,3.1,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2010,ART-000116,"Bonnie ""Prince"" Billy",4.3,5.0,Legend,,class path booking window_dec,class path magnitude_dec
+2010,ART-000129,Breathe Owl Breathe,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2010,ART-000172,Casey MacGill's Blue 4 Trio,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2010,ART-000193,Chatham County Line,3.5,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-000257,Cotton Jones,2.8,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2010,ART-000273,Seth Bernard & May Erlewine,7.3,2.0,,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2010,ART-000375,Dr. Dog,3.7,5.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-000399,Elliott Brood,3.2,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2010,ART-000444,Foghorn Stringband,3.2,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2010,ART-000448,Frank Fairfield,1.0,2.8,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2010,ART-000451,Frazey Ford,1.0,4.5,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2010,ART-000460,Fruit Bats,3.1,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-000511,Hayes Carll,3.0,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-000514,Heartless Bastards,3.6,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-000591,"Jerron ""Blind Boy"" Paxton",1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2010,ART-000600,Jill Andrews,3.0,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-000704,Langhorne Slim,3.2,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-000741,Little Wings,2.8,3.6,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2010,ART-000794,Martha Scanlan,3.5,3.5,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2010,ART-000807,Megafaun,1.0,3.8,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2010,ART-000819,Michael Hurley,1.8,3.4,Legend,,class path booking window_dec,class path magnitude_dec
+2010,ART-000970,Punch Brothers,4.3,5.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-000989,Red Stick Ramblers,3.3,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2010,ART-001002,Richmond Fontaine,3.3,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2010,ART-001007,Roadside Graves,1.0,2.3,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2010,ART-001028,Sallie Ford,4.4,3.9,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2010,ART-001035,Sam Quinn,1.0,3.2,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2010,ART-001052,Sean Hayes,3.1,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2010,ART-001115,Stone River Boys,1.0,3.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2010,ART-001137,T-Model Ford,3.1,3.1,Legend,,class path booking window_dec,class path magnitude_dec
+2010,ART-001160,The Black Lillies,2.9,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2010,ART-001168,The Cave Singers,3.3,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-001173,The Deep Dark Woods,2.5,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2010,ART-001179,The Dust Busters,1.0,3.6,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2010,ART-001233,The Water Tower Bucket Boys,1.0,2.8,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2010,ART-001250,These United States,2.9,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2010,ART-001273,Town Mountain,2.7,3.7,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2010,ART-001291,Typhoon,3.7,4.8,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2010,ART-001326,Weinland,3.0,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2010,ART-001351,Woody Pines,1.0,3.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2011,ART-000021,AgesandAges,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2011,ART-000025,Alela Diane,3.0,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-000089,Bill Callahan,3.6,5.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-000098,Black Mountain,3.6,3.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-000129,Breathe Owl Breathe,2.8,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-000144,Brownout,3.2,4.7,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2011,ART-000145,Bruce Molsky,3.3,3.7,Legend,,class path booking window_dec,class path magnitude_dec
+2011,ART-000150,Buffalo Killers,2.5,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-000156,Cahalen Morrison & Eli West,3.1,2.9,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),then-and-now extract: 2 peak counted window on the path
+2011,ART-000162,Califone,3.6,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-000191,Charlie Parr,3.1,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-000253,Corinne West & Kelly Joe Phelps,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2011,ART-000277,Damien Jurado,3.0,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-000285,Danny Barnes,3.0,4.0,Legend,,class path booking window_dec,class path magnitude_dec
+2011,ART-000296,Dawn Landes,2.6,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-000393,Eilen Jewell,2.7,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-000399,Elliott Brood,2.5,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-000460,Fruit Bats,3.0,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-000464,Future Islands,2.6,5.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-000492,Grupo Fantasma,3.6,4.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-000596,Jesse Sykes & The Sweet Hereafter,3.3,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2011,ART-000632,Joy Kills Sorrow,3.0,3.0,,,class path booking window_dec,class path magnitude_dec
+2011,ART-000692,L.C. Ulmer,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2011,ART-000712,Laura Veirs,3.2,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-000718,Lee Fields & The Expressions,3.9,4.4,Legend,,class path booking window_dec,then-and-now extract: 2 peak counted window on the path
+2011,ART-000727,Lightning Dust,3.3,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2011,ART-000801,Mavis Staples,3.6,5.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-000819,Michael Hurley,3.4,3.4,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2011,ART-000830,Mike + Ruthy,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2011,ART-000899,Old Light,1.0,2.9,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2011,ART-000942,Pine Leaf Boys,3.1,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-000951,Pokey LaFarge,2.2,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-000987,Ray Wylie Hubbard,3.3,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-001001,Richard Swift,3.1,3.1,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2011,ART-001100,Sonny & the Sunsets,2.4,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-001116,Strand of Oaks,2.2,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-001125,Sunday Valley,1.0,2.0,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2011,ART-001149,Thao & The Get Down Stay Down,3.3,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-001160,The Black Lillies,2.8,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-001165,The Builders and the Butchers,1.0,3.6,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2011,ART-001216,The Sadies,3.2,4.6,Legend,,class path booking window_dec,class path magnitude_dec
+2011,ART-001233,The Water Tower Bucket Boys,1.0,2.8,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2011,ART-001237,The Wilders,3.2,3.2,,,class path booking window_dec,class path magnitude_dec
+2011,ART-001282,Truckstop Darlin’,1.0,3.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2011,ART-001305,Vetiver,3.4,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2011,ART-001334,Whitey Morgan & the 78’s,3.2,5.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2011,ART-001353,Wye Oak,3.1,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000008,A.A. Bondy,3.1,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2012,ART-000013,Abigail Washburn,3.2,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2012,ART-000025,Alela Diane,3.7,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000103,Blitzen Trapper,3.5,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000115,Bombino,3.7,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000122,Bowerbirds,3.2,3.4,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2012,ART-000145,Bruce Molsky,1.9,3.7,Legend,,class path booking window_dec,class path magnitude_dec
+2012,ART-000159,Cajun Country Revival,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2012,ART-000172,Casey MacGill,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2012,ART-000174,Cass Mccombs,3.0,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000287,Danny Paisley & The Southern Grass,1.0,,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2012,ART-000305,denver,1.0,4.0,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2012,ART-000373,Doug Paisley,2.8,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2012,ART-000375,Dr. Dog,4.0,5.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000444,Foghorn Stringband,2.8,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2012,ART-000474,Genticorum,2.7,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2012,ART-000514,Heartless Bastards,3.2,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000530,Hot 8 Brass Band,4.7,4.7,Legend,,class path booking window_dec,class path magnitude_dec
+2012,ART-000684,"Kitty, Daisy & Lewis",4.4,4.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2012,ART-000700,Lake Street Dive,2.2,6.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000704,Langhorne Slim,3.2,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000709,Laura Gibson,3.2,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2012,ART-000754,Lonnie Walker,2.7,2.7,,,class path booking window_dec,class path magnitude_dec
+2012,ART-000756,Los Cojolites,1.0,7.5,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 4 peak of thin windows (under 3 sized shows)
+2012,ART-000757,Lost Bayou Ramblers ft Gordon Gano,3.3,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000823,Midtown Dickens,3.7,3.7,,,class path booking window_dec,class path magnitude_dec
+2012,ART-000880,Neko Case,4.2,5.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000934,Petunia and the Vipers,1.0,2.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2012,ART-000938,Phosphorescent,3.1,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-000995,Reverend KM Williams,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2012,ART-001010,Robert Ellis,3.2,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2012,ART-001075,Shovels & Rope,3.1,4.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-001078,Sierra Leon's Refugee Allstars,1.0,4.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2012,ART-001100,Sonny & the Sunsets,3.1,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2012,ART-001103,Southeast Engine,2.8,2.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2012,ART-001144,Ted Jones & The Tarheel Boys,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2012,ART-001156,The Barr Brothers,2.8,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-001166,The Cactus Blossoms,2.6,3.3,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2012,ART-001168,The Cave Singers,3.1,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-001203,The Mynabirds,3.2,3.2,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2012,ART-001229,The Two Man Gentlemen Band,2.5,3.1,,,class path booking window_dec,class path magnitude_dec
+2012,ART-001232,The War on Drugs,3.0,7.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-001240,The Wood Brothers,3.6,5.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-001244,Thee Oh Sees,3.5,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-001246,Thee Satisfaction,1.0,3.1,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2012,ART-001263,Todd Snider,4.1,4.5,Legend,,class path booking window_dec,class path magnitude_dec
+2012,ART-001291,Typhoon,3.1,4.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-001332,White Denim,3.3,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-001334,Whitey Morgan & the 78’s,3.0,5.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2012,ART-001356,Y La Bamba,2.4,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-000043,Andrew Bird,5.1,6.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-000125,Bradford Lee Folk & The Bluegrass Playboys,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2013,ART-000129,Breathe Owl Breathe,2.7,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2013,ART-000156,Cahalen Morrison & Eli West,2.4,2.9,Deep cut,,class path booking window_dec,then-and-now extract: 2 peak counted window on the path
+2013,ART-000160,Caleb Klauder Country Band,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2013,ART-000182,Cedric Watson & Bijou Creole,2.0,3.8,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2013,ART-000275,Dale Watson,2.6,3.4,Legend,,class path booking window_dec,class path magnitude_dec
+2013,ART-000320,Divine Fits,3.8,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2013,ART-000429,Feist,6.2,6.7,Legend,,class path booking window_dec,class path magnitude_dec
+2013,ART-000444,Foghorn Stringband,2.8,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2013,ART-000477,Ginny Hawker,1.0,,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2013,ART-000533,Howe Gelb,3.8,4.0,Legend,,class path booking window_dec,class path magnitude_dec
+2013,ART-000539,I Draw Slow,1.0,3.4,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2013,ART-000564,Jackstraw,2.0,2.0,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2013,ART-000582,JD McPherson,3.5,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-000599,Jessica Pratt,1.0,4.3,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2013,ART-000681,King Tuff,3.0,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-000689,Kurt Vile,3.4,5.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-000697,Lady,2.4,3.2,,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2013,ART-000700,Lake Street Dive,2.5,6.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-000719,Leo Rondeau,2.6,3.0,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2013,ART-000727,Lightning Dust,3.2,3.2,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2013,ART-000777,Malcolm Holcombe,1.9,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-000782,Marco Benevento,3.4,3.7,Legend,,class path booking window_dec,class path magnitude_dec
+2013,ART-000899,Old Light,1.0,2.9,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2013,ART-000924,Parquet Courts,3.3,4.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-000935,Pharis & Jason Romero,1.0,2.7,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2013,ART-000972,Pure Bathing Culture,3.0,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-001028,Sallie Ford & The Sound Outside,3.6,3.9,Deep cut,,class path booking window_dec,then-and-now extract: 2 peak counted window on the path
+2013,ART-001060,Shabazz Palaces,3.8,4.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2013,ART-001063,Shakey Graves,2.9,5.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-001067,Sharon Van Etten,3.8,6.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-001073,Shinyribs,3.1,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-001119,Sturgill Simpson,1.9,10.0,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2013,ART-001165,The Builders and the Butchers,1.0,3.6,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2013,ART-001166,The Cactus Blossoms,3.1,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2013,ART-001177,The Devil Makes Three,4.0,4.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-001184,The Felice Brothers,4.0,4.0,Legend,,class path booking window_dec,class path magnitude_dec
+2013,ART-001197,The Lone Bellow,2.1,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-001212,The Relatives,3.6,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2013,ART-001255,Tift Merritt,3.3,3.7,Deep cut,,class path booking window_dec,class path magnitude_dec
+2013,ART-001288,Ty Segall,3.3,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-001309,Vieux Farka Touré,3.4,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2013,ART-001323,"Wayne ""The Train"" Hancock",1.0,,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2013,ART-001333,White Fence,3.1,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2013,ART-001358,Yellowbirds,3.0,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-000021,AgesandAges,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2014,ART-000048,Angel Olsen,2.7,5.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000102,Blind Pilot,4.0,5.0,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2014,ART-000110,Bobby Patterson,1.0,3.6,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2014,ART-000144,Brownout Presents Brown Sabbath,1.0,3.8,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2014,ART-000156,Cahalen Morrison,2.7,2.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-000191,Charlie Parr,2.5,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000260,Courtney Barnett,2.0,5.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000304,Della Mae,2.8,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000310,Destroyer,3.4,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000313,Diarrhea Planet,2.8,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-000391,EDJ,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2014,ART-000447,Foxygen,3.7,4.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000490,Gregory Alan Isakov,3.4,7.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000521,Hiss Golden Messenger,2.9,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000531,Houndstooth,2.8,2.8,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2014,ART-000620,Jolie Holland,3.0,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-000622,Jonathan Richman,3.0,4.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000641,Julianna Barwick,3.1,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-000722,Leroy Thomas,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2014,ART-000753,Lonnie Holley,2.8,4.1,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2014,ART-000758,Love As Laughter,3.1,3.1,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2014,ART-000770,Mac DeMarco,3.5,6.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000782,Marco Benevento,3.3,3.7,Legend,,class path booking window_dec,class path magnitude_dec
+2014,ART-000825,Mikal Cronin,3.3,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-000884,Nickel Creek,5.0,6.0,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2014,ART-000898,Old Buck,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2014,ART-000905,Operators,4.7,3.6,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2014,ART-000924,Parquet Courts,3.4,4.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-000932,People Under the Stairs,4.1,4.1,Legend,,class path booking window_dec,class path magnitude_dec
+2014,ART-000959,Possessed by Paul James,3.2,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-000977,Quilt,2.8,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-001008,Robbie Fulks,2.3,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-001063,Shakey Graves,3.3,5.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-001099,Son Little,2.6,3.7,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2014,ART-001104,Spanish Gold,1.0,3.1,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2014,ART-001114,Steve Gunn,2.1,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-001156,The Barr Brothers,2.7,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-001160,The Black Lillies,2.8,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-001171,The Crow Quill Night Owls,2.0,2.0,,,class path booking window_dec,class path magnitude_dec
+2014,ART-001178,The Donkeys,2.7,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-001181,The Earnest Lovers,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2014,ART-001201,The Men,3.1,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-001216,The Sadies,4.6,4.6,Legend,,class path booking window_dec,class path magnitude_dec
+2014,ART-001232,The War on Drugs,3.1,7.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-001253,Those Darlins,2.8,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2014,ART-001295,Unknown Mortal Orchestra,3.6,5.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-001296,Ural Thomas & the Pain,1.0,2.2,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2014,ART-001298,Valerie June,3.3,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-001319,Warpaint,4.6,5.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-001320,Mandolin Orange,2.4,5.6,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),then-and-now extract: 2 peak counted window on the path
+2014,ART-001345,Willie Watson,1.9,3.7,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2014,ART-001350,Woods,3.1,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2014,ART-001354,X,4.3,5.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000009,A Giant Dog,3.6,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-000030,Alice Gerrard,1.0,6.0,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2015,ART-000092,Billy Strings,1.0,8.5,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2015,ART-000143,BRONCHO,3.0,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000241,Cloud Nothings,3.6,3.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-000315,DIIV,3.3,4.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000368,Dom Flemons,3.0,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000392,Edna Vazquez,1.0,3.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2015,ART-000414,Ernest Ranglin,3.4,3.4,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2015,ART-000419,Ex Hex,3.0,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-000453,Freakwater,3.3,3.3,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2015,ART-000460,Fruit Bats,3.3,4.4,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2015,ART-000476,Giant Sand,3.6,3.8,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2015,ART-000486,Grandparents,1.0,3.0,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2015,ART-000506,Happyness,3.3,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-000514,Heartless Bastards,2.5,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000521,Hiss Golden Messenger,2.8,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000557,Israel Nash,3.3,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000563,Jackson Boone,2.8,2.8,,,class path booking window_dec,class path magnitude_dec
+2015,ART-000582,JD McPherson,3.4,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000599,Jessica Pratt,2.5,4.3,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2015,ART-000605,Joan Shelley,2.8,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-000625,Joseph,2.5,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000651,Kamasi Washington,1.0,7.4,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2015,ART-000675,Kevin Morby,2.8,4.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000681,King Tuff,3.3,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000704,Langhorne Slim,3.5,3.8,Legend,,class path booking window_dec,class path magnitude_dec
+2015,ART-000720,Leon Bridges,2.7,7.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000737,Little Freddie King,3.3,3.1,Legend,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2015,ART-000742,Liz Vice,1.0,3.7,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2015,ART-000806,Meatbodies,2.9,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-000875,Nathan Bowles,1.0,2.7,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2015,ART-000891,North Carolina All Stars,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2015,ART-001013,Rodrigo Amarante,3.1,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-001025,Ryley Walker,2.6,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-001030,Sam Amidon,3.0,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-001031,Sam Cohen,1.0,2.7,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2015,ART-001060,Shabazz Palaces,3.9,4.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-001083,Sinkane,3.0,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-001100,Sonny & the Sunsets,2.7,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-001122,Summer Cannibals,2.6,2.9,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2015,ART-001164,The Brothers Comatose,3.3,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-001182,The Easy Leaves,3.6,3.6,,,class path booking window_dec,class path magnitude_dec
+2015,ART-001210,The Quebe Sisters,2.8,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-001235,The Weather Station,1.9,4.1,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2015,ART-001254,Thundercat,3.5,6.2,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2015,ART-001258,Tinariwen,4.2,5.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-001271,Total Babes,2.0,3.1,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2015,ART-001284,Tune-Yards,4.4,4.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-001285,Turnpike Troubadours,4.2,7.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-001288,Ty Segall,3.7,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-001305,Vetiver,3.4,3.6,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2015,ART-001308,Viet Cong,2.7,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-001318,Wand,3.1,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-001320,Mandolin Orange,3.0,5.6,Discovery,,class path booking window_dec,then-and-now extract: 2 peak counted window on the path
+2015,ART-001334,Whitey Morgan & the 78’s,2.9,5.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2015,ART-001344,William Tyler,2.3,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2015,ART-001349,Wolf People,3.2,4.4,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2016,ART-000002,10 String Symphony,2.5,2.5,,,class path booking window_dec,class path magnitude_dec
+2016,ART-000019,Adia Victoria,2.6,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000037,Alvvays,3.6,6.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000074,Beach House,4.8,6.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000098,Black Mountain,3.3,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000105,Blossom,1.0,3.2,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2016,ART-000121,Boulevards,2.9,3.9,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2016,ART-000153,C.W. Stoneking,3.8,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000174,Cass Mccombs,3.6,3.8,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2016,ART-000187,Chanti Darling,1.0,3.0,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2016,ART-000255,Cory Henry,3.4,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000278,Dan Deacon,3.7,4.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000283,Daniel Norgren,3.8,4.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000420,Ezra Furman,3.0,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000427,Federale,3.0,3.0,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2016,ART-000444,Foghorn Stringband,3.0,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000460,Fruit Bats,2.9,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000465,Futurebirds,3.3,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000481,Golden Rules,3.0,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000537,Hurray for the Riff Raff,3.7,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000539,I Draw Slow,3.0,3.4,,,class path booking window_dec,class path magnitude_dec
+2016,ART-000583,Jeff Tweedy,4.7,4.8,Legend,,class path booking window_dec,class path magnitude_dec
+2016,ART-000625,Joseph,2.6,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000638,Julia Holter,3.4,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000648,Kacy & Clayton,2.7,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000675,Kevin Morby,3.2,4.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000680,King Sunny Adé,3.3,4.4,Legend,,class path booking window_dec,class path magnitude_dec
+2016,ART-000696,La Luz,3.4,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000731,Lindi Ortega,3.1,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000770,Mac DeMarco,4.5,6.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000787,Margo Price,3.2,4.6,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2016,ART-000848,Moon Duo,3.3,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000855,Mount Moriah,2.8,2.9,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2016,ART-000865,My Bubba,1.8,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000867,Myke Bogan,1.0,3.0,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2016,ART-000903,Open Mike Eagle,3.0,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000921,Palehound,3.1,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000927,Patrick Watson,4.0,5.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-000967,Promised Land Sound,2.9,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-000968,Protomartyr,2.9,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-001084,Sir Richard Bishop,2.5,2.7,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-001145,Tennyson,1.0,3.5,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2016,ART-001149,Thao & The Get Down Stay Down,3.9,4.0,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2016,ART-001167,The Cairo Gang,2.4,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-001176,The Deslondes,3.0,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-001182,The Easy Leaves,3.6,3.6,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2016,ART-001193,The James Hunter Six,3.3,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-001205,The Oh Hellos,3.7,5.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-001236,The Wild Reeds,3.0,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-001241,The Woolen Men,3.0,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-001244,Thee Oh Sees,3.5,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-001273,Town Mountain,2.8,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-001288,Ty Segall,3.9,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2016,ART-001293,Ultimate Painting,2.8,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2016,ART-001306,VHÖL,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2016,ART-001327,Western Centuries,1.0,2.9,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2016,ART-001348,Wolf Parade,4.2,5.0,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2016,ART-001359,Yemen Blues,3.9,3.9,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2016,ART-001360,Yo La Tengo,4.2,4.6,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2017,ART-000005,1939 Ensemble,1.0,3.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 2 peak counted window on the path
+2017,ART-000011,A-WA,1.0,3.9,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2017,ART-000024,Aldous Harding,2.8,4.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000026,Alex Cameron,3.7,4.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000046,Andy Shauf,3.1,4.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000052,Anna & Elizabeth,1.9,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-000088,Big Thief,3.0,7.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000092,Billy Strings,2.9,8.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000097,Black Milk & Nat Turner,1.0,3.9,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2017,ART-000131,Brent Cobb,2.8,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000178,Cat Hoch,2.5,3.0,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),then-and-now extract: 4 peak of thin windows (under 3 sized shows)
+2017,ART-000189,Charles Bradley & His Extraordinaires,4.3,4.3,Legend,,class path booking window_dec,class path magnitude_dec
+2017,ART-000245,Coco Columbia,1.0,2.8,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2017,ART-000261,Courtney Granger,1.0,,Legend,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2017,ART-000262,Courtney Marie Andrews,2.7,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000300,Deer Tick,3.5,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000311,Dezarie,1.0,3.3,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2017,ART-000316,Dinosaur Jr.,4.5,5.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000372,Dori Freeman,3.1,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000377,Drive-By Truckers,4.4,4.9,Legend,,class path booking window_dec,class path magnitude_dec
+2017,ART-000384,Dungen,3.7,4.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000418,Ex Cult,3.0,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-000475,Ghost-Note,3.0,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000521,Hiss Golden Messenger,3.3,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000538,Huun-Huur-Tu,1.0,4.5,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2017,ART-000560,J. Mascis,3.5,4.0,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2017,ART-000571,Jalen Ngonda,2.0,5.4,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2017,ART-000573,James Elkington,1.0,2.2,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2017,ART-000580,Jay Som,3.1,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000622,Jonathan Richman,3.3,4.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000639,Julia Jacklin,3.0,4.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000649,Kaia Kater,1.0,3.4,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2017,ART-000668,Kelsey Waldon,2.6,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-000679,KING,3.6,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-000761,Lucy Dacus,3.1,6.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000763,Luke Bell,3.5,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-000769,M.A.K.U. Soundsystem,2.9,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000793,Marlon Williams,2.9,5.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000804,McTuff,4.2,3.0,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),then-and-now extract: 2 peak counted window on the path
+2017,ART-000806,Meatbodies,3.5,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-000817,Mic Capes,3.0,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-000850,Moorea Masa,1.0,2.4,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2017,ART-000944,Pinegrove,3.3,4.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-000965,Priests,3.6,3.6,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2017,ART-000976,Quiet Life,2.7,2.7,,,class path booking window_dec,class path magnitude_dec
+2017,ART-001012,Robyn Hitchcock,3.2,3.3,Legend,,class path booking window_dec,class path magnitude_dec
+2017,ART-001015,Ron Artis II,2.0,3.9,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2017,ART-001086,Skerik,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2017,ART-001114,Steve Gunn,3.0,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-001126,Sunflower Bean,3.3,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-001131,SUSTO,3.4,3.6,,,class path booking window_dec,class path magnitude_dec
+2017,ART-001135,Sweet Spirit,3.0,4.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-001140,Tank and the Bangas,3.2,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2017,ART-001175,The Desert Kind,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2017,ART-001196,"The Last Artful, Dodgr",1.0,3.0,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2017,ART-001256,Tim Darcy,1.0,2.4,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2017,ART-001288,Ty Segall,4.0,4.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-001292,Tyus,1.0,2.7,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2017,ART-001320,Mandolin Orange,3.5,5.6,Discovery,,class path booking window_dec,then-and-now extract: 2 peak counted window on the path
+2017,ART-001344,William Tyler,3.0,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-001349,Wolf People,2.6,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-001355,Xenia Rubinos,3.0,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2017,ART-001356,Y La Bamba,2.9,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000025,Alela Diane,2.8,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000042,Andrew Alli,1.0,4.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 4 peak of thin windows (under 3 sized shows)
+2018,ART-000077,Bedouine,2.7,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000078,Bee Bee Sea,2.6,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-000100,Black Pumas,1.0,6.6,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2018,ART-000142,Broken Social Scene,5.0,5.0,Legend,,class path booking window_dec,class path magnitude_dec
+2018,ART-000151,Built to Spill,4.0,4.4,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2018,ART-000190,Charley Crockett,3.5,6.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000234,Circuit des Yeux,3.1,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000249,Colter Wall,3.2,6.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000257,Michael Nau,2.9,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2018,ART-000271,Cut Worms,3.7,3.7,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-000274,DakhaBrakha,3.7,4.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000283,Daniel Norgren,3.6,4.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000285,Danny Barnes Trio,3.2,3.2,Legend,,class path booking window_dec,class path magnitude_dec
+2018,ART-000371,Dopey's Robe,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2018,ART-000420,Ezra Furman,3.2,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000451,Frazey Ford,3.8,4.5,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2018,ART-000479,Glorietta,1.0,3.6,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2018,ART-000498,Hailu Mergia,3.1,4.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000500,Haley Heynderickx,3.8,4.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-000507,Haram,1.0,3.8,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2018,ART-000532,House and Land,2.0,2.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-000540,I'm With Her,4.7,4.9,Legend,,class path booking window_dec,class path magnitude_dec
+2018,ART-000576,Jamila Woods,2.7,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000585,Jen Cloher,2.8,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-000612,John Craigie,2.4,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000627,Joshua Hedley,3.4,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-000655,Karl Blau,3.1,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-000677,Kikagaku Moyo,1.0,2.9,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2018,ART-000753,Lonnie Holley,2.5,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000757,Lost Bayou Ramblers,2.6,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000759,Low Cut Connie,3.0,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000781,Mapache,3.0,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-000789,Marisa Anderson,2.6,3.1,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2018,ART-000831,Milo,2.8,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000909,Orkesta Mendoza,3.4,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000912,Overcoats,3.0,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000928,Paul Cauthen,3.3,4.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-000936,Phil Cook,1.2,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-000938,Phosphorescent,3.8,4.4,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2018,ART-000983,Rasheed Jamal,1.0,3.0,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2018,ART-000994,Revel in Dimes,2.4,2.5,,,class path booking window_dec,class path magnitude_dec
+2018,ART-001006,Rising Appalachia,3.5,4.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-001030,Sam Amidon,3.0,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-001056,Sera Cahoone,3.1,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-001063,Shakey Graves,4.9,5.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-001071,Sheer Mag,3.2,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-001073,Shinyribs,3.3,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-001075,Shovels & Rope,3.6,4.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-001077,Sierra Hull,3.4,4.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-001126,Sunflower Bean,1.3,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-001161,The Blind Boys of Alabama,3.9,4.4,Legend,,class path booking window_dec,class path magnitude_dec
+2018,ART-001172,The Dead Tongues,3.1,3.8,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2018,ART-001231,The War and Treaty,2.7,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-001235,The Weather Station,2.5,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-001258,Tinariwen,4.4,5.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-001299,Valley Queen,2.8,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-001318,Wand,3.0,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2018,ART-001338,Wild Child,3.4,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2018,ART-001368,Zephaniah OHora,1.0,3.1,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2019,ART-000035,Altın Gün,3.6,5.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000068,B Boys,2.8,2.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000096,Black Belt Eagle Scout,4.2,3.8,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2019,ART-000111,Bodega,3.0,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000118,Bonny Light Horseman,2.4,4.3,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2019,ART-000154,Caamp,3.4,8.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000181,Cedric Burnside,3.2,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000250,Colton Turner,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2019,ART-000251,Cordovas,2.6,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000262,Courtney Marie Andrews,3.1,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000277,Damien Jurado,3.6,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000279,Dan Mangan,4.0,4.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000291,David Bragger & Susan Platz,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2019,ART-000294,David Nance Group,2.4,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000434,Flasher,2.9,2.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000460,Fruit Bats,3.3,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000470,Garrett T. Capps,2.7,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000480,Gold Star,2.9,2.9,,,class path booking window_dec,class path magnitude_dec
+2019,ART-000496,H.C. McEntire,3.3,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000516,Helena Deland,3.3,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000517,Help,1.0,3.1,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2019,ART-000544,Ibibio Sound Machine,3.2,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000603,JJUUJJUU,1.3,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000639,Julia Jacklin,3.2,4.8,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2019,ART-000643,Jupiter & Okwess,3.6,3.7,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000657,Karma Rivera,1.0,2.9,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2019,ART-000676,Khruangbin,4.5,6.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000701,Lambchop,4.1,4.4,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2019,ART-000712,Laura Veirs,3.2,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000713,Lauren Morrow,3.1,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000726,Lido Pimienta,3.0,4.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000760,Lucius,3.9,5.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000774,Makaya McCraven,3.3,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000794,Martha Scanlan,3.3,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2019,ART-000805,Mdou Moctar,3.3,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000813,Mereba,1.0,4.0,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2019,ART-000826,Mike and the moonpies,3.1,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000841,Miya Folick,3.6,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000851,&More,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2019,ART-000857,Mountain Man,3.7,3.7,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000872,Nap Eyes,2.7,2.7,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000878,Nathaniel Rateliff & The Night Sweats,5.7,8.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000906,Ora Cogan,2.5,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-000937,Phil Lesh & The Terrapin Family Band,4.9,4.9,Legend,,class path booking window_dec,class path magnitude_dec
+2019,ART-000961,Preservation Hall Jazz Band,3.3,4.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-000992,Reptaliens,2.7,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-001032,Sam Evian,2.5,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-001095,Sneaks,2.6,2.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-001096,Soft Kill,2.9,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-001120,Sudan Archives,4.1,4.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-001158,The Beths,2.6,4.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-001199,The Marías,3.3,6.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-001200,The Mellows,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2019,ART-001209,The Po' Ramblin' Boys,3.8,3.0,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2019,ART-001214,Richard Swift Hex Band,3.1,3.1,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2019,ART-001226,The Tender Things,1.0,4.1,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 4 peak of thin windows (under 3 sized shows)
+2019,ART-001273,Town Mountain,3.1,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-001290,Tyler Childers,4.5,10.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-001307,Viagra Boys,3.1,5.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-001311,Virginia Wing,2.5,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2019,ART-001314,Vivian Leva & Riley Calcagno,1.0,2.5,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2019,ART-001320,Mandolin Orange,3.8,5.6,Deep cut,,class path booking window_dec,then-and-now extract: 2 peak counted window on the path
+2019,ART-001361,YOB,3.3,4.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2019,ART-001363,Young Jesus,2.1,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-000007,79rs Gang,1.0,3.8,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2022,ART-000059,Armand Hammer,3.4,3.7,Deep cut,,class path booking window_dec,class path magnitude_dec
+2022,ART-000065,Automatic,2.9,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-000080,Bella White,2.4,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-000093,Billy Woods,1.0,3.8,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2022,ART-000151,Built to Spill,4.2,4.4,Legend,,class path booking window_dec,class path magnitude_dec
+2022,ART-000175,Cassandra Jenkins,3.2,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2022,ART-000181,Cedric Burnside,3.3,3.6,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000294,David Nance,3.0,3.4,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000299,Deeper,2.5,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2022,ART-000376,Dreckig,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2022,ART-000401,ELUCID,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2022,ART-000404,Emma Jean Thackray,3.7,4.2,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000426,Faye Webster,3.4,5.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-000428,FEELS,1.0,3.1,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2022,ART-000431,Feufollet,3.0,3.0,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000448,Frank Fairfield & Meredith Axelrod,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2022,ART-000449,Frankie and the Witch Fingers,2.9,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-000468,Gabe Lee,3.7,3.0,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2022,ART-000469,Garcia Peoples,2.4,2.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2022,ART-000483,Goth Babe,4.0,6.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-000493,Guerilla Toss,2.8,3.4,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000495,GZA,2.4,4.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-000537,Hurray for the Riff Raff,4.1,4.1,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000552,Inner Wave,3.8,4.2,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000564,Jackstraw,2.0,2.0,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000570,Jake Xerxes Fussell,3.2,3.4,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000659,Kassi Valazza,3.0,3.3,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2022,ART-000693,L'Rain,1.0,3.6,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2022,ART-000749,Lomelda,3.3,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-000786,Margo Cilker,2.9,3.5,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000788,Mariachi Tradición,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2022,ART-000820,Michael Rault,2.9,2.9,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000826,Mike and the moonpies,3.3,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-000854,MØTRIK,1.0,2.7,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2022,ART-000874,Nate Smith + KINFOLK,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2022,ART-000893,Nubya Garcia,3.5,4.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-000904,Operator Music Band,2.0,2.0,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000930,Pearl Charles,2.8,3.2,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000973,Quantic,3.7,4.2,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-000979,Rachel Baiman,3.2,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2022,ART-001004,Riley Downing,3.1,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-001017,Rosali,3.5,3.6,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-001026,S.G. Goodman,4.1,4.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2022,ART-001040,Sampa The Great,3.3,4.9,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-001101,Sons of Kemet,3.5,3.9,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-001102,Soul Glo,2.7,3.5,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-001124,sunbathe,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2022,ART-001133,Sweeping Promises,2.8,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2022,ART-001207,The Onlies,1.0,3.3,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 4 peak of thin windows (under 3 sized shows)
+2022,ART-001209,The Po' Ramblin' Boys,3.5,3.5,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2022,ART-001245,Thee Sacred Souls,2.8,7.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-001259,Tobacco City,1.0,3.2,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2022,ART-001286,TV Priest,2.7,2.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2022,ART-001298,Valerie June,1.5,4.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2022,ART-001314,Vivian Leva & Riley Calcagno,1.0,2.5,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2022,ART-001329,Wet Leg,2.9,7.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2022,ART-001357,Yasmin Williams,2.7,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000033,Allison de Groot & Tatiana Hargreaves,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2023,ART-000045,Andrew Marlin,2.9,3.5,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2023,ART-000141,Brittany Davis,1.0,3.1,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2023,ART-000152,Butcher Brown,3.3,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000176,Cat Clyde,3.1,3.7,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2023,ART-000262,Courtney Marie Andrews,3.2,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000302,Dehd,3.9,3.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-000403,Emily Nenni,3.3,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000438,Florist,3.0,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000467,GA-20,3.1,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-000472,Gel,2.7,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-000500,Haley Heynderickx,3.0,3.7,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-000526,Hooveriii,2.8,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-000549,Imarhan,3.3,4.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000562,Jackie Venson,3.3,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-000611,Joe Rainey,3.1,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-000699,Laith & The Texas Birds,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2023,ART-000707,Larry & Joe,1.0,3.1,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2023,ART-000718,Lee Fields,4.2,4.3,Legend,,class path booking window_dec,class path magnitude_dec
+2023,ART-000747,Logan Ledger,3.3,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2023,ART-000771,Madison Cunningham,3.7,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000772,Madison McFerrin,2.9,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-000814,Meridian Brothers,3.5,3.5,Legend,,class path booking window_dec,class path magnitude_dec
+2023,ART-000824,Mikaela Davis,3.2,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-000829,Mike Dillon's Punkadelic!,2.9,2.9,,,class path booking window_dec,class path magnitude_dec
+2023,ART-000842,MJ Lenderman,2.4,5.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000846,MonoNeon,3.4,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-000854,MØTRIK,1.0,2.7,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2023,ART-000856,Mountain Grass Unit,1.0,3.9,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2023,ART-000873,Nat Myers,2.4,4.0,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2023,ART-000883,Nick Shoulders,3.0,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000888,Nikki Nair,2.9,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000892,Novalima,3.5,3.5,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2023,ART-000895,Ocie Elliott,3.4,4.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-000907,Orchestra Gold,3.0,3.0,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2023,ART-000917,Pachyman,3.0,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-001000,Rich Ruth,2.0,3.8,Discovery,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2023,ART-001003,Riddy Arman,3.1,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-001048,Say She She,3.2,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-001059,Sgt. Papers,3.3,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-001090,Small Paul,1.0,2.4,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2023,ART-001109,Sprig of That,3.3,3.3,,,class path booking window_dec,class path magnitude_dec
+2023,ART-001151,The Altons,3.4,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-001195,The Kernal,3.0,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-001209,The Po' Ramblin' Boys,3.5,3.5,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2023,ART-001218,The Shivas,3.3,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-001247,Thee Sinseers,4.2,4.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-001251,They Hate Change,3.1,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-001260,TOBi,1.0,4.1,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2023,ART-001309,Vieux Farka Touré,3.3,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-001316,W.I.T.C.H.,3.2,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-001320,Watchhouse,4.8,5.0,Legend,,class path booking window_dec,class path magnitude_dec
+2023,ART-001322,Wayne Graham,2.6,3.0,,,class path booking window_dec,class path magnitude_dec
+2023,ART-001325,Wednesday,2.9,4.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2023,ART-001330,WHIMZ,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2023,ART-001347,Wine Lips,2.8,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2023,ART-001362,Yot Club,2.7,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000018,Adi Oasis,3.2,4.0,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000053,Anna Tivel,2.3,2.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000080,Bella White,3.1,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000090,Billie Marten,3.4,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000116,"Bonnie ""Prince"" Billy",3.2,5.0,Legend,,class path booking window_dec,class path magnitude_dec
+2024,ART-000248,Color Green,3.0,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000260,Courtney Barnett,3.8,5.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000284,Daniel Villarreal,2.9,2.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000297,Dean Johnson,2.7,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000385,Durand Jones,3.8,6.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000397,Elephant Revival,3.9,5.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000400,Ellis Bullard,3.1,3.1,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2024,ART-000413,Erin Rae,2.6,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000439,Florry,2.3,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000443,Foamboy,1.0,2.4,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2024,ART-000463,Fust,1.9,2.8,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2024,ART-000471,Geese,3.1,6.1,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000489,Greg Freeman,2.8,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000556,Irreversible Entanglements,2.4,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000559,J.D. Simo,3.1,3.5,,,class path booking window_dec,class path magnitude_dec
+2024,ART-000568,Jake Kohn,3.8,3.8,,,class path booking window_dec,class path magnitude_dec
+2024,ART-000584,Jeffrey Martin,2.7,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000593,Jess Williamson,2.7,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000603,JJUUJJUU,2.6,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000608,Joanna Sternberg,2.5,2.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000614,John Haywood,1.0,2.7,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2024,ART-000617,Johnny Franco,2.4,3.0,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2024,ART-000652,Kara Jackson,3.2,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000658,Kassa Overall,3.3,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000695,LA LOM,3.3,4.3,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000743,Lo Steele,1.0,2.7,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2024,ART-000746,Logan Halstead,2.7,3.0,,,class path booking window_dec,class path magnitude_dec
+2024,ART-000803,McKinley Dixon,2.8,2.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000809,Melissa Carper,2.9,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000840,Mitchum Yacoub,3.6,3.5,,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2024,ART-000881,New Constellations,1.0,4.7,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2024,ART-000918,PACKS,2.5,2.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-000919,Pahua,1.0,2.8,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2024,ART-000985,Ratboys,2.8,3.5,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-000998,Rhododendron,3.1,3.1,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2024,ART-001014,Rogê,3.9,3.9,Legend,,class path booking window_dec,class path magnitude_dec
+2024,ART-001038,Sami Braman,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2024,ART-001054,Searows,3.1,4.2,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-001089,Sluice,2.7,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-001155,The Barbaras,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2024,ART-001198,The Macks,2.7,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-001219,The Soul Rebels,3.3,3.3,Legend,,class path booking window_dec,class path magnitude_dec
+2024,ART-001249,Theo Lawrence,2.9,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-001252,This Is Lorelei,1.0,3.8,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2024,ART-001283,True Loves,3.1,3.5,,,class path booking window_dec,class path magnitude_dec
+2024,ART-001287,Two Runner,3.3,3.6,,,class path booking window_dec,class path magnitude_dec
+2024,ART-001310,Vincent Neil Emerson,3.2,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2024,ART-001321,Water From Your Eyes,3.3,3.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2024,ART-001343,Will Paquin,2.7,2.8,,,class path booking window_dec,class path magnitude_dec
+2025,ART-000039,Amos Heart,1.0,3.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2025,ART-000049,Angela Autumn,3.2,3.2,,,class path booking window_dec,class path magnitude_dec
+2025,ART-000051,Anna Butterss,2.5,3.0,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),then-and-now extract: 3 low-signal peak
+2025,ART-000079,Being Dead,2.6,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000084,Ben Seretan,1.9,2.0,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2025,ART-000106,Blu & Exile,3.1,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000230,Chris Acker,2.2,2.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000246,Colby T. Helms,2.7,2.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000254,Cory Hanson,2.8,2.9,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2025,ART-000294,David Nance,3.1,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000307,Derya Yıldırım,3.2,3.6,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2025,ART-000374,Dougie Poole Band,2.6,2.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000381,Dummy,2.9,2.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000389,East Nash Grass,3.3,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2025,ART-000400,Ellis Bullard,2.9,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000403,Emily Nenni,3.0,3.8,Discovery,,class path booking window_dec,class path magnitude_dec
+2025,ART-000417,Ethnic Heritage Ensemble,3.4,3.4,Legend,,class path booking window_dec,class path magnitude_dec
+2025,ART-000446,Forty Feet Tall,3.4,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000455,Frente Cumbiero,3.2,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000460,Fruit Bats,3.9,4.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000478,Glitterfox,3.2,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000487,Greensky Bluegrass,5.3,5.8,Legend,,class path booking window_dec,class path magnitude_dec
+2025,ART-000500,Haley Heynderickx,3.7,3.7,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000501,Hannah Cohen,2.9,3.5,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2025,ART-000535,Humbird,2.9,3.2,,,class path booking window_dec,class path magnitude_dec
+2025,ART-000551,Improvement Movement,2.9,3.3,,,class path booking window_dec,class path magnitude_dec
+2025,ART-000561,J.R.C.G.,2.4,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2025,ART-000567,Jake Blount,3.4,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000569,Jake Vaadeland,2.8,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000589,Jenny Don't And The Spurs,3.3,3.3,,,class path booking window_dec,class path magnitude_dec
+2025,ART-000602,Jimetta Rose & The Voices of Creation,2.4,2.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000624,Jonny’s Day Out,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2025,ART-000626,Josh Johnson,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2025,ART-000630,Jourdan Thibodeaux et les Rôdailleurs,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2025,ART-000659,Kassi Valazza,2.6,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000703,Laney Jones,2.5,3.6,Discovery,,class path booking window_dec,class path magnitude_dec
+2025,ART-000728,Lily Seabird,2.9,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000751,Lonesome Shack,2.7,2.7,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2025,ART-000895,Ocie Elliott,4.5,4.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000900,Olive Klug,2.8,2.9,,,class path booking window_dec,class path magnitude_dec
+2025,ART-000958,Portugal. The Man,5.4,5.4,Legend,,class path booking window_dec,class path magnitude_dec
+2025,ART-000996,Revival Season,3.1,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-000997,Reyna Tropical,3.0,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-001017,Rosali,2.7,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-001019,Rose City Band,3.1,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-001020,Rose Gerber,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2025,ART-001092,SML,1.0,3.6,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2025,ART-001121,Sugarlegg,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2025,ART-001130,Surprise Chef,3.1,3.6,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2025,ART-001138,Taj Mahal,3.5,4.7,Discovery,,class path booking window_dec,class path magnitude_dec
+2025,ART-001166,The Cactus Blossoms,3.0,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-001215,The Rumble,3.4,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2025,ART-001242,Thee Heart Tones,2.8,2.8,,,class path booking window_dec,class path magnitude_dec
+2025,ART-001243,Thee Marloes,3.6,3.2,Deep cut,,then-and-now extract: 3 thin booking-window rooms (under 3 sized shows),class path magnitude_dec
+2025,ART-001317,Wade Sapp,1.0,3.2,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 4 peak of thin windows (under 3 sized shows)
+2025,ART-001340,Wild Pink,2.8,2.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000014,AC Sapphire,2.6,2.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000015,Acid King,3.4,4.1,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000022,Portland Songwriters Guild: Aika Collins,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000025,Alela Diane,3.4,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000065,Automatic,3.0,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000073,Barna Howard,2.6,2.6,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000081,Ben Chapman,2.9,3.3,,,class path booking window_dec,class path magnitude_dec
+2026,ART-000123,Boy Golden,3.3,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000140,Briscoe,3.1,3.2,,,class path booking window_dec,class path magnitude_dec
+2026,ART-000149,Buddy Wynkoop,3.0,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000151,Built to Spill,3.9,4.1,Legend,,class path booking window_dec,class path magnitude_dec
+2026,ART-000186,Channing Wilson,2.9,2.9,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000240,Clinton Fearon,3.3,3.9,Discovery,,class path booking window_dec,class path magnitude_dec
+2026,ART-000256,Cosmic Tones Research Trio,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000272,D.K. Harrell,3.1,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000380,DUG,2.6,2.9,,,class path booking window_dec,class path magnitude_dec
+2026,ART-000386,Dylan Earl,1.9,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000395,El Khat,3.4,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000416,Esther Rose,2.8,2.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000421,Fabiano do Nascimento,3.0,3.3,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000422,Family Company,1.0,4.1,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2026,ART-000439,Florry,2.8,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000445,Folk Bitch Trio,3.1,3.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000446,Forty Feet Tall,2.5,2.7,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000459,Friendship,2.9,2.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000502,Hannah Frances,2.4,3.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000503,Hannah Hill,2.0,2.8,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000504,Hannah Juanita,2.5,3.3,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000523,Hogslop String Band,3.1,3.2,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000534,Hudson Freeman,2.5,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000624,Jonny’s Day Out,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000669,Ken Pomeroy,3.2,3.2,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000671,Kendall Lujan,2.4,2.4,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000690,Kyle Glenn,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000721,Leroy From The North,3.0,3.2,,,class path booking window_dec,class path magnitude_dec
+2026,ART-000734,Lisa Fitzgerald,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000765,Lynna Corinne,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000767,Lyrics Born,3.4,3.7,Legend,,class path booking window_dec,class path magnitude_dec
+2026,ART-000779,Mama Sam & the Jam,1.0,,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000783,Marcos Valle,3.5,3.9,Legend,,class path booking window_dec,class path magnitude_dec
+2026,ART-000792,Mark Tegio,1.0,2.7,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2026,ART-000797,Mary Halvorson,3.5,3.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000806,Meatbodies,3.1,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000812,mercury,3.3,3.6,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000814,Meridian Brothers,3.4,3.4,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000816,Mexican Institute of Sound,4.3,4.3,Discovery,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000875,Nathan Bowles,2.7,2.7,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000877,Nathan Earle,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000885,Nico Avery,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000897,Okzat-Ozkat,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000906,Ora Cogan,3.1,3.1,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000910,Orquestra Pacifico Tropical,3.0,3.0,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000945,PISS,2.3,3.8,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-000952,Portland Songwriters Guild: Friendmaker,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000953,Portland Songwriters Guild: Leo Moon,1.0,2.0,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 4 peak of thin windows (under 3 sized shows)
+2026,ART-000954,Portland Songwriters Guild: LINOY,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000955,Portland Songwriters Guild: Ronnie Carrier,1.9,1.9,,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000956,Portland Songwriters Guild: Shiloh Mae,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000957,Portland Songwriters Guild: Zach Markezich,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000963,PRESIDIO,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-000964,Prewn,1.0,2.8,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2026,ART-000974,Quasi,3.2,3.2,Legend,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-000988,Reb & the Good News,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-001005,Ringer & The Bells,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-001020,Rose Gerber,1.0,6.4,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 3 low-signal peak
+2026,ART-001024,Rumbo Tumba,3.4,3.4,,,class path booking window_dec,class path magnitude_dec
+2026,ART-001027,Sa-Roc,2.9,2.9,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-001033,Sam Gelband,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-001058,Setting,2.3,3.0,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-001059,Sgt. Papers,2.9,2.9,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec
+2026,ART-001063,Shakey Graves,4.5,4.8,Legend,,class path booking window_dec,class path magnitude_dec
+2026,ART-001113,Steve Earle,3.8,4.4,Discovery,,class path booking window_dec,class path magnitude_dec
+2026,ART-001143,Taylor Kingman and The Electric Skeleton,2.8,2.8,,,class path booking window_dec,class path magnitude_dec
+2026,ART-001147,Terror/Cactus,3.4,3.4,,,class path booking window_dec,class path magnitude_dec
+2026,ART-001151,The Altons,3.8,4.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-001164,The Brothers Comatose,3.7,3.8,,,class path booking window_dec,class path magnitude_dec
+2026,ART-001207,The Onlies,1.0,2.5,Deep cut,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),then-and-now extract: 4 peak of thin windows (under 3 sized shows)
+2026,ART-001220,The South Hill Experiment,2.5,2.5,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-001224,The Takes,3.0,3.0,,,class path booking window_dec,class path magnitude_dec
+2026,ART-001227,The Travelin' McCourys,3.5,3.6,Legend,,class path booking window_dec,class path magnitude_dec
+2026,ART-001239,The Womack Sisters,1.0,4.3,Discovery,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),class path magnitude_dec
+2026,ART-001247,Thee Sinseers,3.8,4.0,Deep cut,,class path booking window_dec,class path magnitude_dec
+2026,ART-001301,Portland Songwriters Guild: Vandana Prabhakar,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-001312,Vista House,1.0,,,yes,then-and-now extract: 5 floor (no sized room held at booking; small club assumed),
+2026,ART-001336,Widowspeak,3.0,3.0,Deep cut,,then-and-now extract: 2 at-festival score,class path magnitude_dec

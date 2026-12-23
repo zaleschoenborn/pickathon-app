@@ -117,35 +117,33 @@ def season_page(y):
     # today = its newest point magnitude_dec, both from the live Class path by window file (CURRENT.md), extracted to
     # stream/tn_booking_vs_now_all_v1.json. No booking row counts as 1. Gold + up mark when today - billed >= 1.0 (no today value, no gold).
     # One shared size scale for both views (2.0 to the year's biggest value), names 20px to 50px on desktop; never a smaller name above a bigger one.
-    # Dec 23 (design_studio-1093, artist_classification-459..474): then and now come from Artist Classification's then-and-now
-    # extract (newest stream/then_now_all_years_v*.csv, built from the class table and path pointers), joined by ART through
-    # the live class table, never by name. then = booking rooms ladder, now = peak magnitude (never the newest window).
-    # A "5 floor" value (no sized room held) only places an act; it never earns the gold up mark. Cautions rows stay out of the order.
-    global _TN6, _TNC, _YART
-    if '_TN6' not in globals():
-        import glob as _g, csv as _c
-        _TN6, _TNC, _YART = {}, set(), {}
-        _fs = sorted(_g.glob(ROOT + 'stream/then_now_all_years_v*.csv'), key=lambda f: int(re.search(r'_v(\d+)\.csv$', f).group(1)))
-        if _fs:
-            for _r in _c.DictReader(open(_fs[-1], encoding='utf-8-sig')):
-                _f = lambda v: float(v) if v not in ('', None) else None
-                _TN6[(_r['year'], _r['art_id'])] = (_f(_r['then_dec']), _f(_r['now_dec']), 'floor' in (_r['then_basis'] or ''), 'floor' in (_r['now_basis'] or ''))
-            _cf = _fs[-1].replace('then_now_all_years_', 'then_now_cautions_')
-            if os.path.exists(_cf):
-                _TNC = {(_r['year'], _r['art_id']) for _r in _c.DictReader(open(_cf, encoding='utf-8-sig')) if 'soft' in _r.get('caution', '').lower() or 'hold' in _r.get('caution', '').lower()}
-        _ctf = _CT
-        if os.path.exists(_ctf):
-            for _r in _c.DictReader(open(_ctf, encoding='utf-8-sig')):
-                if _r.get('art_id'): _YART[(_r['year'], (_r['act'] or '').strip().lower())] = _r['art_id'].split(';')[0].strip()
+    # Dec 23 (Zale 13:41, design_studio-1150): then, now and the class label come from cover_data.py, which reads Artist
+    # Classification's live class path through its pointer and joins on art_id + year. A name only finds the act's art_id.
+    # A floor value (no sized room held) only places an act; it never earns the gold up mark. Artist Classification's
+    # caution rows (a soft "now" resting on one or two shows) stay out of the now order.
+    global _CD, _CD_ART, _CD_SRC, _TNC, _CD_MISS
+    if '_CD' not in globals():
+        import glob as _g, csv as _c, cover_data as _cdm
+        _CD, _CD_ART, _CD_SRC = _cdm.load()
+        _TNC, _CD_MISS = set(), []
+        _cfs = sorted(_g.glob(ROOT + 'stream/then_now_cautions_v*.csv'), key=lambda f: int(re.search(r'_v(\d+)\.csv$', f).group(1)))
+        if _cfs:
+            _TNC = {(_r['year'], _r['art_id']) for _r in _c.DictReader(open(_cfs[-1], encoding='utf-8-sig')) if 'soft' in _r.get('caution', '').lower() or 'hold' in _r.get('caution', '').lower()}
+    import cover_data as _cdm
     def _art(n):
-        return _YART.get((str(y), n.lower())) or _YART.get((str(y), _ORIG.get(n, n).lower()))
+        a = (_CD_ART.get((str(y), _cdm.squeeze(n))) or _CD_ART.get((str(y), _cdm.squeeze(_ORIG.get(n, n))))
+             or _CD_ART.get(('', _cdm.squeeze(n))) or _CD_ART.get(('', _cdm.squeeze(_ORIG.get(n, n)))))   # the year's class table first, then Lineup's lookup
+        if not a and (str(y), n) not in _CD_MISS:
+            _CD_MISS.append((str(y), n)); print('cover_data: no art_id for %s %r (name not in the class table for that year)' % (y, n))
+        return a
+    def _cd(n):
+        return _CD.get((str(y), _art(n) or '')) or {}
     def _tv(n):
-        v = _TN6.get((str(y), _art(n) or ''))
+        v = _cd(n)
         if not v: return (None, None)
-        return (v[0], None if (str(y), _art(n)) in _TNC else v[1])
+        return (v['then'], None if (str(y), v['art_id']) in _TNC else v['now'])
     def _tfloor(n):
-        v = _TN6.get((str(y), _art(n) or ''))
-        return bool(v and v[2])
+        return bool(_cd(n).get('floor'))
     measured = ranked and int(y) >= 2009 and any(_tv(x['n']) != (None, None) for x in music)
     TB = {x['n']: (_tv(x['n'])[0] or 1.0) for x in music}
     TNw = {x['n']: _tv(x['n'])[1] for x in music}
@@ -161,6 +159,7 @@ def season_page(y):
     if measured and str(y) not in POSTER_ORDER_YEARS:
         thenL = [x['n'] for x in sorted(music, key=lambda x: (-(TB[x['n']] or 0), _po[x['n']]))]
     nowL = [x['n'] for x in sorted(music, key=lambda x: (-(TNw[x['n']] or 0), _po[x['n']]))] if measured else [x['n'] for x in music]
+    _feat = set(nowL[:8]) if measured else set()   # the featured eight: top eight by peak (design_studio-1147)
     names = []
     for n in (thenL[:9] + (nowL[:9] if measured else thenL[9:11])):   # Dec 20 (ds-801 #4): the phone shows nine each way, as the mock  # phone shows the top four (clear of the ring)
         if n not in names: names.append(n)
@@ -185,8 +184,10 @@ def season_page(y):
     for n in names:
         up = measured and TNw[n] is not None and TNw[n] - TB[n] >= 1.0 and not _tfloor(n)
         pmax = 16 + (max(zT[n], zN[n]) - 20) * .45
+        _c = _cd(n)   # data-cls, data-then, data-now, data-feat and data-id are the cover's data, straight from cover_data (never typed)
         sp += ('<a class="ssn%s%s%s" href="#" data-t="' + str(_tier.get(n, 4)) + '" data-art="%s" data-an="%s" data-ay="%s" '
-               'style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
+               + 'data-id="%s" data-cls="%s" data-then="%s" data-now="%s"%s ' % (_c.get('art_id', ''), E(_c.get('cls', '')), _c.get('then', ''), '' if _c.get('now') is None else _c.get('now', ''), ' data-feat="1"' if n in _feat else '')
+               + 'style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
             ' up' if up else '', ' xt' if tr[n] >= 9 else '', ' xn' if nrk[n] >= 9 else '', _aslug(n), E(n), y,
             min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * max(zT[n], zN[n]) + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.8 * pmax + 1)), zT[n], zN[n], dT[n], dN[n], pT[n], pN[n], E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
     nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (max(dHt, dHn), max(pHt, pHn))
@@ -200,7 +201,7 @@ def season_page(y):
     # opening's own type, "Read the summer" is a second gold action beside "Play all"; the story opens in a panel. Nothing between the black and the lineup.
     # Dec 12 19:03 (Zale): no year text on the page. The story is the act cards (before and after) and the right people in the top photos.
     _hk = _rm = ''
-    h += ('<section class="ss-op%s" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
+    h += ('<section class="ss-op%s" data-y="%s" data-src="' + E('then and now: %s; season_page.py; built %s; checks passed' % (_CD_SRC, __import__('datetime').date.today().isoformat())) + '" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="%s" role="button" tabindex="0" aria-label="Play the summer of %s">%s</span>'
           '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s</div>'
           '<div class="ss-r">%s<div class="ssns" %s>%s</div></div><i class="ss-st"></i></section>') % (
