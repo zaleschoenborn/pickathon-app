@@ -881,6 +881,20 @@ function glSync() {
 }
 watchHero();
 /* Dec 19 (Zale 10:48): the player's series "Read more" opens that series' page here */
+/* Dec 24 (design_studio-1199 ask b, Zale's Watch flow): a shared #/watch?s=<Series>&y=<year>[&u=<episode>] link opens that series page
+   (at that season) under whatever the player does with it, so closing or minimizing the player leaves the visitor on the series,
+   with Back returning to Watch. Runs once, shortly after the page is drawn; does nothing when a series view is already open. */
+function sxFromLink() {
+  try {
+    /* the app's router clears the ?s=&y=&u= part of the address before this file loads, so whoever reads the link first leaves it in
+       window.__pkWatchLink = {s, y, u} (asked of Site Build and Design Studio, Dec 24); the address itself is read when it is still there */
+    var m = String(location.hash || '').match(/^#\/watch\?(.*)$/), q = window.__pkWatchLink || {}; if (VIEW || (!m && !q.s)) return;
+    if (m) { q = {}; m[1].split('&').forEach(function (kv) { var p = kv.split('='); q[p[0]] = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); }); }
+    if (q.s && window.__sxOpenShow) window.__sxOpenShow(q.s, q.y || undefined);
+  } catch (x) {}
+}
+setTimeout(sxFromLink, 900);
+try { window.__sxFromLink = sxFromLink; } catch (x) {}
 window.__sxOpenShow = function (t, y) { var cx = D.ch.filter(function (c) { return c.t === t; })[0]; if (cx) { STACK.push(snap()); open('chan', vChan(cx.id), drawChan); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} return true; } var sh = -1; for (var k in SH) { if (SH[k] && SH[k].t === t) { sh = +k; break; } } if (sh < 0) return false;
   var ys = years(sh); y = String(y || ''); if (ys.indexOf(y) < 0) y = ys[0]; CUR = { sh: sh, y: y }; STACK.push(snap()); open('show', vShow(sh, y), drawSeason); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} return true; };
 /* desktop: rows run on past the page column to the screen's right edge (Zale Dec 7 01:05); the first tile stays on the content edge */
