@@ -8416,6 +8416,12 @@
       /* Dec 20 14:48 (Zale sent the live look): the blend is restored exactly as live had it (no dark backing, the blurred color
          may bleed up behind the bottom of the video); only the 13:01 flat band is removed */
       '.pk-gbc.is-play{pointer-events:none}.pk-gbc.is-play .sc,.pk-gbc.is-play .top .gc,.pk-gbc.is-play .gsl{pointer-events:auto}',
+      /* Dec 24 (Zale 13:07, iPhone: "I hit pause and the screen froze. I couldn't scroll down anymore"): the one-sheet player (html.s1) lets
+         touches through the overlay and gives them back to the card's parts, but only while the card says is-play. Pause drops is-play, so
+         the notes, the top buttons and the ring on the photo all stopped taking touches and the page underneath scrolled instead. A card
+         that is up and not playing takes its own touches. */
+      'html.s1 body .pk-vo.pk-gb:not(.pk-vo-dock) .pk-gbc:not(.is-play):not(#pkz#pkz),html.s1 body .pk-vo.pk-gb:not(.pk-vo-dock) .pk-gbc:not(.is-play) .sc:not(#pkz#pkz),html.s1 body .pk-vo.pk-gb:not(.pk-vo-dock) .pk-gbc:not(.is-play) .top .gc:not(#pkz#pkz),html.s1 body .pk-vo.pk-gb:not(.pk-vo-dock) .pk-gbc:not(.is-play) .gplay:not(#pkz#pkz){pointer-events:auto!important}',
+      /* his "my Tickets popped through the bottom where the navigation was" is the same fault: his swipes reached Home underneath, which scrolled to its ticket panel */
       '.pk-gbc .ctl .pp svg{margin-left:2px}.pk-gbc.is-play .ctl .pp svg{margin-left:0}',
       '.pk-gbc button:focus-visible{outline:2px solid var(--ds-gold);outline-offset:2px}',
       /* Zale Dec 19 20:44 (B): playing and scrolled into the notes, the card slims to one row pinned under the video */
