@@ -1,79 +1,105 @@
-"""Series photo reels: the picture for each of the eight acts a series page rotates through.
+"""Series photo reels: the picture for each of the eight acts a series page rotates through (Zale, Dec 24).
 
-The eight are the series' own rotating eight (lx/series_eight.json, written by stream.py). Each gets its picture in this order:
-1. Photo Catalog's ranked photo for that act's LISTING at that stage (the episode's set_id in the Video Ledger index), rank 1 first.
-2. A photo of the act that year taken AT the series' own place (session places have no listing): for a session only one Zale
-   rated 4 or 5, so a backstage portrait never replaces the session itself.
-3. The episode's own picture (the session frame the tile already uses).
-Wide frames before tall ones; no photo twice. The rank list is read at build time (PK_PHOTO_RANK), never copied by hand.
+The eight are the series' own rotating eight (lx/series_eight.json, written by stream.py). Pictures are made by their owners in one
+standard, never picked or cropped here (Zale 10:52):
+  - Photo Catalog: one 1600x900 photo per act, cut around the face (work/photo_catalog/series_reels: the newest series_reels_*.csv
+    and reel_1600x900/<PHO>.jpg). Folder given in PK_REEL_PHOTOS.
+  - Video Catalog: a clean frame from the film where the tile picture was bad (work/video_catalog/reel_frames_dec24: the csv keyed by
+    vid and <VID>.jpg). Folder given in PK_REEL_FRAMES.
+A session or non-music slide with neither keeps the episode's own picture. A STAGE slide with no Photo Catalog photo is left out, and
+an act Photo Catalog cut for that series outside the eight fills the gap (the swap list is ledger/series_reels_swaps.csv).
 
-Writes  lx/series_reels.json  and  ledger/series_reels_photos.csv (photos that need a 1600 px web copy, with their Dropbox paths)
+Writes  lx/series_reels.json, web copies in tools/lineup_2027_r1/img/reels/, ledger/series_reels_swaps.csv
+Without the two folders the published reels are left as they are.
 """
-import csv, glob, json, os, re, sys
+import csv, glob, json, os, sys
 from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__)); LX = os.path.join(HERE, '..', '..', '..', 'lx')
-RANK = os.environ.get('PK_PHOTO_RANK') or os.path.join(HERE, 'masters', 'listing_photo_rank_reel_extract.csv')
-WEB = os.path.join(HERE, '..', 'img', 'reels')   # web copies, 1600 px on the long side (stand-ins until Photo Catalog's standard reel pictures arrive)
+PHOTOS = os.environ.get('PK_REEL_PHOTOS', ''); FRAMES = os.environ.get('PK_REEL_FRAMES', ''); RANK = os.environ.get('PK_PHOTO_RANK', '')
+WEB = os.path.join(HERE, '..', 'img', 'reels'); WEBURL = 'tools/lineup_2027_r1/img/reels/'
+STAGES = {'Galaxy Barn': ['Galaxy Barn', 'The Galaxy Barn'], 'Woods Stage': ['Woods', 'Woods Stage'], 'Lucky Barn': ['Lucky Barn', 'Lucky'],
+          'Paddock': ['Paddock'], 'Cherry Hill': ['Cherry Hill'], 'Grove': ['Grove'], 'Windmill': ['Windmill'],
+          'Treeline Stage': ['Treeline Stage', 'Treeline Stage & Lounge', 'Tree Line Stage'], 'Starlight Stage': ['Starlight Stage'],
+          'Mt Hood Stage': ['Mt Hood Stage', 'Mountain View', 'Mountain Stage']}
 
-# which photo places belong to which series (place names as Photo Catalog writes them)
-PLACES = {
-    'Slab Sessions': ['Slab'], 'Pumphouse Sessions': ['Pumphouse'], 'Edge Sessions': ['Edge'], 'Luna Sessions': ['Luna'],
-    'Old Growth Sessions': ['Old Growth', 'Logging Road'], 'On The Farm Sessions': ['On The Farm'], 'Bunny Glade': ['Bunny Glade'],
-    'Galaxy Barn': ['Galaxy Barn', 'The Galaxy Barn'], 'Woods Stage': ['Woods', 'Woods Stage'], 'Lucky Barn': ['Lucky Barn', 'Lucky'],
-    'Paddock': ['Paddock'], 'Cherry Hill': ['Cherry Hill'], 'Grove': ['Grove'], 'Windmill': ['Windmill'],
-    'Treeline Stage': ['Treeline Stage', 'Treeline Stage & Lounge', 'Tree Line Stage'], 'Starlight Stage': ['Starlight Stage'],
-    'Mt Hood Stage': ['Mt Hood Stage'],
-}
+
+def web_copy(src, name):
+    """one published size: 1600 wide at most, progressive JPEG; made once per source file"""
+    from PIL import Image
+    os.makedirs(WEB, exist_ok=True); dst = os.path.join(WEB, name + '.jpg')
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+        im = Image.open(src).convert('RGB'); im.thumbnail((1600, 1600), Image.LANCZOS); im.save(dst, quality=66, progressive=True)
+    from PIL import Image as I
+    return WEBURL + name + '.jpg', I.open(dst).size
 
 
 def main():
-    if not os.path.exists(RANK):   # the ranked list lives in Dropbox (Photo Catalog); without it the published reels stay as they are
-        print('series_reels: no rank list here (set PK_PHOTO_RANK); lx/series_reels.json left as it is'); return
+    if not (os.path.isdir(PHOTOS) and os.path.isdir(FRAMES)):
+        print('series_reels: PK_REEL_PHOTOS / PK_REEL_FRAMES not set here; lx/series_reels.json left as it is'); return
     eight = json.load(open(os.path.join(LX, 'series_eight.json'), encoding='utf-8'))['series']
-    L = defaultdict(list); A = defaultdict(list)
-    for r in csv.DictReader(open(RANK, encoding='utf-8-sig')):
-        (L if r['target_kind'] == 'listing' else A)[r['target_id']].append(r)
+    w = json.load(open(os.path.join(LX, 'watch_eps.json'), encoding='utf-8')); shows = [s['t'] for s in w['sh']]
     idx = {}
     for r in csv.DictReader(open(os.path.join(HERE, 'stream', 'video_find_index.csv'), encoding='utf-8')):
         for k in ('V' + r['vimeo_id'], 'Y' + r['youtube_id']):
             if len(k) > 1: idx.setdefault(k, r)
-    wide = lambda r: (0 if r['shape'] != 'tall' and not (r['w'] and r['h'] and int(r['h']) > int(r['w'])) else 1, int(r['rank']))
-    # originals not found on Zale's computer when the web copies were made: skipped, the next ranked photo is taken
-    _nf = os.path.join(HERE, 'masters', 'reel_originals_not_found.txt')
-    used = {l.strip() for l in open(_nf)} if os.path.exists(_nf) else set()
-    used = {p for p in used if not os.path.exists(os.path.join(WEB, p + '.jpg'))}; out = {}; need = []
+    pc = defaultdict(list)   # series -> Photo Catalog rows with a picture
+    for r in csv.DictReader(open(sorted(glob.glob(os.path.join(PHOTOS, 'series_reels_*draft*.csv')))[-1], encoding='utf-8-sig')):
+        if r['file'] and os.path.exists(os.path.join(PHOTOS, 'reel_1600x900', r['pho_id'] + '.jpg')): pc[r['series']].append(r)
+    fr = {r['vid']: r for r in csv.DictReader(open(glob.glob(os.path.join(FRAMES, '*.csv'))[0], encoding='utf-8-sig'))
+          if r['result'] == 'frame delivered' and os.path.exists(os.path.join(FRAMES, r['vid'] + '.jpg'))}
+    out = {}; swaps = []; keep = set()
     for s, rows in eight.items():
         if s in ('Discoveries', 'Legends', 'Deep cuts'): continue
-        stage = s in PLACES and 'Sessions' not in s and s != 'Bunny Glade'
-        slides = []
+        slides = []; have = {(r['act'], r['year']): r for r in pc[s]}; used = set()
+        def photo(d, r):
+            url, sz = web_copy(os.path.join(PHOTOS, 'reel_1600x900', r['pho_id'] + '.jpg'), r['pho_id']); keep.add(r['pho_id'] + '.jpg')
+            d.update(how='Photo Catalog', pho=r['pho_id'], img=url, pos='%s%% %s%%' % (r['focus_x_pct'] or 50, r['focus_y_pct'] or 40), credit=r['credit'], zale=r['zale'], w=sz[0], h=sz[1])
         for x in rows:
             v = idx.get(x['u'].split('/')[0]) or {}
-            ph = None; how = 'episode picture'
-            c = sorted([r for r in L.get(v.get('set_id') or '-', []) if r['pho_id'] not in used], key=wide)
-            if c and stage: ph, how = c[0], 'listing photo'
-            if not ph and s in PLACES:
-                c = [r for r in A.get('%s|%s' % (v.get('art_id'), x['year']), []) if r['place'] in PLACES[s] and r['pho_id'] not in used
-                     and (stage or (r['zale_rating'] or '0') >= '4')]
-                c.sort(key=wide)
-                if c and wide(c[0])[0] == 0: ph, how = c[0], 'photo at the place'
-            d = {'u': x['u'], 'act': x['act'], 'slug': x['slug'], 'song': x['song'], 'year': x['year'], 'episode': x['episode'], 'how': how}
-            if ph:
-                used.add(ph['pho_id']); have = os.path.exists(os.path.join(WEB, ph['pho_id'] + '.jpg'))
-                d.update(pho=ph['pho_id'], img=('tools/lineup_2027_r1/img/reels/%s.jpg' % ph['pho_id']) if have else x['img'], pos=('%s%% %s%%' % (ph['face_x_pct'], ph['face_y_pct'])) if ph['face_x_pct'] and have else x['pos'],
-                         credit=ph['credit'], zale=ph['zale_rating'], web_copy=have)
-                need.append([s, x['act'], x['year'], ph['pho_id'], 'yes' if have else 'no', ph['zale_rating'], ph['shape'], ph['dropbox_path']])
-            else: d.update(img=x['img'], pos=x['pos'])
+            d = {'u': x['u'], 'act': x['act'], 'slug': x['slug'], 'song': x['song'], 'year': x['year'], 'episode': x['episode']}
+            r = have.get((x['act'], x['year']))
+            if r: photo(d, r); used.add((x['act'], x['year']))
+            elif v.get('vid') in fr:
+                url, sz = web_copy(os.path.join(FRAMES, v['vid'] + '.jpg'), v['vid']); keep.add(v['vid'] + '.jpg')
+                d.update(how='Video Catalog frame', vid=v['vid'], img=url, pos='50% 40%', w=sz[0], h=sz[1])
+            elif s in STAGES: swaps.append([s, x['act'], x['year'], 'left out: no wide photo of this set on this stage', '']); continue
+            else: d.update(how='episode picture', img=x['img'], pos=x['pos'])
             slides.append(d)
+        # an act Photo Catalog cut for this series outside the eight fills a gap (its episode is found by act and year)
+        for (a, y), r in have.items():
+            if len(slides) >= 8 or (a, y) in used: continue
+            si = shows.index(s); ep = [e for e in w['e'] if e[3] == si and e[4] >= 0 and w['ar'][e[4]][0] == a and str(e[2]) == y]
+            if not ep: continue
+            e = ep[0]; d = {'u': e[0], 'act': a, 'slug': w['ar'][e[4]][1], 'song': e[1], 'year': y, 'episode': e[8]}; photo(d, r); slides.append(d)
         out[s] = {'slides': slides}
-    json.dump({'rule': 'series photo reels: the rotating eight, each with its listing photo, a photo at the place, or the episode picture', 'series': out},
+    # replacements to ask Photo Catalog for: the next acts of the series (episode order) with a wide ranked photo on that stage
+    if os.path.exists(RANK):
+        L = defaultdict(list)
+        for r in csv.DictReader(open(RANK, encoding='utf-8-sig')):
+            if r['target_kind'] == 'listing': L[r['target_id']].append(r)
+        for s in STAGES:
+            short = 8 - len(out.get(s, {}).get('slides', [])); si = shows.index(s) if s in shows else -1
+            if short <= 0 or si < 0: continue
+            inn = {x['act'] for x in out[s]['slides']} | {r[1] for r in swaps if r[0] == s}; c = []
+            for e in sorted([e for e in w['e'] if e[3] == si and e[4] >= 0], key=lambda e: (e[8] or 99, -int(e[2]))):
+                a = w['ar'][e[4]][0]; v = idx.get(e[0].split('/')[0]) or {}
+                ph = [r for r in L.get(v.get('set_id') or '-', []) if r['place'] in STAGES[s] and (r['shape'] == 'wide' or (r['w'] and r['h'] and int(r['w']) > int(r['h'])))]
+                if a in inn or not ph: continue
+                inn.add(a); c.append([s, a, str(e[2]), 'swap in: wide photo held', ph[0]['pho_id']])
+                if len(c) >= short + 1: break
+            swaps += c
+    json.dump({'rule': 'series photo reels: the rotating eight; pictures by Photo Catalog (1600x900) and Video Catalog (frames); rebuilt every build', 'series': out},
               open(os.path.join(LX, 'series_reels.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    for f in os.listdir(WEB):   # only pictures in use stay published
+        if f not in keep: os.remove(os.path.join(WEB, f))
     os.makedirs(os.path.join(HERE, 'ledger'), exist_ok=True)
-    wr = csv.writer(open(os.path.join(HERE, 'ledger', 'series_reels_photos.csv'), 'w', newline='', encoding='utf-8'))
-    wr.writerow(['series', 'act', 'year', 'pho_id', 'web_copy_held', 'zale_rating', 'shape', 'dropbox_path']); wr.writerows(need)
+    wr = csv.writer(open(os.path.join(HERE, 'ledger', 'series_reels_swaps.csv'), 'w', newline='', encoding='utf-8'))
+    wr.writerow(['series', 'act', 'year', 'what', 'ranked_pho_seen']); wr.writerows(swaps)
     for s, v in out.items():
         c = defaultdict(int)
         for x in v['slides']: c[x['how']] += 1
-        print('%-22s %d slides' % (s, len(v['slides'])), dict(c), 'web copies missing', sum(1 for x in v['slides'] if x.get('pho') and not x['web_copy']))
+        print('%-22s %d slides' % (s, len(v['slides'])), dict(c))
+    print('web copies', len(keep), 'MB %.1f' % (sum(os.path.getsize(os.path.join(WEB, f)) for f in os.listdir(WEB)) / 1e6), '| left out', sum(1 for r in swaps if r[3].startswith('left')), '| swap candidates', sum(1 for r in swaps if r[3].startswith('swap')))
 
 
 if __name__ == '__main__': main()

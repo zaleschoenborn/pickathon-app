@@ -9,7 +9,7 @@ export PATH="${PK_ESBUILD_BIN:-/tmp/node_modules/.bin}:$PATH"
 cd "$HERE"
 python3 build.py                 # 1. every page as one big file (tools/lineup_2027_r1/index.html) and the Watch data
 python3 series_build_data.py     # 2. the design-build series for Watch
-python3 series_reels.py          #    the photo reel for each series page (needs PK_PHOTO_RANK; skips itself without it)
+python3 series_reels.py          #    the photo reel for each series page (needs PK_REEL_PHOTOS and PK_REEL_FRAMES; skips itself without them)
 cd "$REPO"
 python3 "$HERE/port.py"          # 3. split that file into what the site loads: lx/s27.html, lx/y<year>.html, lx/a/<artist>.html, lx/lx.js
 git checkout -- lx/arc_tl.json   #    (the Archive's own timeline file belongs to the Archive page; port.py must not change it)
