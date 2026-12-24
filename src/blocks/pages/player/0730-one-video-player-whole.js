@@ -5939,7 +5939,7 @@
     try { if (fr.webkitShowPlaybackTargetPicker) { fr.webkitShowPlaybackTargetPicker(); return; } } catch (x) {}
     try { var p = fr.remote.prompt(); if (p && p.catch) p.catch(function () {}); } catch (x) {}
   }
-  setInterval(function () { try { var cb = box && box.querySelector('.pk-cast'); if (cb) cb.hidden = !phCastOk(); } catch (x) {} }, 1000);
+  setInterval(function () { try { var ok9 = phCastOk(), cb = box && box.querySelector('.pk-cast'); if (cb) cb.hidden = !ok9; var dv9 = o && o.querySelector('.pk-gbm .dv'); if (dv9) dv9.hidden = !ok9; } catch (x) {} }, 1000);
   function phPPsync() {
     if (!o) return;
     __dsT(o, 'ds-mp', !!PH.paused);   /* a paused mini player can be put away: its X shows in the list button's place */
@@ -8413,8 +8413,11 @@
     g.appendChild(pin);
     /* the mini player (pull down while playing): the small video stays where the dock puts it; beside it Now playing, the band, star, pause */
     var m = GB.mini = phEl('div', 'pk-gbm');
-    m.innerHTML = '<i class="mh" aria-hidden="true"></i><button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Up next">' + GBI.q + '</button><div class="pr" aria-hidden="true"><i></i></div>';
+    m.innerHTML = '<i class="mh" aria-hidden="true"></i><button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="qu pk-cast dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Up next">' + GBI.q + '</button><div class="pr" aria-hidden="true"><i></i></div>';
     o.appendChild(m);
+    /* Dec 23 (Zale, video_controls_spec rules 8 and 9): the phone bar carries one device button (shown only when this video can go to a
+       TV or speaker) and no Next; the next band is a sideways swipe */
+    m.querySelector('.dv').onclick = function (e) { e.stopPropagation(); phCast(); };
     m.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     /* the X that clears a kept player (shown only when you came back to it paused); pressing play keeps it and the X goes away */
     var px = document.createElement('button'); px.type = 'button'; px.className = 'ds-px'; px.setAttribute('aria-label', 'Clear the player');
@@ -9532,6 +9535,7 @@
       '.pk-gbm .ds-gt:not(#pkz){font-size:16px;line-height:1.1;white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.pk-gbm .ds-gk{margin-bottom:3px}.pk-gbm .ds-gk .mk:not(#pkz){letter-spacing:.06em;overflow:visible;text-overflow:clip}',
       '.pk-vo.pk-gb.pk-vo-dock .pk-vo-x:not(#pkz#pkz){display:none!important}',
       /* Dec 20 14:33 (Zale): minimized, the bar turns to glass and shows a bigger handle */
+      '@media (max-width:899px){.pk-gbm .nx:not(#pkz#pkz#pkz){display:none!important}}.pk-gbm .dv[hidden]:not(#pkz){display:none!important}',
       '.pk-gbm .qu{width:40px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}',
       '.pk-gbm .ds-px{display:none;width:40px;height:44px;flex:none;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}.pk-gbm .ds-px svg{width:22px;height:22px}',
       '.pk-vo.ds-mp .pk-gbm .ds-px:not(#pkz#pkz){display:grid!important}.pk-vo.ds-mp .pk-gbm .qu:not(#pkz#pkz){display:none!important}' +
