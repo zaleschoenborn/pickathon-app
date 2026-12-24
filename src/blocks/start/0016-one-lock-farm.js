@@ -156,7 +156,8 @@
       var dr = document.createElement('div'); dr.className = 's1dr'; dr.setAttribute('role', 'tablist'); dr.setAttribute('aria-label', 'Days');
       hero.appendChild(C);   /* into the page: its own scroll carries the panel */
       W = { g: g, C: C, sc: sc, hero: hero, lu: lu, B: B, dr: dr, ph: g.querySelector('.pkgl-ph') };
-      sc.addEventListener('scroll', docked, { passive: true });
+      /* Studio check Dec 23: a single jump (Space, Page Down, End) fires its one scroll event before the title is marked stuck, so the days were left without their glass and the list showed through the buttons. Look again once the jump has settled */
+      var dkT = 0; sc.addEventListener('scroll', function () { docked(); clearTimeout(dkT); dkT = setTimeout(docked, 140); }, { passive: true });
       /* the Farm rewrites the list; our bar, heading and spacer go back in the same breath */
       new MutationObserver(function () { if (!W || W.lu !== lu) return; keep(); }).observe(lu, { childList: true });
       new MutationObserver(function () { if (window.__dsFarm) window.__dsFarm(); dress(); }).observe(C, { childList: true });   /* a redraw is dressed before it is ever painted */
