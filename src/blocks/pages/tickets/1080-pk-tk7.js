@@ -5950,6 +5950,30 @@
       } else toTop();
     }
   }
+  /* Dec 23 (Zale 17:07, laptops): where a step's choices scroll inside the pane, mark the scroller while more is below (t8-below: 1068
+     fades its foot), so nobody misses that there is more */
+  function paneMore() {
+    var L = document.querySelectorAll('#tk7 .t8-2p .t8-body');
+    for (var i = 0; i < L.length; i++) L[i].classList.toggle('t8-below', L[i].scrollHeight - L[i].scrollTop - L[i].clientHeight > 6);
+  }
+  window.addEventListener(
+    'scroll',
+    function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains('t8-body')) paneMore();
+    },
+    true
+  );
+  window.addEventListener('resize', paneMore);
+  /* a tap can redraw the step without a page render (picking a day, a tent): check again once it has settled */
+  document.addEventListener(
+    'click',
+    function (e) {
+      if (!e.target || !e.target.closest || !e.target.closest('#tk7')) return;
+      setTimeout(paneMore, 80);
+      setTimeout(paneMore, 700);
+    },
+    true
+  );
   var r0 = window.__render;
   if (typeof r0 === 'function')
     window.__render = function () {
@@ -5962,6 +5986,9 @@
       try {
         if (window.__pkTkReaim) window.__pkTkReaim(); /* same frame as the redraw, so the page never paints at the top */
         if (window.__pkTkPin) window.__pkTkPin(); /* Dec 23: and the locked panel keeps its place after every redraw */
+        paneMore();
+        setTimeout(paneMore, 400);
+        setTimeout(paneMore, 1500);
       } catch (err) {}
       return out;
     };
