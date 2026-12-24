@@ -578,7 +578,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         return 0 if ((IDX.get(eps[i][11]) or {}).get('maker') or 'Pickathon') == 'Pickathon' else 1
     _feat = {}; ARCH = {}
     for i, e in enumerate(eps):
-        if e[9] in SESS: _feat.setdefault((e[9], e[3], e[8] or fold(e[1])), []).append(i)
+        # Dec 23 17:45 (Zale: 'one subject per series per season'): the rule now covers every series, stages and non-music too
+        if e[9] != '_' and (e[8] or e[1]): _feat.setdefault((e[9], e[3], e[8] or fold(e[1])), []).append(i)
     _alt = []
     for k_, L_ in _feat.items():
         if len(L_) < 2: continue
