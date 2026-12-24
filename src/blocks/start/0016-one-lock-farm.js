@@ -125,13 +125,13 @@
     var mp = C.querySelector('.s1mp'), hf = H.classList.contains('pkgl-half');
     if (!mp) { mp = document.createElement('button'); mp.type = 'button'; mp.className = 's1mp'; mp.onclick = function (e) { e.stopPropagation(); flip(); }; C.appendChild(mp); }
     if (mp._h !== hf) { mp._h = hf; mp.innerHTML = (hf ? PH : MP) + '<span>' + (hf ? 'Photos' : 'Map') + '</span>'; mp.setAttribute('aria-label', hf ? 'Show the photos' : 'Show the map'); }
-    var art = /Art|Mission|Sustain|Archit/.test(s.e || ''), n = s.mode === 'front' ? '' : s.mode === 'xp' ? 'The whole farm' : s.n ? s.n + (art ? (s.n === 1 ? ' build' : ' builds') : s.timed ? (/Well|Family/.test(s.e) ? ' events' : ' sets') : '') : '';
+    var wd = words(s), u = s.n === 1 ? wd[1] : wd[2], n = s.mode === 'front' ? '' : s.mode === 'xp' ? 'The whole farm' : s.n ? s.n + (u ? ' ' + u : '') : '';
     n = n ? '\u00b7 ' + n : ''; var sp = k.querySelector('span'); if (sp.textContent !== n) sp.textContent = n;
     C.classList.add('s1c');
     if (!r1.querySelector('.s1rb')) r1.appendChild(rowBtn('sh')), r1.appendChild(rowBtn('fl'));
-    /* the title is the place and what is on there, at every size: "Woods music", never lineup or schedule (computers Dec 23 10:46, phone Dec 23 16:09) */
-    var lw = gt.querySelector('.ds-tlw'), lt = lw && lw.firstChild; if ((!phone() || s.mode === 'place') && lt && lt.nodeType === 3 && /^lineup$/i.test(lt.data.trim())) { lt.data = ''; var pv = lw.previousSibling; if (pv && pv.nodeType === 3) pv.data = pv.data.trim().replace(/\bDJ$/, 'DJs'); gt._cut = 1; } else if (phone() && s.mode !== 'place' && gt._cut) { gt._cut = 0; gt._w = ''; if (window.__dsFarm) setTimeout(window.__dsFarm, 0); }
-    if (W.f && W.f.cap) { var cn = s.mode === 'place' && s.n ? s.n + (/Art|Archit/.test(s.e || '') ? (s.n === 1 ? ' build' : ' builds') : s.timed ? (/Well|Family/.test(s.e) ? (s.n === 1 ? ' event' : ' events') : (s.n === 1 ? ' set' : ' sets')) : '') : ''; if (cn) { if (W.f.cap.getAttribute('data-n') !== cn) W.f.cap.setAttribute('data-n', cn); } else if (W.f.cap.hasAttribute('data-n')) W.f.cap.removeAttribute('data-n'); }
+    /* the title is what is on, at every size and in every state: "Woods music", "Music"; never lineup or schedule (computers Dec 23 10:46, phone places 16:09, phone guides 18:23) */
+    var lw = gt.querySelector('.ds-tlw'), lt = lw && lw.firstChild; if (lt && lt.nodeType === 3 && /^lineup$/i.test(lt.data.trim())) { lt.data = ''; var pv = lw.previousSibling; if (pv && pv.nodeType === 3) pv.data = pv.data.trim().replace(/\bDJ$/, 'DJs'); }
+    if (W.f && W.f.cap) { var cn = s.mode === 'place' && s.n ? s.n + (u && wd[0].toLowerCase() !== wd[2] ? ' ' + u : '') : '';   /* "Builds 10", "Schedule 20 sets", "Lineup 12 vendors": the unit only when the heading doesn't already say it */ if (cn) { if (W.f.cap.getAttribute('data-n') !== cn) W.f.cap.setAttribute('data-n', cn); } else if (W.f.cap.hasAttribute('data-n')) W.f.cap.removeAttribute('data-n'); }
     var B = W.B, t = (gt.textContent || '').trim(), w = B.querySelector('.ds-wser'); if (w.textContent !== t) w.textContent = t;
     var lg = C.querySelector('.ds-glogo'), l2 = B.querySelector('.ds-glogo'); if (lg && l2._h !== lg.innerHTML) { l2._h = lg.innerHTML; l2.innerHTML = lg.innerHTML; }
     var D = s.mode === 'place' && G().days ? G().days() : [], sig = D.map(function (d) { return d.id + (d.on ? '*' : ''); }).join('|'), fd = B.querySelector('.s1fd');
@@ -142,10 +142,16 @@
   /* the days have reached the title: the glass takes them in */
   function docked() { if (!W || phone()) return; var bh = W.B.offsetHeight; if (bh && W.bh !== bh) { W.bh = bh; W.lu.style.setProperty('--s1bh', bh + 'px'); } var on = !!W.dr.firstChild && W.B.classList.contains('ds-stuck') && W.dr.getBoundingClientRect().top <= W.B.getBoundingClientRect().bottom + 1; if (W.dk !== on) { W.dk = on; W.B.classList.toggle('s1dk', on); } }
   function day(id) { var sec = G().day && G().day(id); if (!sec || !W) return; var top = W.sc.scrollTop + sec.getBoundingClientRect().top - (phone() ? W.B.getBoundingClientRect().bottom + 8 : W.g.getBoundingClientRect().top + W.B.offsetHeight + W.dr.offsetHeight + 10); W.sc.scrollTo({ top: top, behavior: 'smooth' }); }
+  /* the list's heading word and what its rows are called (Zale Dec 21 23:59: vendors, makers, practices, causes; Dec 23: Schedule, Lineup or Builds) */
+  function words(s) {
+    var e = s.e || '';
+    return /Art|Archit/.test(e) ? ['Builds', 'build', 'builds'] : /Mission/.test(e) ? ['Causes', 'cause', 'causes'] : /Sustain/.test(e) ? ['Practices', 'practice', 'practices']
+      : s.timed ? ['Schedule'].concat(/Well|Family/.test(e) ? ['event', 'events'] : ['set', 'sets']) : /Food/.test(e) ? ['Lineup', 'vendor', 'vendors'] : /Craft/.test(e) ? ['Lineup', 'maker', 'makers'] : ['Lineup', '', ''];
+  }
   function cap() {
-    if (S().mode === 'place') return /Art|Archit/.test(S().e || '') ? 'Builds' : S().timed ? 'Schedule' : 'Lineup';
+    if (S().mode === 'place') return words(S())[0];
     var s = S(); if (s.mode === 'front') return ''; var ls = W.lu.getAttribute('data-dsh') || '';
-    if (s.mode === 'xp') { var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJ' : (s.e || '').toLowerCase(); return nm ? nm + ' ' + (/art|mission|sustain|archit/.test(g) ? g : g + ' schedule') : ls; }
+    if (s.mode === 'xp') { var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJs' : /Archit/.test(s.e || '') ? 'art' : (s.e || '').toLowerCase(); return /Sustain/.test(s.e || '') ? 'Practices' : nm ? nm + ' ' + g : ls; }   /* Sustainability belongs to the whole festival (Zale Dec 20 20:44): no neighborhood named until one is picked */   /* the shelf names the neighborhood in the photo, in the title's own words: "Woods music", never schedule */
     return s.timed ? ls : ls.replace(/ schedule$/i, ' lineup');
   }
   window.__s1Farm = function (g, C, sc, hero, front) {
