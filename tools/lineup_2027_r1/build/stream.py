@@ -41,6 +41,9 @@ HERO_CLIP_DESKTOP_ONLY = {'VID-001833'}
 # Dec 12 (Zale 10:52): full sets are quarantined until each is cleared. Playable now: A Concert A Day only. The Flickathon cuts are next in line
 # ('A Concert A Day (Flickathon cut)'); every other full set is held. Held full sets may still lend their FRAME as a picture, never play.
 FULLSET_PLAY_OK = {'A Concert A Day'}
+# Dec 23 (Zale 16:16, 16:47): A Concert A Day plays from Vimeo. Where the Video Ledger marks a Flickathon cut as the same film
+# (same_as_vid), the Vimeo cut plays in place of the YouTube upload. Flickathon cuts with no released twin stay held.
+ACAD_TWIN_OK = FULLSET_PLAY_OK | {'A Concert A Day (Flickathon cut)'}
 PREVIEW_HELD = {'VID-004331', 'VID-001571', 'VID-001574'}  # Zale Dec 7 round 10: soft or tight re-cuts; files kept, tiles keep their picture and don't preview  # Zale Dec 7 round 10: on phones (tall hero) Geese shows its wider still, no clip  # Zale eye-checked Dec 7 (round 9); Viagra Boys VID-002307 held (2.6 s with cuts)
 SHOW_CLIP_OK = set()  # show clips approved to play on a show page's hero (tiles preview on hover regardless)
 PILLAR = {'VID-001833'}  # hero videos shot 4:3: the 1280 still has side bars, so the hero uses the 640x480 still (no zoom, Zale Dec 7 12:08)  # hero preview clips that passed the eye check (see the hero wiring below)
@@ -82,7 +85,17 @@ def y2v(r):
 def rows_idx():
     # Dec 23 (design_studio-1106): videos that weren't filmed at Pickathon never ride a series, shelf or playlist
     _np = {q['vid'] for q in csv.DictReader(open(IN + 'not_pickathon_videos_dec23.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'not_pickathon_videos_dec23.csv') else set()
-    return [y2v(vfix(r)) for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')) if r['vid'] not in _np]
+    rows = [vfix(r) for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')) if r['vid'] not in _np]
+    # Dec 23 (video_catalog-211): the ledger now holds each migrated Vimeo copy as its own row, with the YouTube row pointing at it
+    # (same_as_vid). The episode keeps the YouTube row's id, so every picture, crop and order picked for it still applies, and plays
+    # the Vimeo copy; the Vimeo row itself is folded in here and not listed twice.
+    byvid = {r['vid']: r for r in rows}; folded = set()
+    for r in rows:
+        q = _Y2V.get(r['vid']); t = byvid.get(r.get('same_as_vid') or '')
+        if q and t and t.get('vimeo_id') == q['vimeo_id'] and t['status'] in ('good', 'primary'):
+            r['same_as_vid'] = ''; folded.add(t['vid'])
+            if r['status'] == 'good' and t['status'] == 'primary': r['status'] = 'primary'
+    return [y2v(r) for r in rows if r['vid'] not in folded]
 
 
 def embed_ok(r):
@@ -443,7 +456,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         sn = r['series_name']; form = r['form']
         sn = ren_show(sn, r['year'])   # Dec 17 (Zale, design_studio-460)
         if sn == 'Natural Beardy Sessions': sn = 'On The Farm Sessions'   # Zale Dec 9: Natural Beardy's 2011-2013 clips are seasons of On The Farm Sessions
-        if sn == 'Live and Breathing': sn = 'Edge Sessions' if r['place_that_year'] == 'Edge' else 'Pumphouse Sessions'   # Zale Dec 8: Live and Breathing is not a show; its clips are seasons of Pumphouse (2010-2015) and Edge (2015)
+        _edge = 'Edge' in (r['place_that_year'], r.get('place_as_named'))   # Zale Dec 23 15:43: outside session clips are the Edge, even the earliest
+        if sn == 'Pumphouse Sessions' and _edge: sn = 'Edge Sessions'
+        if sn == 'Live and Breathing': sn = 'Edge Sessions' if _edge else 'Pumphouse Sessions'   # Zale Dec 8: Live and Breathing is not a show; its clips are seasons of Pumphouse (2010-2015) and Edge (2015)
         ok, why = embed_ok(r)
         if not (r['year'].isdigit() and (form in ('song', 'film') if sn in NONMUSIC else form == 'song') and (sn in NONMUSIC or sn in SESS or not sn)): ok = True   # left out below anyway
         if not ok:
@@ -557,13 +572,17 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # Dec 23 (Zale 01:12 + 01:20 "Every"): every session series features ONE song per artist per season, our own Vimeo copy first
     # (then a song with a set photo, then the ledger's episode order). The other songs keep their session name (e[9]) and stay in the
     # artist's archive, but move to the '_' show so no series season lists them.
+    # Dec 23 (Zale 15:04, 16:27; video_catalog-210, -211): a series and the epic playlists feature OUR video; a partner's video
+    # (KEXP, Live and Breathing, Natural Beardy) is featured only when it is the act's only one there. Maker is read from the ledger.
+    def _partner(i):
+        return 0 if ((IDX.get(eps[i][11]) or {}).get('maker') or 'Pickathon') == 'Pickathon' else 1
     _feat = {}; ARCH = {}
     for i, e in enumerate(eps):
         if e[9] in SESS: _feat.setdefault((e[9], e[3], e[8] or fold(e[1])), []).append(i)
     _alt = []
     for k_, L_ in _feat.items():
         if len(L_) < 2: continue
-        L_.sort(key=lambda i: (0 if 'vimeo.com' in eps[i][0] else 1, 0 if PICB.get(eps[i][11]) == 'b' else 1, eps[i][10], i))
+        L_.sort(key=lambda i: (_partner(i), 0 if 'vimeo.com' in eps[i][0] else 1, 0 if PICB.get(eps[i][11]) == 'b' else 1, eps[i][10], i))
         for i in L_[1:]:
             _alt.append([eps[i][11], k_[0], k_[1], eps[i][1], eps[i][2], eps[i][0], eps[L_[0]][11], eps[L_[0]][2], eps[L_[0]][0]])
             ARCH[eps[i][11]] = eps[i][9]; eps[i][7] = SHI['_']; eps[i][9] = '_'
@@ -904,7 +923,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         # FIRST Pickathon year; with no song from that year, the next year it played while still a Discovery, at most two years on
         # ("never years later": Alela Diane 2018 is out). Legends and Deep cuts keep each act's biggest year in that class.
         def _pick(cands):
-            return min(cands, key=lambda i: (eps[i][9] == '_', 0 if eps[i][9] not in SESS else 1, not eps[i][5], eps[i][10], i)) if cands else None
+            return min(cands, key=lambda i: (_partner(i), eps[i][9] == '_', 0 if eps[i][9] not in SESS else 1, not eps[i][5], eps[i][10], i)) if cands else None
         byky = defaultdict(list)
         for i, e in enumerate(eps):
             if e[4] == KCODE[cid] and e[9] not in NONMUSIC: byky[(e[8] or fold(e[1]), e[3])].append(i)
@@ -980,7 +999,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             url, ss = r['video_url'], r['start_seconds']
             for t_ in TWINS.get(r['vid'], []):
                 x_ = IDX.get(t_)
-                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary') and x_['series_name'] in FULLSET_PLAY_OK: url, ss = x_['video_url'], x_['start_seconds'] or ss; break
+                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary') and x_['series_name'] in ACAD_TWIN_OK: url, ss = x_['video_url'], x_['start_seconds'] or ss; break
             if ss and ss.isdigit() and int(ss) > 0: url += ('#t=%ss' % ss) if 'vimeo.com' in url else ('&t=%ss' % ss)
             im_, pw_, pt_, lev_ = poster(r['vid'], False)
             if not im_ or lev_ != 1:
@@ -1007,6 +1026,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             if _k2 in _kp: continue   # one full set per act, summer and place: primary first, then the Vimeo cut
             _kp.add(_k2)
             url, ss = r['video_url'], r['start_seconds']
+            for t_ in TWINS.get(r['vid'], []):   # Dec 23: the Vimeo cut the ledger marks as the same film plays in place of YouTube
+                x_ = IDX.get(t_)
+                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary') and x_['series_name'] in ACAD_TWIN_OK: url, ss = x_['video_url'], x_['start_seconds'] or ss; break
             if ss and ss.isdigit() and int(ss) > 0: url += ('#t=%ss' % ss) if 'vimeo.com' in url else ('&t=%ss' % ss)
             im_, pw_, pt_, lev_ = poster(r['vid'], False)
             if not im_:
