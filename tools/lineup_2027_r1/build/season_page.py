@@ -10,12 +10,13 @@ for _v in d.get('videos', []):
 # photo so the face sits left of the names (app.js heroFace); this replaces Design Studio's override in 0014.
 import json as _json_f, os as _os_f, re as _re_f
 
-# Cover hooks (Zale, Dec 23 15:15): one hard-hitting before-and-after line per featured act-year, keyed art_id + year.
-# Read from the newest stream/cover_hooks_lw_*.csv; rows without one get no data-hook.
+# Cover hooks: one line per featured act-year, keyed art_id + year. The words are Copy's (copy_review-603): a verbatim
+# copy of their live file sits in masters/ (newest cover_hooks_*.csv). Rows without one get no data-hook.
 import csv as _csv_h, glob as _glob_h
 _HOOK = {}
-for _f in sorted(_glob_h.glob(_os_f.path.join(_os_f.path.dirname(_os_f.path.abspath(__file__)), 'stream', 'cover_hooks_lw_*.csv')))[-1:]:
-    for _r in _csv_h.DictReader(open(_f, encoding='utf-8')): _HOOK[(_r['art_id'], _r['year'])] = _r['hook']
+for _f in sorted(_glob_h.glob(_os_f.path.join(_os_f.path.dirname(_os_f.path.abspath(__file__)), 'masters', 'cover_hooks_*.csv')))[-1:]:
+    for _r in _csv_h.DictReader(open(_f, encoding='utf-8-sig')):
+        if (_r.get('text') or '').strip(): _HOOK[(_r['art_id'], _r['year'])] = _r['text'].strip()
 try: _FACE = _json_f.load(open(_os_f.path.join(_os_f.path.dirname(_os_f.path.abspath(__file__)), 'hero_faces_live.json'), encoding='utf-8'))
 except Exception: _FACE = {}
 try: _FACE.update(_json_f.load(open(_os_f.path.join(_os_f.path.dirname(_os_f.path.abspath(__file__)), 'hero_faces_extra.json'), encoding='utf-8')))   # my own points for swapped photos
