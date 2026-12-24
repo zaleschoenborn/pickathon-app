@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Cast test: Vimeo's player, our button</title>
+<!-- Dec 24 2026 (Zale 12:18 PT: "let's just see what we can do with a real Vimeo player. See if that works").
+     One question: can a button of OURS, outside Vimeo's embedded player, open the phone's TV picker (AirPlay or Cast)
+     through Vimeo's own remotePlaybackPrompt()? No direct file links anywhere on this page. Not linked from the site. -->
+<style>
+  html,body{margin:0;background:#12160F;color:#F2EDE3;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px))}
+  h1{font-size:22px;line-height:1.2;margin:8px 0 6px}
+  p{margin:8px 0;color:#CFC9BC}
+  ol{margin:8px 0 14px;padding-left:22px;color:#CFC9BC}
+  li{margin:5px 0}
+  .fr{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;margin:14px 0}
+  .fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  button{min-height:52px;padding:0 18px;border-radius:26px;border:2px solid rgba(255,255,255,.9);background:rgba(18,22,15,.35);color:#fff;font:600 16px/1 system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px}
+  button:active{background:rgba(255,255,255,.14)}
+  .bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:68px;border-radius:20px;background:rgba(36,31,33,.92);box-shadow:0 8px 28px rgba(0,0,0,.5),inset 0 .5px 0 rgba(255,255,255,.22);display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 18px}
+  .bar b{font-weight:600}
+  .bar button{min-height:44px;width:44px;padding:0;justify-content:center;border-radius:50%}
+  #res{margin:14px 0 6px;padding:14px;border-radius:10px;background:#1E241A;font-weight:600;font-size:18px}
+  #res.ok{background:#22401F}#res.no{background:#4A1F1F}
+  pre{white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#B9B3A6;background:#0B0E09;border-radius:10px;padding:12px;margin:8px 0 96px;min-height:80px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Can our own button cast Vimeo's player?</h1>
+  <ol>
+    <li>Be on the same Wi-Fi as an Apple TV, AirPlay speaker or Chromecast.</li>
+    <li>Tap play on the video and let it run a few seconds.</li>
+    <li>Tap <b>Test A</b>. Does the phone's device picker open?</li>
+    <li>Then tap the round button in the bar at the bottom (<b>Test B</b>). Same question.</li>
+    <li>Screenshot this page with the lines at the bottom and send it.</li>
+  </ol>
+  <div class="fr"><iframe id="v" src="https://player.vimeo.com/video/454616906?playsinline=1&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="Test film"></iframe></div>
+  <div class="row"><button id="a" type="button">Test A: our button, under the video</button></div>
+  <div id="res">Waiting: play the video first.</div>
+  <p>What the page saw:</p>
+  <pre id="log"></pre>
+</main>
+<div class="bar"><span><b>Test B</b> · our button in a bar</span>
+  <button id="b" type="button" aria-label="Test B: play on a TV or speaker"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button>
+</div>
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script>
+(function () {
+  var L = document.getElementById('log'), R = document.getElementById('res'), t0 = Date.now();
+  function log(s) { L.textContent += ((Date.now() - t0) / 1000).toFixed(1) + 's  ' + s + '\n'; }
+  function res(s, c) { R.textContent = s; R.className = c || ''; }
+  log('browser: ' + navigator.userAgent.replace(/Mozilla\/5\.0 /, '').slice(0, 120));
+  log('page: ' + location.host + (window.matchMedia('(display-mode: standalone)').matches ? ' (installed app)' : ' (browser tab)'));
+  if (!window.Vimeo || !Vimeo.Player) { res('Vimeo\'s script did not load.', 'no'); log('NO Vimeo.Player'); return; }
+  var p = new Vimeo.Player(document.getElementById('v')), played = false;
+  setTimeout(function () { if (!rdy) { log('Vimeo player not ready after 10 s (blocked, or this address is not allowed to embed it)'); } }, 10000);
+  var rdy = false;
+  p.ready().then(function () { rdy = true; log('player ready'); avail('at ready'); }).catch(function (e) { log('ready failed: ' + (e && e.name) + ' ' + (e && e.message)); res('Vimeo refused this page (' + (e && e.name) + ').', 'no'); });
+  p.on('error', function (e) { log('player error: ' + (e && e.name) + ' ' + (e && e.message)); });
+  p.on('playing', function () { if (!played) { played = true; log('video is playing'); res('Playing. Now tap Test A.'); avail('after play'); } });
+  ['remoteplaybackavailabilitychange', 'remoteplaybackconnecting', 'remoteplaybackconnect', 'remoteplaybackdisconnect'].forEach(function (ev) {
+    try { p.on(ev, function (d) { log('event ' + ev + (d !== undefined ? ' ' + JSON.stringify(d) : '')); if (ev === 'remoteplaybackconnect') res('CONNECTED to a device. Our button works.', 'ok'); }); } catch (x) { log('cannot listen for ' + ev); }
+  });
+  function avail(when) {
+    if (!p.getRemotePlaybackAvailability) { log('this Vimeo script has no getRemotePlaybackAvailability'); return; }
+    p.getRemotePlaybackAvailability().then(function (v) { log('device available (' + when + '): ' + JSON.stringify(v)); }).catch(function (e) { log('availability (' + when + ') failed: ' + (e && e.name) + ' ' + (e && e.message)); });
+  }
+  function go(which) {
+    log('TAP ' + which + (played ? '' : ' (video not playing yet)'));
+    if (!p.remotePlaybackPrompt) { log('this Vimeo script has no remotePlaybackPrompt'); res('Vimeo\'s script here has no cast call.', 'no'); return; }
+    var w = Date.now();
+    var done = false; setTimeout(function () { if (!done) { log(which + ': no answer from Vimeo after 6 s'); res(which + ': no answer from Vimeo. Did the picker open anyway?', ''); } }, 6000);
+    p.remotePlaybackPrompt().then(function () {
+      done = true;
+      log(which + ': prompt answered OK after ' + (Date.now() - w) + ' ms');
+      res(which + ': Vimeo accepted the tap. Did the picker open? If yes, our button works.', 'ok');
+      p.getRemotePlaybackState && p.getRemotePlaybackState().then(function (s) { log('state: ' + JSON.stringify(s)); }).catch(function () {});
+    }).catch(function (e) {
+      done = true;
+      log(which + ': prompt REFUSED: ' + (e && e.name) + ' ' + (e && e.message));
+      res(which + ': refused (' + (e && e.name) + ').', 'no');
+    });
+  }
+  document.getElementById('a').addEventListener('click', function () { go('Test A'); });
+  document.getElementById('b').addEventListener('click', function () { go('Test B'); });
+})();
+</script>
+</body>
+</html>
