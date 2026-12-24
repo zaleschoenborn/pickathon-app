@@ -60,7 +60,7 @@ Home: its code, styles and phone photo list. Home is the only page whose code is
 | `home/0705-pk-phone-photos.js` | first screen | Phone copies of the site's photos (Site Build; made by tools/make_site_phone_copies.py, do not edit by hand). |
 | `home/1130-pk-home2-css.css` | first screen | Home round 2 and the Tickets button (Nov 11 2026). |
 | `home/1140-pk-home2.js` | first screen | QA M1 (Nov 11): Home's poster opens on 2019 (founder spec, home_flow.md screen 2) and "Another year" walks the years by discovery strength, not at random: a Discovery climber before any other, then th |
-| `home/1146-home-top-row.css` | first screen | Home's top row on phones: logo, when and where, the ticket disc (design_home; Zale Dec 23 13:31 and 14:57, design_studio-1149). |
+| `home/1146-home-top-row.css` | first screen | Home's top row on phones: the 2027 logo, then one line with the dates and the place (design_home; Zale Dec 23 16:07 and 16:20, design_studio-1166 format A). |
 | `home/1750-pk-brw-js.js` | first screen | Nov 29 (Zale, design_home): the app banner for phone and tablet browsers. |
 | `home/1770-pk-hgt-js.js` | first screen | Phone and tablet browsers: sizes Home's first photo to the screen under the app banner. |
 

@@ -4798,12 +4798,12 @@ window.pkClimbRank = function (C, dd) {
   /* Zale, Nov 15: the best 11 hero shots (crowd, performers, place), each with its own phone crop focus */
   /* Dec 23: Zale's 29 picks (photo_catalog-496). The live list is chosen in the page head (0003-hero-first.js); this copy is only the fallback */
   var REEL = [
+    { i: 'i/hr06-woods-feufollet-2022.jpg', p: '50% 69%' },
     { i: 'i/hr01-galaxy-barn-gel-2023.jpg', p: '34% 65%' },
     { i: 'i/hr02-grove-friendship-2026.jpg', p: '88% 81%' },
     { i: 'i/hr03-cherry-hill-farm-2023.jpg', p: '53% 49%' },
     { i: 'i/hr04-galaxy-barn-piss-2026.jpg', p: '42% 35%' },
     { i: 'i/hr05-courtyard-farm-2024.jpg', p: '49% 55%' },
-    { i: 'i/hr06-woods-feufollet-2022.jpg', p: '50% 69%' },
     { i: 'i/hr07-courtyard-farm-2026.jpg', p: '49% 53%' },
     { i: 'i/hr08-cherry-hill-pahua-2024.jpg', p: '38% 62%' },
     { i: 'i/hr09-market-farm-2022.jpg', p: '21% 45%' },
