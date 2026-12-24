@@ -2109,9 +2109,14 @@
   /* The opening page's heroes: one lead photo per place, on its main activity, the rock club first (Zale Dec 24 02:46: lead with the best, never the red-lit frame).
      x is the guide the slide belongs to; ln is Copy's one line for that place and guide (front_lines.json), blank until Copy has one. */
   var FRL = /*@FRONTLINES*/null || {};
+  /* The opening page's ten best-of slides (Zale Dec 24 10:09 "Yes" to a wider mix; Studio -1191: mix the guides early). Each is a place in one guide;
+     a slide with its own photo uses Photo Catalog's pick (photo_catalog-508), the others take that place's lead photo in that guide. */
+  var FRS = [['galaxy', 'Music'], ['courtyard', 'DJs'], ['woods', 'Music'], ['curation', 'Food', 'i/gms27/pho-0039569.webp', '68% 60%', '2025'], ['paddock', 'Music'],
+    ['refuge', 'Wellness', 'i/gms27/pho-0044638.webp', '62% 40%', '2026'], ['cherryhill', 'Music'], ['market', 'DJs', 'i/gms27/pho-0049462.webp', '40% 50%', '2026'], ['grove', 'Music'], ['coyote', 'Family']];
   function glFrontS() {
-    return ['galaxy', 'woods', 'paddock', 'cherryhill', 'lucky', 'grove', 'windmill', 'courtyard', 'market', 'coyote'].filter(function (k) { return glMain(k); }).map(function (k) {
-      var x = glMain(k), g = glGal(x, k), z = g.filter(function (q) { return q.lead; })[0] || g[0]; return { i: z.i, p: z.p, y: z.y, who: z.who, k: k, x: x, ln: FRL[k + '|' + x] || '' }; });
+    return FRS.map(function (f) { var k = f[0], x = f[1], g = glGal(x, k), z = f[2] ? { i: f[2], p: f[3], y: f[4], who: '' } : (g.filter(function (q) { return q.lead; })[0] || g[0]);
+      if (!z || !glNm(k)) { x = glMain(k); if (!x) return null; g = glGal(x, k); z = g.filter(function (q) { return q.lead; })[0] || g[0]; }
+      return z ? { i: z.i, p: z.p, y: z.y, who: z.who, k: k, x: x, ln: FRL[k + '|' + x] || '' } : null; }).filter(Boolean);
   }
   function glSlides() {
     if (GL.mode === 'xp') return glPlaces(GL.e).map(function (k) { var g = glGal(GL.e, k), z = g.filter(function (q) { return q.lead; })[0] || g[0]; return { i: z.i, p: z.p, y: z.y, who: z.who, k: k }; });
@@ -2143,7 +2148,7 @@
     if (GL.mode === 'front') {
       c.className = 'ds-glass ds-gcard pkgl-card pkgl-front'; var FS = glFrontS(), FZ = FS[GL.i] || FS[0];   /* the hero showing: its guide's tile is lit, nothing is picked */
       c.innerHTML = '<div class="pkgl-hd"><span class="ds-glogo"><img src="i/y27-bat.webp" alt=""></span><div class="pkgl-tt"><p class="ds-gk">' + esc(GLFRONT) + '</p><h2 class="ds-gt">Pickathon Neighborhood Guide</h2></div></div>'
-        + (FZ && GL.half && !glDesk() ? '<button type="button" class="pkgl-fb" aria-label="' + esc('See ' + glNm(FZ.k) + ' ' + XN(FZ.x).toLowerCase() + ' and more of the farm') + '"><img src="' + esc(FZ.i) + '" alt="" style="object-position:50% 38%"><b>' + esc(glFrontCap(FZ)) + '</b></button>' : '')
+        + (FZ && GL.half && !glDesk() ? '<button type="button" class="pkgl-fb" aria-label="' + esc('See ' + glNm(FZ.k) + ' ' + XN(FZ.x).toLowerCase() + ' and more of the farm') + '"><img src="' + esc(FZ.i) + '" alt="" style="object-position:50% 38%"><b>' + esc(glFrontCap(FZ)) + '</b><span class="pkgl-fbd" aria-hidden="true">' + FS.map(function (q, n) { return '<i' + (n === (GL.i || 0) ? ' class="on"' : '') + '></i>'; }).join('') + '</span></button>' : '')
         + '<div class="pkgl-grid pkgl-row1">' + GLX.map(function (x) { return glPlaces(x[0]).length ? '<button type="button" class="pkgl-xp' + (FZ && FZ.x === x[0] ? ' sh' : '') + '" data-glx="' + x[0] + '">' + xpIcon(x[0]) + '<span>' + XN(x[0]) + '</span></button>' : ''; }).join('') + '</div>';
       return;
     }
@@ -2191,6 +2196,8 @@
     var g = XN(z.x); ft.setAttribute('data-k', z.k); ft.setAttribute('data-x', z.x);
     ft.innerHTML = '<h2>' + esc(glNm(z.k).replace(/^The /, '')) + ' <span>' + esc(g === 'DJs' ? g : g.toLowerCase()) + '</span></h2>' + (z.ln ? '<p>' + esc(z.ln) + '</p>' : '');
     $$('.pkgl-card.pkgl-front .pkgl-xp', el).forEach(function (b) { b.classList.toggle('sh', b.getAttribute('data-glx') === z.x); });
+    var lit = $('.pkgl-card.pkgl-front .pkgl-xp.sh', el), row = lit && lit.parentNode;   /* the lit guide is always in view: the row slides to it (its own scroll only, the page never moves) */
+    if (row && row.scrollWidth > row.clientWidth + 2) { var to = Math.max(0, Math.min(row.scrollWidth - row.clientWidth, lit.offsetLeft - (row.clientWidth - lit.offsetWidth) / 2)); if (Math.abs(row.scrollLeft - to) > 2) { try { row.scrollTo({ left: to, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { row.scrollLeft = to; } } }
     var seat = function () { var c = $('.pkgl-card', el), box = c && c.parentNode; if (!box || !el.contains(ft) && ft._off) return;   /* the words sit in the card's own layer (the fold moves the card), just above it */
       if (ft.parentNode !== box) box.insertBefore(ft, c); ft.style.bottom = Math.max(0, Math.round(box.getBoundingClientRect().bottom - c.getBoundingClientRect().top + 6)) + 'px'; };
     seat(); requestAnimationFrame(seat); setTimeout(seat, 360);
