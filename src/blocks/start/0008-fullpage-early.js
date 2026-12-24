@@ -222,10 +222,23 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
     }
     function label(b) {
       var n = dest(), l = b.querySelector('.pk-dbk-l');
+      try { var lx = lxStep(), m = lx && /^Back to (.+)$/.exec(lx.getAttribute('aria-label') || ''); if (m) n = m[1]; } catch (x) {}
       if (l && l.textContent !== 'Back to ' + n) l.textContent = 'Back to ' + n;
       if (b.getAttribute('aria-label') !== 'Back to ' + n) b.setAttribute('aria-label', 'Back to ' + n);
     }
+    /* Dec 24 (Zale 02:36: Back from a series page returns to Watch): a Watch or Lineup view that has its own Back (a series page's hidden
+       .sx-glx, a channel's .sx-back) is one step; the disc takes that step first, as the phone disc does (0012), and names it */
+    function lxStep() {
+      var hs = document.querySelectorAll('.lx-host');
+      for (var k = 0; k < hs.length; k++) {
+        var r = hs[k].shadowRoot, a = r && r.querySelector('#arc[data-view] .sx-back,#arc[data-view] .sx-glx');
+        if (a && hs[k].getClientRects().length) return a;
+      }
+      return null;
+    }
     function goBack() {
+        var lx = null; try { lx = lxStep(); } catch (x) {}
+        if (lx) { lx.click(); return; }
         /* same as the phone back disc (0420): one step down the app's stack, else Home */
         try { var A = window.__pkApp, s = (A && A.state && A.state.stack) || []; if (s.length > 1) { history.back(); return; } } catch (x) {}
         if (window.__pkGo) { try { window.__pkGo('home', {}); return; } catch (x) {} }
@@ -250,7 +263,8 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
       var P = { width: '40px', height: '40px', 'min-width': '40px', 'min-height': '40px', padding: '0', margin: '0 14px 0 0', 'border-radius': '50%',
         border: '1.5px solid rgba(242,237,227,.6)', background: 'rgba(21,17,15,.8)', 'box-shadow': '0 2px 12px rgba(0,0,0,.35)', position: 'relative', overflow: 'visible' };
       for (var k in P) b.style.setProperty(k, P[k], 'important');
-      b.addEventListener('mouseenter', function () { b.style.setProperty('border-color', '#D4A945', 'important'); });
+      b.addEventListener('mouseenter', function () { try { label(b); } catch (x) {} b.style.setProperty('border-color', '#D4A945', 'important'); });
+      b.addEventListener('focus', function () { try { label(b); } catch (x) {} });
       b.addEventListener('mouseleave', function () { b.style.setProperty('border-color', 'rgba(242,237,227,.6)', 'important'); });
     }
     function sync() {
