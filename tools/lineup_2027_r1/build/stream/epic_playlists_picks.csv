@@ -1,7 +1,6 @@
 series,act,year,place,song,url,note
 Discoveries,Sturgill Simpson,2013,Galaxy Barn,Water in the Well,https://vimeo.com/1257567551/41de9642ba,
 Discoveries,Tyler Childers,2019,Woods Stage,House Fire,https://vimeo.com/381219573/d259e00c9f,
-Discoveries,Nathaniel Rateliff & The Night Sweats,2019,Woods Stage,Time Stands,https://vimeo.com/1257580161/e37bea606e,
 Discoveries,Billy Strings,2015,Lucky Barn,Meet Me at the Creek,https://www.youtube.com/watch?v=0w5Y-ivIp8c,
 Discoveries,Caamp,2019,Treeline Stage,Mockingbird Song,https://vimeo.com/380340176/6d2e57ccd9,
 Discoveries,Turnpike Troubadours,2015,Mt Hood Stage,Before The Devil Knows We're Dead,https://vimeo.com/146729307/ff25867c78,
@@ -24,7 +23,6 @@ Discoveries,Thundercat,2015,Woods Stage,Them Changes,https://www.youtube.com/wat
 Discoveries,Alvvays,2016,Woods Stage,Next of Kin,https://vimeo.com/195068501/8a73c850f6,
 Discoveries,Charley Crockett,2018,Galaxy Barn,If Not the Fool,https://vimeo.com/307794567/9f2cd44c72,
 Discoveries,Geese,2024,Slab Sessions,Tomorrow's Crusade,https://vimeo.com/1257593979/6e53046ffc,
-Discoveries,Andrew Bird,2013,Woods Stage,Give it away,https://vimeo.com/86705011/be70e51aa6,
 Discoveries,Lucy Dacus,2017,_,,https://vimeo.com/230876946/a8e5e35ed3,
 Discoveries,Nickel Creek,2014,Woods Stage,Sweet Afton,https://vimeo.com/116308880/e18aed142c,
 Discoveries,Dr. Dog,2009,_,The Way The Lazy Do,https://vimeo.com/1257565418/e84bc47998,
@@ -202,7 +200,9 @@ Discoveries,Tennyson,2016,Luna Sessions,Lay-by,https://vimeo.com/1257600854/32bc
 Discoveries,Y La Bamba,2012,Bunny Glade,River of Drought,https://www.youtube.com/watch?v=IOXS0nIUW8I,
 Discoveries,Sunday Valley,2011,_,Never Go To Town Again,https://vimeo.com/28735540/ce45b0d17a,
 Discoveries,Mandolin Orange,2014,Lucky Barn,Hey That Train,https://vimeo.com/1257599335/32b4184bb5,
+Legends,Nathaniel Rateliff & The Night Sweats,2019,Woods Stage,Time Stands,https://vimeo.com/1257580161/e37bea606e,
 Legends,Feist,2013,_,A Commotion,https://vimeo.com/1257566562/56b695b86e,
+Legends,Andrew Bird,2013,Woods Stage,Give it away,https://vimeo.com/86705011/be70e51aa6,
 Legends,Kurt Vile,2013,Starlight Stage,Freak Train,https://vimeo.com/86705012/608567a192,
 Legends,"Bonnie ""Prince"" Billy",2024,_,,https://vimeo.com/1257606293/24697cf1c9,
 Legends,Broken Social Scene,2018,Woods Stage,Almost Crimes,https://vimeo.com/335958326/7c860c3d39,
@@ -429,9 +429,9 @@ Deep cuts,"The Last Artful, Dodgr",2017,Starlight Stage,Oofda,https://vimeo.com/
 Deep cuts,The Onlies,2022,Windmill,House Carpenter,https://vimeo.com/1257586566/0e203421be,
 Deep cuts,The Tender Things,2019,Galaxy Barn,The New Mission Bell,https://vimeo.com/1257580862/183ea47ecb,
 Discoveries,Alela Diane,2007,,,,no Discovery song within two years of the first visit (years with songs: 2011;2018)
-Discoveries,Lost Bayou Ramblers,2009,,,,no Discovery song within two years of the first visit (years with songs: 2018)
-Discoveries,Town Mountain,2009,,,,no Discovery song within two years of the first visit (years with songs: 2016;2019)
-Discoveries,Pokey LaFarge,2008,,,,no Discovery song within two years of the first visit (years with songs: 2011)
 Discoveries,Shinyribs,2007,,,,no Discovery song within two years of the first visit (years with songs: 2013;2018)
+Discoveries,Lost Bayou Ramblers,2009,,,,no Discovery song within two years of the first visit (years with songs: 2018)
 Discoveries,Chatham County Line,2007,,,,no Discovery song within two years of the first visit (years with songs: 2010)
+Discoveries,Pokey LaFarge,2008,,,,no Discovery song within two years of the first visit (years with songs: 2011)
+Discoveries,Town Mountain,2009,,,,no Discovery song within two years of the first visit (years with songs: 2016;2019)
 Discoveries,Langhorne Slim,2007,,,,no Discovery song within two years of the first visit (years with songs: 2010;2012)
