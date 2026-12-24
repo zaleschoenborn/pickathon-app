@@ -2077,3 +2077,15 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
   color: var(--ds-gold);
   font-weight: 700;
 }
+
+/* Dec 23 (Zale 15:49) narrower laptops: the six step names close up so Review never runs under X Leave */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  #tk7 .t8-2p .t8-names {
+    gap: 18px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #tk7 .t8-2p .t8-names {
+    gap: 12px;
+  }
+}

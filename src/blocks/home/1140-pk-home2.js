@@ -4977,8 +4977,10 @@ window.pkClimbRank = function (C, dd) {
   function pnFit(scr) {
     var desk = window.innerWidth >= 1200;
     [
-      ['5', '.h2-s5', '.h2-cc', 380, 260 /* phones 260: Zale Dec 14 18:06, shrink as needed so each panel fits */],
-      ['3', '.h2-s3', '.h2-xcb2', desk ? 360 : 280, 280 /* Zale Dec 14 18:06: the panel fits the phone; replaces the Nov 22 495px photo floor */],
+      /* Dec 23 (Zale 15:49, laptops): on a short laptop window the cards stop at 460 tall, so the words sit under the faces, not across
+         them; the panel then runs a little past one screen, which Home allows (free scroll on every size, Dec 18) */
+      ['5', '.h2-s5', '.h2-cc', 460, 260 /* phones 260: Zale Dec 14 18:06, shrink as needed so each panel fits */],
+      ['3', '.h2-s3', '.h2-xcb2', desk ? 460 : 280, 280 /* Zale Dec 14 18:06: the panel fits the phone; replaces the Nov 22 495px photo floor */],
     ].forEach(function (q) {
       var sec = root.querySelector(q[1]),
         box = sec && sec.querySelector(q[2]);
