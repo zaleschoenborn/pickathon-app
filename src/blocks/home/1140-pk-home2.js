@@ -829,12 +829,13 @@ window.pkClimbRank = function (C, dd) {
       '</div><div class="h2-oh-g" aria-hidden="true"></div>' +
       '<img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" decoding="async" aria-hidden="true">' +
       /* Zale, Nov 15: one button on the hero; Photo tour removed from Home */
-      /* Dec 23 (Zale 13:31 and 14:57, design_studio-1149): Home's top row on phones: logo, when and where, the ticket disc. Styles and
-         the rules for when it shows are in home-top-row (1146). The dates open Tickets; the place opens Plan your trip. */
+      /* Dec 23 (Zale 16:07 and 16:20, design_studio-1166): Home's top row on phones: the logo, then the dates and the place on one line.
+         It rides on the hero and scrolls away with it. Styles are in home-top-row (1146). The dates open Tickets; the place opens Plan
+         your trip. */
       '<div class="pg-home-toprow" data-h2="toprow"><img class="pg-home-toprow-logo" src="logo27-bat.png" alt="Pickathon 2027" width="700" height="260" decoding="async">' +
-      '<p class="pg-home-toprow-ww"><button type="button" class="pg-home-toprow-when" data-h2tix="1">Aug 5\u20138, 2027</button>' +
-      '<button type="button" class="pg-home-toprow-where" data-h2="toplan">Happy Valley, Oregon</button></p>' +
-      '<button type="button" class="pg-home-toprow-tix" data-h2tix="1" aria-label="Tickets"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg></button></div>' +
+      '<p class="pg-home-toprow-ww"><button type="button" class="pg-home-toprow-when pkp-head" data-h2tix="1">Aug 5\u20138, 2027</button>' +
+      '<button type="button" class="pg-home-toprow-where pkp-head" data-h2="toplan">Happy Valley, Oregon</button></p>' +
+      '</div>' +
       '<div class="h2-oh-in"><h1 class="h2-d h2-oh-h1 pkp-head" id="h2-h1"><span class="h2-oh-s">Your new favorite band is playing.</span> <span class="h2-oh-s">You just haven’t met them yet.</span></h1>' +
       '<p class="h2-oh-what">A four-day music festival on a forest farm<span class="pg-home-what-dot">.</span><span class="pg-home-what-more"> in Happy Valley, Oregon<span> · </span><b>' +
       DATES +
@@ -5002,6 +5003,15 @@ window.pkClimbRank = function (C, dd) {
   }
   function vars() {
     if (!root) return;
+    /* Home's top row (1146): while it is on screen the app's floating Search and Tickets buttons stay away; scrolled off, they return */
+    var tr = root.querySelector('.pg-home-toprow');
+    if (tr && !tr._io && window.IntersectionObserver) {
+      document.documentElement.classList.add('pg-home-toprow-on');
+      tr._io = new IntersectionObserver(function (es) {
+        document.documentElement.classList.toggle('pg-home-toprow-on', es[es.length - 1].isIntersecting);
+      });
+      tr._io.observe(tr);
+    }
     var desk = window.innerWidth >= 1200,
       scr,
       tl = 0;

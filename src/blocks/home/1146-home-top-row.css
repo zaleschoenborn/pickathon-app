@@ -1,48 +1,47 @@
-/* Home's top row on phones: logo, when and where, the ticket disc (design_home; Zale Dec 23 13:31 and 14:57, design_studio-1149).
-   It replaces the site header (phone browser) and the app's floating Search and Tickets buttons on Home only. No solid bar: a soft
-   shade from the top. It leaves when the ticket panel locks (html.pk-tkframe). The markup is in Home's hero (1140). */
+/* Home's top row on phones: the 2027 logo, then one line with the dates and the place (design_home; Zale Dec 23 16:07 and 16:20,
+   design_studio-1166 format A). It sits on the hero photo and scrolls away with it; no bar, a soft shade from the top; no ticket
+   disc (Get tickets is the hero's one button). While it is on screen it stands in for the app's floating Search and Tickets buttons;
+   once it has scrolled off they come back (html.pg-home-toprow-on, set by Home's script in 1140). The markup is in Home's hero. */
 .pg-home-toprow {
   display: none;
 }
 @media (max-width: 767px) {
   .pg-home-toprow {
-    position: fixed;
-    z-index: var(--ds-z-bars);
+    position: absolute;
+    z-index: 3;
     top: 0;
     left: 0;
     right: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 22px 10px;
+    gap: 6px;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 12px 26px;
     background: linear-gradient(rgba(21, 17, 15, 0.78), rgba(21, 17, 15, 0.42) 58%, rgba(21, 17, 15, 0));
     pointer-events: none;
-    transition: opacity 0.28s ease, translate 0.38s cubic-bezier(0.32, 0.72, 0.2, 1);
   }
   .pg-home-toprow > * {
     pointer-events: auto;
   }
   .pg-home-toprow-logo {
     flex: none;
-    width: 104px;
+    width: 168px;
     height: auto;
   }
   .pg-home-toprow-ww {
-    flex: 1 1 auto;
-    min-width: 0;
+    flex: none;
     margin: 0;
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1px;
+    align-items: baseline;
+    white-space: nowrap;
   }
-  .pg-home-toprow-when,
+  .pkh2 .pg-home-toprow .pg-home-toprow-when,
   .pkh2 .pg-home-toprow .pg-home-toprow-where {
     appearance: none;
     border: 0;
     background: none;
     padding: 2px 0;
-    font: 700 14px/1.15 var(--ds-font);
+    font: 400 clamp(14px, 4.2vw, 17px) / 1 "Pickathon 2014", "Bricolage Grotesque", sans-serif;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -52,53 +51,25 @@
   .pkh2 .pg-home-toprow .pg-home-toprow-when {
     color: var(--ds-gold);
   }
+  /* the cream middle dot between the dates and the place */
+  .pkh2 .pg-home-toprow .pg-home-toprow-when::after {
+    content: "\00b7";
+    margin: 0 6px;
+    color: var(--ds-text);
+  }
   .pkh2 .pg-home-toprow .pg-home-toprow-where {
     color: var(--ds-text);
   }
-  .pkh2 .pg-home-toprow .pg-home-toprow-tix {
-    flex: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 0;
-    display: grid;
-    place-items: center;
-    background: rgba(30, 26, 27, 0.6);
-    /* Dec 23 (Zale 15:30): a cream mark. This disc is a way in, not the call to action; the hero's own button carries the gold */
-    color: var(--ds-text);
-    box-shadow: inset 0 0 0 1.5px rgba(242, 237, 227, 0.5), 0 4px 14px rgba(0, 0, 0, 0.35);
-    cursor: pointer;
-  }
   .pg-home-toprow-when:focus-visible,
-  .pg-home-toprow-where:focus-visible,
-  .pg-home-toprow-tix:focus-visible {
+  .pg-home-toprow-where:focus-visible {
     outline: 2px solid var(--ds-gold);
     outline-offset: 2px;
   }
-  /* the row leaves when the ticket panel arrives: that panel says the dates and place itself */
-  html.pk-tkframe .pg-home-toprow {
-    opacity: 0;
-    translate: 0 -10px;
-    visibility: hidden;
-  }
-  html.pk-tkframe .pg-home-toprow > * {
-    pointer-events: none;
-  }
-  /* narrow phones: the logo gives up room so the place line never touches it */
-  @media (max-width: 374px) {
-    .pg-home-toprow-logo {
-      width: 84px;
-    }
-    .pg-home-toprow-when,
-    .pkh2 .pg-home-toprow .pg-home-toprow-where {
-      letter-spacing: 0.02em;
-    }
-  }
-  /* while Home is the page, its row stands in for the site header (browser) and the app's floating buttons */
-  html:has(.pg-home-toprow) #pk-apptop {
+  /* while the row is on screen it stands in for the app's floating buttons; scrolled off, they return */
+  html.pg-home-toprow-on:has(.pg-home-toprow) #pk-apptop {
     display: none;
   }
-  /* the site header sets its own display inline, so it is taken out of the flow and hidden rather than display:none */
+  /* on Home the site header (phone browser) stays away: it sets its own display inline, so it is taken out of the flow and hidden */
   html:has(.pg-home-toprow) #root .pkp > header {
     position: absolute;
     visibility: hidden;
