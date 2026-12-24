@@ -127,11 +127,16 @@
      and keep opening the act. Synchronous: null when watch_eps isn't loaded yet or the video isn't in a series. A start (&t=) is ignored. */
   /* Dec 21 (Zale 17:14): Home's "before they were big" band is itself the Discoveries series, so a Home tap passes from 'home' and
      opens Discoveries with that video. Everywhere else (Lineup tiles, Farm sets, If you like) a song opens in its own series. */
-  var DSL = null, DSS = null;
-  try {
-    fetch(BASE + 'discoveries_list.json').then(function (r) { return r.json(); }).then(function (j) { DSL = j; }).catch(function () {});
-    fetch(BASE + 'discoveries_series.json').then(function (r) { return r.json(); }).then(function (j) { DSS = j; }).catch(function () {});
-  } catch (x) {}
+  var DSL = null, DSS = null, DSW = 0, DSN = 0;
+  /* Dec 24 (Zale's iPhone, design_studio-1185 and -1187): a fetch that failed was never tried again, so on a slow start or a missed
+     request the list stayed empty for the whole visit. dsLoad() fetches what is still missing: once at start, again on any Home or
+     Discoveries tap that finds the list empty, at most six times, never two at once. */
+  function dsLoad() {
+    if (DSW || (DSL && DSS) || DSN >= 6) return; DSW = 1; DSN++;
+    var one = function (f, set) { return fetch(BASE + f).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(set).catch(function () {}); };
+    try { Promise.all([DSL ? 0 : one('discoveries_list.json', function (j) { if (j && j.length) DSL = j; }), DSS ? 0 : one('discoveries_series.json', function (j) { DSS = j; })]).then(function () { DSW = 0; }); } catch (x) { DSW = 0; }
+  }
+  dsLoad();
   /* Dec 22 (Zale 00:21-00:23, design_studio-1055): Discoveries is an epic playlist: one episode per act (first-year rule), biggest
      first, no seasons. A Home tap lands on the act's episode: matched by video first, then by the act's name when the card plays
      another video. */
@@ -147,7 +152,9 @@
         link: function (M) { var a = M && M.a; if (!a || !window.__pkHasAct || !window.__pkHasAct(a)) return null; return { t: a + ' at Pickathon', key: 'act:' + slug(a), go: function () { window.__pkRadioLeave(function () { window.__pkOpenAct('', a, M.y); }); } }; } } };
   }
   window.__lxSerFor = function (u, from, act) {
-    if (from === 'home' || from === 'disc') { var d = discFor(u, act); if (d) return d; }
+    /* a Home or Discoveries tap answers with Discoveries or with nothing; it never falls through to the song's own series (Zale: a
+       Home card "just took me to the watch page or galaxy barn") */
+    if (from === 'home' || from === 'disc') { if (!DSL) dsLoad(); return discFor(u, act); }
     if (!WE || !u) return null;
     var k = ru(String(u).split(/[&#]t=/)[0]), hit = null;
     WE.e.some(function (e) { if (e[0] === k && e[3] >= 0 && WE.sh[e[3]] && WE.sh[e[3]].t !== '_') { hit = e; return true; } return false; });

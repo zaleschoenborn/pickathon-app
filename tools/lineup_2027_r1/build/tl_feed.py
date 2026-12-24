@@ -16,6 +16,9 @@ Rules kept: raw rows are never renamed; join on ART id; class words and room num
 venue only); a repeat is marked dup_of, never dropped; a future item is future=true only when dated and sourced.
 """
 import csv, re, glob, hashlib, json, os, re, sys, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import withdrawn as _wd; _wd.install()   # Copy's withdrawn subjects show no Copy or research text (copy_review-657)
+import atexit as _ax_wd; _ax_wd.register(_wd.report)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))

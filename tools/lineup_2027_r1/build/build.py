@@ -1,5 +1,8 @@
 import shutil
 import json, base64, io, os, html, re, csv
+import sys as _sys_wd; _sys_wd.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import withdrawn as _wd; _wd.install()   # Copy's withdrawn subjects show no Copy or research text (copy_review-657)
+import atexit as _ax_wd; _ax_wd.register(_wd.report)
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
