@@ -953,6 +953,8 @@
       }
     }
     i = (i + d + Q.length) % Q.length;
+    /* Dec 24 (Zale 12:35): while a TV or speaker is connected, playing on by itself passes films that cannot go to it (YouTube, or the other player) */
+    if (auto && d > 0) { try { var ck9 = castKind(); if (ck9) { for (var g9 = 0; g9 < Q.length; g9++) { if (castFits(src(Q[i].u), ck9)) break; i = (i + 1) % Q.length; } } } catch (x) {} }
     /* Dec 15 (design_studio-247): an act with nothing to play sits in the list as a still; playing on by itself passes it */
     /* the page is down and the next one is a YouTube video: it waits in the bar, paused, in its own place in the run (Zale 14:25: no
        skipping ahead). YouTube only lets its videos play in view, so Play brings its page up */
@@ -6007,16 +6009,89 @@
   /* Dec 23 (Zale 16:58 "I want to have universal", 18:46 "the cast ... all the way through"; video controls rules 9 and 14): ONE device
      button. Zale 19:18: no registered Cast app; the browser's own picker only (AirPlay in Safari, Cast in Chrome), for a video
      that plays in our own player. Gold while connected. It lives in the bottom bar (phone .pk-gbm, computer #s1dbar) and on our own pictures. */
-  function devOk() { try { return phCastOk(); } catch (x) { return false; } }
+  /* Dec 24 (Zale 11:50 "security first, cast through Vimeo's own player"; 12:18 "see what we can do with a real Vimeo player"; 12:35 "build it
+     in"): a film in Vimeo's embedded player gets the same device button. Vimeo's player answers remotePlaybackPrompt (its own AirPlay / Cast
+     picker), asked for inside the tap. Vimeo may refuse a tap that did not land on its own frame; then the film is reloaded at the same second
+     WITH Vimeo's own controls, whose TV button does the job, and a short note says so. Never tried on a real phone or TV before shipping:
+     Vimeo cannot be loaded in the test machine, so this was wired against a stand-in frame only. */
+  var VC = { f: null, id: '', avail: null, conn: false, t: 0, wait: 0, ok: 0, no: '' };
+  function vmFr() { try { return fr && fr.tagName === 'IFRAME' && fr._k !== 'y' && /player\.vimeo\.com\/video\//.test(fr.src || '') ? fr : null; } catch (x) { return null; } }
+  function vmPost(m) { try { var f = vmFr(); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify(m), '*'); } catch (x) {} }
+  function vmWatch() {
+    var f = vmFr();
+    try { if (box) __dsT(box, 'pk-vm-own', !!(f && f._own)); } catch (x) {}   /* Vimeo's own controls are showing: our layers over the picture stand aside so its buttons take the taps */
+    if (!f) { if (VC.f) { VC.f = null; VC.conn = false; VC.avail = null; } return; }
+    if (!document.getElementById('pk-vmown-css')) { try { var c9 = document.createElement('style'); c9.id = 'pk-vmown-css'; var Z9 = ':not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz)';
+      c9.textContent = '.pk-vo:not(.pk-vo-dock) .pk-vo-fr.pk-vm-own' + Z9 + ' iframe{pointer-events:auto!important;visibility:visible!important;opacity:1!important}.pk-vo:not(.pk-vo-dock) .pk-vo-fr.pk-vm-own' + Z9 + '>*:not(iframe){display:none!important}.pk-vo:not(.pk-vo-dock) .pk-vo-fr.pk-vm-own' + Z9 + '::before,.pk-vo:not(.pk-vo-dock) .pk-vo-fr.pk-vm-own' + Z9 + '::after{pointer-events:none!important}';
+      document.head.appendChild(c9); } catch (x) {} }
+    var id = String(f._has || f.src);
+    if (VC.f === f && VC.id === id) return;
+    if (VC.f !== f) VC.conn = false;
+    VC.f = f; VC.id = id; VC.avail = null;
+    ['remoteplaybackavailabilitychange', 'remoteplaybackconnecting', 'remoteplaybackconnect', 'remoteplaybackdisconnect', 'timeupdate'].forEach(function (v) { vmPost({ method: 'addEventListener', value: v }); });
+    vmPost({ method: 'getRemotePlaybackAvailability' }); vmPost({ method: 'getRemotePlaybackState' });
+  }
+  function vmNote(t) {
+    try {
+      var n = document.getElementById('pk-vmnote'); if (!t) { if (n) n.remove(); return; }
+      if (!n) { n = document.createElement('div'); n.id = 'pk-vmnote'; n.setAttribute('role', 'status'); document.body.appendChild(n);
+        n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + var(--pkTab,0px) + env(safe-area-inset-bottom,0px));z-index:2147483600;max-width:min(340px,calc(100vw - 32px));padding:12px 16px;border-radius:16px;background:rgba(30,26,28,.96);color:#F2EDE3;font:600 15px/1.35 Bricolage Grotesque,system-ui,sans-serif;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.5),inset 0 .5px 0 rgba(255,255,255,.22)'; }
+      n.textContent = t; clearTimeout(vmNote._t); vmNote._t = setTimeout(function () { try { n.remove(); } catch (x) {} }, 7000);
+    } catch (x) {}
+  }
+  /* Vimeo said no to our tap: bring the film back with Vimeo's own controls (its TV button is in them), at the same second */
+  function vmOwn(why) {
+    var f = vmFr(); VC.no = String(why || 'refused'); VC.wait = 0;
+    if (!f || f._own) { vmNote('Tap the video, then the TV icon on it.'); return; }
+    f._own = 1;
+    try {
+      var u = String(f.src).replace(/#t=[^#]*$/, '').replace('controls=0', 'controls=1'), t = Math.max(0, Math.floor(VC.t || 0));
+      try { if (o && o.classList.contains('pk-vo-dock')) { if (typeof s1On === 'function' && s1On()) s1Up(); else phDock(false); } } catch (x) {}
+      f.src = u + (t ? '#t=' + t + 's' : ''); VC.id = '';
+      try { if (box) box.classList.add('pk-vm-own'); } catch (x) {}
+    } catch (x) {}
+    vmNote('Tap the video, then the TV icon on it.');
+  }
+  addEventListener('message', function (e) {
+    var f = vmFr(); if (!f || e.source !== f.contentWindow) return;
+    var d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } } if (!d) return;
+    try {
+      if (d.event === 'timeupdate' && d.data && typeof d.data.seconds === 'number') { VC.t = d.data.seconds; return; }
+      if (d.event === 'remoteplaybackavailabilitychange') { vmPost({ method: 'getRemotePlaybackAvailability' }); return; }
+      if (d.event === 'remoteplaybackconnecting') { VC.wait = 0; VC.ok = 1; return; }
+      if (d.event === 'remoteplaybackconnect') { VC.wait = 0; VC.ok = 1; VC.conn = true; vmNote(''); return; }
+      if (d.event === 'remoteplaybackdisconnect') { VC.conn = false; return; }
+      if (d.method === 'getRemotePlaybackAvailability') { VC.avail = d.value === true || d.value === 'available'; return; }
+      if (d.method === 'getRemotePlaybackState') { VC.conn = d.value === true || d.value === 'connected'; return; }
+      if (d.method === 'remotePlaybackPrompt') { VC.wait = 0; VC.ok = 1; return; }   /* Vimeo took the tap: its picker is up */
+      if (d.event === 'error' && d.data && d.data.method === 'remotePlaybackPrompt') {
+        /* no device in reach is not a refusal: say so and leave the film alone */
+        if (/NotFound|NotSupported/i.test(String(d.data.name || ''))) { VC.wait = 0; vmNote('No TV or speaker found on this Wi-Fi.'); return; }
+        vmOwn(d.data.name || d.data.message);
+      }
+    } catch (x) {}
+  });
+  function devOk() { try { return phCastOk() || !!vmFr(); } catch (x) { return false; } }
   function devName() {
     try { if (fr && fr.tagName === 'VIDEO' && ((fr.remote && fr.remote.state === 'connected') || fr.webkitCurrentPlaybackTargetIsWireless)) return 'a TV or speaker'; } catch (x) {}
+    try { if (vmFr() && VC.conn) return 'a TV or speaker'; } catch (x) {}
     return '';
   }
-  function devGo() { phCast(); }
+  function devGo() {
+    if (phCastOk()) { phCast(); return; }
+    if (!vmFr()) return;
+    VC.wait = Date.now(); VC.no = '';
+    vmPost({ method: 'remotePlaybackPrompt' });   /* inside the tap, as Vimeo asks */
+  }
+  /* which films can follow while a TV is connected: the same kind of player only (Zale 12:35: a film that cannot cast is passed over) */
+  function castKind() { try { if (fr && fr.tagName === 'VIDEO' && devName()) return 'nv'; if (vmFr() && VC.conn) return 'vm'; } catch (x) {} return ''; }
+  function castFits(S9, k) { return !!S9 && !S9.sp && (k === 'nv' ? !!S9.nv : !S9.y && !S9.nv && !!S9.vid); }
+  window.__pkVC = VC;
   window.__pkDev = { ok: devOk, name: devName, go: devGo };
   document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('.pk-gbc .gdk .ctl .dv'); if (b) { e.preventDefault(); e.stopPropagation(); devGo(); } }, true);
   setInterval(function () {
     try {
+      vmWatch();
       var ok9 = devOk(), nm9 = devName(), own9 = phCastOk(), cb = box && box.querySelector('.pk-cast:not(.dv)'); if (cb) cb.hidden = !own9;
       [].forEach.call(document.querySelectorAll('.pk-gbm .dv,#s1dbar .dv,.pk-gbc .gdk .ctl .dv'), function (b) {
         if (b.hidden !== !ok9) b.hidden = !ok9;
@@ -8341,6 +8416,12 @@
       /* Dec 20 14:48 (Zale sent the live look): the blend is restored exactly as live had it (no dark backing, the blurred color
          may bleed up behind the bottom of the video); only the 13:01 flat band is removed */
       '.pk-gbc.is-play{pointer-events:none}.pk-gbc.is-play .sc,.pk-gbc.is-play .top .gc,.pk-gbc.is-play .gsl{pointer-events:auto}',
+      /* Dec 24 (Zale 13:07, iPhone: "I hit pause and the screen froze. I couldn't scroll down anymore"): the one-sheet player (html.s1) lets
+         touches through the overlay and gives them back to the card's parts, but only while the card says is-play. Pause drops is-play, so
+         the notes, the top buttons and the ring on the photo all stopped taking touches and the page underneath scrolled instead. A card
+         that is up and not playing takes its own touches. */
+      'html.s1 body .pk-vo.pk-gb:not(.pk-vo-dock) .pk-gbc:not(.is-play):not(#pkz#pkz),html.s1 body .pk-vo.pk-gb:not(.pk-vo-dock) .pk-gbc:not(.is-play) .sc:not(#pkz#pkz),html.s1 body .pk-vo.pk-gb:not(.pk-vo-dock) .pk-gbc:not(.is-play) .top .gc:not(#pkz#pkz),html.s1 body .pk-vo.pk-gb:not(.pk-vo-dock) .pk-gbc:not(.is-play) .gplay:not(#pkz#pkz){pointer-events:auto!important}',
+      /* his "my Tickets popped through the bottom where the navigation was" is the same fault: his swipes reached Home underneath, which scrolled to its ticket panel */
       '.pk-gbc .ctl .pp svg{margin-left:2px}.pk-gbc.is-play .ctl .pp svg{margin-left:0}',
       '.pk-gbc button:focus-visible{outline:2px solid var(--ds-gold);outline-offset:2px}',
       /* Zale Dec 19 20:44 (B): playing and scrolled into the notes, the card slims to one row pinned under the video */
@@ -8478,11 +8559,14 @@
         if (!st) return;
         var dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
         if (st === 1) {
+          /* Dec 24 (Zale 10:24 and his yes to "one direction per touch"): the first small move decides. A touch the sideways swipe
+             or the video's own pull already owns is left alone; once this pull owns it (o._gy), sideways is off until the finger lifts. */
+          if (o._gx || o._gy === 'C') { st = 0; return; }
           if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { st = 0; return; }
           if (dy < -6) { st = 0; return; }
           if (dy < 10) return;
           var sc = g.querySelector('.sc'); if (sc && sc.scrollTop > 0) { st = 0; return; }
-          st = 2; y0 = e.touches[0].clientY; t0 = Date.now();
+          st = 2; o._gy = 'A'; y0 = e.touches[0].clientY; t0 = Date.now();
           dy = 0;
         }
         d = Math.max(0, dy);
@@ -8490,11 +8574,13 @@
         if (s1On()) s1Y(d); else { o.style.transition = 'none'; o.style.transform = 'translate3d(0,' + m.toFixed(1) + 'px,0)'; }
         if (e.cancelable) e.preventDefault();
       }, { passive: false, capture: true });
-      var end = function () {
+      var end = function (ev) {
         if (st !== 2) { st = 0; return; }
-        st = 0; gp._pkSwT = Date.now();
+        st = 0; gp._pkSwT = Date.now(); if (o._gy === 'A') o._gy = 0;
+        /* a touch the phone takes away (a call, the system edge) is not a decision: the sheet goes back up */
+        if (ev && ev.type === 'touchcancel') { if (s1On()) s1Y(0, true); else { o.style.transition = ''; o.style.transform = ''; } d = 0; return; }
         var v = d / Math.max(1, Date.now() - t0);
-        if (s1On()) { if (d > 120 || (v > 0.5 && d > 40)) s1Down(v); else s1Y(0, true); d = 0; return; }
+        if (s1On()) { if (d > s1Far() || (v > 0.5 && d > 40)) s1Down(v); else s1Y(0, true); d = 0; return; }
         if (d > 170 || (v > 0.8 && d > 60)) {
           o.style.transition = 'transform .24s cubic-bezier(.4,0,.9,.6)'; o.style.transform = 'translate3d(0,' + innerHeight + 'px,0)';
           setTimeout(function () { gbDown(); requestAnimationFrame(function () { o.style.transition = 'none'; o.style.transform = ''; setTimeout(function () { o.style.transition = ''; }, 50); }); }, 240);
@@ -8603,30 +8689,40 @@
     try { vcSetup(vb); } catch (x) {}
     if (vb && !vb._pkDn) {
       vb._pkDn = 1;
-      var vy0 = 0, vt0 = 0, vd = 0, von = false;
+      var vy0 = 0, vx0 = 0, vt0 = 0, vd = 0, von = false, vlock = false;
       vb.addEventListener('touchstart', function (e) {
         von = (GB.st === 'play' || s1On()) && !o.classList.contains('pk-vo-dock') && e.touches.length === 1 && !(e.target.closest && e.target.closest('.pk-vo-snd'));
         if (!von) return;
-        vy0 = e.touches[0].clientY; vt0 = Date.now(); vd = 0;
+        vy0 = e.touches[0].clientY; vx0 = e.touches[0].clientX; vt0 = Date.now(); vd = 0; vlock = false;
       }, { passive: true });
       vb.addEventListener('touchmove', function (e) {
         if (!von) return;
+        if (!vlock) {
+          /* one direction per touch: sideways belongs to the swipe, and a pull the card already owns is not done twice */
+          var vdx = Math.abs(e.touches[0].clientX - vx0), vdy = e.touches[0].clientY - vy0;
+          if (o._gx || o._gy === 'A' || (vdx > 10 && vdx > Math.abs(vdy))) { von = false; return; }
+          if (vdy < 10) return;
+          vlock = true; o._gy = 'C'; vy0 = e.touches[0].clientY; vt0 = Date.now();
+        }
         vd = Math.max(0, e.touches[0].clientY - vy0);
-        if (vd < 6) return;
         if (s1On()) s1Y(vd); else {
         o.style.transition = 'none';
         o.style.transform = 'translateY(' + Math.round(vd) + 'px)'; }
         if (e.cancelable) e.preventDefault();
       }, { passive: false });
-      vb.addEventListener('touchend', function () {
+      var vend = function (ev) {
         if (!von) return;
-        von = false;
+        von = false; if (o._gy === 'C') o._gy = 0;
+        if (!vlock) return;
+        vlock = false;
         var fast = vd > 40 && vd / Math.max(1, Date.now() - vt0) > 0.5;
-        if (s1On()) { if (vd > 110 || fast) s1Down(); else s1Y(0, true); return; }
+        if (ev && ev.type === 'touchcancel') { if (s1On()) s1Y(0, true); else { o.style.transform = ''; } return; }
+        if (s1On()) { if (vd > s1Far() || fast) s1Down(); else s1Y(0, true); return; }
         o.style.transition = 'transform .3s cubic-bezier(.2,.8,.25,1)';
         if (vd > 110 || fast) { gbFlip(function () { o.style.transform = ''; gbDown(); }); }
         else { o.style.transform = ''; setTimeout(function () { o.style.transition = ''; }, 320); }
-      }, { passive: true });
+      };
+      vb.addEventListener('touchend', vend, { passive: true }); vb.addEventListener('touchcancel', vend, { passive: true });
     }
     /* Zale Dec 21 09:50 ("full-size at the bottom of the screen"): iOS can cancel a touch instead of ending it (the video frame takes the
        finger, or a scroll was still moving), and a drag that never ends left the whole player parked part way down. Any touch that ends
@@ -9116,6 +9212,22 @@
      it follows the finger up from the bottom and goes back down the same way. --sy is how far the sheet is pushed down. */
   function s1On() { return S1 && !dskMQ() && gbOn(); }
   function s1H() { return (o && o.clientHeight) || innerHeight; }
+  /* how far a pull must go to put the page down: about a quarter of the way (a flick does it sooner; it was a seventh, which put it down by accident) */
+  function s1Far() { return Math.min(190, Math.round(s1H() * 0.25)); }
+  /* Dec 24 (Zale 02:33 "it just stopped responding", 10:24): the sheet has two resting places only, up or in the bar. Whatever a touch
+     did, when the last finger lifts and the sheet is left part way with nothing moving it, it goes back up. Also clears the touch owner. */
+  if (!window._pkS1Net) { window._pkS1Net = 1;
+    var s1Net = function (e) {
+      if (e.touches && e.touches.length) return;
+      setTimeout(function () {
+        if (!o) return; o._gx = 0; o._gy = 0;
+        if (!s1On() || o.classList.contains('pk-vo-dock') || o.classList.contains('s1-go') || o._s1D && o.classList.contains('s1-go')) return;
+        var y = parseFloat(o.style.getPropertyValue('--sy')) || 0;
+        if (y > 0 && y < s1H() - 1) s1Y(0, true);
+      }, 700);
+    };
+    try { window.addEventListener('touchend', s1Net, { passive: true, capture: true }); window.addEventListener('touchcancel', s1Net, { passive: true, capture: true }); } catch (x) {}
+  }
   function s1Y(px, anim, ms) {
     if (!o) return;
     clearTimeout(o._s1T);
@@ -9125,10 +9237,10 @@
       o._s1T = setTimeout(function () { o.classList.remove('s1-go'); }, (ms || 420) + 40);
     } else o.classList.remove('s1-go');
     var y9 = Math.max(0, Math.round(px)), u9 = Math.max(0, Math.min(1, 1 - y9 / Math.max(1, s1H())));
-    o.style.setProperty('--sy', y9 + 'px');
+    o.style.setProperty('--sy', y9 + 'px'); __dsT(o, 's1-mv', y9 > 0);
     /* picture 4: the page behind dims as this one comes up, its top corners are round until it fills the screen, and the bar takes on the
        artist's color. All three are the same number as the finger's, so they reverse exactly */
-    o.style.setProperty('--su', u9.toFixed(3)); o.style.setProperty('--sr', Math.min(22, y9 / 3).toFixed(1) + 'px');
+    o.style.setProperty('--su', u9.toFixed(3)); o.style.setProperty('--sr', Math.min(22, y9 / 1.5).toFixed(1) + 'px');
     if (!o.querySelector(':scope>.s1dm')) { var dm = document.createElement('i'); dm.className = 's1dm'; dm.setAttribute('aria-hidden', 'true'); o.insertBefore(dm, o.firstChild); }
     s1Wash();
   }
@@ -9237,7 +9349,9 @@
       B + '::before{content:"";position:absolute;inset:0;background:#141112;translate:0 var(--sy,0px);pointer-events:auto;z-index:0;border-radius:var(--sr,0px) var(--sr,0px) 0 0}' +
       B + '>.s1dm' + K + '{position:absolute!important;inset:0!important;z-index:-1!important;translate:none!important;background:#0b0909!important;opacity:calc(var(--su,1)*.62)!important;pointer-events:none!important}' + D + '>.s1dm' + K + '{opacity:0!important}' +
       B + '.s1-go>.s1dm' + K + '{transition:opacity var(--s1ms,420ms) ' + E + '!important}' +
-      B + ':not(.pk-vo-dock) .pk-vo-fr' + K + ',' + B + ':not(.pk-vo-dock)>.pk-vo-col' + K + '{border-radius:var(--sr,0px) var(--sr,0px) 0 0!important}' + B + '.s1-go .pk-vo-fr' + K + '{transition:border-radius var(--s1ms,420ms) ' + E + '!important}' +
+      B + ':not(.pk-vo-dock) .pk-vo-fr' + K + ',' + B + ':not(.pk-vo-dock)>.pk-vo-col' + K + '{border-radius:var(--sr,0px) var(--sr,0px) 0 0!important}' +
+      B + '.s1-mv:not(.pk-vo-dock) .pk-vo-fr' + K + '{overflow:hidden!important;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}' +
+      B + '.s1-mv:not(.pk-vo-dock)::before{box-shadow:0 -14px 34px rgba(0,0,0,.42)}' + B + '.s1-go .pk-vo-fr' + K + '{transition:border-radius var(--s1ms,420ms) ' + E + '!important}' +
       B + ' .gdk .s1w' + K + '{position:absolute!important;inset:0!important;z-index:-1;border-radius:inherit;overflow:hidden;opacity:calc(var(--su,1)*.5);pointer-events:none;width:auto!important;height:auto!important;margin:0!important;display:block!important}' + D + ' .gdk .s1w' + K + '{opacity:0}' + B + '.s1-go .gdk .s1w' + K + '{transition:opacity var(--s1ms,420ms) ' + E + '}' +
       B + ' .gdk .s1w>i{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(30px) saturate(1.7) brightness(.75);display:block}' +
       B + '>*:not(.pk-gbc):not(.pk-gbm),' + B + ' .pk-gbc>*:not(.gdk):not(.gsl):not(.gpin):not(.s1q){translate:0 var(--sy,0px)}' +
@@ -9360,20 +9474,21 @@
       on = e.touches.length === 1 && !!o && !o.classList.contains('pk-vo-dock') && !(e.target.closest && e.target.closest('.ctl,.gc,.pk-vo-snd,.stb,input,.ds-wch,.sx-chips')) && !sideRow(e);
       if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; ax = ''; ghostOff();
     }, { passive: true, capture: true });
-    el.addEventListener('touchcancel', function () { if (!on) return; on = false; mv(0, null, ''); o.style.background = ''; ghostOff(); }, { passive: true, capture: true });
+    el.addEventListener('touchcancel', function () { if (!on) return; on = false; o._gx = 0; mv(0, null, ''); o.style.background = ''; ghostOff(); }, { passive: true, capture: true });
     el.addEventListener('touchmove', function (e) {
       if (!on) return;
       var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
-      if (!ax) { if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.2) ax = 'x'; else if (Math.abs(my) > 10) { on = false; return; } else return; }
+      if (!ax) { if (o._gy) { on = false; return; } if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.2) ax = 'x'; else if (Math.abs(my) > 10) { on = false; return; } else return; }
       dx = mx;
       var give = Q.length > 1 ? 0.85 : 0.25;
       o.style.background = '#141112';
       mv(Math.round(dx * give), Q.length > 1 ? null : Math.max(0.55, 1 - Math.abs(dx) / (innerWidth * 1.6)));
+      o._gx = 1;
       if (dx) { var gdir = dx < 0 ? 1 : -1; ghost(gdir); gmv(gdir * innerWidth + dx * give); }
       if (e.cancelable) e.preventDefault();
     }, { passive: false, capture: true });
     el.addEventListener('touchend', function () {
-      if (!on) return; on = false;
+      if (!on) return; on = false; o._gx = 0;
       if (ax !== 'x') return;
       var w = innerWidth, fast = Math.abs(dx) > 30 && Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.5;
       el._pkSwT = Date.now();
