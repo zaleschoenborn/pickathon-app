@@ -27,7 +27,7 @@ FLOOR = 1.0   # Zale, Dec 23 01:20: an act with no room number sits at the botto
 # Zale's check acts (design_studio-1150): (year, art_id): (then, now, class word that must be in the label)
 CHECK_ACTS = {
     ('2019', 'ART-001290'): (4.5, 10.0, 'Discovery'),   # Tyler Childers
-    ('2019', 'ART-000878'): (5.7, 8.6, 'Discovery'),           # Nathaniel Rateliff & The Night Sweats
+    ('2019', 'ART-000878'): (5.7, 8.6, 'Legend'),           # Nathaniel Rateliff & The Night Sweats
 }
 
 
@@ -48,13 +48,11 @@ def num(v):
     return float(v) if v not in ('', None) else None
 
 
-def label(cls, disc, leg):
-    """One word per act-year (Artist Classification -519, Zale Nov 23 "earned first", Dec 23 14:45):
-    class Discovery wins, then the hand-set legend flag, then Deep cut; Neither shows nothing."""
-    if cls == 'Discovery': return 'Discovery'
-    if leg == 'yes': return 'Legend'
-    if cls == 'Deep cut': return 'Deep cut'
-    return ''
+def label(row):
+    """One word per act-year, read from Artist Classification's own column cover_label in the class path (v13 on, Zale approved
+    Dec 24 03:20; hand rulings such as X 2014, Nickel Creek 2014 and Nathaniel Rateliff 2019 = Legend are theirs, never typed here)."""
+    if 'cover_label' not in row: raise SystemExit('cover_data: the class path has no cover_label column (needs v13 or later)')
+    return (row.get('cover_label') or '').strip()
 
 
 def load():
@@ -79,7 +77,7 @@ def load():
         if not art: continue
         d = rows.setdefault((r['year'], art), {'art_id': art, 'year': r['year'], 'act': r['act'], 'then': None, 'now': None, 'cls': '',
                                                'floor': False, 'then_basis': '', 'now_basis': ''})
-        d['cls'] = label(r.get('class'), r.get('discovery_flag'), r.get('legend_flag'))
+        d['cls'] = label(r)
         if num(r.get('magnitude_dec')) is not None: d['now'], d['now_basis'] = num(r['magnitude_dec']), 'class path magnitude_dec'
         if r.get('point_kind') == 'booking' and num(r.get('window_dec')) is not None:
             d['then'], d['then_basis'] = num(r['window_dec']), 'class path booking window_dec'

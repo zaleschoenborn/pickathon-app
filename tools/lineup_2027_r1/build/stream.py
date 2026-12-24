@@ -724,6 +724,17 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 HELD.append((sh_, y_, r['basis'], r['lint'])); WC[sh_][y_] = None; continue
             if r['hook'].strip(): WC[sh_][y_] = {'h': r['hook'].strip(), 'r': r['read_more'].strip()} if r['read_more'].strip() else {'h': r['hook'].strip()}
         st['season text file'] = STA[-1]
+    # Dec 24 (copy_review-613): seasons written after the all-seasons file come in batch files (watch_season_text_batch4 on, newest draft
+    # of each batch); a row there replaces the same season's row above (Edge Sessions 2012, 2014, and 2015 rewritten).
+    _late = {}
+    for f in os.listdir(IN):
+        m_ = re.fullmatch(r'watch_season_text_batch(\d+)_dec\d\d_draft(\d+)\.csv', f)
+        if m_ and int(m_.group(1)) >= 4 and int(m_.group(2)) >= _late.get(m_.group(1), (0, ''))[0]: _late[m_.group(1)] = (int(m_.group(2)), f)
+    for _b in sorted(_late, key=int):
+        for r in csv.DictReader(open(IN + _late[_b][1], encoding='utf-8-sig')):
+            y_ = (re.match(r'\d{4}', r['season'].strip()) or [''])[0]; sh_ = ren_show(SHOWNAME.get(r['show'].strip(), r['show'].strip()), y_)
+            if not y_ or not r['hook'].strip() or re.search(r'\bhold\b', r['basis'], re.I) or r['lint'].strip() not in ('', 'ok'): continue
+            WC.setdefault(sh_, {})[y_] = {'h': r['hook'].strip(), 'r': r['read_more'].strip()} if r['read_more'].strip() else {'h': r['hook'].strip()}
 
     # ---------- shows ----------
     def pic_of(slug, y, hi=False):
