@@ -2060,3 +2060,32 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
     padding: 7px 0;
   }
 }
+
+/* Dec 23 (Zale 14:26, design_studio-1140): each day button shows its price; the line under the days opens with the reason to buy now */
+#tk7 .t8-day {
+  height: 92px;
+}
+#tk7 .t8-day .t8-dp {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ds-text);
+  opacity: 0.86;
+}
+#tk7 .t8-pm .t8-now {
+  color: var(--ds-gold);
+  font-weight: 700;
+}
+
+/* Dec 23 (Zale 15:49) narrower laptops: the six step names close up so Review never runs under X Leave */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  #tk7 .t8-2p .t8-names {
+    gap: 18px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #tk7 .t8-2p .t8-names {
+    gap: 12px;
+  }
+}

@@ -392,7 +392,8 @@ window.pkClimbRank = function (C, dd) {
       var p = scroller(tk),
         se = document.scrollingElement || H,
         hd = document.querySelector('#root header'),
-        top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0),
+        hb = hd && getComputedStyle(hd).visibility !== 'hidden' ? Math.max(0, hd.getBoundingClientRect().bottom) : 0, /* Home's top row hides the site header on phones */
+        top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hb),
         y = Math.max(0, Math.round(p.scrollTop + tk.getBoundingClientRect().top - top));
       if (Math.abs(p.scrollTop - y) > 1) p.scrollTop = y;
     }
@@ -530,7 +531,7 @@ window.pkClimbRank = function (C, dd) {
         if (!tk || !p || !tk.offsetHeight) return false;
         var se = document.scrollingElement || document.documentElement,
           hd = document.querySelector('#root header'),
-          top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0),
+          top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hd && getComputedStyle(hd).visibility !== 'hidden' ? Math.max(0, hd.getBoundingClientRect().bottom) : 0),
           y = Math.max(0, Math.round(p.scrollTop + tk.getBoundingClientRect().top - top));
         if (Math.abs(p.scrollTop - y) > 1) p.scrollTop = y;
         return true;
@@ -828,10 +829,17 @@ window.pkClimbRank = function (C, dd) {
       '</div><div class="h2-oh-g" aria-hidden="true"></div>' +
       '<img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" decoding="async" aria-hidden="true">' +
       /* Zale, Nov 15: one button on the hero; Photo tour removed from Home */
+      /* Dec 23 (Zale 16:07 and 16:20, design_studio-1166): Home's top row on phones: the logo, then the dates and the place on one line.
+         It rides on the hero and scrolls away with it. Styles are in home-top-row (1146). The dates open Tickets; the place opens Plan
+         your trip. */
+      '<div class="pg-home-toprow" data-h2="toprow"><img class="pg-home-toprow-logo" src="logo27-bat.png" alt="Pickathon 2027" width="700" height="260" decoding="async">' +
+      '<p class="pg-home-toprow-ww"><button type="button" class="pg-home-toprow-when pkp-head" data-h2tix="1">Aug 5\u20138, 2027</button>' +
+      '<button type="button" class="pg-home-toprow-where pkp-head" data-h2="toplan">Happy Valley, Oregon</button></p>' +
+      '</div>' +
       '<div class="h2-oh-in"><h1 class="h2-d h2-oh-h1 pkp-head" id="h2-h1"><span class="h2-oh-s">Your new favorite band is playing.</span> <span class="h2-oh-s">You just haven’t met them yet.</span></h1>' +
-      '<p class="h2-oh-what">A four-day music festival on a forest farm in Happy Valley, Oregon<span> · </span><b>' +
+      '<p class="h2-oh-what">A four-day music festival on a forest farm<span class="pg-home-what-dot">.</span><span class="pg-home-what-more"> in Happy Valley, Oregon<span> · </span><b>' +
       DATES +
-      '</b></p>' +
+      '</b></span></p>' +
       '<div class="h2-oh-cta" data-h2="cta1"></div></div></section>';
     /* Zale Nov 19 00:17: the press line left the hero; it is now its own rotating section after Summer camp (hPress) */ /* Nov 15 review: the press line sits right under the hero, where a first-time visitor sees it; it no longer closes Home */
     var hP = h;
@@ -1055,11 +1063,13 @@ window.pkClimbRank = function (C, dd) {
       btn = 'Remind me';
     } else if (sale) {
       /* Dec 20 (Zale): no standing "Tickets are running out" on the hero; the hero's message is written per static build */
-      line = '';
+      /* Dec 23 (Zale 14:26): this build's message is one outside voice, so a first-time visitor sees it before scrolling. Paste's own
+         headline, Aug 2023 (press-18, opened and checked); the buy-now line lives on Tickets step one */
+      line = '\u201cThe Best Indie Festival in the Country\u201d \u00b7 Paste';
       btn = 'Get tickets';
     } else line = t.side[0] || '';
     return (
-      (line ? '<p class="h2-oh-sea pk-krtk">' + esc(line) + '</p>' : '') +
+      (line ? '<p class="h2-oh-sea pk-krtk' + (sale ? ' h2-oh-pq' : '') + '">' + esc(line) + '</p>' : '') +
       '<button type="button" class="h2-oh-btn' +
       (sale ? ' is-sale' : '') +
       '" data-h2tix="1">' +
@@ -4968,8 +4978,10 @@ window.pkClimbRank = function (C, dd) {
   function pnFit(scr) {
     var desk = window.innerWidth >= 1200;
     [
-      ['5', '.h2-s5', '.h2-cc', 380, 260 /* phones 260: Zale Dec 14 18:06, shrink as needed so each panel fits */],
-      ['3', '.h2-s3', '.h2-xcb2', desk ? 360 : 280, 280 /* Zale Dec 14 18:06: the panel fits the phone; replaces the Nov 22 495px photo floor */],
+      /* Dec 23 (Zale 15:49, laptops): on a short laptop window the cards stop at 460 tall, so the words sit under the faces, not across
+         them; the panel then runs a little past one screen, which Home allows (free scroll on every size, Dec 18) */
+      ['5', '.h2-s5', '.h2-cc', 460, 260 /* phones 260: Zale Dec 14 18:06, shrink as needed so each panel fits */],
+      ['3', '.h2-s3', '.h2-xcb2', desk ? 460 : 280, 280 /* Zale Dec 14 18:06: the panel fits the phone; replaces the Nov 22 495px photo floor */],
     ].forEach(function (q) {
       var sec = root.querySelector(q[1]),
         box = sec && sec.querySelector(q[2]);
@@ -4991,6 +5003,15 @@ window.pkClimbRank = function (C, dd) {
   }
   function vars() {
     if (!root) return;
+    /* Home's top row (1146): while it is on screen the app's floating Search and Tickets buttons stay away; scrolled off, they return */
+    var tr = root.querySelector('.pg-home-toprow');
+    if (tr && !tr._io && window.IntersectionObserver) {
+      document.documentElement.classList.add('pg-home-toprow-on');
+      tr._io = new IntersectionObserver(function (es) {
+        document.documentElement.classList.toggle('pg-home-toprow-on', es[es.length - 1].isIntersecting);
+      });
+      tr._io.observe(tr);
+    }
     var desk = window.innerWidth >= 1200,
       scr,
       tl = 0;
@@ -5479,6 +5500,10 @@ window.pkClimbRank = function (C, dd) {
       }
       return;
     } /* Zale Nov 12: the photo opens that neighborhood's own page (#/hood/<key>) */
+    if (a === 'toplan') {
+      go('info'); /* the top row's place line: Getting here lives in Plan your trip for now (design_studio-1149) */
+      return;
+    }
     if (a === 'allhoods') {
       /* Zale Nov 22 00:38: from Summer camp, the map opens on the chosen experience (Design Neighborhoods reads window.__pkMapXP, design_home-34) */ window.__pkMapXP =
         b.closest && b.closest('.h2-s3c') && XPF ? XPF : '';

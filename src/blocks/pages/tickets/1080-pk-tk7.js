@@ -1104,7 +1104,8 @@
             '</span><b class="num">' +
             DL[d][1] +
             '</b>' +
-            (gone[d] ? '<small>Sold out</small>' : '') +
+            /* Dec 23 (Zale 14:26, design_studio-1140): each day button carries its own price, so the first price read is on the thing you tap */
+            (gone[d] ? '<small>Sold out</small>' : unit(d) > 0 ? '<small class="t8-dp">' + money(unit(d)) + '</small>' : '') +
             '</button>'
           );
         })
@@ -1157,22 +1158,19 @@
               );
             })() +
             '</div></div>' /* Studio -841 #3: one price, in the bar */
-          : '<div class="t8-pass none"><p class="t8-pm">' +
-            (o.roundName ? esc(o.roundName) + ': ' : '') +
-            /* Dec 19 (user_testing-27 #3): first-timers asked what one day costs before tapping a day; the cheapest open day, from the price data */
-            (function () {
-              var m1 = ['dthu', 'dfri', 'dsat', 'dsun']
-                .filter(function (d) {
-                  return !sold(d) && unit(d) > 0;
-                })
-                .map(unit);
-              return m1.length ? 'One day from\u00a0' + money(Math.min.apply(null, m1)) + ' · ' : '';
-            })() +
+          : /* Dec 23 (Zale 14:26): the day prices sit on the day buttons now; this line gives the reason to buy today (rulebook: "Tickets are
+               running out" in every round, no end date), the pass prices and what is included */
+            '<div class="t8-pass none"><p class="t8-pm"><b class="t8-now">' +
+            (o.roundName ? esc(o.roundName) + ' prices. ' : '') +
+            'Tickets are running out.</b> ' +
             /* non-breaking hyphen and space, so "4-Day $598.50" never splits across lines */
             (sold('p3') ? '3\u2011Day sold out' : '3\u2011Day\u00a0' + money(unit('p3'))) +
             ' · ' +
             (sold('p4') ? '4\u2011Day sold out' : '4\u2011Day\u00a0' + money(unit('p4'))) +
-            '. Tent camping included, kids 12 and under free, fee included in every price.</p></div>';
+            '.' +
+            /* Dec 23 (Zale 15:30): the pass price is a big number to meet cold; when the payment plan switch is on, say so here */
+            (o.planOffer ? ' Orders over ' + esc(o.planMinS) + ' can be paid monthly.' : '') +
+            ' Tent camping included, kids 12 and under free, fee included in every price.</p></div>';
       var wed8 = gone.w
         ? t8row({ id: 'w', ic: 'sun', k: 'so', t: 'Arrive Wednesday', l: 'Aug 4' })
         : t8row({
