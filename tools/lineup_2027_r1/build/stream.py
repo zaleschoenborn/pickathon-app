@@ -89,13 +89,20 @@ def rows_idx():
     # Dec 23 (video_catalog-211): the ledger now holds each migrated Vimeo copy as its own row, with the YouTube row pointing at it
     # (same_as_vid). The episode keeps the YouTube row's id, so every picture, crop and order picked for it still applies, and plays
     # the Vimeo copy; the Vimeo row itself is folded in here and not listed twice.
-    byvid = {r['vid']: r for r in rows}; folded = set()
+    byvid = {r['vid']: r for r in rows}; folded = set(); confirmed = set()
     for r in rows:
-        q = _Y2V.get(r['vid']); t = byvid.get(r.get('same_as_vid') or '')
-        if q and t and t.get('vimeo_id') == q['vimeo_id'] and t['status'] in ('good', 'primary'):
-            r['same_as_vid'] = ''; folded.add(t['vid'])
+        q = _Y2V.get(r['vid'])
+        if not q: continue
+        t = byvid.get(r.get('same_as_vid') or '')
+        if t and t.get('vimeo_id') == q['vimeo_id'] and t['status'] in ('good', 'primary'):
+            r['same_as_vid'] = ''; folded.add(t['vid']); confirmed.add(r['vid'])
             if r['status'] == 'good' and t['status'] == 'primary': r['status'] = 'primary'
-    return [y2v(r) for r in rows if r['vid'] not in folded]
+        elif (byvid.get(q.get('vimeo_vid') or '') or {}).get('same_as_vid') == r['vid']:
+            confirmed.add(r['vid'])
+    # Dec 23 18:18 (video_catalog-215): a YouTube play switches to Vimeo only when the Video Ledger says the two are the same film
+    # (same_as_vid). My older "same act, year and song" matches paired session songs with stage songs; they no longer switch.
+    print('YouTube to Vimeo switches: %d confirmed by the ledger, %d not confirmed and left on YouTube' % (len(confirmed), sum(1 for v in _Y2V if v in byvid and v not in confirmed)))
+    return [(y2v(r) if r['vid'] in confirmed else r) for r in rows if r['vid'] not in folded]
 
 
 def embed_ok(r):
@@ -516,6 +523,15 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             canon = slug_name.get(slug) or r['subject_name']
             if nm:
                 pr = nonmusic_lines(r, show, known)
+                # Dec 23 (Zale: Curation is thin): a finished film whose Vimeo file name does not read ("Curation - FINAL CUT",
+                # "Curation S02E03 ... v05") takes its title and subject from the published YouTube copy the ledger ties to it
+                for t_ in TWINS.get(r['vid'], []):
+                    x_ = IDX.get(t_)
+                    if not (x_ and x_.get('video_title') and x_.get('platform') == 'YouTube'): continue
+                    p2 = nonmusic_lines(dict(r, video_title=x_['video_title'], subject_name=x_['subject_name'] or r['subject_name'], song=x_.get('song') or r.get('song', '')), show, known)
+                    if p2 and (not pr or len(''.join(p2)) > len(''.join(pr))):
+                        pr = p2; st['title read from the YouTube twin (%s)' % show] += 1
+                    break
                 if not pr or re.fullmatch(r'\*?\d+[a-z]?', pr[0].strip()): st['skip raw or trailer (%s)' % show] += 1; continue
                 a, s = pr; k = ''
                 key = (r['year'], fold(a), fold(re.sub(r'^with (the )?', '', s, flags=re.I))[:8])
