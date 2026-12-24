@@ -41,6 +41,9 @@ HERO_CLIP_DESKTOP_ONLY = {'VID-001833'}
 # Dec 12 (Zale 10:52): full sets are quarantined until each is cleared. Playable now: A Concert A Day only. The Flickathon cuts are next in line
 # ('A Concert A Day (Flickathon cut)'); every other full set is held. Held full sets may still lend their FRAME as a picture, never play.
 FULLSET_PLAY_OK = {'A Concert A Day'}
+# Dec 23 (Zale 16:16, 16:47): A Concert A Day plays from Vimeo. Where the Video Ledger marks a Flickathon cut as the same film
+# (same_as_vid), the Vimeo cut plays in place of the YouTube upload. Flickathon cuts with no released twin stay held.
+ACAD_TWIN_OK = FULLSET_PLAY_OK | {'A Concert A Day (Flickathon cut)'}
 PREVIEW_HELD = {'VID-004331', 'VID-001571', 'VID-001574'}  # Zale Dec 7 round 10: soft or tight re-cuts; files kept, tiles keep their picture and don't preview  # Zale Dec 7 round 10: on phones (tall hero) Geese shows its wider still, no clip  # Zale eye-checked Dec 7 (round 9); Viagra Boys VID-002307 held (2.6 s with cuts)
 SHOW_CLIP_OK = set()  # show clips approved to play on a show page's hero (tiles preview on hover regardless)
 PILLAR = {'VID-001833'}  # hero videos shot 4:3: the 1280 still has side bars, so the hero uses the 640x480 still (no zoom, Zale Dec 7 12:08)  # hero preview clips that passed the eye check (see the hero wiring below)
@@ -980,7 +983,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             url, ss = r['video_url'], r['start_seconds']
             for t_ in TWINS.get(r['vid'], []):
                 x_ = IDX.get(t_)
-                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary') and x_['series_name'] in FULLSET_PLAY_OK: url, ss = x_['video_url'], x_['start_seconds'] or ss; break
+                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary') and x_['series_name'] in ACAD_TWIN_OK: url, ss = x_['video_url'], x_['start_seconds'] or ss; break
             if ss and ss.isdigit() and int(ss) > 0: url += ('#t=%ss' % ss) if 'vimeo.com' in url else ('&t=%ss' % ss)
             im_, pw_, pt_, lev_ = poster(r['vid'], False)
             if not im_ or lev_ != 1:
@@ -1007,6 +1010,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             if _k2 in _kp: continue   # one full set per act, summer and place: primary first, then the Vimeo cut
             _kp.add(_k2)
             url, ss = r['video_url'], r['start_seconds']
+            for t_ in TWINS.get(r['vid'], []):   # Dec 23: the Vimeo cut the ledger marks as the same film plays in place of YouTube
+                x_ = IDX.get(t_)
+                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary') and x_['series_name'] in ACAD_TWIN_OK: url, ss = x_['video_url'], x_['start_seconds'] or ss; break
             if ss and ss.isdigit() and int(ss) > 0: url += ('#t=%ss' % ss) if 'vimeo.com' in url else ('&t=%ss' % ss)
             im_, pw_, pt_, lev_ = poster(r['vid'], False)
             if not im_:
