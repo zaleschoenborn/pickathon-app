@@ -3565,3 +3565,23 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* Dec 23 (Zale 17:14, Studio's back rule; design_studio-1172, -1175): the Farm's opening card and map are a base page, so no Back there.
    Guides and places keep it. Hidden, not removed, so nothing beside it moves */
 html.pkgl-on.pkgl-front #pkgl#pkgl .pkgl-top .pkgl-bk,html.pkgl-on.pkgl-front .pkpl-fbb{visibility:hidden!important;pointer-events:none!important}
+
+/* Dec 24 (Zale 02:46, "Perfect"): the Farm's opening page. The map is the poster; the card is short: title, gold line, one photo, one row of guides.
+   Pulled up, the heroes take the screen and each one says where you are looking. Mock: work/design_farm/farm_opening_page_mock_phone_dec24_draft1.jpg */
+#pkgl#pkgl .pkgl-card.pkgl-front .pkgl-grid.pkgl-row1{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;margin-right:-16px;padding-right:16px}
+#pkgl#pkgl .pkgl-card.pkgl-front .pkgl-grid.pkgl-row1::-webkit-scrollbar{display:none}
+#pkgl#pkgl .pkgl-card.pkgl-front .pkgl-row1 .pkgl-xp{flex:0 0 92px;width:92px;scroll-snap-align:start}
+#pkgl#pkgl .pkgl-card.pkgl-front .pkgl-row1 .pkgl-xp.sh{box-shadow:inset 0 0 0 1.5px #F2CF62;color:#F2CF62}
+#pkgl#pkgl .pkgl-card.pkgl-front .pkgl-row1 .pkgl-xp.sh span{color:#F2CF62}
+#pkgl .pkgl-fb{display:block;position:relative;box-sizing:border-box;width:calc(100% + 32px);height:108px;margin:10px -16px 2px;padding:0;border:0;border-radius:0;overflow:hidden;background:#15110F;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#pkgl .pkgl-fb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#pkgl .pkgl-fb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,15,0) 40%,rgba(21,17,15,.66) 100%)}
+#pkgl .pkgl-fb b{position:absolute;left:16px;bottom:9px;z-index:1;font:700 13px/1 var(--ds-font,"Bricolage Grotesque"),sans-serif;letter-spacing:.01em;color:#F2EDE3;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#pkgl .pkgl-ft{position:absolute;left:0;right:0;z-index:3;display:block;box-sizing:border-box;width:100%;margin:0;padding:90px 24px 16px;border:0;border-radius:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,rgba(21,17,15,0) 0%,rgba(21,17,15,.62) 42%,rgba(21,17,15,.86) 100%)}
+#pkgl .pkgl-ft h2{margin:0;font:400 34px/1.06 "Pickathon 2014",sans-serif!important;font-family:"Pickathon 2014",sans-serif!important;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}
+#pkgl .pkgl-ft h2 span{font-family:"Pickathon 2014",sans-serif!important;color:#F2CF62}
+#pkgl .pkgl-ft p{margin:8px 0 0;max-width:320px;font:500 16px/1.35 var(--ds-font,"Bricolage Grotesque"),sans-serif;color:#E8E2D6}
+#pkgl .pkgl-ft:focus-visible{outline:2px solid #F2CF62;outline-offset:-4px}
+#pkgl .pkgl-card.pkgl-front{z-index:5}
+@media (min-width:900px){#pkgl#pkgl .pkgl-card.pkgl-front .pkgl-row1 .pkgl-xp{flex-basis:88px;width:88px}#pkgl .pkgl-ft{padding:120px 28px 14px}#pkgl .pkgl-ft h2{font-size:40px!important}#pkgl .pkgl-ft p{font-size:17px;max-width:360px}}
+@media (max-width:374px){#pkgl .pkgl-ft h2{font-size:30px!important}#pkgl .pkgl-fb{height:96px}html.pkgl-front #pkgl#pkgl .pkgl-card.pkgl-front .s1k p{font-size:12px!important;letter-spacing:.08em!important}}   /* the gold line fits a 360 phone whole */

@@ -76,7 +76,11 @@
     'html.s1.pkgl-on.pkgl-front #pkgl#pkgl .s1c :is(.s1mp,.s1pk)' + X + '{display:none!important}' +
     'html.s1.pkgl-on.pkgl-half:not(.pkgl-front) #pkgl#pkgl .s1c .s1pk' + X + '{display:none!important}' +
   '}';
-  low += '@media (min-width:900px){#pkgl#pkgl .s1c :is(.s1mp,.s1pk)' + X + '{display:none!important}}';   /* the computer keeps the photo beside the map and its full-size buttons: no switch */
+  low += '@media (min-width:900px){#pkgl#pkgl .s1c :is(.s1mp,.s1pk)' + X + '{display:none!important}}';
+  /* Dec 24 10:25 (Zale "Yes", picture farm_place_filter_by_name_mock_dec24_draft1.jpg): on the phone the filter sits beside the name, on guides and places alike,
+     as the computer has it, so the row of neighborhoods runs the full width and none hides under the button. Design: The Farm's edit, for Studio's review. */
+  low += '@media (max-width:899px){' + N + '.s1c .s1pk' + X + '{top:-52px!important}' + N + '.s1c .pkgl-embw' + X + '{z-index:4}' + N + '.s1c .pkgl-r1' + X + '{padding-right:54px!important}' +   /* the row of places sits above the title row so the button takes its own taps */
+    N + '.s1c .pkgl-emb' + X + '{padding-right:16px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)!important;mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)!important}}';   /* the computer keeps the photo beside the map and its full-size buttons: no switch */
   /* THE COMPUTER'S SHORT PANEL (Zale Dec 23 10:46 to 10:53, picture farm_shorter_panel_dec23_draft1.png, version A). One title row: Share, the title in
      the middle, the filter. No "The Farm 2027" line and no description, so the photo gets the room. The days live on the schedule itself: they ride up
      with it and stop under the title, so nothing has to appear. Locked, Back takes Share's place and the title does not move. */
@@ -115,8 +119,9 @@
   function rowBtn(k) { var b = document.createElement('button'); b.type = 'button'; b.className = 's1rb ' + k; b.setAttribute('aria-label', k === 'sh' ? 'Share' : 'Choose a neighborhood and a guide'); b.innerHTML = k === 'sh' ? SH : FL; b.onclick = function (e) { e.stopPropagation(); if (k === 'fl') { if (window.__s1Pick) window.__s1Pick(); return; } var q = W && W.C.querySelector('.s1k .sh'); if (q) q.click(); }; return b; }
   function dress() {   /* our small line and our copy of the title; run again whenever the Farm redraws its card */
     if (!W) return; var C = W.C, s = S(), gt = C.querySelector('.ds-gt'), r1 = row(C); if (!gt || !r1) return;
+    var esc9 = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };   /* Dec 24: the gold line says what the page's own kicker says (the opening card: "Summer camp for your soul") */
     var k = C.querySelector('.s1k');
-    if (!k) { k = document.createElement('div'); k.className = 's1k'; k.innerHTML = '<button type="button" class="sh" aria-label="Share">' + SH + '</button><p>The Farm \u00b7 2027<span></span></p><button type="button" class="fl" aria-label="Choose a neighborhood and a guide">' + FL + '</button>';
+    if (!k) { k = document.createElement('div'); k.className = 's1k'; k.innerHTML = '<button type="button" class="sh" aria-label="Share">' + SH + '</button><p>' + esc9((C.querySelector('.ds-gk') || {}).textContent || 'The Farm \u00b7 2027') + '<span></span></p><button type="button" class="fl" aria-label="Choose a neighborhood and a guide">' + FL + '</button>';
       k.querySelector('.sh').onclick = function (e) { e.stopPropagation(); var u = location.href; try { if (navigator.share) navigator.share({ title: 'Pickathon \u00b7 The Farm', url: u }); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (x) {} };
       k.querySelector('.fl').onclick = function (e) { e.stopPropagation(); if (window.__s1Pick) window.__s1Pick(); };
       r1.parentNode.insertBefore(k, r1.nextSibling); }
