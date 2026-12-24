@@ -3,8 +3,8 @@
    lets the browser fetch it right away. Home (1140-pk-home2.js) reads window.__pkHero instead of shuffling again.
    The list is Zale's Dec 23 reel (29 photos). Upright phones get the copy cut to the part a phone shows (pf/hero/). */
 (function () {
-  /* Dec 23 (Zale's 29 picks, photo_catalog-496, home_hero_reel_dec23_draft1.csv). Zale 17:52 and 17:53: the opener is scenic, not rowdy,
-     and each visit shows a mixed eight (rules below). p is the photo's focus point. ph: 0 = too dark under the phone headline, so upright phones skip it
+  /* Dec 23 (Zale's 29 picks, photo_catalog-496, home_hero_reel_dec23_draft1.csv). Each visit shows a set walk of eight
+     (rules below). p is the photo's focus point. ph: 0 = too dark under the phone headline, so upright phones skip it
      (the Nov 22 panel rule). Copies made by work/design_home/hero_reel_site/make_hero_reel_v1.py. */
   var A = [
     { i: 'i/hr06-woods-feufollet-2022.jpg', p: '50% 69%' },
@@ -45,52 +45,34 @@
     A = A.filter(function (x) {
       return x.ph !== 0;
     });
-  /* Each visit shows eight of the 29, mixed (Zale 17:53: nobody sees more than about eight; the rest are a pool for other pages).
-     Shuffle all, then build the eight: open on one of the scenic three (the Woods at night, or the Paddock twice); PISS is the Galaxy
-     Barn photo, in the second to fourth spot; every one of the eight is a different place (Zale 17:55: mix it up across the eight),
-     so Gel and the other Galaxy Barn photos sit out for now and stay in the pool. */
+  /* Each visit shows eight of the 29 (Zale 17:53: nobody sees more than about eight; the rest are a pool for other pages), every one a
+     different place. Zale 18:16, the walk: start in the Woods at night (Feufollet), then the Paddock, then the Grove hammocks, then
+     the Market, then keep going: PISS in the Galaxy Barn, then three more places. Which Paddock, Market and later photos show
+     changes from visit to visit. Gel and the other Galaxy Barn photos stay in the pool. */
   for (var k = A.length - 1; k > 0; k--) {
     var j = Math.floor(Math.random() * (k + 1)),
       x = A[k];
     A[k] = A[j];
     A[j] = x;
   }
-  var SHOW = 8,
-    place = function (x) {
+  var place = function (x) {
       return x.i.replace(/^i\/hr\d+-/, '').split('-')[0];
     },
     take = function (re) {
       for (var n = 0; n < A.length; n++) if (re.test(A[n].i)) return A.splice(n, 1)[0];
       return null;
     },
-    count = function (L, pl) {
-      var c = 0;
-      for (var n = 0; n < L.length; n++) if (place(L[n]) === pl) c++;
-      return c;
-    },
-    B = [take(/hr(06|12|22)-/) || A.shift()],
-    piss = take(/hr04-/),
-    at = 1 + Math.floor(Math.random() * 3),
-    n,
-    q;
-  while (B.length < SHOW && A.length) {
-    if (piss && B.length === at) {
-      B.push(piss);
-      piss = null;
-      continue;
+    B = [take(/hr06-/), take(/hr(12|22)-/), take(/hr02-/), take(/hr\d+-market-/), take(/hr04-/)],
+    used = { woods: 1, paddock: 1, grove: 1, market: 1, galaxy: 1 },
+    n;
+  for (n = 0; n < A.length && B.length < 8; n++)
+    if (!used[place(A[n])]) {
+      used[place(A[n])] = 1;
+      B.push(A[n]);
     }
-    q = -1;
-    for (n = 0; n < A.length; n++) {
-      var pl = place(A[n]);
-      if (pl === 'galaxy') continue;
-      if (count(B, pl) >= 1) continue;
-      q = n;
-      break;
-    }
-    if (q < 0) break;
-    B.push(A.splice(q, 1)[0]);
-  }
-  A = B;
+  A = B.filter(function (x) {
+    return x;
+  });
   window.__pkHero = A;
   window.__pkHeroCrop = function () {
     try {
