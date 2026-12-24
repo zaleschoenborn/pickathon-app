@@ -1901,6 +1901,20 @@ html .t8-sheet .t8-cundo button {
   font-size: 15px;
   color: var(--t8-mut);
 }
+/* Dec 24 (Zale 03:00): Start over asks once: the question, then its two answers side by side */
+#tk7 .t8-wbq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+}
+#tk7 .t8-wbq > span {
+  flex: 0 0 100%;
+}
+#tk7 .t8-wbq > .t8-link {
+  margin: 0;
+  min-height: 44px;
+}
 
 /* Dec 20 (R011): X Leave, top right of every step (Studio's .ds-round gives the glass look when it lands) */
 #tk7 .t8-leave {

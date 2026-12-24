@@ -10,6 +10,9 @@
   try {
     localStorage.removeItem('pk27tk7');
   } catch (e) {} /* clears the retired switch on phones that still carry it */
+  /* the address this page load began on, and the later step it began on with an order (null until known; see mount) */
+  var BOOTH = location.hash,
+    BOOTRET = null;
   var STEPS = ['days', 'who', 'stay', 'go', 'extras', 'plan'],
     NAMES = { days: 'Days', who: 'People', stay: 'Sleep', go: 'Travel', extras: 'Extras', plan: 'Your plan' };
   var DK = ['w', 'dthu', 'dfri', 'dsat', 'dsun'],
@@ -854,16 +857,16 @@
       U.back0 = !!r.pass && count() > 0;
       keep();
     }
-    var back = U.back0 && !U.seen && !!r.pass && count() > 0;
     /* Dec 20 (Zale): whenever someone comes back into the ticket path with an order already started, step one shows it with a
-       Finish your order bar, until they touch the days or move on */
-    if (window.__pkTkEntry && !!r.pass && count() > 0) {
-      var ls0 = '';
-      try {
-        ls0 = localStorage.getItem('pk27step') || '';
-      } catch (x) {}
-      if (STEPS.indexOf(ls0) > 0) back = true;
-    }
+       Finish your order bar, until they touch the days.
+       Dec 24 (Zale 02:50 and 03:00, "I'm kinda trapped here"): that now holds however they came back: the ticket button on any
+       page, Home's panel, the app reopened, a reload. An order that got past step one always shows "Your order is saved. Start
+       over" and Finish your order here, until a day is changed in this visit (U.dt). The old test missed most ways back in. */
+    var ls0 = '';
+    try {
+      ls0 = localStorage.getItem('pk27step') || '';
+    } catch (x) {}
+    var back = !!r.pass && count() > 0 && STEPS.indexOf(ls0) > 0 && !U.dt;
     if (!unit('p3') && !unit('p4')) {
       if (!U.t0) U.t0 = Date.now();
       var wait = Date.now() - U.t0 < 8000;
@@ -1205,7 +1208,10 @@
             t8hero((noPick ? IMG.hero : DAYIMG[look] || IMG.hero), 'Come this August', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : 'Aug 5–8 · Happy Valley, Oregon', '')) +
         '<div class="t8-body t8-dq">' +
         (back && t8on()
-          ? '<div class="t8-wbx">Your order is saved. <button type="button" class="t8-link" data-a="restart">Start over</button></div>'
+          ? /* Dec 24 (Zale 03:00): Start over asks once before it empties the order */
+            U.rsAsk
+            ? '<div class="t8-wbx t8-wbq" role="group" aria-label="Start over"><span>Empty your order and start over?</span><button type="button" class="t8-link" data-a="restart">Yes, start over</button><button type="button" class="t8-link" data-a="keepit">Keep it</button></div>'
+            : '<div class="t8-wbx">Your order is saved. <button type="button" class="t8-link" data-a="restart" data-id="ask">Start over</button></div>'
           : '') +
         '<div class="t8-days" role="group" aria-label="Your days">' +
         d4 +
@@ -3966,9 +3972,24 @@
 
   /* ---------- draw, navigation ---------- */
   var root = null;
+  /* Dec 24 (Zale 02:50): the round Back (0008) asks for the step before when the visitor arrived straight on a later step, so Back
+     never throws them out of the ticket path from the middle */
+  window.__pkTkPrev = function () {
+    var list = STEPS.filter(function (x) {
+        return !(x === 'stay' && !camps(rec()));
+      }),
+      k = list.indexOf(U.step);
+    if (k < 1 || !root || !document.contains(root) || root.classList.contains('t7-layer')) return false;
+    go(list[k - 1], true);
+    try {
+      history.replaceState(history.state, '', addr(list[k - 1]));
+    } catch (e) {}
+    return true;
+  };
   function go(s, noPush) {
     if (s === 'stay' && !camps(rec())) s = 'go';
     if (STEPS.indexOf(s) < 0) return;
+    BOOTRET = '';
     U.hdrShow = false;
     if (s !== U.step) U.pay = '';
     U.step = s;
@@ -4160,6 +4181,11 @@
     document.documentElement.classList.toggle('pk-tkframe', !!(TKF.home || TKF.page));
     /* the tab bar may hide with the frame, which changes the room; refit once it has */
     if (was !== document.documentElement.classList.contains('pk-tkframe')) setTimeout(hm8FitSoon, 80);
+    /* Dec 24: and when the frame comes on, the panel settles flush at the top (Home's pin), so Continue is on screen */
+    if (!was && document.documentElement.classList.contains('pk-tkframe'))
+      setTimeout(function () {
+        if (window.__pkTkPin) window.__pkTkPin();
+      }, 140);
   }
   function tkFrameWatch() {
     var R = root;
@@ -4592,7 +4618,7 @@
       (n ? o.totalS : U.step === 'days' ? 'Pick your days' : '—') +
       '</b><small>' +
       (nextTo === 'resume'
-        ? esc((o.summary || '') + ' · step ' + resumeN())
+        ? 'Saved · step ' + esc(resumeN()) /* Dec 24: short, so Finish your order stays on one line; the pass is named above */
         : n
           ? U.door === 'trip'
             ? 'Estimate · fee included'
@@ -5274,6 +5300,7 @@
     }
     if (a === 'day') {
       window.__pkTkEntry = 0;
+      U.dt = 1; /* Dec 24: a day changed in this visit: step one goes back to plain Continue */
       window.__pkTkTapped = 1; /* Dec 14: a day tapped in this visit; Home's press quote steps aside */
       U.look = id;
       U.on = U.on || {};
@@ -5533,7 +5560,18 @@
       go(toS);
       return;
     }
+    if (a === 'keepit') {
+      U.rsAsk = 0;
+      draw();
+      return;
+    }
+    if (a === 'restart' && id === 'ask' && !U.rsAsk) {
+      U.rsAsk = 1;
+      draw();
+      return;
+    }
     if (a === 'restart') {
+      U.rsAsk = 0;
       K().clear();
       try {
         localStorage.removeItem('pk27step');
@@ -5895,6 +5933,18 @@
     }
     if ((want === 'who' || want === 'plan') && !rec().pass && !count())
       want = 'days'; /* nothing picked yet: start at the days */
+    /* Dec 24 (Zale 02:50; his Dec 20 ruling): the app reopened, or the page reloaded, on a later step never drops you mid-order. It
+       opens step one with the order showing and Finish your order, which goes back to the step you left. Links inside the site
+       that name a step still open that step. A return from the bank's check (payment words in the address) is left alone. */
+    if (BOOTRET === null) {
+      var payBack = false;
+      try {
+        payBack = /payment_intent|setup_intent|redirect_status|session_id/.test(location.href) || !!sessionStorage.getItem('pk_tkout');
+      } catch (e) {}
+      BOOTRET = want && STEPS.indexOf(want) > 0 && location.hash === BOOTH && !payBack && rec().pass && count() > 0 ? want : '';
+    }
+    /* it holds through the router's own redraws, until the visitor moves (go() clears it) */
+    if (BOOTRET && want === BOOTRET) want = 'days';
     if (want && location.hash !== addr(want)) {
       var fixTo = addr(want),
         seen = location.hash,
@@ -5915,6 +5965,10 @@
       /* Dec 18: the app's router can redraw the page just after an info sheet opens (an empty order on Days):
          the same sheet comes straight back, its history entry kept */
       var reSheet = el !== root && want === U.step && sheetEl && sheetEl.classList.contains('t8-sheet') ? U.pkey : null;
+      if (el !== root) {
+        U.dt = 0; /* a new visit to the ticket path: step one shows a saved order again */
+        U.rsAsk = 0;
+      }
       root = el;
       closeSheet();
       if (reSheet)
