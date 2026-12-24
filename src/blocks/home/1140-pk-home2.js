@@ -459,6 +459,16 @@ window.pkClimbRank = function (C, dd) {
           hh1 = hd1 ? Math.max(0, hd1.getBoundingClientRect().bottom) : 0;
         if (s6) s6.style.setProperty('min-height', Math.round(window.innerHeight - hh1) + 'px', 'important');
       }
+      /* Dec 24 (found on live 5834 while fixing Zale's 02:50 report): on phones a tap on Get tickets landed 200px short, on the press
+         band, with Continue off the bottom of the screen. The old phone aim looked for a photo element step one no longer has and
+         fell through to the band above the panel. On phones the aim is the ticket panel itself, filling the screen. */
+      var tkp = window.innerWidth < 768 && (document.querySelector('#tk7.t7-hm') || document.querySelector('#pkh2 .h2-s6-t8'));
+      if (tkp && !tkp.offsetHeight) tkp = document.querySelector('#pkh2 .h2-s6-t8'); /* the panel's own section, before the steps have drawn */
+      if (tkp && tkp.offsetHeight) {
+        var hdp = document.querySelector('#root header'),
+          hbp = hdp && getComputedStyle(hdp).visibility !== 'hidden' ? Math.max(0, hdp.getBoundingClientRect().bottom) : 0;
+        return { p: p, y: Math.max(0, Math.round(p.scrollTop + tkp.getBoundingClientRect().top - Math.max(pt, hbp))) };
+      }
       if (ph && ph.offsetHeight) {
         /* phone: the photo (with the section's words on it) starts just under the header; it is sized so the days and the bar fit below */
         /* Dec 15 (Design Studio -246, fix 6): the header no longer tucks on Home (Dec 14), so the photo lands just under the header */
@@ -4976,6 +4986,10 @@ window.pkClimbRank = function (C, dd) {
      above and below the cards do not depend on the card height. Floors: 380px for Before they were big, 495px for the Summer camp photo on
      phones (Nov 22) and 360px on desktop; those panels simply scroll on short screens. Cap 640px so a tall screen does not make poles. */
   function pnFit(scr) {
+    /* Dec 24: while the ticket frame holds the screen the tab bar is away, so the scroller is taller. Refitting the two photo
+       panels to that taller room pushed the ticket panel 120px down the moment it locked (seen on live 5834: Get tickets landed
+       with the press band on top and Continue off the screen). The panels keep the size they had; nobody is looking at them. */
+    if (document.documentElement.classList.contains('pk-tkframe')) return;
     var desk = window.innerWidth >= 1200;
     [
       /* Dec 23 (Zale 15:49, laptops): on a short laptop window the cards stop at 460 tall, so the words sit under the faces, not across
