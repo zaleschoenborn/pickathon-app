@@ -9328,12 +9328,39 @@
     /* the player's layers slide; the player's own dark floor stays put, so the page underneath never shows */
     var L = function () { return [GB.el, o.querySelector('.pk-vo-fr')].filter(Boolean); };
     var mv = function (tx, op, tr) { L().forEach(function (k) { k.style.transition = tr || 'none'; k.style.transform = tx ? 'translate3d(' + tx + 'px,0,0)' : ''; k.style.opacity = op == null ? '' : String(op); }); };
+    /* Dec 24 (Zale 01:53: "when I swipe left or right, I should be able to see what's the next episode"): the next (or previous)
+       episode rides in beside the card as it is dragged: its photo where the video is, then its place in the list, its name and song.
+       One panel, built on the first sideways move, moved with the finger, gone when the drag ends. */
+    var G = null, gd = 0;
+    var ghostOff = function () { if (G) { try { G.remove(); } catch (x) {} } G = null; gd = 0; };
+    var ghost = function (dir) {
+      if (Q.length < 2) return;
+      if (G && gd === dir) return;
+      ghostOff(); gd = dir;
+      var j = (i + dir + Q.length) % Q.length, t = Q[j] || {}, M = {};
+      try { M = meta(t) || {}; } catch (x) {}
+      var frb = o.querySelector('.pk-vo-fr'), fh = frb ? Math.round(frb.getBoundingClientRect().height) : Math.round(innerWidth * 0.5625);
+      var h2 = o.querySelector('h2.ds-gt'), cs = h2 ? getComputedStyle(h2) : null;
+      G = phEl('div', 'pk-gb-peek');
+      G.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;background:#141112;will-change:transform;overflow:hidden';
+      var ph = phEl('div', '');
+      ph.style.cssText = 'height:' + fh + 'px;background:#2a2527 center/cover no-repeat;' + (t.th ? 'background-image:url("' + String(t.th).replace(/"/g, '%22') + '");' : '') + (t.po ? 'background-position:' + t.po + ';' : '');
+      var bx = phEl('div', ''); bx.style.cssText = 'padding:27px 20px 0';
+      var k1 = phEl('div', '', (j + 1) + ' of ' + Q.length); k1.style.cssText = 'font:700 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62';
+      var nm = phEl('div', '', t.a || M.a || ''); nm.style.cssText = 'margin-top:8px;color:#F2EDE3;' + (cs ? 'font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing + ';text-transform:' + cs.textTransform : 'font:800 28px/1.1 "Bricolage Grotesque",system-ui,sans-serif');
+      if (cs) { try { nm.style.setProperty('font-family', cs.fontFamily, 'important'); nm.style.setProperty('font-weight', cs.fontWeight, 'important'); } catch (x) {} }
+      var sg = phEl('div', '', gbSong(t.s || M.s || '')); sg.style.cssText = 'margin-top:10px;font:500 18px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3';
+      bx.appendChild(k1); bx.appendChild(nm); bx.appendChild(sg); G.appendChild(ph); G.appendChild(bx);
+      o.appendChild(G);
+    };
+    var gmv = function (x, tr) { if (!G) return; G.style.transition = tr || 'none'; G.style.transform = 'translate3d(' + Math.round(x) + 'px,0,0)'; };
     /* listen in the capture phase (the liner notes stop their own touches) and leave sideways card rows to scroll themselves */
     var sideRow = function (e) { var P = e.composedPath ? e.composedPath() : []; for (var k = 0; k < P.length && P[k] !== el; k++) { var n = P[k]; if (!n || n.nodeType !== 1) continue; var cs = getComputedStyle(n); if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && n.scrollWidth > n.clientWidth + 4) return true; } return false; };
     el.addEventListener('touchstart', function (e) {
       on = e.touches.length === 1 && !!o && !o.classList.contains('pk-vo-dock') && !(e.target.closest && e.target.closest('.ctl,.gc,.pk-vo-snd,.stb,input,.ds-wch,.sx-chips')) && !sideRow(e);
-      if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; ax = '';
+      if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; ax = ''; ghostOff();
     }, { passive: true, capture: true });
+    el.addEventListener('touchcancel', function () { if (!on) return; on = false; mv(0, null, ''); o.style.background = ''; ghostOff(); }, { passive: true, capture: true });
     el.addEventListener('touchmove', function (e) {
       if (!on) return;
       var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
@@ -9341,7 +9368,8 @@
       dx = mx;
       var give = Q.length > 1 ? 0.85 : 0.25;
       o.style.background = '#141112';
-      mv(Math.round(dx * give), Math.max(0.55, 1 - Math.abs(dx) / (innerWidth * 1.6)));
+      mv(Math.round(dx * give), Q.length > 1 ? null : Math.max(0.55, 1 - Math.abs(dx) / (innerWidth * 1.6)));
+      if (dx) { var gdir = dx < 0 ? 1 : -1; ghost(gdir); gmv(gdir * innerWidth + dx * give); }
       if (e.cancelable) e.preventDefault();
     }, { passive: false, capture: true });
     el.addEventListener('touchend', function () {
@@ -9351,9 +9379,19 @@
       el._pkSwT = Date.now();
       if (Q.length > 1 && (Math.abs(dx) > w * 0.25 || fast)) {
         var dir = dx < 0 ? 1 : -1;
-        mv(dir > 0 ? -w : w, 0.3, 'transform .18s ease-in, opacity .18s ease-in');
+        var hadG0 = !!G && gd === dir;
+        mv(dir > 0 ? -w : w, hadG0 ? null : 0.3, 'transform .18s ease-in, opacity .18s ease-in');
+        var hadG = !!G && gd === dir;
+        if (hadG) gmv(0, 'transform .18s ease-in');
         setTimeout(function () {
           gbGo(dir);
+          if (hadG) {
+            /* the panel that rode in is already where the new card goes: the card takes its place under it, then the panel lifts */
+            mv(0, null, '');
+            var g0 = G; G = null; gd = 0;
+            if (g0) { g0.style.transition = 'opacity .2s ease-out'; setTimeout(function () { g0.style.opacity = '0'; }, 90); setTimeout(function () { try { g0.remove(); } catch (x) {} o.style.background = ''; }, 320); }
+            return;
+          }
           mv(dir > 0 ? w * 0.35 : -w * 0.35, 0.3);
           void o.offsetWidth;
           mv(0, null, 'transform .26s cubic-bezier(.2,.8,.25,1), opacity .26s ease-out');
@@ -9361,7 +9399,8 @@
         }, 180);
       } else {
         mv(0, null, 'transform .26s cubic-bezier(.2,.8,.25,1), opacity .26s ease-out');
-        setTimeout(function () { mv(0, null, ''); o.style.background = ''; }, 300);
+        if (G) gmv(gd * w, 'transform .26s cubic-bezier(.2,.8,.25,1)');
+        setTimeout(function () { mv(0, null, ''); o.style.background = ''; ghostOff(); }, 300);
       }
     }, { passive: true, capture: true });
     /* a swipe is not a tap: the thumbnail must not also start playing */
