@@ -8478,11 +8478,14 @@
         if (!st) return;
         var dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
         if (st === 1) {
+          /* Dec 24 (Zale 10:24 and his yes to "one direction per touch"): the first small move decides. A touch the sideways swipe
+             or the video's own pull already owns is left alone; once this pull owns it (o._gy), sideways is off until the finger lifts. */
+          if (o._gx || o._gy === 'C') { st = 0; return; }
           if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { st = 0; return; }
           if (dy < -6) { st = 0; return; }
           if (dy < 10) return;
           var sc = g.querySelector('.sc'); if (sc && sc.scrollTop > 0) { st = 0; return; }
-          st = 2; y0 = e.touches[0].clientY; t0 = Date.now();
+          st = 2; o._gy = 'A'; y0 = e.touches[0].clientY; t0 = Date.now();
           dy = 0;
         }
         d = Math.max(0, dy);
@@ -8490,11 +8493,13 @@
         if (s1On()) s1Y(d); else { o.style.transition = 'none'; o.style.transform = 'translate3d(0,' + m.toFixed(1) + 'px,0)'; }
         if (e.cancelable) e.preventDefault();
       }, { passive: false, capture: true });
-      var end = function () {
+      var end = function (ev) {
         if (st !== 2) { st = 0; return; }
-        st = 0; gp._pkSwT = Date.now();
+        st = 0; gp._pkSwT = Date.now(); if (o._gy === 'A') o._gy = 0;
+        /* a touch the phone takes away (a call, the system edge) is not a decision: the sheet goes back up */
+        if (ev && ev.type === 'touchcancel') { if (s1On()) s1Y(0, true); else { o.style.transition = ''; o.style.transform = ''; } d = 0; return; }
         var v = d / Math.max(1, Date.now() - t0);
-        if (s1On()) { if (d > 120 || (v > 0.5 && d > 40)) s1Down(v); else s1Y(0, true); d = 0; return; }
+        if (s1On()) { if (d > s1Far() || (v > 0.5 && d > 40)) s1Down(v); else s1Y(0, true); d = 0; return; }
         if (d > 170 || (v > 0.8 && d > 60)) {
           o.style.transition = 'transform .24s cubic-bezier(.4,0,.9,.6)'; o.style.transform = 'translate3d(0,' + innerHeight + 'px,0)';
           setTimeout(function () { gbDown(); requestAnimationFrame(function () { o.style.transition = 'none'; o.style.transform = ''; setTimeout(function () { o.style.transition = ''; }, 50); }); }, 240);
@@ -8603,30 +8608,40 @@
     try { vcSetup(vb); } catch (x) {}
     if (vb && !vb._pkDn) {
       vb._pkDn = 1;
-      var vy0 = 0, vt0 = 0, vd = 0, von = false;
+      var vy0 = 0, vx0 = 0, vt0 = 0, vd = 0, von = false, vlock = false;
       vb.addEventListener('touchstart', function (e) {
         von = (GB.st === 'play' || s1On()) && !o.classList.contains('pk-vo-dock') && e.touches.length === 1 && !(e.target.closest && e.target.closest('.pk-vo-snd'));
         if (!von) return;
-        vy0 = e.touches[0].clientY; vt0 = Date.now(); vd = 0;
+        vy0 = e.touches[0].clientY; vx0 = e.touches[0].clientX; vt0 = Date.now(); vd = 0; vlock = false;
       }, { passive: true });
       vb.addEventListener('touchmove', function (e) {
         if (!von) return;
+        if (!vlock) {
+          /* one direction per touch: sideways belongs to the swipe, and a pull the card already owns is not done twice */
+          var vdx = Math.abs(e.touches[0].clientX - vx0), vdy = e.touches[0].clientY - vy0;
+          if (o._gx || o._gy === 'A' || (vdx > 10 && vdx > Math.abs(vdy))) { von = false; return; }
+          if (vdy < 10) return;
+          vlock = true; o._gy = 'C'; vy0 = e.touches[0].clientY; vt0 = Date.now();
+        }
         vd = Math.max(0, e.touches[0].clientY - vy0);
-        if (vd < 6) return;
         if (s1On()) s1Y(vd); else {
         o.style.transition = 'none';
         o.style.transform = 'translateY(' + Math.round(vd) + 'px)'; }
         if (e.cancelable) e.preventDefault();
       }, { passive: false });
-      vb.addEventListener('touchend', function () {
+      var vend = function (ev) {
         if (!von) return;
-        von = false;
+        von = false; if (o._gy === 'C') o._gy = 0;
+        if (!vlock) return;
+        vlock = false;
         var fast = vd > 40 && vd / Math.max(1, Date.now() - vt0) > 0.5;
-        if (s1On()) { if (vd > 110 || fast) s1Down(); else s1Y(0, true); return; }
+        if (ev && ev.type === 'touchcancel') { if (s1On()) s1Y(0, true); else { o.style.transform = ''; } return; }
+        if (s1On()) { if (vd > s1Far() || fast) s1Down(); else s1Y(0, true); return; }
         o.style.transition = 'transform .3s cubic-bezier(.2,.8,.25,1)';
         if (vd > 110 || fast) { gbFlip(function () { o.style.transform = ''; gbDown(); }); }
         else { o.style.transform = ''; setTimeout(function () { o.style.transition = ''; }, 320); }
-      }, { passive: true });
+      };
+      vb.addEventListener('touchend', vend, { passive: true }); vb.addEventListener('touchcancel', vend, { passive: true });
     }
     /* Zale Dec 21 09:50 ("full-size at the bottom of the screen"): iOS can cancel a touch instead of ending it (the video frame takes the
        finger, or a scroll was still moving), and a drag that never ends left the whole player parked part way down. Any touch that ends
@@ -9116,6 +9131,22 @@
      it follows the finger up from the bottom and goes back down the same way. --sy is how far the sheet is pushed down. */
   function s1On() { return S1 && !dskMQ() && gbOn(); }
   function s1H() { return (o && o.clientHeight) || innerHeight; }
+  /* how far a pull must go to put the page down: about a quarter of the way (a flick does it sooner; it was a seventh, which put it down by accident) */
+  function s1Far() { return Math.min(190, Math.round(s1H() * 0.25)); }
+  /* Dec 24 (Zale 02:33 "it just stopped responding", 10:24): the sheet has two resting places only, up or in the bar. Whatever a touch
+     did, when the last finger lifts and the sheet is left part way with nothing moving it, it goes back up. Also clears the touch owner. */
+  if (!window._pkS1Net) { window._pkS1Net = 1;
+    var s1Net = function (e) {
+      if (e.touches && e.touches.length) return;
+      setTimeout(function () {
+        if (!o) return; o._gx = 0; o._gy = 0;
+        if (!s1On() || o.classList.contains('pk-vo-dock') || o.classList.contains('s1-go') || o._s1D && o.classList.contains('s1-go')) return;
+        var y = parseFloat(o.style.getPropertyValue('--sy')) || 0;
+        if (y > 0 && y < s1H() - 1) s1Y(0, true);
+      }, 700);
+    };
+    try { window.addEventListener('touchend', s1Net, { passive: true, capture: true }); window.addEventListener('touchcancel', s1Net, { passive: true, capture: true }); } catch (x) {}
+  }
   function s1Y(px, anim, ms) {
     if (!o) return;
     clearTimeout(o._s1T);
@@ -9125,10 +9156,10 @@
       o._s1T = setTimeout(function () { o.classList.remove('s1-go'); }, (ms || 420) + 40);
     } else o.classList.remove('s1-go');
     var y9 = Math.max(0, Math.round(px)), u9 = Math.max(0, Math.min(1, 1 - y9 / Math.max(1, s1H())));
-    o.style.setProperty('--sy', y9 + 'px');
+    o.style.setProperty('--sy', y9 + 'px'); __dsT(o, 's1-mv', y9 > 0);
     /* picture 4: the page behind dims as this one comes up, its top corners are round until it fills the screen, and the bar takes on the
        artist's color. All three are the same number as the finger's, so they reverse exactly */
-    o.style.setProperty('--su', u9.toFixed(3)); o.style.setProperty('--sr', Math.min(22, y9 / 3).toFixed(1) + 'px');
+    o.style.setProperty('--su', u9.toFixed(3)); o.style.setProperty('--sr', Math.min(22, y9 / 1.5).toFixed(1) + 'px');
     if (!o.querySelector(':scope>.s1dm')) { var dm = document.createElement('i'); dm.className = 's1dm'; dm.setAttribute('aria-hidden', 'true'); o.insertBefore(dm, o.firstChild); }
     s1Wash();
   }
@@ -9237,7 +9268,9 @@
       B + '::before{content:"";position:absolute;inset:0;background:#141112;translate:0 var(--sy,0px);pointer-events:auto;z-index:0;border-radius:var(--sr,0px) var(--sr,0px) 0 0}' +
       B + '>.s1dm' + K + '{position:absolute!important;inset:0!important;z-index:-1!important;translate:none!important;background:#0b0909!important;opacity:calc(var(--su,1)*.62)!important;pointer-events:none!important}' + D + '>.s1dm' + K + '{opacity:0!important}' +
       B + '.s1-go>.s1dm' + K + '{transition:opacity var(--s1ms,420ms) ' + E + '!important}' +
-      B + ':not(.pk-vo-dock) .pk-vo-fr' + K + ',' + B + ':not(.pk-vo-dock)>.pk-vo-col' + K + '{border-radius:var(--sr,0px) var(--sr,0px) 0 0!important}' + B + '.s1-go .pk-vo-fr' + K + '{transition:border-radius var(--s1ms,420ms) ' + E + '!important}' +
+      B + ':not(.pk-vo-dock) .pk-vo-fr' + K + ',' + B + ':not(.pk-vo-dock)>.pk-vo-col' + K + '{border-radius:var(--sr,0px) var(--sr,0px) 0 0!important}' +
+      B + '.s1-mv:not(.pk-vo-dock) .pk-vo-fr' + K + '{overflow:hidden!important;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}' +
+      B + '.s1-mv:not(.pk-vo-dock)::before{box-shadow:0 -14px 34px rgba(0,0,0,.42)}' + B + '.s1-go .pk-vo-fr' + K + '{transition:border-radius var(--s1ms,420ms) ' + E + '!important}' +
       B + ' .gdk .s1w' + K + '{position:absolute!important;inset:0!important;z-index:-1;border-radius:inherit;overflow:hidden;opacity:calc(var(--su,1)*.5);pointer-events:none;width:auto!important;height:auto!important;margin:0!important;display:block!important}' + D + ' .gdk .s1w' + K + '{opacity:0}' + B + '.s1-go .gdk .s1w' + K + '{transition:opacity var(--s1ms,420ms) ' + E + '}' +
       B + ' .gdk .s1w>i{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(30px) saturate(1.7) brightness(.75);display:block}' +
       B + '>*:not(.pk-gbc):not(.pk-gbm),' + B + ' .pk-gbc>*:not(.gdk):not(.gsl):not(.gpin):not(.s1q){translate:0 var(--sy,0px)}' +
@@ -9360,20 +9393,21 @@
       on = e.touches.length === 1 && !!o && !o.classList.contains('pk-vo-dock') && !(e.target.closest && e.target.closest('.ctl,.gc,.pk-vo-snd,.stb,input,.ds-wch,.sx-chips')) && !sideRow(e);
       if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; ax = ''; ghostOff();
     }, { passive: true, capture: true });
-    el.addEventListener('touchcancel', function () { if (!on) return; on = false; mv(0, null, ''); o.style.background = ''; ghostOff(); }, { passive: true, capture: true });
+    el.addEventListener('touchcancel', function () { if (!on) return; on = false; o._gx = 0; mv(0, null, ''); o.style.background = ''; ghostOff(); }, { passive: true, capture: true });
     el.addEventListener('touchmove', function (e) {
       if (!on) return;
       var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
-      if (!ax) { if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.2) ax = 'x'; else if (Math.abs(my) > 10) { on = false; return; } else return; }
+      if (!ax) { if (o._gy) { on = false; return; } if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.2) ax = 'x'; else if (Math.abs(my) > 10) { on = false; return; } else return; }
       dx = mx;
       var give = Q.length > 1 ? 0.85 : 0.25;
       o.style.background = '#141112';
       mv(Math.round(dx * give), Q.length > 1 ? null : Math.max(0.55, 1 - Math.abs(dx) / (innerWidth * 1.6)));
+      o._gx = 1;
       if (dx) { var gdir = dx < 0 ? 1 : -1; ghost(gdir); gmv(gdir * innerWidth + dx * give); }
       if (e.cancelable) e.preventDefault();
     }, { passive: false, capture: true });
     el.addEventListener('touchend', function () {
-      if (!on) return; on = false;
+      if (!on) return; on = false; o._gx = 0;
       if (ax !== 'x') return;
       var w = innerWidth, fast = Math.abs(dx) > 30 && Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.5;
       el._pkSwT = Date.now();
