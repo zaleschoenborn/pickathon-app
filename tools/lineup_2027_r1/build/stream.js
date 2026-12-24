@@ -385,7 +385,10 @@ function coverEp(sh) {
   return s.he != null && E[s.he] && E[s.he][7] === sh ? s.he : null;
 }
 function vShow(sh, y) {
-  var s = SH[sh], ys = years(sh); y = y && ys.indexOf(y) >= 0 ? y : ys[0]; CUR = { sh: sh, y: y };
+  /* Dec 24 (Zale 13:00, after the desktop look: Slab Sessions opened on 2025 with two episodes): with no season asked for, a series
+     page opens on its fullest season (most episodes; the newer one on a tie), not simply the newest */
+  var s = SH[sh], ys = years(sh), yf = ys.slice().sort(function (p, q) { return showEps(sh, q).length - showEps(sh, p).length || q - p; })[0];
+  y = y && ys.indexOf(y) >= 0 ? y : (yf || ys[0]); CUR = { sh: sh, y: y };
   /* round 11 (A): the hero is the act on the show's front-page cover; it names the act, the year and the song, and its play opens that
      episode's season and plays on through it. Its silent clip plays (phones too) only when Zale has passed it (SHOW_CLIP_OK -> hok). */
   var pv = s.hv && s.hok && !NOPV, he = s.he != null ? E[s.he] : null;
