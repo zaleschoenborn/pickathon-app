@@ -121,9 +121,17 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
         btn.addEventListener('click', function () {
           /* Dec 15 (Zale 17:48, design_studio-300): one step back, like browser back. From Days, the first step, it leaves
              tickets to the page you came from (Home on a cold load), picks kept. */
-          if (!/^#\/tickets\/days/.test(location.hash) && depth > 0) {
-            history.back();
-            return;
+          /* Dec 24 (Zale 02:50, design_home): Back in the ticket steps is always the step before, in the steps' own order (the
+             ticket steps answer through __pkTkPrev), however the visitor got here: walking the steps, Finish your order, the app
+             reopened on a later step. It never throws them out of tickets from the middle. */
+          if (!/^#\/tickets\/days/.test(location.hash)) {
+            try {
+              if (window.__pkTkPrev && window.__pkTkPrev()) return;
+            } catch (x) {}
+            if (depth > 0) {
+              history.back();
+              return;
+            }
           }
           var to = entry || '#/';
           entry = '';
