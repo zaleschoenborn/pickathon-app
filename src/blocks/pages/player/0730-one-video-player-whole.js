@@ -3147,6 +3147,12 @@
     /* Dec 20 15:16-15:20 (Zale, R017): Watch and past summers are archive: you came to watch, so the tile's tap opens the band and
        starts the video right away (pause brings back the full photo to read). The 2027 Lineup and the Farm are what's ahead: the tap
        opens the band on its photo, nothing plays, no player bar; play is on the photo. */
+    /* Dec 23 12:22 (Zale, cover click rule A5): "a name goes to that act's page in the series and does not play. Only the photo or the
+       play ring plays." ctx.noplay opens the act the way the 2027 Lineup does (on its photo, nothing playing), in any series. A tile,
+       the photo and the ring keep R017. The caller sets it through window.__pkQuietNext() just before it opens the act. */
+    else if (ctx && ctx.noplay && gbOn()) gbOpen();
+    else if (ctx && ctx.noplay && S1 && dskMQ() && i0 != null && !PH._rest && !(Q[i] || {}).still) phCue(ctx);
+    else if (ctx && ctx.noplay && phOn()) phCue(ctx);
     else if (ctx && ctx.key !== 'lu27' && !/^(plc|place|placeyr):/.test(ctx.key || '') && gbOn()) { gbOpen(); if (!PH._rest) gbPlayGo(); }   /* archive plays on tap (R017): every list but the 2027 Lineup and the Farm */
     /* one shelf, computer: the same rule as the phone (R017): an archive video plays on the tap; the 2027 Lineup and the Farm open on their photo */
     else if (S1 && dskMQ() && ctx && i0 != null && !PH._rest && (ctx.key === 'lu27' || /^(plc|place|placeyr):/.test(ctx.key || '')) && !(Q[i] || {}).still) phCue(ctx);
@@ -9797,8 +9803,13 @@
     setInterval(function () { if (!document.hidden) sbSync(); }, 700);
     setTimeout(sbSync, 800);
   } catch (x) {}
+  /* open without playing (cover click rule A5): call window.__pkQuietNext() right before the click or __pkRadio call that opens an act
+     from its NAME; the next open within half a second gets ctx.noplay and nothing starts. One use, then it is spent. */
+  var QN = 0;
+  window.__pkQuietNext = function () { QN = Date.now(); };
   window.__pkRadio = function (list, label, nm, yr, ctx, i0) {
     if (!list || !list.length) return;
+    if (QN) { var qn = Date.now() - QN < 500; QN = 0; if (qn) { var c2 = {}, kq; for (kq in (ctx || {})) c2[kq] = ctx[kq]; c2.noplay = true; ctx = c2; } }
     /* Zale Dec 21 00:03 (laptop): after a 2027 Lineup card, a Watch episode (Billy Strings) opened with Ben Chapman's card still painted.
        On a wide screen a new series starts the card fresh: the old one closes first, then the new one opens */
     try { if (o && o.isConnected && !o.classList.contains('pk-vo-idle') && shm && ctx && ctx.key && shm.key !== ctx.key && dskMQ() && !S1) close(true); } catch (x) {}
