@@ -99,7 +99,7 @@ function play(ix, label, yrOK, at) {
   var L = toL(ix);
   if (!L.length) return;
   if (NOW) stopPv(NOW);
-  try { if (window.__pkRadio) window.__pkRadio(L, label || '', true, yrOK ? seasonYr() : null, yrOK ? seaCtx() : null, at || 0);   /* nm: a Watch list plays exactly its songs, never other years' */ else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
+  try { if (window.__pkRadio) window.__pkRadio(L, label || '', true, yrOK ? seasonYr() : null, yrOK ? seaCtx() : null, at || 0);   /* nm: a Watch list plays exactly its songs, never other years' */ else if (window.__pkPlayVid) { var q0 = L[at || 0] || L[0]; window.__pkPlayVid(q0.u, q0.c); } } catch (x) {}
 }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 /* Dec 18 (Zale 03:21: faces not centered in many crops): tile crops checked by face detection plus an eye on each one (Design Studio,
@@ -375,7 +375,7 @@ function sudokuStyle(L) { var pool = L.slice(), o = [];
   return o; }
 function years(sh) { var s = {}; E.forEach(function (e) { if (e[7] === sh) s[e[3]] = 1; }); return Object.keys(s).sort().reverse(); }
 function kicker(s) { var n = seasonsTxt(s); return s.k === 'ses' ? 'Session · ' + n : s.k === 'stage' ? 'Stage · ' + n : 'Pickathon original · ' + n; }   /* panel Dec 7: sessions read Session, as in the home row */
-function backLab() { var s = STACK[STACK.length - 1]; return !s || !s.kind ? 'Home' : s.kind === 'show' ? SH[s.sh].t : s.kind === 'chan' ? chanOf(s.ch).t : s.kind === 'artist' ? AR[s.ai][0] : 'Search'; }
+function backLab() { var s = STACK[STACK.length - 1]; return !s || !s.kind ? 'Watch' : s.kind === 'show' ? SH[s.sh].t : s.kind === 'chan' ? chanOf(s.ch).t : s.kind === 'artist' ? AR[s.ai][0] : 'Search'; }
 function backBar(lab) { return '<div class="sx-bk"><button type="button" class="sx-btn sx-back" aria-label="Back to ' + esc(lab) + '">' + ICON.back + '<span>' + esc(lab) + '</span></button></div>'; }
 /* Dec 22 (Zale 00:23, design_studio-1055): the episode a show's cover picture stands for: the preview clip's video when the cover is
    that clip's frame, else the show's cover episode (he). null when neither is in the show. */
@@ -577,9 +577,10 @@ function goEp(i) {
   var ix = showEps(sh, y), p = ix.indexOf(i);
   $$('.sx-erw.is-now').forEach(function (r) { r.classList.remove('is-now'); });
   var row = $('.sx-season .sx-er[data-p="' + p + '"]'); if (row) row.parentNode.classList.add('is-now');
-  var rot = ix.slice(p).concat(ix.slice(0, p));
-  window.__sxQ = { sh: SH[sh].t, y: y, ix: rot };   /* tests read the queue */
-  play(rot, SH[sh].t + ' · ' + yl(y), true);
+  /* Dec 24 (design_studio-1199 note 1): the season plays in its own order from the tapped episode on the computer too, so the card
+     reads the same episode number as the tile (the queue used to be turned so the tapped one read "Episode 1") */
+  window.__sxQ = { sh: SH[sh].t, y: y, ix: ix, at: Math.max(0, p) };   /* tests read the queue */
+  play(ix, SH[sh].t + ' · ' + yl(y), true, Math.max(0, p));
 }
 
 /* round 15 (Zale Dec 7 17:34): a season's words read as one short paragraph, up to four lines with no click; "More" shows only when
