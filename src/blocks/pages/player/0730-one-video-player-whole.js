@@ -841,12 +841,13 @@
     PH.paused = true;
     fill(t);
   }
-  function playNv(S, t, mu) {
-    Object.keys(engs).forEach(function (q) { if (q !== 'nv') park(engs[q]); });
-    box.querySelectorAll('iframe').forEach(function (n) { if (!n._k) n.remove(); });
-    box.classList.remove('pk-sp');
-    clearTimeout(stT);
-    if (!nvEl || !nvEl.isConnected) {
+  /* Dec 24 (Zale 02:03: "that first Home click is the thing that turns on the sound and then you have to maintain it"): an iPhone lets a
+     video element play with sound only after a tap has started it once. So the FIRST tap anywhere on the site starts our one video
+     element on a silent half-second clip. From then on a film that follows a Vimeo or YouTube film with no tap (Khruangbin after
+     Nathaniel) may start, with sound. YouTube's and Vimeo's own windows cannot be given leave this way; they keep Tap for sound. */
+  var NVTINY = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAWObW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAAZAAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAld0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAAZAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAGQAAAAAAABAAAAAAHPbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAEABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABem1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAATpzdGJsAAAAtnN0c2QAAAAAAAAAAQAAAKZhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALGF2Y0MBQsAK/+EAFWdCwAraewEQAAADABAAAAMAoPEiagEABGjOPIAAAAAQcGFzcAAAAAEAAAABAAAAFGJ0cnQAAAAAAAAz9AAAM/QAAAAYc3R0cwAAAAAAAAABAAAAAgAACAAAAAAUc3RzcwAAAAAAAAABAAAAAQAAABxzdHNjAAAAAAAAAAEAAAABAAAAAQAAAAEAAAAcc3RzegAAAAAAAAAAAAAAAgAAApAAAAAJAAAAGHN0Y28AAAAAAAAAAgAABdMAAAhrAAACYXRyYWsAAABcdGtoZAAAAAMAAAAAAAAAAAAAAAIAAAAAAAABkAAAAAAAAAAAAAAAAQEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAACRlZHRzAAAAHGVsc3QAAAAAAAAAAQAAAZAAAAQAAAEAAAAAAdltZGlhAAAAIG1kaGQAAAAAAAAAAAAAAAAAAB9AAAAQgFXEAAAAAAAtaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAFNvdW5kSGFuZGxlcgAAAAGEbWluZgAAABBzbWhkAAAAAAAAAAAAAAAkZGluZgAAABxkcmVmAAAAAAAAAAEAAAAMdXJsIAAAAAEAAAFIc3RibAAAAH5zdHNkAAAAAAAAAAEAAABubXA0YQAAAAAAAAABAAAAAAAAAAAAAQAQAAAAAB9AAAAAAAA2ZXNkcwAAAAADgICAJQACAASAgIAXQBUAAAAAAB9AAAACMAWAgIAFFYhW5QAGgICAAQIAAAAUYnRydAAAAAAAAB9AAAACMAAAACBzdHRzAAAAAAAAAAIAAAAEAAAEAAAAAAEAAACAAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAABAAAAAQAAAAIAAAACAAAAAQAAAChzdHN6AAAAAAAAAAAAAAAFAAAAFQAAAAQAAAAEAAAABAAAAAQAAAAcc3RjbwAAAAAAAAADAAAFvgAACGMAAAh0AAAAGnNncGQBAAAAcm9sbAAAAAIAAAAB//8AAAAcc2JncAAAAAByb2xsAAAAAQAAAAUAAAABAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDAAAAAIZnJlZQAAAsZtZGF03gIATGF2YzYwLjMxLjEwMgACMEAOAAACegYF//923EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTAgcmVmPTEgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MToweDEgbWU9aGV4IHN1Ym1lPTIgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MCBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTAgOHg4ZGN0PTAgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9MCB0aHJlYWRzPTEgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MCB3ZWlnaHRwPTAga2V5aW50PTI1MCBrZXlpbnRfbWluPTUgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD0xMCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAOZYiEBP///w9FAAEmv4ABGCAHARggBwAAAAVBmiAS9QEYIAcBGCAH';
+  function nvMake() {
+    if (!nvEl) {
       nvEl = document.createElement('video');
       nvEl.className = 'pk-vo-nv';
       nvEl.setAttribute('playsinline', '');
@@ -855,22 +856,50 @@
       nvEl.controls = true;
       nvEl.preload = 'auto';
       nvEl._k = 'nv';
-      nvEl.addEventListener('playing', function () { started = true; er = 0; PH.paused = false; ldOff(); });
-      nvEl.addEventListener('ended', function () { if (Q.length > 1) endNext(); });
+      nvEl.addEventListener('playing', function () { if (fr !== nvEl || nvEl._prime) return; started = true; er = 0; PH.paused = false; ldOff(); });
+      nvEl.addEventListener('ended', function () { if (fr !== nvEl || nvEl._prime) return; if (Q.length > 1) endNext(); });
       /* Dec 23: our own player follows the same pause rule as the rest: the bar's button flips, and our photo and ring come up */
-      nvEl.addEventListener('pause', function () { if (fr !== nvEl || nvEl.ended || nvEl.seeking) return; PH.paused = true; try { phPPsync(); } catch (x) {} try { gbSync(); } catch (x) {} if (Date.now() > guard) setTimeout(function () { if (fr === nvEl && nvEl.paused && !nvEl.ended && !nvEl.seeking) covPause(); }, 450); });
+      nvEl.addEventListener('pause', function () { if (fr !== nvEl || nvEl.ended || nvEl.seeking) return;
+        /* Dec 24 (Zale 01:51, iPhone: Khruangbin after Nathaniel sat on its photo): a pause inside the first moments of a start nobody
+           tapped is the phone refusing sound, not the visitor. Start again muted, once; the Tap for sound button shows. */
+        if (Date.now() < guard && !nvEl._again && nvEl.paused && Date.now() - (PH._up || 0) > 900) { nvEl._again = 1; nvEl.muted = true; muted = true; sessMuted = true; if (sndEl) sndEl.hidden = false; try { var p9 = nvEl.play(); if (p9 && p9.catch) p9.catch(function () {}); } catch (x) {} return; }
+        PH.paused = true; try { phPPsync(); } catch (x) {} try { gbSync(); } catch (x) {} if (Date.now() > guard) setTimeout(function () { if (fr === nvEl && nvEl.paused && !nvEl.ended && !nvEl.seeking) covPause(); }, 450); });
       nvEl.addEventListener('play', function () { if (fr !== nvEl) return; PH.paused = false; try { phPPsync(); } catch (x) {} try { gbSync(); } catch (x) {} if (covEl) covEl.classList.remove('on', 'pz'); });
-      nvEl.addEventListener('error', function () { if (++er < 4 && Q.length > 1) step(1, 1); });
+      nvEl.addEventListener('error', function () { if (fr !== nvEl || nvEl._prime) return; if (++er < 4 && Q.length > 1) step(1, 1); });
       nvEl.addEventListener('volumechange', function () {
         if (!nvEl.muted && muted) { muted = false; sessMuted = false; soundOn = true; sndK.nv = true; if (sndEl) sndEl.hidden = true; }
       });
-      box.insertBefore(nvEl, box.firstChild);
     }
+  }
+  function nvPrime() {
+    if (!IOS || nvEl) return;
+    try {
+      nvMake(); nvEl._prime = 1;
+      nvEl.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+      document.body.appendChild(nvEl);
+      nvEl.muted = false; nvEl.src = NVTINY;
+      var pp0 = nvEl.play();
+      var off0 = function () { if (!nvEl._prime) return; try { nvEl.pause(); } catch (x) {} try { if (nvEl.parentNode === document.body) nvEl.remove(); } catch (x) {} };
+      if (pp0 && pp0.then) pp0.then(function () { if (nvEl._prime) sndK.nv = true; off0(); }).catch(off0);
+      setTimeout(off0, 1500);
+    } catch (x) {}
+  }
+  try { window.addEventListener('click', function f1() { window.removeEventListener('click', f1, true); nvPrime(); }, true); } catch (x) {}
+  function playNv(S, t, mu) {
+    Object.keys(engs).forEach(function (q) { if (q !== 'nv') park(engs[q]); });
+    box.querySelectorAll('iframe').forEach(function (n) { if (!n._k) n.remove(); });
+    box.classList.remove('pk-sp');
+    clearTimeout(stT);
+    nvMake();
+    /* ONE element for the whole visit: the first tap on the site gave it leave to play with sound (nvPrime), so it is moved into the
+       player, never made again */
+    nvEl._prime = 0;
+    if (nvEl.parentNode !== box) { nvEl.removeAttribute('style'); box.insertBefore(nvEl, box.firstChild); }
     engs.nv = nvEl;
     nvEl.classList.remove('pk-vo-park');
     fr = nvEl;
     started = false; ended = false; dur = 0; lastT = 0; yBack();
-    guard = Date.now() + 2500;
+    guard = Date.now() + 2500; nvEl._again = 0;
     if (nvEl.getAttribute('src') !== S.s) {
       nvEl.src = S.s;
       if (S.st) nvEl.addEventListener('loadedmetadata', function f0() { nvEl.removeEventListener('loadedmetadata', f0); try { nvEl.currentTime = S.st; } catch (x) {} });
@@ -2829,13 +2858,16 @@
     var homeDisc = ctx && ctx.chan && ctx.show === 'Discoveries' && typeof window.__lxSerFor === 'function';
     if (homeDisc) {
       var hd = null; try { var h0 = list[i0 || 0]; hd = h0 && window.__lxSerFor(h0.u, 'home', h0.a || h0.c || ''); } catch (x) { hd = null; }
-      if (hd && hd.list && hd.list.length && hd.ctx && (hd.ctx.y || hd.ctx.epic)) return show(hd.list, hd.label, nm, hd.yr || null, hd.ctx, hd.i0 || 0);
+      /* Dec 24 (Zale 01:36 and 02:25, iPhone: a Home card "just took me to the watch page or galaxy barn"): a Home card opens Discoveries or nothing
+         else. When the Discoveries list has not arrived, __lxSerFor answers with the song's own series; that answer is refused here and
+         Home's own long list (ctx.chan) plays, starting at the act tapped. */
+      if (hd && hd.list && hd.list.length && hd.ctx && hd.ctx.epic) return show(hd.list, hd.label, nm, hd.yr || null, hd.ctx, hd.i0 || 0);
     }
     if (!ctx && !PH._dcBackGo && list && list.length && typeof window.__lxSerFor === 'function') {
       /* Zale 17:14: Home's band is the Discoveries series, so a tap on Home opens Discoveries at that video; elsewhere, the song's own series */
       var onHome = (String(location.hash).replace(/^#\/?/, '').split(/[\/?&]/)[0] || 'home').toLowerCase() === 'home';
       var sr = null; try { var t0 = list[i0 || 0]; sr = t0 && (onHome ? window.__lxSerFor(t0.u, 'home', t0.a || '') : window.__lxSerFor(t0.u)); } catch (x) { sr = null; }
-      if (sr && sr.list && sr.list.length && sr.ctx) return show(sr.list, sr.label, nm, sr.yr || null, sr.ctx, sr.i0 || 0);
+      if (sr && sr.list && sr.list.length && sr.ctx && (!onHome || sr.ctx.epic)) return show(sr.list, sr.label, nm, sr.yr || null, sr.ctx, sr.i0 || 0);
     }
     if (!ctx && list && list.length) {
       var ay = String(yr || '').match(/\d{4}/) || String(label || '').match(/(?:19|20)\d\d/) || String((list[0] && list[0].y) || '').match(/\d{4}/);
@@ -6070,6 +6102,7 @@
     });
   }
   function phPP(btn) {
+    PH._up = Date.now();   /* the visitor's own tap: the start guard in playNv leaves this pause alone */
     if (!fr) { pauseEvery(); return; }
     PH.paused = !PH.paused;
     PH.ppT = Date.now() + 1200;   /* the host's late reports don't undo a tap */
@@ -7923,6 +7956,11 @@
   );
   window.addEventListener('resize', function () {
     if (!o || o.classList.contains('pk-vo-idle') || !shm) return;
+    /* Dec 24 (Zale 01:52, iPhone: "a flash of a gallery ... several jerks"): a phone turned sideways keeps the card it had. The film
+       covers the screen (pk-vo-land) and nothing is rebuilt, so it does not restart; upright again, the cover comes off. */
+    var land = window.innerHeight <= 520 && window.innerWidth > window.innerHeight && !o.classList.contains('pk-vo-dock') && (phOn() || o.classList.contains('pk-vo-land'));
+    if (land) { if (!o.classList.contains('pk-vo-land')) { landCss(); o.classList.add('pk-vo-land'); document.documentElement.classList.add('pk-vo-landing'); } return; }
+    if (o.classList.contains('pk-vo-land')) { o.classList.remove('pk-vo-land'); document.documentElement.classList.remove('pk-vo-landing'); }
     var want = phAny(), dw = want && dskMQ();
     if (dw !== dskOn()) {
       o.classList.toggle('pk-vo-dsk', dw);
@@ -7943,6 +7981,14 @@
     }
     phVH();
   });
+  function landCss() {
+    if (document.getElementById('pk-vo-land-css')) return;
+    var st = document.createElement('style'); st.id = 'pk-vo-land-css';
+    st.textContent = '.pk-vo.pk-vo-land .pk-vo-fr{position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;transform:none!important;aspect-ratio:auto!important;z-index:2147483000!important;background:#000!important}' +
+      '.pk-vo.pk-vo-land .pk-vo-fr>video,.pk-vo.pk-vo-land .pk-vo-fr>iframe{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:contain!important}' +
+      'html.pk-vo-landing .pk-gbm,html.pk-vo-landing .pk-gbc{visibility:hidden!important}';
+    document.head.appendChild(st);
+  }
   function linkCap(a) {
     var l = a.getAttribute('data-cap') || '';
     if (l) return l;
