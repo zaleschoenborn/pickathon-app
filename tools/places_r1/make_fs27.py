@@ -23,7 +23,8 @@ def img(p):
     f = 'i/fs27/' + p.lower() + '.webp'
     return f if os.path.exists(os.path.join(ROOT, f)) else None
 P = '50% 42%'
-CROP = {'PHO-0021520': '66% 55%'}   # Paddock 2023 sculpture sits right of the tree
+CROP = {'PHO-0021520': '66% 55%',   # Paddock 2023 sculpture sits right of the tree
+        'PHO-0008241': '70% 40%', 'PHO-0000501': '25% 30%'}   # Dec 23 (photo_catalog-490, by eye): The War and Treaty's face (Woods 2018), Angel Olsen (Lucky Barn 2014)
 def cp(pid): return CROP.get(pid, P)
 # guide heroes
 gp = json.load(open(os.path.join(H, 'guide_photos_dec15.json')))
