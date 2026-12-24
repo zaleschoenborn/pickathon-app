@@ -1,5 +1,5 @@
 {
- "_about": "Site Build, Dec 20 2026. The build publishes the entry files (roots), every file they name, and the folders below. whole_dirs: file names built in code, published whole. stem_dirs: a file stays when its short name or number is in the published data. twin_dirs: m/X stays when i/X stays (phones). variant_suffixes: a kept picture keeps its -s copy (srcset). limit 19800 keeps Cloudflare free (20,000) safe during development; lower it to 15000 at lock-down (work/site_build/plan_lockdown_dec20.md).",
+ "_about": "Site Build, Dec 20 2026. The build publishes the entry files (roots), every file they name, and the folders below. whole_dirs: file names built in code, published whole. stem_dirs: a file stays when its short name or number is in the published data. twin_dirs: m/X stays when i/X stays (phones). variant_suffixes: a kept picture keeps its -s copy (srcset). limit 19800 keeps Cloudflare free (20,000) safe during development; lower it to 15000 at lock-down (work/site_build/plan_lockdown_dec20.md). Dec 23: the 20 i/yNN-lockup.webp year marks are listed in roots because the player builds their names in code.",
  "limit": 19800,
  "roots": [
   "index.html",
@@ -12,7 +12,27 @@
   "focus.js",
   "focus.json",
   "focus-hero.json",
-  "focus-tall.json"
+  "focus-tall.json",
+  "i/y06-lockup.webp",
+  "i/y07-lockup.webp",
+  "i/y08-lockup.webp",
+  "i/y09-lockup.webp",
+  "i/y10-lockup.webp",
+  "i/y11-lockup.webp",
+  "i/y12-lockup.webp",
+  "i/y13-lockup.webp",
+  "i/y14-lockup.webp",
+  "i/y15-lockup.webp",
+  "i/y16-lockup.webp",
+  "i/y17-lockup.webp",
+  "i/y18-lockup.webp",
+  "i/y19-lockup.webp",
+  "i/y20-lockup.webp",
+  "i/y22-lockup.webp",
+  "i/y23-lockup.webp",
+  "i/y24-lockup.webp",
+  "i/y25-lockup.webp",
+  "i/y26-lockup.webp"
  ],
  "never_dirs": [
   ".github",
@@ -75,7 +95,8 @@
   "pf/hero",
   "pf/farm27",
   "tools/lineup_2027_r1/previews",
-  "tools/lineup_2027_r1/img/series_svg"
+  "tools/lineup_2027_r1/img/series_svg",
+  "i/ymark"
  ],
  "stem_dirs": {
   "i/fs27": "owner photo_catalog",
