@@ -2520,7 +2520,7 @@
     cst.ld = 1;
     var c = document.createElement('style');
     c.textContent =
-      '.pk-vo-cst{position:fixed;right:64px;top:14px;z-index:3;width:40px;height:40px;box-sizing:border-box;padding:9px;border-radius:999px;border:1px solid rgba(242,237,227,.35);background:rgba(242,237,227,.06);cursor:pointer;--disconnected-color:#F2EDE3;--connected-color:#E3B23C}.pk-vo-tv{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0E0D0B;color:#F2EDE3;font:700 16px/1.3 Bricolage Grotesque,system-ui,sans-serif;text-align:center;padding:16px}.pk-vo-tv b{font:800 11.5px Bricolage Grotesque,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9B3A6}.pk-vo-tv button{min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--ds-line,#5A5254);background:rgba(21,17,15,.55);color:var(--ds-text,#F2EDE3);font:700 15px/1 var(--ds-font,"Bricolage Grotesque",system-ui,sans-serif);letter-spacing:0;text-transform:none;cursor:pointer}';
+      '.pk-vo-cst{display:none!important;position:fixed;right:64px;top:14px;z-index:3;width:40px;height:40px;box-sizing:border-box;padding:9px;border-radius:999px;border:1px solid rgba(242,237,227,.35);background:rgba(242,237,227,.06);cursor:pointer;--disconnected-color:#F2EDE3;--connected-color:#E3B23C}.pk-vo-tv{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0E0D0B;color:#F2EDE3;font:700 16px/1.3 Bricolage Grotesque,system-ui,sans-serif;text-align:center;padding:16px}.pk-vo-tv b{font:800 11.5px Bricolage Grotesque,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9B3A6}.pk-vo-tv button{min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--ds-line,#5A5254);background:rgba(21,17,15,.55);color:var(--ds-text,#F2EDE3);font:700 15px/1 var(--ds-font,"Bricolage Grotesque",system-ui,sans-serif);letter-spacing:0;text-transform:none;cursor:pointer}';
     document.head.appendChild(c);
     window.__onGCastApiAvailable = function (ok) {
       if (!ok) return;
@@ -5376,7 +5376,7 @@
   function sdCss() {
     if (document.getElementById('s1-desk')) return;
     var X = ':not(#pkz#pkz#pkz#pkz#pkz#pkz)', R = 'html.s1 .pk-vo.pk-vo-dc.pk-vo-dsk' + X, C = R + ' .pk-dc', B = '"Bricolage Grotesque",system-ui,sans-serif', D = '"Pickathon 2014","Bricolage Grotesque",sans-serif', E = 'cubic-bezier(.32,.72,.2,1)', b = '#s1dbar', st = document.createElement('style'); st.id = 's1-desk';
-    st.textContent = '@media (max-width:1099px){#s1dbar .b10,#s1dbar .f10{display:none!important}}@media (min-width:900px){' +
+    st.textContent = '@media (max-width:1099px){#s1dbar .b10,#s1dbar .f10{display:none!important}}#s1dbar .dv[hidden]{display:none!important}#s1dbar .dv.on,.pk-gbm .dv.on:not(#pkz#pkz){color:#F2CF62!important}@media (min-width:900px){' +
       /* the card: behind the bar, and down behind it */
       R + '{transition:background-color .36s ease,-webkit-backdrop-filter .36s ease,backdrop-filter .36s ease!important}' +
       R + ' .pk-vo-col{margin:24px auto calc(var(--d1b,92px) + 20px)!important;border-radius:22px!important;transition:translate .42s ' + E + '!important;translate:0 0}' +
@@ -5447,7 +5447,7 @@
     var pre = document.getElementById('s1pre'); if (pre) { d.className = ''; }
     d.innerHTML = '<div class="w"><i></i></div><button type="button" class="t" aria-label="Open the artist card"><img alt=""><span><b></b><small></small></span></button>' +
       '<div class="c"><button type="button" class="pv" aria-label="Previous">' + sdV('l') + '</button><button type="button" class="b10" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7M4 3.5v3.6h3.6"/><text x="12" y="16" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="pp" aria-label="Play">' + sdV('pl') + '</button><button type="button" class="f10" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7M20 3.5v3.6h-3.6"/><text x="12" y="16" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="nx" aria-label="Next">' + sdV('r') + '</button></div>' +
-      '<div class="r"><button type="button" class="sn" aria-label="Mute">' + sdV('snd') + '</button><button type="button" class="qu" aria-label="Up next">' + sdV('q') + '</button><button type="button" class="x" aria-label="Clear the player" hidden>' + sdV('x', 20) + '</button></div>';
+      '<div class="r"><button type="button" class="dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button><button type="button" class="sn" aria-label="Mute">' + sdV('snd') + '</button><button type="button" class="qu" aria-label="Up next">' + sdV('q') + '</button><button type="button" class="x" aria-label="Clear the player" hidden>' + sdV('x', 20) + '</button></div>';
     d.addEventListener('click', function (e) {
       var B = e.target.closest('button'), k = B ? B.className : ''; e.stopPropagation(); if (!B) return;
       if (k === 'x') { SD.P = null; try { localStorage.removeItem('pk-last'); } catch (x) {} if (sdLive()) { PH._dbarX = 1; try { close(true); } catch (x) {} PH._dbarX = 0; } sdGone(); return; }
@@ -5456,6 +5456,7 @@
       else if (k === 'pp') sdPP();
       else if (k === 'pv') { if (sdDwn() && sdYT(i - 1)) { i--; sdWait(); } else step(-1); }
       else if (k === 'nx') sdNext();
+      else if (/\bdv\b/.test(k)) devGo();
       else if (k === 'b10' || k === 'f10') { try { seekTo(Math.max(0, nowT() + (k === 'b10' ? -10 : 10))); } catch (x) {} }   /* Dec 23 (Zale, video controls rule 13): both pairs on the computer bar; the 10-second pair drops first when the bar is narrow */
       else if (k === 'sn') { if (muted) unmute(); else muteAll(); }
       else if (k === 'qu') { var at = function () { var u = PH.dc && PH.dc.querySelector('.sdun'); if (u) o.scrollTo({ top: o.scrollTop + u.getBoundingClientRect().top - 90, behavior: 'smooth' }); }; if (sdDwn()) { sdUp(); setTimeout(at, 460); } else at(); }
@@ -5953,7 +5954,38 @@
     try { if (fr.webkitShowPlaybackTargetPicker) { fr.webkitShowPlaybackTargetPicker(); return; } } catch (x) {}
     try { var p = fr.remote.prompt(); if (p && p.catch) p.catch(function () {}); } catch (x) {}
   }
-  setInterval(function () { try { var ok9 = phCastOk(), cb = box && box.querySelector('.pk-cast'); if (cb) cb.hidden = !ok9; var dv9 = o && o.querySelector('.pk-gbm .dv'); if (dv9) dv9.hidden = !ok9; } catch (x) {} }, 1000);
+  /* Dec 23 (Zale 16:58 "I want to have universal", 18:46 "the cast ... all the way through"; video controls rules 9 and 14): ONE device
+     button. In Chrome with our Cast app set it opens Google's device list and the TV runs our own screen (tv/cast.html), YouTube and Vimeo
+     alike; otherwise, for a video that plays in our own player, the browser's own picker (AirPlay in Safari, Cast in Chrome). Gold with
+     the device's name while connected. It lives in the bottom bar (phone .pk-gbm, computer #s1dbar) and on our own pictures. */
+  function devOk() { try { return (castOK() && !!(window.cast && cast.framework)) || phCastOk(); } catch (x) { return false; } }
+  function devName() {
+    try { if (castOn()) return castS().getCastDevice().friendlyName || 'TV'; } catch (x) {}
+    try { if (fr && fr.tagName === 'VIDEO' && ((fr.remote && fr.remote.state === 'connected') || fr.webkitCurrentPlaybackTargetIsWireless)) return 'TV or speaker'; } catch (x) {}
+    return '';
+  }
+  function devGo() {
+    try {
+      if (castOK() && window.cast && cast.framework) {
+        var cx = cast.framework.CastContext.getInstance();
+        if (castOn()) { cx.endCurrentSession(true); return; }
+        var rq = cx.requestSession(); if (rq && rq.catch) rq.catch(function () {}); return;
+      }
+    } catch (x) {}
+    phCast();
+  }
+  window.__pkDev = { ok: devOk, name: devName, go: devGo };
+  try { if (castOK()) setTimeout(castLoad, 1500); } catch (x) {}
+  setInterval(function () {
+    try {
+      var ok9 = devOk(), nm9 = devName(), own9 = phCastOk(), cb = box && box.querySelector('.pk-cast:not(.dv)'); if (cb) cb.hidden = !own9;
+      [].forEach.call(document.querySelectorAll('.pk-gbm .dv,#s1dbar .dv'), function (b) {
+        if (b.hidden !== !ok9) b.hidden = !ok9;
+        if (b.classList.contains('on') !== !!nm9) b.classList.toggle('on', !!nm9);
+        var lb = nm9 ? 'Playing on ' + nm9 + '. Stop' : 'Play on a TV or speaker'; if (b.getAttribute('aria-label') !== lb) { b.setAttribute('aria-label', lb); b.title = nm9 ? 'Playing on ' + nm9 : ''; }
+      });
+    } catch (x) {}
+  }, 1000);
   function phPPsync() {
     if (!o) return;
     __dsT(o, 'ds-mp', !!PH.paused);   /* a paused mini player can be put away: its X shows in the list button's place */
@@ -8431,7 +8463,7 @@
     o.appendChild(m);
     /* Dec 23 (Zale, video_controls_spec rules 8 and 9): the phone bar carries one device button (shown only when this video can go to a
        TV or speaker) and no Next; the next band is a sideways swipe */
-    m.querySelector('.dv').onclick = function (e) { e.stopPropagation(); phCast(); };
+    m.querySelector('.dv').onclick = function (e) { e.stopPropagation(); devGo(); };
     m.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     /* the X that clears a kept player (shown only when you came back to it paused); pressing play keeps it and the X goes away */
     var px = document.createElement('button'); px.type = 'button'; px.className = 'ds-px'; px.setAttribute('aria-label', 'Clear the player');
