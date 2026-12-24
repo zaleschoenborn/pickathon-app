@@ -31,7 +31,7 @@
     /* the shelf */
     P + '.s1lu' + X + '{padding:0 0 130px!important;border-radius:0!important;box-shadow:none!important;clip-path:none!important}' + P + '.s1lu' + X + '[data-dsh]::before{content:""!important;padding:0!important;font-size:0!important}' +
     P + '.s1lu .pkgl-pickp' + X + '{display:none!important}' +
-    P + '.s1cap' + X + '{font:400 20px/1.1 var(--display,"Pickathon 2014"),sans-serif!important}' + P + '.s1cap' + X + ' small{display:block;margin-top:5px;font:500 14px/1.3 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:0;text-transform:none;color:#C9C2B5}' +
+    P + '.s1cap' + X + '{font:400 20px/1.1 var(--display,"Pickathon 2014"),sans-serif!important}' + P + '.s1cap' + X + '[data-n]::after{content:attr(data-n);margin-left:10px;font:500 14px/1 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:0;text-transform:none;color:#C9C2B5}' + P + '.s1cap' + X + ' small{display:block;margin-top:5px;font:500 14px/1.3 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:0;text-transform:none;color:#C9C2B5}' +
     /* the locked panel's days, then the filter */
     P + '.s1fd' + X + '{order:3;display:flex!important;gap:8px;height:48px;margin:10px 0 0!important;align-items:center;visibility:hidden}' + P + '.s1b.ds-stuck .s1fd' + X + '{visibility:visible;pointer-events:auto}' + P + '.s1fd' + X + ':empty{display:none!important}' +
     P + '.s1fd button' + X + '{flex:1 1 0;min-width:0;height:44px;padding:0;border-radius:12px;border:1px solid rgba(242,237,227,.24);background:none;color:#CFC9BC;font:700 14px/1 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.06em;text-transform:uppercase}' + P + '.s1fd button b' + X + '{margin-left:6px;font:400 17px/1 var(--display,"Pickathon 2014"),sans-serif}' +
@@ -129,9 +129,9 @@
     n = n ? '\u00b7 ' + n : ''; var sp = k.querySelector('span'); if (sp.textContent !== n) sp.textContent = n;
     C.classList.add('s1c');
     if (!r1.querySelector('.s1rb')) r1.appendChild(rowBtn('sh')), r1.appendChild(rowBtn('fl'));
-    /* the computer's title is the place and what is on there: "Woods music", never lineup or schedule */
-    var lw = gt.querySelector('.ds-tlw'), lt = lw && lw.firstChild; if (!phone() && lt && lt.nodeType === 3 && /^lineup$/i.test(lt.data.trim())) { lt.data = ''; var pv = lw.previousSibling; if (pv && pv.nodeType === 3) pv.data = pv.data.trim().replace(/\bDJ$/, 'DJs'); gt._cut = 1; } else if (phone() && gt._cut) { gt._cut = 0; gt._w = ''; if (window.__dsFarm) setTimeout(window.__dsFarm, 0); }
-    if (W.f && W.f.cap) { var cn = !phone() && s.mode === 'place' && s.n ? s.n + (s.timed ? (/Well|Family/.test(s.e) ? (s.n === 1 ? ' event' : ' events') : (s.n === 1 ? ' set' : ' sets')) : '') : ''; if (cn) { if (W.f.cap.getAttribute('data-n') !== cn) W.f.cap.setAttribute('data-n', cn); } else if (W.f.cap.hasAttribute('data-n')) W.f.cap.removeAttribute('data-n'); }
+    /* the title is the place and what is on there, at every size: "Woods music", never lineup or schedule (computers Dec 23 10:46, phone Dec 23 16:09) */
+    var lw = gt.querySelector('.ds-tlw'), lt = lw && lw.firstChild; if ((!phone() || s.mode === 'place') && lt && lt.nodeType === 3 && /^lineup$/i.test(lt.data.trim())) { lt.data = ''; var pv = lw.previousSibling; if (pv && pv.nodeType === 3) pv.data = pv.data.trim().replace(/\bDJ$/, 'DJs'); gt._cut = 1; } else if (phone() && s.mode !== 'place' && gt._cut) { gt._cut = 0; gt._w = ''; if (window.__dsFarm) setTimeout(window.__dsFarm, 0); }
+    if (W.f && W.f.cap) { var cn = s.mode === 'place' && s.n ? s.n + (/Art|Archit/.test(s.e || '') ? (s.n === 1 ? ' build' : ' builds') : s.timed ? (/Well|Family/.test(s.e) ? (s.n === 1 ? ' event' : ' events') : (s.n === 1 ? ' set' : ' sets')) : '') : ''; if (cn) { if (W.f.cap.getAttribute('data-n') !== cn) W.f.cap.setAttribute('data-n', cn); } else if (W.f.cap.hasAttribute('data-n')) W.f.cap.removeAttribute('data-n'); }
     var B = W.B, t = (gt.textContent || '').trim(), w = B.querySelector('.ds-wser'); if (w.textContent !== t) w.textContent = t;
     var lg = C.querySelector('.ds-glogo'), l2 = B.querySelector('.ds-glogo'); if (lg && l2._h !== lg.innerHTML) { l2._h = lg.innerHTML; l2.innerHTML = lg.innerHTML; }
     var D = s.mode === 'place' && G().days ? G().days() : [], sig = D.map(function (d) { return d.id + (d.on ? '*' : ''); }).join('|'), fd = B.querySelector('.s1fd');
@@ -143,7 +143,7 @@
   function docked() { if (!W || phone()) return; var bh = W.B.offsetHeight; if (bh && W.bh !== bh) { W.bh = bh; W.lu.style.setProperty('--s1bh', bh + 'px'); } var on = !!W.dr.firstChild && W.B.classList.contains('ds-stuck') && W.dr.getBoundingClientRect().top <= W.B.getBoundingClientRect().bottom + 1; if (W.dk !== on) { W.dk = on; W.B.classList.toggle('s1dk', on); } }
   function day(id) { var sec = G().day && G().day(id); if (!sec || !W) return; var top = W.sc.scrollTop + sec.getBoundingClientRect().top - (phone() ? W.B.getBoundingClientRect().bottom + 8 : W.g.getBoundingClientRect().top + W.B.offsetHeight + W.dr.offsetHeight + 10); W.sc.scrollTo({ top: top, behavior: 'smooth' }); }
   function cap() {
-    if (!phone() && S().mode === 'place') return /Art|Archit/.test(S().e || '') ? 'Builds' : S().timed ? 'Schedule' : 'Lineup';
+    if (S().mode === 'place') return /Art|Archit/.test(S().e || '') ? 'Builds' : S().timed ? 'Schedule' : 'Lineup';
     var s = S(); if (s.mode === 'front') return ''; var ls = W.lu.getAttribute('data-dsh') || '';
     if (s.mode === 'xp') { var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJ' : (s.e || '').toLowerCase(); return nm ? nm + ' ' + (/art|mission|sustain|archit/.test(g) ? g : g + ' schedule') : ls; }
     return s.timed ? ls : ls.replace(/ schedule$/i, ' lineup');
