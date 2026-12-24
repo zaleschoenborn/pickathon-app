@@ -76,7 +76,7 @@
   function lxBack() {
     var hs = document.querySelectorAll('.lx-host');
     for (var k = 0; k < hs.length; k++) {
-      var r = hs[k].shadowRoot, a = r && r.querySelector('#arc[data-view] .sx-back');
+      var r = hs[k].shadowRoot, a = r && r.querySelector('#arc[data-view] .sx-back,#arc[data-view] .sx-glx');   /* Dec 24: a series page (view "show") has no .sx-back, its Back is the hidden .sx-glx; without it a phone had no way back to Watch */
       if (a && hs[k].getClientRects().length) return a;
     }
     return null;
