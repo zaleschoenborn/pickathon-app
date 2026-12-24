@@ -129,8 +129,8 @@
     n = n ? '\u00b7 ' + n : ''; var sp = k.querySelector('span'); if (sp.textContent !== n) sp.textContent = n;
     C.classList.add('s1c');
     if (!r1.querySelector('.s1rb')) r1.appendChild(rowBtn('sh')), r1.appendChild(rowBtn('fl'));
-    /* the title is the place and what is on there, at every size: "Woods music", never lineup or schedule (computers Dec 23 10:46, phone Dec 23 16:09) */
-    var lw = gt.querySelector('.ds-tlw'), lt = lw && lw.firstChild; if ((!phone() || s.mode === 'place') && lt && lt.nodeType === 3 && /^lineup$/i.test(lt.data.trim())) { lt.data = ''; var pv = lw.previousSibling; if (pv && pv.nodeType === 3) pv.data = pv.data.trim().replace(/\bDJ$/, 'DJs'); gt._cut = 1; } else if (phone() && s.mode !== 'place' && gt._cut) { gt._cut = 0; gt._w = ''; if (window.__dsFarm) setTimeout(window.__dsFarm, 0); }
+    /* the title is what is on, at every size and in every state: "Woods music", "Music"; never lineup or schedule (computers Dec 23 10:46, phone places 16:09, phone guides 18:23) */
+    var lw = gt.querySelector('.ds-tlw'), lt = lw && lw.firstChild; if (lt && lt.nodeType === 3 && /^lineup$/i.test(lt.data.trim())) { lt.data = ''; var pv = lw.previousSibling; if (pv && pv.nodeType === 3) pv.data = pv.data.trim().replace(/\bDJ$/, 'DJs'); }
     if (W.f && W.f.cap) { var cn = s.mode === 'place' && s.n ? s.n + (u && wd[0].toLowerCase() !== wd[2] ? ' ' + u : '') : '';   /* "Builds 10", "Schedule 20 sets", "Lineup 12 vendors": the unit only when the heading doesn't already say it */ if (cn) { if (W.f.cap.getAttribute('data-n') !== cn) W.f.cap.setAttribute('data-n', cn); } else if (W.f.cap.hasAttribute('data-n')) W.f.cap.removeAttribute('data-n'); }
     var B = W.B, t = (gt.textContent || '').trim(), w = B.querySelector('.ds-wser'); if (w.textContent !== t) w.textContent = t;
     var lg = C.querySelector('.ds-glogo'), l2 = B.querySelector('.ds-glogo'); if (lg && l2._h !== lg.innerHTML) { l2._h = lg.innerHTML; l2.innerHTML = lg.innerHTML; }
@@ -151,7 +151,7 @@
   function cap() {
     if (S().mode === 'place') return words(S())[0];
     var s = S(); if (s.mode === 'front') return ''; var ls = W.lu.getAttribute('data-dsh') || '';
-    if (s.mode === 'xp') { var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJs' : /Archit/.test(s.e || '') ? 'art' : (s.e || '').toLowerCase(); return nm ? nm + ' ' + g : ls; }   /* the shelf names the neighborhood in the photo, in the title's own words: "Woods music", never schedule */
+    if (s.mode === 'xp') { var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJs' : /Archit/.test(s.e || '') ? 'art' : (s.e || '').toLowerCase(); return /Sustain/.test(s.e || '') ? 'Practices' : nm ? nm + ' ' + g : ls; }   /* Sustainability belongs to the whole festival (Zale Dec 20 20:44): no neighborhood named until one is picked */   /* the shelf names the neighborhood in the photo, in the title's own words: "Woods music", never schedule */
     return s.timed ? ls : ls.replace(/ schedule$/i, ' lineup');
   }
   window.__s1Farm = function (g, C, sc, hero, front) {
