@@ -953,6 +953,8 @@
       }
     }
     i = (i + d + Q.length) % Q.length;
+    /* Dec 24 (Zale 12:35): while a TV or speaker is connected, playing on by itself passes films that cannot go to it (YouTube, or the other player) */
+    if (auto && d > 0) { try { var ck9 = castKind(); if (ck9) { for (var g9 = 0; g9 < Q.length; g9++) { if (castFits(src(Q[i].u), ck9)) break; i = (i + 1) % Q.length; } } } catch (x) {} }
     /* Dec 15 (design_studio-247): an act with nothing to play sits in the list as a still; playing on by itself passes it */
     /* the page is down and the next one is a YouTube video: it waits in the bar, paused, in its own place in the run (Zale 14:25: no
        skipping ahead). YouTube only lets its videos play in view, so Play brings its page up */
@@ -6007,16 +6009,89 @@
   /* Dec 23 (Zale 16:58 "I want to have universal", 18:46 "the cast ... all the way through"; video controls rules 9 and 14): ONE device
      button. Zale 19:18: no registered Cast app; the browser's own picker only (AirPlay in Safari, Cast in Chrome), for a video
      that plays in our own player. Gold while connected. It lives in the bottom bar (phone .pk-gbm, computer #s1dbar) and on our own pictures. */
-  function devOk() { try { return phCastOk(); } catch (x) { return false; } }
+  /* Dec 24 (Zale 11:50 "security first, cast through Vimeo's own player"; 12:18 "see what we can do with a real Vimeo player"; 12:35 "build it
+     in"): a film in Vimeo's embedded player gets the same device button. Vimeo's player answers remotePlaybackPrompt (its own AirPlay / Cast
+     picker), asked for inside the tap. Vimeo may refuse a tap that did not land on its own frame; then the film is reloaded at the same second
+     WITH Vimeo's own controls, whose TV button does the job, and a short note says so. Never tried on a real phone or TV before shipping:
+     Vimeo cannot be loaded in the test machine, so this was wired against a stand-in frame only. */
+  var VC = { f: null, id: '', avail: null, conn: false, t: 0, wait: 0, ok: 0, no: '' };
+  function vmFr() { try { return fr && fr.tagName === 'IFRAME' && fr._k !== 'y' && /player\.vimeo\.com\/video\//.test(fr.src || '') ? fr : null; } catch (x) { return null; } }
+  function vmPost(m) { try { var f = vmFr(); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify(m), '*'); } catch (x) {} }
+  function vmWatch() {
+    var f = vmFr();
+    try { if (box) __dsT(box, 'pk-vm-own', !!(f && f._own)); } catch (x) {}   /* Vimeo's own controls are showing: our layers over the picture stand aside so its buttons take the taps */
+    if (!f) { if (VC.f) { VC.f = null; VC.conn = false; VC.avail = null; } return; }
+    if (!document.getElementById('pk-vmown-css')) { try { var c9 = document.createElement('style'); c9.id = 'pk-vmown-css'; var Z9 = ':not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz)';
+      c9.textContent = '.pk-vo:not(.pk-vo-dock) .pk-vo-fr.pk-vm-own' + Z9 + ' iframe{pointer-events:auto!important;visibility:visible!important;opacity:1!important}.pk-vo:not(.pk-vo-dock) .pk-vo-fr.pk-vm-own' + Z9 + '>*:not(iframe){display:none!important}.pk-vo:not(.pk-vo-dock) .pk-vo-fr.pk-vm-own' + Z9 + '::before,.pk-vo:not(.pk-vo-dock) .pk-vo-fr.pk-vm-own' + Z9 + '::after{pointer-events:none!important}';
+      document.head.appendChild(c9); } catch (x) {} }
+    var id = String(f._has || f.src);
+    if (VC.f === f && VC.id === id) return;
+    if (VC.f !== f) VC.conn = false;
+    VC.f = f; VC.id = id; VC.avail = null;
+    ['remoteplaybackavailabilitychange', 'remoteplaybackconnecting', 'remoteplaybackconnect', 'remoteplaybackdisconnect', 'timeupdate'].forEach(function (v) { vmPost({ method: 'addEventListener', value: v }); });
+    vmPost({ method: 'getRemotePlaybackAvailability' }); vmPost({ method: 'getRemotePlaybackState' });
+  }
+  function vmNote(t) {
+    try {
+      var n = document.getElementById('pk-vmnote'); if (!t) { if (n) n.remove(); return; }
+      if (!n) { n = document.createElement('div'); n.id = 'pk-vmnote'; n.setAttribute('role', 'status'); document.body.appendChild(n);
+        n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + var(--pkTab,0px) + env(safe-area-inset-bottom,0px));z-index:2147483600;max-width:min(340px,calc(100vw - 32px));padding:12px 16px;border-radius:16px;background:rgba(30,26,28,.96);color:#F2EDE3;font:600 15px/1.35 Bricolage Grotesque,system-ui,sans-serif;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.5),inset 0 .5px 0 rgba(255,255,255,.22)'; }
+      n.textContent = t; clearTimeout(vmNote._t); vmNote._t = setTimeout(function () { try { n.remove(); } catch (x) {} }, 7000);
+    } catch (x) {}
+  }
+  /* Vimeo said no to our tap: bring the film back with Vimeo's own controls (its TV button is in them), at the same second */
+  function vmOwn(why) {
+    var f = vmFr(); VC.no = String(why || 'refused'); VC.wait = 0;
+    if (!f || f._own) { vmNote('Tap the video, then the TV icon on it.'); return; }
+    f._own = 1;
+    try {
+      var u = String(f.src).replace(/#t=[^#]*$/, '').replace('controls=0', 'controls=1'), t = Math.max(0, Math.floor(VC.t || 0));
+      try { if (o && o.classList.contains('pk-vo-dock')) { if (typeof s1On === 'function' && s1On()) s1Up(); else phDock(false); } } catch (x) {}
+      f.src = u + (t ? '#t=' + t + 's' : ''); VC.id = '';
+      try { if (box) box.classList.add('pk-vm-own'); } catch (x) {}
+    } catch (x) {}
+    vmNote('Tap the video, then the TV icon on it.');
+  }
+  addEventListener('message', function (e) {
+    var f = vmFr(); if (!f || e.source !== f.contentWindow) return;
+    var d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } } if (!d) return;
+    try {
+      if (d.event === 'timeupdate' && d.data && typeof d.data.seconds === 'number') { VC.t = d.data.seconds; return; }
+      if (d.event === 'remoteplaybackavailabilitychange') { vmPost({ method: 'getRemotePlaybackAvailability' }); return; }
+      if (d.event === 'remoteplaybackconnecting') { VC.wait = 0; VC.ok = 1; return; }
+      if (d.event === 'remoteplaybackconnect') { VC.wait = 0; VC.ok = 1; VC.conn = true; vmNote(''); return; }
+      if (d.event === 'remoteplaybackdisconnect') { VC.conn = false; return; }
+      if (d.method === 'getRemotePlaybackAvailability') { VC.avail = d.value === true || d.value === 'available'; return; }
+      if (d.method === 'getRemotePlaybackState') { VC.conn = d.value === true || d.value === 'connected'; return; }
+      if (d.method === 'remotePlaybackPrompt') { VC.wait = 0; VC.ok = 1; return; }   /* Vimeo took the tap: its picker is up */
+      if (d.event === 'error' && d.data && d.data.method === 'remotePlaybackPrompt') {
+        /* no device in reach is not a refusal: say so and leave the film alone */
+        if (/NotFound|NotSupported/i.test(String(d.data.name || ''))) { VC.wait = 0; vmNote('No TV or speaker found on this Wi-Fi.'); return; }
+        vmOwn(d.data.name || d.data.message);
+      }
+    } catch (x) {}
+  });
+  function devOk() { try { return phCastOk() || !!vmFr(); } catch (x) { return false; } }
   function devName() {
     try { if (fr && fr.tagName === 'VIDEO' && ((fr.remote && fr.remote.state === 'connected') || fr.webkitCurrentPlaybackTargetIsWireless)) return 'a TV or speaker'; } catch (x) {}
+    try { if (vmFr() && VC.conn) return 'a TV or speaker'; } catch (x) {}
     return '';
   }
-  function devGo() { phCast(); }
+  function devGo() {
+    if (phCastOk()) { phCast(); return; }
+    if (!vmFr()) return;
+    VC.wait = Date.now(); VC.no = '';
+    vmPost({ method: 'remotePlaybackPrompt' });   /* inside the tap, as Vimeo asks */
+  }
+  /* which films can follow while a TV is connected: the same kind of player only (Zale 12:35: a film that cannot cast is passed over) */
+  function castKind() { try { if (fr && fr.tagName === 'VIDEO' && devName()) return 'nv'; if (vmFr() && VC.conn) return 'vm'; } catch (x) {} return ''; }
+  function castFits(S9, k) { return !!S9 && !S9.sp && (k === 'nv' ? !!S9.nv : !S9.y && !S9.nv && !!S9.vid); }
+  window.__pkVC = VC;
   window.__pkDev = { ok: devOk, name: devName, go: devGo };
   document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('.pk-gbc .gdk .ctl .dv'); if (b) { e.preventDefault(); e.stopPropagation(); devGo(); } }, true);
   setInterval(function () {
     try {
+      vmWatch();
       var ok9 = devOk(), nm9 = devName(), own9 = phCastOk(), cb = box && box.querySelector('.pk-cast:not(.dv)'); if (cb) cb.hidden = !own9;
       [].forEach.call(document.querySelectorAll('.pk-gbm .dv,#s1dbar .dv,.pk-gbc .gdk .ctl .dv'), function (b) {
         if (b.hidden !== !ok9) b.hidden = !ok9;
