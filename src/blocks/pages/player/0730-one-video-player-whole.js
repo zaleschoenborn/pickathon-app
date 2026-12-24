@@ -374,10 +374,19 @@
     try {
       var old = covEl.querySelector('.pk-vo-cvt');
       if (old) old.remove();
-      if (shm && Q.length) covEl.appendChild(phIntro(i));
+      /* Dec 23 (Zale, video controls rule 1): no title on the photo; the band and song are right below it */
     } catch (x) {}
   }
+  /* Dec 23 (Zale, video controls rules 2 and 6): a paused YouTube looks like a paused Vimeo: our photo and ring. YouTube allows nothing
+     drawn over its player, so the player itself fades out and is taken off screen (not covered); play brings it back at the same second. */
+  function yPause() {
+    if (!fr || fr._k !== 'y' || !box || !covEl || !started) return;
+    box.classList.add('pk-yz'); covPause();
+    var f0 = fr; setTimeout(function () { if (fr === f0 && box.classList.contains('pk-yz')) box.classList.add('pk-yz2'); }, 520);
+  }
+  function yBack() { if (box) box.classList.remove('pk-yz', 'pk-yz2'); }
   function covResume() {
+    yBack();
     if (!fr || !fr.contentWindow) return;
     try {
       fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
@@ -543,12 +552,14 @@
       PH.paused = true; phPPsync();
       return;
     }
-    if ((d.event === 'onStateChange' && d.info === 1) || d.event === 'play') { PH.paused = false; phPPsync(); }
+    if ((d.event === 'onStateChange' && d.info === 1) || d.event === 'play') { PH.paused = false; yBack(); phPPsync(); }
     /* Dec 19 00:13 (Zale, iPhone: the video "wouldn't pause, resilient to pausing"): YouTube now reports its state only through
        infoDelivery, so the player still thought a playing video was paused and the pause button sent "play". Follow the real state. */
     if (d.event === 'infoDelivery' && d.info && (d.info.playerState === 1 || d.info.playerState === 2)) {
       var pz1 = d.info.playerState === 2;
       if (PH.paused !== pz1 && Date.now() > (PH.ppT || 0)) { PH.paused = pz1; phPPsync(); }
+      if (!pz1) { if (box && box.classList.contains('pk-yz')) { yBack(); if (covEl) covEl.classList.remove('pz'); } }
+      else if (fr && fr._k === 'y' && Date.now() > guard && box && !box.classList.contains('pk-yz') && !fr._yzT) { var fy = fr; fr._yzT = setTimeout(function () { fy._yzT = 0; if (fr === fy && fy._st === 2) yPause(); }, 450); }
     }
     if (d.event === 'playProgress' && PH.paused && Date.now() > (PH.ppT || 0)) { PH.paused = false; phPPsync(); }
     /* our scrubber follows Vimeo's clock */
@@ -705,7 +716,7 @@
     f._retry = 0;
     box.classList.remove('pk-sp');
     clearTimeout(stT);
-    started = false; ended = false; ready = Date.now(); dur = 0; lastT = 0;
+    started = false; ended = false; ready = Date.now(); dur = 0; lastT = 0; yBack();
     guard = Date.now() + 2500;
     rmu = null;
     mg = Date.now() + 2200;
@@ -740,7 +751,8 @@
     if (!o || !Q[i + 1] || Q.length < 2) return step(1, 1);
     /* Zale Dec 22 (newest word wins over the Dec 18 countdown): songs follow each other with one short, steady break, like a CD.
        The "Next episode in 5" card stays only for full sets, where the next one is another hour */
-    var ft = Q[i] || {}; if (!(dur > 1200 || lastT > 1200 || /full set/i.test(String(ft.s || '') + ' ' + String((meta(ft) || {}).song || '')))) { if (cdT) return; cdT = setTimeout(function () { cdT = 0; if (o) step(1, 1); }, 350); return; }
+    /* Zale Dec 23 18:43 ("all the behavior the same no matter what's coming up"): full sets advance like songs, no "Next episode in 5" card */
+    if (cdT) return; cdT = setTimeout(function () { cdT = 0; if (o) step(1, 1); }, 350); return;
     if (cdT) return;
     var nx = Q[i + 1], cd = box.querySelector('.pk-vo-cd');
     if (!cd) {
@@ -839,7 +851,7 @@
     engs.nv = nvEl;
     nvEl.classList.remove('pk-vo-park');
     fr = nvEl;
-    started = false; ended = false; dur = 0; lastT = 0;
+    started = false; ended = false; dur = 0; lastT = 0; yBack();
     guard = Date.now() + 2500;
     if (nvEl.getAttribute('src') !== S.s) {
       nvEl.src = S.s;
@@ -3732,6 +3744,7 @@
       '.pk-vo-still .pk-vo-cov.on{transition:none}.pk-vo-still .pk-vo-cov.none{background:radial-gradient(120% 90% at 50% 40%,var(--ds-tile-glow,rgba(104,132,160,.38)) 0,rgba(38,33,34,0) 70%),#262122!important}',
       '.pk-vo-still iframe,.pk-vo-still video{visibility:hidden}',
       '.pk-vo-cov.pz{pointer-events:auto;cursor:pointer}',
+      '.pk-vo-fr.pk-yz>iframe{opacity:0!important;pointer-events:none!important;transition:opacity .5s ease}.pk-vo-fr.pk-yz2>iframe{visibility:hidden!important;transform:translateX(-300vw)!important}',
       '.pk-vo-covp{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.28);color:#fff;font-style:normal;opacity:0;transition:opacity .2s}',
       '.pk-vo-cov.pz .pk-vo-covp{opacity:1}',
       '.pk-vo-cov.pz:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}',
@@ -5363,7 +5376,7 @@
   function sdCss() {
     if (document.getElementById('s1-desk')) return;
     var X = ':not(#pkz#pkz#pkz#pkz#pkz#pkz)', R = 'html.s1 .pk-vo.pk-vo-dc.pk-vo-dsk' + X, C = R + ' .pk-dc', B = '"Bricolage Grotesque",system-ui,sans-serif', D = '"Pickathon 2014","Bricolage Grotesque",sans-serif', E = 'cubic-bezier(.32,.72,.2,1)', b = '#s1dbar', st = document.createElement('style'); st.id = 's1-desk';
-    st.textContent = '@media (min-width:900px){' +
+    st.textContent = '@media (max-width:1099px){#s1dbar .b10,#s1dbar .f10{display:none!important}}@media (min-width:900px){' +
       /* the card: behind the bar, and down behind it */
       R + '{transition:background-color .36s ease,-webkit-backdrop-filter .36s ease,backdrop-filter .36s ease!important}' +
       R + ' .pk-vo-col{margin:24px auto calc(var(--d1b,92px) + 20px)!important;border-radius:22px!important;transition:translate .42s ' + E + '!important;translate:0 0}' +
@@ -5433,7 +5446,7 @@
     sdCss(); var d = SD.bar = document.createElement('div'); d.id = 's1dbar'; d.className = 'new'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Player');
     var pre = document.getElementById('s1pre'); if (pre) { d.className = ''; }
     d.innerHTML = '<div class="w"><i></i></div><button type="button" class="t" aria-label="Open the artist card"><img alt=""><span><b></b><small></small></span></button>' +
-      '<div class="c"><button type="button" class="pv" aria-label="Previous">' + sdV('l') + '</button><button type="button" class="pp" aria-label="Play">' + sdV('pl') + '</button><button type="button" class="nx" aria-label="Next">' + sdV('r') + '</button></div>' +
+      '<div class="c"><button type="button" class="pv" aria-label="Previous">' + sdV('l') + '</button><button type="button" class="b10" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7M4 3.5v3.6h3.6"/><text x="12" y="16" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="pp" aria-label="Play">' + sdV('pl') + '</button><button type="button" class="f10" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7M20 3.5v3.6h-3.6"/><text x="12" y="16" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="nx" aria-label="Next">' + sdV('r') + '</button></div>' +
       '<div class="r"><button type="button" class="sn" aria-label="Mute">' + sdV('snd') + '</button><button type="button" class="qu" aria-label="Up next">' + sdV('q') + '</button><button type="button" class="x" aria-label="Clear the player" hidden>' + sdV('x', 20) + '</button></div>';
     d.addEventListener('click', function (e) {
       var B = e.target.closest('button'), k = B ? B.className : ''; e.stopPropagation(); if (!B) return;
@@ -5443,6 +5456,7 @@
       else if (k === 'pp') sdPP();
       else if (k === 'pv') { if (sdDwn() && sdYT(i - 1)) { i--; sdWait(); } else step(-1); }
       else if (k === 'nx') sdNext();
+      else if (k === 'b10' || k === 'f10') { try { seekTo(Math.max(0, nowT() + (k === 'b10' ? -10 : 10))); } catch (x) {} }   /* Dec 23 (Zale, video controls rule 13): both pairs on the computer bar; the 10-second pair drops first when the bar is narrow */
       else if (k === 'sn') { if (muted) unmute(); else muteAll(); }
       else if (k === 'qu') { var at = function () { var u = PH.dc && PH.dc.querySelector('.sdun'); if (u) o.scrollTo({ top: o.scrollTop + u.getBoundingClientRect().top - 90, behavior: 'smooth' }); }; if (sdDwn()) { sdUp(); setTimeout(at, 460); } else at(); }
       sdPaint();
