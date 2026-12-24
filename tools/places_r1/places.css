@@ -3271,7 +3271,7 @@ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2 .pkpl-gbpp{border:2px solid #F2CF62!important;background:none!important;box-shadow:none!important;color:#F2CF62!important}}
 @media (max-width:899px){
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only .pkpl-fbr,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only [data-fb="home"]{display:none!important}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only [data-fb="back"]{display:grid!important;visibility:visible!important}
+html:not(.pkgl-front) body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only [data-fb="back"]{display:grid!important;visibility:visible!important}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2 .pkpl-gbk{left:auto!important;right:12px!important}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2 .pkpl-gshr{right:64px!important}
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb.l{left:12px!important;right:auto!important}
@@ -3561,3 +3561,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 .pkml-x svg{width:20px;height:20px}
 .pkml-x:focus-visible{outline:2px solid #F2CF62;outline-offset:3px}
 @media (min-width:900px){.pkml-cap{left:32px;top:28px;font-size:28px}.pkml-x{right:28px;top:22px;width:48px;height:48px}}
+
+/* Dec 23 (Zale 17:14, Studio's back rule; design_studio-1172, -1175): the Farm's opening card and map are a base page, so no Back there.
+   Guides and places keep it. Hidden, not removed, so nothing beside it moves */
+html.pkgl-on.pkgl-front #pkgl#pkgl .pkgl-top .pkgl-bk,html.pkgl-on.pkgl-front .pkpl-fbb{visibility:hidden!important;pointer-events:none!important}
