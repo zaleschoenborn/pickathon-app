@@ -3271,7 +3271,7 @@ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2 .pkpl-gbpp{border:2px solid #F2CF62!important;background:none!important;box-shadow:none!important;color:#F2CF62!important}}
 @media (max-width:899px){
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only .pkpl-fbr,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only [data-fb="home"]{display:none!important}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only [data-fb="back"]{display:grid!important;visibility:visible!important}
+html:not(.pkgl-front) body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only [data-fb="back"]{display:grid!important;visibility:visible!important}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2 .pkpl-gbk{left:auto!important;right:12px!important}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2 .pkpl-gshr{right:64px!important}
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb.l{left:12px!important;right:auto!important}
@@ -3548,3 +3548,20 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 @media all{html.pkgl-xplock #pkgl .pkgl-sc{overflow:hidden!important}html.pkgl-xplock #pkgl,html.pkgl-xplock #pkgl *{touch-action:pan-x}}
 /* Dec 22: listings with no photo show their first letter, logos show whole */
 @media all{#pkgl .pkgl-th .pkgl-ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 34px/1 var(--ds-title,'Pickathon 2014','Pickathon2014'),sans-serif;color:rgba(242,237,227,.6);background:rgba(242,237,227,.07)}#pkgl .pkgl-th.lg{background:#F2EDE3}#pkgl .pkgl-th.lg img{object-fit:contain;padding:8px;box-sizing:border-box}}
+
+/* Dec 23 (design_home-289): the farm map as a layer over another page (ticket steps). A still picture framed on the named places; X closes */
+.pkml{position:fixed;inset:0;z-index:2147483000;background:#0D120E;overflow:hidden;overscroll-behavior:contain;touch-action:none}
+.pkml-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pkml-veil{fill:rgba(12,14,10,.52)}
+.pkml-litg{fill:none;stroke:rgba(255,231,163,.28);stroke-width:16;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pkml-lit{fill:rgba(255,236,170,.10);stroke:#FFE7A3;stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pkml-cap{position:absolute;left:16px;right:76px;top:calc(env(safe-area-inset-top,0px) + 20px);margin:0;font:400 22px/1.15 "Pickathon 2014",sans-serif!important;font-family:"Pickathon 2014",sans-serif!important;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}
+.pkml-sc{position:absolute;left:0;right:0;top:0;height:132px;background:linear-gradient(180deg,rgba(14,15,12,.92) 0%,rgba(14,15,12,.7) 55%,rgba(14,15,12,0) 100%);pointer-events:none}
+.pkml-x{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 12px);width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(30,26,28,.93);box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.55);color:#F2EDE3;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pkml-x svg{width:20px;height:20px}
+.pkml-x:focus-visible{outline:2px solid #F2CF62;outline-offset:3px}
+@media (min-width:900px){.pkml-cap{left:32px;top:28px;font-size:28px}.pkml-x{right:28px;top:22px;width:48px;height:48px}}
+
+/* Dec 23 (Zale 17:14, Studio's back rule; design_studio-1172, -1175): the Farm's opening card and map are a base page, so no Back there.
+   Guides and places keep it. Hidden, not removed, so nothing beside it moves */
+html.pkgl-on.pkgl-front #pkgl#pkgl .pkgl-top .pkgl-bk,html.pkgl-on.pkgl-front .pkpl-fbb{visibility:hidden!important;pointer-events:none!important}

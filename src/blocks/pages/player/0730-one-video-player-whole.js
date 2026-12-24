@@ -171,6 +171,10 @@
        video element where the browser plays HLS itself (iPhone, iPad, Safari, Android Chrome): one sound tap for the visit, iPhone's own
        full screen, lock-screen controls and AirPlay. Links live in lx/hls.json; anything without one keeps the Vimeo window. */
     if (vm && HLS[vm[1]] && nvOK()) return { y: 0, nv: 1, vid: vm[1], st: st, s: HLS[vm[1]] };
+    /* Dec 23 19:18 (Zale: "normal cast, AirPlay with our video player, not registered"): every Vimeo film with a direct link
+       (lx/vimeo_direct.json, Lineup & Watch: [stream, file, height]) plays in our own player, so the browser's own picker can send it to a
+       TV or speaker: AirPlay in Safari (the stream), Cast in Chrome (the file). No Cast app, no receiver page. */
+    var dl = vm && DIR[vm[1]], apl = nvApl(), ds = dl && (apl ? dl[0] || dl[1] : dl[1] || (nvOK() ? dl[0] : '')); if (ds) return { y: 0, nv: 1, vid: vm[1], st: st, s: ds };   /* Apple devices take the stream (AirPlay); the rest take the file, which Chrome can cast */
     if (vm) {
       var h = vm[2] || (u.match(/[?&]h=([0-9a-z]+)/) || [])[1];
       if (!h) {
@@ -369,15 +373,27 @@
     if (!covEl || !fr) return;
     clearTimeout(covT);
     covEl._lift = 0;
+    /* our own player never showed the photo on the way in, so the paused photo is set here (it was a ring on black) */
+    try { if (fr.tagName === 'VIDEO') { var th9 = (Q[i] || {}).th || fr.poster || ''; covEl.style.backgroundImage = th9 ? 'url("' + String(th9).replace(/"/g, '%22') + '")' : ''; covEl.style.backgroundPosition = (Q[i] || {}).po || ''; covEl.classList.toggle('none', !th9); } } catch (x) {}
     covEl.classList.add('on', 'pz');
     /* Dec 16 (Zale 17:59): every pause brings the episode intro back (Episode N, band, song) */
     try {
       var old = covEl.querySelector('.pk-vo-cvt');
       if (old) old.remove();
-      if (shm && Q.length) covEl.appendChild(phIntro(i));
+      /* Dec 23 (Zale, video controls rule 1): no title on the photo; the band and song are right below it */
     } catch (x) {}
   }
+  /* Dec 23 (Zale, video controls rules 2 and 6): a paused YouTube looks like a paused Vimeo: our photo and ring. YouTube allows nothing
+     drawn over its player, so the player itself fades out and is taken off screen (not covered); play brings it back at the same second. */
+  function yPause() {
+    if (!fr || fr._k !== 'y' || !box || !covEl || !started) return;
+    box.classList.add('pk-yz'); covPause();
+    var f0 = fr; setTimeout(function () { if (fr === f0 && box.classList.contains('pk-yz')) box.classList.add('pk-yz2'); }, 520);
+  }
+  function yBack() { if (box) box.classList.remove('pk-yz', 'pk-yz2'); }
   function covResume() {
+    yBack();
+    if (fr && fr.tagName === 'VIDEO') { try { var pv9 = fr.play(); if (pv9 && pv9.catch) pv9.catch(function () {}); } catch (x) {} if (covEl) covEl.classList.remove('on', 'pz'); PH.paused = false; phPPsync(); return; }
     if (!fr || !fr.contentWindow) return;
     try {
       fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
@@ -543,12 +559,14 @@
       PH.paused = true; phPPsync();
       return;
     }
-    if ((d.event === 'onStateChange' && d.info === 1) || d.event === 'play') { PH.paused = false; phPPsync(); }
+    if ((d.event === 'onStateChange' && d.info === 1) || d.event === 'play') { PH.paused = false; yBack(); phPPsync(); }
     /* Dec 19 00:13 (Zale, iPhone: the video "wouldn't pause, resilient to pausing"): YouTube now reports its state only through
        infoDelivery, so the player still thought a playing video was paused and the pause button sent "play". Follow the real state. */
     if (d.event === 'infoDelivery' && d.info && (d.info.playerState === 1 || d.info.playerState === 2)) {
       var pz1 = d.info.playerState === 2;
       if (PH.paused !== pz1 && Date.now() > (PH.ppT || 0)) { PH.paused = pz1; phPPsync(); }
+      if (!pz1) { if (box && box.classList.contains('pk-yz')) { yBack(); if (covEl) covEl.classList.remove('pz'); } }
+      else if (fr && fr._k === 'y' && Date.now() > guard && box && !box.classList.contains('pk-yz') && !fr._yzT) { var fy = fr; fr._yzT = setTimeout(function () { fy._yzT = 0; if (fr === fy && fy._st === 2) yPause(); }, 450); }
     }
     if (d.event === 'playProgress' && PH.paused && Date.now() > (PH.ppT || 0)) { PH.paused = false; phPPsync(); }
     /* our scrubber follows Vimeo's clock */
@@ -705,7 +723,7 @@
     f._retry = 0;
     box.classList.remove('pk-sp');
     clearTimeout(stT);
-    started = false; ended = false; ready = Date.now(); dur = 0; lastT = 0;
+    started = false; ended = false; ready = Date.now(); dur = 0; lastT = 0; yBack();
     guard = Date.now() + 2500;
     rmu = null;
     mg = Date.now() + 2200;
@@ -740,7 +758,8 @@
     if (!o || !Q[i + 1] || Q.length < 2) return step(1, 1);
     /* Zale Dec 22 (newest word wins over the Dec 18 countdown): songs follow each other with one short, steady break, like a CD.
        The "Next episode in 5" card stays only for full sets, where the next one is another hour */
-    var ft = Q[i] || {}; if (!(dur > 1200 || lastT > 1200 || /full set/i.test(String(ft.s || '') + ' ' + String((meta(ft) || {}).song || '')))) { if (cdT) return; cdT = setTimeout(function () { cdT = 0; if (o) step(1, 1); }, 350); return; }
+    /* Zale Dec 23 18:43 ("all the behavior the same no matter what's coming up"): full sets advance like songs, no "Next episode in 5" card */
+    if (cdT) return; cdT = setTimeout(function () { cdT = 0; if (o) step(1, 1); }, 350); return;
     if (cdT) return;
     var nx = Q[i + 1], cd = box.querySelector('.pk-vo-cd');
     if (!cd) {
@@ -764,6 +783,14 @@
   }
   function cdStop() { clearInterval(cdT); clearTimeout(cdT); cdT = 0; var cd = box && box.querySelector('.pk-vo-cd'); if (cd) cd.classList.remove('on'); }
   var HLS = {}, nvEl = null;
+  var DIR = {};
+  function nvApl() { try { return !!document.createElement('video').webkitShowPlaybackTargetPicker; } catch (x) { return false; } }
+  try {
+    fetch('lx/vimeo_direct.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      DIR = j || {};
+      try { var S2 = o && Q[i] ? src(Q[i].u) : null; if (S2 && S2.nv && (!fr || fr.tagName !== 'VIDEO') && !started) play(); } catch (x) {}
+    }).catch(function () {});
+  } catch (x) {}
   try {
     fetch('lx/hls.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
       HLS = j || {};
@@ -830,6 +857,9 @@
       nvEl._k = 'nv';
       nvEl.addEventListener('playing', function () { started = true; er = 0; PH.paused = false; ldOff(); });
       nvEl.addEventListener('ended', function () { if (Q.length > 1) endNext(); });
+      /* Dec 23: our own player follows the same pause rule as the rest: the bar's button flips, and our photo and ring come up */
+      nvEl.addEventListener('pause', function () { if (fr !== nvEl || nvEl.ended || nvEl.seeking) return; PH.paused = true; try { phPPsync(); } catch (x) {} try { gbSync(); } catch (x) {} if (Date.now() > guard) setTimeout(function () { if (fr === nvEl && nvEl.paused && !nvEl.ended && !nvEl.seeking) covPause(); }, 450); });
+      nvEl.addEventListener('play', function () { if (fr !== nvEl) return; PH.paused = false; try { phPPsync(); } catch (x) {} try { gbSync(); } catch (x) {} if (covEl) covEl.classList.remove('on', 'pz'); });
       nvEl.addEventListener('error', function () { if (++er < 4 && Q.length > 1) step(1, 1); });
       nvEl.addEventListener('volumechange', function () {
         if (!nvEl.muted && muted) { muted = false; sessMuted = false; soundOn = true; sndK.nv = true; if (sndEl) sndEl.hidden = true; }
@@ -839,7 +869,7 @@
     engs.nv = nvEl;
     nvEl.classList.remove('pk-vo-park');
     fr = nvEl;
-    started = false; ended = false; dur = 0; lastT = 0;
+    started = false; ended = false; dur = 0; lastT = 0; yBack();
     guard = Date.now() + 2500;
     if (nvEl.getAttribute('src') !== S.s) {
       nvEl.src = S.s;
@@ -2508,7 +2538,7 @@
     cst.ld = 1;
     var c = document.createElement('style');
     c.textContent =
-      '.pk-vo-cst{position:fixed;right:64px;top:14px;z-index:3;width:40px;height:40px;box-sizing:border-box;padding:9px;border-radius:999px;border:1px solid rgba(242,237,227,.35);background:rgba(242,237,227,.06);cursor:pointer;--disconnected-color:#F2EDE3;--connected-color:#E3B23C}.pk-vo-tv{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0E0D0B;color:#F2EDE3;font:700 16px/1.3 Bricolage Grotesque,system-ui,sans-serif;text-align:center;padding:16px}.pk-vo-tv b{font:800 11.5px Bricolage Grotesque,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9B3A6}.pk-vo-tv button{min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--ds-line,#5A5254);background:rgba(21,17,15,.55);color:var(--ds-text,#F2EDE3);font:700 15px/1 var(--ds-font,"Bricolage Grotesque",system-ui,sans-serif);letter-spacing:0;text-transform:none;cursor:pointer}';
+      '.pk-vo-cst{display:none!important;position:fixed;right:64px;top:14px;z-index:3;width:40px;height:40px;box-sizing:border-box;padding:9px;border-radius:999px;border:1px solid rgba(242,237,227,.35);background:rgba(242,237,227,.06);cursor:pointer;--disconnected-color:#F2EDE3;--connected-color:#E3B23C}.pk-vo-tv{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0E0D0B;color:#F2EDE3;font:700 16px/1.3 Bricolage Grotesque,system-ui,sans-serif;text-align:center;padding:16px}.pk-vo-tv b{font:800 11.5px Bricolage Grotesque,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9B3A6}.pk-vo-tv button{min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--ds-line,#5A5254);background:rgba(21,17,15,.55);color:var(--ds-text,#F2EDE3);font:700 15px/1 var(--ds-font,"Bricolage Grotesque",system-ui,sans-serif);letter-spacing:0;text-transform:none;cursor:pointer}';
     document.head.appendChild(c);
     window.__onGCastApiAvailable = function (ok) {
       if (!ok) return;
@@ -3147,6 +3177,12 @@
     /* Dec 20 15:16-15:20 (Zale, R017): Watch and past summers are archive: you came to watch, so the tile's tap opens the band and
        starts the video right away (pause brings back the full photo to read). The 2027 Lineup and the Farm are what's ahead: the tap
        opens the band on its photo, nothing plays, no player bar; play is on the photo. */
+    /* Dec 23 12:22 (Zale, cover click rule A5): "a name goes to that act's page in the series and does not play. Only the photo or the
+       play ring plays." ctx.noplay opens the act the way the 2027 Lineup does (on its photo, nothing playing), in any series. A tile,
+       the photo and the ring keep R017. The caller sets it through window.__pkQuietNext() just before it opens the act. */
+    else if (ctx && ctx.noplay && gbOn()) gbOpen();
+    else if (ctx && ctx.noplay && S1 && dskMQ() && i0 != null && !PH._rest && !(Q[i] || {}).still) phCue(ctx);
+    else if (ctx && ctx.noplay && phOn()) phCue(ctx);
     else if (ctx && ctx.key !== 'lu27' && !/^(plc|place|placeyr):/.test(ctx.key || '') && gbOn()) { gbOpen(); if (!PH._rest) gbPlayGo(); }   /* archive plays on tap (R017): every list but the 2027 Lineup and the Farm */
     /* one shelf, computer: the same rule as the phone (R017): an archive video plays on the tap; the 2027 Lineup and the Farm open on their photo */
     else if (S1 && dskMQ() && ctx && i0 != null && !PH._rest && (ctx.key === 'lu27' || /^(plc|place|placeyr):/.test(ctx.key || '')) && !(Q[i] || {}).still) phCue(ctx);
@@ -3726,6 +3762,7 @@
       '.pk-vo-still .pk-vo-cov.on{transition:none}.pk-vo-still .pk-vo-cov.none{background:radial-gradient(120% 90% at 50% 40%,var(--ds-tile-glow,rgba(104,132,160,.38)) 0,rgba(38,33,34,0) 70%),#262122!important}',
       '.pk-vo-still iframe,.pk-vo-still video{visibility:hidden}',
       '.pk-vo-cov.pz{pointer-events:auto;cursor:pointer}',
+      '.pk-vo-fr.pk-yz>iframe{opacity:0!important;pointer-events:none!important;transition:opacity .5s ease}.pk-vo-fr.pk-yz2>iframe{visibility:hidden!important;transform:translateX(-300vw)!important}',
       '.pk-vo-covp{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.28);color:#fff;font-style:normal;opacity:0;transition:opacity .2s}',
       '.pk-vo-cov.pz .pk-vo-covp{opacity:1}',
       '.pk-vo-cov.pz:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}',
@@ -5357,7 +5394,7 @@
   function sdCss() {
     if (document.getElementById('s1-desk')) return;
     var X = ':not(#pkz#pkz#pkz#pkz#pkz#pkz)', R = 'html.s1 .pk-vo.pk-vo-dc.pk-vo-dsk' + X, C = R + ' .pk-dc', B = '"Bricolage Grotesque",system-ui,sans-serif', D = '"Pickathon 2014","Bricolage Grotesque",sans-serif', E = 'cubic-bezier(.32,.72,.2,1)', b = '#s1dbar', st = document.createElement('style'); st.id = 's1-desk';
-    st.textContent = '@media (min-width:900px){' +
+    st.textContent = '@media (max-width:1099px){#s1dbar .b10,#s1dbar .f10{display:none!important}}#s1dbar .dv[hidden]{display:none!important}#s1dbar .dv.on,.pk-gbm .dv.on:not(#pkz#pkz){color:#F2CF62!important}@media (min-width:900px){' +
       /* the card: behind the bar, and down behind it */
       R + '{transition:background-color .36s ease,-webkit-backdrop-filter .36s ease,backdrop-filter .36s ease!important}' +
       R + ' .pk-vo-col{margin:24px auto calc(var(--d1b,92px) + 20px)!important;border-radius:22px!important;transition:translate .42s ' + E + '!important;translate:0 0}' +
@@ -5427,8 +5464,8 @@
     sdCss(); var d = SD.bar = document.createElement('div'); d.id = 's1dbar'; d.className = 'new'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Player');
     var pre = document.getElementById('s1pre'); if (pre) { d.className = ''; }
     d.innerHTML = '<div class="w"><i></i></div><button type="button" class="t" aria-label="Open the artist card"><img alt=""><span><b></b><small></small></span></button>' +
-      '<div class="c"><button type="button" class="pv" aria-label="Previous">' + sdV('l') + '</button><button type="button" class="pp" aria-label="Play">' + sdV('pl') + '</button><button type="button" class="nx" aria-label="Next">' + sdV('r') + '</button></div>' +
-      '<div class="r"><button type="button" class="sn" aria-label="Mute">' + sdV('snd') + '</button><button type="button" class="qu" aria-label="Up next">' + sdV('q') + '</button><button type="button" class="x" aria-label="Clear the player" hidden>' + sdV('x', 20) + '</button></div>';
+      '<div class="c"><button type="button" class="pv" aria-label="Previous">' + sdV('l') + '</button><button type="button" class="b10" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7M4 3.5v3.6h3.6"/><text x="12" y="16" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="pp" aria-label="Play">' + sdV('pl') + '</button><button type="button" class="f10" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7M20 3.5v3.6h-3.6"/><text x="12" y="16" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="nx" aria-label="Next">' + sdV('r') + '</button></div>' +
+      '<div class="r"><button type="button" class="dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button><button type="button" class="sn" aria-label="Mute">' + sdV('snd') + '</button><button type="button" class="qu" aria-label="Up next">' + sdV('q') + '</button><button type="button" class="x" aria-label="Clear the player" hidden>' + sdV('x', 20) + '</button></div>';
     d.addEventListener('click', function (e) {
       var B = e.target.closest('button'), k = B ? B.className : ''; e.stopPropagation(); if (!B) return;
       if (k === 'x') { SD.P = null; try { localStorage.removeItem('pk-last'); } catch (x) {} if (sdLive()) { PH._dbarX = 1; try { close(true); } catch (x) {} PH._dbarX = 0; } sdGone(); return; }
@@ -5437,6 +5474,8 @@
       else if (k === 'pp') sdPP();
       else if (k === 'pv') { if (sdDwn() && sdYT(i - 1)) { i--; sdWait(); } else step(-1); }
       else if (k === 'nx') sdNext();
+      else if (/\bdv\b/.test(k)) devGo();
+      else if (k === 'b10' || k === 'f10') { try { seekTo(Math.max(0, nowT() + (k === 'b10' ? -10 : 10))); } catch (x) {} }   /* Dec 23 (Zale, video controls rule 13): both pairs on the computer bar; the 10-second pair drops first when the bar is narrow */
       else if (k === 'sn') { if (muted) unmute(); else muteAll(); }
       else if (k === 'qu') { var at = function () { var u = PH.dc && PH.dc.querySelector('.sdun'); if (u) o.scrollTo({ top: o.scrollTop + u.getBoundingClientRect().top - 90, behavior: 'smooth' }); }; if (sdDwn()) { sdUp(); setTimeout(at, 460); } else at(); }
       sdPaint();
@@ -5933,7 +5972,27 @@
     try { if (fr.webkitShowPlaybackTargetPicker) { fr.webkitShowPlaybackTargetPicker(); return; } } catch (x) {}
     try { var p = fr.remote.prompt(); if (p && p.catch) p.catch(function () {}); } catch (x) {}
   }
-  setInterval(function () { try { var cb = box && box.querySelector('.pk-cast'); if (cb) cb.hidden = !phCastOk(); } catch (x) {} }, 1000);
+  /* Dec 23 (Zale 16:58 "I want to have universal", 18:46 "the cast ... all the way through"; video controls rules 9 and 14): ONE device
+     button. Zale 19:18: no registered Cast app; the browser's own picker only (AirPlay in Safari, Cast in Chrome), for a video
+     that plays in our own player. Gold while connected. It lives in the bottom bar (phone .pk-gbm, computer #s1dbar) and on our own pictures. */
+  function devOk() { try { return phCastOk(); } catch (x) { return false; } }
+  function devName() {
+    try { if (fr && fr.tagName === 'VIDEO' && ((fr.remote && fr.remote.state === 'connected') || fr.webkitCurrentPlaybackTargetIsWireless)) return 'a TV or speaker'; } catch (x) {}
+    return '';
+  }
+  function devGo() { phCast(); }
+  window.__pkDev = { ok: devOk, name: devName, go: devGo };
+  document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('.pk-gbc .gdk .ctl .dv'); if (b) { e.preventDefault(); e.stopPropagation(); devGo(); } }, true);
+  setInterval(function () {
+    try {
+      var ok9 = devOk(), nm9 = devName(), own9 = phCastOk(), cb = box && box.querySelector('.pk-cast:not(.dv)'); if (cb) cb.hidden = !own9;
+      [].forEach.call(document.querySelectorAll('.pk-gbm .dv,#s1dbar .dv,.pk-gbc .gdk .ctl .dv'), function (b) {
+        if (b.hidden !== !ok9) b.hidden = !ok9;
+        if (b.classList.contains('on') !== !!nm9) b.classList.toggle('on', !!nm9);
+        var lb = nm9 ? 'Playing on ' + nm9 + '. Change' : 'Play on a TV or speaker'; if (b.getAttribute('aria-label') !== lb) { b.setAttribute('aria-label', lb); b.title = nm9 ? 'Playing on ' + nm9 : ''; }
+      });
+    } catch (x) {}
+  }, 1000);
   function phPPsync() {
     if (!o) return;
     __dsT(o, 'ds-mp', !!PH.paused);   /* a paused mini player can be put away: its X shows in the list button's place */
@@ -8159,6 +8218,8 @@
       '.pk-gbc .gdk .dn b:not(#pkz#pkz){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
       '.pk-gbc .gdk .ctl:not(#pkz){flex:none;margin:0;padding:0;gap:2px;justify-content:flex-end}',
       '.pk-gbc .gdk .ctl .sf,.pk-gbc .gdk .ctl .pv{display:none!important}',
+      /* Dec 23 (Zale, video controls rules 8 and 9): the phone bar has no Next (swipe) and carries the one device button */
+      '@media (max-width:899px){.pk-gbc .gdk .ctl .nx:not(#pkz#pkz#pkz){display:none!important}}.pk-gbc .gdk .ctl .dv[hidden]:not(#pkz#pkz){display:none!important}.pk-gbc .gdk .ctl .dv.on:not(#pkz#pkz){color:#F2CF62!important}.pk-gbc .gdk .ctl .dv:not(#pkz){width:40px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text,#F2EDE3);cursor:pointer}',
       '.pk-gbc .gdk .ctl .pp:not(#pkz){width:44px;height:44px;margin-right:4px}.pk-gbc .gdk .ctl .pp svg{transform:scale(.8)}',
       '.pk-gbc .gdk .pr:not(#pkz){position:absolute;left:22px;right:22px;top:0;height:2px;margin:0;border-radius:2px;overflow:hidden}',
       '.pk-gbc .gdk .hdl{display:none!important}',
@@ -8329,7 +8390,7 @@
       '<div class="ds-glass ds-gcard"><button type="button" class="kk"><img alt=""><span></span><svg class="kc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
       '<div class="nm"><h2 class="ds-gt"></h2><button type="button" class="stb" aria-pressed="false">' + GBI.st + '</button></div><p class="sg"></p><p class="ds-gsty"></p>' +
       '<p class="ds-ghook"></p><div class="pr" aria-hidden="true"><i></i></div>' +
-      '<div class="ctl"><button type="button" class="sf" aria-pressed="false" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="pp" aria-label="Play">' + GBI.pl + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div></div>' +
+      '<div class="ctl"><button type="button" class="sf" aria-pressed="false" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button><button type="button" class="pp" aria-label="Play">' + GBI.pl + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div></div>' +
       '</div><div class="nts"><p class="k">Liner notes</p><div class="gbn"></div></div></div>' +
       '<div class="gsl ds-glass"><div class="r"><button type="button" class="w" aria-label="Back to the top of the band"><p class="ds-gk"></p><p class="ds-gt"></p></button><button type="button" class="c pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="c pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="c nx" aria-label="Next band">' + GBI.nx + '</button></div><div class="pr" aria-hidden="true"><i></i></div></div>';
     o.appendChild(g);
@@ -8407,8 +8468,11 @@
     g.appendChild(pin);
     /* the mini player (pull down while playing): the small video stays where the dock puts it; beside it Now playing, the band, star, pause */
     var m = GB.mini = phEl('div', 'pk-gbm');
-    m.innerHTML = '<i class="mh" aria-hidden="true"></i><button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Up next">' + GBI.q + '</button><div class="pr" aria-hidden="true"><i></i></div>';
+    m.innerHTML = '<i class="mh" aria-hidden="true"></i><button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="qu pk-cast dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Up next">' + GBI.q + '</button><div class="pr" aria-hidden="true"><i></i></div>';
     o.appendChild(m);
+    /* Dec 23 (Zale, video_controls_spec rules 8 and 9): the phone bar carries one device button (shown only when this video can go to a
+       TV or speaker) and no Next; the next band is a sideways swipe */
+    m.querySelector('.dv').onclick = function (e) { e.stopPropagation(); devGo(); };
     m.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     /* the X that clears a kept player (shown only when you came back to it paused); pressing play keeps it and the X goes away */
     var px = document.createElement('button'); px.type = 'button'; px.className = 'ds-px'; px.setAttribute('aria-label', 'Clear the player');
@@ -9526,6 +9590,7 @@
       '.pk-gbm .ds-gt:not(#pkz){font-size:16px;line-height:1.1;white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.pk-gbm .ds-gk{margin-bottom:3px}.pk-gbm .ds-gk .mk:not(#pkz){letter-spacing:.06em;overflow:visible;text-overflow:clip}',
       '.pk-vo.pk-gb.pk-vo-dock .pk-vo-x:not(#pkz#pkz){display:none!important}',
       /* Dec 20 14:33 (Zale): minimized, the bar turns to glass and shows a bigger handle */
+      '@media (max-width:899px){.pk-gbm .nx:not(#pkz#pkz#pkz){display:none!important}}.pk-gbm .dv[hidden]:not(#pkz){display:none!important}',
       '.pk-gbm .qu{width:40px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}',
       '.pk-gbm .ds-px{display:none;width:40px;height:44px;flex:none;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}.pk-gbm .ds-px svg{width:22px;height:22px}',
       '.pk-vo.ds-mp .pk-gbm .ds-px:not(#pkz#pkz){display:grid!important}.pk-vo.ds-mp .pk-gbm .qu:not(#pkz#pkz){display:none!important}' +
@@ -9797,8 +9862,13 @@
     setInterval(function () { if (!document.hidden) sbSync(); }, 700);
     setTimeout(sbSync, 800);
   } catch (x) {}
+  /* open without playing (cover click rule A5): call window.__pkQuietNext() right before the click or __pkRadio call that opens an act
+     from its NAME; the next open within half a second gets ctx.noplay and nothing starts. One use, then it is spent. */
+  var QN = 0;
+  window.__pkQuietNext = function () { QN = Date.now(); };
   window.__pkRadio = function (list, label, nm, yr, ctx, i0) {
     if (!list || !list.length) return;
+    if (QN) { var qn = Date.now() - QN < 500; QN = 0; if (qn) { var c2 = {}, kq; for (kq in (ctx || {})) c2[kq] = ctx[kq]; c2.noplay = true; ctx = c2; } }
     /* Zale Dec 21 00:03 (laptop): after a 2027 Lineup card, a Watch episode (Billy Strings) opened with Ben Chapman's card still painted.
        On a wide screen a new series starts the card fresh: the old one closes first, then the new one opens */
     try { if (o && o.isConnected && !o.classList.contains('pk-vo-idle') && shm && ctx && ctx.key && shm.key !== ctx.key && dskMQ() && !S1) close(true); } catch (x) {}

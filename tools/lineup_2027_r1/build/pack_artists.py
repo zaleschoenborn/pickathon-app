@@ -8,8 +8,8 @@ Reads (written earlier in the same build):
   lx/tl/<ART>.json      one timeline per subject, from tl_feed.py
 
 Writes (what the site loads, through src/blocks/lineup/0728-artist-bundles.js):
-  lx/artists/<letter>.json     {slug: page html}
-  lx/timelines/<letter>.json   {slug: timeline}; a second page slug of the same act holds the first slug as a string
+  lx/artists/<letter>.json     {slug: page html}; another spelling of the act ('thewarondrugs') holds the real slug as a string
+  lx/timelines/<letter>.json   {slug: timeline}, joined to the page by art_id; other spellings point at it the same way
   lx/artist_hooks.json         {slug: the one-line hook under the artist's name}
 
 Then the packed files move from lx/a and lx/tl to build/_work/ (kept for checks, never published or committed).
@@ -42,18 +42,48 @@ def read_pages(folder):
             for f in sorted(glob.glob(os.path.join(folder, '*.html'))) if not os.path.basename(f).startswith('farm-')}
 
 
+def page_names():
+    """slug -> the act's name as the page shows it (lx/index.json, written by port.py)."""
+    return json.load(open(os.path.join(LX, 'index.json'), encoding='utf-8'))['names']
+
+
+def other_keys(name):
+    """Every other way a screen may ask for this act: the raw squeezed name the bill rows carry (data-art), with and without The."""
+    raw = re.sub(r'[^a-z0-9]', '', (name or '').lower())
+    return {raw, raw[3:] if raw.startswith('the') else 'the' + raw} - {''}
+
+
 def read_timelines(folder, pages):
-    """slug -> timeline. The key is the act's page slug (written by tl_feed.py); a timeline with no page keeps its ART id."""
+    """slug -> timeline, joined to the act's page by art_id (a name is only used to find the art_id, as in cover_data.py).
+    A timeline whose act has no page keeps its ART id as the key."""
+    import cover_data
+    _, art_of, _ = cover_data.load()
+    names = page_names()
+    slugs_of = {}   # art_id -> the page slugs of that act
+    for slug, name in names.items():
+        if re.search(r'-y\d{4}$', slug): continue
+        k = cover_data.squeeze(name)
+        art = art_of.get(('', k)) or next((a for (y, kk), a in art_of.items() if kk == k), None)
+        if art: slugs_of.setdefault(art, []).append(slug)
     out = {}
     for f in sorted(glob.glob(os.path.join(folder, 'ART-*.json'))):
         d = json.load(open(f, encoding='utf-8'))
-        key = d.get('slug') or d['art_id']
+        mine = ([d['slug']] if d.get('slug') in pages else []) + [x for x in slugs_of.get(d['art_id'], []) if x != d.get('slug')]
+        key = mine[0] if mine else d['art_id']
         out[key] = d
-        k = nk(d.get('name'))
-        for other in (k, k[3:] if k.startswith('the') else ''):   # an older second page of the same act points at the first
-            if other and other != key and other in pages and other not in out:
-                out[other] = key
+        for other in mine[1:]:
+            if other not in out: out[other] = key   # a second page of the same act points at the first
     return out
+
+
+def add_aliases(items, names):
+    """A bill row asks by its own squeezed name ('thewarondrugs', 'themaras'); point each such spelling at the real key."""
+    for slug, name in names.items():
+        if slug not in items: continue
+        real = items[slug] if isinstance(items[slug], str) and not items[slug].startswith('<') else slug   # never point at a pointer
+        for k in other_keys(name):
+            if k not in items: items[k] = real
+    return items
 
 
 def write_bundles(folder, items):
@@ -78,8 +108,14 @@ def read_bundles(folder):
 
 def check(pages, timelines):
     """Every working page and timeline must come back out of the bundles unchanged."""
-    if read_bundles(os.path.join(LX, 'artists')) != pages: sys.exit('artist bundles do not match the pages')
-    if read_bundles(os.path.join(LX, 'timelines')) != timelines: sys.exit('timeline bundles do not match the timelines')
+    pointer = lambda v: isinstance(v, str) and not v.startswith('<')   # a short string names another key; a page starts with a tag
+    whole = lambda b: {k: v for k, v in b.items() if not pointer(v)}
+    if whole(read_bundles(os.path.join(LX, 'artists'))) != pages: sys.exit('artist bundles do not match the pages')
+    if whole(read_bundles(os.path.join(LX, 'timelines'))) != whole(timelines): sys.exit('timeline bundles do not match the timelines')
+    for name in ('artists', 'timelines'):
+        b = read_bundles(os.path.join(LX, name))
+        lost = [k for k, v in b.items() if pointer(v) and (v not in b or pointer(b[v]))]
+        if lost: sys.exit('%s: a pointer points at another pointer or nothing: %s' % (name, lost[:5]))
     print('check passed: %d pages and %d timelines read back unchanged' % (len(pages), len(timelines)))
 
 
@@ -92,8 +128,9 @@ def main():
     if not pages or not timelines: sys.exit('no pages or timelines to pack in ' + src_a)
     if only_check: return check(pages, timelines)
 
-    n_a = write_bundles(os.path.join(LX, 'artists'), pages)
-    n_t = write_bundles(os.path.join(LX, 'timelines'), timelines)
+    names = page_names()
+    n_a = write_bundles(os.path.join(LX, 'artists'), add_aliases(dict(pages), names))
+    n_t = write_bundles(os.path.join(LX, 'timelines'), add_aliases(dict(timelines), names))
     hooks = {}
     for slug, page in pages.items():
         m = HOOK.search(page)

@@ -41,6 +41,9 @@ HERO_CLIP_DESKTOP_ONLY = {'VID-001833'}
 # Dec 12 (Zale 10:52): full sets are quarantined until each is cleared. Playable now: A Concert A Day only. The Flickathon cuts are next in line
 # ('A Concert A Day (Flickathon cut)'); every other full set is held. Held full sets may still lend their FRAME as a picture, never play.
 FULLSET_PLAY_OK = {'A Concert A Day'}
+# Dec 23 (Zale 16:16, 16:47): A Concert A Day plays from Vimeo. Where the Video Ledger marks a Flickathon cut as the same film
+# (same_as_vid), the Vimeo cut plays in place of the YouTube upload. Flickathon cuts with no released twin stay held.
+ACAD_TWIN_OK = FULLSET_PLAY_OK | {'A Concert A Day (Flickathon cut)'}
 PREVIEW_HELD = {'VID-004331', 'VID-001571', 'VID-001574'}  # Zale Dec 7 round 10: soft or tight re-cuts; files kept, tiles keep their picture and don't preview  # Zale Dec 7 round 10: on phones (tall hero) Geese shows its wider still, no clip  # Zale eye-checked Dec 7 (round 9); Viagra Boys VID-002307 held (2.6 s with cuts)
 SHOW_CLIP_OK = set()  # show clips approved to play on a show page's hero (tiles preview on hover regardless)
 PILLAR = {'VID-001833'}  # hero videos shot 4:3: the 1280 still has side bars, so the hero uses the 640x480 still (no zoom, Zale Dec 7 12:08)  # hero preview clips that passed the eye check (see the hero wiring below)
@@ -82,7 +85,24 @@ def y2v(r):
 def rows_idx():
     # Dec 23 (design_studio-1106): videos that weren't filmed at Pickathon never ride a series, shelf or playlist
     _np = {q['vid'] for q in csv.DictReader(open(IN + 'not_pickathon_videos_dec23.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'not_pickathon_videos_dec23.csv') else set()
-    return [y2v(vfix(r)) for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')) if r['vid'] not in _np]
+    rows = [vfix(r) for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')) if r['vid'] not in _np]
+    # Dec 23 (video_catalog-211): the ledger now holds each migrated Vimeo copy as its own row, with the YouTube row pointing at it
+    # (same_as_vid). The episode keeps the YouTube row's id, so every picture, crop and order picked for it still applies, and plays
+    # the Vimeo copy; the Vimeo row itself is folded in here and not listed twice.
+    byvid = {r['vid']: r for r in rows}; folded = set(); confirmed = set()
+    for r in rows:
+        q = _Y2V.get(r['vid'])
+        if not q: continue
+        t = byvid.get(r.get('same_as_vid') or '')
+        if t and t.get('vimeo_id') == q['vimeo_id'] and t['status'] in ('good', 'primary'):
+            r['same_as_vid'] = ''; folded.add(t['vid']); confirmed.add(r['vid'])
+            if r['status'] == 'good' and t['status'] == 'primary': r['status'] = 'primary'
+        elif (byvid.get(q.get('vimeo_vid') or '') or {}).get('same_as_vid') == r['vid']:
+            confirmed.add(r['vid'])
+    # Dec 23 18:18 (video_catalog-215): a YouTube play switches to Vimeo only when the Video Ledger says the two are the same film
+    # (same_as_vid). My older "same act, year and song" matches paired session songs with stage songs; they no longer switch.
+    print('YouTube to Vimeo switches: %d confirmed by the ledger, %d not confirmed and left on YouTube' % (len(confirmed), sum(1 for v in _Y2V if v in byvid and v not in confirmed)))
+    return [(y2v(r) if r['vid'] in confirmed else r) for r in rows if r['vid'] not in folded]
 
 
 def embed_ok(r):
@@ -443,7 +463,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         sn = r['series_name']; form = r['form']
         sn = ren_show(sn, r['year'])   # Dec 17 (Zale, design_studio-460)
         if sn == 'Natural Beardy Sessions': sn = 'On The Farm Sessions'   # Zale Dec 9: Natural Beardy's 2011-2013 clips are seasons of On The Farm Sessions
-        if sn == 'Live and Breathing': sn = 'Edge Sessions' if r['place_that_year'] == 'Edge' else 'Pumphouse Sessions'   # Zale Dec 8: Live and Breathing is not a show; its clips are seasons of Pumphouse (2010-2015) and Edge (2015)
+        _edge = 'Edge' in (r['place_that_year'], r.get('place_as_named'))   # Zale Dec 23 15:43: outside session clips are the Edge, even the earliest
+        if sn == 'Pumphouse Sessions' and _edge: sn = 'Edge Sessions'
+        if sn == 'Live and Breathing': sn = 'Edge Sessions' if _edge else 'Pumphouse Sessions'   # Zale Dec 8: Live and Breathing is not a show; its clips are seasons of Pumphouse (2010-2015) and Edge (2015)
         ok, why = embed_ok(r)
         if not (r['year'].isdigit() and (form in ('song', 'film') if sn in NONMUSIC else form == 'song') and (sn in NONMUSIC or sn in SESS or not sn)): ok = True   # left out below anyway
         if not ok:
@@ -501,6 +523,15 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             canon = slug_name.get(slug) or r['subject_name']
             if nm:
                 pr = nonmusic_lines(r, show, known)
+                # Dec 23 (Zale: Curation is thin): a finished film whose Vimeo file name does not read ("Curation - FINAL CUT",
+                # "Curation S02E03 ... v05") takes its title and subject from the published YouTube copy the ledger ties to it
+                for t_ in TWINS.get(r['vid'], []):
+                    x_ = IDX.get(t_)
+                    if not (x_ and x_.get('video_title') and x_.get('platform') == 'YouTube'): continue
+                    p2 = nonmusic_lines(dict(r, video_title=x_['video_title'], subject_name=x_['subject_name'] or r['subject_name'], song=x_.get('song') or r.get('song', '')), show, known)
+                    if p2 and (not pr or len(''.join(p2)) > len(''.join(pr))):
+                        pr = p2; st['title read from the YouTube twin (%s)' % show] += 1
+                    break
                 if not pr or re.fullmatch(r'\*?\d+[a-z]?', pr[0].strip()): st['skip raw or trailer (%s)' % show] += 1; continue
                 a, s = pr; k = ''
                 key = (r['year'], fold(a), fold(re.sub(r'^with (the )?', '', s, flags=re.I))[:8])
@@ -557,13 +588,18 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # Dec 23 (Zale 01:12 + 01:20 "Every"): every session series features ONE song per artist per season, our own Vimeo copy first
     # (then a song with a set photo, then the ledger's episode order). The other songs keep their session name (e[9]) and stay in the
     # artist's archive, but move to the '_' show so no series season lists them.
+    # Dec 23 (Zale 15:04, 16:27; video_catalog-210, -211): a series and the epic playlists feature OUR video; a partner's video
+    # (KEXP, Live and Breathing, Natural Beardy) is featured only when it is the act's only one there. Maker is read from the ledger.
+    def _partner(i):
+        return 0 if ((IDX.get(eps[i][11]) or {}).get('maker') or 'Pickathon') == 'Pickathon' else 1
     _feat = {}; ARCH = {}
     for i, e in enumerate(eps):
-        if e[9] in SESS: _feat.setdefault((e[9], e[3], e[8] or fold(e[1])), []).append(i)
+        # Dec 23 17:45 (Zale: 'one subject per series per season'): the rule now covers every series, stages and non-music too
+        if e[9] != '_' and (e[8] or e[1]): _feat.setdefault((e[9], e[3], e[8] or fold(e[1])), []).append(i)
     _alt = []
     for k_, L_ in _feat.items():
         if len(L_) < 2: continue
-        L_.sort(key=lambda i: (0 if 'vimeo.com' in eps[i][0] else 1, 0 if PICB.get(eps[i][11]) == 'b' else 1, eps[i][10], i))
+        L_.sort(key=lambda i: (_partner(i), 0 if 'vimeo.com' in eps[i][0] else 1, 0 if PICB.get(eps[i][11]) == 'b' else 1, eps[i][10], i))
         for i in L_[1:]:
             _alt.append([eps[i][11], k_[0], k_[1], eps[i][1], eps[i][2], eps[i][0], eps[L_[0]][11], eps[L_[0]][2], eps[L_[0]][0]])
             ARCH[eps[i][11]] = eps[i][9]; eps[i][7] = SHI['_']; eps[i][9] = '_'
@@ -904,7 +940,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         # FIRST Pickathon year; with no song from that year, the next year it played while still a Discovery, at most two years on
         # ("never years later": Alela Diane 2018 is out). Legends and Deep cuts keep each act's biggest year in that class.
         def _pick(cands):
-            return min(cands, key=lambda i: (eps[i][9] == '_', 0 if eps[i][9] not in SESS else 1, not eps[i][5], eps[i][10], i)) if cands else None
+            return min(cands, key=lambda i: (_partner(i), eps[i][9] == '_', 0 if eps[i][9] not in SESS else 1, not eps[i][5], eps[i][10], i)) if cands else None
         byky = defaultdict(list)
         for i, e in enumerate(eps):
             if e[4] == KCODE[cid] and e[9] not in NONMUSIC: byky[(e[8] or fold(e[1]), e[3])].append(i)
@@ -980,7 +1016,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             url, ss = r['video_url'], r['start_seconds']
             for t_ in TWINS.get(r['vid'], []):
                 x_ = IDX.get(t_)
-                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary') and x_['series_name'] in FULLSET_PLAY_OK: url, ss = x_['video_url'], x_['start_seconds'] or ss; break
+                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary') and x_['series_name'] in ACAD_TWIN_OK: url, ss = x_['video_url'], x_['start_seconds'] or ss; break
             if ss and ss.isdigit() and int(ss) > 0: url += ('#t=%ss' % ss) if 'vimeo.com' in url else ('&t=%ss' % ss)
             im_, pw_, pt_, lev_ = poster(r['vid'], False)
             if not im_ or lev_ != 1:
@@ -1007,6 +1043,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             if _k2 in _kp: continue   # one full set per act, summer and place: primary first, then the Vimeo cut
             _kp.add(_k2)
             url, ss = r['video_url'], r['start_seconds']
+            for t_ in TWINS.get(r['vid'], []):   # Dec 23: the Vimeo cut the ledger marks as the same film plays in place of YouTube
+                x_ = IDX.get(t_)
+                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary') and x_['series_name'] in ACAD_TWIN_OK: url, ss = x_['video_url'], x_['start_seconds'] or ss; break
             if ss and ss.isdigit() and int(ss) > 0: url += ('#t=%ss' % ss) if 'vimeo.com' in url else ('&t=%ss' % ss)
             im_, pw_, pt_, lev_ = poster(r['vid'], False)
             if not im_:
@@ -1253,6 +1292,46 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             o.append(pool.pop(pick))
         for n, i in enumerate(o): EN[i] = n + 1
     print('play order by magnitude, first:', [(_sl(eps[i]), eps[i][3]) for i in EO[:5]], 'with magnitude:', sum(1 for i in EO if MAG.get((_sl(eps[i]), eps[i][3]))), 'of', len(EO))
+    # ---------- Eight per series (Zale Dec 23 13:31 and 17:33; design_studio-1147 item 4, checklist C3): the eight episodes a series
+    # cover cycles through, for every series that is not a lineup (Watch shows, Discoveries, Legends, Deep cuts). Sudoku rules:
+    # one episode per act in a series; an act shown by an earlier series is not shown again; at most two from one season; styles and
+    # classes mixed; the order alternates class and the look of the picture. Biggest acts first inside those limits. A thin series
+    # gives as many as it has. Written to lx/series_eight.json; rebuilt every build, never typed.
+    try:
+        _KN = {'D': 'Discovery', 'L': 'Legend', 'C': 'Deep cut'}
+        _ser8 = lambda i: SH[eps[i][7]]['t'] if isinstance(eps[i][7], int) and eps[i][7] < len(SH) else ''   # rows are in their short form by now
+        _cand8 = {c_['t']: list(c_['top']) for c_ in CH}
+        for i, e in enumerate(eps):
+            if _ser8(i) and _ser8(i) != '_': _cand8.setdefault(_ser8(i), []).append(i)
+        _order8 = [o_['t'] for o_ in SH if o_['t'] != '_'] + [c_['t'] for c_ in CH]
+        _act8 = lambda i: _sl(eps[i]) if isinstance(_sl(eps[i]), str) and _sl(eps[i]) else fold(eps[i][1] or eps[i][2] or str(i))
+        _look8 = lambda i: 'video still' if str(eps[i][5]).startswith(('y:', 'http')) else 'photo'
+        _mag8 = lambda i: MAG.get((_sl(eps[i]), eps[i][3]), 0)
+        _used8 = set(); EIGHT = {}; _st8 = {}
+        for t_ in _order8:
+            pool = sorted(set(_cand8.get(t_, [])), key=lambda i: (-_mag8(i), eps[i][3], i)); pick = []
+            for strict in (3, 2, 1, 0):   # loosen one limit at a time until eight are found
+                for i in pool:
+                    if len(pick) >= 8: break
+                    a_ = _act8(i)
+                    if i in pick or any(_act8(j) == a_ for j in pick) or not eps[i][5]: continue
+                    if strict >= 1 and a_ in _used8: continue
+                    if strict >= 2 and sum(1 for j in pick if eps[j][3] == eps[i][3]) >= 2: continue
+                    if strict >= 3 and (sum(1 for j in pick if _sty(j) == _sty(i)) >= 3 or sum(1 for j in pick if eps[j][4] == eps[i][4]) >= 4): continue
+                    pick.append(i)
+            o8 = []; rest = list(pick)
+            while rest:   # neighbours differ in class, then in the look of the picture
+                p_ = o8[-1] if o8 else None
+                rest.sort(key=lambda i: (0 if p_ is None or eps[i][4] != eps[p_][4] else 1, 0 if p_ is None or _look8(i) != _look8(p_) else 1, pick.index(i)))
+                o8.append(rest.pop(0))
+            _used8 |= {_act8(i) for i in o8}
+            EIGHT[t_] = [{'u': eps[i][0], 'slug': _act8(i) if isinstance(_sl(eps[i]), str) else '', 'act': eps[i][1] or (ART[eps[i][8]][0] if isinstance(eps[i][8], int) and 0 <= eps[i][8] < len(ART) else ''), 'song': eps[i][2], 'year': eps[i][3], 'series': _ser8(i) if _ser8(i) != '_' else '',
+                          'episode': EN[i] if not isinstance(EN, dict) and i < len(EN) else (EN.get(i) if isinstance(EN, dict) else None), 'cls': _KN.get(eps[i][4], ''), 'style': _sty(i),
+                          'place': eps[i][9] if len(eps[i]) > 9 else '', 'img': eps[i][5], 'pos': eps[i][6], 'look': _look8(i)} for i in o8]
+            _st8[t_] = len(o8)
+        json.dump({'rule': 'eight per series, sudoku rules (stream.py); rebuilt every build', 'series': EIGHT}, open(HERE + '../../../lx/series_eight.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print('eight per series:', _st8)
+    except Exception as _e: print('eight per series FAILED', repr(_e))
     data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'eo': EO, 'en': EN, 'arch': ARCHU, 'gr': GR, 'ar': ART, 'sty': styles,
             'w': [n for n in WAIT_NAMES if fold(n) in names], 'acad': ACAD, 'fulls': FULLS, 'yrs': YRS}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],

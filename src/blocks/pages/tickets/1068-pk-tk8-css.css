@@ -2060,3 +2060,103 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
     padding: 7px 0;
   }
 }
+
+/* Dec 23 (Zale 14:26, design_studio-1140): each day button shows its price; the line under the days opens with the reason to buy now */
+#tk7 .t8-day {
+  height: 92px;
+}
+#tk7 .t8-day .t8-dp {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ds-text);
+  opacity: 0.86;
+}
+#tk7 .t8-pm .t8-now {
+  color: var(--ds-gold);
+  font-weight: 700;
+}
+
+/* Dec 23 (Zale 15:49) narrower laptops: the six step names close up so Review never runs under X Leave */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  #tk7 .t8-2p .t8-names {
+    gap: 18px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #tk7 .t8-2p .t8-names {
+    gap: 12px;
+  }
+}
+
+/* Dec 23 (Zale 17:07, laptops): every ticket step before Review is one screen, the same as step one on Home. The right pane is the step names, the
+   choices and the order bar with Continue; Continue never leaves the screen. When a short laptop window cannot hold a step's choices,
+   only the choices scroll, with a slim scroll bar and a soft fade at the foot while more is below (class t8-below, set in 1080), so
+   it is plain that there is more. This replaces the Dec 20 22:45 "the two columns move as one" for short windows. Review (t8-p-plan) is a
+   summary with the full order card, so it keeps scrolling as one page. */
+@media (min-width: 1024px) {
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dk {
+    height: calc(100vh - var(--t8-hd, 0px));
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  html:has(.pk-ckbar) #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dk {
+    height: calc(100vh - var(--t8-hd, 0px) - 64px);
+  }
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dkl,
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dkr {
+    height: auto;
+    min-height: 0;
+  }
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-grid {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-grid > .t8-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-body {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-askl,
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-grid > .t8-oc {
+    flex: none;
+  }
+  /* the scroll bar and the fade, on Home's step one too */
+  #tk7 .t8-2p .t8-body {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(242, 237, 227, 0.55) transparent;
+  }
+  #tk7 .t8-2p .t8-below {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+  }
+}
+/* most laptop windows are under 960 tall: the pane gives back top and bottom room so the choices rarely need to scroll */
+@media (min-width: 1024px) and (max-height: 960px) {
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dkr {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dkr > .t8-strip .t8-leave {
+    top: 20px;
+  }
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-grid {
+    margin-top: 8px;
+    row-gap: 12px;
+  }
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-grid > .t8-main {
+    padding-bottom: 8px;
+  }
+  #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-grid > .t8-oc {
+    margin-top: 0;
+    top: 0;
+  }
+}

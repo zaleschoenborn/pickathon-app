@@ -23,6 +23,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0015-one-lock.js` | first screen | ONE LOCK (Zale Dec 22 12:58 to 16:22: "it's literally every series"; standard: photo-catalog/design_specs/shelf_standard_dec22_draft1.md, sections 2 to 4). |
 | `start/0016-one-lock-farm.js` | first screen | ONE LOCK, the Farm (Zale Dec 22 12:58 to 16:34; standard section 5). |
 | `start/0017-one-lock-computer.js` | first screen | ONE LOCK, COMPUTER (Zale Dec 22 18:38 "Yes" to the four computer pictures; changed Dec 22 21:50: "have it in the bar below already. |
+| `start/0018-cover-template.js` | first screen | COVER TEMPLATE, stage 1 (Zale Dec 23 12:15 to 13:42; checklist work/design_studio/cover_build_checklist_dec23_draft1.md; owned by Design: Sitewide Rules). |
 | `start/0015-home-doors.js` | first screen | Home doors (Zale, Dec 20 18:12-18:20, design_studio; R022): every card on Home looks like the page it opens. |
 | `start/0020-yt-no-hq720-list.js` | first screen | YouTube videos that have no large (hq720) thumbnail: the site asks for the smaller one instead (list made by tools/check_video_thumbs.py). |
 | `start/0029-fms-test-switch.js` | first screen | TEST TICKET SYSTEM SWITCH (Zale, Dec 10 2026: "build it, behind a test switch"). |
@@ -60,6 +61,7 @@ Home: its code, styles and phone photo list. Home is the only page whose code is
 | `home/0705-pk-phone-photos.js` | first screen | Phone copies of the site's photos (Site Build; made by tools/make_site_phone_copies.py, do not edit by hand). |
 | `home/1130-pk-home2-css.css` | first screen | Home round 2 and the Tickets button (Nov 11 2026). |
 | `home/1140-pk-home2.js` | first screen | QA M1 (Nov 11): Home's poster opens on 2019 (founder spec, home_flow.md screen 2) and "Another year" walks the years by discovery strength, not at random: a Discovery climber before any other, then th |
+| `home/1146-home-top-row.css` | first screen | Home's top row on phones: the 2027 logo, then one line with the dates and the place (design_home; Zale Dec 23 16:07 and 16:20, design_studio-1166 format A). |
 | `home/1750-pk-brw-js.js` | first screen | Nov 29 (Zale, design_home): the app banner for phone and tablet browsers. |
 | `home/1770-pk-hgt-js.js` | first screen | Phone and tablet browsers: sizes Home's first photo to the screen under the app banner. |
 

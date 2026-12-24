@@ -26,7 +26,12 @@
       if (slug.indexOf('farm-') === 0) {   // the Farm's own listing pages are still one file each (tools/places_r1/make_listing_pages.py)
         return fetch('lx/a/' + slug + '.html').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; });
       }
-      return load('lx/artists/' + letter(slug) + '.json').then(function (b) { return b[slug] || ''; });
+      return load('lx/artists/' + letter(slug) + '.json').then(function (b) {
+        var p = b[slug] || '';
+        // a short value with no tag is a pointer: another spelling of the act holds the real slug ('thewarondrugs' -> 'warondrugs')
+        if (p && p.length < 120 && p.charAt(0) !== '<' && p !== slug) return window.pkArtist.page(p);
+        return p;
+      });
     },
     // the artist's timeline (every beat, room step and Pickathon visit), or null
     timeline: function (key) {

@@ -102,8 +102,14 @@ if os.path.exists(HER):
         if (pl, y) not in BUILDPIC:
             continue
         pho, foc = BUILDPIC[(pl, y)]
+        # Dec 23 (photo_catalog-490, place_year_build_cover_dec23_draft1.csv): Photo Catalog's ranked build photos for the place-year, kept to the
+        # Mission look by eye (the structure itself, daylight where there is one, never red-lit). (photo, focus, 'lead' puts it ahead of the first pick)
+        MORE = {('Grove', '2025'): [('PHO-0050568', '50% 50%', ''), ('PHO-0032819', '50% 45%', '')], ('Cherry Hill', '2024'): [('PHO-0025487', '50% 45%', 'lead')]}
         S = [{'pho': pho, 'i': 'i/gms27/' + pho.lower() + '.webp', 'p': foc, 'pt': foc, 'kind': 'build', 'y': y,
               'k': pl.replace('Galaxy ', '') + ' \u00b7 ' + y, 'a': r['build_name'] or pl, 'w': first}]
+        for xp, xf, xl in MORE.get((pl, y), []):
+            z = dict(S[0], pho=xp, i='i/gms27/' + xp.lower() + '.webp', p=xf, pt=xf)
+            S = [z] + S if xl else S + [z]
         out.append({'h': HOOD2.get(pl), 'ply': r['ply_id'], 'n': pl.replace('Galaxy ', ''), 'y': y, 'tag': r['story_type'], 'head': first,
                     'train': r['training'], 'story': (r['became_and_serves'] + ' ' + (r['where_now'] or '')).strip(), 'lives': [],
                     'build': r['build_name'], 'slides': S, 'hero': r['hero_pick'], 'status': r['downstream_status']})

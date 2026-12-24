@@ -22,3 +22,7 @@
 /tools/lineup_2027_r1/posters/
 /tools/lineup_2027_r1/mocks/
 /tools/lineup_2027_r1/art/
+
+# build caches (Site Build, Dec 23)
+/src/.lastbuild.json
+/src/.mincache.json

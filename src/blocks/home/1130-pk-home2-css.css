@@ -3124,10 +3124,10 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
 
 /* Dec 15 (Zale OK 19:57, design_studio-315 "Home top to bottom"): six fixes */
 /* 1. one button style: sentence case, 8px corners, 48px (52 for the hero), 16-17px, no tracking */
-html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-oh-btn { border-radius: 8px !important; min-height: 52px !important; font: 750 17px/1 "Bricolage Grotesque", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-oh-btn { border-radius: 999px !important; /* Dec 23 (Zale, design_studio-1149 #5): the standard round ticket button, buttons.md kind 1a */ min-height: 52px !important; font: 750 17px/1 "Bricolage Grotesque", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-pill { border-radius: 8px !important; min-height: 48px !important; padding: 0 18px !important; font: 700 16px/1 "Bricolage Grotesque", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
 /* 2. "Tickets are running out" stays a small tracked label, in gold */
-html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-oh-sea { letter-spacing: .08em !important; font-size: 14px !important; color: #F2CF62 !important; }
+html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-oh-sea:not(.h2-oh-pq) { letter-spacing: .08em !important; font-size: 14px !important; color: #F2CF62 !important; }
 /* 4. the Summer camp lead uses the short line on every size */
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-s5head-x .h2-lp { display: none !important; }
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-s5head-x .h2-ld { display: inline !important; }
@@ -3322,6 +3322,82 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   padding-bottom: 12px;
 }
 }
+/* Dec 23 (Zale 15:49, laptops): the same frame on a laptop. Step one is one locked screen (Dec 20 10:31), so its right pane holds the
+   step names, the choices and Continue inside that screen: Continue stays at the pane's foot on every laptop window, and only when
+   a short window cannot hold the choices do they scroll, in their own space above it (Dec 14: "Next pinned at the bottom; it
+   scrolls only when content truly can't fit"). Steps 2-6 do the same in 1068 (Zale 17:07). From 1024 wide, where the two panes start. */
+@media (min-width: 1024px) {
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-dk {
+    height: calc(100vh - var(--t8-hd, 0px));
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-dkl,
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-dkr {
+    height: auto;
+    min-height: 0;
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-grid {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-grid > .t8-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-body {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Dec 23 (Zale 17:07: many buyers are older, keep it clear): when the choices do scroll, a slim scroll bar shows it (1068 styles it) */
+    scrollbar-width: thin;
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-body {
+    scrollbar-color: rgba(242, 237, 227, 0.55) transparent;
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-body::-webkit-scrollbar {
+    display: block;
+  }
+  /* and a soft fade at the foot while more is below (class set by the ticket script, 1080) */
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-body.t8-below {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-askl,
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-grid > .t8-oc {
+    flex: none;
+  }
+}
+/* until the cookie question is answered its bar covers the foot of the screen; the frame stops above it so Continue is never under it */
+@media (min-width: 1024px) {
+  html:has(.pk-ckbar) #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-dk {
+    height: calc(100vh - var(--t8-hd, 0px) - 64px);
+  }
+}
+/* most laptop windows are under 960 tall: the pane gives back top and bottom room so the choices rarely need to scroll */
+@media (min-width: 1024px) and (max-height: 960px) {
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-dkr {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-dkr > .t8-strip .t8-leave {
+    top: 20px;
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-grid {
+    margin-top: 8px;
+    row-gap: 12px;
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-grid > .t8-main {
+    padding-bottom: 8px;
+  }
+  #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-grid > .t8-oc {
+    margin-top: 0;
+    top: 0;
+  }
+}
 /* Dec 20 (Zale): the hero line breaks by sentence, so "You just haven't met them yet." always starts its own line */
 #pkh2 .h2-oh-s {
   display: block;
@@ -3341,3 +3417,25 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
 }
 #pkh2 .h2-xcs .h2-xgo svg { width: 16px; height: 16px; color: inherit; stroke: currentColor; fill: none; }
 #pkh2 .h2-xcs .h2-xgo svg * { stroke: currentColor; }
+
+/* Dec 23 (Zale 14:26): on phones the two rows of buttons under the photos go ("are the guides just good enough"): every Before they
+   were big card opens the Discoveries series and every Summer camp slide opens its Farm guide, so the photos take that room */
+@media (max-width: 767px) {
+  #pkh2 .h2-s5 > .pk-cl-btns.h2-two,
+  #pkh2 .h2-s3 > .pk-cl-btns.h2-xcm1 {
+    display: none;
+  }
+}
+
+/* Dec 23: the hero's press line reads as a quote, not a label: sentence case, one balanced line or two */
+#pkh2#pkh2 .h2-oh-sea.h2-oh-pq {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  /* Dec 23 (Zale 15:30): cream, so the gold Get tickets button under it is the only gold thing to press */
+  color: var(--ds-text);
+  text-wrap: balance;
+}
+

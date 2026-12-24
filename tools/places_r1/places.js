@@ -2193,10 +2193,14 @@
   }
   function glOpen(i) { var q = GLQ[i]; if (!q || !window.__pkRadio) return; glKeys(); window.__pkRadio(GLQ.map(function (z) { return Object.assign({}, z); }), glNm(q._pk), true, null, { key: 'plc:' + q._pk, show: glNm(q._pk) + ' ' + XN(GL.e), mark: 'i/embl/' + q._pk + '-line.svg' }, i); }
   function glQ(z) { var pg = z.b ? LPG.b[z.b] : LPG.n[z.ap] || LPG.n[z.n]; if (pg) LPM[z.n] = pg; GLQ.push({ still: true, a: z.n, c: z.n, s: '', k: null, y: '', th: z.i || '', ep: 0, vn: glNm(z.k), _k: z.id, _pk: z.k, kick: glNm(z.k) + (z.w ? ' \u00b7 ' + z.w : ''), h: z.d || '' }); return GLQ.length - 1; }
+  /* the Mission photos of one place: its builds' own slides (make_guide_ms15.py), newest summer first; where the build went, training, then the build; festival shots stay out */
+  function glMsPics(k) { var R = ((GMS15.Mission || {}).rows || []).filter(function (r) { return r.h === k; }).sort(function (a, b) { return (+b.y || 0) - (+a.y || 0); }), out = [];
+    R.forEach(function (r) { (r.slides || []).forEach(function (z) { if (z.i && z.kind !== 'festival' && out.indexOf(z.i) < 0) out.push(z.i); }); }); return out; }
   function glHeld(e, k) {
     GLQ = [];
     var D = data() || {}, A = D.artists || {}, WD = { Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }, by = {}, un = [], n = 0, h = '', timed = 0;
-    var cell = function (r, t, d) { var a = A[r.a] || {}, bx = BIOX[r.art], g = (r.st || []).slice(0, 2).join(', ') || r.k || ''; n++; if (!a.i) { a = Object.assign({}, a, bx && bx.i ? { i: bx.i, lg: bx.lg } : {}); if (!a.i) { var G9 = glGal(e, k); if (G9.length && e !== 'Craft') a.i = G9[n % G9.length].i; } }   /* Lineup's bio photo first, then a photo of that food or drink spot */
+    var cell = function (r, t, d) { var a = A[r.a] || {}, bx = BIOX[r.art], g = (r.st || []).slice(0, 2).join(', ') || r.k || ''; n++; if (!a.i) { a = Object.assign({}, a, bx && bx.i ? { i: bx.i, lg: bx.lg } : {}); if (!a.i && e === 'Mission') { var M9 = glMsPics(k); if (M9.length) a.i = M9[(n - 1) % M9.length]; }   /* Dec 23 (Zale: fix it): a cause shows its build or where the build went, never a stage-light shot from the place's gallery */
+        if (!a.i) { var G9 = glGal(e, k); if (G9.length && e !== 'Craft') a.i = G9[n % G9.length].i; } }   /* Lineup's bio photo first, then a photo of that food or drink spot */
       var qi = glQ({ n: r.n, i: a.i, k: k, id: r.a || r.app, ap: r.ms ? r.app : '', w: t ? d + ' ' + t : r.ms ? r.k : 'Open all weekend', d: a.ol || (r.ms && r.d) || g });
       return '<button type="button" class="pkgl-row pkgl-hrow' + (a.i ? '' : ' pkgl-noim') + '" data-glq="' + qi + '"><span class="pkgl-th' + (a.lg ? ' lg' : '') + '">' + (a.i ? '<img src="' + esc(a.i) + '" alt="" loading="lazy">' : '<i class="pkgl-ini" aria-hidden="true">' + esc(String(r.n).replace(/^(the|dj|chef) /i, '').charAt(0).toUpperCase()) + '</i>') + (t ? '<b>' + esc(t) + '</b>' : '') + '</span><span class="pkgl-rt"><strong>' + esc(r.n) + '</strong>' + (a.ol || g || r.d ? '<small>' + esc(a.ol || (r.ms && r.d) || g) + '</small>' : '') + '</span></button>'; };
     var t12 = function (t) { var q = +t.slice(0, 2), m = t.slice(3, 5); return (q % 12 || 12) + (m !== '00' ? ':' + m : '') + ' ' + (q < 12 ? 'AM' : 'PM'); };
@@ -2257,12 +2261,14 @@
     if ((GL.half || glDesk()) && M) { if (k) { if (M.cur !== k) { M.cur = k; lit(); frame(k); } } else if (M.cur) home(); }
   }
   function HT9() { return document.documentElement; }
+  /* Dec 23 (design_home-299): Home's Summer camp cards open the Farm on their guide. The opener (stub.js, window.__pkFarmGuide) leaves the guide's key here */
+  function glAsk() { var a = ''; try { a = sessionStorage.getItem('pkfarm.guide') || ''; if (a) sessionStorage.removeItem('pkfarm.guide'); } catch (e) {} var hit = ''; GLX.forEach(function (x) { if (a && (x[1] === a || x[0].toLowerCase() === a)) hit = x[0]; }); return hit; }
   function glOn() {
     var r = (top() || {}).r; var want = glPhone() && (r === 'hoods' || r === 'hood') && !!M && document.body.contains(M.el);
-    if (want === !!GL.on) { if (want) glPaint(); return; }
+    if (want === !!GL.on) { if (want) { var ask0 = r === 'hoods' ? glAsk() : ''; if (ask0) glXp(ask0); else glPaint(); } return; }
     GL.on = want ? 1 : 0; HT9().classList.toggle('pkgl-on', !!want);
     if (!want) { HT9().classList.remove('pkgl-half', 'pkgl-full', 'pkgl-front', 'pkgl-sched'); return; }
-    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; glPaint();   /* Zale 19:57: the Farm opens at half, every visit */
+    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; var ask = r === 'hoods' ? glAsk() : ''; if (ask) glXp(ask); else glPaint();   /* Zale 19:57: the Farm opens at half, every visit; a guide asked for by name opens on that guide */
   }
   function glXp(e) { GL.none = 0; GL.mode = 'xp'; GL.e = e; GL.i = 0; GL.k = ''; GL.half = 0; GL.from = ''; glPaint(); }
   /* Dec 21 (Zale R046): the lens follows you. A place without it opens dimmed but never dead-ends: "No music at the Market. Here's what's on:" and its own tiles */
@@ -2362,7 +2368,34 @@
   document.addEventListener('keydown', function (e) { if (!GL.on || !glDesk()) return; var t = e.target; if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return; if (e.key === 'ArrowRight') { glStep(1); glHold(); } else if (e.key === 'ArrowLeft') { glStep(-1); glHold(); } });
   window.__pkGlass = { half: function (h) { GL.half = h ? 1 : 0; glPaint(); }, days: function () { return (GL.days || []).map(function (d) { return { id: d.id, w: d.w, on: d.id === (GL.dayOn || (GL.days[0] || {}).id) }; }); }, day: function (id) { var sec = $('[data-gld="' + id + '"]', GL.el); return sec || null; }, shown: function () { var z = glSlides()[GL.i] || {}; return z.k ? glNm(z.k) : ''; }, pick: function () { var z = glSlides()[GL.i], e = GL.e; if (GL.mode !== 'xp' || !z || !z.k || !glPlace(z.k)) return false; var at = -1; glGal(e, z.k).some(function (q, n) { if (q.i === z.i) { at = n; return true; } return false; }); if (at > 0) { GL.i = at; glPhoto(); glSer(); } glHold(); return true; }, hold: function () { glHold(); }, /* Dec 22: one lock (Studio 0016) */ mainXp: function (k) { return glMain(k); }, desk: function (on) { window.__pkGlassDesk = !!on; try { glOn(); } catch (x) { } }, state: function () { return JSON.parse(JSON.stringify({ on: GL.on, mode: GL.mode, e: GL.e, k: GL.k, i: GL.i, half: GL.half, none: GL.none ? 1 : 0, n: GL.n || 0, timed: GL.timed ? 1 : 0, here: GL.mode === 'place' ? glHere(GL.k) : [] })); }, xp: function (e) { glXp(e); }, place: function (k, e) { glPlace(k, e); }, back: glBack, step: glStep, sched: glSched, refresh: glOn };
   var mountG = mount; mount = function () { mountG(); setTimeout(glOn, 0); };
-  window.__pkPlaces = { map: function () { return M; }, open: open, home: function () { if (M) home(); }, find: function () { if (M) findOpen(); } };   /* Dec 20: Find opens from any control (header search, the glass card) */
+  /* Dec 23 (design_home-289; Zale Dec 20 16:56): the farm map as a LAYER over whatever page is showing (the ticket steps' "See it on the map").
+     A still picture, not the tool: the map framed on the named places, those places lit, an X back to the page beneath. No address change; focus returns to the opener. */
+  var ML = null;
+  function mapLayer(names) {
+    var D = data(); if (!D || !D.hoods || !HH || !HH.shapes) return false;
+    var norm = function (t) { return String(t || '').toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, ''); }, by = {};
+    Object.keys(D.hoods).forEach(function (k) { by[norm(D.hoods[k].n)] = k; by[norm(k)] = k; });
+    var ks = []; (names || []).forEach(function (n) { var k = by[norm(n)]; if (k && HH.shapes[k] && ks.indexOf(k) < 0) ks.push(k); });
+    mapLayerClose();
+    var vw = window.innerWidth || 390, vh = window.innerHeight || 700, x0 = 0, y0 = 0, x1 = W, y1 = H;
+    if (ks.length) {
+      x0 = 1e9; y0 = 1e9; x1 = -1e9; y1 = -1e9; ks.forEach(function (k) { var b = box(k); x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); });
+      var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = Math.max((x1 - x0) * 1.9, W * 0.42), h = Math.max((y1 - y0) * 1.9, w * vh / vw); w = Math.max(w, h * vw / vh);   /* room around the places so a newcomer sees where they sit */
+      if (w > W) w = W; if (h > H) h = H;   /* a tall pair of places on a wide screen: show all of them, the dark ground fills the sides */
+      x0 = Math.max(0, Math.min(W - w, cx - w / 2)); y0 = Math.max(0, Math.min(H - h, cy - h / 2)); x1 = x0 + w; y1 = y0 + h;
+    }
+    var d = ks.map(function (k) { return HH.shapes[k]; }).join(' '), label = ks.map(function (k) { return D.hoods[k].n; }), said = label.length > 1 ? label.slice(0, -1).join(', ') + ' and ' + label[label.length - 1] : (label[0] || 'The Farm');
+    var el = document.createElement('div'); el.className = 'pkml'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Farm map: ' + said);
+    el.innerHTML = '<svg class="pkml-svg" viewBox="' + [x0, y0, x1 - x0, y1 - y0].map(Math.round).join(' ') + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      '<image href="farmmap/' + (PAL27 ? 'map5.webp?v=10' : 'map2.webp?v=3') + '" x="0" y="0" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/>' +
+      (d ? '<path class="pkml-veil" fill-rule="evenodd" d="M0 0H' + W + 'V' + H + 'H0Z ' + d + '"/><path class="pkml-litg" d="' + d + '"/><path class="pkml-lit" d="' + d + '"/>' : '') + '</svg>' +
+      '<div class="pkml-sc" aria-hidden="true"></div><h2 class="pkml-cap">' + esc(said) + '</h2><button type="button" class="pkml-x" aria-label="Close the map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    var from = document.activeElement, key = function (e) { if (e.key === 'Escape') { e.preventDefault(); mapLayerClose(); } else if (e.key === 'Tab') { e.preventDefault(); bx.focus(); } };
+    document.body.appendChild(el); var bx = el.querySelector('.pkml-x'); bx.onclick = mapLayerClose; document.addEventListener('keydown', key, true);
+    ML = { el: el, from: from, key: key }; try { bx.focus(); } catch (e) {} return true;
+  }
+  function mapLayerClose() { if (!ML) return; var m = ML; ML = null; document.removeEventListener('keydown', m.key, true); if (m.el.parentNode) m.el.parentNode.removeChild(m.el); try { if (m.from && m.from.focus && document.body.contains(m.from)) m.from.focus(); } catch (e) {} }
+  window.__pkPlaces = { map: function () { return M; }, open: open, home: function () { if (M) home(); }, find: function () { if (M) findOpen(); }, layer: mapLayer, layerClose: mapLayerClose };   /* Dec 20: Find opens from any control (header search, the glass card) */
   sync();
 })();
 /* Zale, Dec 1: the place header turns solid only at full height once content scrolls under it (Apple Maps); it softens again when you scroll back up or lower the sheet */

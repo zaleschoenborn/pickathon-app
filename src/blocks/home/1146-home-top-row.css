@@ -1,0 +1,90 @@
+/* Home's top row on phones: the 2027 logo, then one line with the dates and the place (design_home; Zale Dec 23 16:07 and 16:20,
+   design_studio-1166 format A). It sits on the hero photo and scrolls away with it; no bar, a soft shade from the top; no ticket
+   disc (Get tickets is the hero's one button). While it is on screen it stands in for the app's floating Search and Tickets buttons;
+   once it has scrolled off they come back (html.pg-home-toprow-on, set by Home's script in 1140). The markup is in Home's hero. */
+.pg-home-toprow {
+  display: none;
+}
+@media (max-width: 767px) {
+  .pg-home-toprow {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 12px 26px;
+    background: linear-gradient(rgba(21, 17, 15, 0.78), rgba(21, 17, 15, 0.42) 58%, rgba(21, 17, 15, 0));
+    pointer-events: none;
+  }
+  .pg-home-toprow > * {
+    pointer-events: auto;
+  }
+  .pg-home-toprow-logo {
+    flex: none;
+    width: 168px;
+    height: auto;
+  }
+  .pg-home-toprow-ww {
+    flex: none;
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+  .pkh2 .pg-home-toprow .pg-home-toprow-when,
+  .pkh2 .pg-home-toprow .pg-home-toprow-where {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 2px 0;
+    font: 400 clamp(14px, 4.2vw, 17px) / 1 "Pickathon 2014", "Bricolage Grotesque", sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+    cursor: pointer;
+  }
+  .pkh2 .pg-home-toprow .pg-home-toprow-when {
+    color: var(--ds-gold);
+  }
+  /* the cream middle dot between the dates and the place */
+  .pkh2 .pg-home-toprow .pg-home-toprow-when::after {
+    content: "\00b7";
+    margin: 0 6px;
+    color: var(--ds-text);
+  }
+  .pkh2 .pg-home-toprow .pg-home-toprow-where {
+    color: var(--ds-text);
+  }
+  .pg-home-toprow-when:focus-visible,
+  .pg-home-toprow-where:focus-visible {
+    outline: 2px solid var(--ds-gold);
+    outline-offset: 2px;
+  }
+  /* while the row is on screen it stands in for the app's floating buttons; scrolled off, they return */
+  html.pg-home-toprow-on:has(.pg-home-toprow) #pk-apptop {
+    display: none;
+  }
+  /* on Home the site header (phone browser) stays away: it sets its own display inline, so it is taken out of the flow and hidden */
+  html:has(.pg-home-toprow) #root .pkp > header {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  /* the row says when and where, so the hero sentence stops at the farm, and the bat lives in the row's logo */
+  .pkh2 .pg-home-what-more {
+    display: none;
+  }
+  .pkh2 .h2-oh-bat.h2-oh-bat {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .pkh2 .pg-home-what-dot {
+    display: none;
+  }
+}
