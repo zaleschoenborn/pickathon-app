@@ -1275,6 +1275,46 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             o.append(pool.pop(pick))
         for n, i in enumerate(o): EN[i] = n + 1
     print('play order by magnitude, first:', [(_sl(eps[i]), eps[i][3]) for i in EO[:5]], 'with magnitude:', sum(1 for i in EO if MAG.get((_sl(eps[i]), eps[i][3]))), 'of', len(EO))
+    # ---------- Eight per series (Zale Dec 23 13:31 and 17:33; design_studio-1147 item 4, checklist C3): the eight episodes a series
+    # cover cycles through, for every series that is not a lineup (Watch shows, Discoveries, Legends, Deep cuts). Sudoku rules:
+    # one episode per act in a series; an act shown by an earlier series is not shown again; at most two from one season; styles and
+    # classes mixed; the order alternates class and the look of the picture. Biggest acts first inside those limits. A thin series
+    # gives as many as it has. Written to lx/series_eight.json; rebuilt every build, never typed.
+    try:
+        _KN = {'D': 'Discovery', 'L': 'Legend', 'C': 'Deep cut'}
+        _ser8 = lambda i: SH[eps[i][7]]['t'] if isinstance(eps[i][7], int) and eps[i][7] < len(SH) else ''   # rows are in their short form by now
+        _cand8 = {c_['t']: list(c_['top']) for c_ in CH}
+        for i, e in enumerate(eps):
+            if _ser8(i) and _ser8(i) != '_': _cand8.setdefault(_ser8(i), []).append(i)
+        _order8 = [o_['t'] for o_ in SH if o_['t'] != '_'] + [c_['t'] for c_ in CH]
+        _act8 = lambda i: _sl(eps[i]) if isinstance(_sl(eps[i]), str) and _sl(eps[i]) else fold(eps[i][1] or eps[i][2] or str(i))
+        _look8 = lambda i: 'video still' if str(eps[i][5]).startswith(('y:', 'http')) else 'photo'
+        _mag8 = lambda i: MAG.get((_sl(eps[i]), eps[i][3]), 0)
+        _used8 = set(); EIGHT = {}; _st8 = {}
+        for t_ in _order8:
+            pool = sorted(set(_cand8.get(t_, [])), key=lambda i: (-_mag8(i), eps[i][3], i)); pick = []
+            for strict in (3, 2, 1, 0):   # loosen one limit at a time until eight are found
+                for i in pool:
+                    if len(pick) >= 8: break
+                    a_ = _act8(i)
+                    if i in pick or any(_act8(j) == a_ for j in pick) or not eps[i][5]: continue
+                    if strict >= 1 and a_ in _used8: continue
+                    if strict >= 2 and sum(1 for j in pick if eps[j][3] == eps[i][3]) >= 2: continue
+                    if strict >= 3 and (sum(1 for j in pick if _sty(j) == _sty(i)) >= 3 or sum(1 for j in pick if eps[j][4] == eps[i][4]) >= 4): continue
+                    pick.append(i)
+            o8 = []; rest = list(pick)
+            while rest:   # neighbours differ in class, then in the look of the picture
+                p_ = o8[-1] if o8 else None
+                rest.sort(key=lambda i: (0 if p_ is None or eps[i][4] != eps[p_][4] else 1, 0 if p_ is None or _look8(i) != _look8(p_) else 1, pick.index(i)))
+                o8.append(rest.pop(0))
+            _used8 |= {_act8(i) for i in o8}
+            EIGHT[t_] = [{'u': eps[i][0], 'slug': _act8(i) if isinstance(_sl(eps[i]), str) else '', 'act': eps[i][1] or (ART[eps[i][8]][0] if isinstance(eps[i][8], int) and 0 <= eps[i][8] < len(ART) else ''), 'song': eps[i][2], 'year': eps[i][3], 'series': _ser8(i) if _ser8(i) != '_' else '',
+                          'episode': EN[i] if not isinstance(EN, dict) and i < len(EN) else (EN.get(i) if isinstance(EN, dict) else None), 'cls': _KN.get(eps[i][4], ''), 'style': _sty(i),
+                          'place': eps[i][9] if len(eps[i]) > 9 else '', 'img': eps[i][5], 'pos': eps[i][6], 'look': _look8(i)} for i in o8]
+            _st8[t_] = len(o8)
+        json.dump({'rule': 'eight per series, sudoku rules (stream.py); rebuilt every build', 'series': EIGHT}, open(HERE + '../../../lx/series_eight.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print('eight per series:', _st8)
+    except Exception as _e: print('eight per series FAILED', repr(_e))
     data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'eo': EO, 'en': EN, 'arch': ARCHU, 'gr': GR, 'ar': ART, 'sty': styles,
             'w': [n for n in WAIT_NAMES if fold(n) in names], 'acad': ACAD, 'fulls': FULLS, 'yrs': YRS}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
