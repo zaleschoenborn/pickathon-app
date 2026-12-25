@@ -4345,6 +4345,25 @@ window.pkClimbRank = function (C, dd) {
       k = a && a.n + '|' + a.y;
     return k && PV[k] && pvSame(a.n, a.vu, a.ep) ? 'v/pv/' + PV[k] + '.mp4' : '';
   }
+  /* each clip is fetched whole and played from memory: the live host ignores requests for part of a file, and Safari makes one at every
+     loop, so there a clip played once and vanished (site_qa-33). Kept for the visit: 8 clips, about 0.7 MB each. */
+  var PVBLOB = {};
+  function pvBlob(src) {
+    if (!PVBLOB[src])
+      PVBLOB[src] = fetch(src)
+        .then(function (x) {
+          if (!x.ok) throw 0;
+          return x.blob();
+        })
+        .then(function (b) {
+          return URL.createObjectURL(b.type.indexOf('video/') === 0 ? b : new Blob([b], { type: 'video/mp4' }));
+        })
+        .catch(function () {
+          delete PVBLOB[src]; /* the card keeps its photo; the next visit to it tries again */
+          return '';
+        });
+    return PVBLOB[src];
+  }
   function pvGet(r, i) {
     var c = r.children[i],
       ph = c && c.querySelector('.h2-cc-ph'),
@@ -4366,8 +4385,13 @@ window.pkClimbRank = function (C, dd) {
     v.addEventListener('error', function () {
       if (v.isConnected) pvDrop(v);
     });
-    v.src = src;
     ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
+    pvBlob(src).then(function (u) {
+      if (!v.isConnected) return;
+      if (!u) return pvDrop(v);
+      v.src = u;
+      pvRun(r);
+    });
     return v;
   }
   /* the middle card's copy: the same card at the other end of the looping row */
@@ -4395,7 +4419,7 @@ window.pkClimbRank = function (C, dd) {
     r.querySelectorAll('video.h2-cc-pv').forEach(function (v) {
       var k = Array.prototype.indexOf.call(r.children, v.closest('.h2-cc'));
       if (!off && (k === m || (k === t && !HOV))) {
-        if (v.paused) pvPlay(v);
+        if (v.paused && v.src) pvPlay(v);
       } else if (!v.paused) v.pause();
     });
   }
