@@ -843,7 +843,16 @@
           return z.k === k;
         })[0];
       });
-    if (!o.length) o = P.slice(0, 5);
+    if (!o.length)
+      o = P.filter(function (z) {
+        return z.kind === 'act' || z.kind === 'set';
+      })
+        .concat(
+          P.filter(function (z) {
+            return z.kind !== 'act' && z.kind !== 'set';
+          })
+        )
+        .slice(0, 5); /* Zale Dec 25: this year's bands and sets lead the five; past years fill what is left */
     return o.slice(0, 5);
   } /* your own pick wins as picked; otherwise the latest five */
   function oneYear(L) {
@@ -924,6 +933,7 @@
         '" download="' +
         nm +
         '">Save</a>' +
+        (canShare ? '' : '<button type="button" class="pk5-b n" data-p5="cp">Copy link</button>') +
         (many ? '<button type="button" class="pk5-b n" data-p5="sw">Swap</button>' : '') +
         '<button type="button" class="pk5-b n" data-p5="x">Close</button></div>';
       v.addEventListener('click', function (e) {
@@ -937,12 +947,21 @@
           swap();
           return;
         }
+        if (b && b.dataset.p5 === 'cp') {
+          navigator.clipboard.writeText(window.__pkFriend.fiveLink(L)).then(
+            function () {
+              b.textContent = 'Link copied';
+            },
+            function () {}
+          );
+          return;
+        }
         if (b && b.dataset.p5 === 'sh')
           navigator
             .share({
               files: [f],
               title: title() || 'My Pickathon five',
-              text: 'My Pickathon five. What are yours? pickathon.com/my',
+              text: 'My Pickathon five. What are yours? ' + window.__pkFriend.fiveLink(L),
             })
             .catch(function () {});
       });

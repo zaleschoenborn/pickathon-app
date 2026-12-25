@@ -1091,7 +1091,7 @@
       first: my[0],
       hook: 'How many have you been to?',
       text: 'I’ve been to ' + n2 + ' Pickathon' + (n2 === 1 ? '' : 's') + ', since ' + my[0] + '.',
-      link: 'https://pickathon.com/my#yrs=' + my.join(','),
+      link: window.__pkFriend.yearsLink(my),
     });
   }
 
@@ -1148,6 +1148,8 @@
         pe.innerHTML = h2;
       }
     }
+    if (window.__pkFriend) window.__pkFriend.paint();
+    if (window.__pkBingo) window.__pkBingo.paint(!!ME);
     sizeBtns();
     fillCards();
   }

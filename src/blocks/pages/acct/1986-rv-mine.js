@@ -144,7 +144,7 @@
   var shBase =
     typeof window !== 'undefined' && /github\.io|localhost/.test(window.location.host)
       ? window.location.origin + window.location.pathname
-      : 'https://pickathon.com/my/';
+      : window.location.origin + '/'; /* the address the site is really on; pickathon.com/my is not served */
   var shareUrl =
     shBase +
     '#picks=' +
@@ -470,28 +470,6 @@
             ? 'Make my ' + (st.myYears || []).length + '-year card'
             : 'Tap the years you came first'
           : 'Make my card',
-    hasIncoming: !!st.incoming,
-    incomingT: st.incoming
-      ? (st.incoming.who ? st.incoming.who + '’s' : 'A friend’s') +
-        (st.incoming.top3
-          ? ' all-time Pickathon top 5: ' +
-            st.incoming.top3
-              .map(function (x) {
-                return x[0];
-              })
-              .join(', ')
-          : ' Pickathon years: ' +
-            (st.incoming.yrs || []).length +
-            ' of them, since ' +
-            ((st.incoming.yrs || []).slice().sort()[0] || ''))
-      : '',
-    incomingGo: function () {
-      self.setState({ incoming: null });
-      try {
-        var el = document.getElementById('pk-share-hub');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } catch (e) {}
-    },
     makeCard: function () {
       var T = self.state.shType || 'years',
         all = (function () {
@@ -523,13 +501,10 @@
               .join(', ') +
             '.',
           link:
-            'https://pickathon.com/my#top3=' +
-            encodeURIComponent(
-              t3
-                .map(function (x) {
-                  return x[0] + '|' + x[1];
-                })
-                .join(';')
+            window.__pkFriend.fiveLink(
+              t3.map(function (x) {
+                return { n: x[0], y: x[1] };
+              })
             ),
         });
         return;
@@ -584,7 +559,7 @@
           first: my[0],
           hook: 'How many have you been to?',
           text: 'I’ve been to ' + n2 + ' Pickathon' + (n2 === 1 ? '' : 's') + ', since ' + my[0] + '.',
-          link: 'https://pickathon.com/my#yrs=' + my.join(','),
+          link: window.__pkFriend.yearsLink(my),
         });
         return;
       }
