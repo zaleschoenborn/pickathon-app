@@ -82,6 +82,13 @@
     if (t - op._cv0 > 1500 || (done && t - op._cvt >= 80)) { op.classList.add('cvrdy'); return; }
     if (!op._cvq) { op._cvq = 1; setTimeout(function () { op._cvq = 0; pass(); }, 45); }
   }
+  function room(op, x, hk) {
+    var w = Math.round(hk.parentNode.getBoundingClientRect().width); if (!w || x._rw === w) return;
+    var set = {}, m = 0; [].forEach.call(op.querySelectorAll('.ss-ph[data-n]'), function (p) { set[p.getAttribute('data-n')] = 1; });
+    var t = document.createElement('span'); t.className = 'cvxh'; t.style.cssText = 'position:absolute;visibility:hidden;margin:0;width:' + w + 'px'; x.appendChild(t);
+    [].forEach.call(op.querySelectorAll('.ss-r .ssn[data-hook]'), function (r) { if (!set[r.getAttribute('data-an')]) return; t.textContent = r.getAttribute('data-hook'); m = Math.max(m, t.offsetHeight); });
+    x.removeChild(t); if (m) { x._rw = w; hk.style.minHeight = m + 'px'; }
+  }
   function draw(R) {
     var all = R.querySelectorAll ? R.querySelectorAll('.ss-op.gl') : []; for (var a = 0; a < all.length; a++) if (all[a].offsetHeight) settle(all[a]);
     var ops = R.querySelectorAll ? R.querySelectorAll('.s1op.cv,.d1op.cv') : [];
@@ -106,15 +113,18 @@
       /* the small label above the band: the act-year's class as the live class path has it (Discovery, Legend, Deep cut), put on the row by the page as data-cls.
          One word: when an act has both flags the class path already keeps the one earned first. Nothing is worked out or typed here. */
       var lb = (on && on.getAttribute('data-cls')) || '', xl = x.querySelector('.cvxl'); if (xl.textContent !== lb) xl.textContent = lb;
-      if (x.getAttribute('data-n') !== nm) { x.setAttribute('data-n', nm); x.querySelector('.cvxn').textContent = nm; var hk = x.querySelector('.cvxh'); hk.textContent = '';
+      if (x.getAttribute('data-n') !== nm) { x.setAttribute('data-n', nm); x.querySelector('.cvxn').textContent = nm; var hk = x.querySelector('.cvxh');
+        /* Zale Dec 25 08:49: "swipe a band sideways, text jerks up and down". The name changed a frame before its line, and the lines run one to three
+           rows, so the headline moved on every swipe. The line now changes with the name, and its box keeps the height of the longest line in the set. */
+        room(op, x, hk);
         /* the hero text is the hook that heads the act's liner-notes story (Zale Dec 23 14:28: "I prefer the hooks from the stories in the liner notes"):
            story.title in Copy's live shelf story, read through pkArtist (Lineup & Watch's bundle). Nothing typed here and no other stand-in.
            Dec 23 15:20 (design_lineup_watch-489): where the row carries data-hook (Lineup & Watch's merged hook, 70 characters or less; draft 1, not yet
            approved by Zale) that line shows first; story.title only where the row has none. data-hs on the block says which is showing (row or story). */
-        hk.textContent = ''; x.removeAttribute('data-hs');
+        x.removeAttribute('data-hs');
         var rh = on && on.getAttribute('data-hook');
         if (rh) { hk.textContent = rh; x.setAttribute('data-hs', 'row'); }
-        else if (on && window.pkArtist && window.pkArtist.timeline) (function (x, hk, nm, sl) { window.pkArtist.timeline(sl).then(function (t) { var h = t && t.story && t.story.title; if (x.getAttribute('data-n') === nm) { hk.textContent = h || ''; if (h) x.setAttribute('data-hs', 'story'); } }, function () {}); })(x, hk, nm, on.getAttribute('data-art')); }
+        else { hk.textContent = ''; if (on && window.pkArtist && window.pkArtist.timeline) (function (x, hk, nm, sl) { window.pkArtist.timeline(sl).then(function (t) { var h = t && t.story && t.story.title; if (x.getAttribute('data-n') === nm) { hk.textContent = h || ''; if (h) x.setAttribute('data-hs', 'story'); } }, function () {}); })(x, hk, nm, on.getAttribute('data-art')); } }
     }
   }
   /* the cover is drawn inside the page's own root (.lx-host), so the rules go there; written once per root, nothing is written again at rest */

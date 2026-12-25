@@ -9250,11 +9250,23 @@
       if (e.touches && e.touches.length) return;
       setTimeout(function () {
         if (!o) return; o._gx = 0; o._gy = 0;
-        if (!s1On() || o.classList.contains('pk-vo-dock') || o.classList.contains('s1-go') || o._s1D && o.classList.contains('s1-go')) return;
-        var y = parseFloat(o.style.getPropertyValue('--sy')) || 0;
-        if (y > 0 && y < s1H() - 1) s1Y(0, true);
+        s1Settle();
       }, 700);
     };
+    /* Dec 25 (Zale 08:51: shrunk, still playing, and "I couldn't pull it up or tap it"): pulled right to the bottom edge, the iPhone can take the
+       touch away without telling the page. The sheet then sat all the way down while the player still counted as open, so the bar's tap and pull did
+       nothing. Now a sheet that is resting anywhere but its two places is put in the nearer one, also when no last touch ever arrives. */
+    var s1Settle = function () {
+      if (!o || !s1On() || o.classList.contains('pk-vo-dock') || o.classList.contains('s1-go') || o.classList.contains('pk-vo-idle')) return;
+      var y = parseFloat(o.style.getPropertyValue('--sy')) || 0; if (y <= 0) return;
+      if (y > s1H() * .6) s1Down(0); else s1Y(0, true);
+    };
+    var s1Tch = 0, s1Seen = function (e) { s1Tch = e.touches && e.touches.length ? Date.now() : 0; }, s1Was = null;
+    ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function (n) { window.addEventListener(n, s1Seen, { passive: true, capture: true }); });
+    setInterval(function () { try {   /* twice the same resting place between the two, and no finger moving for a while */
+      var y = o && !o.classList.contains('pk-vo-dock') && !o.classList.contains('s1-go') ? parseFloat(o.style.getPropertyValue('--sy')) || 0 : 0;
+      if (y > 0 && y === s1Was && Date.now() - s1Tch > 1500) { s1Was = null; s1Settle(); } else s1Was = y;
+    } catch (x) {} }, 600);
     try { window.addEventListener('touchend', s1Net, { passive: true, capture: true }); window.addEventListener('touchcancel', s1Net, { passive: true, capture: true }); } catch (x) {}
   }
   function s1Y(px, anim, ms) {
@@ -9280,6 +9292,7 @@
   }
   function s1Up() {
     if (!o) return;
+    clearTimeout(o._s1D);   /* a tap while it is still sliding down wins: the way down no longer finishes afterwards */
     var dk = o.classList.contains('pk-vo-dock');
     if (dk) { s1Y(s1H()); phDock(false); gbState(PH.paused ? 'card' : 'play', false); s1Fit(); }
     void o.offsetWidth;
@@ -9349,7 +9362,7 @@
         if (Math.abs(d) < 6) return;
         var dn = o.classList.contains('pk-vo-dock');
         if (dn && d > 0) { st = 4; o.classList.remove('s1-bdgo'); }
-        else if (dn && d < 0) { st = 2; s1Y(s1H()); phDock(false); gbState(PH.paused ? 'card' : 'play', false); }
+        else if ((dn || (parseFloat(o.style.getPropertyValue('--sy')) || 0) > s1H() * .6) && d < 0) { st = 2; s1Y(s1H()); phDock(false); gbState(PH.paused ? 'card' : 'play', false); }
         else if (!dn && d > 0) st = 3; else { st = 0; return; }
       }
       if (st === 2) s1Y(s1H() + Math.min(0, d) * 1.15); else if (st === 3) s1Y(Math.max(0, d)); else if (st === 4) o.style.setProperty('--bd', Math.max(0, d) + 'px');
@@ -9371,7 +9384,7 @@
     dk.addEventListener('touchend', end, { passive: true }); dk.addEventListener('touchcancel', end, { passive: true });
     dk.addEventListener('click', function (e) {
       if (!s1On() || (e.target.closest && e.target.closest('button')) || Date.now() - (dk._s1t || 0) < 400) return;
-      e.stopPropagation(); if (o.classList.contains('pk-vo-dock')) s1Up();
+      e.stopPropagation(); if (o.classList.contains('pk-vo-dock') || (parseFloat(o.style.getPropertyValue('--sy')) || 0) > s1H() * .6) s1Up();
     });
     addEventListener('resize', function () { if (s1On()) s1Fit(); });
     s1Css();
@@ -9425,7 +9438,8 @@
       /* Dec 25 (Zale 00:24, his pick of Dec 24 11:45): the bar carries the queue, cast (only when the film can cast) and play, playing or paused, and no X.
          A swipe down puts it away; the faint handle says so. The X stays for a screen reader and a keyboard, unseen. */
       B + ' .gdk .ctl .qu' + K + '{order:1;display:grid!important}' + B + ' .gdk .ctl .dv' + K + '{order:2}' + B + ' .gdk .ctl .pp' + K + '{order:3;margin-left:6px!important}' +
-      B + ' .gdk .s1x{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}' + B + ':not(.pk-vo-dock) .gdk .s1x{display:none}' +
+      /* Dec 25 (Zale 08:51: "an X here" in the shrunk bar): shrunk, the X stands where the queue was. Open, the bar keeps queue, cast and play. */
+      B + ' .gdk .s1x' + K + '{order:1;width:44px;height:44px;padding:0;border:0;background:none;color:#F2EDE3;display:grid!important;place-items:center;flex:none}' + B + ':not(.pk-vo-dock) .gdk .s1x' + K + '{display:none!important}' + D + ' .gdk .ctl .qu' + K + '{display:none!important}' +
       D + ' .gdk::after{content:"";position:absolute;left:50%;top:5px;width:32px;height:3px;margin-left:-16px;border-radius:2px;background:rgba(242,237,227,.34);pointer-events:none}' +
       D + ' .gdk' + K + ',' + D + ' .pk-vo-fr' + K + '{translate:0 var(--bd,0px)!important}' + D + '.s1-bdgo .gdk' + K + ',' + D + '.s1-bdgo .pk-vo-fr' + K + '{transition:translate .24s ' + E + '!important}' +
       /* the progress line sits on the video's bottom edge, always (Zale 13:25). Our own videos carry the scrubber there already; YouTube

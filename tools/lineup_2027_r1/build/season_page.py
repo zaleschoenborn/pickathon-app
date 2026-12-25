@@ -408,10 +408,13 @@ def lineup27_page(y):
     _zs = [44, 38, 34, 30, 27, 25, 23, 22, 21, 20]
     _ph = lambda z: 16 + (z - 20) * .45
     sp, yy, yp_ = '', 0.0, 0.0
+    # the line under the band on the cover: the headline of Copy's live shelf story, written into the row so it changes in the same frame as the name
+    _nk = lambda s: ''.join(ch for ch in (s or '').lower() if ch.isalnum())
+    _STT = {_nk(r['subject']): r['title'].strip() for r in csv.DictReader(open(ROOT + 'stream/shelf_story_live.csv', encoding='utf-8-sig')) if (r.get('title') or '').strip()}
     for i_, n in enumerate(top):
         z = _zs[i_] if i_ < len(_zs) else 20
-        sp += ('<a class="ssn%s" href="#" data-art="%s" data-an="%s" data-ay="%s" style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s</a>') % (
-            ' xt xn' if i_ >= 6 else '', _aslug(n), E(n), y, min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * z + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.68 * _ph(z) + 1)), z, z, yy, yy, yp_, yp_, E(_ORIG.get(n, n).upper()))
+        sp += ('<a class="ssn%s" href="#" data-art="%s" data-an="%s" data-ay="%s"%s style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s</a>') % (
+            ' xt xn' if i_ >= 6 else '', _aslug(n), E(n), y, (' data-hook="%s"' % E(_STT[_nk(n)])) if _STT.get(_nk(n)) else '', min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * z + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.68 * _ph(z) + 1)), z, z, yy, yy, yp_, yp_, E(_ORIG.get(n, n).upper()))
         yy += z * 1.18
         if i_ < 6: yp_ += _ph(z) * 1.18
     nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (yy, yp_)
