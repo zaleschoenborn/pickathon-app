@@ -173,6 +173,10 @@
   var css =
     'html.pk-apptop body #root .pkp>header,html.pk-apptop body #root header:has(button[aria-label="Search the site"]){display:none!important}' +
     'html.pk-apptop body #root .pkp{padding-top:0!important}' +
+    /* Dec 25 (User Testing -53: "ARTNERS", "Y PICKATHON"): a page that opens on its title, with no photo, starts the title below the round
+       buttons. Every such page is a section with its h1 first (Partners, Schedule, My Pickathon, Search, Our story, the account pages). */
+    'html.pk-apptop:not(.pk-fullpg):not(.ds-base) #root #pk-scroll-phone>section>h1:first-child,html.pk-apptop:not(.pk-fullpg):not(.ds-base) #root #pk-scroll-phone>section>div:first-child>h1:first-child{' +
+    'margin-top:calc(env(safe-area-inset-top,0px) + 44px)!important;padding-left:0!important;padding-right:0!important}' +
     '#pk-apptop{position:fixed;left:0;right:0;top:0;z-index:60;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;' +
     'padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 0}' +
     '#pk-apptop .g{display:flex;gap:8px;pointer-events:auto}' +
