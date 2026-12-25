@@ -1183,7 +1183,7 @@ class Component extends DCLogic {
         ord0 = window.localStorage.getItem('pk27order') || '';
       } catch (e) {}
       r = 'home';
-      window.__pkWantStep3 = Date.now(); /* a started order is picked up by step 3's Welcome back */
+      window.__pkWantStep3 = window.__pkTixAt = Date.now(); /* a started order is picked up by step 3's Welcome back */
     }
 
     if (r === 'why' || r === 'home' || r === 'map') this._seed = 0;
@@ -1446,7 +1446,7 @@ class Component extends DCLogic {
         ord1 = window.localStorage.getItem('pk27order') || '';
       } catch (e) {}
       r = 'home';
-      window.__pkWantStep3 = Date.now();
+      window.__pkWantStep3 = window.__pkTixAt = Date.now();
     } /* Home + Tickets merge (Nov 28): the Tickets tab lands on Home step 3 until an order is started */
     try {
       window.__pkApp = this;

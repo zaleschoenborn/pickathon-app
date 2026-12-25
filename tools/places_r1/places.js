@@ -2312,7 +2312,7 @@
     b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + (glLk(GL.e) === 'art' ? (GL.n === 1 ? ' build' : ' builds') : ' sets') : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
     b.setAttribute('aria-label', 'Open the schedule');
   }
-  function glPaint() { var fl9 = window.__s1FarmFlip && GL.on ? window.__s1FarmFlip() : null; glPaint0(); if (window.__dsFarm && GL.on && !glDesk()) window.__dsFarm(); if (fl9) fl9(); }   /* Dec 22 17:20: dressed before it is painted, and it moves to its new place instead of jumping there */
+  function glPaint() { glHistSoon(); var fl9 = window.__s1FarmFlip && GL.on ? window.__s1FarmFlip() : null; glPaint0(); if (window.__dsFarm && GL.on && !glDesk()) window.__dsFarm(); if (fl9) fl9(); }   /* Dec 22 17:20: dressed before it is painted, and it moves to its new place instead of jumping there */
   function glPaint0() { if (glDesk()) GL.half = 0;
     if (!GL.on) return; var el = glEl(); HT9().classList.toggle('pkgl-half', !!GL.half); HT9().classList.toggle('pkgl-full', !GL.half); HT9().classList.toggle('pkgl-front', GL.mode === 'front');
     var tk9 = GL.mode + '|' + GL.e + '|' + GL.k + '|' + (GL.none ? 1 : 0); if (GL._tk !== tk9) { GL._tk = tk9; GL.first = null; GL.n = 0; HT9().classList.remove('pkgl-con'); var sc8 = $('.pkgl-sc', el); if (sc8) sc8.scrollTop = 0; GL.dayOn = ''; }
@@ -2331,13 +2331,46 @@
     var r = (top() || {}).r; var want = glPhone() && (r === 'hoods' || r === 'hood') && !!M && document.body.contains(M.el);
     if (want === !!GL.on) { if (want) { var ask0 = r === 'hoods' ? glAsk() : ''; if (ask0) glXp(ask0); else glPaint(); } return; }
     GL.on = want ? 1 : 0; HT9().classList.toggle('pkgl-on', !!want);
-    if (!want) { HT9().classList.remove('pkgl-half', 'pkgl-full', 'pkgl-front', 'pkgl-sched'); return; }
-    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; if (k && glPlace(k, '')) return; var ask = r === 'hoods' ? glAsk() : ''; if (ask) glXp(ask); else glPaint();   /* Zale 19:57: the Farm opens at half, every visit; a guide asked for by name opens on that guide */
+    if (!want) { GLH.out = r === 'tickets' || (r === 'home' && Date.now() - (window.__pkTixAt || 0) < 3000) ? 'tickets' : r || '';   /* with no order started, Tickets is a step on Home (0710 go()) */ HT9().classList.remove('pkgl-half', 'pkgl-full', 'pkgl-front', 'pkgl-sched'); return; }
+    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; GL.from = 'front'; GLH.base = 0; if (k && glPlace(k, '')) return; var ask = r === 'hoods' ? glAsk() : ''; if (ask) { GLH.base = 1; glXp(ask); return; }
+    var S = glEntry(), was = (S && S.pkgl) || []; if (was.length && GLH.out === 'tickets') { glShow(was); return; }   /* back from Tickets: exactly where they were (Zale Dec 18 16:58) */
+    glPaint();   /* Zale 19:57: the Farm opens at half, every visit; a guide asked for by name opens on that guide */
   }
+  /* BACK GOES ONE STEP (Zale's rule; User Testing -62, Dec 25): a guide or a place is its own history step, so the phone's or the browser's Back goes
+     place, guide, opening page, and only then leaves the Farm. The step is a copy of the page's own history entry plus
+       pkgl:  what is open, outermost first: [], ['x|Music'], ['x|Music', 'p|woods|Music'] or ['p|woods|Music']
+       pkgln: how many of our own steps lie under it, so our Back button never steps past the Farm
+     glHist() runs after every paint and makes the history match the screen; glPop() makes the screen match the history. */
+  var GLH = { t: 0, own: 0, base: 0, tries: 0, out: '' };
+  function glPath() { var x = 'x|' + GL.e, p = 'p|' + GL.k + '|' + GL.e; return GL.mode === 'xp' ? [x] : GL.mode === 'place' ? (GL.from === 'xp' ? [x, p] : [p]) : []; }
+  function glEntry() { var S = history.state, R = window.pkRoute; return (top() || {}).r === 'hoods' && S && S.e && !S.co && R && R.hashOf && S.h === R.hashOf(top()) ? S : null; }   /* null while the app is still writing its own entry, or a search step is open */
+  function glSteps(n) { GLH.own = 1; clearTimeout(GLH.ot); GLH.ot = setTimeout(function () { GLH.own = 0; }, 900); history.go(-n); }
+  function glHistSoon() { clearTimeout(GLH.t); GLH.t = setTimeout(glHist, 0); }
+  function glHist() {
+    if (!GL.on || GLH.own) return; var S = glEntry();
+    if (!S) { if ((top() || {}).r === 'hoods' && GLH.tries++ < 20) { clearTimeout(GLH.t); GLH.t = setTimeout(glHist, 100); } return; }
+    GLH.tries = 0; var want = glPath(), cur = S.pkgl || [], n = S.pkgln || 0, put = function (kind, path, m) { history[kind](Object.assign({}, S, { pkgl: path, pkgln: m }), '', location.href); };
+    if (GLH.base) { GLH.base = 0; if (want.length) put('replaceState', want, n); return; }   /* the Farm was opened on this guide from another page: Back returns to that page */
+    if (want.join() === cur.join()) return;
+    if (want.length < cur.length && n) { glSteps(Math.min(n, cur.length - want.length)); return; }
+    if (want.length <= cur.length) { put('replaceState', want, n); return; }
+    for (var i = cur.length + 1; i <= want.length; i++) put('pushState', want.slice(0, i), ++n);
+  }
+  function glShow(path) {
+    var last = (path[path.length - 1] || '').split('|');
+    if (last[0] === 'x') glXp(last[1]);
+    else if (last[0] === 'p') { GL.mode = path.length > 1 ? 'xp' : 'front'; GL.from = 'front'; GL.half = 0; glPlace(last[1], last[2]); }
+  }
+  window.addEventListener('popstate', function () {
+    if (!GL.on) return; if (GLH.own) { GLH.own = 0; glHistSoon(); return; }
+    var S = glEntry(); if (!S) return; var to = S.pkgl || [], n = 0;
+    if (to.join() === glPath().join()) return;
+    if (to.length < glPath().length) { while (glPath().length > to.length && n++ < 3) glBack(); } else glShow(to);   /* shorter: Back, the same as our own button. Longer: the browser's Forward */
+  });
   function glXp(e) { GL.none = 0; GL.mode = 'xp'; GL.e = e; GL.i = 0; GL.k = ''; GL.half = 0; GL.from = ''; glPaint(); }
   /* Dec 21 (Zale R046): the lens follows you. A place without it opens dimmed but never dead-ends: "No music at the Market. Here's what's on:" and its own tiles */
   function glPlace(k, e) { var x = e || GL.e, none = 0; if (!x) x = glMain(k); else if (glGal(x, k).length === 0 || !glHas(x, k)) none = 1; if (!x || (none && !glHere(k).length)) return false;
-    GL.from = GL.mode === 'xp' ? 'xp' : GL.from || 'front'; GL.mode = 'place'; GL.e = x; GL.k = k; GL.i = 0; GL.none = none; glPaint(); return true; }
+    GL.from = GL.mode === 'xp' ? 'xp' : GL.mode === 'front' ? 'front' : GL.from || 'front'; GL.mode = 'place'; GL.e = x; GL.k = k; GL.i = 0; GL.none = none; glPaint(); return true; }
   /* Dec 22 12:57 (Zale picked it): an experience with no neighborhood is never a dead end. Pulling up picks the neighborhood in the photo and rolls to its schedule.
      z = the slide under the finger when the pull began, so a photo change mid-swipe can't switch the pick */
   /* roll the page up until the list meets the pinned card, never short of it (Zale 12:51: it shouldn't park midway). Waits for the list, whose days row changes the card's height */
