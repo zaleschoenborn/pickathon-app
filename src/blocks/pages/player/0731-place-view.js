@@ -313,7 +313,7 @@
       '.pk-vo-ph .pk-vo-cb.pl{display:block!important;padding:0!important;background:#2B2628!important;height:auto!important;min-height:0!important}',
       '.pk-vo-ph .pk-vo-cb.pl .pkpv-hd{padding:12px 16px 2px}',
       '.pk-vo-ph .pk-vo-cb.pl .pkpv-pegs{position:static!important}',
-      'body:has(.pkpv:not([hidden])) .pk-vo.pk-vo-dock:before{display:none!important}',
+      ':where(html[data-has~="pv"]) body:not(.pkz.pkz) .pk-vo.pk-vo-dock:before{display:none!important}',
       '.pkpv-pegs button{flex:none!important;width:auto!important}',
       /* Dec 15 21:04 (one look with the Lineup page): named tabs with icons and a gold underline; the pick as a gold word; the date strip */
       '.pkpv-bar{gap:0!important;padding:0 16px!important;border-bottom:1px solid rgba(242,237,227,.14)}',
