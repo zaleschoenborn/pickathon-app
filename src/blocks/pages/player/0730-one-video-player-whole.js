@@ -2216,9 +2216,10 @@
       var u = ov.querySelector(':scope > u');
       if (!art) {
         if (u) {
-          u.textContent = PHT && on ? 'Now playing' : luTag(Q[idx], idx);
-          u.hidden = !u.textContent;
-          u.className = PHT && on ? 'nw' : '';
+          var ut = PHT && on ? 'Now playing' : luTag(Q[idx], idx), uc = PHT && on ? 'nw' : '';   /* only what changed: every swipe used to rewrite all the rows of a hidden list */
+          if (u.textContent !== ut) u.textContent = ut;
+          if (u.hidden !== !ut) u.hidden = !ut;
+          if (u.className !== uc) u.className = uc;
         }
       } else if (PHT && on && !u) {
         u = document.createElement('u');
@@ -8866,7 +8867,7 @@
     /* a repaint of the same band on the same card (the notes arriving late, a tick) keeps where the visitor scrolled */
     var pk0 = ((Q[i] || {}).u || '') + '|' + ((shm && shm.key) || '') + '|' + Q.length;
     if (GB.pk !== pk0) { GB.pk = pk0; g.querySelector('.sc').scrollTop = 0; }
-    gbSer(g);
+    gbSer(g); nbSoon();
     g.classList.toggle('ds-hasbk', !S1 && !!(PH.dcStk && PH.dcStk.length));
   }
   /* Zale 01:21-01:45 and 03:24 (R032 one pattern): on the phone a series (Watch, a stage series, an artist series like
@@ -9439,6 +9440,21 @@
   /* Zale Dec 20 22:06: swipe sideways anywhere on the player (the picture, the card, the story, the video) to the next or previous band.
      The player follows the finger with some give, so you feel which way it can go; past a quarter of the screen or a flick it slides
      out and the next band slides in, playing. A short or mostly vertical move springs back. */
+  /* Zale Dec 24 22:04 ("when I drag left or right I see part of the text; the body has to come in later"): the bands on either side are
+     made ready while this one plays: their notes file is already here and their style, headline and first paragraph are known, so the
+     panel that rides in under the finger carries the same words the page will show. */
+  var NB = {}, NBt = 0;
+  function nbKey(t) { try { var a = (t && t.a) || meta(t || {}).a, k = a && window.__lxKey ? window.__lxKey('act', { n: a, y: '' }) || '' : ''; return k === 'wait' ? '' : k; } catch (x) { return ''; } }
+  function nbLoad() {
+    if (!o || Q.length < 2) return;
+    [1, -1].forEach(function (d) {
+      var k = nbKey(Q[(i + d + Q.length) % Q.length]); if (!k || NB[k]) return;
+      var r = NB[k] = {};
+      phLnLoad(k).then(function (h) { var m = /class="[^"]*\bap2f-k\b[^"]*"[^>]*>([^<]*)</.exec(h); if (m) { var e = document.createElement('textarea'); e.innerHTML = m[1]; r.sty = e.value.trim(); } }).catch(function () { delete NB[k]; });
+      dcTLLoad(k.replace(/^a\//, '').replace(/-y\d{4}$/, '')).then(function (T) { var S = T && T.story; if (S) { r.ti = S.title || ''; r.p = S.closed || ''; } }).catch(function () {});
+    });
+  }
+  function nbSoon() { clearTimeout(NBt); NBt = setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(nbLoad, { timeout: 2000 }); }, 900); }
   function gbSwipe(el) {
     if (!el || el._pkSw) return; el._pkSw = 1;
     var x0 = 0, y0 = 0, t0 = 0, dx = 0, ax = '', on = false;
@@ -9462,12 +9478,18 @@
       G.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;background:#141112;will-change:transform;overflow:hidden';
       var ph = phEl('div', '');
       ph.style.cssText = 'height:' + fh + 'px;background:#2a2527 center/cover no-repeat;' + (t.th ? 'background-image:url("' + String(t.th).replace(/"/g, '%22') + '");' : '') + (t.po ? 'background-position:' + t.po + ';' : '');
-      var bx = phEl('div', ''); bx.style.cssText = 'padding:27px 20px 0';
+      var bx = phEl('div', ''); bx.style.cssText = 'padding:21px 18px 0';
       var k1 = phEl('div', '', (j + 1) + ' of ' + Q.length); k1.style.cssText = 'font:700 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62';
-      var nm = phEl('div', '', t.a || M.a || ''); nm.style.cssText = 'margin-top:8px;color:#F2EDE3;' + (cs ? 'font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing + ';text-transform:' + cs.textTransform : 'font:800 28px/1.1 "Bricolage Grotesque",system-ui,sans-serif');
+      var nm = phEl('div', '', t.a || M.a || ''); nm.style.cssText = 'margin-top:14px;color:#F2EDE3;' + (cs ? 'font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing + ';text-transform:' + cs.textTransform : 'font:800 28px/1.1 "Bricolage Grotesque",system-ui,sans-serif');
       if (cs) { try { nm.style.setProperty('font-family', cs.fontFamily, 'important'); nm.style.setProperty('font-weight', cs.fontWeight, 'important'); } catch (x) {} }
       var sg = phEl('div', '', gbSong(t.s || M.s || '')); sg.style.cssText = 'margin-top:10px;font:500 18px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3';
-      bx.appendChild(k1); bx.appendChild(nm); bx.appendChild(sg); G.appendChild(ph); G.appendChild(bx);
+      bx.appendChild(k1); bx.appendChild(nm); if (sg.textContent) bx.appendChild(sg);
+      var W = NB[nbKey(t)] || {}, F1 = '"Bricolage Grotesque",system-ui,sans-serif';
+      if (W.sty) { var s1 = phEl('div', '', W.sty); s1.style.cssText = 'margin-top:9px;font:700 12px/1.35 ' + F1 + ';letter-spacing:.1em;text-transform:uppercase;color:#B9B1A5'; bx.appendChild(s1); }
+      if (W.ti) { var h1 = phEl('div', '', W.ti); h1.style.cssText = 'margin:37px 2px 0 -2px;font:800 22px/1.2 ' + F1 + ';letter-spacing:-.005em;color:#F2EDE3'; bx.appendChild(h1); }
+      if (W.p) { var p1 = phEl('div', '', W.p); p1.style.cssText = 'margin:10px 2px 0 -2px;font:400 16px/1.45 ' + F1 + ';color:#E6DFD3'; bx.appendChild(p1); }
+      G._ph = ph; G._fh = fh; G._tx = !!(W.ti || W.p);
+      G.appendChild(ph); G.appendChild(bx);
       o.appendChild(G);
     };
     var gmv = function (x, tr) { if (!G) return; G.style.transition = tr || 'none'; G.style.transform = 'translate3d(' + Math.round(x) + 'px,0,0)'; };
@@ -9475,7 +9497,7 @@
     var sideRow = function (e) { var P = e.composedPath ? e.composedPath() : []; for (var k = 0; k < P.length && P[k] !== el; k++) { var n = P[k]; if (!n || n.nodeType !== 1) continue; var cs = getComputedStyle(n); if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && n.scrollWidth > n.clientWidth + 4) return true; } return false; };
     el.addEventListener('touchstart', function (e) {
       on = e.touches.length === 1 && !!o && !o.classList.contains('pk-vo-dock') && !(e.target.closest && e.target.closest('.ctl,.gc,.pk-vo-snd,.stb,input,.ds-wch,.sx-chips')) && !sideRow(e);
-      if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; ax = ''; ghostOff();
+      if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; ax = ''; ghostOff(); if (o._g0) { try { o._g0.remove(); } catch (x) {} o._g0 = null; }
     }, { passive: true, capture: true });
     el.addEventListener('touchcancel', function () { if (!on) return; on = false; o._gx = 0; mv(0, null, ''); o.style.background = ''; ghostOff(); }, { passive: true, capture: true });
     el.addEventListener('touchmove', function (e) {
@@ -9507,7 +9529,15 @@
             /* the panel that rode in is already where the new card goes: the card takes its place under it, then the panel lifts */
             mv(0, null, '');
             var g0 = G; G = null; gd = 0;
-            if (g0) { g0.style.transition = 'opacity .2s ease-out'; setTimeout(function () { g0.style.opacity = '0'; }, 90); setTimeout(function () { try { g0.remove(); } catch (x) {} o.style.background = ''; }, 320); }
+            if (g0) {
+              /* the photo gives way to the video at once; the words stay until the page's own words are painted under them (1.6 s at most) */
+              g0.style.transition = 'opacity .2s ease-out'; o._g0 = g0;
+              var tg = Date.now(), up = function () { if (o._g0 === g0) o._g0 = null; g0.style.opacity = '0'; setTimeout(function () { try { g0.remove(); } catch (x) {} o.style.background = ''; }, 230); };
+              if (!g0._tx) { setTimeout(up, 90); return; }
+              setTimeout(function () { if (g0._ph) { g0._ph.style.transition = 'opacity .2s ease-out'; g0._ph.style.opacity = '0'; } g0.style.background = 'linear-gradient(transparent ' + g0._fh + 'px,#141112 ' + g0._fh + 'px)'; }, 90);
+              var ck = function () { if (o._g0 !== g0) return; var nh = GB.el && GB.el.querySelector('.gbn'), R0 = nh && nh.shadowRoot; if ((R0 && R0.querySelector('.ds-ab-h')) || Date.now() - tg > 1600) up(); else setTimeout(ck, 60); };
+              setTimeout(ck, 120);
+            }
             return;
           }
           mv(dir > 0 ? w * 0.35 : -w * 0.35, 0.3);
