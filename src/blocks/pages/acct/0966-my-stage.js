@@ -74,7 +74,7 @@
     else if (s === 'reveal') B.test(['Khruangbin', 'Sierra Ferrell', 'Kevin Morby'], { c: MYBG.slice(), lock: true });
     else B.test(null, null, true);
     window.__pkStage.paint();
-    window.scrollTo(0, 0);
+    F.top();
   }
 
   /* ---------- what this person has ---------- */
@@ -483,7 +483,7 @@
         var q = sam(P.step);
         F.show(q);
         paint();
-        window.scrollTo(0, 0);
+        F.top();
       } else if (t.dataset.pv === 'back') step(P.step);
       else step(t.dataset.pv);
       return;
@@ -492,7 +492,7 @@
       if (P) P.fr = true;
       F.show(P ? sam(P.step) : raw(J('pk-pal', {})));
       paint();
-      window.scrollTo(0, 0);
+      F.top();
     } else if (k === 'go-lineup' || k === 'go-more') a.go('lineup');
     else if (k === 'go-schedule') a.go('schedule');
     else if (k === 'go-past') {
