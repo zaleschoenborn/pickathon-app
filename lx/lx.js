@@ -482,12 +482,20 @@ function pkPick(box, opt) {
   /* Zale Dec 24 22:02: "any of the hero buttons on the series home should start the series". A 2027 Lineup card opens on its photo and
      waits (R017), which is right for a tile or a name; a hero's play button is the visitor's play, so in the same tap the player's own play
      is pressed when it opened waiting. Runs inside the tap, so a phone lets the sound start. ctx.start says the same thing to the player. */
+  /* pressed at once when the player is here (inside the tap, so a phone lets the sound start); the very first open waits for the player's
+     file, so it is pressed the moment the card is up. A tap anywhere in between calls it off. */
   function heroStart() {
-    try {
-      var o = root.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)'); if (!o) return;
-      var cv = o.classList.contains('pk-vo-cue') && o.querySelector('.pk-vo-cv'); if (cv) { cv.click(); return; }
-      var g = o.querySelector('.pk-gbc:not([hidden])'), b = g && !g.classList.contains('is-play') && g.querySelector('.gplay'); if (b) b.click();
-    } catch (x) {}
+    var t0 = Date.now(), off = false, stop = function () { off = true; };
+    function press() {
+      var o = document['querySelector']('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)'); if (!o) return false;   /* the player lives in the page; port.py points root.querySelector at the lineup's own tree */
+      var cv = o.classList.contains('pk-vo-cue') && o.querySelector('.pk-vo-cv'); if (cv) { cv.click(); return true; }
+      var g = o.querySelector('.pk-gbc:not([hidden])'); if (g && g.classList.contains('is-play')) return true;
+      var b = g && o.classList.contains('pk-gb-card') && g.querySelector('.gplay'); if (b) { b.click(); return true; }
+      return false;
+    }
+    try { if (press()) return; } catch (x) { return; }
+    setTimeout(function () { window.addEventListener('pointerdown', stop, { capture: true, once: true }); }, 0);
+    (function wait() { if (off || Date.now() - t0 > 6000) return; try { if (press()) { window.removeEventListener('pointerdown', stop, true); return; } } catch (x) { return; } setTimeout(wait, 40); })();
   }
   docOn('click', function (e) {
     if (!window.__pkRadio) return;
