@@ -8667,7 +8667,7 @@
     $('.pv').onclick = function (e) { e.stopPropagation(); gbGo(-1); };
     $('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     $('.sf').onclick = function (e) { e.stopPropagation(); GB.shuf = !GB.shuf; this.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false'); };
-    $('.qu').onclick = function (e) { e.stopPropagation(); if (!s1On() && gbToSer()) return; gbQ(true); };
+    $('.qu').onclick = function (e) { e.stopPropagation(); if (!s1On() && gbToSer()) return; gbQ(!(s1On() && s1QOn())); };   /* on a phone a second tap puts the list away */
     if (S1) s1Bar(g);
     /* gestures on the picture: sideways = next or previous band; down at the top = mini player (playing) or close (not playing) */
     var sc = $('.sc'), x0 = 0, y0 = 0, on = false, ax = '', dy = 0;
@@ -9214,6 +9214,7 @@
      The bar is one real thing that never moves: it floats just above the tabs, on every page. The artist page is a sheet BEHIND it:
      it follows the finger up from the bottom and goes back down the same way. --sy is how far the sheet is pushed down. */
   function s1On() { return S1 && !dskMQ() && gbOn(); }
+  function s1QOn() { return !!(GB.el && GB.el.querySelector('.pk-gbq.on')); }
   function s1H() { return (o && o.clientHeight) || innerHeight; }
   /* how far a pull must go to put the page down: about a quarter of the way (a flick does it sooner; it was a seventh, which put it down by accident) */
   function s1Far() { return Math.min(190, Math.round(s1H() * 0.25)); }
@@ -9308,7 +9309,7 @@
     var dk = g.querySelector('.gdk'); if (!dk || dk._s1) return; dk._s1 = 1;
     var x = document.createElement('button'); x.type = 'button'; x.className = 's1x'; x.setAttribute('aria-label', 'Put the player away');
     x.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    x.onclick = function (e) { e.stopPropagation(); try { localStorage.removeItem('pk-last'); } catch (y) {} PH.park = null; PH.live = null; try { close(true); } catch (y) {} PH.live = null; };
+    x.onclick = function (e) { if (e) e.stopPropagation(); try { localStorage.removeItem('pk-last'); } catch (y) {} PH.park = null; PH.live = null; try { close(true); } catch (y) {} PH.live = null; };
     var ct = dk.querySelector('.ctl'); if (ct) ct.appendChild(x);
     var pr = document.createElement('div'); pr.className = 'pr s1pr'; pr.setAttribute('aria-hidden', 'true'); pr.innerHTML = '<i></i>'; g.appendChild(pr);
     var y0 = 0, t0 = 0, d = 0, st = 0;
@@ -9322,14 +9323,22 @@
       if (st === 1) {
         if (Math.abs(d) < 6) return;
         var dn = o.classList.contains('pk-vo-dock');
-        if (dn && d < 0) { st = 2; s1Y(s1H()); phDock(false); gbState(PH.paused ? 'card' : 'play', false); }
+        if (dn && d > 0) { st = 4; o.classList.remove('s1-bdgo'); }
+        else if (dn && d < 0) { st = 2; s1Y(s1H()); phDock(false); gbState(PH.paused ? 'card' : 'play', false); }
         else if (!dn && d > 0) st = 3; else { st = 0; return; }
       }
-      if (st === 2) s1Y(s1H() + Math.min(0, d) * 1.15); else if (st === 3) s1Y(Math.max(0, d));
+      if (st === 2) s1Y(s1H() + Math.min(0, d) * 1.15); else if (st === 3) s1Y(Math.max(0, d)); else if (st === 4) o.style.setProperty('--bd', Math.max(0, d) + 'px');
       if (e.cancelable) e.preventDefault();
     }, { passive: false });
+    /* the bar, pulled down: past about half its height, or with a flick, it goes on down behind the tabs and the player closes; short of that it comes back */
+    var away = function (go) {
+      var o0 = o; o0.classList.add('s1-bdgo'); void o0.offsetWidth; o0.style.setProperty('--bd', go ? '90px' : '0px');
+      setTimeout(function () { o0.classList.remove('s1-bdgo'); if (go && o === o0 && o0.classList.contains('pk-vo-dock')) x.onclick(); o0.style.removeProperty('--bd'); }, 250);
+    };
     var end = function (e) {
       if (!st) return; var s0 = st, v = Math.abs(d) / Math.max(1, Date.now() - t0); st = 0;
+      if (s0 === 4 && s1QOn()) { away(false); if (e.type !== 'touchcancel') gbQ(false); }   /* the list is up: a pull down closes the list, not the player */
+      else if (s0 === 4) away(e.type !== 'touchcancel' && (d > 38 || (v > 0.35 && d > 16)));
       if (s0 === 2) { if (d < -70 || (v > 0.35 && d < -16)) { s1Y(0, true); if (!VD) hpush(); } else s1Down(0, 1); }
       else if (s0 === 3) { if (d > 110 || (v > 0.5 && d > 30)) s1Down(v); else s1Y(0, true); }
       if (s0 > 1) dk._s1t = Date.now();
@@ -9388,8 +9397,12 @@
       B + ' .pk-vo-fr.pk-vo-ld .pk-vo-snd' + K + '{opacity:0!important;pointer-events:none!important}' +
       B + ' .gdk .ctl .pp' + K + '{position:relative}' +
       D + ':has(.pk-vo-fr.pk-vo-ldv) .gdk .ctl .pp::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:#F2CF62;border-right-color:#F2CF62;animation:pkvospn 1s linear infinite;pointer-events:none}' +
-      B + ' .gdk .s1x{display:none;width:44px;height:44px;place-items:center;padding:0;border:0;background:none;color:var(--ds-text)}' +
-      D + '.ds-mp .gdk .s1x' + K + '{display:grid!important}' + D + '.ds-mp .gdk .qu' + K + '{display:none!important}' +
+      /* Dec 25 (Zale 00:24, his pick of Dec 24 11:45): the bar carries the queue, cast (only when the film can cast) and play, playing or paused, and no X.
+         A swipe down puts it away; the faint handle says so. The X stays for a screen reader and a keyboard, unseen. */
+      B + ' .gdk .ctl .qu' + K + '{order:1;display:grid!important}' + B + ' .gdk .ctl .dv' + K + '{order:2}' + B + ' .gdk .ctl .pp' + K + '{order:3;margin-left:6px!important}' +
+      B + ' .gdk .s1x{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}' + B + ':not(.pk-vo-dock) .gdk .s1x{display:none}' +
+      D + ' .gdk::after{content:"";position:absolute;left:50%;top:5px;width:32px;height:3px;margin-left:-16px;border-radius:2px;background:rgba(242,237,227,.34);pointer-events:none}' +
+      D + ' .gdk' + K + ',' + D + ' .pk-vo-fr' + K + '{translate:0 var(--bd,0px)!important}' + D + '.s1-bdgo .gdk' + K + ',' + D + '.s1-bdgo .pk-vo-fr' + K + '{transition:translate .24s ' + E + '!important}' +
       /* the progress line sits on the video's bottom edge, always (Zale 13:25). Our own videos carry the scrubber there already; YouTube
          gets the line just under its frame, never over it */
       B + ' .pk-gbc>.s1pr{position:absolute;left:0;right:0;top:calc(var(--gb-vh,220px) + env(safe-area-inset-top,0px));height:3px;margin:0;border-radius:0;background:rgba(242,237,227,.22);z-index:9;display:none}' +
