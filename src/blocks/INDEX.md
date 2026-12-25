@@ -237,9 +237,9 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/build/1610-pk-build1-css.css` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
 | `pages/build/1620-pk-build1.js` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
 | `pages/about/1700-pk-about1-data.js` | with about | About us story page: its words and photos (data; the page is 1600-pk-about1.js). |
-| `pages/getinv/1710-pk-gi1-css.css` | with getinv | the Get involved door, build 2 (Dec 6 2026: question first). |
-| `pages/getinv/1720-pk-gi1-data.js` | with getinv | Get involved page: its words and choices (data; the page is 1730-pk-gi1.js). |
-| `pages/getinv/1730-pk-gi1.js` | with getinv | the Get involved door, build 2 (Dec 6 2026). |
+| `pages/getinv/1710-pk-gi1-css.css` | with getinv | Get involved, Brands at the farm and their sheets, build 3 (Dec 25 2026). |
+| `pages/getinv/1720-pk-gi1-data.js` | with getinv | Get involved and Brands at the farm: the words, choices and examples (data; the pages are 1730-pk-gi1.js). |
+| `pages/getinv/1730-pk-gi1.js` | with getinv | Get involved and Brands at the farm, build 3 (Dec 25 2026). |
 | `pages/plan/1980-rv-info.js` | with plan | rv-info: the values the Plan your trip (info) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/music/1982-rv-act.js` | with music | rv-act: the values the Past artist (act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
 | `pages/music/1982-rv-artist.js` | with music | rv-artist: the values the Artist (2027 lineup act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
