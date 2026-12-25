@@ -3585,3 +3585,7 @@ html.pkgl-on.pkgl-front #pkgl#pkgl .pkgl-top .pkgl-bk,html.pkgl-on.pkgl-front .p
 #pkgl .pkgl-card.pkgl-front{z-index:5}
 @media (min-width:900px){#pkgl#pkgl .pkgl-card.pkgl-front .pkgl-row1 .pkgl-xp{flex-basis:88px;width:88px}#pkgl .pkgl-ft{padding:120px 28px 14px}#pkgl .pkgl-ft h2{font-size:40px!important}#pkgl .pkgl-ft p{font-size:17px;max-width:360px}}
 @media (max-width:374px){#pkgl .pkgl-ft h2{font-size:30px!important}#pkgl .pkgl-fb{height:96px}html.pkgl-front #pkgl#pkgl .pkgl-card.pkgl-front .s1k p{font-size:12px!important;letter-spacing:.08em!important}}   /* the gold line fits a 360 phone whole */
+
+/* Dec 24 (Site QA -14/-15, a shared link to a place): the link opens the map in its place view, which draws its own Pickathon mark and Listen disc.
+   On a phone with the glass Farm up, the mark sat half under Back and the disc stood beside the ticket; opened inside the app neither shows. Same now by link. */
+@media (max-width:899px){html.pkgl-on body.pkpl-hood #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb .pkpl-fbb[data-fb="home"],html.pkgl-on body.pkpl-hood #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb .pkpl-fbb[data-fb="listen"]{display:none!important}}   /* the long #root run only outranks the older rule that shows the mark on a first visit in a browser tab */
