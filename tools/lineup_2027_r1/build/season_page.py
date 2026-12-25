@@ -118,7 +118,7 @@ def season_page(y):
     # Dec 11 17:10 (Zale): the year's normal brand art, not the circle icon
     # Dec 11 18:31 (Zale picked A): one lockup on the page: the year's circle icon beside PICKATHON over a big year
     _ic = 'i/y%s-circle.webp' % y[2:]
-    badge = img(_ic, 320, fmt='PNG') if loc(_ic) else img(d['yearLogo'][y], 520, fmt='PNG')
+    badge = img(_ic, 320, fmt='WEBP') if loc(_ic) else img(d['yearLogo'][y], 520, fmt='WEBP')   # Dec 25 (site_qa-22): 103 KB as PNG
     st = (list(P.get('stripe', [])) + [P.get('ink', '#C5AC38')] * 3)[:3]
     # then and now (Zale 16:15-16:18): the bill as billed that summer, then today; climbers gold with an up mark
     # Dec 16 (Zale 17:30-18:11; spec year_page_fixes_dec16_draft1.md "Then and now data"): as billed = the act's booking row room_dec,
@@ -415,7 +415,7 @@ def lineup27_page(y):
         yy += z * 1.18
         if i_ < 6: yp_ += _ph(z) * 1.18
     nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (yy, yp_)
-    _bd27 = img('i/y27-circle.webp', 320, fmt='PNG') if loc('i/y27-circle.webp') else img('logo27-bat-only.png', 320, fmt='PNG')
+    _bd27 = img('i/y27-circle.webp', 320, fmt='WEBP') if loc('i/y27-circle.webp') else img('logo27-bat-only.png', 320, fmt='WEBP')
     st27 = ['#D6B54A', '#C49BEA', '#86BDF0']
     h += ('<section class="ss-op ss-27" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027" data-start="%s" role="button" tabindex="0" aria-label="Play the 2027 lineup">%s</span>'

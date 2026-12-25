@@ -23,7 +23,7 @@
     if (key === 'arc') { var i = window.__sxHero; if (i == null) { i = 0; try { var k = localStorage.getItem('pk-sx-hero'); i = k == null ? 0 : (+k + 1) % f.length; } catch (e) {} } f = f[i]; if (!f) return; }
     var im = new Image(); im.fetchPriority = 'high'; im.src = f[window.innerWidth < 700 ? 0 : f.length - 1]; ASKED[key] = im;
   }
-  function holdTiles(html) { return html.indexOf('class="ss-ph on"') < 0 ? html : html.replace(/<img (class="ss-bdg" )?loading="lazy" src="/g, '<img $1loading="lazy" data-lzs="'); }
+  function holdTiles(html) { return html.indexOf('class="ss-ph on"') < 0 ? html : html.replace(/<img loading="lazy" src="/g, '<img loading="lazy" data-lzs="'); }
   function freeTiles(root) {
     var im = root.querySelector('.ss-op .ss-ph.on'), held = root.querySelectorAll('img[data-lzs]'), Q = [], ev = ['scroll', 'pointerdown', 'wheel', 'keydown'];
     if (!im && !held.length) return;
@@ -34,7 +34,7 @@
       var H = window.innerHeight, W = window.innerWidth, on = [], off = [], n = 0;
       function show(x) { var u = x.getAttribute('data-lzs'); if (u) { x.src = u; x.removeAttribute('data-lzs'); } }
       function others() { if (!off) return; var o = off; off = null; if (HWAIT === q) HWAIT = null; o.forEach(show); q.forEach(function (f) { try { f(); } catch (e) {} }); }
-      [].forEach.call(root.querySelectorAll('img[data-lzs]'), function (x) { var b = x.getBoundingClientRect(); (b.height > 5 && b.top < H && b.bottom > 0 && b.left < W && b.right > 0 && !x.classList.contains('ss-bdg') ? on : off).push(x); });
+      [].forEach.call(root.querySelectorAll('img[data-lzs]'), function (x) { var b = x.getBoundingClientRect(); (b.height > 5 && b.top < H && b.bottom > 0 && b.left < W && b.right > 0 ? on : off).push(x); });
       n = on.length; if (!n || e && e.type !== 'load') { on.forEach(show); return others(); }
       on.forEach(function (x) { x.loading = 'eager'; var d = function () { if (!--n) others(); }; x.addEventListener('load', d, { once: true }); x.addEventListener('error', d, { once: true }); show(x); });
       ev.forEach(function (m) { window.addEventListener(m, others, { capture: true, passive: true, once: true }); }); setTimeout(others, 2500);
