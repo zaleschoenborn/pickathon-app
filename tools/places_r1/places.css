@@ -3590,3 +3590,9 @@ html.pkgl-on.pkgl-front #pkgl#pkgl .pkgl-top .pkgl-bk,html.pkgl-on.pkgl-front .p
 /* Dec 24 (Site QA -14/-15, a shared link to a place): the link opens the map in its place view, which draws its own Pickathon mark and Listen disc.
    On a phone with the glass Farm up, the mark sat half under Back and the disc stood beside the ticket; opened inside the app neither shows. Same now by link. */
 @media (max-width:899px){html.pkgl-on body.pkpl-hood #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb .pkpl-fbb[data-fb="home"],html.pkgl-on body.pkpl-hood #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb .pkpl-fbb[data-fb="listen"]{display:none!important}}   /* the long #root run only outranks the older rule that shows the mark on a first visit in a browser tab */
+
+/* Dec 25 (Zale Dec 24 21:41, picture farm_music_guide_which_place_phone_dec24_draft1.jpg, A): in a guide, the neighborhood in the photo is lit gold in the row,
+   the same selected look as the schedule's days. The photo's own line sits bottom left on the photo, level with the Map button; places.js glCapSeat sets left and bottom. */
+html.pkgl-on #pkgl#pkgl#pkgl .pkgl-card .pkgl-emb>button.pkgl-at{border-color:#F2CF62!important;background:rgba(242,207,98,.16)!important;color:#F2CF62!important;box-shadow:none!important}
+html.pkgl-on #pkgl#pkgl#pkgl .pkgl-card .pkgl-emb>button.pkgl-at .pkgl-em{background:#F2CF62!important}
+#pkgl#pkgl .pkgl-cap{top:auto!important;right:auto!important;width:auto!important;max-width:256px;text-align:left;font-size:15px!important;white-space:normal!important;pointer-events:none}

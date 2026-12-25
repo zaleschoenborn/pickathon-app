@@ -2161,18 +2161,43 @@
         + '<div class="pkgl-grid pkgl-row1">' + GLX.map(function (x) { return glPlaces(x[0]).length ? '<button type="button" class="pkgl-xp' + (FZ && FZ.x === x[0] ? ' sh' : '') + '" data-glx="' + x[0] + '">' + xpIcon(x[0]) + '<span>' + XN(x[0]) + '</span></button>' : ''; }).join('') + '</div>';
       return;
     }
+    var row0 = $('.pkgl-emb', c), rk = GL.mode + '|' + GL.e + '|' + GL.k, was = row0 && c._rw === rk && (GLROW.down || Date.now() - GLROW.t < 4000) ? row0.scrollLeft : -1; c._rw = rk;   /* a redraw under a finger keeps the row where it stands */
     var L = glPlaces(GL.e), S = glSlides(), cur = GL.mode === 'place' ? GL.k : '', shw = GL.mode === 'place' ? '' : ((S[GL.i] || {}).k || ''), F = GL.mode === 'place' ? GL.first : null;
     /* Dec 19 22:10-22:23 (Zale via Studio -738/-741/-743/-745/-749/-754): the compact panel. Row 1: cream logo tile, kicker over title, gold play (places);
        the hook on one line; "Up first"; the emblem row led by the experience pill; last row inside the card: SCHEDULE and the count. Never a second bar. */
     c.className = 'ds-glass ds-gcard pkgl-card pkgl-pick is-compact';
-    c.innerHTML = '<div class="pkgl-r1"><span class="ds-glogo pkgl-lt">' + (GL.mode === 'place' ? glEmb(GL.k, 0) : xpIcon(GL.e)) + '</span><div class="pkgl-tt"><p class="ds-gk">The Farm \u00b7 2027</p><h2 class="ds-gt' + (GL.mode === 'place' ? ' pkgl-gtp' + ((glNm(GL.k) + ' ' + XN(GL.e)).length > 15 ? ' pkgl-gtl' : '') : '') + '">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : XN(GL.e)) + '</h2></div>'
+    c.innerHTML = '<div class="pkgl-r1"><span class="ds-glogo pkgl-lt">' + (GL.mode === 'place' ? glEmb(GL.k, 0) : xpIcon(GL.e)) + '</span><div class="pkgl-tt"><p class="ds-gk">The Farm \u00b7 2027</p><h2 class="ds-gt' + (GL.mode === 'place' ? ' pkgl-gtp' + ((glNm(GL.k) + ' ' + XN(GL.e)).length > 15 ? ' pkgl-gtl' : '') : '') + '">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : (GL.e === 'DJs' ? 'DJ' : XN(GL.e)) + ' guide') + '</h2></div>'
       + (F ? '<button type="button" class="ds-gplay pkgl-play" aria-label="Play ' + esc(glNm(GL.k) + ' ' + XN(GL.e)) + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>' : '') + '</div>'
       + '<button type="button" class="ds-ghook pkgl-hk">' + esc(GL.mode === 'place' ? (glLine(GL.e, GL.k) || glHook(GL.e)) : glHook(GL.e)) + '</button>'
       + (F ? '<button type="button" class="pkgl-up"><i>\u25b6</i> Up first: <b>' + esc(F.n) + '</b> \u00b7 ' + esc(F.w) + '</button>' : '')
       + '<div class="pkgl-embw"><button type="button" class="pkgl-pill" aria-haspopup="true">' + xpIcon(GL.e) + '<span>' + esc(XN(GL.e)) + '</span> \u25be</button><div class="ds-gemb pkgl-emb is-compact">' + L.map(function (k) { var on = k === cur; return '<button type="button" data-glk="' + k + '" aria-pressed="' + on + '" aria-label="' + esc(glNm(k)) + '"' + (k === shw ? ' class="pkgl-at"' : '') + '>' + glEmb(k, on) + '</button>'; }).join('') + '</div></div>'
       + (GL.mode === 'xp' ? '' : '<button type="button" class="pkgl-schrow"><b>Schedule \u2303</b><span>' + esc((GL.mode === 'place' ? 'Thu \u2013 Sun' : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + (glLk(GL.e) === 'art' ? (GL.n === 1 ? ' build' : ' builds') : ' sets') : '')) + '</span></button>')
       + '<div class="pkgl-xpk" hidden>' + GLX.filter(function (x) { return glPlaces(x[0]).length; }).map(function (x) { var ok = GL.mode !== 'place' || glGal(x[0], GL.k).length; return '<button type="button" data-glx="' + x[0] + '"' + (x[0] === GL.e ? ' aria-pressed="true"' : '') + (ok ? '' : ' class="pkgl-off"') + '>' + xpIcon(x[0]) + '<span>' + XN(x[0]) + '</span></button>'; }).join('') + '</div>';
-    var at = $('[data-glk="' + (cur || shw) + '"]', c); if (at) { var row = at.parentNode; row.scrollLeft = Math.max(0, at.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 2); }
+    var row = $('.pkgl-emb', c); if (row) { ['touchstart', 'touchmove', 'touchend', 'touchcancel', 'pointerdown', 'wheel'].forEach(function (n) { row.addEventListener(n, glRowHeld, { passive: true }); }); if (was >= 0) row.scrollLeft = was; else { glRowTo(cur || shw, 1); requestAnimationFrame(function () { if (row.isConnected && !GLROW.down) glRowTo(cur || shw, 1); }); } }   /* once more when Studio's layer has given the buttons their names and widths */
+  }
+  /* Zale Dec 24 21:41 (picture farm_music_guide_which_place_phone_dec24_draft1.jpg, A): in a guide the neighborhood in the photo is lit gold in the row, and the
+     row glides to it. While a finger is on the row, and for a few seconds after, the row stays put and the photo waits (glHold). */
+  var GLROW = { down: 0, t: 0 };
+  function glRowHeld(e) { GLROW.t = Date.now(); if (e.type === 'touchstart') GLROW.down = 1; if (e.type === 'touchend' || e.type === 'touchcancel') GLROW.down = 0; glHold(); }
+  function glRowTo(k, now) {
+    var c = $('.pkgl-card', GL.el), at = c && $('[data-glk="' + k + '"]', c), row = at && at.parentNode; if (!row || !now && (GLROW.down || Date.now() - GLROW.t < 4000)) return;   /* a page just opened always shows its own button */
+    var a = at.getBoundingClientRect(), b = row.getBoundingClientRect(), to = Math.max(0, Math.min(row.scrollWidth - row.clientWidth, Math.round(row.scrollLeft + a.left - b.left - (b.width - a.width) / 2)));
+    if (Math.abs(row.scrollLeft - to) < 3) return;
+    if (now || calm() || !row.scrollTo) row.scrollLeft = to; else row.scrollTo({ left: to, behavior: 'smooth' });
+  }
+  /* the photo turned: only the light moves in the row, the card is not drawn again */
+  function glLit() {
+    var c = $('.pkgl-card', GL.el), k = (glSlides()[GL.i] || {}).k || ''; if (!c) return;
+    $$('.pkgl-emb [data-glk]', c).forEach(function (b) { var on = b.getAttribute('data-glk') === k; if (b.classList.contains('pkgl-at') !== on) b.classList.toggle('pkgl-at', on); }); glRowTo(k);
+    if (window.__dsFarm) window.__dsFarm();   /* the shelf's line names the same neighborhood */
+  }
+  /* the photo's own line ("Lee Fields \u00b7 Cherry Hill 2023") sits low on the photo, in the card's layer, level with the Map button (Studio -1217) */
+  function glCapSeat() {
+    var cap = $('.pkgl-cap', GL.el), c = $('.pkgl-card', GL.el), box = c && c.parentNode; if (!cap || !box) return;
+    if (cap.parentNode !== box) box.insertBefore(cap, c);
+    var R = c.getBoundingClientRect(), B = box.getBoundingClientRect(); if (!R.height) return;
+    var bt = Math.max(0, Math.round(B.bottom - R.top + 26)) + 'px', lf = Math.round(R.left - B.left + 16) + 'px'; if (cap.style.bottom !== bt) cap.style.bottom = bt; if (cap.style.left !== lf) cap.style.setProperty('left', lf, 'important');
+    var mp = $('.s1mp', c), m = mp ? mp.getBoundingClientRect() : null, mw = Math.min(256, m && m.width ? Math.floor(m.left - R.left - 26) : 256) + 'px'; if (cap.style.maxWidth !== mw) cap.style.maxWidth = mw;   /* never under the Map button on a small phone */
   }
   /* Dec 21 (Zale 15:30, Studio -1028): the glass must not cut the band out of the photo. The photo still fills the full height, but a subject that sits low
      (its focus y below the card's top) is lifted: the frame grows taller and moves up, so the faces land above the card. Capped at 40% of the screen */
@@ -2195,7 +2220,7 @@
     if (dz9) { if (dz9.children.length !== dn9) dz9.innerHTML = dn9 ? S.map(function () { return '<i></i>'; }).join('') : ''; [].forEach.call(dz9.children, function (d, j) { var on = j === GL.i; if (d.classList.contains('on') !== on) d.classList.toggle('on', on); }); }
     var cap = $('.pkgl-cap', GL.el);
     var pY = [glNm(z.k).replace(/^The /, ''), z.y].filter(Boolean).join(' ');   /* Dec 20 (Zale via Studio -886): name the act when the photo has one, then place and year: "Thundercat \u00b7 Woods 2015"; wraps to two lines, never cut off */
-    cap.textContent = z.who ? z.who + ' \u00b7 ' + pY : pY;   /* Studio -741: one small line under the dots, never above the card */    glFrontWords(z);
+    cap.textContent = z.who ? z.who + ' \u00b7 ' + pY : pY;   /* Studio -741: one small line under the dots, never above the card */    glFrontWords(z); requestAnimationFrame(glCapSeat); setTimeout(glCapSeat, 360);
   }
   /* Dec 24 (Zale 02:46): on the opening page each hero says where you are looking: "Galaxy Barn MUSIC" and Copy's one line, low on the photo just above the card.
      Tapping the words goes to that place and guide. The card's lit tile follows the hero. */
@@ -2299,12 +2324,13 @@
   function HT9() { return document.documentElement; }
   /* Dec 23 (design_home-299): Home's Summer camp cards open the Farm on their guide. The opener (stub.js, window.__pkFarmGuide) leaves the guide's key here */
   function glAsk() { var a = ''; try { a = sessionStorage.getItem('pkfarm.guide') || ''; if (a) sessionStorage.removeItem('pkfarm.guide'); } catch (e) {} var hit = ''; GLX.forEach(function (x) { if (a && (x[1] === a || x[0].toLowerCase() === a)) hit = x[0]; }); return hit; }
-  function glOn() {
+  /* k: a place asked for before the glass Farm is up. It opens straight on that place; drawing the opening page first only to replace it doubled the freeze on a slow phone (Site QA -38) */
+  function glOn(k) {
     var r = (top() || {}).r; var want = glPhone() && (r === 'hoods' || r === 'hood') && !!M && document.body.contains(M.el);
     if (want === !!GL.on) { if (want) { var ask0 = r === 'hoods' ? glAsk() : ''; if (ask0) glXp(ask0); else glPaint(); } return; }
     GL.on = want ? 1 : 0; HT9().classList.toggle('pkgl-on', !!want);
     if (!want) { HT9().classList.remove('pkgl-half', 'pkgl-full', 'pkgl-front', 'pkgl-sched'); return; }
-    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; var ask = r === 'hoods' ? glAsk() : ''; if (ask) glXp(ask); else glPaint();   /* Zale 19:57: the Farm opens at half, every visit; a guide asked for by name opens on that guide */
+    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; if (k && glPlace(k, '')) return; var ask = r === 'hoods' ? glAsk() : ''; if (ask) glXp(ask); else glPaint();   /* Zale 19:57: the Farm opens at half, every visit; a guide asked for by name opens on that guide */
   }
   function glXp(e) { GL.none = 0; GL.mode = 'xp'; GL.e = e; GL.i = 0; GL.k = ''; GL.half = 0; GL.from = ''; glPaint(); }
   /* Dec 21 (Zale R046): the lens follows you. A place without it opens dimmed but never dead-ends: "No music at the Market. Here's what's on:" and its own tiles */
@@ -2349,7 +2375,7 @@
       glStep(1);
     }, 5200);
   }
-  function glStep(d) { var S = glSlides(); if (S.length < 2) return; GL.i = (GL.i + d + S.length) % S.length; glPhoto(); glSer(); if (GL.mode === 'xp') glCard(); }
+  function glStep(d) { var S = glSlides(); if (S.length < 2) return; GL.i = (GL.i + d + S.length) % S.length; glPhoto(); glSer(); if (GL.mode === 'xp') glLit(); }
   function glSched() {   /* the schedule: the place card (0731) at full height, on this experience; closing it comes back here */
     var k = GL.mode === 'place' ? GL.k : ((glSlides()[GL.i] || {}).k || ''); if (!k) return; if (GL.mode !== 'place') glPlace(k);
     GL.sched = 1; HT9().classList.add('pkgl-sched'); window.__pkGlPass = 1; window.__pkGlTab = glLk(GL.e); if (M) M.cur = k; if ((top() || {}).r === 'hood' && window.__pkPvOpenGl) window.__pkPvOpenGl(k); else go('hood', { h: k }); setTimeout(function () { if (GL.sched && window.__pkPvTall) window.__pkPvTall(); }, 700);
@@ -2357,7 +2383,7 @@
   window.__pkGlassBack = function () { if (!GL.sched) return; GL.sched = 0; window.__pkGlPass = 0; HT9().classList.remove('pkgl-sched'); glPaint(); };
   /* Dec 24 (Site QA -15): a shared link to a place asks for it before the glass Farm is up; it used to fall through to the old place card, which then stayed open
      behind the new one. The glass Farm now comes up first and takes the pick. */
-  window.__pkGlassPick = function (k) { if (window.__pkGlPass) return false; if (!GL.on) glOn(); if (!GL.on) return false; if (GL.mode === 'place' && GL.k === k) return true; glPlace(k, GL.mode === 'front' ? '' : GL.e); return true; };
+  window.__pkGlassPick = function (k) { if (window.__pkGlPass) return false; if (!GL.on) glOn(k); if (!GL.on) return false; if (GL.mode === 'place' && GL.k === k) return true; glPlace(k, GL.mode === 'front' ? '' : GL.e); return true; };
   function glWire(el) {
     el.addEventListener('click', function (ev) {
       var t = ev.target.closest('button'); if (!t || !el.contains(t)) return;
