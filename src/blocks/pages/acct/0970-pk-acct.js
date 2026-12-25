@@ -2117,4 +2117,5 @@
   new MutationObserver(function () {
     if (document.getElementById('pk-acct') || document.getElementById('pk-past')) later();
   }).observe(document.body, { childList: true, subtree: true });
+  later(); /* site_qa-49: this file can arrive after the page is already drawn (coming from Watch or Lineup); nothing else may change then, so paint once now */
 })();

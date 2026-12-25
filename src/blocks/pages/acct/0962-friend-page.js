@@ -191,23 +191,41 @@
             return 'i/y' + y + k + s + '.jpg';
           })
           .concat(y ? [] : own, PO[c.dataset.n] || [], own);
-      (function next() {
-        var u = L.shift();
-        if (!u) return;
+/* ask for every likely file at once and keep the best that exists: one wait, not three in a row (site_qa-49) */
+      var got = L.map(function () {
+          return 0;
+        }),
+        done = false;
+      function settle() {
+        if (done) return;
+        for (var k = 0; k < L.length; k++) {
+          if (got[k] === 0) return;
+          if (got[k]) return use(got[k], L[k]);
+        }
+      }
+      function use(i, u) {
+        done = true;
+        var el = i;
+        if (i.naturalHeight > i.naturalWidth) {
+          el = document.createElement('div'); /* a tall press photo in a wide card: keep the face (the sitewide crop list is made for tall cards) */
+          el.className = 'ff-im';
+          el.style.backgroundImage = 'url("' + u + '")';
+        }
+        c.insertBefore(el, c.firstChild);
+      }
+      L.forEach(function (u, k) {
         var i = new Image();
         i.alt = '';
         i.onload = function () {
-          var el = i;
-          if (i.naturalHeight > i.naturalWidth) {
-            el = document.createElement('div'); /* a tall press photo in a wide card: keep the face (the sitewide crop list is made for tall cards) */
-            el.className = 'ff-im';
-            el.style.backgroundImage = 'url("' + u + '")';
-          }
-          c.insertBefore(el, c.firstChild);
+          got[k] = i;
+          settle();
         };
-        i.onerror = next;
+        i.onerror = function () {
+          got[k] = null;
+          settle();
+        };
         i.src = u;
-      })();
+      });
     });
   }
   /* on a phone the app scrolls inside its own frame, not the window */
@@ -275,6 +293,32 @@
   window.addEventListener('hashchange', function () {
     var a = app();
     if (a && a.state.incoming && /^#\//.test(location.hash)) a.setState({ incoming: null });
+    /* the phone's Back can return to a friend's link while the app is open: read it again */
+    if (a && !a.state.incoming && /^#(top3|yrs)=/.test(location.hash)) {
+      var h = '';
+      try {
+        h = decodeURIComponent(location.hash);
+      } catch (e) {}
+      var t = h.match(/top3=([^&]+)/),
+        y = h.match(/yrs=([\d,]+)/),
+        w = h.match(/who=([^&]+)/);
+      SHOW = null;
+      grab();
+      if (t || y)
+        a.setState({
+          incoming: {
+            top3: t
+              ? t[1].split(';').map(function (x) {
+                  return x.split('|');
+                })
+              : null,
+            yrs: y ? y[1].split(',') : null,
+            who: w ? w[1] : '',
+          },
+          stack: [{ r: 'mine' }],
+        });
+      top();
+    }
     paint();
   });
   var st = document.createElement('style');
