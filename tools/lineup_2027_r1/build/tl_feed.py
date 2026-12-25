@@ -159,6 +159,10 @@ def load():
     return pts, rooms, copy
 
 
+# act-years Lineup marks as not played (lineup-449): no visit on the timeline. The lineup lists follow when Lineup regenerates data.json
+NOT_PLAYED = {('ART-000008', '2012'), ('ART-000447', '2013')}
+
+
 def visits_from_page(slug):
     """each Pickathon visit from the built shelf page: Copy's caption, and the photo and play ids the shelf already shows"""
     p = os.path.join(REPO, 'lx', 'a', slug + '.html')
@@ -264,8 +268,9 @@ def build(art, name, slug, pts, rooms, copy):
         seen[b['text']] = b['source']
         if L: seen_lead[(b['y'], L)] = b['source']
     visits = visits_from_page(slug) if slug else {}
+    visits = {y: v for y, v in visits.items() if (art, y) not in NOT_PLAYED}
     for _y in sorted(LYEARS.get(art, ())):   # a lineup year the page has no row for still counts as a visit
-        if _y not in visits: visits[_y] = {'caption': '', 'sets': [], 'photo': '', 'play': ''}
+        if _y not in visits and (art, str(_y)) not in NOT_PLAYED: visits[_y] = {'caption': '', 'sets': [], 'photo': '', 'play': ''}
     for y, v in sorted(visits.items()):
         beats.append({'date': y, 'y': int(y), 'm': None, 'kind': 'pickathon', 'rank': 0, 'checked': 'yes', 'text': v['caption'],
                       'copy_text': v['caption'], 'source': 'lineup:%s:%s' % (slug, y), 'from': 'shelf', 'dup_of': '',

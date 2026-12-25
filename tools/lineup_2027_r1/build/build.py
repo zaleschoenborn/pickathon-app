@@ -167,14 +167,24 @@ def img(path, w=780, q=74, fmt='JPEG'):
     key = (path, w, fmt)
     if key in _cache:
         return _cache[key]
-    ext = 'png' if fmt == 'PNG' else 'jpg'
+    ext = {'PNG': 'png', 'WEBP': 'webp'}.get(fmt, 'jpg')
+    # Dec 25 (site_qa-29): the year posters and logos have a see-through background; saved as JPEG it came out as black and white blocks.
+    # They are laid on the year's own paper color first (a new name, so no visitor keeps the old copy).
+    _yart = _re.match(r'i/y(\d\d)-(?:poster|logo|circle)\.webp$', str(path)) if fmt == 'JPEG' else None
     _salt = ('|%d' % os.path.getsize(_src(path))) if str(path).startswith('ext/') else ''  # r33: a replaced ext/ file gets a fresh copy
+    if _yart: _salt += '|paper'
     name = 'img/%s.%s' % (hashlib.md5(('%s|%s|%s' % key + _salt).encode()).hexdigest()[:12], ext)
     if not os.path.exists(OUT + name):
         im = Image.open(_src(path))
         if fmt == 'PNG':
             im = im.convert('RGBA'); im.thumbnail((w, w * 3)); im.save(OUT + name, 'PNG', optimize=True)
+        elif fmt == 'WEBP':
+            im = im.convert('RGBA'); im.thumbnail((w, w * 3)); im.save(OUT + name, 'WEBP', quality=90, alpha_quality=95, method=6)
         else:
+            if _yart:
+                _yb = d['yearBrand'].get(('19' if _yart.group(1) == '99' else '20') + _yart.group(1)) or {}
+                im = im.convert('RGBA'); _pc = _yb.get('band') if _yart.group(1) == '12' else _yb.get('paper')   # 2012's art is pale: it sits on that year's brown, as on its badge
+                _bg = Image.new('RGBA', im.size, _pc or '#F2EDE3'); _bg.alpha_composite(im); im = _bg
             im = im.convert('RGB'); im.thumbnail((w, w * 3)); im.save(OUT + name, 'JPEG', quality=q, optimize=True, progressive=True)
     _cache[key] = name
     return name

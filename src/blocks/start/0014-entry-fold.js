@@ -127,7 +127,7 @@
     B.classList.add('ds-fold');
     var l2 = B.querySelector('.lub2'), y = B.querySelector('.lub-y img');
     var fy = document.createElement('div'); fy.className = 'lub-fy';
-    fy.innerHTML = (y ? '<img alt="" src="' + y.getAttribute('src') + '">' : '') + '<p class="lub-ser"></p>';
+    fy.innerHTML = (y ? '<img alt="" loading="lazy" src="' + y.getAttribute('src') + '">' : '') + '<p class="lub-ser"></p>';
     fy.querySelector('.lub-ser').textContent = series(lu);
     l2.insertBefore(fy, l2.firstChild);
     var sel = document.createElement('p'); sel.className = 'lub-sel';

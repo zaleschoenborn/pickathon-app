@@ -942,7 +942,7 @@
       var y27 = lu.classList.contains('ss-lu27'), yr = y27 ? '2027' : (lu.dataset.y || ''), bdg = op && op.querySelector('.ss-bdg');
       var IF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>', IP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>', IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
       var B = document.createElement('div'); B.className = 'lub' + (y27 ? ' y27' : '');
-      B.innerHTML = '<div class="lub1"><span class="lub-y">' + (bdg ? '<img src="' + bdg.getAttribute('src') + '" alt="">' : '') + '<b>' + yr + '</b></span>' +
+      B.innerHTML = '<div class="lub1"><span class="lub-y">' + (bdg ? '<img loading="lazy" src="' + bdg.getAttribute('src') + '" alt="">' : '') + '<b>' + yr + '</b></span>' +
         (y27 && vw ? '<div class="lub-sw" role="tablist" aria-label="View"><i class="lub-pl"></i><button type="button" role="tab" data-v="lu" aria-selected="true">' + IP + '<span>Lineup</span></button><button type="button" role="tab" data-v="sch" aria-selected="false">' + IC + '<span>Schedule</span></button></div>' : '') +
         '<button type="button" class="lub-f" aria-expanded="false" aria-label="Filter">' + IF + '<i class="lub-n"></i></button></div>' +
         '<div class="lub2"><div class="lub-tw"><small class="lub-k"></small><span class="lub-nm" hidden></span><span class="lub-tl"><button type="button" class="lub-t"></button><i class="lub-m"></i></span></div><span class="lub-c"></span></div><div class="lub-pr"><i></i></div>' +
