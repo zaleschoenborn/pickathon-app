@@ -69,6 +69,13 @@
   html.pg-home-toprow-on:has(.pg-home-toprow) #pk-apptop {
     display: none;
   }
+  /* the same buttons fade while a section's heading, its line or the press quote is under them (set in 1140); keyboard focus keeps them */
+  html.pg-home-words #pk-apptop:not(:has(:focus-visible)) {
+    opacity: 0;
+  }
+  html.pg-home-words #pk-apptop:not(:has(:focus-visible)) button {
+    pointer-events: none;
+  }
   /* on Home the site header (phone browser) stays away: it sets its own display inline, so it is taken out of the flow and hidden */
   html:has(.pg-home-toprow) #root .pkp > header {
     position: absolute;

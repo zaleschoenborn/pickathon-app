@@ -421,6 +421,13 @@ window.pkClimbRank = function (C, dd) {
     });
   })();
   function toStep3() {
+    /* Dec 25 (Zale, get_involved-63, supersedes Dec 20 and 24): an unfinished order opens the step it was left on */
+    if (window.__pkTkHalf && window.__pkTkHalf()) {
+      window.__pkTkIn = 1;
+      if (/^#\/tickets\/?$/.test(location.hash || '')) location.replace('#/tickets/days');
+      else location.hash = '#/tickets/days';
+      return true;
+    }
     /* Dec 11 (Zale): past the days already? The Tickets tab drops you back into the step you left (People, Sleep, Travel, Extras, Checkout). */
     try {
       var o1 = JSON.parse(window.localStorage.getItem('pk27order') || 'null'),
@@ -810,6 +817,7 @@ window.pkClimbRank = function (C, dd) {
     /* speed (Dec 9): phones held upright load a copy of each hero photo cut to the part a phone shows (pf/hero/, about 70% lighter);
        turning the phone sideways swaps back to the full photo (heroFull below) */
     var heroSrc = function (x) {
+      if (window.__pkHeroSrc) return window.__pkHeroSrc(x);
       return heroCrop()
         ? 'pf/hero/' +
             x.i
@@ -832,6 +840,7 @@ window.pkClimbRank = function (C, dd) {
           esc(x.i) +
           '" onerror="this.onerror=null;this.src=this.dataset.full" alt=""' +
           (x.p ? ' style="object-position:' + x.p + '"' : '') +
+          (x.f ? ' data-fp="' + x.f + '"' : '') +
           (k ? ' loading="lazy"' : ' fetchpriority="high" loading="eager"') +
           ' decoding="async">'
         );
@@ -3697,7 +3706,7 @@ window.pkClimbRank = function (C, dd) {
       'DJs',
       '@i/xp6-djs.jpg|73% 68%' /* PHO-0044071 Jaime Delacruz, Windmill 2026, Zale 5 */,
       'DJs',
-      'After the last band, dancing under the Windmill’s lights.',
+      'Dancing between the bands, and long after the last one.',
     ],
     [
       'Camping',
@@ -4945,6 +4954,7 @@ window.pkClimbRank = function (C, dd) {
       if (!f) return;
       if (I.getAttribute('data-src')) I.setAttribute('data-src', f);
       else if (I.getAttribute('src') !== f) I.src = f;
+      if (I.getAttribute('data-fp')) I.style.objectPosition = I.getAttribute('data-fp');
     });
     window.removeEventListener('resize', heroFull);
   });
@@ -5104,6 +5114,35 @@ window.pkClimbRank = function (C, dd) {
       if (Math.abs((parseFloat(root.style.getPropertyValue('--cc' + q[0] + 'h')) || 0) - h) > 1) root.style.setProperty('--cc' + q[0] + 'h', h + 'px');
     });
   }
+  /* Dec 25: the floating Search and Tickets buttons covered the line under each section heading on phones. They fade while a heading, its
+     line or the press quote passes under them, and come back over the photos (html.pg-home-words, styled in 1146). Removed or hidden
+     blocks report "not there", so the class clears itself when Home goes. */
+  var wordsIO, wordsTop, wordsUnder;
+  function keepOffWords() {
+    var box = document.getElementById('pk-scroll-phone');
+    if (!box || !window.IntersectionObserver) return;
+    var strip = 64, /* the buttons end 52px down */
+      h = box.clientHeight;
+    if (h <= strip) return;
+    if (!wordsIO || wordsTop !== h) {
+      if (wordsIO) wordsIO.disconnect();
+      wordsTop = h;
+      wordsUnder = new Set();
+      wordsIO = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            wordsUnder[e.isIntersecting ? 'add' : 'delete'](e.target);
+          });
+          document.documentElement.classList.toggle('pg-home-words', wordsUnder.size > 0);
+        },
+        { root: box, rootMargin: '0px 0px -' + (h - strip) + 'px 0px' }
+      );
+    }
+    /* observing a block twice does nothing, so new blocks after a redraw are simply added */
+    root.querySelectorAll('.h2-bt, .h2-s5head, .h2-pq, .h2-s6l').forEach(function (e) {
+      wordsIO.observe(e);
+    });
+  }
   function vars() {
     if (!root) return;
     /* Home's top row (1146): while it is on screen the app's floating Search and Tickets buttons stay away; scrolled off, they return */
@@ -5115,6 +5154,7 @@ window.pkClimbRank = function (C, dd) {
       });
       tr._io.observe(tr);
     }
+    keepOffWords();
     var desk = window.innerWidth >= 1200,
       scr,
       tl = 0;
