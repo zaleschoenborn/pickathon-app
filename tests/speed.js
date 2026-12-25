@@ -131,9 +131,10 @@ async function runProfile(browser, base, name, pages, problems, numbers) {
     return a;
   };
   const guard = (pr) => Promise.race([pr, new Promise((_, no) => setTimeout(() => no(new Error('no answer in 45 s; skipped')), 45000))]); // one stuck page must not stop the run
+  const clean = async () => { await Promise.race([page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 }).then(() => page.waitForTimeout(2500)).then(() => page.evaluate(IP.hook)), new Promise((r) => setTimeout(r, 70000))]).catch(() => {}); }; // Farm place pages keep the phone busy and slow every page after them
   const measureNav = async (t, mode) => {
     const isMap = t.r === 'hoods' || t.mapTap;
-    const cap = 20000;
+    const cap = 12000;
     if (t.mapTap) { await page.evaluate(() => { window.__app.reset('home'); window.scrollTo(0, 0); }); await page.waitForTimeout(1500); }
     const from = seq; const t0 = await page.evaluate(() => performance.now());
     if (!t.mapTap) await page.evaluate((t) => { const A = window.__app; A.reset('home'); window.scrollTo(0, 0); if (t.r !== 'home') A.go(t.r, t.p || {}); if (t.st) A.setState(t.st); }, t);
@@ -189,8 +190,8 @@ async function runProfile(browser, base, name, pages, problems, numbers) {
     if (cssTotal - cssUsed > 100 * 1024) problems.push({ sub: 'unused-code', id: 'home (site opens)', prof: name, mode: 'first visit', m: kb(cssTotal - cssUsed) + ' KB of ' + kb(cssTotal) + ' KB style rules unused on the first screen', val: cssTotal - cssUsed, win: Math.round((cssTotal - cssUsed) / 1024 / 1024 * 400) });
   }
   // map from a cold start: the very first tap after the site opens
-  const coldMap = await measureNav({ id: 'map (cold start)', r: 'hoods', p: {} }, 'first visit'); await record({ id: 'map (cold start)', r: 'hoods', p: {} }, 'first visit', coldMap);
-  for (const t of pages) { if (t.id === 'hoods') continue; log(name + ' first visit: ' + t.id); try { await record(t, 'first visit', await guard(measureNav(t, 'first visit'))); } catch (e) { problems.push({ sub: 'content', id: t.id, prof: name, mode: 'first visit', m: 'measurement crashed: ' + String(e.message).slice(0, 80), win: 0 }); } }
+  const isMapPage = (t) => /^hood|^map/.test(t.id); // Farm pages jam the tab for every page after them (Dec 24): measured last, on their own
+  for (const t of pages) { if (isMapPage(t)) continue; log(name + ' first visit: ' + t.id); try { await record(t, 'first visit', await guard(measureNav(t, 'first visit'))); } catch (e) { problems.push({ sub: 'content', id: t.id, prof: name, mode: 'first visit', m: 'measurement crashed: ' + String(e.message).slice(0, 80), win: 0 }); await clean(); } }
 
   // REPEAT VISIT: the service worker is installed and has cached what it keeps.
   await page.evaluate(async () => { try { await navigator.serviceWorker.ready; } catch (e) {} });
@@ -202,8 +203,7 @@ async function runProfile(browser, base, name, pages, problems, numbers) {
     log(name + ': service worker cache settled at ' + last + ' files'); }
   log(name + ': repeat visit');
   const fromW = seq; await entry('repeat visit');
-  const wMap = await measureNav({ id: 'map (cold start)', r: 'hoods', p: {} }, 'repeat visit'); await record({ id: 'map (cold start)', r: 'hoods', p: {} }, 'repeat visit', wMap);
-  for (const t of pages.filter((t) => t.id !== 'hoods').slice(0, QUICK ? 6 : 16)) { log(name + ' repeat visit: ' + t.id); try { await record(t, 'repeat visit', await guard(measureNav(t, 'repeat visit'))); } catch (e) { log('  skipped: ' + String(e.message).slice(0, 60)); } }
+  for (const t of pages.filter((t) => !isMapPage(t)).slice(0, QUICK ? 6 : 16)) { log(name + ' repeat visit: ' + t.id); try { await record(t, 'repeat visit', await guard(measureNav(t, 'repeat visit'))); } catch (e) { log('  skipped: ' + String(e.message).slice(0, 60)); await clean(); } }
   // service-worker cache gaps: own files fetched on the repeat visit that no cache holds (pages, data and the map page are fresh-from-network by Zale's rule, but must still be saved for offline)
   const urls = [...new Set(window_(fromW).filter((r) => own(r.url) && !r.fail && r.status === 200 && !/sw\.js/.test(r.url)).map((r) => r.url))];
   const miss = await page.evaluate(async (urls) => { const out = []; for (const u of urls) { try { if (!(await caches.match(u, { ignoreVary: true }))) out.push(u); } catch (e) {} } return out; }, urls);
@@ -212,7 +212,8 @@ async function runProfile(browser, base, name, pages, problems, numbers) {
   for (const u of miss.slice(0, 12)) problems.push({ sub: 'not-cached', id: 'service worker', prof: name, mode: 'repeat visit', m: 'not kept by the service worker (re-downloaded on repeat visits, missing offline' + (missSize(u) ? ', ' + kb(missSize(u)) + ' KB' : '') + '): ' + u.slice(base.length, base.length + 70), val: missSize(u), win: Math.max(50, Math.round(missSize(u) / P.net.downloadThroughput * 1000)) });
   if (miss.length > 12) problems.push({ sub: 'not-cached', id: 'service worker', prof: name, mode: 'repeat visit', m: '…and ' + (miss.length - 12) + ' more files not kept by the service worker', win: 0 });
   for (const u of [...new Set(bypass)].slice(0, 5)) problems.push({ sub: 'not-cached', id: 'service worker', prof: name, mode: 'repeat visit', m: 'request skipped the service worker on a repeat visit: ' + u.slice(base.length, base.length + 70), win: 100 });
-  await ctx.close();
+  for (const t of [{ id: 'the Farm (map)', r: 'hoods', p: {} }, { id: 'hood:woods', r: 'hood', p: { h: 'woods' } }]) { log(name + ' last: ' + t.id); try { await record(t, 'repeat visit', await guard(measureNav(t, 'repeat visit'))); } catch (e) { problems.push({ sub: 'usable', id: t.id, prof: name, mode: 'repeat visit', m: 'the page stopped answering for 45 s', val: 45000, win: 45000 }); log('  jammed'); } }
+  await Promise.race([ctx.close(), new Promise((r) => setTimeout(r, 15000))]).catch(() => {});
 }
 
 exports.run = async (browser, base, opts = {}) => {
