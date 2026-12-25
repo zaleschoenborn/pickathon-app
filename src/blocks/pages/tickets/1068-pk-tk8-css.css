@@ -2215,3 +2215,50 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
     display: none;
   }
 }
+
+/* Dec 24 (Zale 22:40: "day prices are cut off on a sideways phone"): a phone on its side is about 390 tall, and the photo, the
+   Questions line and the bar left the choices a 160px window, so the price line under the days sat out of sight. The photo
+   becomes a title strip, the gaps tighten, and the choices fade at the foot while more is below. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) {
+  #tk7 .t8-page .t8-hero,
+  #tk7 .t8-page.t8-p-plan .t8-hero {
+    height: 60px;
+    min-height: 0;
+    flex-basis: 60px;
+  }
+  #tk7 .t8-page .t8-cap {
+    bottom: 8px;
+  }
+  /* the strip is one line tall: the step count gives way to the question, which starts right of the Back disc */
+  #tk7 .t8-page .t8-strip .t8-where {
+    display: none;
+  }
+  #tk7 .t8-page:not(.t8-p-days) .t8-cap {
+    padding-left: 56px;
+  }
+  #tk7 .t8-page .t8-body {
+    padding-top: 8px;
+  }
+  /* the Questions line gives its room to the choices while the phone is sideways; it is back when the phone is upright */
+  #tk7 .t8-page .t8-askl {
+    padding-top: 0;
+  }
+  #tk7 .t8-page .t8-askl > * {
+    display: none;
+  }
+  /* use the width: the page and its bar go from 470 to 720 wide, so the price note is two lines, not four */
+  #tk7 .t8-page {
+    max-width: 720px;
+  }
+  #tk7 .t8-page .t8-body .t8-link + .t8-link {
+    margin-left: 28px;
+  }
+  #tk7 .t8-bar {
+    left: max(0px, calc(50% - 360px));
+    right: max(0px, calc(50% - 360px));
+  }
+  #tk7 .t8-page .t8-below {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+  }
+}
