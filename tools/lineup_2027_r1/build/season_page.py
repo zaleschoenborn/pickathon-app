@@ -169,7 +169,7 @@ def season_page(y):
     nowL = [x['n'] for x in sorted(music, key=lambda x: (-(TNw[x['n']] or 0), _po[x['n']]))] if measured else [x['n'] for x in music]
     _feat = set(nowL[:8]) if measured else set()   # the featured eight: top eight by peak (design_studio-1147)
     names = []
-    for n in (thenL[:9] + (nowL[:9] if measured else thenL[9:11])):   # Dec 20 (ds-801 #4): the phone shows nine each way, as the mock  # phone shows the top four (clear of the ring)
+    for n in (thenL[:24] + (nowL[:9] if measured else [])):   # Dec 24 (ds-1216, Zale 14:21 and 14:34): the bill runs to 24 names in booking order, the cover cuts to fit; today's top names stay in the list, after them.   # Dec 20 (ds-801 #4): the phone shows nine each way, as the mock  # phone shows the top four (clear of the ring)
         if n not in names: names.append(n)
     tr = {n: (thenL.index(n) if n in thenL else 99) for n in names}; nr = {n: (nowL.index(n) if n in nowL else 99) for n in names}
     _vt = max([TB[n] for n in names] + [TNw[n] or 0 for n in names] + [2.5])
@@ -372,7 +372,7 @@ def lineup27_page(y):
     sl = [s for s in YREEL.get(y, []) if s.get('i')][:6]
     bill = [a for a in allb if lu_of(a) == 'music']
     bill = sorted(bill, key=lambda a: (a.get('t') or 9, allb.index(a)))
-    top = [a['n'] for a in bill[:10]]
+    top = [a['n'] for a in bill[:24]]   # Dec 24 (ds-1216): the cover cuts to fit
     _t27 = {a['n']: a.get('t') or 4 for a in bill}
     def zt(r): return [30, 26, 23, 21, 19, 18, 17, 16][r] if r < 8 else 15
     sp, yy, yp_ = '', 0.0, 0.0
