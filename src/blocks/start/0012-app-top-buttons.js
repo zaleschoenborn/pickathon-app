@@ -271,7 +271,12 @@
     var off = { bk: home || ownBack || isBase(), sr: H.classList.contains('pkgl-on'), tk: tix };   /* the Farm's top right is the ticket alone (opening pages, Zale Dec 24 14:34); search stood hidden under it, its rim showing */
       /* what the page itself says is off; the rest is checked for a control already in the spot */
     var spots = r + '|' + home + '|' + tix + '|' + window.innerWidth;
-    if (bar._spots !== spots) { bar._spots = spots; [].forEach.call(bar.querySelectorAll('button'), function (x) { x._at = null; }); }
+    if (bar._spots !== spots) { bar._spots = spots; 
+      /* a new page: first put every button the page allows back in the row, then measure. A button still hidden from the last page would let its neighbor
+         slide over, and the neighbor would be measured in the wrong spot (Site QA -21: Search on Watch's search field, after the Farm) */
+      [].forEach.call(bar.querySelectorAll('button'), function (x) { var h = !!off[x.classList[0]]; if (x.hidden !== h) x.hidden = h; x._at = null; });
+      [].forEach.call(bar.querySelectorAll('button'), function (x) { if (x.hidden) return; var b = x.getBoundingClientRect(); if (b.width) x._at = { left: b.left, top: b.top, width: b.width, height: b.height }; });
+    }
     /* Yield: where the page still draws its own control in the same spot (Farm's Back, Tickets and Listen; Watch's search field),
        ours steps aside so nothing doubles or covers it. The owner moves theirs to R001; then ours shows. */
     [].forEach.call(bar.querySelectorAll('button'), function (x) {
@@ -279,7 +284,7 @@
       if (off[k]) { if (!x.hidden) x.hidden = true; return; }
       /* where the button stands: measured once per page and width, while it shows. (Dec 24, Site QA -15: this used to unhide, hide and measure every
          button on each run, which made the browser restyle the whole page several times a second and froze phones on the Farm's place pages.) */
-      if (!x._at) { if (x.hidden) x.hidden = false; var b0 = x.getBoundingClientRect(); if (b0.width) x._at = { left: b0.left, top: b0.top, width: b0.width, height: b0.height }; }
+      if (!x._at) { bar._spots = ''; if (x.hidden) x.hidden = false; var b0 = x.getBoundingClientRect(); if (b0.width) x._at = { left: b0.left, top: b0.top, width: b0.width, height: b0.height }; }
       var r = x._at, own = null;
       if (!r) return;
       try {
@@ -326,6 +331,7 @@
     var seen = H.className, due = 0;
     var soon = function () { if (due) return; due = requestAnimationFrame(function () { due = 0; seen = H.className; sync(); seen = H.className; }); };
     new MutationObserver(function () { if (H.className !== seen) soon(); }).observe(H, { attributes: true, attributeFilter: ['class'] });
+    setInterval(function () { if (!document.hidden) soon(); }, 2000);   /* a page can draw its own control late, with no class change and no tap */
     ['click', 'touchend'].forEach(function (k) { document.addEventListener(k, function () { setTimeout(soon, 80); setTimeout(soon, 600); }, { capture: true, passive: true }); });
   } catch (e) {}
   if (document.readyState !== 'loading') sync();
