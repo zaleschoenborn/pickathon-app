@@ -2215,7 +2215,7 @@
     if (dz9) { if (dz9.children.length !== dn9) dz9.innerHTML = dn9 ? S.map(function () { return '<i></i>'; }).join('') : ''; [].forEach.call(dz9.children, function (d, j) { var on = j === GL.i; if (d.classList.contains('on') !== on) d.classList.toggle('on', on); }); }
     var cap = $('.pkgl-cap', GL.el);
     var pY = [glNm(z.k).replace(/^The /, ''), z.y].filter(Boolean).join(' ');   /* Dec 20 (Zale via Studio -886): name the act when the photo has one, then place and year: "Thundercat \u00b7 Woods 2015"; wraps to two lines, never cut off */
-    cap.textContent = z.who ? z.who + ' \u00b7 ' + pY : pY;   /* Studio -741: one small line under the dots, never above the card */    glFrontWords(z); glCapSeat(); requestAnimationFrame(glCapSeat); setTimeout(glCapSeat, 360);
+    cap.textContent = z.who ? z.who + ' \u00b7 ' + pY : pY;   /* Studio -741: one small line under the dots, never above the card */    glFrontWords(z); requestAnimationFrame(glCapSeat); setTimeout(glCapSeat, 360);
   }
   /* Dec 24 (Zale 02:46): on the opening page each hero says where you are looking: "Galaxy Barn MUSIC" and Copy's one line, low on the photo just above the card.
      Tapping the words goes to that place and guide. The card's lit tile follows the hero. */
@@ -2317,12 +2317,13 @@
   function HT9() { return document.documentElement; }
   /* Dec 23 (design_home-299): Home's Summer camp cards open the Farm on their guide. The opener (stub.js, window.__pkFarmGuide) leaves the guide's key here */
   function glAsk() { var a = ''; try { a = sessionStorage.getItem('pkfarm.guide') || ''; if (a) sessionStorage.removeItem('pkfarm.guide'); } catch (e) {} var hit = ''; GLX.forEach(function (x) { if (a && (x[1] === a || x[0].toLowerCase() === a)) hit = x[0]; }); return hit; }
-  function glOn() {
+  /* k: a place asked for before the glass Farm is up. It opens straight on that place; drawing the opening page first only to replace it doubled the freeze on a slow phone (Site QA -38) */
+  function glOn(k) {
     var r = (top() || {}).r; var want = glPhone() && (r === 'hoods' || r === 'hood') && !!M && document.body.contains(M.el);
     if (want === !!GL.on) { if (want) { var ask0 = r === 'hoods' ? glAsk() : ''; if (ask0) glXp(ask0); else glPaint(); } return; }
     GL.on = want ? 1 : 0; HT9().classList.toggle('pkgl-on', !!want);
     if (!want) { HT9().classList.remove('pkgl-half', 'pkgl-full', 'pkgl-front', 'pkgl-sched'); return; }
-    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; var ask = r === 'hoods' ? glAsk() : ''; if (ask) glXp(ask); else glPaint();   /* Zale 19:57: the Farm opens at half, every visit; a guide asked for by name opens on that guide */
+    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; if (k && glPlace(k, '')) return; var ask = r === 'hoods' ? glAsk() : ''; if (ask) glXp(ask); else glPaint();   /* Zale 19:57: the Farm opens at half, every visit; a guide asked for by name opens on that guide */
   }
   function glXp(e) { GL.none = 0; GL.mode = 'xp'; GL.e = e; GL.i = 0; GL.k = ''; GL.half = 0; GL.from = ''; glPaint(); }
   /* Dec 21 (Zale R046): the lens follows you. A place without it opens dimmed but never dead-ends: "No music at the Market. Here's what's on:" and its own tiles */
@@ -2375,7 +2376,7 @@
   window.__pkGlassBack = function () { if (!GL.sched) return; GL.sched = 0; window.__pkGlPass = 0; HT9().classList.remove('pkgl-sched'); glPaint(); };
   /* Dec 24 (Site QA -15): a shared link to a place asks for it before the glass Farm is up; it used to fall through to the old place card, which then stayed open
      behind the new one. The glass Farm now comes up first and takes the pick. */
-  window.__pkGlassPick = function (k) { if (window.__pkGlPass) return false; if (!GL.on) glOn(); if (!GL.on) return false; if (GL.mode === 'place' && GL.k === k) return true; glPlace(k, GL.mode === 'front' ? '' : GL.e); return true; };
+  window.__pkGlassPick = function (k) { if (window.__pkGlPass) return false; if (!GL.on) glOn(k); if (!GL.on) return false; if (GL.mode === 'place' && GL.k === k) return true; glPlace(k, GL.mode === 'front' ? '' : GL.e); return true; };
   function glWire(el) {
     el.addEventListener('click', function (ev) {
       var t = ev.target.closest('button'); if (!t || !el.contains(t)) return;
