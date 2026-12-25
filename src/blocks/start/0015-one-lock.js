@@ -65,7 +65,8 @@
     /* THE COVER on the phone (Zale Dec 23 02:30 "Yes"; design_specs/cover_standard_dec23_draft1.md): the panel is not glass any more. The gold line and the
        headline stand on the poster and stay with it; the sheet slides up over them. The sheet's edge shows its handle and the first row, frosted gray;
        the choices wait in the bar until it locks. --cv runs 0 (open) to 1 (the sheet has reached the headline's top). */
-    '.s1op.cv:not(#z#z#z#z){height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px) - 58px)!important}' +
+    /* Dec 25 (Zale 08:48, "I've seen old pages"): with the player bar up the cover lost its whole height and three names of the bill. It now gives up half, so it ends just above the bar */
+    '.s1op.cv:not(#z#z#z#z){height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px)*.5 - 58px)!important}' +
     '.s1c.cv:not(#z#z#z#z){left:20px!important;right:20px!important;bottom:16px!important;padding:0!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important}' +
     '.s1c.cv::before,.s1c.cv::after{content:none!important}' +
     '.s1c.cv>*:not(.cvk):not(.cvh):not(#z#z#z){display:none!important}' +
@@ -150,7 +151,8 @@
     var cb = Math.round(f.op.getBoundingClientRect().bottom - C.getBoundingClientRect().top + 14) + 'px'; if (f.cb !== cb) { f.cb = cb; f.op.style.setProperty('--ds-capb', cb); }
   }
   /* the cover: the band on screen is the lit name in the bill; the photo changes by itself, so this looks again twice a second */
-  function lit(f) { var who = ((f.op.querySelector('.gl-pf b,.sx-glpf b') || {}).textContent || '').trim().toLowerCase(); if (f.who === who) return; f.who = who; [].forEach.call(f.op.querySelectorAll('.ss-r .ssn,.gl-nm>b'), function (q) { q.classList.toggle('cvon', !!who && (q.getAttribute('data-an') || q.textContent || '').trim().toLowerCase() === who); }); }
+  function lit(f) { var who = ((f.op.querySelector('.gl-pf b,.sx-glpf b') || {}).textContent || '').trim().toLowerCase(); if (f.who === who) return; f.who = who; [].forEach.call(f.op.querySelectorAll('.ss-r .ssn,.gl-nm>b'), function (q) { q.classList.toggle('cvon', !!who && (q.getAttribute('data-an') || q.textContent || '').trim().toLowerCase() === who); }); if (window.__cvPass) window.__cvPass(); }
+  window.__cvLit = function () { L.forEach(function (f) { if (f.h && f.op.isConnected && f.op.offsetHeight) lit(f); }); };   /* called by the page in the frame the photo changes */
   setInterval(function () { if (document.hidden) return; L.forEach(function (f) { if (f.h && f.op.isConnected && f.op.offsetHeight) lit(f); }); }, 500);
   var S = window.__s1LkS = { any: false, ns: false, pm: 0 };
   function move(f) {

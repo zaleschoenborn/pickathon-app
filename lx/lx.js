@@ -1530,7 +1530,7 @@ function pkPick(box, opt) {
         var on = op.querySelector('.ss-ph.on'), k = [].indexOf.call(ph, on);
         [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === k); });
         var n = !vid.hidden && vid._n ? vid._n : (on ? on.dataset.n || '' : '');
-        if (n !== cur || !C._bl && BL && BL._d) { cur = n; C._bl = !!(BL && BL._d); var pf = ON.querySelector('.gl-pf'); pf.querySelector('b').textContent = n; pf.querySelector('small').textContent = n ? line(n) : ''; pf.hidden = !n;
+        if (n !== cur || !C._bl && BL && BL._d) { cur = n; C._bl = !!(BL && BL._d); var pf = ON.querySelector('.gl-pf'); pf.querySelector('b').textContent = n; pf.querySelector('small').textContent = n ? line(n) : ''; pf.hidden = !n; try { if (window.__cvLit) window.__cvLit(); } catch (x) {}
           var pb = ON.querySelector('.gl-p'); pb.hidden = !n || !cardOf(n); pb.setAttribute('aria-label', 'Play ' + n); }
         var m = api(); if (m) { var T = m.title(), f = T.title !== 'All music' && T.title !== 'Everything' ? T.title + (T.more ? ' ' + T.more : '') : '', vis = [].filter.call(lu.querySelectorAll('.ss-c[data-an]' + (y27 ? '[data-lu="music"]' : '')), function (x) { return !x.hidden; }),
             lc = (f ? f + ' \u00b7 ' + vis.length : vis.length + ' acts'), le = C.querySelector('.gl-lc'); if (le.textContent !== lc) le.textContent = lc;
