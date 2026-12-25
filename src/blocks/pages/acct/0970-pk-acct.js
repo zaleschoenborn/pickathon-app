@@ -1152,7 +1152,7 @@
     }
     if (window.__pkFriend) window.__pkFriend.paint();
     if (window.__pkBingo) window.__pkBingo.paint(!!ME);
-    if (window.__pkStage) window.__pkStage.paint();
+    if (window.__pkStage) window.__pkStage.paint(!!(ME && ME.order));
     sizeBtns();
     fillCards();
   }
