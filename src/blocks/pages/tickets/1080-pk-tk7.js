@@ -3697,7 +3697,7 @@
       var
         stepNm = U.step === 'plan' ? 'Review' : NAMES[U.step] || 'Days',
         NEW = [
-          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.', 'i/ppl/tk8-new-farm.jpg' /* Dec 24 (draft2 N1): PHO-0024449, the Paddock at night; Zale: the best of the weekend, lead with music */ /* PHO-0033815, the Woods by day 2025, Zale 5 (design_studio-875) */],
+          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.', 'i/ppl/tk8-new-farm.jpg' /* Dec 24 (draft2 N1): PHO-0042462, two campers arriving through the cedar gateway 2026; Zale Dec 24: excellent for this card */ /* PHO-0033815, the Woods by day 2025, Zale 5 (design_studio-875) */],
           ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, with stages, bars and hideouts spread among them. Almost every act plays two sets, on two stages, so you can catch who you missed.', 'i/ppl/tk8-new-hoods.jpg' /* Dec 24 (draft2 N2): PHO-0048739, the Courtyard at night */ /* PHO-0026905, Windmill by day 2024, Zale 5 */],
           ['Camping is included', 'The 3-Day and 4-Day passes include a tent spot in the forest, a walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk8-new-camp.jpg' /* Dec 24 (draft2 N3): PHO-0055414, the hammock with a book */ /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
           ['Getting in', 'Park at the Welcome Lot and take the shuttle to the gate, ride MAX to the shuttle stop, or bike in on the Springwater Corridor.', 'i/ppl/tk-new-in.jpg' /* PHO-0032784, the Farmhouse gate 2025, Zale 5 */],

@@ -810,6 +810,7 @@ window.pkClimbRank = function (C, dd) {
     /* speed (Dec 9): phones held upright load a copy of each hero photo cut to the part a phone shows (pf/hero/, about 70% lighter);
        turning the phone sideways swaps back to the full photo (heroFull below) */
     var heroSrc = function (x) {
+      if (window.__pkHeroSrc) return window.__pkHeroSrc(x);
       return heroCrop()
         ? 'pf/hero/' +
             x.i
@@ -832,6 +833,7 @@ window.pkClimbRank = function (C, dd) {
           esc(x.i) +
           '" onerror="this.onerror=null;this.src=this.dataset.full" alt=""' +
           (x.p ? ' style="object-position:' + x.p + '"' : '') +
+          (x.f ? ' data-fp="' + x.f + '"' : '') +
           (k ? ' loading="lazy"' : ' fetchpriority="high" loading="eager"') +
           ' decoding="async">'
         );
@@ -3697,7 +3699,7 @@ window.pkClimbRank = function (C, dd) {
       'DJs',
       '@i/xp6-djs.jpg|73% 68%' /* PHO-0044071 Jaime Delacruz, Windmill 2026, Zale 5 */,
       'DJs',
-      'After the last band, dancing under the Windmill’s lights.',
+      'Dancing between the bands, and long after the last one.',
     ],
     [
       'Camping',
@@ -4945,6 +4947,7 @@ window.pkClimbRank = function (C, dd) {
       if (!f) return;
       if (I.getAttribute('data-src')) I.setAttribute('data-src', f);
       else if (I.getAttribute('src') !== f) I.src = f;
+      if (I.getAttribute('data-fp')) I.style.objectPosition = I.getAttribute('data-fp');
     });
     window.removeEventListener('resize', heroFull);
   });

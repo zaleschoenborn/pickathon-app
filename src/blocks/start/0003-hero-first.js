@@ -4,46 +4,47 @@
    The list is Zale's Dec 23 reel (29 photos). Upright phones get the copy cut to the part a phone shows (pf/hero/). */
 (function () {
   /* Dec 23 (Zale's 29 picks, photo_catalog-496, home_hero_reel_dec23_draft1.csv). Each visit shows a set walk of eight
-     (rules below). p is the photo's focus point. ph: 0 = too dark under the phone headline, so upright phones skip it
-     (the Nov 22 panel rule). Copies made by work/design_home/hero_reel_site/make_hero_reel_v1.py. */
+     (rules below). p is the laptop position. Dec 25 (Zale 08:24: zoom out, subject above the words): an upright phone shows the photo
+     only in the space above the headline, so it sees about half of its width, not a third; h is its position there, set by eye. Copies made by work/design_home/hero_reel_site/make_hero_reel_v1.py. */
   var A = [
-    { i: 'i/hr06-woods-feufollet-2022.jpg', p: '50% 69%' },
-    { i: 'i/hr01-galaxy-barn-gel-2023.jpg', p: '34% 65%' },
-    { i: 'i/hr02-grove-friendship-2026.jpg', p: '88% 81%' },
-    { i: 'i/hr03-cherry-hill-farm-2023.jpg', p: '53% 49%' },
-    { i: 'i/hr04-galaxy-barn-piss-2026.jpg', p: '42% 35%' },
-    { i: 'i/hr05-courtyard-farm-2024.jpg', p: '49% 55%' },
-    { i: 'i/hr07-courtyard-farm-2026.jpg', p: '49% 53%' },
-    { i: 'i/hr08-cherry-hill-pahua-2024.jpg', p: '38% 62%' },
-    { i: 'i/hr09-market-farm-2022.jpg', p: '21% 45%' },
-    { i: 'i/hr10-woods-they-hate-change-2023.jpg', p: '51% 54%' },
-    { i: 'i/hr11-windmill-wayward-girls-soul-club-2026.jpg', p: '39% 26%' },
-    { i: 'i/hr12-paddock-derya-y-ld-r-m-2025.jpg', p: '53% 59%' },
-    { i: 'i/hr13-market-djs-2026.jpg', p: '31% 28%' },
-    { i: 'i/hr14-paddock-being-dead-2025.jpg', p: '47% 57%' },
-    { i: 'i/hr15-courtyard-djs-2025.jpg', p: '39% 61%' },
-    { i: 'i/hr16-grove-taylor-kingman-and-the-electric-sk.jpg', p: '57% 33%' },
-    { i: 'i/hr17-courtyard-flow-yoga-with-danny-meza-2024.jpg', p: '58% 46%' },
-    { i: 'i/hr18-grove-mikaela-davis-2023.jpg', p: '50% 37%' },
-    { i: 'i/hr19-market-food-2024.jpg', p: '48% 73%' },
-    { i: 'i/hr20-paddock-shakey-graves-2026.jpg', p: '31% 44%', ph: 0 },
-    { i: 'i/hr21-market-food-2025.jpg', p: '45% 42%' },
-    { i: 'i/hr22-paddock-automatic-2026.jpg', p: '49% 58%' },
-    { i: 'i/hr23-market-food-2024.jpg', p: '34% 49%' },
-    { i: 'i/hr24-galaxy-barn-frente-cumbiero-2025.jpg', p: '36% 51%' },
-    { i: 'i/hr25-curation-food-2025.jpg', p: '68% 87%' },
-    { i: 'i/hr26-galaxy-barn-ty-segall-2015.jpg', p: '46% 39%' },
-    { i: 'i/hr27-curation-madison-mcferrin-2023.jpg', p: '65% 56%' },
-    { i: 'i/hr28-galaxy-barn-richard-swift-hex-band-2019.jpg', p: '32% 50%' },
-    { i: 'i/hr29-windmill-sprig-of-that-2023.jpg', p: '34% 56%' },
+    { i: 'i/hr06-woods-feufollet-2022.jpg', p: '50% 100%', h: '50% 0%' },
+    { i: 'i/hr01-galaxy-barn-gel-2023.jpg', p: '34% 100%', h: '38% 0%' },
+    { i: 'i/hr02-grove-friendship-2026.jpg', p: '88% 100%', h: '100% 0%' },
+    { i: 'i/hr03-cherry-hill-farm-2023.jpg', p: '46% 100%', h: '50% 0%' },
+    { i: 'i/hr04-galaxy-barn-piss-2026.jpg', p: '37% 17%', h: '49% 0%' },
+    { i: 'i/hr05-courtyard-farm-2024.jpg', p: '49% 100%', h: '50% 0%' },
+    { i: 'i/hr07-courtyard-farm-2026.jpg', p: '56% 100%', h: '50% 0%' },
+    { i: 'i/hr08-cherry-hill-pahua-2024.jpg', p: '34% 100%', h: '38% 0%' },
+    { i: 'i/hr09-market-farm-2022.jpg', p: '40% 94%', h: '50% 0%' },
+    { i: 'i/hr10-woods-they-hate-change-2023.jpg', p: '47% 83%', h: '50% 0%' },
+    { i: 'i/hr11-windmill-wayward-girls-soul-club-2026.jpg', p: '66% 62%', h: '62% 0%' },
+    { i: 'i/hr12-paddock-derya-y-ld-r-m-2025.jpg', p: '48% 100%', h: '50% 0%' },
+    { i: 'i/hr13-market-djs-2026.jpg', p: '31% 0%', h: '27% 0%' },
+    { i: 'i/hr14-paddock-being-dead-2025.jpg', p: '47% 100%', h: '50% 0%' },
+    { i: 'i/hr15-courtyard-djs-2025.jpg', p: '58% 100%', h: '50% 0%' },
+    { i: 'i/hr16-grove-taylor-kingman-and-the-electric-sk.jpg', p: '50% 94%', h: '50% 0%' },
+    { i: 'i/hr17-courtyard-flow-yoga-with-danny-meza-2024.jpg', p: '58% 100%', h: '50% 0%' },
+    { i: 'i/hr18-grove-mikaela-davis-2023.jpg', p: '54% 94%', h: '50% 0%' },
+    { i: 'i/hr19-market-food-2024.jpg', p: '30% 100%', h: '24% 0%' },
+    { i: 'i/hr20-paddock-shakey-graves-2026.jpg', p: '47% 88%', h: '50% 0%' },
+    { i: 'i/hr21-market-food-2025.jpg', p: '42% 49%', h: '50% 0%' },
+    { i: 'i/hr22-paddock-automatic-2026.jpg', p: '34% 100%', h: '38% 0%' },
+    { i: 'i/hr23-market-food-2024.jpg', p: '34% 100%', h: '38% 0%' },
+    { i: 'i/hr24-galaxy-barn-frente-cumbiero-2025.jpg', p: '42% 100%', h: '50% 0%' },
+    { i: 'i/hr25-curation-food-2025.jpg', p: '56% 94%', h: '50% 0%' },
+    { i: 'i/hr26-galaxy-barn-ty-segall-2015.jpg', p: '46% 55%', h: '50% 0%' },
+    { i: 'i/hr27-curation-madison-mcferrin-2023.jpg', p: '24% 100%', h: '3% 0%' },
+    { i: 'i/hr28-galaxy-barn-richard-swift-hex-band-2019.jpg', p: '35% 94%', h: '42% 0%' },
+    { i: 'i/hr29-windmill-sprig-of-that-2023.jpg', p: '46% 100%', h: '50% 0%' },
   ];
   var up = false;
   try {
     up = Math.min(screen.width, screen.height) < 600 && window.innerHeight > window.innerWidth;
   } catch (e) {}
   if (up)
-    A = A.filter(function (x) {
-      return x.ph !== 0;
+    A.forEach(function (x) {
+      x.f = x.p; /* the laptop position, for the phone turned sideways */
+      x.p = x.h;
     });
   /* Each visit shows eight of the 29 (Zale 17:53: nobody sees more than about eight; the rest are a pool for other pages), every one a
      different place. Zale 18:16, the walk: start in the Woods at night (Feufollet), then the Paddock, then the Grove hammocks, then
@@ -82,7 +83,7 @@
     }
   };
   window.__pkHeroSrc = function (x) {
-    return window.__pkHeroCrop() ? 'pf/hero/' + x.i.split('/').pop().replace(/\.jpe?g$/i, '.webp') : x.i;
+    return window.__pkHeroCrop() ? 'pf/hero/' + x.i.split('/').pop().replace(/^hr/, 'hz').replace(/\.jpe?g$/i, '.webp') : x.i;
   };
   /* only when the visit starts on Home */
   if (/^#?\/?$/.test(location.hash || '')) {
