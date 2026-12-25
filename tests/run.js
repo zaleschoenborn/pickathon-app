@@ -14,6 +14,7 @@ const IP = require('./lib/inpage'), FONTS = require('./lib/fonts'), serveRepo = 
 let PNG; for (const p of ['playwright-core/lib/utilsBundle', '/opt/npm-tools/node_modules/playwright-core/lib/utilsBundle']) { try { PNG = require(p).PNG; if (PNG) break; } catch (e) {} }
 
 const arg = (k, d) => { const a = process.argv.find((x) => x === '--' + k || x.startsWith('--' + k + '=')); return a ? (a.includes('=') ? a.split('=').slice(1).join('=') : true) : d; };
+const ENGINE = String(arg('engine', 'chromium')); // webkit = Safari's engine
 const QUICK = !!arg('quick');
 const ALL_SIZES = ['360x800', '390x844', '800x360', '844x390', '820x1180', '1180x820', '1024x768', '1440x900']; // 800x360 / 844x390 = phones turned sideways
 const SIZES = String(arg('sizes', QUICK ? '390x844,820x1180,1440x900' : ALL_SIZES.join(','))).split(',');
@@ -140,9 +141,9 @@ async function merge(dirs) { // combine parts run separately (e.g. sizes split a
   if (!base) { [server, base] = await serveRepo(ROOT); }
   if (!base.endsWith('/')) base += '/';
   log('QA run ' + RUN + ' on ' + base + (QUICK ? ' (quick)' : ' (full)') + ' -> ' + path.relative(process.cwd(), OUT));
-  const browser = await pw.chromium.launch();
+  const browser = await pw[ENGINE].launch();
   let targets = await discover(browser, base, log);
-  if (QUICK) targets = pickQuick(targets);
+  if (QUICK || arg('types')) targets = pickQuick(targets); // --types: every page type, every size (a few of each template)
   if (ONLY) targets = targets.filter((t) => ONLY.test(t.id));
   const combos = []; for (const s of SIZES) for (const m of MODES) combos.push([s, m]);
   log(targets.length + ' pages/states x ' + combos.length + ' size/mode combos = ' + targets.length * combos.length + ' screens, ' + WORKERS + ' workers');
