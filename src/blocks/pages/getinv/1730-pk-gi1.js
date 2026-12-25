@@ -167,6 +167,12 @@
       '<figure class="gi-ex">' + img(e[0], e[1], '') + '<figcaption class="gi-exw"><span class="gi-kick">' + esc(e[2]) + '</span><' + (h || 'h3') + ' class="gi-ext pkp-head">' + esc(e[3]) + '</' + (h || 'h3') + '><span class="gi-exl">' + esc(e[4]) + '</span></figcaption></figure>'
     );
   }
+  function row(L, cls, label) {
+    return (
+      '<div class="gi-exs ' + cls + '" tabindex="0" role="group" aria-label="' + esc(label) + '">' + L.map(function (e) { return exCard(e); }).join('') + '</div>' +
+      '<div class="gi-dots" aria-hidden="true">' + L.map(function (e, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>'
+    );
+  }
   function part(n, h, body, id, media) {
     var head = '<h2 class="gi-ph"><b>' + n + '</b><span>' + esc(h) + '</span></h2>' + body;
     return '<section class="gi-part' + (media ? ' gi-two' : '') + '"' + (id ? ' id="' + id + '"' : '') + '>' + (media ? '<div class="gi-pw">' + head + '</div>' + media : head) + '</section>';
@@ -206,7 +212,7 @@
           var x = p.x ? '<p class="gi-lead">' + esc(p.x) + '</p>' : '';
           var m = '';
           if (p.ph) m = '<figure class="gi-ex">' + img(p.ph[0], p.ph[1], p.ph[2]) + '</figure>';
-          if (p.ex) m = exCard(p.ex);
+          if (p.acts || p.shots) x += row(p.acts || p.shots, p.acts ? 'gi-acts' : 'gi-pair', p.acts ? 'Artists who played early' : 'Brands at the farm');
           if (p.tags) x += '<p class="gi-lead gi-tags">' + p.tags.map(function (t, i) { return '<b>' + esc(t) + (i < p.tags.length - 1 ? '<i>·</i>' : '') + '</b>'; }).join(' ') + '</p><button type="button" class="gi-b gi-pill" data-gi="start">' + esc(B.start) + '</button>';
           return part(i + 1, p.h, x, '', m);
         })
@@ -249,7 +255,7 @@
     return (
       '<section class="gi-hero gi-hero2">' + img(E[0][0], E[0][1], '', true) + '<div class="gi-shade"></div><div class="gi-htext"><div class="gi-kick">Built from your picks</div><h1 class="gi-title">' + esc(K.t) + '</h1><div class="gi-gold">' + esc(pickNames().join(' · ')) + '</div><p class="gi-hook">Here’s what that could look like in 2027.</p></div>' +
       peek('data-gi="down"', 'What it could look like', '4 parts') + '</section><div class="gi-body gi-body2">' +
-      part(1, S.brand.parts[0].h, '<p class="gi-lead">' + esc(S.brand.parts[0].x) + '</p>', 'gi-first') +
+      part(1, S.brand.parts[1].h, '<p class="gi-lead">' + esc(S.brand.parts[1].x) + '</p>', 'gi-first') +
       part(
         2,
         own ? 'What it has looked like here' : K.ex,
@@ -566,7 +572,7 @@
         }
         b.innerHTML = '<div class="gi1">' + (k ? builtPage() : brandPage()) + '</div>';
         fit(b);
-        if (k) wireEx(b);
+        wireEx(b);
         if (moved) toTop(b);
       }
     }
@@ -577,8 +583,10 @@
     else window.scrollTo(0, 0);
   }
   function wireEx(root) {
-    var x = root.querySelector('.gi-exs'),
-      d = root.querySelectorAll('.gi-dots i');
+    [].forEach.call(root.querySelectorAll('.gi-exs'), wireOne);
+  }
+  function wireOne(x) {
+    var d = x.nextElementSibling && x.nextElementSibling.className === 'gi-dots' ? x.nextElementSibling.children : [];
     if (!x || d.length < 2) return;
     x.addEventListener(
       'scroll',
