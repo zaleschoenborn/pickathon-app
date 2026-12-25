@@ -96,6 +96,9 @@ def newest(pattern):
 CP = os.path.join(HERE, 'ledger', 'career_points.csv')
 RS = newest('stream/room_steps_*.csv')
 SC = newest('stream/shelf_copy_*.csv')
+# facts about someone else with the same name, until Artist Classification's export drops them (art_id, fact_id, why)
+_NT = os.path.join(HERE, 'stream', 'not_this_act_facts.csv')
+NOT_THEM = {(r['art_id'], r['fact_id']) for r in csv.DictReader(open(_NT, encoding='utf-8'))} if os.path.exists(_NT) else set()
 
 
 def _rows(pat):
@@ -146,6 +149,7 @@ def lead(t):
 def load():
     pts, rooms, copy = {}, {}, {}
     for r in csv.DictReader(open(CP, encoding='utf-8')):
+        if (r['art_id'], r['fact_id']) in NOT_THEM: continue
         pts.setdefault(r['art_id'], []).append(r)
     for r in csv.DictReader(open(RS, encoding='utf-8')):
         rooms.setdefault(r['art_id'], []).append(r)

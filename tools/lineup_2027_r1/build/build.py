@@ -1365,6 +1365,7 @@ YP = {y: year_page(y) for y in YEARS}
 exec(open(ROOT + 'season_page.py', encoding='utf-8').read())
 for _y in YEARS:
     if int(_y) >= 2006: YP[_y] = season_page(_y)
+YP['2010'] = _re.sub(r'>T M(odel Ford|ODEL FORD)<', r'>T-M\1<', YP['2010'])   # the hyphen is part of his name (copy_review-666); shown words only, ids and links keep the lineup's spelling
 S27 = lineup27_page('2026')   # Dec 11 19:17: the 2027 Lineup prototype on the stand-in year
 
 # ---------- early-year artist: Greg Brown 2006 ----------
@@ -1650,9 +1651,9 @@ _SHC = {}
 _SHLU = None
 import glob as _glob
 _SHA = {}
-for _shf in sorted(_glob.glob(ROOT + 'stream/shelf_copy_*.csv')):
-    for _r in csv.DictReader(open(_shf, encoding='utf-8')):
-        if not _r.get('hero_short'): continue
+for _shf in sorted(_glob.glob(ROOT + 'stream/shelf_copy_*.csv'))[-1:]:   # Dec 25: only Copy's newest file, so a row Copy takes out is gone
+    for _r in csv.DictReader(open(_shf, encoding='utf-8-sig')):
+        if not _r.get('hero_short') or _r.get('tier') == 'after': continue   # tier "after" = timeline lines only (copy_review-671); no page layout from it
         if _r.get('act'): _SHC[_nk(_r['act'])] = _r
         for _a in (_r.get('art_id') or '').split(';'):
             if _a.strip(): _SHA[_a.strip()] = _r

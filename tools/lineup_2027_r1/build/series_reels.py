@@ -33,6 +33,10 @@ def web_copy(src, name):
     return WEBURL + name + '.jpg', I.open(dst).size
 
 
+# where the year's line is about another set of the same act, Copy's words for this series (copy_review-666)
+HOOK_HERE = {('Slab Sessions', 'ART-001307', '2019'): 'Six years before an arena in Stockholm.'}
+
+
 def main():
     if not (os.path.isdir(PHOTOS) and os.path.isdir(FRAMES)):
         print('series_reels: PK_REEL_PHOTOS / PK_REEL_FRAMES not set here; lx/series_reels.json left as it is'); return
@@ -64,6 +68,7 @@ def main():
             v = idx.get(x['u'].split('/')[0]) or {}
             d = {'u': x['u'], 'act': x['act'], 'slug': x['slug'], 'song': x['song'], 'year': x['year'], 'episode': x['episode']}
             if hooks.get((v.get('art_id'), str(x['year']))): d['hook'] = hooks[(v.get('art_id'), str(x['year']))]
+            if HOOK_HERE.get((s, v.get('art_id'), str(x['year']))): d['hook'] = HOOK_HERE[(s, v.get('art_id'), str(x['year']))]
             r = have.get((x['act'], x['year']))
             if r: photo(d, r); used.add((x['act'], x['year']))
             elif v.get('vid') in fr:
