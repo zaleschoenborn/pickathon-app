@@ -139,7 +139,10 @@
       document.head.appendChild(c2);
     }
     /* the Farm draws its own ticket disc with very strong rules; inline !important brings it to the one sitewide look (dark, gold mark) */
-    [].forEach.call(document.querySelectorAll('.pkpl-tixd'), function (e) { if (e._dsTk) return; e._dsTk = 1;
+    [].forEach.call(document.querySelectorAll('.pkpl-tixd'), function (e) {
+      /* phone, glass Farm up: ours is the one ticket. The map's own stood beside it (Site QA -15). Inline, because the map's rules outrank any sheet */
+      var dbl = window.innerWidth < 900 && H.classList.contains('pkgl-on'); if (e._dsDbl !== dbl) { e._dsDbl = dbl; if (dbl) e.style.setProperty('display', 'none', 'important'); else e.style.removeProperty('display'); }
+      if (e._dsTk) return; e._dsTk = 1;
       [['background', 'rgba(30,26,28,.93)'], ['color', '#F2CF62'], ['box-shadow', '0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)'], ['-webkit-backdrop-filter', 'none'], ['backdrop-filter', 'none'], ['width', '44px'], ['height', '44px']].forEach(function (p) { e.style.setProperty(p[0], p[1], 'important'); }); });
     __dsT(H, 'ds-fptk-on', full && !tkr && (window.__S1 || !vo) && !own && window.innerWidth < 900);
   }, 700);
@@ -262,18 +265,23 @@
       home = r === 'home',
       tix = r === 'tickets' || r === 'checkout',
       ownBack = H.classList.contains('pk-fullpg');
-    var tk = bar.querySelector('.tk');
-    tk.classList.toggle('w', home);
-    tk.querySelector('span').textContent = home ? 'Tickets' : '';
-    tk.hidden = tix;
-    bar.querySelector('.bk').hidden = home || ownBack || isBase();
-    bar.querySelector('.sr').hidden = false;
+    var tk = bar.querySelector('.tk'), word = tk.querySelector('span'), label = home ? 'Tickets' : '';
+    __dsT(tk, 'w', home);
+    if (word.textContent !== label) word.textContent = label;
+    var off = { bk: home || ownBack || isBase(), sr: H.classList.contains('pkgl-on'), tk: tix };   /* the Farm's top right is the ticket alone (opening pages, Zale Dec 24 14:34); search stood hidden under it, its rim showing */
+      /* what the page itself says is off; the rest is checked for a control already in the spot */
+    var spots = r + '|' + home + '|' + tix + '|' + window.innerWidth;
+    if (bar._spots !== spots) { bar._spots = spots; [].forEach.call(bar.querySelectorAll('button'), function (x) { x._at = null; }); }
     /* Yield: where the page still draws its own control in the same spot (Farm's Back, Tickets and Listen; Watch's search field),
        ours steps aside so nothing doubles or covers it. The owner moves theirs to R001; then ours shows. */
     [].forEach.call(bar.querySelectorAll('button'), function (x) {
-      if (x.hidden) return;
-      x.style.visibility = 'hidden';
-      var r = x.getBoundingClientRect(), own = null;
+      var k = x.classList[0];
+      if (off[k]) { if (!x.hidden) x.hidden = true; return; }
+      /* where the button stands: measured once per page and width, while it shows. (Dec 24, Site QA -15: this used to unhide, hide and measure every
+         button on each run, which made the browser restyle the whole page several times a second and froze phones on the Farm's place pages.) */
+      if (!x._at) { if (x.hidden) x.hidden = false; var b0 = x.getBoundingClientRect(); if (b0.width) x._at = { left: b0.left, top: b0.top, width: b0.width, height: b0.height }; }
+      var r = x._at, own = null;
+      if (!r) return;
       try {
         own = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).filter(function (n) {
           return !bar.contains(n) && n.closest && n.closest('button,a[href],[role=button],input');
@@ -300,10 +308,9 @@
           });
         }
       } catch (e) {}
-      x.style.visibility = '';
       /* a whole photo or card that is tappable is not a control in our spot */
       if (own) { var ob = own.getBoundingClientRect(); if (ob.width > 160 && ob.height > 160) own = null; }
-      if (own) x.hidden = true;
+      if (x.hidden !== !!own) x.hidden = !!own;
     });
     /* the player is a layer: chevron and share only */
     var vo = document.querySelector('.pk-vo.pk-gb:not(.pk-vo-dock),.pk-vo:not(.pk-vo-dock)[aria-hidden="false"]');
@@ -313,8 +320,13 @@
   window.addEventListener('load', function () { setTimeout(sync, 1500); });
   window.addEventListener('resize', sync);
   document.addEventListener('DOMContentLoaded', sync);
+  /* Page scripts rewrite the html class several times a second without changing it (classList.remove of a class that is not there still counts as a
+     write). Only a real change runs sync, once per frame; a tap or a finished touch looks again, since a page can swap its controls without a class. */
   try {
-    new MutationObserver(function () { sync(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    var seen = H.className, due = 0;
+    var soon = function () { if (due) return; due = requestAnimationFrame(function () { due = 0; seen = H.className; sync(); seen = H.className; }); };
+    new MutationObserver(function () { if (H.className !== seen) soon(); }).observe(H, { attributes: true, attributeFilter: ['class'] });
+    ['click', 'touchend'].forEach(function (k) { document.addEventListener(k, function () { setTimeout(soon, 80); setTimeout(soon, 600); }, { capture: true, passive: true }); });
   } catch (e) {}
   if (document.readyState !== 'loading') sync();
 })();

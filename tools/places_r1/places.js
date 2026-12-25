@@ -2338,7 +2338,9 @@
     GL.sched = 1; HT9().classList.add('pkgl-sched'); window.__pkGlPass = 1; window.__pkGlTab = glLk(GL.e); if (M) M.cur = k; if ((top() || {}).r === 'hood' && window.__pkPvOpenGl) window.__pkPvOpenGl(k); else go('hood', { h: k }); setTimeout(function () { if (GL.sched && window.__pkPvTall) window.__pkPvTall(); }, 700);
   }
   window.__pkGlassBack = function () { if (!GL.sched) return; GL.sched = 0; window.__pkGlPass = 0; HT9().classList.remove('pkgl-sched'); glPaint(); };
-  window.__pkGlassPick = function (k) { if (!GL.on || window.__pkGlPass) return false; if (GL.mode === 'place' && GL.k === k) return true; glPlace(k, GL.mode === 'front' ? '' : GL.e); return true; };
+  /* Dec 24 (Site QA -15): a shared link to a place asks for it before the glass Farm is up; it used to fall through to the old place card, which then stayed open
+     behind the new one. The glass Farm now comes up first and takes the pick. */
+  window.__pkGlassPick = function (k) { if (window.__pkGlPass) return false; if (!GL.on) glOn(); if (!GL.on) return false; if (GL.mode === 'place' && GL.k === k) return true; glPlace(k, GL.mode === 'front' ? '' : GL.e); return true; };
   function glWire(el) {
     el.addEventListener('click', function (ev) {
       var t = ev.target.closest('button'); if (!t || !el.contains(t)) return;
