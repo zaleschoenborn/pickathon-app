@@ -890,7 +890,7 @@
                 ? YOU +
                     'Drive straight to your camp: <b>your car parks at camp</b> with your Vehicle Camping Pass. Park once and stay until Monday.'
                 : (sv && g.go === 'drive' ? you : '') +
-                    'Park at the <b>Welcome Lot</b>, 19208 SE Foster Rd (don’t type “Pickathon” into your GPS). ' +
+                    'Park at the <b>Welcome Lot</b>. We’ll post the exact address and directions before you come. ' +
                     (park
                       ? 'A parking pass is <b>' +
                         park +
@@ -1094,9 +1094,7 @@
               '">See it or change it</button>') +
           '</div>'
         : (when() === 'sale' ? '<p class="pl-wk-s">Tickets are running out.</p>' : '') +
-          '<p class="pl-wk-v">Tell us who’s coming. We’ll price your weekend and fit every answer below to it.</p><div class="pl-buy"><button type="button" class="pk-cta pri pl-btn" data-go="' +
-          tix('days') +
-          '">Price my trip</button></div>') +
+          '<p class="pl-wk-v">Tell us who’s coming. We’ll price your weekend and fit every answer below to it.</p><div class="pl-buy"><button type="button" class="pk-cta pri pl-btn" data-go="step:go:days">Plan my trip</button></div>') + // Dec 19 overnight: into the step-by-step plan (#/plan/go); its last page prices it in Tickets
       '</section>';
     var rail =
       '<nav class="pl-rail" aria-label="Chapters">' +
@@ -1226,13 +1224,10 @@
       line: 'How you get to the farm and through the gate.',
       fact: {
         k: 'Where to park',
-        t: '19208 SE Foster Rd',
-        s: 'The Welcome Lot, Damascus, OR 97089',
-        x: 'Don’t type “Pickathon” into your GPS. It sends you to the wrong gate.',
-        b:
-          '<a class="pk-cta sec pl-btn" href="' +
-          MAPS +
-          '" target="_blank" rel="noopener">Open in maps<span class="pl-vh"> (opens in a new tab)</span></a>',
+        t: 'The Welcome Lot',   // copy_review-379: 2027 lot not set yet, no address or GPS tip
+        s: 'We’ll post the exact address and directions before you come.',
+        x: '',
+        b: '',
       },
       q: 'How are you getting to the farm?',
       cases: [
@@ -1456,7 +1451,7 @@
         'In the camps',
         'What’s there when you wake up.',
         [
-          ['Water', 'Free filtered water stations through the campgrounds. Bring a bottle.'],
+          ['Water', 'Free water at the camps. Bring a bottle.'],
           ['Showers', 'Hot showers are a paid service at the Refuge. Bring a towel or rent one.'],
           ['Charging', 'A paid phone charging service on site. There are no public phones.'],
           ['Ice', 'Ice and collectible Pickathon cups are sold on site.'],
@@ -1903,9 +1898,8 @@
           esc(F.t) +
           '</p><p class="pl-fact-s">' +
           esc(F.s) +
-          '</p><p class="pl-fact-x">' +
-          esc(F.x) +
           '</p>' +
+          (F.x ? '<p class="pl-fact-x">' + esc(F.x) + '</p>' : '') +
           (F.b ? '<div class="pl-fact-b">' + F.b + '</div>' : '') +
           '</section>'
         : '') +
@@ -2194,6 +2188,54 @@
     guideWire();
     return;
   }
+  var PLAN_API = {
+    want: function () {
+      return want;
+    },
+    set: function (k, v) {
+      want[k] = v;
+      persist(effective());
+    },
+    effective: function () {
+      return effective();
+    },
+    ctx: function () {
+      return gctx();
+    },
+    real: function () {
+      return orderNow().real;
+    },
+    when: when,
+    esc: esc,
+    ic: ic,
+    money: money,
+    total: tkTotal,
+    tix: tix,
+    feedLive: feedLive,
+    vehLine: vehLine,
+    party: function (o) {
+      var p0 = lsGet(LSP) || {};
+      if (o) {
+        p0.party = o;
+        lsSet(LSP, p0);
+        var on = orderNow();
+        if (!on.real) {
+          // the plan-only seed carries the party too, so Tickets opens on the same people (a real order is never touched)
+          var s0 = cleanO(on.raw);
+          s0.adult = o.adult;
+          s0.teen = o.teen;
+          s0.kid = o.kid;
+          s0.planOnly = true;
+          lsSet(LS, s0);
+        }
+      }
+      return p0.party || { adult: 2, teen: 0, kid: 0 };
+    },
+    go: function (to) {
+      go(to);
+    },
+  };
+  window.__pkPlanApi = PLAN_API; // 1512 draws itself with it when it loads after the first draw
   function draw(el) {
     root = el;
     readTix();
@@ -2202,6 +2244,13 @@
     want = startWant();
     var t = topEntry(),
       s = String(t.step || '');
+    if (s === 'go' && window.pkPlanGo) {
+      // Dec 19 overnight: the step-by-step Plan on the ticket-step look (1512-pk-plan-go.js); the guide above stays at #/plan
+      stepNow = '';
+      el.classList.add('pl-onstep');
+      window.pkPlanGo(el, PLAN_API, String(t.c || ''));
+      return;
+    }
     stepNow = STEPS.indexOf(s) >= 0 || s === 'pack' ? s : '';
     stepCase = String(t.c || '');
     picked = stepNow ? (stepCase === '?' ? '' : stepCase || answeredCase(stepNow)) : '';
