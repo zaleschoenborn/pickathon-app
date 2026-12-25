@@ -54,7 +54,7 @@
     '#pk-sg .sg-hd{border:0;background:transparent;color:#F5EFE2;font:inherit;font-size:13px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 2px;min-height:44px;line-height:1.1;text-align:center}#pk-sg .sg-hd img{width:42px;height:42px}' +
     '#pk-sg .sg-heads{display:flex;position:sticky;top:0;z-index:4;background:#2B2628;padding:8px 0;border-bottom:1px solid rgba(245,239,226,.12)}' +
     '#pk-sg .sg-ad{display:flex;gap:10px;align-items:flex-start;margin:10px 0 12px;padding:0 0 10px;border-bottom:1px solid rgba(245,239,226,.12)}#pk-sg .sg-adk{flex:none;width:40px;margin:8px 0 0;font-size:12px;font-weight:800;color:#F2CF62;line-height:1.1}#pk-sg .sg-ad>div{display:flex;flex-wrap:wrap;gap:6px}#pk-sg .sg-ad button{display:flex;align-items:center;gap:8px;max-width:340px;min-height:44px;padding:4px 10px 4px 6px;border:0;border-left:3px solid rgba(245,239,226,.28);border-radius:5px;background:#343a39;color:#B9B3A6;font:inherit;font-size:12px;line-height:1.2;text-align:left;cursor:pointer}#pk-sg .sg-ad button img{width:26px;height:26px;flex:none}#pk-sg .sg-ad button.on{border-left-color:#F2CF62;background:#4a3f2c}#pk-sg .sg-ad b{display:block;color:#F5EFE2;font-weight:800;font-size:13px}' +
-    '#pk-sg .sg-lc{position:sticky;left:0;z-index:3;width:76px;background:#2B2628;box-shadow:6px 0 10px rgba(0,0,0,.4)}#pk-sg .sg-rl{position:absolute;left:0;width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;color:#F5EFE2;font:inherit;font-size:14px;font-weight:800;text-align:center;line-height:1;padding:0 4px;cursor:pointer;overflow-wrap:anywhere;hyphens:auto}#pk-sg .sg-rl img{width:26px;height:26px}' +
+    '#pk-sg .sg-lc{position:sticky;left:0;z-index:3;width:76px;background:#2B2628;box-shadow:6px 0 10px rgba(0,0,0,.4)}#pk-sg .sg-rl{position:absolute;left:0;width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;color:#F5EFE2;font:inherit;font-size:14px;font-weight:800;text-align:center;line-height:1;padding:0 4px;cursor:pointer;overflow-wrap:anywhere;hyphens:auto}#pk-sg .sg-rl{overflow-wrap:normal;word-break:normal;hyphens:none;padding-left:0;padding-right:0;font-size:12px}#pk-sg .sg-rl img{width:26px;height:26px}' +
     '#pk-sg .sg-rr{position:absolute;left:0;right:0;border-top:1px solid rgba(245,239,226,.08)}#pk-sg .sg-ft{margin:8px 0 0;color:#B9B3A6;font-size:13px}#pk-sg .sg-em{padding:20px;border:1px solid rgba(242,237,227,.14);border-radius:14px;color:#B9B3A6}' +
     '.pk-sg-mode{max-width:300px}#pk-sg.dk .sg-o{padding:5px 6px 4px 7px}#pk-sg.dk .sg-o b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.12;margin-bottom:2px}#pk-sg.dk .sg-s{top:auto;bottom:0;width:34px;height:34px;padding:0;align-items:center}#pk-sg.dk .sg-o i{padding-right:24px}#pk-sg.dk .sg-o i.tg{display:none}';
   var mem = {},
@@ -104,7 +104,9 @@
     });
     return F;
   }
-  function lanes(list) {
+  /* min = the fewest minutes a tile takes up on screen: a 15-minute set is drawn wider than its time, so the next set takes the row below
+     instead of lying over it (Site QA -19, Jokey Jokes under Fyutch) */
+  function lanes(list, min) {
     var L = [];
     list
       .sort(function (a, b) {
@@ -113,7 +115,7 @@
       .forEach(function (x) {
         var i = 0;
         while (i < L.length && L[i] > x.a) i++;
-        L[i] = x.b;
+        L[i] = Math.max(x.b, x.a + (min || 0));
         x.ln = i;
       });
     return Math.max(1, L.length);
@@ -228,6 +230,7 @@
     };
     if (G.phone) {
       var PX = 2.6,
+        SHORT = 96,
         LW = 76,
         top = 30,
         rows = '',
@@ -235,7 +238,7 @@
         blocks = '',
         y = top;
       cols.forEach(function (k) {
-        var n = lanes(by[k]),
+        var n = lanes(by[k], (SHORT + 4) / PX),
           lh = 52,
           ht = n * lh + 8;
         lc +=
@@ -260,7 +263,7 @@
               'px;top:' +
               (y + 4 + x.ln * lh) +
               'px;width:' +
-              Math.max((x.b - x.a) * PX - 4, 64) +
+              Math.max((x.b - x.a) * PX - 4, SHORT) +
               'px;height:' +
               (lh - 6) +
               'px',
