@@ -52,7 +52,8 @@
          behind the header so its discs and the words scrolling under them stay readable */
       'html.ds-base body .pk-fpbk:not(#ds-fpsr):not(#ds-fptk){display:none!important}' +
       'html body .pk-fpbk{background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
-      '@media (max-width:899px){html.pk-fullpg body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 84px);z-index:59;pointer-events:none;background:linear-gradient(rgba(20,16,17,.78),rgba(20,16,17,0))}' +
+      /* Dec 25: the shade stays behind the round buttons, the clock and the battery and is clear in the middle, where it was graying out the cover's dots */
+      '@media (max-width:899px){html.pk-fullpg body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 84px);z-index:59;pointer-events:none;background:linear-gradient(rgba(20,16,17,.78),rgba(20,16,17,0));-webkit-mask-image:linear-gradient(90deg,#000 16%,transparent 36%,transparent 64%,#000 84%);mask-image:linear-gradient(90deg,#000 16%,transparent 36%,transparent 64%,#000 84%)}' +
         'html.pk-apptop-off body::after,html.ds-pinbar body::after,html[data-has~="vo"]:not(.pkz.pkz) body::after{display:none}}';
     (document.head || document.documentElement).appendChild(s);
   })();
