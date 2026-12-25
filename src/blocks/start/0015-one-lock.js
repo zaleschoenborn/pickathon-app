@@ -78,7 +78,18 @@
     '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z),.s1b.cv:not(.ds-stuck) .sgb:not(#z#z#z){visibility:hidden!important;pointer-events:none!important}' +
     '.s1op.cv .ss-r .sstv:not(#z#z#z#z#z){display:none!important}.s1op.cv .ss-r .ssn.cvon:not(#z#z#z#z#z){color:#F2CF62!important;-webkit-text-fill-color:#F2CF62!important}.s1op.cv .ss-r .ssn.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
     '.s1op.cv .gl-nm .gl-nk:not(#z#z#z#z){display:none!important}.s1op.cv .gl-nm>b.cvon:not(#z#z#z#z){color:#F2CF62!important}.s1op.cv .gl-nm>b.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
-    '.s1lu.cv>.s1cap:not(#z#z#z#z){color:transparent!important}.s1lu.cv>.s1sp:not(#z#z){height:30px!important}' +
+    /* Dec 24 (Zale 11:36 "Edge + words", 14:21 "way more clear"): at rest the peek is the shelf's lit top edge, its handle at one fixed brightness and ONE
+       readable line (what the shelf holds, and how many; the words are set by the cover template, 0018). The strip takes the photo's hue (--s1tn, clamped
+       dark, set by 0018) and nothing of the list shows through it; hue and line clear over the first fifth of the pull (--cv), as the list comes up. */
+    '.s1lu.cv>.s1cap:not(#z#z#z#z){border-radius:22px 22px 0 0;letter-spacing:.06em;color:rgba(242,237,227,calc(1 - var(--cv,0)))!important;background:var(--s1tn,#1b1718);background:color-mix(in srgb,var(--s1tn,#1b1718) calc((1 - var(--cv,0))*100%),transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.22*(1 - var(--cv,0))));white-space:nowrap;overflow:hidden}' +
+    '.s1lu.cv>.s1cap[data-n]::after{content:attr(data-n);margin-left:10px;font:600 15px/1 var(--text,"Bricolage Grotesque",sans-serif);letter-spacing:0;text-transform:none;color:rgba(185,179,166,calc(1 - var(--cv,0)))}' +
+    '.s1lu.cv.cv1>.s1cap:not(#z#z#z#z#z){background:none}' +
+    '.s1lu.cv>.s1sp:not(#z#z){height:30px!important}' +
+    /* the locked header does not arrive all at once (Zale 10:44, 11:05 "the handle growing up sounds good"): over the last quarter of the pull the glass
+       and the title row come in above the handle (--s1g 0 to 1), so the two rows are there when it locks */
+    '.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::before,.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::after{opacity:var(--s1g,0)}' +
+    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z#z){visibility:visible;opacity:var(--s1g,0)}' +
+    '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z#z){visibility:visible!important;opacity:var(--s1g,0)}' +   /* the second row comes in with the glass (not usable until it locks), so the card is never an empty box */
     '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48));opacity:calc(var(--cv,0)*5)}'   /* at rest the peek is the handle on a clean strip: a third of one photo read as a broken picture (fresh eyes, Dec 23) */ +
     '.s1n0 .lub-n{display:none!important}' +
     '.s1b .lub-dd:not(#z#z){top:calc(100% - var(--s1rl,0px) + 6px)!important;left:0!important;right:0!important;width:auto!important;pointer-events:auto}' +
@@ -139,7 +150,7 @@
     /* every act on the page counts, with a video or without (2026 said 5 acts; it has 70) */
     var tl = f.lu.querySelectorAll('.ss-c[data-an]:not([hidden])').length; if (tl) m = [0, tl];
     var day = sc && B.querySelector('.pkpl-gsbj.on'), cp = day ? (day.getAttribute('aria-label') || '').split(' ')[0] : m ? 'All ' + m[1] + ' acts' : n ? n[0] : '';
-    if (f.X.cap) cp = f.X.cap(); if (cp && f.cap.textContent !== cp) f.cap.textContent = cp;
+    if (f.X.cap) cp = f.X.cap(); if (cp && (!f.h || sc) && f.cap.textContent !== cp) { f.cap.textContent = cp; f.cap.removeAttribute('data-n'); }   /* on a cover the peek's words are the cover template's (0018) */
     if (f.h) lit(f);
     if (f.k) { var kn = tl ? tl + ' acts' : n ? n[0] : '', kt = (f.op.classList.contains('ss-27') ? 'Aug 5\u20138, 2027|' : '|') + kn; if (f.kt !== kt) { f.kt = kt; f.k.textContent = ''; var kb = document.createElement('b'); kb.textContent = f.op.classList.contains('ss-27') ? 'Aug 5\u20138, 2027' : kn; f.k.appendChild(kb); if (f.op.classList.contains('ss-27') && kn) f.k.appendChild(document.createTextNode(' \u00b7 ' + kn)); } }
     B.classList.toggle('s1sc', sc);
@@ -162,7 +173,7 @@
     if (f.oy !== y) {
       f.oy = y;
       [].forEach.call(f.op.children, function (k) { if (k !== f.C) k.style.transform = y ? 'translate3d(0,' + Math.min(y, y2 + 400) + 'px,0)' : ''; });
-      if (f.h) { f.C.style.translate = y ? '0 ' + Math.min(y, y2 + 400) + 'px' : ''; var cz = Math.round(Math.max(0, Math.min(1, y / 150)) * 100) / 100; if (f.cz !== cz) { f.cz = cz; f.lu.style.setProperty('--cv', cz); f.lu.classList.toggle('cv1', cz === 1); } }
+      if (f.h) { f.C.style.translate = y ? '0 ' + Math.min(y, y2 + 400) + 'px' : ''; var cz = Math.round(Math.max(0, Math.min(1, y / Math.max(60, y2 * .2))) * 100) / 100; if (f.cz !== cz) { f.cz = cz; f.lu.style.setProperty('--cv', cz); f.lu.classList.toggle('cv1', cz === 1); } }
       var a = Math.max(0, Math.min(1, y / Math.max(1, y1 * .7)));
       [].forEach.call(f.op.children, function (k) { if (k !== f.C && k !== f.dim && !/ss-ph|sx-glp|ss-fd/.test(k.className) && k.tagName !== 'IMG' && k.tagName !== 'VIDEO') k.style.opacity = y ? String(Math.max(0, 1 - a * 1.4)) : ''; });
       f.dim.style.opacity = String(y <= y1 ? (.3 * Math.max(0, y / Math.max(1, y1))).toFixed(3) : Math.min(1, .3 + .7 * (y - y1) / Math.max(1, y2 - y1)).toFixed(3));
@@ -170,6 +181,7 @@
       var tb = f.T.getBoundingClientRect().bottom + 2;
       [].forEach.call(f.C.children, function (k) { if (k === f.T) return; var c = y > y1 ? Math.max(0, tb - k.getBoundingClientRect().top) : 0, v = c > 0 ? 'inset(' + Math.min(c, 400).toFixed(1) + 'px -20px -20px -20px)' : ''; if (k.style.clipPath !== v) { k.style.clipPath = v; k.style.webkitClipPath = v; } });
     }
+    if (f.h) { var g4 = on ? 1 : Math.round(Math.max(0, Math.min(1, (y - y2 * .75) / Math.max(1, y2 * .25))) * 100) / 100; if (f.g4 !== g4) { f.g4 = g4; f.B.style.setProperty('--s1g', g4); } }
     if (f.on !== on) { f.on = on; f.B.classList.toggle('ds-stuck', on); f.C.classList.toggle('s1off', on); }
   }
   function pass() {
