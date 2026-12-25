@@ -132,11 +132,12 @@
     var rows = host.querySelectorAll(sel); if (!rows.length) return 0;
     var ob = op.getBoundingClientRect(), cb = C.getBoundingClientRect(), hb0 = host.getBoundingClientRect(); if (ob.height < 200 || !hb0.height) return rows.length - host.querySelectorAll('.cvcut').length;
     var on = host.querySelector('.cvon'), key = rows.length + '|' + Math.round(ob.width) + '|' + Math.round(ob.height) + '|' + Math.round(cb.top - ob.top) + '|' + (on ? nz(on.textContent) : ''), j;
-    if (host.getAttribute('data-fit') !== key) {
+    /* the key also carries the bill's height after the last fit: names change size as fonts and the page's own size steps land, and a fit made too early must be made again */
+    if (host.getAttribute('data-fit') !== key + '|' + Math.round(hb0.height)) {
       for (j = 0; j < rows.length; j++) { rows[j].classList.remove('cvcut'); if (rows[j].style.visibility) rows[j].style.visibility = ''; }
       var lim = !wide ? cb.top - 92 : (hb0.left < cb.right + 24 ? cb.top - 40 : ob.bottom - 56);
       for (j = rows.length - 1; j >= 6 && host.getBoundingClientRect().bottom > lim; j--) { var r = rows[j]; if (r.classList.contains('cvon') || r.getAttribute('data-feat')) continue; if (sel === 'b' || /\b(xn|cvadd)\b/.test(r.className)) r.classList.add('cvcut'); }
-      host.setAttribute('data-fit', key);
+      host.setAttribute('data-fit', key + '|' + Math.round(host.getBoundingClientRect().height));
     }
     return rows.length - host.querySelectorAll('.cvcut').length;
   }
