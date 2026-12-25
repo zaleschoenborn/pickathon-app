@@ -6,7 +6,7 @@
     EDIT = -1,
     ERR = '';
   var css =
-    '#pk-bingo:empty{display:none}#pk-bingo{max-width:460px;margin:0 0 32px}#pk-bingo h2{margin:0}#pk-bingo .bi-s{margin:6px 0 14px;font-size:16px;color:var(--ds-text-2)}' +
+    '#pk-bingo:empty{display:none}#pk-bingo{margin:0 0 32px}#pk-bingo .bi-g,#pk-bingo form,#pk-bingo .bi-s,#pk-bingo .bi-m{max-width:460px}#pk-bingo h2{margin:0}#pk-bingo .bi-s{margin:6px 0 14px;font-size:16px;color:var(--ds-text-2)}' +
     '#pk-bingo .bi-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
     '#root#root#root#root #pk-bingo .bi-c{display:flex;align-items:center;justify-content:center;min-width:0;height:auto;aspect-ratio:1;padding:6px;border-radius:var(--ds-r-media);border:1px solid var(--ds-line);background:var(--ds-bg-raised)!important;color:var(--ds-text)!important;font:inherit;font-weight:800;font-size:16px;line-height:1.15;text-align:center;overflow-wrap:anywhere;cursor:pointer}' +
     '#root#root#root#root #pk-bingo .bi-c.e{border-style:dashed;font-size:26px;font-weight:500;color:var(--ds-text-3)!important}#root#root#root#root #pk-bingo .bi-c.f{cursor:default;border-color:var(--ds-gold);color:var(--ds-gold)!important;font-family:var(--ds-font-display)!important;font-weight:400}' +
@@ -80,6 +80,23 @@
       });
     return L.length ? L : null;
   }
+  /* spelling help while typing: bands from past summers only, so it can never hint at the coming lineup */
+  var KN = null;
+  function known() {
+    if (KN) return KN;
+    var a = window.__pkApp,
+      Y = (a && a.state && a.state.data && a.state.data.past && a.state.data.past.years) || [],
+      S = {};
+    Y.forEach(function (y) {
+      if (parseInt(y.y, 10) >= 2027) return;
+      (y.all || y.names || []).forEach(function (n) {
+        S[n] = 1;
+      });
+    });
+    var L = Object.keys(S).sort();
+    if (L.length) KN = L;
+    return L;
+  }
   function on() {
     var s = window.__pkStage && window.__pkStage.stage();
     if (!TEST && s === 'lineup') return load().lock && !!lineup(); /* lineup day: a locked card shows its result above the 2027 five */
@@ -98,7 +115,7 @@
         ? 'You called ' + R.n + ' of 8.'
         : o.lock
           ? 'Your card is locked. Come back when the lineup is out.'
-          : 'Guess 8 bands for 2027. The middle is free.') +
+          : 'Guess 8 bands for 2027. The lineup isn’t out yet, so it’s anyone’s call.') +
       '</p><div class="bi-g">';
     o.c.forEach(function (t, i) {
       if (i === 4) h += '<div class="bi-c f">Free</div>';
@@ -121,17 +138,24 @@
     h += '</div>';
     if (!o.lock && EDIT >= 0)
       h +=
-        '<form data-bi-f="1"><input name="b" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="Band name" placeholder="Band name" value="' +
+        '<form data-bi-f="1"><input name="b" maxlength="40" list="pk-bi-l" autocomplete="off" enterkeyhint="done" aria-label="Band name" placeholder="Band name" value="' +
         esc(o.c[EDIT]) +
-        '"><button type="submit" class="pk-cta pri">Add</button></form>';
+        '"><button type="submit" class="pk-cta pri">Add</button></form><datalist id="pk-bi-l">' +
+        known()
+          .map(function (n) {
+            return '<option value="' + esc(n) + '">';
+          })
+          .join('') +
+        '</datalist>';
     if (ERR) h += '<p class="bi-m er" role="alert">' + esc(ERR) + '</p>';
     else if (!o.lock)
-      h += '<p class="bi-m">' + (n < 8 ? 8 - n + (n === 7 ? ' square' : ' squares') + ' to go. Saved on this phone.' : 'Card full. Once it’s locked, it can’t change.') + '</p>';
+      h += '<p class="bi-m">' + (n < 8 ? 8 - n + (n === 7 ? ' square' : ' squares') + ' to go.' + (me ? '' : ' Saved on this phone.') : 'Card full. Once it’s locked, it can’t change.') + '</p>';
     if (o.lock) h += '<button type="button" class="pk-cta pri" data-bi="share">Share my card</button>';
     if (!o.lock && n === 8 && EDIT < 0)
       h += me
         ? '<button type="button" class="pk-cta pri" data-bi="lock">Lock my card</button>'
         : '<button type="button" class="pk-cta pri" data-ac="in">Sign in to lock it</button>';
+    if (!o.lock && n === 8 && EDIT < 0) h += '<button type="button" class="pk-cta pri sec" data-bi="share">Share my card</button>'; /* user_testing-56: a full card can be shared before it is locked */
     return h;
   }
   var ME = false;

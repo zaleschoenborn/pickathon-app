@@ -5,11 +5,12 @@
     esc = F.esc,
     STAGES = ['bingo', 'lineup', 'schedule', 'past'];
   var css =
+    '@media(min-width:601px) and (max-width:1199px){.pk-mine>#pk-lead,.pk-mine>#pk-bingo,.pk-mine>#pk-pal,.pk-mine>#pk-prev,.pk-mine>#pk-friend{max-width:660px;margin-left:auto!important;margin-right:auto!important}}' + /* the page's own column on a tablet (design_studio-1232) */
     '#pk-prev:empty,#pk-lead:empty,#pk-pal:empty{display:none}html[data-pkst] .pk-minesub{display:none}html[data-pkst=lineup] #pk-stars2 .mf,html[data-pkst=schedule] #pk-stars2 .mf{display:none}html[data-pkst] .pk-mineh1{margin-bottom:14px}' +
     '#pk-lead:not(:empty),html[data-pkst] #pk-bingo{padding-top:12px}#pk-lead,#pk-pal{margin:0 0 32px}#pk-lead h2,#pk-pal h2{margin:0}#pk-lead .le-s,#pk-pal .le-s{margin:6px 0 14px;font-size:16px;color:var(--ds-text-2)}#pk-lead .pk-cta,#pk-pal .pk-cta,#pk-bingo>.pk-cta{width:100%;max-width:420px;margin:16px 0 0}' +
     '.ff-c .pk-star1{position:absolute!important;top:6px;right:6px;z-index:2}#pk-lead .le-six{margin-top:16px}@media (min-width:700px){.ff-g[data-c="6"]{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}}' +
     '#pk-lead .le-e{margin:0 0 4px;padding:18px 16px;max-width:760px;border:1px dashed var(--ds-line);border-radius:var(--ds-r-media);color:var(--ds-text-2);font-size:16px}' +
-    '#pk-pal{max-width:760px;padding:18px 16px 20px;border-radius:var(--ds-r-box);background:var(--ds-bg-deep);border:1px solid var(--ds-line)}#pk-pal .pa-l{margin:8px 0 0;font-size:18px;line-height:1.35;font-weight:800;color:var(--ds-text)}#pk-pal .ff-g,#pk-pal .ff-r,#pk-pal .ff-y{margin-top:14px}#pk-pal .ff-g[data-c="1"]{max-width:420px}' +
+    '#pk-pal .pa-s{margin:12px 0 0}#pk-pal .ac-link{display:inline-flex;align-items:center;min-height:44px;width:auto;margin:0;padding:0;border:0;background:transparent;color:var(--ds-text);font:inherit;font-size:16px;font-weight:800;text-transform:none;letter-spacing:0;cursor:pointer}#pk-pal{max-width:760px;padding:18px 16px 20px;border-radius:var(--ds-r-box);background:var(--ds-bg-deep);border:1px solid var(--ds-line)}#pk-pal .pa-l{margin:8px 0 0;font-size:18px;line-height:1.35;font-weight:800;color:var(--ds-text)}#pk-pal .ff-g,#pk-pal .ff-r,#pk-pal .ff-y{margin-top:14px}#pk-pal .ff-g[data-c="1"]{max-width:420px}' +
     '#pk-prev{margin:0 0 20px}#pk-prev p{margin:0 0 8px;font-size:14px;color:var(--ds-text-2)}#pk-prev .pv{display:flex;flex-wrap:wrap;gap:6px}#root#root#root#root #pk-prev .pv button{width:auto;min-height:44px;margin:0;padding:0 14px;border-radius:var(--ds-r-chip);border:2px solid #6A6163;background:transparent;color:var(--ds-text);font:inherit;font-size:15px;font-weight:700;cursor:pointer}#root#root#root#root #pk-prev .pv button[aria-current=true]{border-color:var(--ds-gold);color:var(--ds-gold)}';
   function app() {
     return window.__pkApp || null;
@@ -69,7 +70,7 @@
     P.step = s;
     P.fr = false;
     F.show(null);
-    if (s === 'bingo') B.test(null, { c: MYBG.slice(0, 7).concat('', ''), lock: false });
+    if (s === 'bingo') B.test(null, { c: MYBG.slice(), lock: false });
     else if (s === 'reveal') B.test(['Khruangbin', 'Sierra Ferrell', 'Kevin Morby'], { c: MYBG.slice(), lock: true });
     else B.test(null, null, true);
     window.__pkStage.paint();
@@ -136,10 +137,9 @@
     var c = B.card().c;
     return c.slice(0, 4).concat(c.slice(5)).filter(Boolean);
   }
-  function pal() {
-    var q = P ? sam(P.step) : J('pk-pal', null);
-    if (!q) return null;
-    return F.read({
+  /* a saved friend, back in the shape a link has */
+  function raw(q) {
+    return {
       who: q.who,
       top3:
         q.top3 ||
@@ -149,7 +149,11 @@
       yrs: q.yrs,
       bg: q.bg,
       sets: q.sets,
-    });
+    };
+  }
+  function pal() {
+    var q = P ? sam(P.step) : J('pk-pal', null);
+    return q ? F.read(raw(q)) : null;
   }
 
   /* ---------- a first thing to do: six bands to star, right here (user_testing-49) ---------- */
@@ -281,7 +285,7 @@
       line = C.length ? 'You were both here in ' + andList(C) + '. Did you meet?' : 'You two have never been here the same summer. 2027?';
       if (C.length) body = F.badges(C);
     } else return '';
-    return '<h2 class="pw-t">You and ' + esc(who) + '</h2><p class="pa-l">' + esc(line) + '</p>' + body + (s === 'bingo' && !B.card().lock ? '' : '<button type="button" class="pk-cta pri sec" data-le="' + s + '">Send ' + (q.who ? esc(q.who) + ' yours' : 'yours back') + '</button>');
+    return '<h2 class="pw-t">You and ' + esc(who) + '</h2><p class="le-s">' + (q.who ? esc(q.who) + ' sent you a link. Here’s where you two match.' : 'A friend sent you a link. Here’s where you two match.') + '</p><p class="pa-l">' + esc(line) + '</p>' + body + (s === 'bingo' && guesses().length < 8 ? '' : '<button type="button" class="pk-cta pri sec" data-le="' + s + '">Send ' + (q.who ? esc(q.who) + ' yours' : 'yours back') + '</button>') + '<p class="pa-s"><button type="button" class="ac-link" data-le="pal">See ' + (q.who ? esc(q.who) + '’s' : 'your friend’s') + ' picks →</button></p>';
   }
 
   /* ---------- share: one picture and one link per stage ---------- */
@@ -309,7 +313,7 @@
       g.font = '112px "Pickathon 2014"';
       g.fillText('LINEUP BINGO', W / 2, 450);
       g.font = '600 40px "Bricolage Grotesque", sans-serif';
-      g.fillText('My guesses for 2027', W / 2, 520);
+      g.fillText(B.lineup() ? 'I called these before the lineup came out.' : 'My guesses. The 2027 lineup isn’t out yet.', W / 2, 520);
       var S = 296,
         G = 18,
         X = (W - S * 3 - G * 2) / 2,
@@ -437,7 +441,7 @@
   function bar() {
     if (P.fr) return '<div class="pv"><button type="button" data-pv="back">Preview: back to the fan’s page</button></div>';
     return (
-      '<p>Preview: a made-up fan, with past bands standing in for 2027.</p><div class="pv">' +
+      '<p>Preview with a made-up fan and a made-up friend, Sam. These bands have already played here; no 2027 band has been announced.</p><div class="pv">' +
       STEPS.map(function (x) {
         return '<button type="button" data-pv="' + x[0] + '"' + (P.step === x[0] ? ' aria-current="true"' : '') + '>' + x[1] + '</button>';
       }).join('') +
@@ -484,7 +488,12 @@
       else step(t.dataset.pv);
       return;
     }
-    if (k === 'go-lineup' || k === 'go-more') a.go('lineup');
+    if (k === 'pal') {
+      if (P) P.fr = true;
+      F.show(P ? sam(P.step) : raw(J('pk-pal', {})));
+      paint();
+      window.scrollTo(0, 0);
+    } else if (k === 'go-lineup' || k === 'go-more') a.go('lineup');
     else if (k === 'go-schedule') a.go('schedule');
     else if (k === 'go-past') {
       var el = document.getElementById('pk-past');
