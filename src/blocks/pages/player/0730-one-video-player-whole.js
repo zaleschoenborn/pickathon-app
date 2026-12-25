@@ -2216,9 +2216,10 @@
       var u = ov.querySelector(':scope > u');
       if (!art) {
         if (u) {
-          u.textContent = PHT && on ? 'Now playing' : luTag(Q[idx], idx);
-          u.hidden = !u.textContent;
-          u.className = PHT && on ? 'nw' : '';
+          var ut = PHT && on ? 'Now playing' : luTag(Q[idx], idx), uc = PHT && on ? 'nw' : '';   /* only what changed: every swipe used to rewrite all the rows of a hidden list */
+          if (u.textContent !== ut) u.textContent = ut;
+          if (u.hidden !== !ut) u.hidden = !ut;
+          if (u.className !== uc) u.className = uc;
         }
       } else if (PHT && on && !u) {
         u = document.createElement('u');
@@ -5276,7 +5277,7 @@
         var ph = b.ph[0] || {}, cap = b.cap, sets = F.sets[b.y] || [];
         if (sets.length) cap = sets.length === 1 ? sets[0].st + ' \u00b7 ' + sets[0].when : sets.length + ' sets \u00b7 ' + sets.map(function (s) { return s.st.replace(/ Stage$/, ''); }).join(', ');
         var tag = b.u ? 'button type="button" data-u="' + dcEsc(b.u) + '" aria-label="' + dcEsc('Play ' + nm + ', Pickathon ' + b.y) + '"' : 'div';
-        html += '<li class="pk" data-t="' + b.t + '"><span class="nd">' + (b.logo ? '<img src="' + dcEsc(b.logo) + '" alt="">' : '') + '</span>' +
+        html += '<li class="pk" data-sy="' + dcEsc(b.y || '') + '" data-t="' + b.t + '"><span class="nd">' + (b.logo ? '<img src="' + dcEsc(b.logo) + '" alt="">' : '') + '</span>' +
           '<' + tag + ' class="im">' + (ph.s ? '<img src="' + dcEsc(ph.s) + '" alt="" loading="lazy" style="object-position:' + dcEsc(ph.p || '50% 35%') + '">' : '') +
           (b.u ? '<span class="pk-dc-ring ds-card-play" aria-hidden="true"></span>' : '') +
           (b.ph.length > 1 ? '<span class="dts">' + b.ph.slice(0, 5).map(function () { return '<i></i>'; }).join('') + '</span>' : '') +
@@ -5644,14 +5645,42 @@
     if (!W.querySelector('.sdun')) { var u = document.createElement('section'); u.className = 'sdsec sdun'; u.innerHTML = '<div class="hd"><h3>Up next</h3><button type="button" class="sdshf" aria-pressed="false">Shuffle<i></i></button></div><div class="sdq"></div><button type="button" class="sdmore" hidden></button>'; u.querySelector('.sdshf').onclick = function () { GB.shuf = !GB.shuf; sdQ(); }; u.querySelector('.sdmore').onclick = function () { SD.n += 12; sdQ(); }; W.insertBefore(u, ke || null); SD.n = 6; }
     sdQ(); sdPaint();
   }
+  /* PICKATHON STAMPS (Zale Dec 24 22:07 "make it graphic", 22:27 "let's do it"; mocks stamps_idea_phone and stamps_long_runs_phone, Lineup &
+     Watch): each summer they were here is that year's own art in a gold ring, in place of the At Pickathon and Played rows. One summer: a big
+     stamp with the stage beside it. Two to four: one row, stages under the years. Five or more (PSU, GuildWorks): "13 summers since 2008" over
+     even rows of smaller stamps, no stages (the timeline below tells them). A stamp glides down to that summer on the timeline. */
+  var STAMP_CSS = '.stp:not(#pkz){display:block;margin:20px 0 0}.stp .sth:not(#pkz){margin:0 0 16px!important;font:400 27px/1.05 "Pickathon 2014","Bricolage Grotesque",sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:#F2CF62!important}.stp .sth i:not(#pkz#pkz){display:inline;margin:0;font:inherit!important;letter-spacing:inherit;color:#F2EDE3!important}' +
+    '.stp .stg0{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:16px 6px;align-items:start}.stp .st1:not(#pkz#pkz){display:block;min-width:0;width:auto;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.stp .st1 img.b:not(#pkz#pkz){display:block;width:var(--s)!important;height:var(--s)!important;max-width:none;margin:0 auto;border-radius:50%;object-fit:cover;background:#F2EDE3;box-shadow:0 0 0 1.5px #1E1A1C,0 0 0 3.5px #F2CF62}.stp .st1:focus-visible{outline:2px solid #F2CF62;outline-offset:6px;border-radius:12px!important}' +
+    '.stp .st1 .y:not(#pkz#pkz){display:block;margin-top:10px;text-align:inherit;font-family:"Pickathon 2014","Bricolage Grotesque",sans-serif!important;font-weight:400!important;font-size:14px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#F2CF62!important}.stp .st1 .p:not(#pkz#pkz){display:block;margin-top:6px;text-align:inherit;font:600 13px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#D9D2C7}.stp .st1 .p span:not(#pkz#pkz){font:inherit;text-align:inherit}' +
+    '.stp.few .st1 .y:not(#pkz#pkz#pkz){font-size:21px;margin-top:12px}.stp.few .stg0{gap:10px}.stp.one .st1:not(#pkz#pkz){display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:18px;align-items:center;text-align:left;width:100%}.stp.one .st1 img.b:not(#pkz#pkz){grid-row:1/3;margin:0 0 0 4px}.stp.one .st1 .y:not(#pkz#pkz#pkz){align-self:end;margin:0;font-size:30px;line-height:1.02}.stp.one .st1 .p:not(#pkz#pkz#pkz){align-self:start;display:flex;align-items:center;gap:8px;margin-top:7px;font-size:16px;color:#F2EDE3}.stp.one .st1 .p img{width:24px;height:24px;object-fit:contain}' +
+    '.pk-dc-facts .stp:not(.few):not(.one):not(#pkz){--s:38px!important}.pk-dc-facts .stp .sth:not(#pkz){font-size:23px!important}.pk-dc-facts .sdb button span:not(#pkz){white-space:nowrap}' +
+    '.ds-ab-fo.stf:not(#pkz){justify-content:center;gap:10px;padding:12px 0 0}.ds-ab-fo.stf a.ap2-sc:not(#pkz#pkz){width:44px!important;height:44px!important;box-shadow:none!important;color:#D9D2C7!important}.ds-ab-fo.stf a.ap2-sc:not(#pkz) svg{width:21px!important;height:21px!important}.ds-ab-f.stf0:not(#pkz){border-top:0;margin-top:0}.ds-ab-b:not(#pkz#pkz){margin:24px 0 0!important}.ap2f-tk.ds-ab-rd:not(#pkz#pkz#pkz){border-top:0!important;padding-top:4px!important}';
+  function stampHtml(years, sets, stages) {
+    var Y = years.filter(function (y, k) { return /^(19|20)\d\d$/.test(y) && years.indexOf(y) === k; }).sort(), n = Y.length; if (!n) return '';
+    var nm = function (s) { return String(s).replace(/^The\s+/, '').replace(/ Stage$/, ''); }, c = n <= 6 ? n : n <= 14 ? Math.ceil(n / 2) : 6, one = n === 1, few = n < 5;
+    if (few && !one) c = 4;
+    var pl = function (y) { var L = []; ((sets || {})[y] || []).forEach(function (x) { var a = nm(x.st); if (a && L.indexOf(a) < 0) L.push(a); }); if (!L.length && one) L = (stages || []).map(nm); return L; };
+    return '<div class="stp' + (one ? ' one' : few ? ' few' : '') + '" style="--c:' + (one ? 1 : c) + ';--s:' + (one ? 88 : few ? 64 : c >= 7 ? 40 : 46) + 'px">' + (few ? '' : '<p class="sth"><i>' + n + ' summers</i> since ' + Y[0] + '</p>') + '<div class="stg0">' + Y.map(function (y) {
+      var P = few ? pl(y) : [], k = String(P[0] || '').toLowerCase(), sl = ABS[k] || ABS[k + ' stage'] || k.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''), m = one ? 3 : P.length > 1 && (P[0] + P[1]).length <= 17 ? 2 : 1, more = P.length - m, t = P.slice(0, m).join(', ') + (more > 0 ? ' +' + more : '');   /* two stages when they are short, else the first and a count */
+      return '<button type="button" class="st1" data-sty="' + y + '" aria-label="Pickathon ' + y + (P.length ? ', ' + dcEsc(P.join(', ')) : '') + '"><img class="b" src="' + (y === '2027' ? 'i/y27-player-tile.png' : 'i/ytile/y' + y + '.png') + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="y">' + (one ? 'Pickathon ' : '') + y + '</span>' + (P.length ? '<span class="p">' + (one ? '<img src="tools/lineup_2027_r1/img/series_svg/gold/' + dcEsc(sl) + '.svg" alt="" onerror="this.remove()">' : '') + '<span>' + dcEsc(t) + '</span></span>' : '') + '</button>';
+    }).join('') + '</div></div>';
+  }
+  /* a stamp takes you to that summer on the timeline; with no timeline it is only a picture */
+  function stampWire(box, find) {
+    [].forEach.call(box.querySelectorAll('.st1'), function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var t = find(b.getAttribute('data-sty')); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); });
+    });
+  }
   /* the facts beside the story: At Pickathon, Played, Watch all and Listen, Follow */
   function sdFacts(F, nm, WD, k) {
     var f = PH.dc && PH.dc.querySelector('.pk-dc-facts'); if (!f) return; var fo = f.querySelector('.fol'); [].slice.call(f.children).forEach(function (c) { if (c !== fo) c.remove(); }); var h = ''; if (F.pl) { if (!F.years.length) F.years = F.pl.y; if (!F.stages.length) F.stages = F.pl.s; }
     var kd = (DC.feed[k] || {}).kick || '', su = PH.dc.querySelector('.sdh .sds u'); if (su && !su.textContent && kd && String((sdWho() || {}).s || '').toLowerCase().indexOf(kd.toLowerCase()) < 0) su.textContent = kd;
-    if (F.years.length) h += '<div class="sdf"><b>At Pickathon</b><span>' + dcEsc(F.years.filter(function (y, n) { return F.years.indexOf(y) === n; }).join(' \u00b7 ')) + '</span></div>';
-    if (F.stages.length) h += '<div class="sdf"><b>Played</b><span>' + F.stages.map(function (n) { var s = String(n).toLowerCase().trim(), sl = ABS[s] || s.replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); return '<i><img src="tools/lineup_2027_r1/img/series_svg/gold/' + dcEsc(sl) + '.svg" alt="" onerror="this.remove()">' + dcEsc(String(n).replace(/ Stage$/, '')) + '</i>'; }).join(' ') + '</span></div>';
+    if (!document.getElementById('pk-stamp-css')) { var stc = document.createElement('style'); stc.id = 'pk-stamp-css'; stc.textContent = STAMP_CSS; document.head.appendChild(stc); }
+    h = stampHtml(F.years, F.sets, F.stages);
     var t = document.createElement('div'); t.innerHTML = h + '<div class="sdb"></div>'; var bx = t.querySelector('.sdb'), L = []; try { L = artList(WD, nm); } catch (x) {}
     if (L.length > 1 && !(shm && shm.artist === nm)) { var a = document.createElement('button'); a.type = 'button'; a.className = 'all'; a.innerHTML = sdV('pl', 20) + '<span>Watch all ' + L.length + '</span>'; a.onclick = function () { dcArtist(nm, ''); }; bx.appendChild(a); }
+    stampWire(t, function (y) { var tl = PH.dc && PH.dc.querySelector('.pk-dc-tl'); return tl && tl.querySelector('[data-sy="' + y + '"]'); });
     while (t.firstChild) f.insertBefore(t.firstChild, fo);
     phLnLoad(k).then(function (html) { try { if (PH.k !== k || bx.querySelector('.ap2f-ls')) return; var ls = new DOMParser().parseFromString(html, 'text/html').querySelector('.ap2f-ls'); if (!ls) return; ls = document.importNode(ls, true); bx.appendChild(ls); lsWire(ls, F.years); } catch (x) {} }, function () {});
     /* If you like, last */
@@ -7749,16 +7778,11 @@
       if (!yrs.length) { yrs = ((pls.querySelector('.ap2-plk') || {}).textContent || '').match(/\b(?:19|20)\d\d\b/g) || []; if (!yrs.length) { var sy2 = PH.k && /-y(\d{4})$/.exec(PH.k); if (sy2) yrs = [sy2[1]]; } }
       if (!stg.length) [].forEach.call(pls.querySelectorAll('.ap2-pr[data-sstage]'), function (r) { var n = r.getAttribute('data-sstage'); if (n && stg.indexOf(n) < 0) stg.push(n); });
     }
-    if (yrs.length) h += '<div class="ds-ab-r"><b>At Pickathon</b><span>' + E(yrs.join(' \u00b7 ')) + '</span></div>';
-    if (stg.length) {
-      h += '<div class="ds-ab-r"><b>Played</b><span class="ds-ab-pl">' + stg.map(function (n) {
-        var k = String(n).toLowerCase().trim(), sl = ABS[k] || k.replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-        return '<i><img src="tools/lineup_2027_r1/img/series_svg/gold/' + E(sl) + '.svg" alt="" onerror="this.remove()">' + E(String(n).replace(/ Stage$/, '')) + '</i>';
-      }).join('') + '</span></div>';
-    }
-    f.innerHTML = h;
+    h = stampHtml(yrs, F.sets, stg);
+    if (h) { var stc = document.createElement('style'); stc.textContent = STAMP_CSS; root.appendChild(stc); f.classList.add('stf0'); }
+    f.innerHTML = h; stampWire(f, function (y) { return S.querySelector('li.ap2-s[data-sy="' + y + '"]'); });
     var soc = root.querySelectorAll('.ap2f-fol .ap2-sc,.ap2-soc a.ap2-sc');
-    if (soc.length) { var fo = document.createElement('div'); fo.className = 'ds-ab-fo'; fo.innerHTML = '<b>Follow</b>'; [].forEach.call(soc, function (a) { var t = a.querySelector('span'); if (t) { a.setAttribute('aria-label', a.getAttribute('aria-label') || t.textContent); t.remove(); } fo.appendChild(a); }); f.appendChild(fo); }
+    if (soc.length) { var fo = document.createElement('div'); fo.className = 'ds-ab-fo stf'; fo.setAttribute('role', 'group'); fo.setAttribute('aria-label', 'Follow'); [].forEach.call(soc, function (a) { var t = a.querySelector('span'); if (t) { a.setAttribute('aria-label', a.getAttribute('aria-label') || t.textContent); t.remove(); } fo.appendChild(a); }); }
     B.appendChild(f);
     /* 4: Watch all and Listen */
     var all = root.querySelector('.ap2f-all'), ls = root.querySelector('.ap2f-ls');
@@ -7770,6 +7794,7 @@
       if (ls) { b.appendChild(ls); try { lsWire(ls, yrs); } catch (x) {} }
       B.appendChild(b);
     }
+    if (fo) B.appendChild(fo);   /* Watch all and Listen first, then the follow icons, which need no label */
     ['.ap2f-fol', '.ap2f-act', '.ap2-soc', '.ap2-pls'].forEach(function (q) { [].forEach.call(S.querySelectorAll(q), function (e) { e.classList.add('ds-ab-old'); }); });
     /* 5: the road. The label is always there when a timeline is */
     var line = S.querySelector('ol.ap2-line-l'), tk = S.querySelector('.ap2-kick'), hk = S.querySelector('.ap2f-hook'), hx = hk ? (hk.textContent || '').trim() : '';
@@ -8866,7 +8891,7 @@
     /* a repaint of the same band on the same card (the notes arriving late, a tick) keeps where the visitor scrolled */
     var pk0 = ((Q[i] || {}).u || '') + '|' + ((shm && shm.key) || '') + '|' + Q.length;
     if (GB.pk !== pk0) { GB.pk = pk0; g.querySelector('.sc').scrollTop = 0; }
-    gbSer(g);
+    gbSer(g); nbSoon();
     g.classList.toggle('ds-hasbk', !S1 && !!(PH.dcStk && PH.dcStk.length));
   }
   /* Zale 01:21-01:45 and 03:24 (R032 one pattern): on the phone a series (Watch, a stage series, an artist series like
@@ -9439,6 +9464,21 @@
   /* Zale Dec 20 22:06: swipe sideways anywhere on the player (the picture, the card, the story, the video) to the next or previous band.
      The player follows the finger with some give, so you feel which way it can go; past a quarter of the screen or a flick it slides
      out and the next band slides in, playing. A short or mostly vertical move springs back. */
+  /* Zale Dec 24 22:04 ("when I drag left or right I see part of the text; the body has to come in later"): the bands on either side are
+     made ready while this one plays: their notes file is already here and their style, headline and first paragraph are known, so the
+     panel that rides in under the finger carries the same words the page will show. */
+  var NB = {}, NBt = 0;
+  function nbKey(t) { try { var a = (t && t.a) || meta(t || {}).a, k = a && window.__lxKey ? window.__lxKey('act', { n: a, y: '' }) || '' : ''; return k === 'wait' ? '' : k; } catch (x) { return ''; } }
+  function nbLoad() {
+    if (!o || Q.length < 2) return;
+    [1, -1].forEach(function (d) {
+      var k = nbKey(Q[(i + d + Q.length) % Q.length]); if (!k || NB[k]) return;
+      var r = NB[k] = {};
+      phLnLoad(k).then(function (h) { var m = /class="[^"]*\bap2f-k\b[^"]*"[^>]*>([^<]*)</.exec(h); if (m) { var e = document.createElement('textarea'); e.innerHTML = m[1]; r.sty = e.value.trim(); } }).catch(function () { delete NB[k]; });
+      dcTLLoad(k.replace(/^a\//, '').replace(/-y\d{4}$/, '')).then(function (T) { var S = T && T.story; if (S) { r.ti = S.title || ''; r.p = S.closed || ''; } }).catch(function () {});
+    });
+  }
+  function nbSoon() { clearTimeout(NBt); NBt = setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(nbLoad, { timeout: 2000 }); }, 900); }
   function gbSwipe(el) {
     if (!el || el._pkSw) return; el._pkSw = 1;
     var x0 = 0, y0 = 0, t0 = 0, dx = 0, ax = '', on = false;
@@ -9462,12 +9502,18 @@
       G.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;background:#141112;will-change:transform;overflow:hidden';
       var ph = phEl('div', '');
       ph.style.cssText = 'height:' + fh + 'px;background:#2a2527 center/cover no-repeat;' + (t.th ? 'background-image:url("' + String(t.th).replace(/"/g, '%22') + '");' : '') + (t.po ? 'background-position:' + t.po + ';' : '');
-      var bx = phEl('div', ''); bx.style.cssText = 'padding:27px 20px 0';
+      var bx = phEl('div', ''); bx.style.cssText = 'padding:21px 18px 0';
       var k1 = phEl('div', '', (j + 1) + ' of ' + Q.length); k1.style.cssText = 'font:700 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62';
-      var nm = phEl('div', '', t.a || M.a || ''); nm.style.cssText = 'margin-top:8px;color:#F2EDE3;' + (cs ? 'font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing + ';text-transform:' + cs.textTransform : 'font:800 28px/1.1 "Bricolage Grotesque",system-ui,sans-serif');
+      var nm = phEl('div', '', t.a || M.a || ''); nm.style.cssText = 'margin-top:14px;color:#F2EDE3;' + (cs ? 'font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing + ';text-transform:' + cs.textTransform : 'font:800 28px/1.1 "Bricolage Grotesque",system-ui,sans-serif');
       if (cs) { try { nm.style.setProperty('font-family', cs.fontFamily, 'important'); nm.style.setProperty('font-weight', cs.fontWeight, 'important'); } catch (x) {} }
       var sg = phEl('div', '', gbSong(t.s || M.s || '')); sg.style.cssText = 'margin-top:10px;font:500 18px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3';
-      bx.appendChild(k1); bx.appendChild(nm); bx.appendChild(sg); G.appendChild(ph); G.appendChild(bx);
+      bx.appendChild(k1); bx.appendChild(nm); if (sg.textContent) bx.appendChild(sg);
+      var W = NB[nbKey(t)] || {}, F1 = '"Bricolage Grotesque",system-ui,sans-serif';
+      if (W.sty) { var s1 = phEl('div', '', W.sty); s1.style.cssText = 'margin-top:9px;font:700 12px/1.35 ' + F1 + ';letter-spacing:.1em;text-transform:uppercase;color:#B9B1A5'; bx.appendChild(s1); }
+      if (W.ti) { var h1 = phEl('div', '', W.ti); h1.style.cssText = 'margin:37px 2px 0 -2px;font:800 22px/1.2 ' + F1 + ';letter-spacing:-.005em;color:#F2EDE3'; bx.appendChild(h1); }
+      if (W.p) { var p1 = phEl('div', '', W.p); p1.style.cssText = 'margin:10px 2px 0 -2px;font:400 16px/1.45 ' + F1 + ';color:#E6DFD3'; bx.appendChild(p1); }
+      G._ph = ph; G._fh = fh; G._tx = !!(W.ti || W.p);
+      G.appendChild(ph); G.appendChild(bx);
       o.appendChild(G);
     };
     var gmv = function (x, tr) { if (!G) return; G.style.transition = tr || 'none'; G.style.transform = 'translate3d(' + Math.round(x) + 'px,0,0)'; };
@@ -9475,7 +9521,7 @@
     var sideRow = function (e) { var P = e.composedPath ? e.composedPath() : []; for (var k = 0; k < P.length && P[k] !== el; k++) { var n = P[k]; if (!n || n.nodeType !== 1) continue; var cs = getComputedStyle(n); if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && n.scrollWidth > n.clientWidth + 4) return true; } return false; };
     el.addEventListener('touchstart', function (e) {
       on = e.touches.length === 1 && !!o && !o.classList.contains('pk-vo-dock') && !(e.target.closest && e.target.closest('.ctl,.gc,.pk-vo-snd,.stb,input,.ds-wch,.sx-chips')) && !sideRow(e);
-      if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; ax = ''; ghostOff();
+      if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; ax = ''; ghostOff(); if (o._g0) { try { o._g0.remove(); } catch (x) {} o._g0 = null; }
     }, { passive: true, capture: true });
     el.addEventListener('touchcancel', function () { if (!on) return; on = false; o._gx = 0; mv(0, null, ''); o.style.background = ''; ghostOff(); }, { passive: true, capture: true });
     el.addEventListener('touchmove', function (e) {
@@ -9507,7 +9553,15 @@
             /* the panel that rode in is already where the new card goes: the card takes its place under it, then the panel lifts */
             mv(0, null, '');
             var g0 = G; G = null; gd = 0;
-            if (g0) { g0.style.transition = 'opacity .2s ease-out'; setTimeout(function () { g0.style.opacity = '0'; }, 90); setTimeout(function () { try { g0.remove(); } catch (x) {} o.style.background = ''; }, 320); }
+            if (g0) {
+              /* the photo gives way to the video at once; the words stay until the page's own words are painted under them (1.6 s at most) */
+              g0.style.transition = 'opacity .2s ease-out'; o._g0 = g0;
+              var tg = Date.now(), up = function () { if (o._g0 === g0) o._g0 = null; g0.style.opacity = '0'; setTimeout(function () { try { g0.remove(); } catch (x) {} o.style.background = ''; }, 230); };
+              if (!g0._tx) { setTimeout(up, 90); return; }
+              setTimeout(function () { if (g0._ph) { g0._ph.style.transition = 'opacity .2s ease-out'; g0._ph.style.opacity = '0'; } g0.style.background = 'linear-gradient(transparent ' + g0._fh + 'px,#141112 ' + g0._fh + 'px)'; }, 90);
+              var ck = function () { if (o._g0 !== g0) return; var nh = GB.el && GB.el.querySelector('.gbn'), R0 = nh && nh.shadowRoot; if ((R0 && R0.querySelector('.ds-ab-h')) || Date.now() - tg > 1600) up(); else setTimeout(ck, 60); };
+              setTimeout(ck, 120);
+            }
             return;
           }
           mv(dir > 0 ? w * 0.35 : -w * 0.35, 0.3);
