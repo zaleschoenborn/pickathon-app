@@ -482,7 +482,6 @@ function pkPick(box, opt) {
   /* Zale Dec 24 22:02: "any of the hero buttons on the series home should start the series". A 2027 Lineup card opens on its photo and
      waits (R017), which is right for a tile or a name; a hero's play button is the visitor's play, so in the same tap the player's own play
      is pressed when it opened waiting. Runs inside the tap, so a phone lets the sound start. ctx.start says the same thing to the player. */
-  var HEROGO = 0;
   function heroStart() {
     try {
       var o = root.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)'); if (!o) return;
@@ -492,7 +491,7 @@ function pkPick(box, opt) {
   }
   docOn('click', function (e) {
     if (!window.__pkRadio) return;
-    var hero = Date.now() - HEROGO < 500; HEROGO = 0;
+    var hero = Date.now() - (window.__lxHeroGo || 0) < 500; window.__lxHeroGo = 0;
     var c = lxT(e).closest('.ss-lu .ss-c[data-an], .ss-lu27 .ss-c[data-an]'); if (!c || lxT(e).closest('.pk-star1')) return;
     var lu27 = c.closest('.ss-lu27, .ss-lu'), y27 = lu27.classList.contains('ss-lu27');
     var cs = Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden && (y27 || x.dataset.u || x === c); });
@@ -1456,7 +1455,7 @@ function pkPick(box, opt) {
         if (C.offsetHeight) op.style.setProperty('--gl-ch', C.offsetHeight + 'px');
         C.querySelector('.gl-sh').hidden = !SH;
       }
-      function play() { var c = cardOf(cur); if (c) { HEROGO = Date.now(); c.click(); } }   /* Zale Dec 24 22:02: a hero's play button starts the series; it never opens a page that waits for a second play */
+      function play() { var c = cardOf(cur); if (c) { window.__lxHeroGo = Date.now(); c.click(); } }   /* Zale Dec 24 22:02: a hero's play button starts the series; it never opens a page that waits for a second play */
       function toList(then) { try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { lu.scrollIntoView(true); } if (then) setTimeout(then, 500); }   /* the app scrolls a container, not the window */
       C.addEventListener('click', function (e) {
         var sb = lxT(e).closest('.gl-sh2'); if (sb) { e.stopPropagation(); var su = location.href, st = y27 ? 'The 2027 Lineup \u00b7 Pickathon' : 'Pickathon ' + yr;
