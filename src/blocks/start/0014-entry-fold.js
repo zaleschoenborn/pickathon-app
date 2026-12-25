@@ -831,14 +831,30 @@
     var hit = function (L) {
       for (var k = 0; k < L.length; k++) {
         var a = L[k].addedNodes; for (var j = 0; j < a.length; j++) { var n = a[j]; if (n.nodeType !== 1) continue;
-          if (n.matches && n.matches('.lub,.ss-op,.lx-host,.sx-gl') || (n.querySelector && n.querySelector('.lub,.ss-op.gl,.lx-host,.sx-gl'))) return true; }
+          /* Dec 24 (Site QA -12, the cover jumps as it opens): the page adds its title card (.gl-card, .ds-gcard) and its bill (.gl-nm) a step after the
+             cover itself, so those count too; and the cover template (0018) draws its caption block and bill in the same frame */
+          if (n.matches && n.matches('.lub,.ss-op,.lx-host,.sx-gl,.gl-card,.ds-gcard,.gl-nm') || (n.querySelector && n.querySelector('.lub,.ss-op.gl,.lx-host,.sx-gl,.gl-card,.ds-gcard'))) return true; }
       }
       return false;
     };
-    var go = function (L) { if (pend || !hit(L)) return; pend = 1; try { watchHosts(); run(); } catch (x) {} pend = 0; };
+    var go = function (L) { if (pend || !hit(L)) return; pend = 1; try { watchHosts(); run(); if (window.__cvPass) window.__cvPass(); } catch (x) {} pend = 0; };
     var mo = new MutationObserver(go);
-    var watchHosts = function () { document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (R && seen.indexOf(R) < 0) { seen.push(R); mo.observe(R, { childList: true, subtree: true }); } }); };
+    /* Dec 24: a page drawn inside a frame (the app renders in its own animation-frame step, after ours) was still painted once before the setup. A size
+       watcher on each Lineup & Watch root fires after layout and before paint in that same frame, so the setup lands before anything is shown. */
+    var ro = window.ResizeObserver ? new ResizeObserver(function () { if (pend) return; pend = 1; try { watchHosts(); run(); if (window.__cvPass) window.__cvPass(); } catch (x) {} pend = 0; }) : null;
+    var watchHosts = function () { document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (ro && !h._s1ro) { h._s1ro = 1; ro.observe(h); } if (R && seen.indexOf(R) < 0) { seen.push(R); mo.observe(R, { childList: true, subtree: true }); } }); };
     try { mo.observe(document.body || document.documentElement, { childList: true, subtree: true }); watchHosts(); } catch (x) {}
+    /* A page that is already in the document is shown by a route change, which adds no nodes, so the watcher above never sees it and the cover waited for
+       the 400 ms tick: its title card was drawn at the top, then jumped to its place (Site QA -12). For half a second after a route change, or a tap that
+       may cause one, the setup runs every frame, so the first frame the page shows is already laid out. */
+    /* It stops early: six frames after every cover on screen is locked, or after 20 frames on a page that has no Lineup & Watch root on screen; a page
+       that is still being fetched gets up to 2.5 seconds. */
+    var bn = 0, br = 0, bk = 0, bf = 0, covers = function () { var st = 0, hs = document.querySelectorAll('.lx-host'), i, j; for (i = 0; i < hs.length; i++) { var R = hs[i].shadowRoot; if (!R || !hs[i].getClientRects().length) continue; st = Math.max(st, 1); var o = R.querySelectorAll('.ss-op.gl,.sx-gl'); for (j = 0; j < o.length; j++) if (o[j].offsetHeight) { if (!/\b(s1op|d1op)\b/.test(o[j].className)) return 2; st = 3; } } return st; };   /* 0 no root, 1 root but no cover yet, 2 a cover not locked, 3 all locked */
+    var burst = function () { bn = 150; bk = 0; bf = 0; if (br) return; var step = function () { br = 0; try { watchHosts(); run(); if (window.__cvPass) window.__cvPass(); } catch (x) {} var c = covers(); bf++; bk = c === 3 ? bk + 1 : 0; if (bk >= 6 || (c === 0 && bf >= 20)) bn = 0; if (--bn > 0) br = requestAnimationFrame(step); }; br = requestAnimationFrame(step); };
+    addEventListener('hashchange', burst); addEventListener('popstate', burst); document.addEventListener('click', burst, true);
+    /* a route change made in script (the app's own go) starts the same half second, before the page is shown */
+    var wrap = function () { var A = window.__app; if (!A || typeof A.go !== 'function' || A.go._s1b) return; var g0 = A.go; A.go = function () { burst(); try { run(); } catch (x) {} var r = g0.apply(this, arguments); try { watchHosts(); run(); if (window.__cvPass) window.__cvPass(); } catch (x) {} return r; }; A.go._s1b = 1; };
+    wrap(); setInterval(wrap, 1500);
   })();
 
   /* Farm one glass unit (Zale Dec 21 12:14-12:26, mock farm_one_glass_unit_dec21_draft3; Design: Sitewide Rules builds it, the Farm

@@ -23,11 +23,19 @@
     '.s1op.cv .ss-r .ssn:not(#z#z),.d1op.cv .ss-r .ssn:not(#z#z),.s1op.cv .gl-on:not(#z#z),.d1op.cv .gl-on:not(#z#z),.s1op.cv .sx-glon:not(#z#z),.d1op.cv .sx-glon:not(#z#z){text-shadow:' + TS + '!important}' +
     '.s1c.cv>.cvk:not(#z#z),.s1c.cv>.cvh:not(#z#z),.d1c.cv .cvk:not(#z#z),.d1c.cv .cvh:not(#z#z){text-shadow:' + TS + '!important}';
   var G = '#F2CF62', C0 = '#F2EDE3';
+  /* Dec 24 (Site QA -12: the cover's words jump as the page opens). The title block and the bill are fitted in steps (lock, then caption, then the bill's
+     fit), and each step used to be seen. They now stay unseen until the fit has held still for a moment (.cvrdy, set in draw), then come in together with
+     a short fade. A cover that has not settled after 1.5 s is shown as it is. */
+  CSS += '@keyframes cvin{from{opacity:0}to{opacity:1}}' +
+    '.s1op.cv:not(.cvrdy) .s1c.cv:not(#z#z#z#z#z#z),.s1op.cv:not(.cvrdy) .gl-nm:not(#z#z#z#z#z#z),.s1op.cv:not(.cvrdy) .ss-r:not(#z#z#z#z#z#z),' +
+    '.d1op.cv:not(.cvrdy) .d1c.cv:not(#z#z#z#z#z#z),.d1op.cv:not(.cvrdy) .gl-nm:not(#z#z#z#z#z#z),.d1op.cv:not(.cvrdy) .ss-r:not(#z#z#z#z#z#z){visibility:hidden!important}' +
+    '.s1op.cv.cvrdy .s1c.cv,.s1op.cv.cvrdy .gl-nm,.s1op.cv.cvrdy .ss-r,.d1op.cv.cvrdy .d1c.cv,.d1op.cv.cvrdy .gl-nm,.d1op.cv.cvrdy .ss-r{animation:cvin .2s ease both}' +
+    '@media (prefers-reduced-motion:reduce){.s1op.cv.cvrdy .s1c.cv,.s1op.cv.cvrdy .gl-nm,.s1op.cv.cvrdy .ss-r,.d1op.cv.cvrdy .d1c.cv,.d1op.cv.cvrdy .gl-nm,.d1op.cv.cvrdy .ss-r{animation:none}}';
   function bill(sel, lo, hi, k, grown, mw, gap) {
     var R = sel + ' .ss-r:not(#z#z#z#z#z#z)', S = sel + ' .ss-r .ssns:not(#z#z#z#z#z#z)', N = sel + ' .ss-r .ssn:not(#z#z#z#z#z#z)';
     return R + '{width:auto!important;max-width:' + mw + 'px!important}' +
       S + '{position:static!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:' + gap + 'px!important;height:auto!important;min-height:0!important}' +
-      N + '{position:static!important;inset:auto!important;transform:none!important;translate:none!important;scale:none!important;display:block!important;opacity:1!important;visibility:visible!important;margin:0!important;padding:0!important;' +
+      N + '{position:static!important;inset:auto!important;transform:none!important;translate:none!important;scale:none!important;display:block!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;margin:0!important;padding:0!important;' +   /* every name shown can be tapped (the page turns taps off on its lower rows, which the cover shows) */
         'font-size:clamp(' + lo + 'px,calc(var(--zt,20)*' + k + 'px),' + hi + 'px)!important;line-height:.98!important;text-align:right!important;white-space:normal!important;text-wrap:balance;max-width:' + mw + 'px!important;' +
         'color:' + C0 + '!important;-webkit-text-fill-color:' + C0 + '!important;background:none!important;transition:font-size .9s cubic-bezier(.45,0,.2,1),color .5s ease!important}' +
       N.replace(':not(', '.cvon:not(') + '{font-size:' + grown + 'px!important;color:' + G + '!important;-webkit-text-fill-color:' + G + '!important;margin:' + Math.round(gap / 2) + 'px 0!important}' +
@@ -173,12 +181,19 @@
       lu.style.setProperty('--s1tn', 'hsl(' + Math.round((H * 60 + 360) % 360) + ' ' + Math.round(Math.min(.34, S) * 100) + '% ' + Math.round(Math.max(.09, Math.min(.16, L * .45)) * 100) + '%)');
     } catch (e) { lu.style.removeProperty('--s1tn'); }
   }
+  /* shown once its place and size have held for two looks at least 120 ms apart */
+  function settle(op, C) {
+    if (op.classList.contains('cvrdy')) return; var b = C.getBoundingClientRect(), h = op.querySelector('.gl-nm:not([hidden]),.ss-r .ssns'), k = Math.round(b.top) + '|' + Math.round(b.height) + '|' + (h ? h.getAttribute('data-fit') + '|' + Math.round(h.getBoundingClientRect().height) : ''), t = Date.now();
+    op._cv0 = op._cv0 || t; if (t - op._cv0 > 1500) { op.classList.add('cvrdy'); return; }
+    if (op._cvk !== k) { op._cvk = k; op._cvt = t; } else if (t - op._cvt >= 120 && C.querySelector('.cvr')) { op.classList.add('cvrdy'); return; }
+    if (!op._cvq) { op._cvq = 1; setTimeout(function () { op._cvq = 0; pass(); }, 70); }
+  }
   function draw(R) {
     var ops = R.querySelectorAll ? R.querySelectorAll('.s1op.cv,.d1op.cv') : [];
     for (var i = 0; i < ops.length; i++) {
       var op = ops[i], wide = op.classList.contains('d1op'), C = op.querySelector('.s1c.cv,.d1c.cv'); if (!C || !op.offsetHeight) continue;
       peek(R, op, wide);
-      if (op.classList.contains('sx-gl')) { series(op, C); continue; }
+      if (op.classList.contains('sx-gl')) { series(op, C); settle(op, C); continue; }
       var ss = op.querySelector('.ss-r .ssns'); if (!ss) continue;
       var rows = ss.querySelectorAll('.ssn[data-an]'); if (!rows.length) continue;
       var lu = R.querySelector('.s1lu.cv,.d1lu.cv'), nmb = op.querySelector('.gl-nm'), useB = nmb && !nmb.hidden && nmb.getClientRects().length && nmb.querySelector('b');
@@ -201,12 +216,13 @@
         var rh = on && on.getAttribute('data-hook');
         if (rh) { hk.textContent = rh; x.setAttribute('data-hs', 'row'); }
         else if (on && window.pkArtist && window.pkArtist.timeline) (function (x, hk, nm, sl) { window.pkArtist.timeline(sl).then(function (t) { var h = t && t.story && t.story.title; if (x.getAttribute('data-n') === nm) { hk.textContent = h || ''; if (h) x.setAttribute('data-hs', 'story'); } }, function () {}); })(x, hk, nm, on.getAttribute('data-art')); }
+      settle(op, C);
     }
   }
   /* the cover is drawn inside the page's own root (.lx-host), so the rules go there; written once per root, nothing is written again at rest */
   function put(R) { if (!R || (R.getElementById && R.getElementById('pk-cover-template-css'))) return; var st = document.createElement('style'); st.id = 'pk-cover-template-css'; st.textContent = CSS; (R.head || R).appendChild(st); }
   function pass() { put(document); var hs = document.querySelectorAll('.lx-host'); for (var i = 0; i < hs.length; i++) if (hs[i].shadowRoot) { put(hs[i].shadowRoot); try { draw(hs[i].shadowRoot); } catch (e) {} } }
-  pass(); setInterval(pass, 700);
+  pass(); setInterval(pass, 700); window.__cvPass = pass;   /* 0014's watcher calls it in the frame a cover first draws */
   /* A5 click rule (Zale Dec 23 12:22): a name in the bill opens that act's page and does not play; only the photo or the ring plays.
      The page's own row click (lx.js, Lineup & Watch) opens the act; this only tells the player, just before, to open it without playing
      (window.__pkQuietNext, player block 0730). When lx.js makes the call itself this listener can go (design_studio mail to L&W). */
