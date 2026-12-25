@@ -4,7 +4,6 @@
     'html.pk-friend .pk-mine>*:not(#pk-friend):not(.keep){display:none!important}#pk-friend:empty{display:none}' +
     '#pk-friend{padding-bottom:120px}' + /* room to scroll the two buttons above the cookie bar */
     '#pk-friend .ff-h{margin:0;font-family:var(--ds-font-display);font-weight:400;font-size:34px;line-height:1.08;letter-spacing:.02em;color:var(--ds-text)}' +
-    'html.pk-apptop:not(.ds-base) #pk-friend .ff-h{padding:52px 0 0}' +
     '#pk-friend .ff-s{margin:8px 0 16px;font-size:17px;color:var(--ds-text-2)}' +
     '.ff-bi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:460px}.ff-bi div{display:flex;align-items:center;justify-content:center;aspect-ratio:1;min-width:0;padding:6px;border-radius:var(--ds-r-media);border:1px solid var(--ds-line);background:var(--ds-bg-raised);color:var(--ds-text);font-weight:800;font-size:16px;line-height:1.15;text-align:center;overflow-wrap:anywhere}.ff-bi .f{border-color:var(--ds-gold);color:var(--ds-gold);font-family:var(--ds-font-display);font-weight:400}' +
     '#root#root#root#root #pk-friend .ff-bi .f{text-transform:uppercase;font-family:var(--ds-font-display)!important}.ff-im{position:absolute;inset:0;background-size:cover;background-position:50% 22%}' +
