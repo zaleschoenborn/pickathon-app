@@ -704,7 +704,7 @@
     /* Zale Dec 21 13:53 (picked): before anything is picked the card is the guide's opening card, not "Music lineup" */
     var front = st0.mode === 'front' && !st0.e;
     dsCls(C, 'ds-front', !!front);
-    if (gt) { var want = front ? 'Pickathon Neighborhood Guide' : gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + dsGw(gnm) + ' lineup' : gnm + ' lineup'); if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
+    if (gt) { var want = front ? 'Pickathon Neighborhood Guide' : !place ? ({ Architecture: 'Art', DJs: 'DJ' }[gnm] || gnm) + ' guide' /* Zale Dec 24 21:41: every guide says guide */ : gl ? place + ' ' + gl[1] : place + ' ' + dsGw(gnm) + ' lineup'; if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
     if (tt && gt && !tt.querySelector('.ds-tbtn')) {
       var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
       /* Zale 03:18: the chevron didn't read as changeable; the title carries the site's filter control (sliders, like Lineup's) */
