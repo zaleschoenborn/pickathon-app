@@ -253,6 +253,14 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     if class_table and os.path.exists(class_table):
         for r in csv.DictReader(open(class_table, encoding='utf-8')):
             if r.get('art_id') and fold(r['act']) in names: art2slug.setdefault(r['art_id'], names[fold(r['act'])][1])
+    # Dec 24: the class table spells some acts another way than the site's artist list (Giant Sand / Giant³ Sand, The Cactus Blossoms),
+    # which left their episodes with no artist link. Lineup's name-to-ART lookup (every spelling and alias of an act, one art_id)
+    # ties the site's own spelling to the id, so the join is by id, never by a second guess at the name. Ambiguous names are skipped.
+    _lk = HERE + 'stream/ART_NAME_LOOKUP_v1.csv'
+    if os.path.exists(_lk):
+        for r in csv.DictReader(open(_lk, encoding='utf-8-sig')):
+            if r.get('art_id') and not (r.get('ambiguous') or '').strip() and fold(r['name_as_written']) in names:
+                art2slug.setdefault(r['art_id'].strip(), names[fold(r['name_as_written'])][1])
     visit = {}
     for s, L in ARC['visits'].items():
         for v in L: visit[(s, v[0])] = v
