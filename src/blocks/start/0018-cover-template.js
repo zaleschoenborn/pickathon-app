@@ -16,6 +16,15 @@
     '.s1op.cv .ss-r .ssn:not(#z#z),.d1op.cv .ss-r .ssn:not(#z#z),.s1op.cv .gl-on:not(#z#z),.d1op.cv .gl-on:not(#z#z),.s1op.cv .sx-glon:not(#z#z),.d1op.cv .sx-glon:not(#z#z){text-shadow:' + TS + '!important}' +
     '.s1c.cv>.cvk:not(#z#z),.s1c.cv>.cvh:not(#z#z),.d1c.cv .cvk:not(#z#z),.d1c.cv .cvh:not(#z#z){text-shadow:' + TS + '!important}';
   var G = '#F2CF62', C0 = '#F2EDE3';
+  /* THE OPENING JUMP (Site QA -12, Zale Dec 24 22:40). A cover is laid out in steps: the page's own draw, the lock (0015, 0017), then the words and the
+     bill's fit here, and each step used to be seen. Until the lock has it, a cover's words and the list under it stay unseen (the photo shows); until
+     the fit has held still (.cvrdy, set by settle) the title block and the bill do. Then they come in together with a short fade.
+     settle gives up waiting after 1.5 s and shows the cover as it is, so nothing can stay hidden. */
+  var PRE = '.ss-op.gl:not(.s1op):not(.d1op):not(.cvrdy)', HOLD = '.ss-op.cv:not(.cvrdy)', Z = ':not(#z#z#z#z#z#z)';
+  CSS += '@keyframes cvin{from{opacity:0}to{opacity:1}}' +
+    [PRE + ' .gl-card', PRE + ' .gl-nm', PRE + ' .gl-on', PRE + ' .ss-r', PRE + '~.ss-lu', PRE + '~.ss-lu *', HOLD + ' .s1c', HOLD + ' .d1c', HOLD + ' .gl-nm', HOLD + ' .ss-r', HOLD + ' .gl-on'].map(function (q) { return q + Z; }).join(',') + '{visibility:hidden!important}' +
+    '.ss-op.gl:not(.cvrdy) .ss-r .ssn:not(#z#z#z#z#z#z#z#z){transition:none!important}' +   /* unseen names take their size at once; growing slowly kept the cover waiting */
+    '@media (prefers-reduced-motion:no-preference){.ss-op.cv.cvrdy .s1c,.ss-op.cv.cvrdy .d1c,.ss-op.cv.cvrdy .gl-nm,.ss-op.cv.cvrdy .ss-r{animation:cvin .2s ease both}}';
   function bill(sel, lo, hi, k, grown, mw, gap) {
     var R = sel + ' .ss-r:not(#z#z#z#z#z#z)', S = sel + ' .ss-r .ssns:not(#z#z#z#z#z#z)', N = sel + ' .ss-r .ssn:not(#z#z#z#z#z#z)';
     return R + '{width:auto!important;max-width:' + mw + 'px!important}' +
@@ -64,7 +73,17 @@
     im.onload = function () { var ar = (im.naturalWidth || 1) / (im.naturalHeight || 1); m.style.setProperty('--cvmh', Math.round((big ? 150 : 76) / Math.sqrt(ar)) + 'px'); m.classList.remove('tile'); m.classList.add('cvfree'); };
     im.src = src;
   }
+  function settle(op) {
+    if (op.classList.contains('cvrdy')) return;
+    var t = Date.now(), C = op.querySelector('.s1c.cv,.d1c.cv'), b = C && C.getBoundingClientRect(), bill = op.querySelector('.ss-r .ssns'), done = C && (C.querySelector('.cvx') || !op.querySelector('.ss-r .ssn[data-an]'));
+    op._cv0 = op._cv0 || t;
+    var k = b ? Math.round(b.top) + '|' + Math.round(b.height) + '|' + (bill ? bill.getAttribute('data-fit') + '|' + Math.round(bill.getBoundingClientRect().height) : '') : '';
+    if (op._cvk !== k) { op._cvk = k; op._cvt = t; }
+    if (t - op._cv0 > 1500 || (done && t - op._cvt >= 80)) { op.classList.add('cvrdy'); return; }
+    if (!op._cvq) { op._cvq = 1; setTimeout(function () { op._cvq = 0; pass(); }, 45); }
+  }
   function draw(R) {
+    var all = R.querySelectorAll ? R.querySelectorAll('.ss-op.gl') : []; for (var a = 0; a < all.length; a++) if (all[a].offsetHeight) settle(all[a]);
     var ops = R.querySelectorAll ? R.querySelectorAll('.s1op.cv,.d1op.cv') : [];
     for (var i = 0; i < ops.length; i++) {
       var op = ops[i], ss = op.querySelector('.ss-r .ssns'); if (!ss) continue;
@@ -101,7 +120,7 @@
   /* the cover is drawn inside the page's own root (.lx-host), so the rules go there; written once per root, nothing is written again at rest */
   function put(R) { if (!R || (R.getElementById && R.getElementById('pk-cover-template-css'))) return; var st = document.createElement('style'); st.id = 'pk-cover-template-css'; st.textContent = CSS; (R.head || R).appendChild(st); }
   function pass() { put(document); var hs = document.querySelectorAll('.lx-host'); for (var i = 0; i < hs.length; i++) if (hs[i].shadowRoot) { put(hs[i].shadowRoot); try { draw(hs[i].shadowRoot); } catch (e) {} } }
-  pass(); setInterval(pass, 700);
+  pass(); setInterval(pass, 700); window.__cvPass = pass;   /* 0014 calls it in the frame a cover first draws */
   /* A5 click rule (Zale Dec 23 12:22): a name in the bill opens that act's page and does not play; only the photo or the ring plays.
      The page's own row click (lx.js, Lineup & Watch) opens the act; this only tells the player, just before, to open it without playing
      (window.__pkQuietNext, player block 0730). When lx.js makes the call itself this listener can go (design_studio mail to L&W). */
