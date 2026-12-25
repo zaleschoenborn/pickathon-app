@@ -1830,7 +1830,11 @@ window.pkClimbRank = function (C, dd) {
   /* Dec 20 (Zale 20:59, design_studio-877): Before they were big photos redone from Photo Catalog draft6 (Zale-rated 4-5, 1400px web copies,
      2:3 crops at Photo Catalog's focus points): Gregory PHO-0000427, Mac PHO-0050149, Khruangbin PHO-0010703, Black Pumas PHO-0006952,
      Leon Bridges PHO-0001659 (Galaxy Barn close-up), Billy Strings PHO-0001686, Tyler Childers PHO-0010778, Kamasi PHO-0001610,
-     The Marías PHO-0051013. Lake Street Dive keeps its photo (the draft6 pick shows the drums, not the band); Geese held for a stage shot. */
+     The Marías PHO-0051013. Lake Street Dive keeps its photo (the draft6 pick shows the drums, not the band); Geese held for a stage shot.
+     Dec 24 (Zale 18:53 and 19:20): a wide photo cut to this tall card is too zoomed in, so a tall card gets a tall photo. Khruangbin
+     PHO-0012139 (Woods, the set its film is from) is the tall shot among his draft7 picks. The Marías keeps PHO-0051013: its other pick is
+     the Mt Hood Stage and the card's film is "Superclean" at the Starlight (Zale 21:37: the photo has to match the set). The other acts
+     wait for tall picks from Photo Catalog. */
   var UPT = {
     'Dr. Dog': 'up-drdog',
     'Ty Segall': 'up-tysegall',
@@ -3685,7 +3689,7 @@ window.pkClimbRank = function (C, dd) {
     ],
     [
       'Wellness',
-      'Vinyasa Before the Music',
+      '@i/xp8-wellness.jpg|54% 38%' /* Dec 24 (Zale 19:20: tall frames get tall photos): PHO-0033574 Brooke Hoyer, The Refuge 2025, a tall shot from his draft7 picks */,
       'Wellness',
       'Barn yoga, a sound bath, a cedar shower before the music.',
     ],
@@ -3697,7 +3701,7 @@ window.pkClimbRank = function (C, dd) {
     ],
     [
       'Camping',
-      'Earn Your View',
+      '@i/xp8-camping.jpg|57% 48%' /* Dec 24: PHO-0046636 Risa Scott, Lush Camp 2026, a tall shot from his draft7 picks */,
       'Camping',
       'Tents under giant ferns or up the hill, near the music.',
     ],
@@ -5610,8 +5614,15 @@ window.pkClimbRank = function (C, dd) {
            a Summer camp card opens its own Farm guide (window.__pkGlass.xp with the card's experience key, exactly as written) */
         var xe = xc.xe;
         homeKeepSpot(b);
+        /* Dec 24 (design_farm-437): the Farm's own hook opens the guide; the tile hunt below is only the fallback (Camping, or an older Farm) */
+        var xk = xe === 'Architecture' ? 'art' : String(xe).toLowerCase(),
+          xh = false;
+        try {
+          xh = !!(window.__pkFarmGuide && window.__pkFarmGuide(xk));
+        } catch (x) {}
         if (window.__pkGoFarm) window.__pkGoFarm();
         else go('hoods');
+        if (xh) return;
         (function w(n) {
           /* the Farm's own guide picker button for this experience (data-xp), so it opens exactly as a tap there does */
           /* Dec 23 (Zale 13:18): the Farm's guide tiles are the glass card's now (button.pkgl-xp, data-glx); the older data-xp
