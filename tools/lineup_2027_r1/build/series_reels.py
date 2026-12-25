@@ -34,6 +34,8 @@ def web_copy(src, name):
 
 
 # where the year's line is about another set of the same act, Copy's words for this series (copy_review-666)
+# the film's own frame beats the held photo here (a posed portrait, not the session): looked at side by side, Dec 25
+KEEP_FRAME = {('On The Farm Sessions', 'Hurray For The Riff Raff', '2022')}
 HOOK_HERE = {('Slab Sessions', 'ART-001307', '2019'): 'Six years before an arena in Stockholm.'}
 
 
@@ -69,7 +71,7 @@ def main():
             d = {'u': x['u'], 'act': x['act'], 'slug': x['slug'], 'song': x['song'], 'year': x['year'], 'episode': x['episode']}
             if hooks.get((v.get('art_id'), str(x['year']))): d['hook'] = hooks[(v.get('art_id'), str(x['year']))]
             if HOOK_HERE.get((s, v.get('art_id'), str(x['year']))): d['hook'] = HOOK_HERE[(s, v.get('art_id'), str(x['year']))]
-            r = have.get((x['act'], x['year']))
+            r = None if (s, x['act'], x['year']) in KEEP_FRAME else have.get((x['act'], x['year']))
             if r: photo(d, r); used.add((x['act'], x['year']))
             elif v.get('vid') in fr:
                 url, sz = web_copy(os.path.join(FRAMES, v['vid'] + '.jpg'), v['vid']); keep.add(v['vid'] + '.jpg')

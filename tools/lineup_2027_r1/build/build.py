@@ -83,7 +83,7 @@ def _fold(x):
 def _ak(x):
     k = _re.sub('[^a-z0-9]', '', x.lower()); k = _ALIAS.get(k, k)
     return k[3:] if k.startswith('the') and len(k) > 5 else k
-_LUB = json.load(open(ROOT + 'lineup_115b.json', encoding='utf-8'))['rows']
+_LUB = [r for r in json.load(open(ROOT + 'lineup_115b.json', encoding='utf-8'))['rows'] if (r['year'], r['act']) not in {('2012', 'A.A. Bondy'), ('2013', 'Foxygen')}]   # did not play (lineup-449, -454)
 _CATC = {'DJs': 'DJ'}
 # held until Lineup rules (design_lineup_artist-24): each looks like the same act as another row that year, so adding it would print the act twice
 _HOLD = {('2006', 'C.J. Chenier'), ('2006', 'juanita family'), ('2008', 'Darol Anger and Scott Law'), ('2009', 'John Doe'),

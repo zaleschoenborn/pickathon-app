@@ -269,6 +269,7 @@ def build(art, name, slug, pts, rooms, copy):
         if L: seen_lead[(b['y'], L)] = b['source']
     visits = visits_from_page(slug) if slug else {}
     visits = {y: v for y, v in visits.items() if (art, y) not in NOT_PLAYED}
+    if art == 'ART-002053': visits.setdefault('2022', {'caption': '', 'sets': [], 'photo': '', 'play': ''})   # Meredith Axelrod: her 2022 sets are on the joint listing with Frank Fairfield (copy_review-690)
     for _y in sorted(LYEARS.get(art, ())):   # a lineup year the page has no row for still counts as a visit
         if _y not in visits and (art, str(_y)) not in NOT_PLAYED: visits[_y] = {'caption': '', 'sets': [], 'photo': '', 'play': ''}
     for y, v in sorted(visits.items()):
