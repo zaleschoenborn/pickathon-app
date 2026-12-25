@@ -313,7 +313,9 @@
       g.font = '112px "Pickathon 2014"';
       g.fillText('LINEUP BINGO', W / 2, 450);
       g.font = '600 40px "Bricolage Grotesque", sans-serif';
-      g.fillText(B.lineup() ? 'I called these before the lineup came out.' : 'My guesses. The 2027 lineup isn’t out yet.', W / 2, 520);
+      var LU = B.lineup(),
+        won = LU ? common(names, LU) : []; /* lineup day: the picture shows which guesses were right */
+      g.fillText(LU ? 'I called ' + won.length + ' of 8.' : 'My guesses. The 2027 lineup isn’t out yet.', W / 2, 520);
       var S = 296,
         G = 18,
         X = (W - S * 3 - G * 2) / 2,
@@ -324,12 +326,13 @@
         .forEach(function (n, i) {
           var x = X + (i % 3) * (S + G),
             y = Y + Math.floor(i / 3) * (S + G);
-          g.fillStyle = n === null ? '#F2CF62' : '#1C191A';
+          var hit = won.indexOf(n) >= 0;
+          g.fillStyle = hit || (n === null && !LU) ? '#F2CF62' : '#1C191A';
           g.beginPath();
           if (g.roundRect) g.roundRect(x, y, S, S, 24);
           else g.rect(x, y, S, S);
           g.fill();
-          g.fillStyle = n === null ? '#2B2628' : '#F2EDE3';
+          g.fillStyle = hit || (n === null && !LU) ? '#2B2628' : n === null ? '#F2CF62' : LU ? '#B7AFA8' : '#F2EDE3';
           if (n === null) {
             g.font = '64px "Pickathon 2014"';
             g.fillText('FREE', x + S / 2, y + S / 2 + 22);
@@ -360,7 +363,7 @@
         });
       g.fillStyle = '#F2CF62';
       g.font = '64px "Pickathon 2014"';
-      g.fillText('WHO’S ON YOURS?', W / 2, 1650);
+      g.fillText(LU ? 'HOW DID YOU DO?' : 'WHO’S ON YOURS?', W / 2, 1650);
       g.fillStyle = '#F2EDE3';
       g.font = '600 34px "Bricolage Grotesque", sans-serif';
       g.fillText('Aug 5 to 8, 2027 · Pendarvis Farm, Oregon', W / 2, 1722);
@@ -383,7 +386,7 @@
     if (s === 'bingo') {
       L = guesses();
       return bingoArt(L).then(function (c) {
-        V.view(c, 'mix', [], { link: go, file: 'bingo', text: 'My guesses for the 2027 Pickathon lineup. Who’s on yours?', alt: 'My lineup bingo card: ' + L.join(', ') });
+        V.view(c, 'mix', [], { link: go, file: 'bingo', text: B.lineup() ? 'I called ' + common(L, B.lineup()).length + ' of 8 in Pickathon lineup bingo. How did you do?' : 'My guesses for the 2027 Pickathon lineup. Who’s on yours?', alt: 'My lineup bingo card: ' + L.join(', ') });
       });
     }
     if (s === 'past') {
