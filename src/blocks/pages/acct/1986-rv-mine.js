@@ -793,7 +793,7 @@
       ? 'When set times come out, each one turns into their sets so you can pick when to see them.'
       : 'Set times are out. Choose when you’ll see each one.',
     early: mEarly,
-    live: !mEarly,
+    live: !mEarly && allMine.length > 0, /* user_testing-49: no day strip until a set is starred; an empty one read as the wrong dates */
     earlyT: savedK.length
       ? savedK.length + (savedK.length === 1 ? ' act starred' : ' acts starred')
       : 'Nothing starred yet',

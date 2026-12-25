@@ -99,7 +99,7 @@
       L.length +
       '">' +
       L.map(function (z) {
-        return '<div class="ff-c" data-n="' + esc(z.n) + '" data-y="' + esc(z.y || '') + '"><span>' + esc(z.n) + (z.y && z.y !== '2027' ? '<small>' + esc(z.y) + '</small>' : '') + '</span></div>';
+        return '<div class="ff-c" data-n="' + esc(z.n) + '" data-y="' + esc(z.y || '') + '">' + (z.star || '') + '<span>' + esc(z.n) + (z.y && z.y !== '2027' ? '<small>' + esc(z.y) + '</small>' : '') + '</span></div>';
       }).join('') +
       '</div>'
     );

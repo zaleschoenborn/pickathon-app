@@ -480,7 +480,7 @@
     }
     if (!ME)
       h +=
-        '<div class="ms-in"><span>Saved on this phone. Sign in to keep your stars on every device.</span><button type="button" class="ms-inb" data-ac="in">Sign in</button></div>';
+        '<p class="ms-x">Saved on this phone. Sign in above to keep your stars on every device.</p>' /* user_testing-49: one Sign in button on the page */;
     return h + '</section>';
   }
 
