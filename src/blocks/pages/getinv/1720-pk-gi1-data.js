@@ -84,7 +84,7 @@ window.__pkGetInvolved = {
       {
         h: 'People remember who was there',
         x: 'Your name sits where the experience is: on the bar, the stage or the series you make possible.',
-        ex: ['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'Official auto partner, anchoring the Paddock Stage.'],
+        ex: ['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'The festival’s auto partner, out at the Paddock.'],
       },
       {
         h: 'If this sounds like you, you probably fit',
@@ -135,23 +135,23 @@ window.__pkGetInvolved = {
       ['gi-brewdr-night', '48% 50%', 'The Market · 2025', 'Brew Dr. Kombucha', 'A little wagon that stays lit after dark.'],
     ],
     neighborhood: [
-      ['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'Official auto partner, anchoring the Paddock Stage.'],
+      ['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'The festival’s auto partner, out at the Paddock.'],
       ['gi-ath-day', '30% 50%', 'Windmill · 2026', 'Athletic Brewing', 'A bar built into the Windmill neighborhood.'],
     ],
     product: [
       ['gi-curation-pour', '40% 50%', 'Curation · 2026', 'The Curation bar', 'Bottles poured beside the chefs’ dinners.'],
-      ['gi-brewdr-night', '48% 50%', 'The Market · 2025', 'Brew Dr. Kombucha', 'Kombucha poured across the festival grounds.'],
+      ['gi-brewdr-night', '48% 50%', 'The Market · 2025', 'Brew Dr. Kombucha', 'Kombucha, poured all over the farm.'],
       ['gi-stumptown', '66% 50%', 'The Market · 2025', 'Stumptown Coffee', 'The first cup of the morning.'],
     ],
     experience: [
       ['gi-showdown', '88% 50%', 'Lucky · 2026', 'The Showdown', 'A honky tonk’s merch stand, built like a little saloon.'],
       ['gi-brewdr-night', '48% 50%', 'The Market · 2025', 'Brew Dr. Kombucha', 'A little wagon that stays lit after dark.'],
-      ['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'Official auto partner, anchoring the Paddock Stage.'],
+      ['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'The festival’s auto partner, out at the Paddock.'],
     ],
   },
   byWorld: {
-    music: [['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'Official auto partner, anchoring the Paddock Stage.']],
-    travel: [['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'Official auto partner, anchoring the Paddock Stage.']],
+    music: [['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'The festival’s auto partner, out at the Paddock.']],
+    travel: [['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'The festival’s auto partner, out at the Paddock.']],
     camping: [
       ['gi-poler-sign', '58% 50%', 'Woods · 2023', 'Poler', 'A camp in the trees you could spot from the trail.'],
       ['gi-poler23', '88% 50%', 'Lush Camp · 2023', 'Poler', 'Orange tents up in the ferns.'],

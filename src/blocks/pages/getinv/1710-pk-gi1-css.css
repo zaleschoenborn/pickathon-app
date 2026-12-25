@@ -103,7 +103,7 @@
 .gi-htext > *, #root .gi1 .gi-htext button.gi-b { pointer-events: auto; }
 .gi-hero2 .gi-htext { padding-bottom: 94px; display: flex; flex-direction: column; gap: 8px; }
 .gi-bill { position: absolute; top: 70px; right: 16px; max-width: 62%; text-align: right; font-family: var(--ds-font-display); text-transform: uppercase; letter-spacing: .05em; text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 16px rgba(0,0,0,.85); }
-.gi1 .gi-bill .gi-kick { font-family: var(--ds-font); font-size: 12px; margin-bottom: 6px; }
+.gi1 .gi-bill .gi-kick { font-family: var(--ds-font); font-size: 14px; margin-bottom: 6px; }
 .gi-hero::before { content: ""; position: absolute; z-index: 1; top: 0; right: 0; width: 82%; height: 62%; background: radial-gradient(120% 100% at 100% 22%, rgba(21,17,15,.86), rgba(21,17,15,.6) 45%, rgba(21,17,15,0) 78%); pointer-events: none; }
 .gi-hero2::before { display: none; }
 .gi-bill, .gi-htext { z-index: 2; }
@@ -143,7 +143,7 @@
 .gi-try { margin-top: 18px; display: grid; gap: 18px; }
 .gi-mini { position: relative; width: 250px; height: 330px; margin: 0 auto; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px var(--ds-line); }
 .gi-minic { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 14px 12px; border-radius: 16px; background: rgba(27,23,24,.94); text-align: center; display: flex; flex-direction: column; gap: 4px; }
-.gi1 .gi-minic .gi-kick { font-size: 12px; }
+.gi1 .gi-minic .gi-kick { font-size: 14px; }
 .gi-minit { font-family: var(--ds-font-display); font-size: 18px; letter-spacing: .05em; text-transform: uppercase; }
 .gi-minib { margin-top: 6px; padding: 9px 10px; border-radius: 10px; background: rgba(242,237,227,.08); display: flex; flex-direction: column; gap: 1px; }
 .gi-minib > span { font-size: 14px; color: var(--ds-text-2); }
@@ -256,6 +256,7 @@
 @media (max-height: 500px) and (max-width: 1199px) {
   .gi-b2 { display: none; }
   .gi-bill { top: 62px; }
+  .gi-slide .gi-shade { height: 100%; background: linear-gradient(to top, rgba(21,17,15,.97), rgba(21,17,15,.86) 60%, rgba(21,17,15,.55) 84%, rgba(21,17,15,.25)); }
   .gi-htext { padding-top: 60px; padding-bottom: 18px; }
   .gi-htext .gi-quote { display: none; }
   #root .gi1 .gi-state { font-size: 26px; max-width: 60%; }

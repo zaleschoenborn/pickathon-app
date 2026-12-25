@@ -252,7 +252,7 @@
       part(1, S.brand.parts[0].h, '<p class="gi-lead">' + esc(S.brand.parts[0].x) + '</p>', 'gi-first') +
       part(
         2,
-        own ? 'How it’s shown up here' : K.ex,
+        own ? 'What it has looked like here' : K.ex,
         '<div class="gi-exs" tabindex="0" role="group" aria-label="Examples from past festivals">' + E.slice(1).concat(E.slice(0, 1)).map(function (e) { return exCard(e); }).join('') /* the first is already the cover, so it closes the set */ + '</div>' +
           (E.length > 1 ? '<div class="gi-dots" aria-hidden="true">' + E.map(function (e, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '')
       ) +
@@ -274,7 +274,25 @@
   /* ---------- sheets (on the body, above the bars) ---------- */
   var host = null,
     open = '',
-    back = null;
+    back = null,
+    step = false, /* the open sheet has its own history step, so the phone's Back closes it first (Site QA, Dec 25) */
+    after = null;
+  function unstep(then) {
+    if (!step) {
+      if (then) then();
+      return;
+    }
+    step = false;
+    var done = false;
+    after = function () {
+      if (done) return;
+      done = true;
+      after = null;
+      if (then) then();
+    };
+    setTimeout(after, 500); /* in case the browser never answers */
+    history.back();
+  }
   function sheetHost() {
     if (!host || !host.isConnected) {
       host = document.createElement('div');
@@ -288,6 +306,11 @@
     if (!open) back = document.activeElement;
     var was = open;
     open = kind;
+    if (!was && !step)
+      try {
+        history.pushState(history.state, '', window.location.href);
+        step = true;
+      } catch (e) {}
     h.innerHTML =
       '<div class="gi-scrim" data-gi="close"></div><div class="gi-sheet gi-s-' + kind + '" role="dialog" aria-modal="true" aria-label="' + esc(label) + '" tabindex="-1"><span class="gi-grab" aria-hidden="true"></span><button type="button" class="gi-b gi-x" data-gi="close" aria-label="Close">' + ico('close', 20) + '</button><div class="gi-sin">' + body + '</div></div>';
     var s = h.querySelector('.gi-sheet');
@@ -300,8 +323,11 @@
       });
     s.focus({ preventScroll: true });
   }
-  function closeSheet(quiet) {
-    if (!open) return;
+  function closeSheet(quiet, then) {
+    if (!open) {
+      if (then) then();
+      return;
+    }
     keep();
     open = '';
     if (host) {
@@ -313,6 +339,7 @@
     }
     if (!quiet && back && back.isConnected) back.focus({ preventScroll: true });
     back = null;
+    unstep(then);
   }
   function wentSheet() {
     var L = went();
@@ -498,7 +525,10 @@
     if (!g) lastDoor = null;
     if (!b) lastBrand = null;
     if (!g && !b) {
-      if (open) closeSheet(true);
+      if (open) {
+        step = false; /* the page itself is gone */
+        closeSheet(true);
+      }
       if (ro) ro.disconnect();
       ro = null;
       return;
@@ -567,11 +597,12 @@
       c = to.indexOf(':'),
       k = to.slice(0, c),
       v = to.slice(c + 1);
-    closeSheet(true);
-    if (k === 'hash') window.location.hash = v;
-    else if (k === 'url') window.open(v, '_blank', 'noopener');
-    else if (a && k === 'page') a.go('page', { p: v });
-    else if (a && k === 'route') a.go(v);
+    if (k === 'url') window.open(v, '_blank', 'noopener');
+    closeSheet(true, function () {
+      if (k === 'hash') window.location.hash = v;
+      else if (a && k === 'page') a.go('page', { p: v });
+      else if (a && k === 'route') a.go(v);
+    });
   }
   var DO = {
     way: function (v) {
@@ -612,8 +643,9 @@
         host.querySelector('.gi-err').textContent = 'Pick a world to see your page.';
         return;
       }
-      closeSheet(true);
-      app().go('partners', { fit: world, love: loves.join(',') });
+      closeSheet(true, function () {
+        app().go('partners', { fit: world, love: loves.join(',') });
+      });
     },
     down: function () {
       var f = document.getElementById('gi-first');
@@ -707,7 +739,14 @@
     } catch (e) {}
   }
   window.addEventListener('hashchange', again);
-  window.addEventListener('popstate', again);
+  window.addEventListener('popstate', function () {
+    if (after) after();
+    else if (open && step) {
+      step = false;
+      closeSheet();
+    }
+    again();
+  });
   window.addEventListener('resize', reflow);
   (function boot(n) {
     var a = app();
