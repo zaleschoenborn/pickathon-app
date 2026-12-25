@@ -252,6 +252,15 @@
   #gi-sheets .gi-l3 { grid-template-columns: repeat(6, 1fr); }
   .gi-sin { padding: 28px 28px 28px; }
 }
+/* a phone on its side: the first screen keeps its button */
+@media (max-height: 500px) and (max-width: 1199px) {
+  .gi-b2 { display: none; }
+  .gi-bill { top: 62px; }
+  .gi-htext { padding-top: 60px; padding-bottom: 18px; }
+  .gi-htext .gi-quote { display: none; }
+  #root .gi1 .gi-state { font-size: 26px; max-width: 60%; }
+  .gi-hero:not(.gi-hero2) { min-height: 0; height: var(--gi-fold, 320px); }
+}
 @media (min-width: 1200px) {
   #root .gi1 button.gi-arrow { position: absolute; bottom: 108px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: rgba(27,23,24,.85); box-shadow: var(--ds-glass-edge); color: var(--ds-text); }
   #root .gi1 button.gi-ar-p { right: calc(var(--ds-gutter) + 64px); }

@@ -465,6 +465,7 @@
     var m = el.closest('main'),
       phone = m && m.id === 'pk-scroll-phone',
       h = phone ? m.clientHeight : window.innerHeight - Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY));
+    if (el.firstChild) el.firstChild.style.setProperty('--gi-fold', h + 'px'); /* the true first screen, for a phone on its side */
     if (el.firstChild) el.firstChild.style.setProperty('--gi-h', Math.max(520, h) + 'px');
   }
   /* the frame changes height when the cookie bar or the browser bar comes and goes */
