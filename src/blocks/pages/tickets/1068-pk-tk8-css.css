@@ -2115,7 +2115,7 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
     min-height: 0;
     grid-template-rows: minmax(0, 1fr);
   }
-  html:has(.pk-ckbar) #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dk {
+  html[data-has~="ck"] #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dk {
     height: calc(100vh - var(--t8-hd, 0px) - 64px);
   }
   #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dkl,

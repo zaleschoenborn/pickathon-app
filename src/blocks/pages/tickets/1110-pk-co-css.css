@@ -702,7 +702,7 @@
   font-size: 13px;
 }
 /* the hold-ended and sold-out sheets sit outside #pk-co: same round sentence-case buttons */
-body:has(#pk-co) .tk-sheet .tk-pill {
+:where(html[data-has~="co"]) body:not(#pkz) .tk-sheet .tk-pill {
   border-radius: 999px !important;
   text-transform: none !important;
   letter-spacing: 0 !important;

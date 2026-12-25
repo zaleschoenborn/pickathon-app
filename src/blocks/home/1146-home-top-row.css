@@ -66,11 +66,11 @@
     outline-offset: 2px;
   }
   /* while the row is on screen it stands in for the app's floating buttons; scrolled off, they return */
-  html.pg-home-toprow-on:has(.pg-home-toprow) #pk-apptop {
+  html.pg-home-toprow-on[data-has~="top"] #pk-apptop {
     display: none;
   }
   /* on Home the site header (phone browser) stays away: it sets its own display inline, so it is taken out of the flow and hidden */
-  html:has(.pg-home-toprow) #root .pkp > header {
+  html[data-has~="top"] #root .pkp > header {
     position: absolute;
     visibility: hidden;
     pointer-events: none;

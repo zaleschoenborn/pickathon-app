@@ -1268,7 +1268,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gpts li:last-child{margin-bottom:0!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gpts li:before{width:12px!important;transform:none!important}
 /* Nov 28 (Zale: the Farm must work in a normal phone browser tab, like Apple Maps): while the Farm is up the page itself never moves. No pull-to-refresh, no rubber-band, no scroll chaining from the sheet or the map to the page (Chrome on Android, Safari 16+ on iPhone). The sheet and the map keep their own scrolling and touch-action. */
-html:has(body.pkpl-on),body.pkpl-on{overscroll-behavior:none}
+html[data-has~="farm"],body.pkpl-on{overscroll-behavior:none}
 body.pkpl-on:not(.pkpl-wide) #root{overscroll-behavior:none;-webkit-touch-callout:none}
 /* Nov 28 (Zale 16:40): in a browser tab the upper left stays empty (the browser has Back); a round Pickathon logo shows there only when the Farm is where the visit started. The installed app keeps the round back arrow */
 html body #root #pkpl .pkpl-fbr{margin-left:auto}
