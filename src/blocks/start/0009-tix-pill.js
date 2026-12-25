@@ -20,6 +20,43 @@
     }
     return { state: 'buy', label: 'Tickets', href: '#/tickets/days' };
   };
+  /* Dec 25 (Zale, get_involved-63): an order that got past the days opens the step it was left on, from every way in. Pages ask here
+     whether there is one; the Tickets code (1080) does the opening when #/tickets/days is reached from outside (__pkTkIn). */
+  window.__pkTkHalf = function () {
+    var o = js('pk27order'), s = '';
+    try { s = localStorage.getItem('pk27left') || localStorage.getItem('pk27step') || ''; } catch (e) {}
+    return o && o.pass && o.at && s !== 'days' && MAP[s] ? s : '';
+  };
+  /* popstate comes before hashchange and the router acts on it, so watch the address itself, in every way it can change */
+  var lastH = location.hash || '';
+  if (/^#\/?tickets/.test(lastH)) window.__pkTkIn = 1; /* the site opened straight on Tickets */
+  function noteIn() {
+    var n = location.hash || '';
+    if (n === lastH) return;
+    if (!/^#\/?tickets/.test(n)) {
+      window.__pkTkIn = 0;
+      /* Dec 25: Back from Days to Home moves with pushState, which fires no hashchange, so the ticket step's full-screen look stayed on
+         and Home had no tab bar. 1080 listens for this and puts the page back. */
+      if (/^#\/?tickets/.test(lastH)) window.dispatchEvent(new Event('pk-tkleave'));
+    } else if (!/^#\/?tickets/.test(lastH)) window.__pkTkIn = window.__pkTkIn || 1;
+    lastH = n;
+  }
+  ['popstate', 'hashchange'].forEach(function (k) {
+    window.addEventListener(k, noteIn, true);
+  });
+  ['pushState', 'replaceState'].forEach(function (k) {
+    try {
+      var f0 = history[k];
+      history[k] = function (st, t, u) {
+        /* the router rewrites its own state on every draw; the mark that says "the entry below is the step before" stays on */
+        var hs = history.state;
+        if (k === 'replaceState' && hs && hs.tkb && st && !st.tkb && /#\/tickets\//.test(String(u || location.hash))) st = Object.assign({}, st, { tkb: 1 });
+        var r = f0.call(this, st, t, u);
+        noteIn();
+        return r;
+      };
+    } catch (e) {}
+  });
   var GLYPH = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="transform:rotate(-18deg)">'
     + '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.4a2.6 2.6 0 0 0 0 5.2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.4a2.6 2.6 0 0 0 0-5.2z"/>'
     + '<path d="M15 6.5v1.6M15 11.2v1.6M15 15.9v1.6" stroke-linecap="round"/></svg>';
