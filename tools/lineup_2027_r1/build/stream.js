@@ -467,7 +467,7 @@ function chChips() {
 function chHero(id) {
   glCss(); var c = chanOf(id);
   var UP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>', PL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
-  return '<section class="sx-gl sx-glch" data-chn="' + id + '"><img class="sx-glp" alt=""><i class="sx-glfd"></i><i class="sx-glsc"></i>' +
+  return '<section class="sx-gl sx-glch" data-chn="' + id + '"><button type="button" class="sx-glx" aria-label="Back to ' + esc(backLab()) + '"></button><img class="sx-glp" alt=""><i class="sx-glfd"></i><i class="sx-glsc"></i>' +
     '<div class="sx-glon"><p class="sx-glpf"><b></b><small></small></p><button type="button" class="ds-gplay sx-glgo" aria-label="Play ' + esc(c.t) + '">' + PL + '</button></div>' +
     '<div class="ds-glass ds-gcard"><div class="ds-grow"><span class="sx-gllogo"><img src="i/y27-player-tile.png" alt="" style="width:82%;height:82%;object-fit:contain"></span><span class="ds-gttl"><p class="ds-gt">' + esc(c.t) + '</p></span></div>' +
     '<p class="sx-glpl">' + esc(c.sub) + '</p>' +
@@ -478,19 +478,53 @@ function chHero(id) {
 function chPlay(at) { var c = chanOf(CHC.id); play(chList(), c.t, true, at || 0); }
 /* the photos turn on every series page (Zale 12:58): the first six with a picture, each with its own name and its own play */
 function glTurn(g, ix, text) {
-  clearInterval(g._rt); var L = ix.map(function (i, k) { return [i, k]; }).filter(function (p) { return E[p[0]][5]; }).slice(0, 6), n = 0; g._at = L.length ? L[0][1] : 0;
-  var words = function (i, k) { var pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = band(E[i]); pf.querySelector('small').textContent = text(E[i], k); };
-  if (L.length) words(L[0][0], L[0][1]);
-  if (L.length < 2 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var L = ix.map(function (i, k) { return [i, k]; }).filter(function (p) { return E[p[0]][5]; }).slice(0, 6); g._at = L.length ? L[0][1] : 0;
+  glSpin(g, L.map(function (p) { var e = E[p[0]]; return { src: iurl(e[5]), po: pofix(e[5], e[6] || '') || '50% 40%', w: function () { g._at = p[1]; glWords(g, band(e), text(e, p[1])); } }; }));
+}
+function glWords(g, b, t) { var pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = b; pf.querySelector('small').textContent = t; try { if (window.__cvPass) window.__cvPass(); } catch (x) {} }
+/* One engine for every series page (Dec 25, Zale 10:32: "multiple episodes that you could swipe"): the set turns by itself every 6.5 s and turns under a
+   finger, left or right, with the same feel as the Lineup's hero (0014 heroSwipe); the dots say how many there are. Until today only the Lineup and past
+   summers could be swiped. L = [{src, po, w}], w writes that slide's words. */
+function glSpin(g, L) {
+  clearInterval(g._rt); g._L = L; g._n = 0;
+  var d = g.querySelector('.gl-dots'); if (!d) { d = document.createElement('div'); d.className = 'gl-dots'; d.setAttribute('aria-hidden', 'true'); g.appendChild(d); }
+  d.innerHTML = L.length > 1 ? L.map(function (q, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') : '';
+  if (L.length) L[0].w(); if (L.length < 2) return;
+  glNear(g); glTick(g); glDrag(g);
+}
+function glNear(g) { var L = g._L; setTimeout(function () { if (g.isConnected && g._L === L) { var q = L[(g._n + 1) % L.length]; if (!q.im) { q.im = new Image(); q.im.src = q.src; } } }, 1500); }   /* the next picture is ready before it is asked for */
+function glImg(q) { var im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.objectPosition = q.po; im.src = q.src; return im; }
+function glPut(g, im) { g.insertBefore(im, g.querySelector('.sx-glv') || g.querySelector('.sx-glfd')); }
+function glSet(g, k, w) { g._n = k; g._L[k].w(); [].forEach.call(g.querySelectorAll('.gl-dots i'), function (e, j) { e.classList.toggle('on', j === k); }); var v = g.querySelector('.sx-glv'); if (v && !v.hidden) { v.hidden = true; try { v.pause(); } catch (x) {} } glNear(g); }
+function glTick(g) {
+  clearInterval(g._rt); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   g._rt = setInterval(function () {
     if (!g.isConnected) { clearInterval(g._rt); return; }
-    if (document.hidden || window.__lxHeroHold || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
-    var nx = L[(n + 1) % L.length], e = E[nx[0]], im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.cssText = 'opacity:0;transition:opacity .9s ease'; im.style.objectPosition = pofix(e[5], e[6] || '') || '50% 40%';
-    im.onload = function () { var v = g.querySelector('.sx-glv'), old = g.querySelectorAll('img.sx-glp'); if (!g.isConnected) return; g.insertBefore(im, v || g.querySelector('.sx-glfd')); void im.offsetWidth; im.style.opacity = '1';
-      if (v && !v.hidden) { v.hidden = true; try { v.pause(); } catch (x) {} }
-      n = (n + 1) % L.length; g._at = nx[1]; words(nx[0], nx[1]); setTimeout(function () { [].forEach.call(old, function (o) { o.remove(); }); }, 950); };
-    im.src = iurl(e[5]);
+    if (g._dr || document.hidden || window.__lxHeroHold || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
+    var L = g._L, k = (g._n + 1) % L.length, im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.cssText = 'opacity:0;transition:opacity .9s ease'; im.style.objectPosition = L[k].po;
+    im.onload = function () { if (!g.isConnected || g._dr || g._L !== L) return; var old = [].slice.call(g.querySelectorAll('img.sx-glp')); glPut(g, im); void im.offsetWidth; im.style.opacity = '1'; glSet(g, k); setTimeout(function () { old.forEach(function (o) { if (o.parentNode) o.remove(); }); }, 950); };
+    im.onerror = function () { if (g._L === L && !g._dr) g._n = k; };
+    im.src = L[k].src;
   }, 6500);
+}
+function glDrag(g) {
+  if (g._sw) return; g._sw = 1; var sx = 0, sy = 0, dx = 0, lk = -1, t0 = 0, on = null, nx = null, nk = 0, dir = 0, EZ = 'transform .32s cubic-bezier(.2,.8,.2,1)';
+  g.addEventListener('touchstart', function (e) { if (g._dr === 2 || e.touches.length !== 1 || (e.target.closest && e.target.closest('button,a'))) { lk = -1; return; } var p = e.touches[0]; sx = p.clientX; sy = p.clientY; dx = 0; lk = 0; t0 = Date.now(); nx = null; dir = 0; }, { passive: true });
+  g.addEventListener('touchmove', function (e) {
+    if (lk < 0 || !g._L || g._L.length < 2) return; var p = e.touches[0], x = p.clientX - sx, y = p.clientY - sy;
+    if (!lk) { if (Math.abs(x) > 10 && Math.abs(x) > Math.abs(y) * 1.2) { lk = 1; g._dr = 1; var all = g.querySelectorAll('img.sx-glp'); on = all[all.length - 1]; for (var a = 0; a < all.length - 1; a++) all[a].remove(); on.style.transition = 'none'; on.style.opacity = '1'; } else if (Math.abs(y) > 10) { lk = -1; return; } else return; }
+    if (e.cancelable) e.preventDefault(); dx = x; var d = dx < 0 ? 1 : -1, W = g.clientWidth, m = dx * .55;
+    if (d !== dir) { if (nx) nx.remove(); dir = d; nk = (g._n + d + g._L.length) % g._L.length; nx = glImg(g._L[nk]); nx.style.transition = 'none'; glPut(g, nx); }
+    on.style.transform = 'translate3d(' + m.toFixed(1) + 'px,0,0)'; nx.style.transform = 'translate3d(' + ((dir > 0 ? W : -W) + m).toFixed(1) + 'px,0,0)';
+  }, { passive: false });
+  var end = function () {
+    if (lk !== 1 || !nx) { if (lk === 1) g._dr = 0; lk = -1; return; } lk = -1; g._dr = 2;
+    var W = g.clientWidth, v = Math.abs(dx) / Math.max(1, Date.now() - t0), go = Math.abs(dx) > 90 || (v > .5 && Math.abs(dx) > 30), a = on, b = nx, d = dir, k = nk;
+    a.style.transition = b.style.transition = EZ; a.style.transform = go ? 'translate3d(' + (d > 0 ? -W : W) + 'px,0,0)' : ''; b.style.transform = go ? 'translate3d(0,0,0)' : 'translate3d(' + (d > 0 ? W : -W) + 'px,0,0)';
+    if (go) glSet(g, k);   /* the words change as the picture lands under the finger, not after */
+    setTimeout(function () { (go ? a : b).remove(); var s = go ? b : a; s.style.transition = s.style.transform = ''; g._dr = 0; glTick(g); }, 340);
+  };
+  g.addEventListener('touchend', end); g.addEventListener('touchcancel', end);
 }
 /* Dec 24 (Zale 10:29: "we need to build the series photo reels"): a series page's hero turns through that series' top eight, each
    with its own name, season and episode; the gold play starts that episode in its season. The eight and their pictures come from
@@ -500,24 +534,11 @@ function reelFor(t) { var r = REEL && REEL.series && REEL.series[t]; if (!r) ret
   r._L = r.slides.map(function (x) { return { i: by[x.u], im: x.img, po: x.pos, x: x }; }).filter(function (q) { return q.i != null && q.im; }); } return r._L.length > 1 ? r._L : null; }
 function reelLoad(cb) { if (!REELP) REELP = fetch('lx/series_reels.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) { REEL = j || {}; }); REELP.then(cb); }
 function glReel(g, L) {
-  clearInterval(g._rt); var n = 0;
-  var words = function (q) { var e = E[q.i], pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = band(e);
-    pf.querySelector('small').textContent = 'S' + e[3] + ' \u00b7 E' + q.x.episode + (e[2] && !/^(pt \d|full set|title tbd)/i.test(e[2]) ? ' \u00b7 \u201c' + e[2] + '\u201d' : ''); g._ep = q.i;
-    var go = g.querySelector('.sx-glgo'); if (go) go.setAttribute('aria-label', 'Play ' + band(e) + ', ' + e[3]); };   /* Dec 24 (Site QA -8): the play button names the act it will start, not the season on screen */
-  var im0 = g.querySelector('img.sx-glp'); if (!im0) { im0 = document.createElement('img'); im0.className = 'sx-glp'; im0.alt = ''; g.insertBefore(im0, g.firstChild); }
-  im0.src = iurl(L[0].im); im0.style.objectPosition = L[0].po || '50% 40%';
-  words(L[0]);
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  g._rt = setInterval(function () {
-    if (!g.isConnected) { clearInterval(g._rt); return; }
-    if (document.hidden || window.__lxHeroHold || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
-    var nx = L[(n + 1) % L.length], im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.cssText = 'opacity:0;transition:opacity .9s ease'; im.style.objectPosition = nx.po || '50% 40%';
-    im.onload = function () { var v = g.querySelector('.sx-glv'), old = g.querySelectorAll('img.sx-glp'); if (!g.isConnected) return; g.insertBefore(im, v || g.querySelector('.sx-glfd')); void im.offsetWidth; im.style.opacity = '1';
-      if (v && !v.hidden) { v.hidden = true; try { v.pause(); } catch (x) {} }
-      n = (n + 1) % L.length; words(nx); setTimeout(function () { [].forEach.call(old, function (o) { o.remove(); }); }, 950); };
-    im.onerror = function () { n = (n + 1) % L.length; };
-    im.src = iurl(nx.im);
-  }, 6500);
+  if (!g.querySelector('img.sx-glp')) glPut(g, glImg({ src: iurl(L[0].im), po: L[0].po || '50% 40%' }));
+  var im0 = g.querySelector('img.sx-glp'); im0.src = iurl(L[0].im); im0.style.objectPosition = L[0].po || '50% 40%';
+  glSpin(g, L.map(function (q) { var e = E[q.i]; return { src: iurl(q.im), po: q.po || '50% 40%', w: function () { g._ep = q.i;
+    var go = g.querySelector('.sx-glgo'); if (go) go.setAttribute('aria-label', 'Play ' + band(e) + ', ' + e[3]);   /* Dec 24 (Site QA -8): the play button names the act it will start, not the season on screen */
+    glWords(g, band(e), 'S' + e[3] + ' \u00b7 E' + q.x.episode + (e[2] && !/^(pt \d|full set|title tbd)/i.test(e[2]) ? ' \u00b7 \u201c' + e[2] + '\u201d' : '')); } }; }));
 }
 function chSync() {
   var g = $('.sx-gl'); if (!g) return; var ix = chList(), e0 = ix.length ? E[ix[0]] : null, im = g.querySelector('.sx-glp');
@@ -695,6 +716,7 @@ inp.addEventListener('input', function () { if (VIEW !== 'search') open('search'
 inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { inp.blur(); home(); } if (e.key === 'Enter') { var b = $('.sx-res .sx-ar'); if (b) b.click(); } });
 el.addEventListener('click', function (e) {
   var t = e.target, b;
+  if (t.closest('.sx-glch .sx-glx')) { e.preventDefault(); back(); return; }   /* Dec 25: the header's Back presses this one; Discoveries, Legends and Deep cuts had none, so a phone had no way back to Watch */
   if ((b = t.closest('[data-wlu]'))) { e.preventDefault(); wluMenu(b); return; }
   if ((b = t.closest('[data-wluk]'))) { e.preventDefault(); WLU = b.getAttribute('data-wluk'); var m0 = $('.sx-lumn'); if (m0) m0.remove(); wluPaint(); return; }
   if ((b = t.closest('[data-wlux]'))) { e.preventDefault(); WLU = 'music'; wluPaint(); return; }
@@ -804,6 +826,7 @@ function glCss() {
     '.sx-gl .sx-glpf small{font:600 13px/1 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.72)}',
     '.sx-gl .sx-glpl{margin:6px 2px 0;font:500 15px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.92);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}',
     '.sx-gl .sx-glpl:empty{display:none}',
+    '.sx-gl .gl-dots{position:absolute;left:0;right:0;top:calc(14px + env(safe-area-inset-top,0px));z-index:4;display:flex;justify-content:center;gap:6px;pointer-events:none}.sx-gl .gl-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.sx-gl .gl-dots i.on{background:#fff}@media (min-width:900px){.sx-gl .gl-dots{display:none}}',
     '.sx-gl .sx-glln{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:12px;padding:10px 2px 0;border:0;border-top:1px solid rgba(255,255,255,.12);background:none;color:inherit;cursor:pointer}',
     '.sx-gl .sx-gllk{display:inline-flex;align-items:center;gap:6px;font:800 12px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
     '.sx-gl .sx-gllc{font:600 14px/1 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.72)}',
