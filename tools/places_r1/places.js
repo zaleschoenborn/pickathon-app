@@ -2194,6 +2194,8 @@
   /* the photo's own line ("Lee Fields \u00b7 Cherry Hill 2023") sits low on the photo, in the card's layer, level with the Map button (Studio -1217) */
   function glCapSeat() {
     var cap = $('.pkgl-cap', GL.el), c = $('.pkgl-card', GL.el), box = c && c.parentNode; if (!cap || !box) return;
+    /* Dec 25 (User Testing -64): only a guide or a place has that spot free. The opening page has its own words low on the photo, so there the line stays under the dots */
+    if (GL.mode === 'front') { var up = $('.pkgl-dots', GL.el); if (up && up.nextSibling !== cap) up.parentNode.insertBefore(cap, up.nextSibling); if (cap.getAttribute('style')) cap.removeAttribute('style'); return; }
     if (cap.parentNode !== box) box.insertBefore(cap, c);
     var R = c.getBoundingClientRect(), B = box.getBoundingClientRect(); if (!R.height) return;
     var bt = Math.max(0, Math.round(B.bottom - R.top + 26)) + 'px', lf = Math.round(R.left - B.left + 16) + 'px'; if (cap.style.bottom !== bt) cap.style.bottom = bt; if (cap.style.left !== lf) cap.style.setProperty('left', lf, 'important');
