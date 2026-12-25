@@ -484,7 +484,7 @@ function glTurn(g, ix, text) {
   if (L.length < 2 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   g._rt = setInterval(function () {
     if (!g.isConnected) { clearInterval(g._rt); return; }
-    if (document.hidden || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
+    if (document.hidden || window.__lxHeroHold || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
     var nx = L[(n + 1) % L.length], e = E[nx[0]], im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.cssText = 'opacity:0;transition:opacity .9s ease'; im.style.objectPosition = pofix(e[5], e[6] || '') || '50% 40%';
     im.onload = function () { var v = g.querySelector('.sx-glv'), old = g.querySelectorAll('img.sx-glp'); if (!g.isConnected) return; g.insertBefore(im, v || g.querySelector('.sx-glfd')); void im.offsetWidth; im.style.opacity = '1';
       if (v && !v.hidden) { v.hidden = true; try { v.pause(); } catch (x) {} }
@@ -502,14 +502,15 @@ function reelLoad(cb) { if (!REELP) REELP = fetch('lx/series_reels.json').then(f
 function glReel(g, L) {
   clearInterval(g._rt); var n = 0;
   var words = function (q) { var e = E[q.i], pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = band(e);
-    pf.querySelector('small').textContent = 'S' + e[3] + ' \u00b7 E' + q.x.episode + (e[2] && !/^(pt \d|full set|title tbd)/i.test(e[2]) ? ' \u00b7 \u201c' + e[2] + '\u201d' : ''); g._ep = q.i; };
+    pf.querySelector('small').textContent = 'S' + e[3] + ' \u00b7 E' + q.x.episode + (e[2] && !/^(pt \d|full set|title tbd)/i.test(e[2]) ? ' \u00b7 \u201c' + e[2] + '\u201d' : ''); g._ep = q.i;
+    var go = g.querySelector('.sx-glgo'); if (go) go.setAttribute('aria-label', 'Play ' + band(e) + ', ' + e[3]); };   /* Dec 24 (Site QA -8): the play button names the act it will start, not the season on screen */
   var im0 = g.querySelector('img.sx-glp'); if (!im0) { im0 = document.createElement('img'); im0.className = 'sx-glp'; im0.alt = ''; g.insertBefore(im0, g.firstChild); }
   im0.src = iurl(L[0].im); im0.style.objectPosition = L[0].po || '50% 40%';
   words(L[0]);
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   g._rt = setInterval(function () {
     if (!g.isConnected) { clearInterval(g._rt); return; }
-    if (document.hidden || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
+    if (document.hidden || window.__lxHeroHold || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
     var nx = L[(n + 1) % L.length], im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.cssText = 'opacity:0;transition:opacity .9s ease'; im.style.objectPosition = nx.po || '50% 40%';
     im.onload = function () { var v = g.querySelector('.sx-glv'), old = g.querySelectorAll('img.sx-glp'); if (!g.isConnected) return; g.insertBefore(im, v || g.querySelector('.sx-glfd')); void im.offsetWidth; im.style.opacity = '1';
       if (v && !v.hidden) { v.hidden = true; try { v.pause(); } catch (x) {} }
