@@ -72,19 +72,30 @@ window.__pkGetInvolved = {
     start: 'Start',
     parts: [
       {
+        /* why Pickathon matters comes first: a brand that doesn't know this doesn't see the point (Zale, Dec 25). Lines and years are Home's own. */
+        h: 'Before they were big',
+        x: 'Most years, somebody on our small stages is about to be known everywhere. The people here hear them first.',
+        acts: [
+          ['i/up-tylerchilders.jpg', '50% 30%', '2019', 'Tyler Childers', 'Small rooms in 2019. Now multi-night runs at Bridgestone Arena.'],
+          ['i/up-billystrings.jpg', '50% 30%', '2015', 'Billy Strings', 'Half a duo with no label. Ten years later, three nights in an arena.'],
+          ['i/up-khruangbin.jpg', '50% 30%', '2019', 'Khruangbin', 'Two albums and a word-of-mouth following. Now two nights at Red Rocks.'],
+          ['i/up-leonbridges.jpg', '50% 30%', '2015', 'Leon Bridges', 'Two years later he headlined the Greek Theatre and Red Rocks, then won a Grammy.'],
+          ['i/up-bigthief.jpg', '50% 30%', '2017', 'Big Thief', 'Headlining Brooklyn Steel by 2019, then Kings Theatre and the Greek.'],
+          ['i/up-geese.jpg', '50% 30%', '2024', 'Geese', 'That spring they opened arenas for Greta Van Fleet. By fall, Red Rocks and the Gorge.'],
+        ],
+      },
+      {
         h: 'Their best weekend of the year',
         x: 'People plan their summer around these four days. What they find here, they remember.',
         ph: ['i/bcard-market.jpg', '50% 50%', 'A crowd at a glowing timber stage at night'],
       },
       {
         h: 'You’re part of it, not a logo on a fence',
-        x: 'Brands here run the bar, back the stage or pour the drink people remember.',
-        ex: ['gi-ath-day', '30% 50%', 'Windmill · 2026', 'Athletic Brewing', 'A bar built into the Windmill neighborhood.'],
-      },
-      {
-        h: 'People remember who was there',
         x: 'Your name sits where the experience is: on the bar, the stage or the series you make possible.',
-        ex: ['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'The festival’s auto partner, out at the Paddock.'],
+        shots: [
+          ['gi-ath-day', '30% 50%', 'Windmill · 2026', 'Athletic Brewing', 'A bar built into the Windmill neighborhood.'],
+          ['gi-toyota', '55% 50%', 'Paddock · 2025', 'Toyota', 'The festival’s auto partner, out at the Paddock.'],
+        ],
       },
       {
         h: 'If this sounds like you, you probably fit',
