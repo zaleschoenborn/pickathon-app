@@ -1650,6 +1650,20 @@
   pointer-events: none;
 }
 
+/* Dec 25 (Zale 01:16): one even shade behind the words, always above the clip, so it never changes as the clip comes and goes */
+#pkh2#pkh2 .h2-s5 .h2-cc-ph {
+  isolation: isolate;
+}
+#pkh2#pkh2 .h2-s5 .h2-cc-ph::after {
+  inset: 30% 0 0 0;
+  z-index: 2;
+  transform: translateZ(0);
+  background: linear-gradient(rgba(20,16,18,0),rgba(20,16,18,.04) 12%,rgba(20,16,18,.14) 25%,rgba(20,16,18,.3) 38%,rgba(20,16,18,.5) 52%,rgba(20,16,18,.68) 66%,rgba(20,16,18,.8) 80%,rgba(20,16,18,.88));
+}
+#pkh2#pkh2 .h2-s5 .h2-cc-ph .h2-ring {
+  z-index: 3;
+}
+
 .pkh2 .h2-ring {
   position: absolute;
   left: 50%;
@@ -2807,7 +2821,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  transition: opacity .6s ease;
+  transition: opacity .2s linear;
 }
 
 #pkh2 .h2-cc-live video.h2-cc-pv {

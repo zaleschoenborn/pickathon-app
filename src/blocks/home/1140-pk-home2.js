@@ -4202,14 +4202,13 @@ window.pkClimbRank = function (C, dd) {
     'Leon Bridges|2015': 'VID-001015',
     'Goth Babe|2022': 'VID-001604',
     'Gregory Alan Isakov|2014': 'VID-002524',
-    'Kamasi Washington|2015': 'VID-002602',
+    'Kamasi Washington|2015': 'VID-001010',
     'The Marías|2019': 'VID-001522',
     'Khruangbin|2019': 'VID-001477',
     'Big Thief|2017': 'VID-002441',
-    'Lake Street Dive|2012': 'VID-003374',
     'Black Pumas|2018': 'VID-004434',
     'Mac DeMarco|2014': 'VID-002527',
-    'Geese|2024': 'VID-002033',
+    'Geese|2024': 'VID-001833',
   }; /* Video Catalog -75 (Dec 7 09:45): 14 loops cut from each card's own song, framed to the card photo */
   /* Zale Dec 7 01:19 (video_catalog-68): these two cards play Pickathon's own full sets, opened at the loop's moment, so loop and song match */
   /* Dec 22 (Zale 00:12): a card's loop plays only if it was cut from the same video the card plays (its Discoveries episode); the others
@@ -4221,14 +4220,13 @@ window.pkClimbRank = function (C, dd) {
     'Leon Bridges': 'FtybLbS8Qho',
     'Goth Babe': '5TuoDz3fLPo',
     'Gregory Alan Isakov': 'ZQuwcLswIGs',
-    'Kamasi Washington': 'z4fsm1Q8ZzU',
+    'Kamasi Washington': 'CQXIBgn-0lM',
     'The Marías': 'mNn-2v_QwqA',
     Khruangbin: 'LfQp8XIpL84',
     'Big Thief': 'jTjc9Z0SzDU',
-    'Lake Street Dive': 'wJ84ISrZ8GM',
     'Black Pumas': '304960454',
     'Mac DeMarco': 'a6hq2Lmye6Y',
-    Geese: 'od1xwGypfYY',
+    Geese: '8cIGCzXH3xQ',
   };
   /* Dec 23: Lineup & Watch now point most episodes at the Vimeo copy of the same stage song, so a loop also counts as the episode's
      when it was cut from that same performance (act, year and song, per the Video Ledger). */
@@ -4243,6 +4241,9 @@ window.pkClimbRank = function (C, dd) {
     'Big Thief': '2017|real love',
     'Black Pumas': '2018|black moon rising',
     'Mac DeMarco': '2014|freaking out the neighborhood',
+    'Kamasi Washington': '2015|the magnificent 7',
+    Geese: "2024|tomorrow's crusade",
+    Caamp: '2019|mockingbird song' /* Dec 25: plays the Peach Fuzz loop (same summer) until Video Catalog cuts Mockingbird Song (design_home-408) */,
   };
   function pvSame(n, u, ep) {
     var v = vidOf(u || ''),
@@ -4251,7 +4252,7 @@ window.pkClimbRank = function (C, dd) {
     var k = PVSONG[n];
     if (!k || !ep || !ep.s) return false;
     var parts = k.split('|');
-    return String(ep.y) === parts[0] && parts.slice(1).indexOf(String(ep.s).toLowerCase().trim()) >= 0;
+    return String(ep.y) === parts[0] && parts.slice(1).indexOf(String(ep.s).toLowerCase().replace(/[\u2018\u2019]/g, "'").trim()) >= 0;
   }
   var VU2 = {};
   var PVT = 0,
@@ -4265,20 +4266,25 @@ window.pkClimbRank = function (C, dd) {
     } catch (e) {}
     return true;
   }
+  function pvDrop(v) {
+    var c = v.closest('.h2-cc');
+    if (c) c.classList.remove('h2-cc-live');
+    try {
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
+    } catch (e) {}
+    v.remove();
+  }
+  function pvPlay(v) {
+    try {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
   function pvOff(r) {
-    r.querySelectorAll('video.h2-cc-pv').forEach(function (v) {
-      try {
-        v.pause();
-        v.removeAttribute('src');
-        v.load();
-      } catch (e) {}
-      var c = v.closest('.h2-cc');
-      if (c) c.classList.remove('h2-cc-live', 'h2-cc-done');
-      v.remove();
-    });
-    r.querySelectorAll('.h2-cc-mute,.h2-cc-snd').forEach(function (b) {
-      b.remove();
-    });
+    r._pvM = -1;
+    r.querySelectorAll('video.h2-cc-pv').forEach(pvDrop);
   }
   /* the sound button sits on the label line ("Discovery · 2017"), right edge, so it never covers the name or the then-and-now line */
   /* Dec 20 (design_studio-821, audit HIT): no control sits over another. The Watch button covers only the photo above the words;
@@ -4333,111 +4339,133 @@ window.pkClimbRank = function (C, dd) {
     if (document.readyState === 'complete') f();
     else window.addEventListener('load', f, { once: true });
   }
-  function pvOn(r, i, wait) {
-    /* speed (Dec 9): a preview loop (0.5-0.8 MB) starts downloading only after the page has loaded and once its row is on screen */
-    if (document.readyState !== 'complete') {
-      afterLoad(function () {
-        pvOn(r, i, wait);
-      });
-      return;
-    }
+  /* Dec 25 (Zale 01:16): the clip moves the moment a card reaches the middle, and it never stops looping. The cards on either side load
+     their clip ahead of time; so does the middle card's copy at the far end of the row, so the silent jump there doesn't flash the photo. */
+  function pvSrc(r, i) {
+    var L = (r.closest('.h2-s5') || {})._L || [],
+      c = r.children[i],
+      wi = c && c.querySelector('[data-i]') /* the card's index lives on its Watch button (Dec 21) */,
+      a = wi && L[+wi.getAttribute('data-i')],
+      k = a && a.n + '|' + a.y;
+    return k && PV[k] && pvSame(a.n, a.vu, a.ep) ? 'v/pv/' + PV[k] + '.mp4' : '';
+  }
+  function pvGet(r, i) {
+    var c = r.children[i],
+      ph = c && c.querySelector('.h2-cc-ph'),
+      v = c && c.querySelector('video.h2-cc-pv'),
+      src = v || !ph ? '' : pvSrc(r, i);
+    if (v || !src) return v || null;
+    var im = ph.querySelector('img');
+    v = document.createElement('video');
+    v.className = 'h2-cc-pv';
+    v.muted = v.defaultMuted = v.loop = v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('muted', '');
+    v.setAttribute('aria-hidden', 'true');
+    v.preload = 'auto';
+    if (im) v.poster = im.currentSrc || im.src; /* the card's own photo stays the picture until the clip is really playing (Zale Dec 7) */
+    v.addEventListener('playing', function () {
+      c.classList.add('h2-cc-live');
+    });
+    v.addEventListener('error', function () {
+      if (v.isConnected) pvDrop(v);
+    });
+    v.src = src;
+    ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
+    return v;
+  }
+  /* the middle card's copy: the same card at the other end of the looping row */
+  function pvTwin(r, i) {
+    var N = r._N || 0,
+      K = r._K || 0;
+    if (!N) return -1;
+    var t = i < K ? i + N : i >= K + N ? i - N : -1;
+    return r.children[t] ? t : -1;
+  }
+  /* pk-ovl also stays on while a song sits in the small player bar, so look whether something really covers the card */
+  function pvHold(r) {
+    if (!PVON || document.hidden) return true;
+    var c = document.documentElement.classList;
+    if (!c.contains('pk-ovl') && !c.contains('pk-dcblur')) return false;
+    var b = r.getBoundingClientRect(),
+      y = (Math.max(b.top, 0) + Math.min(b.bottom, window.innerHeight)) / 2,
+      e = document.elementFromPoint(window.innerWidth / 2, y);
+    return !(e && r.contains(e));
+  }
+  function pvRun(r) {
+    var m = r._pvM,
+      t = pvTwin(r, m),
+      off = pvHold(r);
+    r.querySelectorAll('video.h2-cc-pv').forEach(function (v) {
+      var k = Array.prototype.indexOf.call(r.children, v.closest('.h2-cc'));
+      if (!off && (k === m || (k === t && !HOV))) {
+        if (v.paused) pvPlay(v);
+      } else if (!v.paused) v.pause();
+    });
+  }
+  function pvOn(r, i) {
     r._pvI = i;
-    var rb = r.getBoundingClientRect();
-    if (rb.bottom < 0 || rb.top > (window.innerHeight || 800)) {
-      if (window.IntersectionObserver && !r._pvWait) {
-        r._pvWait = new IntersectionObserver(function (es) {
-          if (!es[0].isIntersecting) return;
-          r._pvWait.disconnect();
-          r._pvWait = null;
-          pvOn(r, r._pvI, wait);
+    if (!pvOK()) return;
+    /* speed (Dec 9): nothing downloads until the page has loaded and the row is about to come on screen */
+    if (document.readyState !== 'complete') {
+      if (!r._pvLd) {
+        r._pvLd = 1;
+        afterLoad(function () {
+          pvOn(r, r._pvI);
         });
-        r._pvWait.observe(r);
       }
       return;
     }
-    clearTimeout(PVT);
-    PVT = setTimeout(
-      function () {
-        var L = (r.closest('.h2-s5') || {})._L || [],
-          c = r.children[i];
-        if (!c || !pvOK()) {
-          pvOff(r);
-          return;
-        }
-        var ph = c.querySelector('.h2-cc-ph'),
-          wi = c.querySelector('[data-i]'), /* Dec 21: the card's index lives on its Watch button (Dec 20 change), not on the photo; reading the photo gave every card the first act's loop */
-          bi = wi ? +wi.getAttribute('data-i') : -1,
-          a = L[bi],
-          pv = a && PV[a.n + '|' + a.y] && pvSame(a.n, a.vu, a.ep) ? PV[a.n + '|' + a.y] : '',
-          src = pv ? 'v/pv/' + pv + '.mp4' : '';
-        if (c.querySelector('video.h2-cc-pv')) return;
-        pvOff(r);
-        if (!src || !ph) return;
-        if (!PVIO && window.IntersectionObserver) {
-          PVIO = new IntersectionObserver(
-            function (es) {
-              es.forEach(function (e) {
-                PVON = e.isIntersecting;
-                var v = r.querySelector('video.h2-cc-pv');
-                if (v) {
-                  try {
-                    if (PVON) v.play();
-                    else v.pause();
-                  } catch (x) {}
-                }
-              });
-            },
-            { threshold: 0.35 }
-          );
-          PVIO.observe(r);
-        }
-        var im = ph.querySelector('img'),
-          v = document.createElement('video');
-        v.className = 'h2-cc-pv';
-        v.muted = true;
-        v.defaultMuted = true;
-        v.loop = false; /* Dec 18 (design_studio-549/-552): three quiet passes, then it holds its last frame and the play ring comes back */
-        v.playsInline = true;
-        v.setAttribute('playsinline', '');
-        v.setAttribute('muted', '');
-        v.setAttribute('aria-hidden', 'true');
-        v.preload = 'auto';
-        if (im) {
-          v.poster =
-            im.currentSrc ||
-            im.src; /* the card's own photo stays the picture until the loop is really playing (Zale Dec 7 06:33) */
-        }
-        v.src = src;
-        var pass = 0;
-        v.addEventListener('playing', function () {
-          c.classList.add('h2-cc-live');
-          c.classList.remove('h2-cc-done');
-        });
-        v.addEventListener('ended', function () {
-          if (++pass < 3 || !v.muted) {
-            try {
-              v.currentTime = 0;
-              var p2 = v.play();
-              if (p2 && p2.catch) p2.catch(function () {});
-            } catch (x) {}
-          } else c.classList.add('h2-cc-done');
-        });
-        v.addEventListener('error', function () {
-          pvOff(r);
-        });
-        ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
-        /* Dec 18 (design_studio-552, sitewide preview pattern): one 40px sound button, bottom right on the label line; it turns the
-           preview's sound on in place. A clip cut without sound (today's Home loops) opens the player at this episode with sound instead. */
-        /* Dec 22 (Zale 00:14, design_studio-1054): no sound button on these cards; a tap goes into the player */
-        {
-          try {
-            var pp = v.play();
-            if (pp && pp.catch) pp.catch(function () {});
-          } catch (e) {}
-        }
-      },
-      wait == null ? 450 : wait
-    );
+    if (window.IntersectionObserver && !r._pvIO) {
+      PVON = false;
+      r._pvNear = false;
+      r._pvIO = new IntersectionObserver(
+        function (es) {
+          if (!es[es.length - 1].isIntersecting || r._pvNear) return;
+          r._pvNear = true;
+          pvOn(r, r._pvI);
+        },
+        { rootMargin: '60% 0px' }
+      );
+      r._pvIO.observe(r);
+      PVIO = new IntersectionObserver(
+        function (es) {
+          PVON = es[es.length - 1].isIntersecting;
+          pvRun(r);
+        },
+        { threshold: 0.35 }
+      );
+      PVIO.observe(r);
+      setInterval(function () {
+        if (PVON && r.isConnected && !document.hidden) pvRun(r); /* picks the clip up again after a player or panel closes, or the phone stopped it */
+      }, 500);
+      document.addEventListener('visibilitychange', function () {
+        pvRun(r); /* a phone pauses clips when the browser goes to the background: start again on return */
+      });
+    }
+    if (r._pvNear === false) return;
+    if (r._pvM === i && r.children[i].querySelector('video.h2-cc-pv')) return;
+    r._pvM = i;
+    var v = pvGet(r, i),
+      t = pvTwin(r, i),
+      keep = [i, i + 1, i - 1, t];
+    pvRun(r);
+    r.querySelectorAll('video.h2-cc-pv').forEach(function (x) {
+      if (keep.indexOf(Array.prototype.indexOf.call(r.children, x.closest('.h2-cc'))) < 0) pvDrop(x);
+    });
+    /* the neighbors load once this one is moving, so they never slow it down */
+    var next = function () {
+      if (r._pvM !== i) return;
+      pvGet(r, i + 1);
+      pvGet(r, i - 1);
+      var tv = !HOV && t >= 0 && pvGet(r, t);
+      try {
+        if (tv && v) tv.currentTime = v.currentTime;
+      } catch (e) {}
+      pvRun(r);
+    };
+    if (v && v.readyState < 3) v.addEventListener('canplay', next, { once: true });
+    else next();
   }
   /* Zale Dec 7 17:38: on desktop (mouse) the loop follows the pointer, like Watch: hover a card and its loop plays; move off the row and it goes back to the photo. Phones keep the centered card. */
   var HOV = false;
@@ -4451,8 +4479,14 @@ window.pkClimbRank = function (C, dd) {
       if (!c) return;
       var r = c.parentNode,
         i = Array.prototype.indexOf.call(r.children, c);
-      if (c.querySelector('video.h2-cc-pv')) return;
-      pvOn(r, i, 120);
+      if (r._pvM === i) return;
+      clearTimeout(PVT);
+      PVT = setTimeout(function () {
+        r.querySelectorAll('.h2-cc-live').forEach(function (x) {
+          if (x !== c) x.classList.remove('h2-cc-live');
+        });
+        pvOn(r, i);
+      }, 80);
     });
     document.addEventListener('mouseout', function (e) {
       var r = e.target && e.target.closest && e.target.closest('[data-h2="cards"]');
@@ -4620,7 +4654,16 @@ window.pkClimbRank = function (C, dd) {
     var K = r._K || 0,
       N = r._N || 0;
     if (!K || !N) return;
-    var m = ccMid(r);
+    var m = ccMid(r),
+      tc = r.children[pvTwin(r, m.i)],
+      tv = tc && tc.querySelector('video.h2-cc-pv');
+    if (tv && !tc.classList.contains('h2-cc-live') && !pvHold(r) && (r._pvW = (r._pvW || 0) + 1) < 10) {
+      setTimeout(function () {
+        loopFix(r);
+      }, 60); /* the copy's clip is still starting: jump when it is moving, so the photo never flashes (0.6 s at most) */
+      return;
+    }
+    r._pvW = 0;
     if (m.i < K) jumpTo(r, m.i + N);
     else if (m.i >= K + N) jumpTo(r, m.i - N);
   }
@@ -5872,6 +5915,7 @@ window.pkClimbRank = function (C, dd) {
       var de = document.documentElement,
         on = de.classList.contains('pk-ovl') || de.classList.contains('pk-dcblur');
       if (!document.getElementById('pkh2')) return;
+      if (cardsBox && cardsBox.isConnected && cardsBox._pvIO) pvRun(cardsBox); /* Before they were big: pauses under a panel, plays again after */
       function inPanel(v) {
         /* the clip the visitor opened lives inside the full-screen panel itself: leave that one playing */
         for (var e = v.parentElement; e && e !== document.body; e = e.parentElement) {
@@ -5882,7 +5926,7 @@ window.pkClimbRank = function (C, dd) {
       }
       if (on) {
         document.querySelectorAll('video').forEach(function (v) {
-          if (!v.paused && !inPanel(v)) {
+          if (!v.paused && !v.classList.contains('h2-cc-pv') && !inPanel(v)) {
             try {
               v.pause();
               held.push(v);
