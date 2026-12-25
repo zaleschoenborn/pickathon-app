@@ -831,6 +831,7 @@ window.pkClimbRank = function (C, dd) {
           '" data-full="' +
           esc(x.i) +
           '" onerror="this.onerror=null;this.src=this.dataset.full" alt=""' +
+          (x.f ? ' data-fp="' + x.f + '"' : '') +
           (x.p ? ' style="object-position:' + x.p + '"' : '') +
           (k ? ' loading="lazy"' : ' fetchpriority="high" loading="eager"') +
           ' decoding="async">'
@@ -4806,57 +4807,42 @@ window.pkClimbRank = function (C, dd) {
   /* the build 5174 gallery (982fdcb, home reel), shuffled once per visit; data.homeHero is no longer used on Home */
   /* Dec 15 (Zale OK 13:20, photo_catalog-379): Lucky Barn packed replaces the second hammock ; Cherry Hill at night 2023 (PHO-0050760, band under the lit arches) replaces the Clinton Fearon close-up (Zale's pick, 15:2x); sharper 2026 copies of the Grove hammock and Galaxy Barn shots */
   /* Zale, Nov 15: the best 11 hero shots (crowd, performers, place), each with its own phone crop focus */
-  /* Dec 23: Zale's 29 picks (photo_catalog-496). The live list is chosen in the page head (0003-hero-first.js); this copy is only the fallback */
-  var REEL = [
-    { i: 'i/hr06-woods-feufollet-2022.jpg', p: '50% 69%' },
-    { i: 'i/hr01-galaxy-barn-gel-2023.jpg', p: '34% 65%' },
-    { i: 'i/hr02-grove-friendship-2026.jpg', p: '88% 81%' },
-    { i: 'i/hr03-cherry-hill-farm-2023.jpg', p: '53% 49%' },
-    { i: 'i/hr04-galaxy-barn-piss-2026.jpg', p: '42% 35%' },
-    { i: 'i/hr05-courtyard-farm-2024.jpg', p: '49% 55%' },
-    { i: 'i/hr07-courtyard-farm-2026.jpg', p: '49% 53%' },
-    { i: 'i/hr08-cherry-hill-pahua-2024.jpg', p: '38% 62%' },
-    { i: 'i/hr09-market-farm-2022.jpg', p: '21% 45%' },
-    { i: 'i/hr10-woods-they-hate-change-2023.jpg', p: '51% 54%' },
-    { i: 'i/hr11-windmill-wayward-girls-soul-club-2026.jpg', p: '39% 26%' },
-    { i: 'i/hr12-paddock-derya-y-ld-r-m-2025.jpg', p: '53% 59%' },
-    { i: 'i/hr13-market-djs-2026.jpg', p: '31% 28%' },
-    { i: 'i/hr14-paddock-being-dead-2025.jpg', p: '47% 57%' },
-    { i: 'i/hr15-courtyard-djs-2025.jpg', p: '39% 61%' },
-    { i: 'i/hr16-grove-taylor-kingman-and-the-electric-sk.jpg', p: '57% 33%' },
-    { i: 'i/hr17-courtyard-flow-yoga-with-danny-meza-2024.jpg', p: '58% 46%' },
-    { i: 'i/hr18-grove-mikaela-davis-2023.jpg', p: '50% 37%' },
-    { i: 'i/hr19-market-food-2024.jpg', p: '48% 73%' },
-    { i: 'i/hr20-paddock-shakey-graves-2026.jpg', p: '31% 44%', ph: 0 },
-    { i: 'i/hr21-market-food-2025.jpg', p: '45% 42%' },
-    { i: 'i/hr22-paddock-automatic-2026.jpg', p: '49% 58%' },
-    { i: 'i/hr23-market-food-2024.jpg', p: '34% 49%' },
-    { i: 'i/hr24-galaxy-barn-frente-cumbiero-2025.jpg', p: '36% 51%' },
-    { i: 'i/hr25-curation-food-2025.jpg', p: '68% 87%' },
-    { i: 'i/hr26-galaxy-barn-ty-segall-2015.jpg', p: '46% 39%' },
-    { i: 'i/hr27-curation-madison-mcferrin-2023.jpg', p: '65% 56%' },
-    { i: 'i/hr28-galaxy-barn-richard-swift-hex-band-2019.jpg', p: '32% 50%' },
-    { i: 'i/hr29-windmill-sprig-of-that-2023.jpg', p: '34% 56%' },
-  ];
+  /* the pool and the draw are in the page head (0003-hero-first.js) */
   var HSH = null;
   function heroes() {
-    if (!HSH && window.__pkHero)
-      HSH = window.__pkHero; /* chosen in the page head (0003-hero-first.js) so the first photo downloads early */
-    if (!HSH) {
-      var A = REEL.slice();
-      /* panel round 3 (Zale Nov 22): four of eight reviewers found three frames dark or empty under the phone headline (bubbles and speaker tower, red structure with no people, purple tunnel); all sizes skip them (Zale Nov 22: weak desktop frames too) */ A =
-        A.filter(function (r) {
-          return ['ss/ss172-dc5d584e.jpg', 'i/p563.jpg', 'i/p775.jpg'].indexOf(r.i) < 0;
-        });
-      for (var i = A.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1)),
-          x = A[i];
-        A[i] = A[j];
-        A[j] = x;
-      }
-      HSH = A;
-    }
+    if (!HSH) HSH = window.__pkHero;
     return HSH;
+  }
+  /* Dec 25 (Zale: "every time you go back to home it feels like a different eight"): leaving Home draws the next eight and fetches
+     its first photo, so it is ready when the visitor comes back */
+  var HNEXT = null;
+  function heroNext() {
+    if (HNEXT) return;
+    HNEXT = window.__pkHeroDraw();
+    new Image().src = window.__pkHeroSrc(HNEXT[0]);
+  }
+  function heroSwap() {
+    if (!HNEXT) return;
+    HSH = window.__pkHero = HNEXT;
+    HNEXT = null;
+    $$('.h2-hf', root).forEach(function (I, k) {
+      var x = HSH[k];
+      if (!x) return;
+      I.classList.toggle('is-on', !k);
+      if (k) I.setAttribute('aria-hidden', 'true');
+      else I.removeAttribute('aria-hidden');
+      I.setAttribute('data-full', x.i);
+      I.setAttribute('data-fp', x.f);
+      I.style.objectPosition = x.p;
+      I.onerror = null;
+      if (k) {
+        I.removeAttribute('src');
+        I.setAttribute('data-src', window.__pkHeroSrc(x));
+      } else {
+        I.removeAttribute('data-src');
+        I.src = window.__pkHeroSrc(x);
+      }
+    });
   }
   function heroCrop() {
     if (window.__pkHeroCrop) return window.__pkHeroCrop();
@@ -4872,10 +4858,10 @@ window.pkClimbRank = function (C, dd) {
     $$('.h2-hf', root).forEach(function (I) {
       var f = I.getAttribute('data-full');
       if (!f) return;
+      if (I.getAttribute('data-fp')) I.style.objectPosition = I.getAttribute('data-fp');
       if (I.getAttribute('data-src')) I.setAttribute('data-src', f);
       else if (I.getAttribute('src') !== f) I.src = f;
     });
-    window.removeEventListener('resize', heroFull);
   });
   var hi = 0,
     hPaused = false,
@@ -5220,6 +5206,7 @@ window.pkClimbRank = function (C, dd) {
     if (!el) {
       if (root) {
         if (root.firstChild) KEEP = { node: root, built: built };
+        heroNext();
         root = null;
         if (io) {
           io.disconnect();
@@ -5250,6 +5237,7 @@ window.pkClimbRank = function (C, dd) {
       }).length;
     if (root && el !== root && !root.isConnected && root.firstChild) {
       KEEP = { node: root, built: built };
+      heroNext();
       root = null;
       if (io) {
         io.disconnect();
@@ -5281,10 +5269,15 @@ window.pkClimbRank = function (C, dd) {
       requestAnimationFrame(function () {
         if (root === el) vars();
       });
+      heroSwap();
       heroStart(); /* sizes came back with the nodes; re-check them in the next frame */
     }
     if (el !== root || !el.firstChild || built !== key0) {
       KEEP = null;
+      if (HNEXT) {
+        HSH = window.__pkHero = HNEXT;
+        HNEXT = null;
+      }
       root = el;
       built = key0;
       el.classList.add('pkh2');
