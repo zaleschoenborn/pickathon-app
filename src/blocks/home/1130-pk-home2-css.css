@@ -3628,3 +3628,17 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
     --ds-fs-h1: 26px;
   }
 }
+/* Dec 25: Start over sits at the right end of the Questions line */
+#tk7 .t8-askl .t8-so {
+  margin-left: 24px;
+}
+
+/* Dec 25: short phones, when the step still doesn't fit with the photo at its smallest */
+#tk7#tk7#tk7 .t8-hero.t8-tight :is(h1, h2, h3) {
+  font-size: 1.375rem !important;
+  line-height: 1.1 !important;
+  max-width: none !important;
+}
+#tk7#tk7#tk7 .t8-hero.t8-tight :is(h1, h2, h3) br {
+  display: none;
+}

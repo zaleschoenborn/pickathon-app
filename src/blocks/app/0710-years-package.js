@@ -1174,6 +1174,7 @@ class Component extends DCLogic {
       !(extra && extra.step) &&
       (!extra || this._routing || !Object.keys(extra).length) &&
       !window.__pkTixKeep &&
+      !(window.__pkTkHalf && window.__pkTkHalf()) /* Dec 25: an unfinished order opens its own step, not Home */ &&
       (this.state.season || 'off') !== 'fest'
     ) {
       /* a named step (#/tickets/who) is a real page (Dec 5) */
@@ -1439,7 +1440,7 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   reset(r) {
-    if (r === 'tickets' && !window.__pkTixKeep && (this.state.season || 'off') !== 'fest') {
+    if (r === 'tickets' && !window.__pkTixKeep && !(window.__pkTkHalf && window.__pkTkHalf()) && (this.state.season || 'off') !== 'fest') {
       var ord1 = '';
       try {
         ord1 = window.localStorage.getItem('pk27order') || '';

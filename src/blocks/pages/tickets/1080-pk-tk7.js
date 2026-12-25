@@ -11,8 +11,6 @@
     localStorage.removeItem('pk27tk7');
   } catch (e) {} /* clears the retired switch on phones that still carry it */
   /* the address this page load began on, and the later step it began on with an order (null until known; see mount) */
-  var BOOTH = location.hash,
-    BOOTRET = null;
   var STEPS = ['days', 'who', 'stay', 'go', 'extras', 'plan'],
     NAMES = { days: 'Days', who: 'People', stay: 'Sleep', go: 'Travel', extras: 'Extras', plan: 'Your plan' };
   var DK = ['w', 'dthu', 'dfri', 'dsat', 'dsun'],
@@ -2660,7 +2658,10 @@
           ? '<button type="button" class="t7-btn t7-sec" data-a="share">Send this plan to your group</button><p class="t7-fine" id="t7-shared" hidden></p>'
           : '') +
         (buy
-          ? '<button type="button" class="t8-link t8-wk" data-a="wknd">Your weekend: what to pack, getting there and home</button>'
+          ? /* Dec 25: not on phones; it sat below the order, out of sight, and made Review scroll. The thank-you page has it. */
+            window.innerWidth < 1024
+            ? ''
+            : '<button type="button" class="t8-link t8-wk" data-a="wknd">Your weekend: what to pack, getting there and home</button>'
           : '<p class="t8-h">Your weekend</p>' + planSecs(r)) +
         '</div>' +
         /* Dec 24 (Zale 22:01, "keep it fixed"): on phones Review uses the same frame as every other step. The total and the gold
@@ -3999,6 +4000,10 @@
         return !(x === 'stay' && !camps(rec()));
       }),
       k = list.indexOf(U.step);
+    if (k > 0 && history.state && history.state.tkb && root && document.contains(root)) {
+      history.back(); /* the page before this one in history is the step before: the same move as the phone's own Back */
+      return true;
+    }
     if (k < 1 || !root || !document.contains(root) || root.classList.contains('t7-layer')) return false;
     go(list[k - 1], true);
     try {
@@ -4006,11 +4011,40 @@
     } catch (e) {}
     return true;
   };
+  /* Dec 25 (Zale, get_involved-63): "an unfinished order opens where they left off; Back goes one step at a time". The steps before it
+     go into the browser history too, so the round Back, the phone's Back and the edge swipe all walk back through them, and Back on
+     Days leaves to the page they came from. tkb marks a history entry whose neighbor below is the step before. */
+  function openLeft(force) {
+    var s = '';
+    try {
+      s = (!force && localStorage.getItem('pk27left')) || localStorage.getItem('pk27step') || '';
+    } catch (x) {}
+    if (s === 'stay' && !camps(rec())) s = 'go';
+    var list = STEPS.filter(function (x) {
+        return !(x === 'stay' && !camps(rec()));
+      }),
+      k = list.indexOf(s);
+    if (k < 1 || !rec().pass || !count()) return '';
+    LEFTTO = s;
+    /* the router finishes writing its own address (Days) first; then the steps go in and the last one is a real move it follows */
+    setTimeout(function () {
+      LEFTTO = '';
+      if (!/^#\/tickets(\/days)?\/?$/.test(location.hash || '')) return;
+      try {
+        if (!/days/.test(location.hash)) history.replaceState(history.state, '', addr('days')); /* a bare Tickets link */
+        for (var i = 1; i < k; i++) history.pushState({ tkb: 1 }, '', addr(list[i]));
+        location.hash = addr(s);
+        history.replaceState(Object.assign({}, history.state || {}, { tkb: 1 }), '', location.href);
+      } catch (x) {}
+    }, 120);
+    return s;
+  }
+  var LEFTTO = '';
   function go(s, noPush) {
     if (s === 'stay' && !camps(rec())) s = 'go';
     if (STEPS.indexOf(s) < 0) return;
-    BOOTRET = '';
     U.hdrShow = false;
+    var from0 = U.step;
     if (s !== U.step) U.pay = '';
     U.step = s;
     /* Dec 11 (Zale): the step row lets you jump back AND forward to any step you've already reached */
@@ -4019,13 +4053,20 @@
     /* Dec 11 (Zale): remember the step they reached, across app launches, so Home's bar and the Tickets tab drop them back into it */
     try {
       if (s !== 'days') localStorage.setItem('pk27step', s);
+      localStorage.setItem('pk27left', s);
     } catch (x) {}
+    var fwd = STEPS.indexOf(s) - STEPS.indexOf(from0) > 0;
     keep();
     closeSheet();
     if (root && !root.classList.contains('t7-layer')) {
       if (!noPush && location.hash !== addr(s)) {
         try {
+          var near = STEPS.filter(function (x) {
+              return !(x === 'stay' && !camps(rec()));
+            }),
+            one = fwd && near.indexOf(s) - near.indexOf(from0) === 1 && location.hash === addr(from0);
           location.hash = addr(s);
+          if (one) history.replaceState(Object.assign({}, history.state || {}, { tkb: 1 }), '', location.href);
         } catch (e) {}
       }
       draw();
@@ -4333,7 +4374,10 @@
   }
   /* Studio -841 #5 (Dec 20): Questions? leaves the top bar; it is one quiet line above the bar on every step */
   function t8askLine(h) {
-    var q = '<div class="t8-askl"><button type="button" class="t8-link" data-a="panel" data-id="_q">Questions? We can help</button></div>';
+    var q = '<div class="t8-askl"><button type="button" class="t8-link" data-a="panel" data-id="_q">Questions? We can help</button>' +
+      /* Dec 25: people now land on the step they left, so Start over is on every step, not only on Days */
+      (U.step !== 'days' && rec().pass && count() ? '<button type="button" class="t8-link t8-so" data-a="restart" data-id="ask">Start over</button>' : '') +
+      '</div>';
     var i = h.indexOf('<div class="t8-bar"');
     return i < 0 ? h + q : h.slice(0, i) + q + h.slice(i);
   }
@@ -4961,11 +5005,19 @@
   /* Dec 12 (Zale): in the installed app the ticket steps tuck the header away (the app's tabs stay, so you can always leave);
      pull down on the step to bring it back; the next step tucks it again. A phone browser has no tabs, so its header stays. */
   var tuckY = null;
-  window.addEventListener('hashchange', function () {
+  function tkLeft() {
     if (!/^#\/tickets/.test(location.hash)) {
       document.documentElement.classList.remove('tk7-step-tuck');
       tkFull(false, null);
+      tkFrameSync();
     }
+  }
+  window.addEventListener('hashchange', tkLeft);
+  window.addEventListener('pk-tkleave', function () {
+    TKF.home = 0;
+    [0, 60, 420, 900].forEach(function (ms) {
+      setTimeout(tkLeft, ms); /* a late measure of the step (stepFit) can put the look back once */
+    });
   });
   /* Dec 15 (draft 4, Zale OK 18:43; design_studio-309): on phones the steps are full screen (tk7-full hides the app tabs;
      1067 drops the bar to the bottom). Dec 16 (Zale, -328): no close ×; the round arrow is the way out.
@@ -5067,6 +5119,7 @@
       /* Dec 18 rebuild: the photo is a fixed 264px (300px on laptops); the page scrolls, and its foot clears the bar by 16px */
       var b8 = R.querySelector('.t8-bar');
       R.style.setProperty('--t8-barh', (b8 && b8.getClientRects().length ? Math.round(b8.getBoundingClientRect().height) : 0) + 'px');
+      photoFit();
       return;
     }
     /* Dec 12 (Zale): tablet and desktop follow the phone's pattern too: the step fits its screen, the photo gives way */
@@ -5279,6 +5332,7 @@
         .replace(/<h3(\s|>)/g, '<div role="heading" aria-level="3"$1')
         .replace(/<\/h3>/g, '</div>');
       t8desk(root);
+      photoFit();
       if (sheetEl && U.cart) cartSheet();
       tkFrameSync();
       return;
@@ -5571,6 +5625,11 @@
     if (a === 'resume') {
       U.seen = true;
       window.__pkTkEntry = 0;
+      if (root && root.classList.contains('t7-hm')) {
+        window.__pkTkIn = 2;
+        location.hash = '#/tickets/days';
+        return;
+      }
       /* Dec 20 (Zale): Finish your order takes you back to the step you left, not straight to Review */
       var lastS = '';
       try {
@@ -5587,6 +5646,11 @@
     }
     if (a === 'restart' && id === 'ask' && !U.rsAsk) {
       U.rsAsk = 1;
+      if (U.step !== 'days') {
+        U.dt = 0;
+        go('days'); /* the question sits over the days */
+        return;
+      }
       draw();
       return;
     }
@@ -5595,6 +5659,7 @@
       K().clear();
       try {
         localStorage.removeItem('pk27step');
+        localStorage.removeItem('pk27left');
       } catch (x) {}
       U.on = {};
       U.far = 0;
@@ -5943,6 +6008,19 @@
       want = raw ? U2S[raw[1]] || 'days' : '';
     if (raw) U.door = tripAddr() ? 'trip' : '';
     /* Dec 20 (Zale): a bare #/tickets is the way in: step one, never a step in the middle */
+    /* Dec 25 (Zale): reached from another page with an unfinished order: open the step it was left on, with the steps before it in history */
+    if (window.__pkTkIn && U.door !== 'trip' && (!raw || want === 'days')) {
+      var forceL = window.__pkTkIn === 2;
+      window.__pkTkIn = 0;
+      try {
+        if (!raw) history.replaceState(history.state, '', addr('days'));
+      } catch (e) {}
+      var left0 = openLeft(forceL);
+      want = left0 || 'days';
+      raw = [1, S2U[want] || 'days'];
+      if (left0) window.__pkTkEntry = 0;
+    } else if (raw) window.__pkTkIn = 0;
+    if (LEFTTO && want === 'days') want = LEFTTO; /* on its way there (openLeft) */
     if (!raw && /^#\/?tickets\/?$/.test(location.hash || '') && U.step !== 'days') {
       want = 'days';
       window.__pkTkEntry = 1;
@@ -5953,19 +6031,7 @@
     }
     if ((want === 'who' || want === 'plan') && !rec().pass && !count())
       want = 'days'; /* nothing picked yet: start at the days */
-    /* Dec 24 (Zale 02:50; his Dec 20 ruling): the app reopened, or the page reloaded, on a later step never drops you mid-order. It
-       opens step one with the order showing and Finish your order, which goes back to the step you left. Links inside the site
-       that name a step still open that step. A return from the bank's check (payment words in the address) is left alone. */
-    if (BOOTRET === null) {
-      var payBack = false;
-      try {
-        payBack = /payment_intent|setup_intent|redirect_status|session_id/.test(location.href) || !!sessionStorage.getItem('pk_tkout');
-      } catch (e) {}
-      BOOTRET = want && STEPS.indexOf(want) > 0 && location.hash === BOOTH && !payBack && rec().pass && count() > 0 ? want : '';
-    }
-    /* it holds through the router's own redraws, until the visitor moves (go() clears it) */
-    if (BOOTRET && want === BOOTRET) want = 'days';
-    if (want && location.hash !== addr(want)) {
+    if (want && !LEFTTO && location.hash !== addr(want)) {
       var fixTo = addr(want),
         seen = location.hash,
         fix = function () {
@@ -6011,9 +6077,13 @@
         /* Dec 20 (Zale, supersedes Dec 12): Tickets never drops you mid-order. It opens step one with your order showing and a
            Finish your order bar that takes you back to the step you left */
         U.step = 'days';
-        if (STEPS.indexOf(last) > 0) window.__pkTkEntry = 1;
+        if (STEPS.indexOf(last) > 0) window.__pkTkEntry = 1; /* Dec 25: an unfinished order never reaches here from outside (openLeft above) */
       }
       if (U.step !== 'days') U.seen = true;
+      if (!LEFTTO && raw)
+        try {
+          localStorage.setItem('pk27left', U.step); /* Back and the swipe move the step too */
+        } catch (x) {}
       if (!U.on) U.on = onFromRec(rec());
       keep();
       draw();
@@ -6026,6 +6096,38 @@
   }
   /* Dec 23 (Zale 17:07, laptops): where a step's choices scroll inside the pane, mark the scroller while more is below (t8-below: 1068
      fades its foot), so nobody misses that there is more */
+  /* Dec 25 (Zale 08:47: "I can still scroll on Review, it doesn't lock"): on upright phones the photo gives up height until the whole step
+     fits the screen (never under 120px). Only an order too long even for that scrolls, inside its own box. */
+  function photoFit() {
+    if (!root || root.classList.contains('t7-hm') || window.innerWidth >= 768 || window.innerHeight < window.innerWidth) return;
+    var H = root.querySelector('.t8-page .t8-hero'),
+      B = root.querySelector('.t8-page .t8-body');
+    if (!H || !B) return;
+    var pl = root.querySelector('.t8-page.t8-p-plan'),
+      sc = document.getElementById('pk-scroll-phone'),
+      h1 = H.querySelector('h1,h2,h3');
+    var over = function () {
+        return pl ? B.scrollHeight - B.clientHeight : sc && sc.contains(root) ? sc.scrollHeight - sc.clientHeight : 0;
+      },
+      /* the words keep clear of Back, the step name and X (they end 60px down) */
+      low = function () {
+        return h1 ? Math.ceil(H.getBoundingClientRect().bottom - h1.getBoundingClientRect().top + 60) : 120;
+      },
+      cut = function () {
+        var o = over();
+        if (o > 0) H.style.setProperty('height', Math.max(low(), Math.round(H.getBoundingClientRect().height - o)) + 'px', 'important');
+      };
+    H.style.removeProperty('height');
+    H.classList.remove('t8-tight');
+    cut();
+    if (over() > 0) {
+      H.classList.add('t8-tight'); /* short phones: a smaller headline on one line buys the last of the room */
+      cut();
+    }
+  }
+  window.addEventListener('resize', function () {
+    setTimeout(photoFit, 60);
+  });
   function paneMore() {
     var L = document.querySelectorAll('#tk7 .t8-2p .t8-body, #tk7 .t8-p-plan .t8-body, #tk7 .t8-hm .t8-body'); /* Dec 24: Review on phones scrolls inside too */
     for (var i = 0; i < L.length; i++) L[i].classList.toggle('t8-below', L[i].scrollHeight - L[i].scrollTop - L[i].clientHeight > 6);

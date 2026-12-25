@@ -421,6 +421,13 @@ window.pkClimbRank = function (C, dd) {
     });
   })();
   function toStep3() {
+    /* Dec 25 (Zale, get_involved-63, supersedes Dec 20 and 24): an unfinished order opens the step it was left on */
+    if (window.__pkTkHalf && window.__pkTkHalf()) {
+      window.__pkTkIn = 1;
+      if (/^#\/tickets\/?$/.test(location.hash || '')) location.replace('#/tickets/days');
+      else location.hash = '#/tickets/days';
+      return true;
+    }
     /* Dec 11 (Zale): past the days already? The Tickets tab drops you back into the step you left (People, Sleep, Travel, Extras, Checkout). */
     try {
       var o1 = JSON.parse(window.localStorage.getItem('pk27order') || 'null'),
