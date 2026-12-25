@@ -53,29 +53,31 @@
   var DP = null; // the Days step's answer, shown in the right column on desktop
   var IMG = {
     hero: 'i/ppl/tk-j1-cherryhill.jpg' /* Dec 20 (Zale 21:30): PHO-0019062, Jaime Delacruz, Cherry Hill 2023, Zale 5 (photo_catalog-462 J1-1) */,
-    who: 'i/xc/comedycrowd.webp',
-    teen: 'i/ppl/teens-icecream.jpg',
-    kid: 'i/ppl/kids-a.jpg',
+    who: 'i/ppl/tk8-adults.jpg' /* Dec 24 (Zale's lead picks, Photo Catalog ticket_journey_picks_dec23_draft2): T1 PHO-0048524, hammocks at the Grove 2026 */,
+    teen: 'i/ppl/tk8-teens.jpg' /* T2 PHO-0034810, teens with ice cream at the Market 2025 */,
+    kid: 'i/ppl/tk8-kids.jpg' /* T3 PHO-0025418, kids at Coyote 2024 */,
     stay: 'i/xc/campwild.webp',
     go: 'i/ppl/tk-j4-frontgate.jpg' /* PHO-0049452, Andy Meeks, Front Gate 2026, Zale 5 (J4-1) */,
     extras: 'i/ppl/tk-j5-curation.jpg' /* PHO-0014175, Heather Binns, Curation 2022, Zale 5 (J5-1) */,
     plan: 'farmmap/h/willowcamp0.webp' /* trip-plan door (nothing bought) */,
     ckout: 'i/ppl/tk-j6-paddock-dusk.jpg' /* Review and the pay page: PHO-0028648, Justin Kent, Paddock at dusk 2024, Zale 5 (J6-1) */,
     done: 'i/ppl/tk-j7-market.jpg' /* You're in: PHO-0044093, Jaime Delacruz, Market 2026, Zale 5 (J7-1) */,
-    tent: 'farmmap/h/lushcamp0.webp',
+    tent: 'i/ppl/tk8-tent.jpg' /* T4 PHO-0046636, Lush Camp 2026 */,
     willow: 'farmmap/h/willowcamp1.webp',
     south: 'farmmap/h/southcamp1.webp',
+    veh: 'i/ppl/tk8-vehicle.jpg' /* T5 PHO-0042043, van camping 2026 */,
     welcome: 'farmmap/h/welcomelot0.webp',
     farmhouse: 'farmmap/h/farmhouse0.webp',
     curation: 'i/xc/dinner.webp',
-    give: 'i/ppl/tk-give-crew.jpg',
-    near: 'i/ppl/tk-near-bus.jpg',
-    bike: 'i/ppl/tk-bike-arrive.jpg',
+    give: 'i/ppl/tk8-give.jpg' /* T13 PHO-0042210, the build crew at the Grove 2026 */,
+    near: 'i/ppl/tk8-shuttle.jpg' /* T8 PHO-0018478, the free shuttle bus 2023 */,
+    bike: 'i/ppl/tk8-bike.jpg' /* T9 PHO-0014960, bikes arriving at the Farmhouse 2022 */,
     /* Dec 10 (Zale): drop-off shows the Farmhouse entrance, drive shows the lot crew, the shuttle shows the bus, Curation a full table */
     dropoff: 'i/ppl/tk-j4-frontgate.jpg' /* Dec 20: the Front Gate at the Farmhouse, PHO-0049452, Andy Meeks 2026, Zale 5 (J4-1) */,
-    lotcrew: 'farmmap/h/welcomelot2.webp',
-    buswin: 'farmmap/h/welcomelot3.webp',
-    table: 'farmmap/h/curation3.webp',
+    lotcrew: 'i/ppl/tk8-drive.jpg' /* T7 PHO-0047277, the Welcome Lot pavilion 2026 */,
+    buswin: 'i/ppl/tk8-near.jpg' /* T6 Stay nearby, until a hotel photo exists: PHO-0045407, the shuttle at the Welcome Lot 2026 (photo_catalog-503) */,
+    table: 'i/ppl/tk-j5-curation.jpg' /* T11 PHO-0014175, the Curation plates */,
+    cup: 'i/ppl/tk8-cup.jpg' /* T12 PHO-0041096, the reusable cups 2026 */,
   };
   var K = function () {
     return window.__pkTk2;
@@ -449,6 +451,21 @@
     );
   }
   var HPOS = {
+    /* Dec 24: Photo Catalog's focus points (ticket_journey_picks draft2) */
+    'i/ppl/tk8-adults.jpg': '70% 70%',
+    'i/ppl/tk8-teens.jpg': '42% 45%',
+    'i/ppl/tk8-kids.jpg': '50% 62%',
+    'i/ppl/tk8-tent.jpg': '57% 48%',
+    'i/ppl/tk8-vehicle.jpg': '54% 49%',
+    'i/ppl/tk8-near.jpg': '45% 50%',
+    'i/ppl/tk8-drive.jpg': '12% 62%',
+    'i/ppl/tk8-shuttle.jpg': '38% 30%',
+    'i/ppl/tk8-bike.jpg': '48% 30%',
+    'i/ppl/tk8-cup.jpg': '45% 63%',
+    'i/ppl/tk8-give.jpg': '49% 50%',
+    'i/ppl/tk8-day-wed.jpg': '60% 60%',
+    'i/ppl/tk8-day-thu.jpg': '55% 50%',
+    'i/ppl/tk8-day-fri.jpg': '44% 45%',
     /* Dec 20: Photo Catalog's focus points (draft6) */
     'i/ppl/tk-j1-cherryhill.jpg': '63% 50%',
     'i/ppl/tk-j4-frontgate.jpg': '20% 47%',
@@ -831,9 +848,9 @@
   var DB = null;
   window.__pkTkImg = IMG; /* the pay page (1120) reads the Review photo from here */
   var DAYIMG = {
-    w: 'i/ppl/tk-day-w.jpg',
-    dthu: 'i/ppl/tk-day-thu.jpg',
-    dfri: 'i/ppl/tk-day2-fri.jpg',
+    w: 'i/ppl/tk8-day-wed.jpg' /* Dec 24 (draft2): Wed PHO-0032424 Grove by day, Thu PHO-0020093 Lucky Barn, Fri PHO-0020126 Windmill crowd */,
+    dthu: 'i/ppl/tk8-day-thu.jpg',
+    dfri: 'i/ppl/tk8-day-fri.jpg',
     dsat: 'i/ppl/tk-day2-sat.jpg',
     dsun: 'i/ppl/tk-day2-sun.jpg',
   }; /* Dec 9 (Zale): the Days photo follows the day you look at, and every day carries excitement. 2026 picks from Photo Catalog (photo_catalog-127): Wed PHO-0042315 arrivals at the welcome boards, Thu PHO-0046006 first dancing at the Grove, Fri PHO-0042579 dancing at the Woods, Sat PHO-0042684 Galaxy Barn arms up, Sun PHO-0045486 families at Coyote. 
@@ -3677,9 +3694,9 @@
       var
         stepNm = U.step === 'plan' ? 'Review' : NAMES[U.step] || 'Days',
         NEW = [
-          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.', 'i/ppl/tk-new-farm.jpg' /* PHO-0033815, the Woods by day 2025, Zale 5 (design_studio-875) */],
-          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, with stages, bars and hideouts spread among them. Almost every act plays two sets, on two stages, so you can catch who you missed.', 'i/ppl/tk-new-hoods.jpg' /* PHO-0026905, Windmill by day 2024, Zale 5 */],
-          ['Camping is included', 'The 3-Day and 4-Day passes include a tent spot in the forest, a walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk-new-camp.jpg' /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
+          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.', 'i/ppl/tk8-new-farm.jpg' /* Dec 24 (draft2 N1): PHO-0024449, the Paddock at night; Zale: the best of the weekend, lead with music */ /* PHO-0033815, the Woods by day 2025, Zale 5 (design_studio-875) */],
+          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, with stages, bars and hideouts spread among them. Almost every act plays two sets, on two stages, so you can catch who you missed.', 'i/ppl/tk8-new-hoods.jpg' /* Dec 24 (draft2 N2): PHO-0048739, the Courtyard at night */ /* PHO-0026905, Windmill by day 2024, Zale 5 */],
+          ['Camping is included', 'The 3-Day and 4-Day passes include a tent spot in the forest, a walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk8-new-camp.jpg' /* Dec 24 (draft2 N3): PHO-0055414, the hammock with a book */ /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
           ['Getting in', 'Park at the Welcome Lot and take the shuttle to the gate, ride MAX to the shuttle stop, or bike in on the Springwater Corridor.', 'i/ppl/tk-new-in.jpg' /* PHO-0032784, the Farmhouse gate 2025, Zale 5 */],
         ];
       head = '<div class="t8-tabs"></div>';
@@ -4046,7 +4063,7 @@
     teen: IMG.teen,
     kid: IMG.kid,
     tent: IMG.tent,
-    veh: IMG.south,
+    veh: IMG.veh,
     none: IMG.buswin,
     drive: IMG.lotcrew,
     shuttle: IMG.near,
@@ -4054,7 +4071,7 @@
     drop: IMG.dropoff,
     later: IMG.go,
     cur: IMG.table,
-    dish: IMG.extras,
+    dish: IMG.cup,
     give: IMG.give,
   };
   var TKIND = { who: 'Who is coming', stay: 'Where you sleep', go: 'How you get there', extras: 'Optional' };
