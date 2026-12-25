@@ -210,6 +210,12 @@
       })();
     });
   }
+  /* on a phone the app scrolls inside its own frame, not the window */
+  function top() {
+    var e = document.querySelector('.pk-mine');
+    window.scrollTo(0, 0);
+    for (; e; e = e.parentElement) if (e.scrollTop) e.scrollTop = 0;
+  }
   function leave(to) {
     var a = app(),
       q = now();
@@ -225,7 +231,7 @@
     /* the same door every ticket button uses */
     if (to === 'tickets' && a) a.go('tickets');
     else location.hash = '#/mine';
-    window.scrollTo(0, 0);
+    top();
   }
   /* the link also carries what the app's own reader doesn't know (a full bingo card, set ids); read it once, before the address changes */
   var RAW = {},
@@ -333,6 +339,7 @@
       SHOW = q ? read(q) : null;
       paint();
     },
+    top: top,
     showing: function () {
       return !!now();
     },
