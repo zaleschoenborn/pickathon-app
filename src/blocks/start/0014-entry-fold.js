@@ -331,14 +331,18 @@
   /* Zale 11:11 (crops back on past summers: Goth Babe not in frame): every hero photo's lead, placed by eye on the full set (Dec 21,
      106 photos, work/design_studio/night_dec21/hero_faces_dec21.json), lands left of the names; a photo with no room to slide zooms a little (at most 1.45x) */
   var FACE = {"00e087bc0e24":[0.47,0.08],"054321abc1c1":[0.32,0.3],"09a93782c5df":[0.381,0.285],"0abaa4f58d7f":[0.5,0.33],"0d77f967ee9a":[0.515,0.1],"0dd525518c66":[0.368,0.22],"11151869a7d6":[0.578,0.08],"16686f6ba5be":[0.791,0.408],"185a53de20dc":[0.59,0.18],"1b6be70ea90b":[0.502,0.3],"1dfa6a3885ee":[0.43,0.18],"20326566d48f":[0.724,0.357],"226fb635bedb":[0.626,0.342],"2cfbe848c3ae":[0.72,0.5],"32b09bb57dfd":[0.08,0.4],"342b704d3542":[0.559,0.294],"342bd5331097":[0.15,0.13],"381f3d28be6e":[0.483,0.25],"3899e0d52e62":[0.37,0.3],"39a727c9059f":[0.484,0.15],"3d37d6246a62":[0.515,0.24],"408a7ed6f1b7":[0.18,0.25],"4254ca069287":[0.598,0.25],"43194db09360":[0.83,0.25],"43b8860b04c7":[0.229,0.3],"4505f09be142":[0.353,0.169],"477a3686554f":[0.33,0.3],"4cec08f07fb7":[0.683,0.15],"4fd0f8c0459c":[0.88,0.4],"5260628873a5":[0.45,0.32],"535c24781f9d":[0.498,0.2],"580bf6989023":[0.379,0.17],"58173874df44":[0.4,0.35],"59ba4a8acf5a":[0.356,0.447],"5b9ef0962ce5":[0.234,0.3],"5c83f44e3bce":[0.596,0.243],"62ae54d61b1e":[0.629,0.15],"63596a4b3941":[0.45,0.4],"63fc26357b8b":[0.313,0.161],"641fb4e7b85c":[0.413,0.2],"6580c6bd2c91":[0.573,0.169],"71ed70a645b9":[0.519,0.1],"742f24e0d16e":[0.83,0.27],"74546321a743":[0.713,0.08],"77464df2f7be":[0.512,0.12],"7948434d8601":[0.43,0.3],"79891756348c":[0.432,0.08],"7c95b4cf1fc0":[0.554,0.456],"7d752bf95180":[0.83,0.25],"7f807e5c0f5b":[0.377,0.179],"81158b77e578":[0.294,0.16],"81a6eadda5a8":[0.458,0.24],"821c2b02ccb1":[0.318,0.196],"84e960e069da":[0.85,0.27],"84f10b56598b":[0.729,0.32],"850e3e26c02a":[0.459,0.393],"86ae47e8d959":[0.66,0.185],"89399cc8a736":[0.905,0.25],"899b46ddac66":[0.518,0.32],"8b5d44570a3d":[0.272,0.456],"8b9dd665b924":[0.483,0.214],"8bb6204280b4":[0.554,0.164],"8c8193bfe918":[0.38,0.22],"8d8f1f7ab805":[0.693,0.085],"8f84b34fdfbe":[0.25,0.48],"90ffed3f8a8e":[0.12,0.3],"921ff6f874bd":[0.64,0.25],"99374bf895a9":[0.865,0.22],"9d7c1597fa8d":[0.305,0.2],"9fabaf8620f2":[0.8,0.459],"9fd5e2e762d2":[0.34,0.1],"a057e649cebc":[0.471,0.412],"a0a689b758f4":[0.873,0.197],"a8bde207545f":[0.6,0.3],"a9cc81a4c304":[0.499,0.391],"abdffab40128":[0.319,0.12],"b100f4d16972":[0.545,0.261],"b29226f2e473":[0.407,0.275],"b2c2f394c53b":[0.278,0.25],"bfdb21a9a744":[0.632,0.15],"c00c8f375f88":[0.348,0.36],"c9320169545a":[0.598,0.25],"ca4ecdb2284d":[0.383,0.2],"ce0db01fcdf7":[0.37,0.256],"d540dd08cef6":[0.732,0.202],"d908beb903bd":[0.38,0.218],"db721f19bd00":[0.35,0.15],"e004664bd180":[0.72,0.25],"e0cf062cdf7a":[0.48,0.246],"e18110427340":[0.699,0.377],"e1a21bfe68ce":[0.339,0.309],"e31d1e0079cb":[0.826,0.2],"e4cd176e28c2":[0.169,0.25],"e5825f14ca4b":[0.48,0.4],"e9140b77a272":[0.353,0.09],"ef4a90471fe8":[0.526,0.171],"f3d06fbc2e77":[0.567,0.294],"f3f8f45eeaa1":[0.525,0.315],"f44d2cd8bc2a":[0.795,0.214],"f988684c1ab6":[0.439,0.12],"fe64454b7a55":[0.58,0.3],"ff88343f3e4a":[0.543,0.377],"10bd956ba6af":[0.522,0.154],"e01f1f96711a":[0.521,0.199]};
+  /* the 2027 names' phone sizes, one sheet per page root. Dec 24: also put in by run(), in the frame the page first shows; set here alone, the names grew a size a second later */
+  function glnm(R) {
+    if (!R.getElementById('ds-glnm')) { var st9 = document.createElement('style'); st9.id = 'ds-glnm';
+      st9.textContent = '.gl-nm .gl-nk:not(#pkz){font-size:13px!important;margin-bottom:8px!important}.gl-nm b:not(#pkz){font-size:22px!important;line-height:1.16!important}' +
+        '.gl-nm b:nth-of-type(n+5):not(#pkz){font-size:19px!important}.gl-nm b:nth-of-type(n+9):not(#pkz){font-size:16px!important}';
+      R.appendChild(st9); }
+  }
   setInterval(function () {
     try {
       document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return;
         /* Zale 08:49: the 2027 names on the phone hero are bigger (one step up per tier) */
-        if (!R.getElementById('ds-glnm')) { var st9 = document.createElement('style'); st9.id = 'ds-glnm';
-          st9.textContent = '.gl-nm .gl-nk:not(#pkz){font-size:13px!important;margin-bottom:8px!important}.gl-nm b:not(#pkz){font-size:22px!important;line-height:1.16!important}' +
-            '.gl-nm b:nth-of-type(n+5):not(#pkz){font-size:19px!important}.gl-nm b:nth-of-type(n+9):not(#pkz){font-size:16px!important}';
-          R.appendChild(st9); }
+        glnm(R);
         /* Zale 11:20: a name on the 2027 poster opens that band the way its lineup tile does: the player on the band, cued (the
            2027 Lineup never plays on its own; play is on the photo) */
         R.querySelectorAll('.ss-op .gl-nm').forEach(function (nm) {
@@ -395,6 +399,7 @@
   function run() {
     var hosts = [document]; document.querySelectorAll('.lx-host').forEach(function (h) { if (h.shadowRoot) hosts.push(h.shadowRoot); });
     hosts.forEach(function (R) {
+      if (R !== document) glnm(R);
       watchBar(R);
       R.querySelectorAll('.lub').forEach(function (B) {
         var lu = B.parentNode; if (!lu) return;
