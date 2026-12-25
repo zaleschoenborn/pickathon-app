@@ -993,6 +993,15 @@ window.pkClimbRank = function (C, dd) {
       BQ = BQ.map(function (q) {
         return { q: q.q, o: q.o, y: q.y || '' };
       });
+      /* Dec 25 (Zale): The New York Times joins the band, second after Paste. The words are checked against the article (Press QTE-000024,
+         "Fill Your Summer Calendar With These 9 Music Festivals", May 24 2026). Goes away by itself once homePress carries a Times quote. */
+      if (
+        BQ.length &&
+        !BQ.some(function (q) {
+          return /new york times/i.test(q.o || '');
+        })
+      )
+        BQ.splice(1, 0, { q: 'Concert stages that are woven into the surrounding landscape.', o: 'The New York Times', y: '2026' });
     }
     if (BQ.length) PQ = BQ;
     else if (!window.__pkHomeQuote && PQS.length) window.__pkHomeQuote = PQS[Math.floor(Math.random() * PQS.length)];
