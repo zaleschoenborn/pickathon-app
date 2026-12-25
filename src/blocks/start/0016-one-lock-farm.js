@@ -223,6 +223,8 @@
       var up = t.clientY < D.y0;
       /* Dec 25 (Zale 11:11, "stick issues on the Farm"): the low bar shows a handle, so a pull up on it opens the photos, the same as its button and a tap. It used to do nothing. */
       if (s.mode !== 'front' && up && H.classList.contains('pkgl-half')) { D.no = 1; W.busy = Date.now() + 340; flip(); return; }
+      /* and the way back (User Testing 12:23): the opened card shows the same handle, so a pull down at the top of the page goes back to the map, the same as its Map button */
+      if (s.mode !== 'front' && !up && full && W.sc.scrollTop <= 1) { D.no = 1; W.busy = Date.now() + 340; flip(); return; }
       if (s.mode !== 'front' && !(full && up)) { D.no = 1; return; }   /* the low bar has no heights: Map and Photos are a button */
       if (full) { if (up) { if ((s.mode === 'xp' || s.mode === 'front') && G().pick && G().pick()) { D.pull = 1; if (W.f) window.__s1LockMove(W.f); } else { D.no = 1; return; } } else if (W.sc.scrollTop <= 1) begin('a', 'full'); else { D.no = 1; return; } }
       else if (sm) begin('b', 'small'); else if (up) begin('a', 'half'); else begin('b', 'half');

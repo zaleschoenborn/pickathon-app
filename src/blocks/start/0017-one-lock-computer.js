@@ -11,7 +11,7 @@
   var CSS = '@media (min-width:900px){' +
     '.d1op:not(#z#z#z){position:relative!important;left:auto!important;width:var(--d1w,100vw)!important;max-width:none!important;margin:0 calc((100% - var(--d1w,100vw))/2)!important;height:calc(100svh - var(--d1h,89px) - 176px - var(--d1b,0px))!important;min-height:400px!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;overflow-anchor:none;border-radius:0!important;background:#0e0c0c}' +
     '.d1op .ss-ph:not(#z#z){top:0!important;height:100%!important}' +
-    '.d1op .ss-l:not(#z#z),.d1op .ss-ring:not(#z#z),.d1op .gl-nm:not(#z#z),.d1op .gl-dots,.d1op .gl-lr:not(#z#z),.d1op .sx-gllr:not(#z#z),.d1op .sx-glx,.d1op .sx-glsh{display:none!important}' +
+    '.d1op .ss-l:not(#z#z),.d1op .ss-ring:not(#z#z),.d1op .gl-nm:not(#z#z),.d1op .gl-lr:not(#z#z),.d1op .sx-gllr:not(#z#z),.d1op .sx-glx,.d1op .sx-glsh{display:none!important}' +
     '.d1op .gl-scrim,.d1op .sx-glsc{display:none!important}' +
     '.d1op .gl-pv{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;background:#000}.d1op .gl-pv[hidden]{display:none}' +
     '.d1op .ss-fd:not(#z),.d1op .sx-glfd:not(#z){position:absolute!important;inset:0!important;height:auto!important;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,8,9,.5),rgba(10,8,9,0) 46%),linear-gradient(180deg,rgba(10,8,9,0) 52%,rgba(10,8,9,.5))!important}' +
