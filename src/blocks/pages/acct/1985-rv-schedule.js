@@ -349,7 +349,7 @@
     var shBase =
       typeof window !== 'undefined' && /github\.io|localhost|127\.0\.0\.1/.test(window.location.host)
         ? window.location.origin + window.location.pathname
-        : 'https://pickathon.com/my/';
+        : window.location.origin + '/'; /* the address the site is really on; pickathon.com/my is not served */
     var url =
       shBase + '#picks=' + planIds.join(',') + (st.myName ? '&who=' + encodeURIComponent(st.myName) : '') + '&on=grid';
     var names = planIds

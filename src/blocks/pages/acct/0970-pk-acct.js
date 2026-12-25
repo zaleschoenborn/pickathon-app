@@ -118,6 +118,8 @@
       '#pk-acct .tx-c{padding:16px;border-radius:var(--ds-r-box);background:var(--ds-bg-raised);border:2px solid var(--ds-line);min-width:0}#pk-acct .tx-c.out{border-color:var(--ds-gold)}#pk-acct .tx-c.gone{background:transparent;border-style:dashed}#pk-acct .tx-c.gone .tx-h b,#pk-acct .tx-c.gone .tx-n{color:#A39E93}' +
       '#pk-acct .tx-h{display:flex;justify-content:space-between;align-items:center;gap:10px}#pk-acct .tx-h b{font:400 24px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}' +
       '#pk-acct .ac-tag{font-size:14px;letter-spacing:1px;padding:4px 8px}#pk-acct .ac-tag.y{border-color:var(--ds-gold);color:#F2CF62}#pk-acct .tx-n{margin:6px 0 0;font-size:16px;color:var(--ds-text-2)}' +
+      /* ticket status is a dot and a word, not a box (Zale, mock of Dec 21): gold = ready, cream = waiting */
+      '#root#root#root #pk-acct .tx-c .ac-tag{display:inline-flex;align-items:center;gap:7px;padding:0;border:0!important;letter-spacing:0;text-transform:none;font-size:15px;font-weight:800}#pk-acct .tx-c .ac-tag:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}#pk-acct .tx-c.out{border-color:var(--ds-line)}' +
       '#pk-acct .tx-st{list-style:none;display:flex;gap:6px;margin:14px 0 0;padding:0}#pk-acct .tx-st li{flex:1;padding-top:8px;border-top:4px solid var(--ds-line);font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8E897E}#pk-acct .tx-st li.on{border-top-color:var(--ds-gold);color:#F2CF62}' +
       '#pk-acct .tx-w{margin:10px 0 0;font-size:16px;line-height:1.45;color:var(--ds-text-2)}#pk-acct .tx-a{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}#pk-acct .tx-a{flex-wrap:wrap}#pk-acct .tx-a .ac-sm{flex:1 1 90px;min-width:0;padding:0 8px;white-space:nowrap;font-size:14px;letter-spacing:1px}#pk-acct .tx-a .ac-sm.g{border-color:var(--ds-gold);color:#F2CF62}' +
       '#pk-acct .tx-l{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 0;padding:0;border:0;background:transparent;color:#F2CF62;font:inherit;font-size:16px;font-weight:700;cursor:pointer}' +
@@ -480,7 +482,7 @@
     }
     if (!ME)
       h +=
-        '<div class="ms-in"><span>Saved on this phone. Sign in to keep your stars on every device.</span><button type="button" class="ms-inb" data-ac="in">Sign in</button></div>';
+        '<p class="ms-x">Saved on this phone. Sign in above to keep your stars on every device.</p>' /* user_testing-49: one Sign in button on the page */;
     return h + '</section>';
   }
 
@@ -1091,7 +1093,7 @@
       first: my[0],
       hook: 'How many have you been to?',
       text: 'I’ve been to ' + n2 + ' Pickathon' + (n2 === 1 ? '' : 's') + ', since ' + my[0] + '.',
-      link: 'https://pickathon.com/my#yrs=' + my.join(','),
+      link: window.__pkFriend.yearsLink(my),
     });
   }
 
@@ -1148,6 +1150,9 @@
         pe.innerHTML = h2;
       }
     }
+    if (window.__pkFriend) window.__pkFriend.paint();
+    if (window.__pkBingo) window.__pkBingo.paint(!!ME);
+    if (window.__pkStage) window.__pkStage.paint(!!(ME && ME.order));
     sizeBtns();
     fillCards();
   }
@@ -2114,4 +2119,5 @@
   new MutationObserver(function () {
     if (document.getElementById('pk-acct') || document.getElementById('pk-past')) later();
   }).observe(document.body, { childList: true, subtree: true });
+  later(); /* site_qa-49: this file can arrive after the page is already drawn (coming from Watch or Lineup); nothing else may change then, so paint once now */
 })();
