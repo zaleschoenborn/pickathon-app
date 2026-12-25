@@ -51,8 +51,12 @@ exports.discover = async (browser, base, log) => {
       else add({ kind: ['page', 'story', 'hood', 'past', 'act', 'artist'].includes(s.r) ? s.r : 'view', r: s.r, p: s.p });
     }
     if (!phone) {
-      const d = await page.evaluate(() => {
-        const D = window.__app.state.data, nk = (x) => String(x || '').toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]/g, '');
+      // The site loads data in pieces: wait for the late one (stories) and read the hand-built artist pages from data.json,
+      // or most artist pages are never found (Site QA, Dec 24; was re-made by hand every sweep since Dec 5).
+      await page.waitForFunction(() => window.__app && ((window.__app.state.data || {}).stories || []).length > 0, null, { timeout: 20000 }).catch(() => {});
+      const d = await page.evaluate(async () => {
+        let D = window.__app.state.data; if (!D.actPages || !Object.keys(D.actPages).length) { try { const F = await (await fetch('data.json')).json(); D = Object.assign({}, F, D, { actPages: F.actPages, past: D.past || F.past }); } catch (e) {} }
+        const nk = (x) => String(x || '').toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]/g, '');
         const names = {}; const walk = (v, k) => { if (typeof v === 'string') { if (v.length < 60 && /[A-Z]/.test(v)) { const key = nk(v); if (key && !names[key]) names[key] = v; } } else if (v && typeof v === 'object') for (const x in v) walk(v[x], x); };
         walk(D.past); walk(D.yearBill); walk(D.yearReel);
         const years = (Array.isArray(D.past.years) ? D.past.years : Object.values(D.past.years)).map((y) => ({ y: y.y, first: (y.names || [])[0] }));

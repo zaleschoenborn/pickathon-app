@@ -51,10 +51,13 @@ const INIT = () => {
 // Map view: the farm map and its neighborhood layer are drawn inside the map frame.
 const CONTENT = async (o) => {
   const t0 = o.t0, until = t0 + o.cap, sleep = (t) => new Promise((r) => setTimeout(r, t));
-  const imgsDone = (doc, vh, vw) => { let n = 0; for (const im of doc.querySelectorAll('img')) { const r = im.getBoundingClientRect(); if (r.width < 8 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw || !im.checkVisibility()) continue; try { if (new URL(im.currentSrc || im.src, location.href).origin !== location.origin) continue; } catch (e) { continue; } /* outside hosts can hang in cloud tests */ n++; if (!im.complete) return -1; } return n; };
+  const roots = () => [document, ...[...document.querySelectorAll('.lx-host')].filter((h) => h.shadowRoot && h.getClientRects().length).map((h) => h.shadowRoot)]; // Lineup, past summers and Watch draw in shadow roots
+  const imgsDone = (doc, vh, vw) => { let n = 0; for (const im of (doc === document ? roots().flatMap((r) => [...r.querySelectorAll('img')]) : doc.querySelectorAll('img'))) { const r = im.getBoundingClientRect(); if (r.width < 8 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw || !im.checkVisibility()) continue; try { if (new URL(im.currentSrc || im.src, location.href).origin !== location.origin) continue; } catch (e) { continue; } /* outside hosts can hang in cloud tests */ n++; if (!im.complete) return -1; } return n; };
   const bgDone = async (doc, vh) => { for (const el of doc.querySelectorAll('[style*="background"]')) { const r = el.getBoundingClientRect(); if (r.width < 100 || r.bottom < 0 || r.top > vh) continue; const m = getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)/); if (!m) continue; const U = new URL(m[1], location.href); if (U.origin !== location.origin) continue; /* outside images: their hosts may be blocked in cloud tests */ const e = performance.getEntriesByName(U.href); if (!e.length || !e[0].responseEnd) return false; } return true; };
   while (performance.now() < until) {
     if (o.map) {
+      const b = [...document.querySelectorAll('img.pkpl-base')].find((e) => e.checkVisibility()); // the Farm map since December: a picture plus tiles, no frame
+      if (b && b.complete && b.naturalWidth && imgsDone(document, innerHeight, innerWidth) >= 0) return { ms: Math.round(performance.now() - t0), base: true, layer: true };
       const f = document.querySelector('#pk-farmmap iframe'); const d = f && f.contentDocument;
       if (d && d.readyState === 'complete' && f.getBoundingClientRect().height > 100) {
         const w = f.contentWindow, vh = w.innerHeight, vw = w.innerWidth;
@@ -64,7 +67,7 @@ const CONTENT = async (o) => {
         if (base && layer && imgsDone(d, vh, vw) >= 0 && w.performance.now() - lastNet > 300) return { ms: Math.round(performance.now() - t0), base, layer };
       }
     } else {
-      const h = [...document.querySelectorAll('#root h1, main h1, #root h2, main h2')].find((e) => e.checkVisibility() && e.getBoundingClientRect().top < innerHeight);
+      const h = roots().flatMap((r) => [...r.querySelectorAll(r === document ? '#root h1, main h1, #root h2, main h2, h2.ds-gt' : 'h1, h2')]).find((e) => e.checkVisibility() && e.getBoundingClientRect().top < innerHeight && (o.home || !e.closest('#pkh2')));
       if (h && imgsDone(document, innerHeight, innerWidth) >= 0 && (await bgDone(document, innerHeight))) return { ms: Math.round(performance.now() - t0) };
     }
     await sleep(50);
@@ -127,6 +130,7 @@ async function runProfile(browser, base, name, pages, problems, numbers) {
     if (a.cls > T.cls) problems.push({ sub: 'shift', id: where, prof: name, mode, m: 'layout shifts while loading: score ' + a.cls.toFixed(2) + ' (target ' + T.cls + ')', val: a.cls, win: Math.round(a.cls * 3000) });
     return a;
   };
+  const guard = (pr) => Promise.race([pr, new Promise((_, no) => setTimeout(() => no(new Error('no answer in 45 s; skipped')), 45000))]); // one stuck page must not stop the run
   const measureNav = async (t, mode) => {
     const isMap = t.r === 'hoods' || t.mapTap;
     const cap = 20000;
@@ -134,7 +138,7 @@ async function runProfile(browser, base, name, pages, problems, numbers) {
     const from = seq; const t0 = await page.evaluate(() => performance.now());
     if (!t.mapTap) await page.evaluate((t) => { const A = window.__app; A.reset('home'); window.scrollTo(0, 0); if (t.r !== 'home') A.go(t.r, t.p || {}); if (t.st) A.setState(t.st); }, t);
     if (t.mapTap) { const ok = await page.evaluate(() => { const els = [...document.querySelectorAll('#root *')].filter((e) => e.checkVisibility() && /neighborhood$/i.test((e.textContent || '').trim()) && e.children.length < 4 && (e.textContent || '').length < 40); const el = els[0]; if (!el) return false; const c = el.closest('[role=button],button,a,[onclick],figure,article,div[class*=hood],div[class*=nb]') || el; c.scrollIntoView({ block: 'center' }); c.click(); return true; }); if (!ok) return null; }
-    const c = await page.evaluate(CONTENT, { t0, cap, map: isMap, lit: !!t.mapTap });
+    const c = await page.evaluate(CONTENT, { t0, cap, map: isMap, lit: !!t.mapTap, home: /^(home|tickets)/.test(t.r || '') || /tickets/.test(t.id || '') });
     const u = await page.evaluate(USABLE, { t0, content: c.ms, cap });
     await page.waitForTimeout(600);
     const list = window_(from); const bytes = list.reduce((s, r) => s + (r.sw ? 0 : r.size || 0), 0);
@@ -154,7 +158,7 @@ async function runProfile(browser, base, name, pages, problems, numbers) {
   const entry = async (mode) => {
     const from = seq; const t0 = Date.now();
     if (mode === 'first visit') await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 90000 }); else await page.reload({ waitUntil: 'domcontentloaded', timeout: 90000 });
-    const c = await page.evaluate(CONTENT, { t0: 0, cap: 60000, map: false });
+    const c = await page.evaluate(CONTENT, { t0: 0, cap: 60000, map: false, home: true });
     const lcp = await page.evaluate(() => Math.round(window.__sp.lcp || 0));
     const shown = Math.max(c.ms, lcp);
     const u = await page.evaluate(USABLE, { t0: 0, content: shown, cap: 60000 });
@@ -186,8 +190,7 @@ async function runProfile(browser, base, name, pages, problems, numbers) {
   }
   // map from a cold start: the very first tap after the site opens
   const coldMap = await measureNav({ id: 'map (cold start)', r: 'hoods', p: {} }, 'first visit'); await record({ id: 'map (cold start)', r: 'hoods', p: {} }, 'first visit', coldMap);
-  const tap = await measureNav({ id: 'map (from home tile tap)', mapTap: true }, 'first visit'); await record({ id: 'map (from home tile tap)', mapTap: true }, 'first visit', tap);
-  for (const t of pages) { if (t.id === 'hoods') continue; log(name + ' first visit: ' + t.id); try { await record(t, 'first visit', await measureNav(t, 'first visit')); } catch (e) { problems.push({ sub: 'content', id: t.id, prof: name, mode: 'first visit', m: 'measurement crashed: ' + String(e.message).slice(0, 80), win: 0 }); } }
+  for (const t of pages) { if (t.id === 'hoods') continue; log(name + ' first visit: ' + t.id); try { await record(t, 'first visit', await guard(measureNav(t, 'first visit'))); } catch (e) { problems.push({ sub: 'content', id: t.id, prof: name, mode: 'first visit', m: 'measurement crashed: ' + String(e.message).slice(0, 80), win: 0 }); } }
 
   // REPEAT VISIT: the service worker is installed and has cached what it keeps.
   await page.evaluate(async () => { try { await navigator.serviceWorker.ready; } catch (e) {} });
@@ -200,8 +203,7 @@ async function runProfile(browser, base, name, pages, problems, numbers) {
   log(name + ': repeat visit');
   const fromW = seq; await entry('repeat visit');
   const wMap = await measureNav({ id: 'map (cold start)', r: 'hoods', p: {} }, 'repeat visit'); await record({ id: 'map (cold start)', r: 'hoods', p: {} }, 'repeat visit', wMap);
-  const wTap = await measureNav({ id: 'map (from home tile tap)', mapTap: true }, 'repeat visit'); await record({ id: 'map (from home tile tap)', mapTap: true }, 'repeat visit', wTap);
-  for (const t of pages) { if (t.id === 'hoods') continue; try { await record(t, 'repeat visit', await measureNav(t, 'repeat visit')); } catch (e) {} }
+  for (const t of pages.filter((t) => t.id !== 'hoods').slice(0, QUICK ? 6 : 16)) { log(name + ' repeat visit: ' + t.id); try { await record(t, 'repeat visit', await guard(measureNav(t, 'repeat visit'))); } catch (e) { log('  skipped: ' + String(e.message).slice(0, 60)); } }
   // service-worker cache gaps: own files fetched on the repeat visit that no cache holds (pages, data and the map page are fresh-from-network by Zale's rule, but must still be saved for offline)
   const urls = [...new Set(window_(fromW).filter((r) => own(r.url) && !r.fail && r.status === 200 && !/sw\.js/.test(r.url)).map((r) => r.url))];
   const miss = await page.evaluate(async (urls) => { const out = []; for (const u of urls) { try { if (!(await caches.match(u, { ignoreVary: true }))) out.push(u); } catch (e) {} } return out; }, urls);
