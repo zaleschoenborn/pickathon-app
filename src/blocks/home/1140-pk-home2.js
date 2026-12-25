@@ -1830,7 +1830,10 @@ window.pkClimbRank = function (C, dd) {
   /* Dec 20 (Zale 20:59, design_studio-877): Before they were big photos redone from Photo Catalog draft6 (Zale-rated 4-5, 1400px web copies,
      2:3 crops at Photo Catalog's focus points): Gregory PHO-0000427, Mac PHO-0050149, Khruangbin PHO-0010703, Black Pumas PHO-0006952,
      Leon Bridges PHO-0001659 (Galaxy Barn close-up), Billy Strings PHO-0001686, Tyler Childers PHO-0010778, Kamasi PHO-0001610,
-     The Marías PHO-0051013. Lake Street Dive keeps its photo (the draft6 pick shows the drums, not the band); Geese held for a stage shot. */
+     The Marías PHO-0051013. Lake Street Dive keeps its photo (the draft6 pick shows the drums, not the band); Geese held for a stage shot.
+     Dec 24 (draft7, Zale's first picks, cut from the originals): Geese PHO-0031206, Khruangbin PHO-0011876, Black Pumas PHO-0006918,
+     Lake Street Dive PHO-0000304 (Geese and Lake cut around the singer, not the catalog's crowd focus). Tyler keeps PHO-0010778 (his second
+     pick; the first is a black and white close-up). Gregory keeps PHO-0000427 (his second; the first has no file we can reach). */
   var UPT = {
     'Dr. Dog': 'up-drdog',
     'Ty Segall': 'up-tysegall',
@@ -3667,37 +3670,37 @@ window.pkClimbRank = function (C, dd) {
     ],
     [
       'Food',
-      '@i/xp4-food-curation.jpg|50% 45%' /* PHO-0039569, Zale 5; he liked it over the seated Curation shot (Dec 10 17:12) */,
+      '@i/xp7-food.jpg|51% 58%' /* Dec 24 (draft7, Zale's first pick): PHO-0014166 Heather Binns, Curation 2022 */,
       'Food',
       'Northwest kitchens and chef-and-artist dinners by the creek.',
     ],
     [
       'Music',
-      '@i/xp6-music.jpg|45% 40%' /* PHO-0014792 Mark Stein, Sampa The Great at the Woods 2022, Zale 5 */,
+      '@i/xp7-music.jpg|49% 70%' /* Dec 24 (draft7, Zale's first pick): PHO-0000353 Liz Devine, Valerie June at the Woods 2014 */,
       'Music',
       'Stages in the forest, old barns, a meadow facing Mt. Hood.',
     ],
     [
       'Family',
-      '@i/xp6-family.jpg|27% 26%' /* PHO-0016388 Todd Stern, Coyote 2022, Zale 5 */,
+      '@i/xp7-family.jpg|46% 50%' /* Dec 24 (draft7, Zale's first pick): PHO-0032148 Rob Kerr, Coyote 2024 */,
       'Family',
       'Kids get their own festival: a stage, forts, puppet parade.',
     ],
     [
       'Wellness',
-      'Vinyasa Before the Music',
+      '@i/xp7-wellness.jpg|70% 36%' /* Dec 24 (draft7, Zale's first pick): PHO-0049236, The Refuge 2026 */,
       'Wellness',
       'Barn yoga, a sound bath, a cedar shower before the music.',
     ],
     [
       'DJs',
-      '@i/xp6-djs.jpg|73% 68%' /* PHO-0044071 Jaime Delacruz, Windmill 2026, Zale 5 */,
+      '@i/xp7-djs.jpg|59% 55%' /* Dec 24 (draft7, Zale's first pick): PHO-0048093 Teresa Meier, Prince Klassen at the Market 2026 */,
       'DJs',
       'After the last band, dancing under the Windmill’s lights.',
     ],
     [
       'Camping',
-      'Earn Your View',
+      '@i/xp7-camping.jpg|45% 46%' /* Dec 24 (draft7, Zale's first pick): PHO-0025455 Erin Riddle, Lush Camp 2024 */,
       'Camping',
       'Tents under giant ferns or up the hill, near the music.',
     ],
