@@ -182,7 +182,7 @@
   }
   window.__s1LockPass = pass;
   window.__s1Lock = add;
-  window.__s1Rest = function () { clearTimeout(idle); idle = setTimeout(rest, 60); };
+  window.__s1Rest = function () { tch = false; /* called as the finger lifts: when the thing touched was redrawn away (the opening page's words), the document never hears that lift */ clearTimeout(idle); idle = setTimeout(rest, 60); };
   window.__s1LockMove = function (f) { f.oy = null; words(f); move(f); };
   /* two resting places. When the scroll has come to rest between them, it goes on to the one it was heading for */
   var tch = false, last = 0, dir = 1, idle = 0, busy = 0;
