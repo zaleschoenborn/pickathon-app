@@ -15,6 +15,8 @@
     /* title row: icon and title, centered, one line */
     P + '.s1c .pkgl-r1' + X + '{order:0;position:sticky!important;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:3;display:flex!important;flex:0 0 44px;height:44px;align-items:center!important;justify-content:center!important;gap:10px!important;margin:0!important;padding:0 38px!important;box-sizing:border-box;min-width:0}' +
     P + '.s1c .pkgl-r1' + X + '::before{content:"";position:absolute;left:50%;top:-8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(242,237,227,.42)}' +
+    /* Dec 24 (Zale 14:21, opening pages one family): with a guide open the shelf below carries the one handle, so the title card shows none (it read as two stacked grabbers); the front card, which is itself the sheet, keeps its own */
+    'html.s1.pkgl-on.pkgl-full:not(.pkgl-front) #pkgl#pkgl .s1c .pkgl-r1' + X + '::before{display:none!important;content:none!important}' +
     P + '.s1c .pkgl-tt' + X + '{flex:0 1 auto!important;display:block!important;min-width:0;width:auto!important;text-align:left}' +
     P + '.s1c .ds-gt' + X + '{display:block!important;margin:0!important;font:400 var(--s1tf,21px)/1.1 var(--display,"Pickathon 2014"),sans-serif!important;letter-spacing:.02em!important;white-space:nowrap!important;overflow:visible!important;-webkit-line-clamp:unset!important;max-height:none!important}' +
     P + '.s1c .pkgl-r1 .ds-gk' + X + ',' + P + '.s1c .ds-tsub' + X + ',' + P + '.s1c .ds-tbtn' + X + ',' + P + '.s1c .ds-fsel' + X + ',' + P + '.s1c .ds-fdays' + X + ',' + P + '.s1c .pkgl-schrow' + X + ',' + P + '.s1c .pkgl-up' + X + ',' + P + '.s1c .pkgl-play' + X + ',' + P + '.s1c .pkgl-pill' + X + ',' + P + '.s1c .pkgl-xpk' + X + '{display:none!important}' +

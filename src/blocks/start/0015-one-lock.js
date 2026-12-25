@@ -67,6 +67,11 @@
        the choices wait in the bar until it locks. --cv runs 0 (open) to 1 (the sheet has reached the headline's top). */
     /* Dec 25 (Zale 08:48, "I've seen old pages"): with the player bar up the cover lost its whole height and three names of the bill. It now gives up half, so it ends just above the bar */
     '.s1op.cv:not(#z#z#z#z){height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px)*.5 - 58px)!important}' +
+    /* Dec 24 (Zale 11:22 "the image jerks up and down in the background", 11:28 rule: the photo is pinned): the cover is held in place by the browser
+       itself (position: sticky) while the shelf slides over it. It used to scroll away and be pushed back by script on every scroll event, a frame late
+       on a phone. The lock now reads how far the page has travelled from the cover's own place in the page (f.o0), not from where the cover is drawn. */
+    '.s1op.cv.s1pin:not(#z#z#z#z){position:sticky!important;top:0!important}' +
+    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z)::before,.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z)::before{display:none}' +   /* one handle while it travels: the shelf's; the header shows its own once it has locked */
     '.s1c.cv:not(#z#z#z#z){left:20px!important;right:20px!important;bottom:16px!important;padding:0!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important}' +
     '.s1c.cv::before,.s1c.cv::after{content:none!important}' +
     '.s1c.cv>*:not(.cvk):not(.cvh):not(#z#z#z){display:none!important}' +
@@ -79,7 +84,18 @@
     '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z),.s1b.cv:not(.ds-stuck) .sgb:not(#z#z#z){visibility:hidden!important;pointer-events:none!important}' +
     '.s1op.cv .ss-r .sstv:not(#z#z#z#z#z){display:none!important}.s1op.cv .ss-r .ssn.cvon:not(#z#z#z#z#z){color:#F2CF62!important;-webkit-text-fill-color:#F2CF62!important}.s1op.cv .ss-r .ssn.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
     '.s1op.cv .gl-nm .gl-nk:not(#z#z#z#z){display:none!important}.s1op.cv .gl-nm>b.cvon:not(#z#z#z#z){color:#F2CF62!important}.s1op.cv .gl-nm>b.cvon::before{content:"";display:inline-block;border:.3em solid transparent;border-left:.48em solid #F2CF62;border-right:0;margin-right:.3em;vertical-align:.06em}' +
-    '.s1lu.cv>.s1cap:not(#z#z#z#z){color:transparent!important}.s1lu.cv>.s1sp:not(#z#z){height:30px!important}' +
+    /* Dec 24 (Zale 11:36 "Edge + words", 14:21 "way more clear"): at rest the peek is the shelf's lit top edge, its handle at one fixed brightness and ONE
+       readable line (what the shelf holds, and how many; the words are set by the cover template, 0018). The strip takes the photo's hue (--s1tn, clamped
+       dark, set by 0018) and nothing of the list shows through it; hue and line clear over the first fifth of the pull (--cv), as the list comes up. */
+    '.s1lu.cv>.s1cap:not(#z#z#z#z){border-radius:22px 22px 0 0;letter-spacing:.06em;color:rgba(242,237,227,calc(1 - var(--cv,0)))!important;background:var(--s1tn,#1b1718);background:color-mix(in srgb,var(--s1tn,#1b1718) calc((1 - var(--cv,0))*100%),transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.22*(1 - var(--cv,0))));white-space:nowrap;overflow:hidden}' +
+    '.s1lu.cv>.s1cap[data-n]::after{content:attr(data-n);margin-left:10px;font:600 15px/1 var(--text,"Bricolage Grotesque",sans-serif);letter-spacing:0;text-transform:none;color:rgba(185,179,166,calc(1 - var(--cv,0)))}' +
+    '.s1lu.cv.cv1>.s1cap:not(#z#z#z#z#z){background:none}' +
+    '.s1lu.cv>.s1sp:not(#z#z){height:30px!important}' +
+    /* the locked header does not arrive all at once (Zale 10:44, 11:05 "the handle growing up sounds good"): over the last quarter of the pull the glass
+       and the title row come in above the handle (--s1g 0 to 1), so the two rows are there when it locks */
+    '.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::before,.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::after{opacity:var(--s1g,0)}' +
+    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z#z){visibility:visible;opacity:var(--s1g,0)}' +
+    '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z#z){visibility:visible!important;opacity:var(--s1g,0)}' +   /* the second row comes in with the glass (not usable until it locks), so the card is never an empty box */
     '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48));opacity:calc(var(--cv,0)*5)}'   /* at rest the peek is the handle on a clean strip: a third of one photo read as a broken picture (fresh eyes, Dec 23) */ +
     '.s1n0 .lub-n{display:none!important}' +
     '.s1b .lub-dd:not(#z#z){top:calc(100% - var(--s1rl,0px) + 6px)!important;left:0!important;right:0!important;width:auto!important;pointer-events:auto}' +
@@ -99,6 +115,7 @@
       lu.insertBefore(f.sp, B.nextSibling); lu.insertBefore(f.cap, f.sp);
       op.classList.add('s1op'); C.classList.add('s1c'); B.classList.add('s1b'); lu.classList.add('s1lu'); lu.style.marginLeft = lu.style.marginLeft;
       /* the cover (not the Farm's column, which keeps its panel) */
+      if (!X.any && window.CSS && window.CSS.supports && window.CSS.supports('position', 'sticky')) { f.pin = 1; op.classList.add('s1pin'); }
       if (!X.any) { f.k = document.createElement('p'); f.k.className = 'cvk'; f.h = document.createElement('h2'); f.h.className = 'cvh'; C.appendChild(f.k); C.appendChild(f.h); [op, C, B, lu].forEach(function (e) { e.classList.add('cv'); }); }
       /* the filter opens from the locked panel, where it has the screen */
       B.addEventListener('click', function (e) {
@@ -140,7 +157,7 @@
     /* every act on the page counts, with a video or without (2026 said 5 acts; it has 70) */
     var tl = f.lu.querySelectorAll('.ss-c[data-an]:not([hidden])').length; if (tl) m = [0, tl];
     var day = sc && B.querySelector('.pkpl-gsbj.on'), cp = day ? (day.getAttribute('aria-label') || '').split(' ')[0] : m ? 'All ' + m[1] + ' acts' : n ? n[0] : '';
-    if (f.X.cap) cp = f.X.cap(); if (cp && f.cap.textContent !== cp) f.cap.textContent = cp;
+    if (f.X.cap) cp = f.X.cap(); if (cp && (!f.h || sc) && f.cap.textContent !== cp) { f.cap.textContent = cp; f.cap.removeAttribute('data-n'); }   /* on a cover the peek's words are the cover template's (0018) */
     if (f.h) lit(f);
     if (f.k) { var kn = tl ? tl + ' acts' : n ? n[0] : '', kt = (f.op.classList.contains('ss-27') ? 'Aug 5\u20138, 2027|' : '|') + kn; if (f.kt !== kt) { f.kt = kt; f.k.textContent = ''; var kb = document.createElement('b'); kb.textContent = f.op.classList.contains('ss-27') ? 'Aug 5\u20138, 2027' : kn; f.k.appendChild(kb); if (f.op.classList.contains('ss-27') && kn) f.k.appendChild(document.createTextNode(' \u00b7 ' + kn)); } }
     B.classList.toggle('s1sc', sc);
@@ -157,14 +174,14 @@
   var S = window.__s1LkS = { any: false, ns: false, pm: 0 };
   function move(f) {
     if (!f.op.isConnected || !f.op.offsetHeight || !f.T) return;
-    var O = f.X.any && f.sc && innerWidth >= 900 ? f.sc.getBoundingClientRect().top : 0, or = f.op.getBoundingClientRect(), br = f.B.getBoundingClientRect(), y = Math.max(0, Math.round(O - or.top));   /* O: on a computer the Farm's column starts lower than the window */
+    var O = f.X.any && f.sc && innerWidth >= 900 ? f.sc.getBoundingClientRect().top : 0, or = f.op.getBoundingClientRect(), br = f.B.getBoundingClientRect(), vt = f.pin ? place(f) : or.top, y = Math.max(0, Math.round(O - vt));   /* O: on a computer the Farm's column starts lower than the window */
     /* the panel's bottom edge is where the bar's own row ends: locked when the bar has reached its place */
-    var P = parseFloat(getComputedStyle(f.B).top) || 0, hl = HL - (f.nr ? GAP + ROW : 0), b0 = or.bottom - O - (hl + GAP), on = y > 0 && b0 <= P + 0.5, h0 = f.C.offsetHeight, y1 = or.height - GAP - h0 - P, y2 = or.height - hl - GAP - P;
+    var P = parseFloat(getComputedStyle(f.B).top) || 0, hl = HL - (f.nr ? GAP + ROW : 0), b0 = vt + or.height - O - (hl + GAP), on = y > 0 && b0 <= P + 0.5, h0 = f.C.offsetHeight, y1 = or.height - GAP - h0 - P, y2 = or.height - hl - GAP - P;
     f.y = y; f.y1 = y1; f.y2 = y2;
     if (f.oy !== y) {
       f.oy = y;
-      [].forEach.call(f.op.children, function (k) { if (k !== f.C) k.style.transform = y ? 'translate3d(0,' + Math.min(y, y2 + 400) + 'px,0)' : ''; });
-      if (f.h) { f.C.style.translate = y ? '0 ' + Math.min(y, y2 + 400) + 'px' : ''; var cz = Math.round(Math.max(0, Math.min(1, y / 150)) * 100) / 100; if (f.cz !== cz) { f.cz = cz; f.lu.style.setProperty('--cv', cz); f.lu.classList.toggle('cv1', cz === 1); } }
+      if (!f.pin) [].forEach.call(f.op.children, function (k) { if (k !== f.C) k.style.transform = y ? 'translate3d(0,' + Math.min(y, y2 + 400) + 'px,0)' : ''; });
+      if (f.h) { if (!f.pin) f.C.style.translate = y ? '0 ' + Math.min(y, y2 + 400) + 'px' : ''; var cz = Math.round(Math.max(0, Math.min(1, y / Math.max(60, y2 * .2))) * 100) / 100; if (f.cz !== cz) { f.cz = cz; f.lu.style.setProperty('--cv', cz); f.lu.classList.toggle('cv1', cz === 1); } }
       var a = Math.max(0, Math.min(1, y / Math.max(1, y1 * .7)));
       [].forEach.call(f.op.children, function (k) { if (k !== f.C && k !== f.dim && !/ss-ph|sx-glp|ss-fd/.test(k.className) && k.tagName !== 'IMG' && k.tagName !== 'VIDEO') k.style.opacity = y ? String(Math.max(0, 1 - a * 1.4)) : ''; });
       f.dim.style.opacity = String(y <= y1 ? (.3 * Math.max(0, y / Math.max(1, y1))).toFixed(3) : Math.min(1, .3 + .7 * (y - y1) / Math.max(1, y2 - y1)).toFixed(3));
@@ -172,7 +189,14 @@
       var tb = f.T.getBoundingClientRect().bottom + 2;
       [].forEach.call(f.C.children, function (k) { if (k === f.T) return; var c = y > y1 ? Math.max(0, tb - k.getBoundingClientRect().top) : 0, v = c > 0 ? 'inset(' + Math.min(c, 400).toFixed(1) + 'px -20px -20px -20px)' : ''; if (k.style.clipPath !== v) { k.style.clipPath = v; k.style.webkitClipPath = v; } });
     }
+    if (f.h) { var g4 = on ? 1 : Math.round(Math.max(0, Math.min(1, (y - y2 * .75) / Math.max(1, y2 * .25))) * 100) / 100; if (f.g4 !== g4) { f.g4 = g4; f.B.style.setProperty('--s1g', g4); } }
     if (f.on !== on) { f.on = on; f.B.classList.toggle('ds-stuck', on); f.C.classList.toggle('s1off', on); }
+  }
+  /* where a pinned cover would be if it scrolled with the page: its parent's place plus its own offset in the parent (measured once per width, with the pin off for that one read) */
+  function place(f) {
+    var pr = f.op.parentNode && f.op.parentNode.getBoundingClientRect ? f.op.parentNode : f.op.getRootNode().host, w = f.op.clientWidth;
+    if (f.o0 == null || f.ow !== w) { f.ow = w; f.op.classList.remove('s1pin'); f.o0 = f.op.getBoundingClientRect().top - pr.getBoundingClientRect().top; f.op.classList.add('s1pin'); }
+    return pr.getBoundingClientRect().top + f.o0;
   }
   function pass() {
     var any = false, ns = false, pm = 0;
