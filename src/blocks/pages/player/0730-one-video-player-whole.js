@@ -10189,7 +10189,7 @@
     var sx = 0, sy = 0, st0 = 0;
     vb.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st0 = Date.now(); }, { passive: true, capture: true });
     vb.addEventListener('touchend', function (e) {
-      var t = e.changedTouches[0]; if (!t || Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10 || Date.now() - st0 > 500) return;
+      var t = e.changedTouches && e.changedTouches[0]; /* Dec 24 (Site QA -8): a cancelled touch is passed on as a bare touchend with no finger list */ if (!t || Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10 || Date.now() - st0 > 500) return;
       if (e.target.closest && e.target.closest('.ds-vc button,.ds-vc .sk,.pk-vo-snd')) return;
       var sE = o.querySelector('.pk-vo-snd'); if (sE && !sE.hidden && live()) { lastTg = Date.now(); try { unmute(); } catch (x) {} return; }
       if (live()) o._dsVc();
