@@ -28,6 +28,11 @@
      the fit has held still (.cvrdy, set by settle) the title block and the bill do. Then they come in together with a short fade.
      settle gives up waiting after 1.5 s and shows the cover as it is, so nothing can stay hidden. */
   var PRE = '.ss-op.gl:not(.s1op):not(.d1op):not(.cvrdy)', HOLD = '.ss-op.cv:not(.cvrdy)', Z = ':not(#z#z#z#z#z#z)';
+  /* Dec 25 (Zale 12:06: "dots like you see on the farm"): how many slides a cover has and which one is on, drawn exactly like the Farm's, on every
+     lineup, past summer and series, phone and computer. A tight shadow keeps them readable on a bright photo. */
+  CSS += ':is(.ss-op,.sx-gl).cv .gl-dots:not(#z#z#z){display:flex!important;justify-content:center;gap:6px;top:calc(22px + env(safe-area-inset-top,0px))!important;z-index:6}' +
+    ':is(.ss-op,.sx-gl).cv .gl-dots i:not(#z#z#z){width:6px;height:6px;border-radius:3px;background:rgba(242,237,227,.55);box-shadow:0 0 3px rgba(0,0,0,.55);transition:width .25s ease}' +
+    ':is(.ss-op,.sx-gl).cv .gl-dots i.on:not(#z#z#z){width:18px;background:#F2EDE3}';
   CSS += '@keyframes cvin{from{opacity:0}to{opacity:1}}' +
     [PRE + ' .gl-card', PRE + ' .gl-nm', PRE + ' .gl-on', PRE + ' .ss-r', PRE + '~.ss-lu', PRE + '~.ss-lu *', HOLD + ' .s1c', HOLD + ' .d1c', HOLD + ' .gl-nm', HOLD + ' .ss-r', HOLD + ' .gl-on', PRE + ' .ss-r *', PRE + ' .gl-nm *', PRE + ' .gl-on *', HOLD + ' .ss-r .ssn', HOLD + ' .ss-r *', HOLD + ' .gl-nm *', HOLD + ' .gl-on *' /* Dec 25: the names set their own visibility, so they flashed up, vanished and faded in */].map(function (q) { return q + Z; }).join(',') + '{visibility:hidden!important}' +
     '.ss-op.gl:not(.cvrdy) .ss-r .ssn:not(#z#z#z#z#z#z#z#z){transition:none!important}' +   /* unseen names take their size at once; growing slowly kept the cover waiting */
