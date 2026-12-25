@@ -1,26 +1,78 @@
 /* Home's hero photos, chosen in the page head (Site Build, Dec 9: speed). The shuffle used to happen inside Home's code, so the first
    photo could only start downloading once all the site's code had arrived and run (about 2.7 s on a slow phone). Choosing it here
    lets the browser fetch it right away. Home (1140-pk-home2.js) reads window.__pkHero instead of shuffling again.
-   The list is Zale's Nov 15 reel minus the three frames the Nov 22 panel dropped (ss172, p563, p775). Upright phones get the copy
-   cut to the part a phone shows (pf/hero/). */
+   The list is Zale's Dec 23 reel (29 photos). Upright phones get the copy cut to the part a phone shows (pf/hero/). */
 (function () {
+  /* Dec 23 (Zale's 29 picks, photo_catalog-496, home_hero_reel_dec23_draft1.csv). Each visit shows a set walk of eight
+     (rules below). p is the photo's focus point. ph: 0 = too dark under the phone headline, so upright phones skip it
+     (the Nov 22 panel rule). Copies made by work/design_home/hero_reel_site/make_hero_reel_v1.py. */
   var A = [
-    { i: 'i/r3-hood-windmill.jpg', p: '60% 50%' },
-    { i: 'i/r3-home-hero.jpg', p: '78% 50%' },
-    { i: 'i/hh-grove-hammock-2026.jpg', p: '45% 50%' },
-    { i: 'i/hh-cherry-arches-2023.jpg', p: '50% 50%' },
-    { i: 'i/hh-galaxy-piss-2026.jpg', p: '38% 50%' },
-    { i: 'i/p746.jpg', p: '50% 50%' },
-    { i: 'i/318.jpg', p: '50% 50%' },
-    { i: 'court-fish-night-2025-a.jpg', p: '60% 50%' },
-    { i: 'i/hh-lucky-onlies-2026.jpg', p: '45% 50%' },
+    { i: 'i/hr06-woods-feufollet-2022.jpg', p: '50% 69%' },
+    { i: 'i/hr01-galaxy-barn-gel-2023.jpg', p: '34% 65%' },
+    { i: 'i/hr02-grove-friendship-2026.jpg', p: '88% 81%' },
+    { i: 'i/hr03-cherry-hill-farm-2023.jpg', p: '53% 49%' },
+    { i: 'i/hr04-galaxy-barn-piss-2026.jpg', p: '42% 35%' },
+    { i: 'i/hr05-courtyard-farm-2024.jpg', p: '49% 55%' },
+    { i: 'i/hr07-courtyard-farm-2026.jpg', p: '49% 53%' },
+    { i: 'i/hr08-cherry-hill-pahua-2024.jpg', p: '38% 62%' },
+    { i: 'i/hr09-market-farm-2022.jpg', p: '21% 45%' },
+    { i: 'i/hr10-woods-they-hate-change-2023.jpg', p: '51% 54%' },
+    { i: 'i/hr11-windmill-wayward-girls-soul-club-2026.jpg', p: '39% 26%' },
+    { i: 'i/hr12-paddock-derya-y-ld-r-m-2025.jpg', p: '53% 59%' },
+    { i: 'i/hr13-market-djs-2026.jpg', p: '31% 28%' },
+    { i: 'i/hr14-paddock-being-dead-2025.jpg', p: '47% 57%' },
+    { i: 'i/hr15-courtyard-djs-2025.jpg', p: '39% 61%' },
+    { i: 'i/hr16-grove-taylor-kingman-and-the-electric-sk.jpg', p: '57% 33%' },
+    { i: 'i/hr17-courtyard-flow-yoga-with-danny-meza-2024.jpg', p: '58% 46%' },
+    { i: 'i/hr18-grove-mikaela-davis-2023.jpg', p: '50% 37%' },
+    { i: 'i/hr19-market-food-2024.jpg', p: '48% 73%' },
+    { i: 'i/hr20-paddock-shakey-graves-2026.jpg', p: '31% 44%', ph: 0 },
+    { i: 'i/hr21-market-food-2025.jpg', p: '45% 42%' },
+    { i: 'i/hr22-paddock-automatic-2026.jpg', p: '49% 58%' },
+    { i: 'i/hr23-market-food-2024.jpg', p: '34% 49%' },
+    { i: 'i/hr24-galaxy-barn-frente-cumbiero-2025.jpg', p: '36% 51%' },
+    { i: 'i/hr25-curation-food-2025.jpg', p: '68% 87%' },
+    { i: 'i/hr26-galaxy-barn-ty-segall-2015.jpg', p: '46% 39%' },
+    { i: 'i/hr27-curation-madison-mcferrin-2023.jpg', p: '65% 56%' },
+    { i: 'i/hr28-galaxy-barn-richard-swift-hex-band-2019.jpg', p: '32% 50%' },
+    { i: 'i/hr29-windmill-sprig-of-that-2023.jpg', p: '34% 56%' },
   ];
+  var up = false;
+  try {
+    up = Math.min(screen.width, screen.height) < 600 && window.innerHeight > window.innerWidth;
+  } catch (e) {}
+  if (up)
+    A = A.filter(function (x) {
+      return x.ph !== 0;
+    });
+  /* Each visit shows eight of the 29 (Zale 17:53: nobody sees more than about eight; the rest are a pool for other pages), every one a
+     different place. Zale 18:16, the walk: start in the Woods at night (Feufollet), then the Paddock, then the Grove hammocks, then
+     the Market, then keep going: PISS in the Galaxy Barn, then three more places. Which Paddock, Market and later photos show
+     changes from visit to visit. Gel and the other Galaxy Barn photos stay in the pool. */
   for (var k = A.length - 1; k > 0; k--) {
     var j = Math.floor(Math.random() * (k + 1)),
       x = A[k];
     A[k] = A[j];
     A[j] = x;
   }
+  var place = function (x) {
+      return x.i.replace(/^i\/hr\d+-/, '').split('-')[0];
+    },
+    take = function (re) {
+      for (var n = 0; n < A.length; n++) if (re.test(A[n].i)) return A.splice(n, 1)[0];
+      return null;
+    },
+    B = [take(/hr06-/), take(/hr(12|22)-/), take(/hr02-/), take(/hr\d+-market-/), take(/hr04-/)],
+    used = { woods: 1, paddock: 1, grove: 1, market: 1, galaxy: 1 },
+    n;
+  for (n = 0; n < A.length && B.length < 8; n++)
+    if (!used[place(A[n])]) {
+      used[place(A[n])] = 1;
+      B.push(A[n]);
+    }
+  A = B.filter(function (x) {
+    return x;
+  });
   window.__pkHero = A;
   window.__pkHeroCrop = function () {
     try {
