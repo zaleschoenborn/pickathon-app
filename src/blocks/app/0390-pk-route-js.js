@@ -94,6 +94,8 @@
       return (
         '#/tickets/' + encodeURIComponent(e.step) + (e.trip ? '?trip=1' : '')
       ); /* each ticket step is its own address (Dec 5) */
+    if (r === 'partners' && e.fit)
+      return '#/partners?for=' + encodeURIComponent(e.fit) + (e.love ? '&love=' + e.love : ''); /* the page built from a brand's picks (Dec 25), a link that can be sent */
     return '#/' + (NAMED[r] || r);
   }
 
@@ -261,6 +263,11 @@
         r: 'tickets',
         x: /[?&]trip=1/.test(h) ? { step: v, trip: 1 } : { step: v },
       }; /* Dec 5 (Zale): each ticket step is a real page, #/tickets/days|who|travel|extras|plan (and the older #/tickets/camping deep links) */
+    if (k === 'partners') {
+      var pf = /[?&]for=([a-z]+)/.exec(h),
+        pl = /[?&]love=([a-z,]+)/.exec(h);
+      return { r: 'partners', x: pf ? { fit: pf[1], love: pl ? pl[1] : '' } : {} };
+    }
     if (NAMED2[k]) return { r: NAMED2[k], x: {} };
     if (PLAIN.indexOf(k) >= 0) return { r: k, x: {} };
     return { r: 'home', x: {} };
