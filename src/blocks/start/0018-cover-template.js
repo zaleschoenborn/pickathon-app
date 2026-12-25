@@ -29,7 +29,7 @@
      settle gives up waiting after 1.5 s and shows the cover as it is, so nothing can stay hidden. */
   var PRE = '.ss-op.gl:not(.s1op):not(.d1op):not(.cvrdy)', HOLD = '.ss-op.cv:not(.cvrdy)', Z = ':not(#z#z#z#z#z#z)';
   CSS += '@keyframes cvin{from{opacity:0}to{opacity:1}}' +
-    [PRE + ' .gl-card', PRE + ' .gl-nm', PRE + ' .gl-on', PRE + ' .ss-r', PRE + '~.ss-lu', PRE + '~.ss-lu *', HOLD + ' .s1c', HOLD + ' .d1c', HOLD + ' .gl-nm', HOLD + ' .ss-r', HOLD + ' .gl-on'].map(function (q) { return q + Z; }).join(',') + '{visibility:hidden!important}' +
+    [PRE + ' .gl-card', PRE + ' .gl-nm', PRE + ' .gl-on', PRE + ' .ss-r', PRE + '~.ss-lu', PRE + '~.ss-lu *', HOLD + ' .s1c', HOLD + ' .d1c', HOLD + ' .gl-nm', HOLD + ' .ss-r', HOLD + ' .gl-on', PRE + ' .ss-r *', PRE + ' .gl-nm *', PRE + ' .gl-on *', HOLD + ' .ss-r .ssn', HOLD + ' .ss-r *', HOLD + ' .gl-nm *', HOLD + ' .gl-on *' /* Dec 25: the names set their own visibility, so they flashed up, vanished and faded in */].map(function (q) { return q + Z; }).join(',') + '{visibility:hidden!important}' +
     '.ss-op.gl:not(.cvrdy) .ss-r .ssn:not(#z#z#z#z#z#z#z#z){transition:none!important}' +   /* unseen names take their size at once; growing slowly kept the cover waiting */
     '@media (prefers-reduced-motion:no-preference){.ss-op.cv.cvrdy .s1c,.ss-op.cv.cvrdy .d1c,.ss-op.cv.cvrdy .gl-nm,.ss-op.cv.cvrdy .ss-r{animation:cvin .2s ease both}}';
   function bill(sel, lo, hi, k, grown, mw, gap) {
