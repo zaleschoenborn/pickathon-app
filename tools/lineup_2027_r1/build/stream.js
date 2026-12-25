@@ -502,7 +502,8 @@ function reelLoad(cb) { if (!REELP) REELP = fetch('lx/series_reels.json').then(f
 function glReel(g, L) {
   clearInterval(g._rt); var n = 0;
   var words = function (q) { var e = E[q.i], pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = band(e);
-    pf.querySelector('small').textContent = 'S' + e[3] + ' \u00b7 E' + q.x.episode + (e[2] && !/^(pt \d|full set|title tbd)/i.test(e[2]) ? ' \u00b7 \u201c' + e[2] + '\u201d' : ''); g._ep = q.i; };
+    pf.querySelector('small').textContent = 'S' + e[3] + ' \u00b7 E' + q.x.episode + (e[2] && !/^(pt \d|full set|title tbd)/i.test(e[2]) ? ' \u00b7 \u201c' + e[2] + '\u201d' : ''); g._ep = q.i;
+    var go = g.querySelector('.sx-glgo'); if (go) go.setAttribute('aria-label', 'Play ' + band(e) + ', ' + e[3]); };   /* Dec 24 (Site QA -8): the play button names the act it will start, not the season on screen */
   var im0 = g.querySelector('img.sx-glp'); if (!im0) { im0 = document.createElement('img'); im0.className = 'sx-glp'; im0.alt = ''; g.insertBefore(im0, g.firstChild); }
   im0.src = iurl(L[0].im); im0.style.objectPosition = L[0].po || '50% 40%';
   words(L[0]);
@@ -716,7 +717,9 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('.sx-shuf'))) { e.preventDefault(); if (VIEW === 'chan') play(shuffle(chanEps(CHC.id, CHC.y)), CHC.t + ' · ' + yl(CHC.y)); else play(shuffle(showEps(CUR.sh)), SH[CUR.sh].t); return; }
   if ((b = t.closest('.sx-more'))) { e.preventDefault(); var r = $('.sx-hk'); if (r) { var op = r.classList.toggle('is-open'); b.setAttribute('aria-expanded', op); b.textContent = op ? 'Less' : 'More'; } return; }
   if ((b = t.closest('[data-li]'))) { e.preventDefault(); var L = LISTS[b.getAttribute('data-li')] || [], p = +b.getAttribute('data-p') || 0;
-    play(L.slice(p).concat(L.slice(0, p)), b.getAttribute('data-lab') || (CUR ? SH[CUR.sh].t + ' · ' + yl(CUR.y) : ''), !!b.closest('.sx-season')); return; }   /* up next: the rest of the season, row or channel */
+    /* Dec 24 (design_studio-1199 note 1; found again in my own test: tile 3 opened as "Episode 1"): the list plays in its own order from
+       the tapped row, so the card's episode number is the tile's; it used to be turned so the tapped row came first */
+    play(L, b.getAttribute('data-lab') || (CUR ? SH[CUR.sh].t + ' · ' + yl(CUR.y) : ''), !!b.closest('.sx-season'), p); return; }
   if ((b = t.closest('.sx-ar[data-a]'))) { e.preventDefault(); inp.blur(); $('.sx-cancel').hidden = true; STACK.push(snap()); open('artist', vArtist(+b.getAttribute('data-a')), tlAfter); return; }
   if ((b = t.closest('[data-act]'))) { e.preventDefault(); e.stopPropagation(); var a = AR[+b.getAttribute('data-act')]; try { go('act', { n: a[0], y: a[6] || '' }); } catch (x) {} return; }
   if ((b = t.closest('.sx-sty-b'))) { e.preventDefault(); openStyles(); return; }
@@ -881,6 +884,20 @@ function glSync() {
 }
 watchHero();
 /* Dec 19 (Zale 10:48): the player's series "Read more" opens that series' page here */
+/* Dec 24 (design_studio-1199 ask b, Zale's Watch flow): a shared #/watch?s=<Series>&y=<year>[&u=<episode>] link opens that series page
+   (at that season) under whatever the player does with it, so closing or minimizing the player leaves the visitor on the series,
+   with Back returning to Watch. Runs once, shortly after the page is drawn; does nothing when a series view is already open. */
+function sxFromLink() {
+  try {
+    /* the app's router clears the ?s=&y=&u= part of the address before this file loads, so whoever reads the link first leaves it in
+       window.__pkWatchLink = {s, y, u} (asked of Site Build and Design Studio, Dec 24); the address itself is read when it is still there */
+    var m = String(location.hash || '').match(/^#\/watch\?(.*)$/), q = window.__pkWatchLink || {}; if (VIEW || (!m && !q.s)) return;
+    if (m) { q = {}; m[1].split('&').forEach(function (kv) { var p = kv.split('='); q[p[0]] = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); }); }
+    if (q.s && window.__sxOpenShow) window.__sxOpenShow(q.s, q.y || undefined);
+  } catch (x) {}
+}
+setTimeout(sxFromLink, 900);
+try { window.__sxFromLink = sxFromLink; } catch (x) {}
 window.__sxOpenShow = function (t, y) { var cx = D.ch.filter(function (c) { return c.t === t; })[0]; if (cx) { STACK.push(snap()); open('chan', vChan(cx.id), drawChan); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} return true; } var sh = -1; for (var k in SH) { if (SH[k] && SH[k].t === t) { sh = +k; break; } } if (sh < 0) return false;
   var ys = years(sh); y = String(y || ''); if (ys.indexOf(y) < 0) y = ys[0]; CUR = { sh: sh, y: y }; STACK.push(snap()); open('show', vShow(sh, y), drawSeason); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} return true; };
 /* desktop: rows run on past the page column to the screen's right edge (Zale Dec 7 01:05); the first tile stays on the content edge */
