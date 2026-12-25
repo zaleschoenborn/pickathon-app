@@ -7,7 +7,7 @@
   var css =
     '#pk-prev:empty,#pk-lead:empty,#pk-pal:empty{display:none}html[data-pkst] .pk-minesub{display:none}html[data-pkst=lineup] #pk-stars2 .mf,html[data-pkst=schedule] #pk-stars2 .mf{display:none}html[data-pkst] .pk-mineh1{margin-bottom:14px}' +
     '#pk-lead:not(:empty),html[data-pkst] #pk-bingo{padding-top:12px}#pk-lead,#pk-pal{margin:0 0 32px}#pk-lead h2,#pk-pal h2{margin:0}#pk-lead .le-s,#pk-pal .le-s{margin:6px 0 14px;font-size:16px;color:var(--ds-text-2)}#pk-lead .pk-cta,#pk-pal .pk-cta,#pk-bingo>.pk-cta{width:100%;max-width:420px;margin:16px 0 0}' +
-    '.ff-c .pk-star1{position:absolute!important;top:6px;right:6px;z-index:2}#pk-lead .le-six{margin-top:16px}' +
+    '.ff-c .pk-star1{position:absolute!important;top:6px;right:6px;z-index:2}#pk-lead .le-six{margin-top:16px}@media (min-width:700px){.ff-g[data-c="6"]{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}}' +
     '#pk-lead .le-e{margin:0 0 4px;padding:18px 16px;max-width:760px;border:1px dashed var(--ds-line);border-radius:var(--ds-r-media);color:var(--ds-text-2);font-size:16px}' +
     '#pk-pal{max-width:760px;padding:18px 16px 20px;border-radius:var(--ds-r-box);background:var(--ds-bg-deep);border:1px solid var(--ds-line)}#pk-pal .pa-l{margin:8px 0 0;font-size:18px;line-height:1.35;font-weight:800;color:var(--ds-text)}#pk-pal .ff-g,#pk-pal .ff-r,#pk-pal .ff-y{margin-top:14px}#pk-pal .ff-g[data-c="1"]{max-width:420px}' +
     '#pk-prev{margin:0 0 20px}#pk-prev p{margin:0 0 8px;font-size:14px;color:var(--ds-text-2)}#pk-prev .pv{display:flex;flex-wrap:wrap;gap:6px}#root#root#root#root #pk-prev .pv button{width:auto;min-height:44px;margin:0;padding:0 14px;border-radius:var(--ds-r-chip);border:2px solid #6A6163;background:transparent;color:var(--ds-text);font:inherit;font-size:15px;font-weight:700;cursor:pointer}#root#root#root#root #pk-prev .pv button[aria-current=true]{border-color:var(--ds-gold);color:var(--ds-gold)}';
@@ -184,7 +184,7 @@
   }
   function starter() {
     var n = window.__pkStar && window.__pkStar.all ? window.__pkStar.all().length : 0;
-    if (n >= 5) return '';
+    if (n >= 5 || TIX) return ''; /* someone with tickets sees their tickets first, always (Zale, Dec 6) */
     return '<h2 class="pw-t">Start your five</h2><p class="le-s">' + (n ? 5 - n + ' more and you have a card to share.' : 'Star the bands you love. Five make a card to share.') + '</p>' + starTiles('past') + cta('go-more', 'More bands');
   }
 
@@ -444,8 +444,10 @@
       '<button type="button" data-pv="friend">What a friend sees</button></div>'
     );
   }
-  var started = false;
-  function paint() {
+  var started = false,
+    TIX = false;
+  function paint(tix) {
+    if (tix !== undefined) TIX = !!tix;
     if (!document.getElementById('pk-lead')) return;
     if (P && !started) {
       if (!(data().sets || []).length || !window.__pkAcct) return;
