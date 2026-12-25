@@ -27,7 +27,7 @@
       '.ds-round:focus-visible,.pk-tkbk:focus-visible{outline:2px solid #F2CF62!important;outline-offset:2px}' +
       '@media (hover:hover){.ds-round:hover,.pk-tkbk:hover{background:rgba(30,26,27,.68)!important}}' +
       /* the pay page (#pk-co) has its own top bar with Exit: the floating back disc steps aside there */
-      'html:has(#pk-co:not([hidden])) .pk-tkbk,body:has(#pk-co:not([hidden])) .pk-fpbk{display:none!important}' +
+      'html[data-has~="coopen"]:not(#pkz) .pk-tkbk,:where(html[data-has~="coopen"]) body:not(#pkz):not(.pkz) .pk-fpbk{display:none!important}' +
       /* in the ticket path the header offers no door to where you already are (Zale 13:50, design_home-284); hidden, not removed, so the header holds still */
       'html.pk-tkframe .pk-tb2.is-buy{visibility:hidden!important;pointer-events:none!important}' +
       /* laptop ticket steps: the step tabs and X Leave move you, so the header's back disc steps aside and the logo never shifts between steps */
@@ -53,7 +53,7 @@
       'html.ds-base body .pk-fpbk:not(#ds-fpsr):not(#ds-fptk){display:none!important}' +
       'html body .pk-fpbk{background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
       '@media (max-width:899px){html.pk-fullpg body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 84px);z-index:59;pointer-events:none;background:linear-gradient(rgba(20,16,17,.78),rgba(20,16,17,0))}' +
-        'html.pk-apptop-off body::after,html.ds-pinbar body::after,html:has(.pk-vo:not(.pk-vo-dock):not([hidden])) body::after{display:none}}';
+        'html.pk-apptop-off body::after,html.ds-pinbar body::after,html[data-has~="vo"]:not(.pkz.pkz) body::after{display:none}}';
     (document.head || document.documentElement).appendChild(s);
   })();
   /* the rise: keep the tabs over the page until they are back in place, then hand their room back to the layout */

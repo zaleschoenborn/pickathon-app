@@ -5,17 +5,17 @@
   display: none;
 }
 
-html.pk-brw body:not(.pkpl-hood) #root#root#root#root#root#root:has(nav[aria-label="App"]) nav[aria-label="App"] {
+html.pk-brw[data-has~="tabs"]:not(pkz) body:not(.pkpl-hood) #root#root#root#root#root#root nav[aria-label="App"] {
   display: none !important;
 }
 
 /* pages without the header (The Farm map) keep their tabs */
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header {
   position: relative;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mnu {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-mnu {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -31,19 +31,19 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-m
   cursor: pointer;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mnu:focus-visible {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-mnu:focus-visible {
   outline: 2px solid #F2CF62;
   outline-offset: -2px;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Search the site"],
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Back"] {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Search the site"],
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Back"] {
   display: none !important;
 }
 
 /* Zale Nov 29: in a browser the browser's own back does Back; the installed app keeps its arrow */
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"] {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Pickathon home"] {
   position: static !important;
   transform: none !important;
   display: flex !important;
@@ -58,18 +58,18 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) heade
   border: 0 !important;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]>img {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Pickathon home"]>img {
   height: 40px !important;
   width: auto !important;
   margin: 0 !important;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]>span.pkp-mono,
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]+span {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Pickathon home"]>span.pkp-mono,
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Pickathon home"]+span {
   display: none !important;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mast {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-mast {
   display: block;
   white-space: nowrap;
   text-align: left;
@@ -78,7 +78,7 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-m
   color: var(--ds-text);
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mast>span {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-mast>span {
   display: block;
 }
 
