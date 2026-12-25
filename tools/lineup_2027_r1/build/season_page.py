@@ -212,10 +212,10 @@ def season_page(y):
     _hk = _rm = ''
     h += ('<section class="ss-op%s" data-y="%s" data-src="' + E('then and now: %s; season_page.py; built %s; checks passed' % (_CD_SRC, __import__('datetime').date.today().isoformat())) + '" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="%s" role="button" tabindex="0" aria-label="Play the summer of %s">%s</span>'
-          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s</div>'
+          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" loading="lazy" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s</div>'
           '<div class="ss-r">%s<div class="ssns" %s>%s</div></div><i class="ss-st"></i></section>') % (
           ' ss-m' if measured else '', y, st[0], st[1], st[2],
-          ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s"%s>' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n']), _face_attr(s['i'])) for i, s in enumerate(sl)),
+          ''.join('<img class="ss-ph%s" %s="%s" alt="" style="object-position:%s" data-n="%s"%s>' % (' on' if i == 0 else '', 'fetchpriority="high" src' if i == 0 else 'data-src', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n']), _face_attr(s['i'])) for i, s in enumerate(sl)),
           E(playable[0]['u'] if playable else ''), E(q), E('The summer of %s' % y), y, _SS_RING,
           badge, y, y, _SS_NOW, tvn, nsh, sp)
     if _rm:
@@ -419,11 +419,11 @@ def lineup27_page(y):
     st27 = ['#D6B54A', '#C49BEA', '#86BDF0']
     h += ('<section class="ss-op ss-27" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027" data-start="%s" role="button" tabindex="0" aria-label="Play the 2027 lineup">%s</span>'
-          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon 2027">2027</b></div></div>'
+          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" loading="lazy" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon 2027">2027</b></div></div>'
           '%s</div>'
           '<div class="ss-r"><div class="sstv"><small>THE 2027 LINEUP</small></div><div class="ssns" %s>%s</div></div><i class="ss-st"></i></section>') % (
           y, st27[0], st27[1], st27[2],
-          ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s"%s>' % (' on' if i_ == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n']), _face_attr(img(x['p'], 1200, 78))) for i_, x in enumerate(rot)),
+          ''.join('<img class="ss-ph%s" %s="%s" alt="" style="object-position:%s" data-n="%s"%s>' % (' on' if i_ == 0 else '', 'fetchpriority="high" src' if i_ == 0 else 'data-src', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n']), _face_attr(img(x['p'], 1200, 78))) for i_, x in enumerate(rot)),
           E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING, _bd27, _SS_NOW, nsh, sp)
     RCOL = ''
     _have = set(t for x in order for t in (x['ga'] or '').split('|') if t)

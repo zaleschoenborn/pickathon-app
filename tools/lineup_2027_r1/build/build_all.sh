@@ -17,5 +17,6 @@ python3 "$HERE/place27.py"       # 4. 2027 promo pages and the places file
 (cd "$HERE" && python3 tl_feed.py --all)   # 5. one timeline per artist (reads the artist pages made in step 3)
 python3 tools/site_src.py build  # 6. index.html and pages/*.js from src/ (Site Build's tool)
 python3 "$HERE/vhash_fix.py"     # 7. unlisted Vimeo links get their private hash
+node "$HERE/arc_first.js"            #    Watch's first screen as its own small file, drawn by the same code (needs node)
 python3 "$HERE/pack_artists.py"  # 8. artist pages and timelines into letter bundles; lx/a and lx/tl leave the published folder
 echo "build_all: done"

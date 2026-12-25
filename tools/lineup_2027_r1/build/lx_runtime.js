@@ -5,7 +5,73 @@
   function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function fold(x) { try { return String(x || '').replace(/ı/g, 'i').replace(/İ/g, 'I').replace(/ø/g, 'o').replace(/Ø/g, 'O').replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); } catch (e) { return slug(x); } }
   function pageSlug(n) { var s = slug(n); if (IDX.names[s]) return s; var f = fold(n); if (IDX.fold[f]) return IDX.fold[f]; f = f.replace(/^the/, ''); if (IDX.names[f]) return f; return IDX.fold[f] || ''; }
-  function fetchText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }); }
+  /* one download per file: the router draws again while a page is still on its way, and each draw used to start a fresh download of the
+     same file next to the first one (Watch's 228 KB came down two to four times at once; Site QA -22, Dec 24) */
+  var ONWAY = {};
+  function fetchText(u) {
+    if (!ONWAY[u]) { ONWAY[u] = fetch(u, { priority: 'high' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }); var done = function () { setTimeout(function () { delete ONWAY[u]; }, 0); }; ONWAY[u].then(done, done); }
+    return ONWAY[u];
+  }
+  /* Site QA -22 (Dec 24): on a slow phone the first screen waits for one photo, so nothing further down shares the line with it. The tiles
+     below the opening keep their address in data-lzs until that photo is in (or 4 s, or the visitor scrolls or touches), then load as before. */
+  var HWAIT = null;
+  window.__lxAfterHero = function (f) { if (HWAIT) HWAIT.push(f); else f(); };
+  /* the opening's photo, asked for as the page is tapped (lx/index.json "first", from arc_first.js) */
+  var ASKED = {};
+  function askFirst(key) {
+    var f = IDX && IDX.first && IDX.first[key]; if (!f || ASKED[key]) return; ASKED[key] = 1;
+    if (key === 'arc') { var i = window.__sxHero; if (i == null) { i = 0; try { var k = localStorage.getItem('pk-sx-hero'); i = k == null ? 0 : (+k + 1) % f.length; } catch (e) {} } f = f[i]; if (!f) return; }
+    var im = new Image(); im.fetchPriority = 'high'; im.src = f[window.innerWidth < 700 ? 0 : f.length - 1]; ASKED[key] = im;
+  }
+  function holdTiles(html) { return html.indexOf('class="ss-ph on"') < 0 ? html : html.replace(/<img (class="ss-bdg" )?loading="lazy" src="/g, '<img $1loading="lazy" data-lzs="'); }
+  function freeTiles(root) {
+    var im = root.querySelector('.ss-op .ss-ph.on'), held = root.querySelectorAll('img[data-lzs]'), Q = [], ev = ['scroll', 'pointerdown', 'wheel', 'keydown'];
+    if (!im && !held.length) return;
+    function go(e) {
+      if (!Q) return; var q = Q; Q = null;
+      ev.forEach(function (n) { window.removeEventListener(n, go, true); });
+      /* the tiles on screen first, then everything else */
+      var H = window.innerHeight, W = window.innerWidth, on = [], off = [], n = 0;
+      function show(x) { var u = x.getAttribute('data-lzs'); if (u) { x.src = u; x.removeAttribute('data-lzs'); } }
+      function others() { if (!off) return; var o = off; off = null; if (HWAIT === q) HWAIT = null; o.forEach(show); q.forEach(function (f) { try { f(); } catch (e) {} }); }
+      [].forEach.call(root.querySelectorAll('img[data-lzs]'), function (x) { var b = x.getBoundingClientRect(); (b.height > 5 && b.top < H && b.bottom > 0 && b.left < W && b.right > 0 && !x.classList.contains('ss-bdg') ? on : off).push(x); });
+      n = on.length; if (!n || e && e.type !== 'load') { on.forEach(show); return others(); }
+      on.forEach(function (x) { x.loading = 'eager'; var d = function () { if (!--n) others(); }; x.addEventListener('load', d, { once: true }); x.addEventListener('error', d, { once: true }); show(x); });
+      ev.forEach(function (m) { window.addEventListener(m, others, { capture: true, passive: true, once: true }); }); setTimeout(others, 2500);
+    }
+    if (!im || (im.complete && im.naturalWidth)) return go();
+    if (HWAIT) HWAIT.splice(0).forEach(function (f) { try { f(); } catch (e) {} });
+    HWAIT = Q; im.addEventListener('load', go, { once: true }); im.addEventListener('error', go, { once: true }); setTimeout(go, 4000);
+    ev.forEach(function (n) { window.addEventListener(n, go, { capture: true, passive: true }); });
+  }
+  /* Watch: its first screen (15 KB, made by arc_first.js) draws while the whole page (230 KB) is on its way. A tap made in between is
+     kept and played once the page can answer it. The page's own opening counter (pk-sx-hero) picks the act, exactly as stream.js does. */
+  var AF = null;
+  function arcFirst(host) {
+    var calmed = false; try { calmed = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData); } catch (e) {}
+    if (calmed || AF === 0) return Promise.reject();
+    return Promise.all([fetchText(BASE + 'arc_first.json'), CSS || fetchText(BASE + 'lx.css').then(function (c) { CSS = c; return c; })]).then(function (v) {
+      var d = JSON.parse(v[0]), i = window.__sxHero, hov = false;
+      if (host.getAttribute('data-k') !== 'arc' || !host.isConnected || FR.arc) throw 0;
+      if (host._k === 'arc') return;
+      if (i == null || !d.h[i]) { i = 0; try { var k = localStorage.getItem('pk-sx-hero'); i = k == null ? 0 : (+k + 1) % d.h.length; localStorage.setItem('pk-sx-hero', i); } catch (e) { i = 0; } window.__sxHero = i; }
+      try { hov = matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+      var h = d.h[i]; host._first = 1;
+      paint(host, 'arc', '<main id="arc" class="screen"><style>' + d.css + '</style>' + d.top.replace('<div class="sx">', '<div class="sx" data-first>') + '<div class="sx-home">' + ((hov && h[2]) || h[0]) + h[1] + '<div style="height:150vh"></div></div></div></main>', CSS);
+      var a = host.shadowRoot.getElementById('arc');
+      try { new Function('el', '$$', d.fit)(a, function (q) { return [].slice.call(a.querySelectorAll(q)); }); } catch (e) {}   /* the computer's full-width layout, stream.js's own bleed() */
+      a.addEventListener('click', function (e) { if (!host._first) return; var t = e.target.closest('button,a,[data-hero]'); if (t) { e.preventDefault(); host._tap = t; } });
+      var im = a.querySelector('.sx-hero img');
+      return new Promise(function (ok) { var n = 0; function go() { if (!n) { n = 1; ok(); } } if (!im || im.complete) return go(); im.addEventListener('load', go); im.addEventListener('error', go); setTimeout(go, 2500); a.addEventListener('pointerdown', go, { capture: true, passive: true }); window.addEventListener('scroll', go, { capture: true, passive: true, once: true }); });
+    });
+  }
+  function arcWhole(host, html) {
+    if (!host._first || host._k !== 'arc' || !host.isConnected) return false;
+    var a = host.shadowRoot.getElementById('arc'), t = host._tap; host._first = 0; host._tap = null;
+    runInline(host.shadowRoot, html);
+    if (t) setTimeout(function () { if (t.isConnected) t.click(); else { var h = a.querySelector('[data-hero]'); if (h && t.hasAttribute('data-hero')) h.click(); } }, 0);
+    return true;
+  }
   function rerender() { try { if (window.__pkSet) window.__pkSet({}); } catch (e) {} }
   var YRS = /^(1999|20(0\d|1\d|2[2-6]))$/, IDXDEAD = 0, MISS = {};   /* Dec 17 (user_testing): 1990-98 matched and a missing year looped its fetch; MISS remembers fragments that 404 */   /* the years that have a page (2020-21 had no festival); checked against the index once it arrives */
   /* Dec 8 (Site Build, speed): the index (30 KB) and the style sheet (30 KB) are fetched when a Lineup, year or artist screen is asked for (__lxKey below),
@@ -21,7 +87,7 @@
     var later = function () { setTimeout(function () { (window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 2000 }); } : function (f) { setTimeout(f, 2000); })(start); }, 1500); };
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
   }
-  if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's27' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
+  if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's27' : /^#\/archive/.test(location.hash) ? '' : 'y' + location.hash.slice(2, 6); if (k) fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
 
   /* Dec 17 (user_testing, Zale): tell the app whether the index has arrived (1), failed (-1) or is still coming (0), so a page that
      doesn't exist says so instead of blaming the visitor's connection */
@@ -376,7 +442,7 @@
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' + css + '\n.phone{max-width:none;margin:0;padding-bottom:32px;min-height:0;background:transparent}.screen{display:block}'
       + '.lx-bk{display:flex;align-items:center;min-height:52px;padding:4px 8px;background:var(--ground);border-bottom:1px solid var(--line)}.lx-bk-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 4px;border-radius:4px;font:700 16px var(--text);color:var(--cream)}.lx-bk-b svg{width:22px;height:22px}.lx-bk-b:hover,.lx-bk-b:focus-visible{color:var(--gold);outline:none}@media (min-width:1000px){.lx-bk{display:none}}'
-      + FPCSS + '</style><div class="phone">' + html + '</div>';
+      + FPCSS + '</style><div class="phone">' + holdTiles(html) + '</div>'; freeTiles(root); host.style.minHeight = '';
     if (STAND && (key === 's27' || key === 'y' + (window.__pkMode || {}).standin)) standIn(root, String(window.__pkMode.standin));
     host._k = key; wire(root); starBridge(root); try { fitWatch(root); } catch (e) {} try { widgets(root); } catch (e) { if (window.console) console.error('lx widgets', e); } runInline(root, html);
     if (LASTK !== key) { LASTK = key; toTop(); }
@@ -389,6 +455,14 @@
        and the card jumped 60px twice. Only a new page or an empty host paints. */
     if (host._k === key && host.shadowRoot && host.shadowRoot.childElementCount) { fpSync(host); return; }
     if (FR[key] && CSS) { paint(host, key, FR[key], CSS); return; }   // cached: draw in the same frame, no flash
+    askFirst(key);
+    host.style.minHeight = '250vh';   /* Site QA -22: an empty page puts the footer on screen, and its code (Plan, 33 KB) then loads ahead of the page itself */
+    if (key === 'arc') {
+      if (host._af) return; host._af = 1;
+      var whole = function () { return fetchText(BASE + 'arc.html').then(function (h) { FR.arc = h; host._af = 0; if (host.getAttribute('data-k') !== 'arc' || !host.isConnected) { rerender(); return; } if (!arcWhole(host, h)) { if (host._k === 'arc' && host.shadowRoot.childElementCount && !host._first) return; if (CSS) paint(host, 'arc', h, CSS); else return fetchText(BASE + 'lx.css').then(function (c) { CSS = c; paint(host, 'arc', h, c); }); } }); };
+      arcFirst(host).then(whole, whole).catch(function () { host._af = 0; try { MISS[key] = 1; rerender(); } catch (e) {} });
+      return;
+    }
     /* Dec 23: artist pages ('a/<slug>') come from the letter bundles through pkArtist (src/blocks/lineup/0728-artist-bundles.js); year and lineup pages are still one file each */
     var got = key.slice(0, 2) === 'a/' ? window.pkArtist.page(key).then(function (h) { if (!h) throw new Error('no artist page ' + key); return h; }) : fetchText(BASE + key + '.html');
     var need = FR[key] ? Promise.resolve(FR[key]) : got.then(function (h) { FR[key] = h; return h; });

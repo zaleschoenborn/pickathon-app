@@ -59,7 +59,7 @@
   function mark(h, T, big) {
     var m = h.querySelector('.cvm'), im = m && m.querySelector('img'); if (!im) return;
     var y = (/((19|20)\d\d)/.exec(T.firstChild && T.textContent || '') || [])[1]; if (!y || y === '2021') return;
-    var src = 'i/ymark/y' + y.slice(2) + '.webp'; if (im.getAttribute('data-fm') === src) return;
+    var src = 'i/ymark/m/y' + y.slice(2) + '.webp'; /* the same marks at the size drawn here (ymark_m.py, Site QA -22) */ if (im.getAttribute('data-fm') === src) return;
     im.setAttribute('data-fm', src); im.removeAttribute('onerror');
     im.onload = function () { var ar = (im.naturalWidth || 1) / (im.naturalHeight || 1); m.style.setProperty('--cvmh', Math.round((big ? 150 : 76) / Math.sqrt(ar)) + 'px'); m.classList.remove('tile'); m.classList.add('cvfree'); };
     im.src = src;
