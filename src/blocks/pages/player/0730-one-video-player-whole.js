@@ -5277,7 +5277,7 @@
         var ph = b.ph[0] || {}, cap = b.cap, sets = F.sets[b.y] || [];
         if (sets.length) cap = sets.length === 1 ? sets[0].st + ' \u00b7 ' + sets[0].when : sets.length + ' sets \u00b7 ' + sets.map(function (s) { return s.st.replace(/ Stage$/, ''); }).join(', ');
         var tag = b.u ? 'button type="button" data-u="' + dcEsc(b.u) + '" aria-label="' + dcEsc('Play ' + nm + ', Pickathon ' + b.y) + '"' : 'div';
-        html += '<li class="pk" data-t="' + b.t + '"><span class="nd">' + (b.logo ? '<img src="' + dcEsc(b.logo) + '" alt="">' : '') + '</span>' +
+        html += '<li class="pk" data-sy="' + dcEsc(b.y || '') + '" data-t="' + b.t + '"><span class="nd">' + (b.logo ? '<img src="' + dcEsc(b.logo) + '" alt="">' : '') + '</span>' +
           '<' + tag + ' class="im">' + (ph.s ? '<img src="' + dcEsc(ph.s) + '" alt="" loading="lazy" style="object-position:' + dcEsc(ph.p || '50% 35%') + '">' : '') +
           (b.u ? '<span class="pk-dc-ring ds-card-play" aria-hidden="true"></span>' : '') +
           (b.ph.length > 1 ? '<span class="dts">' + b.ph.slice(0, 5).map(function () { return '<i></i>'; }).join('') + '</span>' : '') +
@@ -5645,14 +5645,42 @@
     if (!W.querySelector('.sdun')) { var u = document.createElement('section'); u.className = 'sdsec sdun'; u.innerHTML = '<div class="hd"><h3>Up next</h3><button type="button" class="sdshf" aria-pressed="false">Shuffle<i></i></button></div><div class="sdq"></div><button type="button" class="sdmore" hidden></button>'; u.querySelector('.sdshf').onclick = function () { GB.shuf = !GB.shuf; sdQ(); }; u.querySelector('.sdmore').onclick = function () { SD.n += 12; sdQ(); }; W.insertBefore(u, ke || null); SD.n = 6; }
     sdQ(); sdPaint();
   }
+  /* PICKATHON STAMPS (Zale Dec 24 22:07 "make it graphic", 22:27 "let's do it"; mocks stamps_idea_phone and stamps_long_runs_phone, Lineup &
+     Watch): each summer they were here is that year's own art in a gold ring, in place of the At Pickathon and Played rows. One summer: a big
+     stamp with the stage beside it. Two to four: one row, stages under the years. Five or more (PSU, GuildWorks): "13 summers since 2008" over
+     even rows of smaller stamps, no stages (the timeline below tells them). A stamp glides down to that summer on the timeline. */
+  var STAMP_CSS = '.stp:not(#pkz){display:block;margin:20px 0 0}.stp .sth:not(#pkz){margin:0 0 16px!important;font:400 27px/1.05 "Pickathon 2014","Bricolage Grotesque",sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:#F2CF62!important}.stp .sth i:not(#pkz#pkz){display:inline;margin:0;font:inherit!important;letter-spacing:inherit;color:#F2EDE3!important}' +
+    '.stp .stg0{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:16px 6px;align-items:start}.stp .st1:not(#pkz#pkz){display:block;min-width:0;width:auto;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.stp .st1 img.b:not(#pkz#pkz){display:block;width:var(--s)!important;height:var(--s)!important;max-width:none;margin:0 auto;border-radius:50%;object-fit:cover;background:#F2EDE3;box-shadow:0 0 0 1.5px #1E1A1C,0 0 0 3.5px #F2CF62}.stp .st1:focus-visible{outline:2px solid #F2CF62;outline-offset:6px;border-radius:12px!important}' +
+    '.stp .st1 .y:not(#pkz#pkz){display:block;margin-top:10px;text-align:inherit;font-family:"Pickathon 2014","Bricolage Grotesque",sans-serif!important;font-weight:400!important;font-size:14px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#F2CF62!important}.stp .st1 .p:not(#pkz#pkz){display:block;margin-top:6px;text-align:inherit;font:600 13px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#D9D2C7}.stp .st1 .p span:not(#pkz#pkz){font:inherit;text-align:inherit}' +
+    '.stp.few .st1 .y:not(#pkz#pkz#pkz){font-size:21px;margin-top:12px}.stp.few .stg0{gap:10px}.stp.one .st1:not(#pkz#pkz){display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:18px;align-items:center;text-align:left;width:100%}.stp.one .st1 img.b:not(#pkz#pkz){grid-row:1/3;margin:0 0 0 4px}.stp.one .st1 .y:not(#pkz#pkz#pkz){align-self:end;margin:0;font-size:30px;line-height:1.02}.stp.one .st1 .p:not(#pkz#pkz#pkz){align-self:start;display:flex;align-items:center;gap:8px;margin-top:7px;font-size:16px;color:#F2EDE3}.stp.one .st1 .p img{width:24px;height:24px;object-fit:contain}' +
+    '.pk-dc-facts .stp:not(.few):not(.one):not(#pkz){--s:38px!important}.pk-dc-facts .stp .sth:not(#pkz){font-size:23px!important}.pk-dc-facts .sdb button span:not(#pkz){white-space:nowrap}' +
+    '.ds-ab-fo.stf:not(#pkz){justify-content:center;gap:10px;padding:12px 0 0}.ds-ab-fo.stf a.ap2-sc:not(#pkz#pkz){width:44px!important;height:44px!important;box-shadow:none!important;color:#D9D2C7!important}.ds-ab-fo.stf a.ap2-sc:not(#pkz) svg{width:21px!important;height:21px!important}.ds-ab-f.stf0:not(#pkz){border-top:0;margin-top:0}.ds-ab-b:not(#pkz#pkz){margin:24px 0 0!important}.ap2f-tk.ds-ab-rd:not(#pkz#pkz#pkz){border-top:0!important;padding-top:4px!important}';
+  function stampHtml(years, sets, stages) {
+    var Y = years.filter(function (y, k) { return /^(19|20)\d\d$/.test(y) && years.indexOf(y) === k; }).sort(), n = Y.length; if (!n) return '';
+    var nm = function (s) { return String(s).replace(/^The\s+/, '').replace(/ Stage$/, ''); }, c = n <= 6 ? n : n <= 14 ? Math.ceil(n / 2) : 6, one = n === 1, few = n < 5;
+    if (few && !one) c = 4;
+    var pl = function (y) { var L = []; ((sets || {})[y] || []).forEach(function (x) { var a = nm(x.st); if (a && L.indexOf(a) < 0) L.push(a); }); if (!L.length && one) L = (stages || []).map(nm); return L; };
+    return '<div class="stp' + (one ? ' one' : few ? ' few' : '') + '" style="--c:' + (one ? 1 : c) + ';--s:' + (one ? 88 : few ? 64 : c >= 7 ? 40 : 46) + 'px">' + (few ? '' : '<p class="sth"><i>' + n + ' summers</i> since ' + Y[0] + '</p>') + '<div class="stg0">' + Y.map(function (y) {
+      var P = few ? pl(y) : [], k = String(P[0] || '').toLowerCase(), sl = ABS[k] || ABS[k + ' stage'] || k.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''), m = one ? 3 : P.length > 1 && (P[0] + P[1]).length <= 17 ? 2 : 1, more = P.length - m, t = P.slice(0, m).join(', ') + (more > 0 ? ' +' + more : '');   /* two stages when they are short, else the first and a count */
+      return '<button type="button" class="st1" data-sty="' + y + '" aria-label="Pickathon ' + y + (P.length ? ', ' + dcEsc(P.join(', ')) : '') + '"><img class="b" src="' + (y === '2027' ? 'i/y27-player-tile.png' : 'i/ytile/y' + y + '.png') + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="y">' + (one ? 'Pickathon ' : '') + y + '</span>' + (P.length ? '<span class="p">' + (one ? '<img src="tools/lineup_2027_r1/img/series_svg/gold/' + dcEsc(sl) + '.svg" alt="" onerror="this.remove()">' : '') + '<span>' + dcEsc(t) + '</span></span>' : '') + '</button>';
+    }).join('') + '</div></div>';
+  }
+  /* a stamp takes you to that summer on the timeline; with no timeline it is only a picture */
+  function stampWire(box, find) {
+    [].forEach.call(box.querySelectorAll('.st1'), function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var t = find(b.getAttribute('data-sty')); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); });
+    });
+  }
   /* the facts beside the story: At Pickathon, Played, Watch all and Listen, Follow */
   function sdFacts(F, nm, WD, k) {
     var f = PH.dc && PH.dc.querySelector('.pk-dc-facts'); if (!f) return; var fo = f.querySelector('.fol'); [].slice.call(f.children).forEach(function (c) { if (c !== fo) c.remove(); }); var h = ''; if (F.pl) { if (!F.years.length) F.years = F.pl.y; if (!F.stages.length) F.stages = F.pl.s; }
     var kd = (DC.feed[k] || {}).kick || '', su = PH.dc.querySelector('.sdh .sds u'); if (su && !su.textContent && kd && String((sdWho() || {}).s || '').toLowerCase().indexOf(kd.toLowerCase()) < 0) su.textContent = kd;
-    if (F.years.length) h += '<div class="sdf"><b>At Pickathon</b><span>' + dcEsc(F.years.filter(function (y, n) { return F.years.indexOf(y) === n; }).join(' \u00b7 ')) + '</span></div>';
-    if (F.stages.length) h += '<div class="sdf"><b>Played</b><span>' + F.stages.map(function (n) { var s = String(n).toLowerCase().trim(), sl = ABS[s] || s.replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); return '<i><img src="tools/lineup_2027_r1/img/series_svg/gold/' + dcEsc(sl) + '.svg" alt="" onerror="this.remove()">' + dcEsc(String(n).replace(/ Stage$/, '')) + '</i>'; }).join(' ') + '</span></div>';
+    if (!document.getElementById('pk-stamp-css')) { var stc = document.createElement('style'); stc.id = 'pk-stamp-css'; stc.textContent = STAMP_CSS; document.head.appendChild(stc); }
+    h = stampHtml(F.years, F.sets, F.stages);
     var t = document.createElement('div'); t.innerHTML = h + '<div class="sdb"></div>'; var bx = t.querySelector('.sdb'), L = []; try { L = artList(WD, nm); } catch (x) {}
     if (L.length > 1 && !(shm && shm.artist === nm)) { var a = document.createElement('button'); a.type = 'button'; a.className = 'all'; a.innerHTML = sdV('pl', 20) + '<span>Watch all ' + L.length + '</span>'; a.onclick = function () { dcArtist(nm, ''); }; bx.appendChild(a); }
+    stampWire(t, function (y) { var tl = PH.dc && PH.dc.querySelector('.pk-dc-tl'); return tl && tl.querySelector('[data-sy="' + y + '"]'); });
     while (t.firstChild) f.insertBefore(t.firstChild, fo);
     phLnLoad(k).then(function (html) { try { if (PH.k !== k || bx.querySelector('.ap2f-ls')) return; var ls = new DOMParser().parseFromString(html, 'text/html').querySelector('.ap2f-ls'); if (!ls) return; ls = document.importNode(ls, true); bx.appendChild(ls); lsWire(ls, F.years); } catch (x) {} }, function () {});
     /* If you like, last */
@@ -7750,16 +7778,11 @@
       if (!yrs.length) { yrs = ((pls.querySelector('.ap2-plk') || {}).textContent || '').match(/\b(?:19|20)\d\d\b/g) || []; if (!yrs.length) { var sy2 = PH.k && /-y(\d{4})$/.exec(PH.k); if (sy2) yrs = [sy2[1]]; } }
       if (!stg.length) [].forEach.call(pls.querySelectorAll('.ap2-pr[data-sstage]'), function (r) { var n = r.getAttribute('data-sstage'); if (n && stg.indexOf(n) < 0) stg.push(n); });
     }
-    if (yrs.length) h += '<div class="ds-ab-r"><b>At Pickathon</b><span>' + E(yrs.join(' \u00b7 ')) + '</span></div>';
-    if (stg.length) {
-      h += '<div class="ds-ab-r"><b>Played</b><span class="ds-ab-pl">' + stg.map(function (n) {
-        var k = String(n).toLowerCase().trim(), sl = ABS[k] || k.replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-        return '<i><img src="tools/lineup_2027_r1/img/series_svg/gold/' + E(sl) + '.svg" alt="" onerror="this.remove()">' + E(String(n).replace(/ Stage$/, '')) + '</i>';
-      }).join('') + '</span></div>';
-    }
-    f.innerHTML = h;
+    h = stampHtml(yrs, F.sets, stg);
+    if (h) { var stc = document.createElement('style'); stc.textContent = STAMP_CSS; root.appendChild(stc); f.classList.add('stf0'); }
+    f.innerHTML = h; stampWire(f, function (y) { return S.querySelector('li.ap2-s[data-sy="' + y + '"]'); });
     var soc = root.querySelectorAll('.ap2f-fol .ap2-sc,.ap2-soc a.ap2-sc');
-    if (soc.length) { var fo = document.createElement('div'); fo.className = 'ds-ab-fo'; fo.innerHTML = '<b>Follow</b>'; [].forEach.call(soc, function (a) { var t = a.querySelector('span'); if (t) { a.setAttribute('aria-label', a.getAttribute('aria-label') || t.textContent); t.remove(); } fo.appendChild(a); }); f.appendChild(fo); }
+    if (soc.length) { var fo = document.createElement('div'); fo.className = 'ds-ab-fo stf'; fo.setAttribute('role', 'group'); fo.setAttribute('aria-label', 'Follow'); [].forEach.call(soc, function (a) { var t = a.querySelector('span'); if (t) { a.setAttribute('aria-label', a.getAttribute('aria-label') || t.textContent); t.remove(); } fo.appendChild(a); }); }
     B.appendChild(f);
     /* 4: Watch all and Listen */
     var all = root.querySelector('.ap2f-all'), ls = root.querySelector('.ap2f-ls');
@@ -7771,6 +7794,7 @@
       if (ls) { b.appendChild(ls); try { lsWire(ls, yrs); } catch (x) {} }
       B.appendChild(b);
     }
+    if (fo) B.appendChild(fo);   /* Watch all and Listen first, then the follow icons, which need no label */
     ['.ap2f-fol', '.ap2f-act', '.ap2-soc', '.ap2-pls'].forEach(function (q) { [].forEach.call(S.querySelectorAll(q), function (e) { e.classList.add('ds-ab-old'); }); });
     /* 5: the road. The label is always there when a timeline is */
     var line = S.querySelector('ol.ap2-line-l'), tk = S.querySelector('.ap2-kick'), hk = S.querySelector('.ap2f-hook'), hx = hk ? (hk.textContent || '').trim() : '';
