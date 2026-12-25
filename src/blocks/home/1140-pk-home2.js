@@ -5107,6 +5107,35 @@ window.pkClimbRank = function (C, dd) {
       if (Math.abs((parseFloat(root.style.getPropertyValue('--cc' + q[0] + 'h')) || 0) - h) > 1) root.style.setProperty('--cc' + q[0] + 'h', h + 'px');
     });
   }
+  /* Dec 25: the floating Search and Tickets buttons covered the line under each section heading on phones. They fade while a heading, its
+     line or the press quote passes under them, and come back over the photos (html.pg-home-words, styled in 1146). Removed or hidden
+     blocks report "not there", so the class clears itself when Home goes. */
+  var wordsIO, wordsTop, wordsUnder;
+  function keepOffWords() {
+    var box = document.getElementById('pk-scroll-phone');
+    if (!box || !window.IntersectionObserver) return;
+    var strip = 64, /* the buttons end 52px down */
+      h = box.clientHeight;
+    if (h <= strip) return;
+    if (!wordsIO || wordsTop !== h) {
+      if (wordsIO) wordsIO.disconnect();
+      wordsTop = h;
+      wordsUnder = new Set();
+      wordsIO = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            wordsUnder[e.isIntersecting ? 'add' : 'delete'](e.target);
+          });
+          document.documentElement.classList.toggle('pg-home-words', wordsUnder.size > 0);
+        },
+        { root: box, rootMargin: '0px 0px -' + (h - strip) + 'px 0px' }
+      );
+    }
+    /* observing a block twice does nothing, so new blocks after a redraw are simply added */
+    root.querySelectorAll('.h2-bt, .h2-s5head, .h2-pq, .h2-s6l').forEach(function (e) {
+      wordsIO.observe(e);
+    });
+  }
   function vars() {
     if (!root) return;
     /* Home's top row (1146): while it is on screen the app's floating Search and Tickets buttons stay away; scrolled off, they return */
@@ -5118,6 +5147,7 @@ window.pkClimbRank = function (C, dd) {
       });
       tr._io.observe(tr);
     }
+    keepOffWords();
     var desk = window.innerWidth >= 1200,
       scr,
       tl = 0;

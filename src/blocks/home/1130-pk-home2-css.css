@@ -3589,3 +3589,42 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
     --hzb: 344px;
   }
 }
+
+/* Dec 25: while the cookie bar is up, a short phone gives the words less room so they stay below the logo and the photo stays clear.
+   The headline steps down and the press line waits (under 700px tall the tagline waits too); both return when the bar is answered.
+   A narrow short phone keeps the smaller headline after that: at 36px it runs to five lines, over the photo and into the dates. */
+@media (max-width: 599px) and (max-height: 780px) and (orientation: portrait), (max-width: 379px) and (max-height: 820px) and (orientation: portrait) {
+  #pkh2.h2-ck .h2-s0 {
+    --hzb: 206px;
+  }
+  #pkh2.h2-ck h1.h2-oh-h1 {
+    --ds-fs-h1: 30px;
+  }
+  #pkh2#pkh2#pkh2.h2-ck .h2-oh-pq {
+    display: none;
+  }
+}
+@media (max-width: 379px) and (max-height: 700px) and (orientation: portrait) {
+  #pkh2:not(.h2-ck) .h2-s0 {
+    --hzb: 261px;
+  }
+  #pkh2 h1.h2-oh-h1 {
+    --ds-fs-h1: 30px;
+  }
+}
+@media (max-width: 599px) and (max-height: 700px) and (orientation: portrait) {
+  #pkh2.h2-ck .h2-s0 {
+    --hzb: 174px;
+  }
+  #pkh2#pkh2#pkh2.h2-ck .h2-oh-what {
+    display: none;
+  }
+}
+@media (max-width: 599px) and (max-height: 620px) and (orientation: portrait) {
+  #pkh2.h2-ck .h2-s0 {
+    --hzb: 150px;
+  }
+  #pkh2.h2-ck h1.h2-oh-h1 {
+    --ds-fs-h1: 26px;
+  }
+}
