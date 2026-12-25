@@ -100,7 +100,10 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
   }
   function show() {
     try {
-      var on = isTk(location.hash) && window.innerWidth < 768;
+      /* Dec 25 (design_home-391): a phone turned sideways is wider than 768 but still needs Back. Home's sideways strip (1068) leaves
+         56px for it on every step but Days, which has its own X. */
+      var side = window.innerWidth >= 768 && window.innerWidth < 1024 && window.innerHeight <= 500 && window.innerWidth > window.innerHeight;
+      var on = isTk(location.hash) && (window.innerWidth < 768 || (side && stepIx(location.hash) > 0));
       if (on && !btn) {
         if (!document.getElementById('pk-tkbk-css')) {
           var st = document.createElement('style');
@@ -108,7 +111,9 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
           st.textContent =
             '.pk-tkbk{position:fixed;z-index:60;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));width:44px;height:44px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(8,10,7,.62);color:#F2EDE3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}' +
             '.pk-tkbk svg{width:22px;height:22px}.pk-tkbk:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}' +
-            'html:not(.tk7-step-tuck) .pk-tkbk{display:none}';
+            'html:not(.tk7-step-tuck) .pk-tkbk{display:none}' +
+            '@media (orientation:landscape) and (max-height:500px) and (min-width:768px) and (max-width:1023px){html:not(.tk7-step-tuck) .pk-tkbk:not([hidden]){display:grid;left:calc(max(0px,(100vw - 720px) / 2) + 12px)}}' +
+            '.pk-tkbk[hidden]{display:none}';
           /* the step names make room for it in 1067 (Design Studio) */
           (document.head || document.documentElement).appendChild(st);
         }
@@ -174,6 +179,7 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
   else show();
+  window.addEventListener('resize', show); /* turning the phone */
 })();
 
 /* Dec 18 (Site Build, design_studio-497/-498, Zale Dec 17 18:17 and 20:26): desktop header back arrow. On desktop (1024+) every

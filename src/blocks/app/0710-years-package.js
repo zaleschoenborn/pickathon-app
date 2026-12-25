@@ -5417,6 +5417,13 @@ class Component extends DCLogic {
           if (cur) self._tabMem[cur] = { stack: (self.state.stack || []).slice(), top: mn ? mn.scrollTop : 0 };
           var mm = self._tabMem[k];
           if (mm && mm.stack && mm.stack.length) {
+            /* a remembered page also needs its own year and archive flags back, or Lineup reopens as Watch (site_qa-36, Dec 25) */
+            var mt = mm.stack[mm.stack.length - 1];
+            if (mt.r === 'lineup') {
+              self.state.luArch = !!mt.arch;
+              self.state.luYear = mt.arch || '';
+            }
+            if (mt.r === 'past' && mt.y) self.state.pastY = mt.y;
             self.setState({ stack: mm.stack, menu: false });
             self.announce();
             setTimeout(function () {
