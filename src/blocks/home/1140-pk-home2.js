@@ -1832,7 +1832,9 @@ window.pkClimbRank = function (C, dd) {
      Leon Bridges PHO-0001659 (Galaxy Barn close-up), Billy Strings PHO-0001686, Tyler Childers PHO-0010778, Kamasi PHO-0001610,
      The Marías PHO-0051013. Lake Street Dive keeps its photo (the draft6 pick shows the drums, not the band); Geese held for a stage shot.
      Dec 24 (Zale 18:53 and 19:20): a wide photo cut to this tall card is too zoomed in, so a tall card gets a tall photo. Khruangbin
-     PHO-0012139 and The Marías PHO-0053243 are the tall shots among his draft7 picks; the other acts wait for tall picks from Photo Catalog. */
+     PHO-0012139 (Woods, the set its film is from) is the tall shot among his draft7 picks. The Marías keeps PHO-0051013: its other pick is
+     the Mt Hood Stage and the card's film is "Superclean" at the Starlight (Zale 21:37: the photo has to match the set). The other acts
+     wait for tall picks from Photo Catalog. */
   var UPT = {
     'Dr. Dog': 'up-drdog',
     'Ty Segall': 'up-tysegall',
