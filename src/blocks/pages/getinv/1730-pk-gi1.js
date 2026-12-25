@@ -418,7 +418,7 @@
         field('web', 'Website <i>(optional)</i>', { co: 1, ac: 'url', mode: 'url', ph: 'yourbrand.com' }) +
         '<button type="button" class="gi-b gi-link" data-gi="note"' + (typed.note ? ' hidden' : '') + '>+ Add a note</button><div class="gi-f gi-nf"' + (typed.note ? '' : ' hidden') + '><label for="gi-note">Anything else?</label><textarea class="gi-in" id="gi-note" name="note" rows="3">' + esc(typed.note || '') + '</textarea></div>' +
         '<input class="gi-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-        '<p class="gi-err" role="alert"></p><button type="submit" class="gi-b gi-pill">Send</button><p class="gi-fine">We only use this to follow up with you.</p></form>'
+        '<p class="gi-err" role="alert"></p><button type="submit" class="gi-b gi-pill">Send</button><p class="gi-fine">' + (lead.way === 'brand' ? 'We’ll reply with ideas for your brand. ' : '') + 'We only use this to follow up with you.</p></form>'
     );
     paintWho();
   }
