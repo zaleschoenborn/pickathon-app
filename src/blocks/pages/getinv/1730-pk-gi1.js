@@ -461,17 +461,6 @@
   }
 
   /* ---------- drawing ---------- */
-  function query() {
-    var h = String(window.location.hash || ''),
-      q = {},
-      i = h.indexOf('?');
-    if (i < 0) return q;
-    h.slice(i + 1).split('&').forEach(function (p) {
-      var x = p.split('=');
-      q[x[0]] = decodeURIComponent(x[1] || '');
-    });
-    return q;
-  }
   function fit(el) {
     var m = el.closest('main'),
       phone = m && m.id === 'pk-scroll-phone',
@@ -515,10 +504,11 @@
     }
     watchFrame(g || b);
     if (!data().hoods && !data().partners) return;
-    var q = query();
+    var st = (app() && app().state && app().state.stack) || [],
+      e = st[st.length - 1] || {};
     if (g && (g !== lastDoor || !g.firstChild)) {
       lastDoor = g;
-      var want = { back: 'give' }[q.want] || q.want;
+      var want = { back: 'give' }[e.want] || e.want;
       S.ways.forEach(function (w, i) {
         if (w.id === want) way = i;
       });
@@ -530,9 +520,7 @@
       if (want === 'work' || want === 'sell') wentSheet();
     }
     if (b) {
-      var st = (app() && app().state && app().state.stack) || [],
-        e = st[st.length - 1] || {},
-        fw = e.r === 'partners' && by(S.worlds, e.fit) ? e.fit : '',
+      var fw = e.r === 'partners' && by(S.worlds, e.fit) ? e.fit : '',
         k = fw ? fw + '|' + (e.love || '') : '';
       var full = k + '|' + (data().partners || []).length;
       if (b !== lastBrand || !b.firstChild || full !== brandKey) {
