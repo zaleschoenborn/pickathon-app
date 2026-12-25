@@ -33,6 +33,10 @@ def web_copy(src, name):
     return WEBURL + name + '.jpg', I.open(dst).size
 
 
+# where the year's line is about another set of the same act, Copy's words for this series (copy_review-666)
+HOOK_HERE = {('Slab Sessions', 'ART-001307', '2019'): 'Six years before an arena in Stockholm.'}
+
+
 def main():
     if not (os.path.isdir(PHOTOS) and os.path.isdir(FRAMES)):
         print('series_reels: PK_REEL_PHOTOS / PK_REEL_FRAMES not set here; lx/series_reels.json left as it is'); return
@@ -47,6 +51,12 @@ def main():
         if r['file'] and os.path.exists(os.path.join(PHOTOS, 'reel_1600x900', r['pho_id'] + '.jpg')): pc[r['series']].append(r)
     fr = {r['vid']: r for r in csv.DictReader(open(glob.glob(os.path.join(FRAMES, '*.csv'))[0], encoding='utf-8-sig'))
           if r['result'] == 'frame delivered' and os.path.exists(os.path.join(FRAMES, r['vid'] + '.jpg'))}
+    # the act's hook for that year, as the covers show it (Copy's cover hooks, art_id + year); Zale Dec 24 14:34: a tagline under the
+    # series page's episode, "let's just use the tagline we have". No hook: the field is left out and the page keeps the space.
+    hooks = {}
+    for f in sorted(glob.glob(os.path.join(HERE, 'masters', 'cover_hooks_*.csv')))[-1:]:
+        for r in csv.DictReader(open(f, encoding='utf-8-sig')):
+            if (r.get('text') or '').strip(): hooks[(r['art_id'].strip(), str(r['year']).strip())] = r['text'].strip()
     out = {}; swaps = []; keep = set()
     for s, rows in eight.items():
         if s in ('Discoveries', 'Legends', 'Deep cuts'): continue
@@ -57,6 +67,8 @@ def main():
         for x in rows:
             v = idx.get(x['u'].split('/')[0]) or {}
             d = {'u': x['u'], 'act': x['act'], 'slug': x['slug'], 'song': x['song'], 'year': x['year'], 'episode': x['episode']}
+            if hooks.get((v.get('art_id'), str(x['year']))): d['hook'] = hooks[(v.get('art_id'), str(x['year']))]
+            if HOOK_HERE.get((s, v.get('art_id'), str(x['year']))): d['hook'] = HOOK_HERE[(s, v.get('art_id'), str(x['year']))]
             r = have.get((x['act'], x['year']))
             if r: photo(d, r); used.add((x['act'], x['year']))
             elif v.get('vid') in fr:

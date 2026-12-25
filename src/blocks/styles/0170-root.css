@@ -1300,3 +1300,12 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
     position: relative !important;
   }
 }
+/* the Schedule title sits beside the round Back button, never under it (Zale Dec 24 23:01, Site QA -19) */
+html.pk-apptop:not(.ds-base) #root .pk-schh1 {
+  display: flex;
+  align-items: center;
+  min-height: 44px !important;
+  margin-top: -12px !important;
+  padding: 0 100px 0 54px !important;
+  box-sizing: border-box;
+}

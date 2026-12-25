@@ -72,7 +72,7 @@ function seaCtx() {
 var SERMARK = { 'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Sessions': 'pumphouse', 'On The Farm Sessions': 'on_the_farm', 'Seriously?': 'seriously', 'Spoken': 'spoken', 'Logging Road Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn', 'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage', 'Bunny Glade': 'bunny_glade', 'A Concert A Day': 'a_concert_a_day', 'Curation': 'curation', 'Laugh': 'laugh', 'Imagine': 'imagine', 'Old Growth': 'old_growth', 'Luna': 'luna' };
 function serLockup(t) { var k = SERMARK[t]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-lockup.png' : ''; }
 var SERLOGO = { slab: 'slab', pumphouse: 'pumphouse', galaxy: 'galaxy', lucky: 'lucky', woods: 'woods', windmill: 'windmill', grove: 'grove', paddock: 'paddock', cherryhill: 'cherry_hill', courtyard: 'courtyard', curation: 'curation', orchard: 'orchard', coyote: 'coyote', refuge: 'refuge' };
-function serLogo(n, alt) { if (SERMARK[n]) return '<img class="sx-sl" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series_svg/gold/' + SERMARK[n] + '.svg">'; if (alt && SERMARK[alt]) n = alt; var k = String(n || '').toLowerCase().replace(/\s*(sessions?|stage|barn|series)\s*$/, '').replace(/[^a-z]/g, ''); var f = SERLOGO[k] || (window.__pkSerLogo || {})[n]; return f ? '<img class="sx-sl" alt="" aria-hidden="true" src="' + (f.indexOf('/') >= 0 ? f : 'nb-logos/pt-icon-' + f + '.png') + '">' : ''; }
+function serLogo(n, alt) { if (SERMARK[n]) return '<img class="sx-sl" loading="lazy" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series_svg/gold/' + SERMARK[n] + '.svg">'; if (alt && SERMARK[alt]) n = alt; var k = String(n || '').toLowerCase().replace(/\s*(sessions?|stage|barn|series)\s*$/, '').replace(/[^a-z]/g, ''); var f = SERLOGO[k] || (window.__pkSerLogo || {})[n]; return f ? '<img class="sx-sl" loading="lazy" alt="" aria-hidden="true" src="' + (f.indexOf('/') >= 0 ? f : 'nb-logos/pt-icon-' + f + '.png') + '">' : ''; }
 function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: null, a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', po: e[6] || '', ep: 0, vn: e[9] && e[9] !== '_' ? e[9] : ((SH[e[7]] || {}).t || '').replace(/^_$/, ''), si: (function () { var t = (SH[e[7]] || {}).t, k = SERMARK[t] || SERMARK[e[9]]; return k ? 'tools/lineup_2027_r1/img/series_svg/gold/' + k + '.svg' : ''; })() }; }); }
 /* round 17 (Zale Dec 7 22:20): while a season plays, the player carries a season strip (years of this show or channel) so a viewer can move to another season without closing */
 function seasonYr() {
@@ -484,7 +484,7 @@ function glTurn(g, ix, text) {
   if (L.length < 2 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   g._rt = setInterval(function () {
     if (!g.isConnected) { clearInterval(g._rt); return; }
-    if (document.hidden || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
+    if (document.hidden || window.__lxHeroHold || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
     var nx = L[(n + 1) % L.length], e = E[nx[0]], im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.cssText = 'opacity:0;transition:opacity .9s ease'; im.style.objectPosition = pofix(e[5], e[6] || '') || '50% 40%';
     im.onload = function () { var v = g.querySelector('.sx-glv'), old = g.querySelectorAll('img.sx-glp'); if (!g.isConnected) return; g.insertBefore(im, v || g.querySelector('.sx-glfd')); void im.offsetWidth; im.style.opacity = '1';
       if (v && !v.hidden) { v.hidden = true; try { v.pause(); } catch (x) {} }
@@ -502,14 +502,15 @@ function reelLoad(cb) { if (!REELP) REELP = fetch('lx/series_reels.json').then(f
 function glReel(g, L) {
   clearInterval(g._rt); var n = 0;
   var words = function (q) { var e = E[q.i], pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = band(e);
-    pf.querySelector('small').textContent = 'S' + e[3] + ' \u00b7 E' + q.x.episode + (e[2] && !/^(pt \d|full set|title tbd)/i.test(e[2]) ? ' \u00b7 \u201c' + e[2] + '\u201d' : ''); g._ep = q.i; };
+    pf.querySelector('small').textContent = 'S' + e[3] + ' \u00b7 E' + q.x.episode + (e[2] && !/^(pt \d|full set|title tbd)/i.test(e[2]) ? ' \u00b7 \u201c' + e[2] + '\u201d' : ''); g._ep = q.i;
+    var go = g.querySelector('.sx-glgo'); if (go) go.setAttribute('aria-label', 'Play ' + band(e) + ', ' + e[3]); };   /* Dec 24 (Site QA -8): the play button names the act it will start, not the season on screen */
   var im0 = g.querySelector('img.sx-glp'); if (!im0) { im0 = document.createElement('img'); im0.className = 'sx-glp'; im0.alt = ''; g.insertBefore(im0, g.firstChild); }
   im0.src = iurl(L[0].im); im0.style.objectPosition = L[0].po || '50% 40%';
   words(L[0]);
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   g._rt = setInterval(function () {
     if (!g.isConnected) { clearInterval(g._rt); return; }
-    if (document.hidden || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
+    if (document.hidden || window.__lxHeroHold || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
     var nx = L[(n + 1) % L.length], im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.cssText = 'opacity:0;transition:opacity .9s ease'; im.style.objectPosition = nx.po || '50% 40%';
     im.onload = function () { var v = g.querySelector('.sx-glv'), old = g.querySelectorAll('img.sx-glp'); if (!g.isConnected) return; g.insertBefore(im, v || g.querySelector('.sx-glfd')); void im.offsetWidth; im.style.opacity = '1';
       if (v && !v.hidden) { v.hidden = true; try { v.pause(); } catch (x) {} }
@@ -660,9 +661,13 @@ function setStyle(t) {
 }
 
 /* ---------------- frame, views, taps ---------------- */
-var _old = el.querySelector('.sx'); if (_old) _old.remove();
+/* Site QA -22 (Dec 24): lx_runtime.js may already show this page's first screen (lx/arc_first.json, drawn by hHero and chanRow above, see
+   arc_first.js). Its hero and first row stay as they are, pictures and scroll included; the rest of the page is added around them. */
+var _old = el.querySelector('.sx'), _keep = _old && _old.hasAttribute('data-first') ? { h: _old.querySelector('.sx-hero'), r: _old.querySelector('[data-chrow]') } : null; if (_old) _old.remove();
 el.insertAdjacentHTML('beforeend', '<div class="sx"><div class="sx-top" role="search"><label class="sx-sf">' + ICON.search + '<input type="search" placeholder="Find an artist" aria-label="Find an artist" autocomplete="off" enterkeyhint="search"></label><button type="button" class="sx-btn sx-cancel" hidden>Cancel</button></div>'
   + '<div class="sx-home">' + hHome() + '</div><div class="sx-view" hidden></div></div>');
+if (_keep) [[_keep.h, '.sx-home .sx-hero'], [_keep.r, '.sx-home [data-chrow]']].forEach(function (k) { var n = $(k[1]); if (!n || !k[0]) return; var rl = k[0].querySelector('.sx-rail'), x = rl ? rl.scrollLeft : 0; n.parentNode.replaceChild(k[0], n); if (rl && x) rl.scrollLeft = x;
+  [].forEach.call(k[0].querySelectorAll('img[data-fb]'), function (t) { if (t.complete && t.naturalWidth === 120) { t.src = t.getAttribute('data-fb'); t.removeAttribute('data-fb'); } }); });
 wluPaint();
 var HOMEY = 0, VIEW = '';
 function scroller() { var e = root.host; while (e && e !== document.body) { var o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 4) return e; e = e.parentElement; } return null; }

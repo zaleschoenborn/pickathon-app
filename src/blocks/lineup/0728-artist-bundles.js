@@ -37,7 +37,7 @@
     timeline: function (key) {
       var slug = slugOf(key);
       if (!slug) return Promise.resolve(null);
-      return load('lx/timelines/' + letter(slug) + '.json').then(function (b) {
+      return new Promise(window.__lxAfterHero || function (f) { f(); }).then(function () { return load('lx/timelines/' + letter(slug) + '.json'); }).then(function (b) {
         var t = b[slug];
         if (typeof t === 'string' && t !== slug) return window.pkArtist.timeline(t);   // a second page of the same act points at the first
         return t && typeof t === 'object' ? t : null;

@@ -131,8 +131,27 @@
     // Dec 19 (ds-675, Zale 10:48-11:10): a filtered summer names its filter in the player's series spot ('Pickathon 2013 · Folk & songwriters')
   window.__luFlt = function (lu) { var sl = lu && lu.querySelector('.ss-sel'); if (!sl) return ''; var dd = lu.querySelector('.ss-dd'); if (dd && dd.hidden) return '';
     var G = sl.dataset.m ? sl.dataset.m.split('|') : (sl.value ? [sl.value] : []); return G.filter(Boolean).join(' & '); };
+  /* Zale Dec 24 22:02: "any of the hero buttons on the series home should start the series". A 2027 Lineup card opens on its photo and
+     waits (R017), which is right for a tile or a name; a hero's play button is the visitor's play, so in the same tap the player's own play
+     is pressed when it opened waiting. Runs inside the tap, so a phone lets the sound start. ctx.start says the same thing to the player. */
+  /* pressed at once when the player is here (inside the tap, so a phone lets the sound start); the very first open waits for the player's
+     file, so it is pressed the moment the card is up. A tap anywhere in between calls it off. */
+  function heroStart() {
+    var t0 = Date.now(), off = false, stop = function () { off = true; };
+    function press() {
+      var o = document['querySelector']('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)'); if (!o) return false;   /* the player lives in the page; port.py points document.querySelector at the lineup's own tree */
+      var cv = o.classList.contains('pk-vo-cue') && o.querySelector('.pk-vo-cv'); if (cv) { cv.click(); return true; }
+      var g = o.querySelector('.pk-gbc:not([hidden])'); if (g && g.classList.contains('is-play')) return true;
+      var b = g && o.classList.contains('pk-gb-card') && g.querySelector('.gplay'); if (b) { b.click(); return true; }
+      return false;
+    }
+    try { if (press()) return; } catch (x) { return; }
+    setTimeout(function () { window.addEventListener('pointerdown', stop, { capture: true, once: true }); }, 0);
+    (function wait() { if (off || Date.now() - t0 > 6000) return; try { if (press()) { window.removeEventListener('pointerdown', stop, true); return; } } catch (x) { return; } setTimeout(wait, 40); })();
+  }
   document.addEventListener('click', function (e) {
     if (!window.__pkRadio) return;
+    var hero = Date.now() - (window.__lxHeroGo || 0) < 500; window.__lxHeroGo = 0;
     var c = e.target.closest('.ss-lu .ss-c[data-an], .ss-lu27 .ss-c[data-an]'); if (!c || e.target.closest('.pk-star1')) return;
     var lu27 = c.closest('.ss-lu27, .ss-lu'), y27 = lu27.classList.contains('ss-lu27');
     var cs = Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden && (y27 || x.dataset.u || x === c); });
@@ -142,7 +161,8 @@
     var L27 = cs.map(function (x) { var o = luIt(x); o.vn = sl; if (!y27 && o.c) o.c = o.a + (o.u ? ' \u00b7 Pickathon ' + yy : ''); if (!y27) o.s = ''; return o; });
     L27.forEach(function (o) { o.tot = L27.length; });   /* Dec 19 (ds-723): one count rule, what plays */
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true, flt: window.__luFlt(lu27) }, i0);
+    window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true, start: hero, flt: window.__luFlt(lu27) }, i0);
+    if (hero) heroStart();
   }, true);
   document.addEventListener('click', function (e) {
     if (!window.__pkVideo) return;
@@ -172,7 +192,8 @@
             i0 = 0;
           }
         }
-        window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, flt: lu27 ? window.__luFlt(lu27) : '' }, i0);
+        window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, start: true, flt: lu27 ? window.__luFlt(lu27) : '' }, i0);
+        heroStart();
         return;
       }
     }
@@ -458,6 +479,13 @@
     // Dec 11 (Zale 16:18): past summers as seasons: reel crossfade, then-and-now slider, pinned style picker with progress
   document.querySelectorAll('.ss-op').forEach(function (op) {
     var ph = op.querySelectorAll('.ss-ph'), c = 0, iv;
+    /* Site QA -22 (Dec 24): the first screen needs one photo, not all six (about 700 KB). The others are asked for once the first is on
+       screen, one after the other and well before the first turn (4 s); a finger on the opening asks for them at once. */
+    var rest = [].filter.call(ph, function (im) { return im.dataset.src; }), restOn = false;
+    function restNext(all) { do { var im = rest.shift(); if (!im) return; if (!all) { im.addEventListener('load', function () { restNext(); }, { once: true }); im.addEventListener('error', function () { restNext(); }, { once: true }); } im.src = im.dataset.src; im.removeAttribute('data-src'); } while (all); }
+    function restGo() { if (restOn) return; restOn = true; setTimeout(restNext, 250); }
+    if (rest.length) { if (ph[0].complete && ph[0].naturalWidth) restGo(); else { ph[0].addEventListener('load', restGo, { once: true }); ph[0].addEventListener('error', restGo, { once: true }); setTimeout(restGo, 6000); }
+      op.addEventListener('pointerdown', function () { restOn = true; restNext(true); }, { once: true, passive: true }); }
     // Dec 13 (Zale 16:43): never put the words on the face. Each photo is framed so the face sits clear of the headliner stack; when the
     // photo has no room to slide, the stack moves to the other side. Face points come from focus-tall.json (data-f = "x y" percent).
     function frame() {
@@ -500,7 +528,7 @@
         im.style.transform = 'translate(' + best[3].toFixed(0) + 'px,' + best[4].toFixed(0) + 'px) scale(' + (best[1] / w).toFixed(4) + ',' + (best[2] / h).toFixed(4) + ')';
       });
     }
-    [].forEach.call(ph, function (im) { if (!im.complete) im.addEventListener('load', frame); });
+    [].forEach.call(ph, function (im) { im.addEventListener('load', frame); });
     frame(); addEventListener('resize', frame);
     /* Dec 21 (design_studio-988, Zale 11:11 and 08:49): each hero photo carries its lead's face point (data-fc, placed by eye by Design
        Studio). The photo slides so the face lands about a third in from the left and a third down, left of the names; a tall frame whose
@@ -517,7 +545,7 @@
         im.style.transform = z > 1.01 ? 'scale(' + z.toFixed(3) + ')' : ''; im.style.transformOrigin = z > 1.01 ? '100% ' + Math.round(fy2) + 'px' : '';
       });
     }
-    [].forEach.call(op.querySelectorAll('img.ss-ph[data-fc]'), function (im) { if (!im.complete) im.addEventListener('load', heroFace); });
+    [].forEach.call(op.querySelectorAll('img.ss-ph[data-fc]'), function (im) { im.addEventListener('load', heroFace); });
     heroFace(); addEventListener('resize', heroFace); setTimeout(heroFace, 400);
     try { new ResizeObserver(heroFace).observe(op); } catch (x) {}   /* a page built hidden places its photos when it first shows */
     // Dec 16 20:40 (Zale, approved 2018 mock): lower left under the year lockup, the act on the photo: style, name, its one-line story
@@ -528,7 +556,8 @@
     fillNow(ph[c]);
     /* Dec 21 (ds-924, Zale 00:57): the hero swipes; Studio's 0014 drags the photo and calls op.__go(+1 | -1), which steps once and restarts the clock */
     var per = op.classList.contains('o27') ? 4000 : 7000, still = !(ph.length > 1) || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    function tick() { if (!op.isConnected) { clearInterval(iv); return; } if (!op.getClientRects().length || document.hidden) return;   /* Dec 20 22:06 (ds-885): a hidden or prebuilt page never advances, so the first photo seen is the first slide */
+    function tick() { if (!op.isConnected) { clearInterval(iv); return; } if (!op.getClientRects().length || document.hidden || window.__lxHeroHold) return;   /* Dec 24 (ds-1216): __lxHeroHold = a finger is down on the opening page; the photo waits */   /* Dec 20 22:06 (ds-885): a hidden or prebuilt page never advances, so the first photo seen is the first slide */
+      if (!ph[(c + 1) % ph.length].naturalWidth) return;   /* the next photo is still on its way: this one stays up */
       step(1); }
     op.__go = function (d) { if (ph.length < 2) return; step(d < 0 ? -1 : 1); clearInterval(iv); if (!still) iv = setInterval(tick, per); };
     if (!still) iv = setInterval(tick, per);
@@ -657,7 +686,7 @@
       sch.innerHTML = '<div class="pkpl-sgg" style="--sw:' + SW + 'px;--ph:' + PH + 'px"><div class="pkpl-sgi" style="width:' + (SW + GW) + 'px">' + hh.map(function (k) {
         var rs = R2.filter(function (q) { return q.h === k && q.z.d in OFF; }).sort(function (a, b) { return a.z.d === b.z.d ? mn(a.z.s) - mn(b.z.s) : a.z.d < b.z.d ? -1 : 1; });
         return '<div class="pkpl-sgw' + (rs.length ? '' : ' off') + '"><span class="pkpl-sgs"><i class="pkpl-sge" style="--em:url(i/embl/' + k + '-line.svg)" aria-hidden="true"></i><b>' + esc(D.hoods[k].n) + '</b></span><div class="pkpl-sgl" style="width:' + GW + 'px">' + nights + rs.map(function (q) {
-          var A = (D.artists || {})[q.z.a] || {}, nm = A.n || q.z.a, x = px(q, q.z.s), w = Math.max(64, (q.z.e ? px(q, q.z.e) : x + PH) - x - 4), pc = cards.filter(function (y) { return y.dataset.an === nm; })[0], pim = pc && pc.querySelector('img'), ph = (pim && pim.getAttribute('src')) || A.i || PH27[q.z.a] || '', pp = (pim && pim.style.objectPosition) || '';   /* Dec 20 00:08 (Zale via ds-790/791): every set shows the act's lineup photo and crop point, replacing the Dec 16 text-only lock */   /* Dec 16 16:00 LOCKED (Zale): Schedule cards are text only, the star top right; photos were unreadable */
+          var A = (D.artists || {})[q.z.a] || {}, nm = A.n || q.z.a, x = px(q, q.z.s), w = Math.max(64, (q.z.e ? px(q, q.z.e) : x + PH) - x - 4), pc = cards.filter(function (y) { return y.dataset.an === nm; })[0], pim = pc && pc.querySelector('img'), ph = (pim && (pim.getAttribute('src') || pim.getAttribute('data-lzs'))) || A.i || PH27[q.z.a] || '', pp = (pim && pim.style.objectPosition) || '';   /* Dec 20 00:08 (Zale via ds-790/791): every set shows the act's lineup photo and crop point, replacing the Dec 16 text-only lock */   /* Dec 16 16:00 LOCKED (Zale): Schedule cards are text only, the star top right; photos were unreadable */
           return '<div class="pkpl-sgc' + (String(q.z.id) === SHL ? ' hl' : '') + (w < 100 ? ' sm' : '') + (ph ? ' ph' : '') + (multi ? ' lc' : '') + '" data-sid="' + esc(q.z.id) + '" data-d="' + esc(q.z.d) + '" style="left:' + x + 'px;width:' + w + 'px;--lc:' + (LUC[q.z.l] || '#D9B53A') + '">' + (ph ? '<img class="pkpl-sgp" src="' + esc(ph) + '" alt="" loading="lazy" decoding="async"' + (pp ? ' style="object-position:' + esc(pp) + '"' : '') + '>' : '') + '<span class="pkpl-sgnm">' + (A.i ? '<img class="pkpl-sgf" src="' + esc(A.i) + '" alt="" loading="lazy" decoding="async">' : '') + '<button type="button" class="pkpl-gsa' + (nm.length > 26 ? ' xl' : nm.length > 16 ? ' lg' : '') + '" data-l27p="' + esc(q.z.a) + '">' + esc(nm) + '</button></span><span class="pkpl-sgt">' + esc(rng(q.z.s, q.z.e)) + '</span>' + starB(D, q, nm) + '</div>';
         }).join('') + '</div></div>';
       }).join('') + '</div></div>' + (R2.length ? '' : '<p class="lu27n">Nothing on these lineups.</p>');
@@ -1045,9 +1074,10 @@
       var st = document.createElement('style'); st.id = 'lx-ds-glass'; st.textContent = out.join('\n'); R.appendChild(st);
     }
     var BL = null;
-    function blLoad() { if (!BL) BL = fetch('lx/blurbs.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); BL.then(function (d) { BL._d = d || {}; }); return BL; }
+    var AFTER = window.__lxAfterHero || function (f) { f(); };   /* Site QA -22: the tiles' lines and clip list (25 KB) come after the first photo */
+    function blLoad() { if (!BL) BL = new Promise(AFTER).then(function () { return fetch('lx/blurbs.json'); }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); BL.then(function (d) { BL._d = d || {}; }); return BL; }
     var PV = null;
-    function pvLoad() { if (!PV) PV = fetch('lx/pv_clips.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); return PV; }
+    function pvLoad() { if (!PV) PV = new Promise(AFTER).then(function () { return fetch('lx/pv_clips.json'); }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); return PV; }
     function pvKey(u) { u = String(u || ''); var m = u.match(/(?:youtu\.be\/|[?&]v=|youtube\.com\/embed\/)([\w-]{11})/); if (m) return 'Y' + m[1]; m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/); return m ? 'V' + m[1] + (m[2] ? '/' + m[2] : '') : ''; }
     document.querySelectorAll('.ss-op').forEach(function (op) {
       if (op.classList.contains('gl')) return;
@@ -1090,11 +1120,11 @@
           var pb = ON.querySelector('.gl-p'); pb.hidden = !n || !cardOf(n); pb.setAttribute('aria-label', 'Play ' + n); }
         var m = api(); if (m) { var T = m.title(), f = T.title !== 'All music' && T.title !== 'Everything' ? T.title + (T.more ? ' ' + T.more : '') : '', vis = [].filter.call(lu.querySelectorAll('.ss-c[data-an]' + (y27 ? '[data-lu="music"]' : '')), function (x) { return !x.hidden; }),
             lc = (f ? f + ' \u00b7 ' + vis.length : vis.length + ' acts'), le = C.querySelector('.gl-lc'); if (le.textContent !== lc) le.textContent = lc;
-          if (y27) { var nh = '<p class="gl-nk">' + esc2(f || 'The 2027 Lineup') + '</p>' + vis.slice(0, 12).map(function (x) { return '<b>' + esc2(x.dataset.an) + '</b>'; }).join(''); if (NM._h !== nh) { NM._h = nh; NM.innerHTML = nh; } } }
+          if (y27) { var nh = '<p class="gl-nk">' + esc2(f || 'The 2027 Lineup') + '</p>' + vis.slice(0, 24).map(function (x) { return '<b>' + esc2(x.dataset.an) + '</b>'; }).join(''); if (NM._h !== nh) { NM._h = nh; NM.innerHTML = nh; } } }
         if (C.offsetHeight) op.style.setProperty('--gl-ch', C.offsetHeight + 'px');
         C.querySelector('.gl-sh').hidden = !SH;
       }
-      function play() { var c = cardOf(cur); if (c) c.click(); }
+      function play() { var c = cardOf(cur); if (c) { window.__lxHeroGo = Date.now(); c.click(); } }   /* Zale Dec 24 22:02: a hero's play button starts the series; it never opens a page that waits for a second play */
       function toList(then) { try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { lu.scrollIntoView(true); } if (then) setTimeout(then, 500); }   /* the app scrolls a container, not the window */
       C.addEventListener('click', function (e) {
         var sb = e.target.closest('.gl-sh2'); if (sb) { e.stopPropagation(); var su = location.href, st = y27 ? 'The 2027 Lineup \u00b7 Pickathon' : 'Pickathon ' + yr;
