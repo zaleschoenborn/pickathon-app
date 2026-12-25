@@ -2111,10 +2111,10 @@
   var FRL = /*@FRONTLINES*/null || {};
   /* The opening page's ten best-of slides (Zale Dec 24 10:09 "Yes" to a wider mix; Studio -1191: mix the guides early). Each is a place in one guide;
      a slide with its own photo uses Photo Catalog's pick (photo_catalog-508), the others take that place's lead photo in that guide. */
-  var FRS = [['galaxy', 'Music'], ['courtyard', 'DJs'], ['woods', 'Music'], ['curation', 'Food', 'i/gms27/pho-0039569.webp', '68% 60%', '2025'], ['paddock', 'Music'],
+  var FRS = [['galaxy', 'Music'], ['courtyard', 'DJs'], ['woods', 'Music'], ['curation', 'Food', 'i/gms27/pho-0039569.webp', '68% 60%', '2025'], ['paddock', 'Music', 'i/fs27/pho-0047378.webp', '62% 45%', '2026', 'Marcos Valle'],
     ['refuge', 'Wellness', 'i/gms27/pho-0044638.webp', '62% 40%', '2026'], ['cherryhill', 'Music'], ['market', 'DJs', 'i/gms27/pho-0049462.webp', '40% 50%', '2026'], ['grove', 'Music'], ['coyote', 'Family']];
   function glFrontS() {
-    return FRS.map(function (f) { var k = f[0], x = f[1], g = glGal(x, k), z = f[2] ? { i: f[2], p: f[3], y: f[4], who: '' } : (g.filter(function (q) { return q.lead; })[0] || g[0]);
+    return FRS.map(function (f) { var k = f[0], x = f[1], g = glGal(x, k), z = f[2] ? { i: f[2], p: f[3], y: f[4], who: f[5] || '' } : (g.filter(function (q) { return q.lead; })[0] || g[0]);
       if (!z || !glNm(k)) { x = glMain(k); if (!x) return null; g = glGal(x, k); z = g.filter(function (q) { return q.lead; })[0] || g[0]; }
       return z ? { i: z.i, p: z.p, y: z.y, who: z.who, k: k, x: x, ln: FRL[k + '|' + x] || '' } : null; }).filter(Boolean);
   }
