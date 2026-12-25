@@ -5610,8 +5610,15 @@ window.pkClimbRank = function (C, dd) {
            a Summer camp card opens its own Farm guide (window.__pkGlass.xp with the card's experience key, exactly as written) */
         var xe = xc.xe;
         homeKeepSpot(b);
+        /* Dec 24 (design_farm-437): the Farm's own hook opens the guide; the tile hunt below is only the fallback (Camping, or an older Farm) */
+        var xk = xe === 'Architecture' ? 'art' : String(xe).toLowerCase(),
+          xh = false;
+        try {
+          xh = !!(window.__pkFarmGuide && window.__pkFarmGuide(xk));
+        } catch (x) {}
         if (window.__pkGoFarm) window.__pkGoFarm();
         else go('hoods');
+        if (xh) return;
         (function w(n) {
           /* the Farm's own guide picker button for this experience (data-xp), so it opens exactly as a tap there does */
           /* Dec 23 (Zale 13:18): the Farm's guide tiles are the glass card's now (button.pkgl-xp, data-glx); the older data-xp
