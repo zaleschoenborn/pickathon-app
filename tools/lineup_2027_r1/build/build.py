@@ -1914,12 +1914,19 @@ if os.path.exists(ROOT + 'ext/settiles/set_tile_photos_dec11.csv'):
             _PCSET[(_pcn(_r['act']), _r['year'], _pcn(_r['stage']))] = ('ext/settiles/%s.jpg' % _r['pho_id'], _r['kind'])
 # Dec 19 (ds-567/571, photo_catalog-413/415): tiles and hero from Photo Catalog's artist_photos (slot=set rank 1 = the tile pick, slot=portrait rank 1 = the hero), web copies named by PHO id
 _AP = {}; _APP = {}; _CROP = {}
+# Dec 25: the web copies in ext/tilepho are not kept with the code. A photo already published keeps its picture through tilepho_names.json
+# (PHO id -> the file in img/, by width), so a build on a computer without the folder picks the same photos instead of older ones.
+_TPN = json.load(open(ROOT + 'tilepho_names.json')) if os.path.exists(ROOT + 'tilepho_names.json') else {}
+def _tph(pho, w):
+    f_ = _TPN.get(pho, {}).get(str(w))
+    if f_ and os.path.exists(OUT + 'img/' + f_): return 'img/' + f_
+    return img('ext/tilepho/%s.jpg' % pho, w) if os.path.exists(ROOT + 'ext/tilepho/%s.jpg' % pho) else ''
 _apf = ROOT + '../../../work_ap/artist_photos_ALL.csv'
 _apf = os.environ.get('PK_ARTIST_PHOTOS', '/mnt/user-data/uploads/All Pickathon Photos--_catalogs/work/photo_catalog/artist_photos/artist_photos_ALL.csv')
 _crf = os.environ.get('PK_PHOTO_CROP', '/mnt/user-data/uploads/All Pickathon Photos--_catalogs/work/photo_catalog/site_scores_dec06/photo_crop_v1_draft1.csv')
 if os.path.exists(_apf):
     for _r in csv.DictReader(open(_apf, encoding='utf-8-sig')):
-        if not os.path.exists(ROOT + 'ext/tilepho/%s.jpg' % _r['pho_id']): continue
+        if not _tph(_r['pho_id'], 520 if _r['slot'] == 'set' else 1000): continue
         if _r['slot'] == 'set': _AP.setdefault((_r['art_id'], _r['year']), []).append((int(_r['rank'] or 9), _r['pho_id'], _r['place']))
         elif _r['slot'] == 'portrait': _APP.setdefault(_r['art_id'], []).append((int(_r['rank'] or 9), _r['pho_id']))
 if os.path.exists(_crf):
@@ -2707,7 +2714,7 @@ if STREAM_HOME:
             _art = _LKA.get(_nk(name))
             for _rk, _ph, _pl in sorted(_AP.get((_art, y_), [])):
                 if _rk == 1 and (not g['p'] or not _pl or (_w2(_pl) & _w2(g['p']))) :
-                    _pu = img('ext/tilepho/%s.jpg' % _ph, 520); c_.append((_pu, _crop(_ph, 'tall'), 'catalog pick')); _PHO_OF[id(g)] = (_ph, _pu)
+                    _pu = _tph(_ph, 520); c_.append((_pu, _crop(_ph, 'tall'), 'catalog pick')); _PHO_OF[id(g)] = (_ph, _pu)
                     break
             sp = _SETPH.get('%s|%s|%s' % (_slug(name), y_, g['p'].lower())) if g['p'] else None
             if sp and os.path.exists(ROOT + sp): c_.append((img(sp, 520), '50% 35%', 'set photo'))
@@ -2886,7 +2893,7 @@ if STREAM_HOME:
         elif _hp:   # Dec 19 (ds-571): the best portrait (rank 1 first) with its wide crop; never a tile pick
             _tp = {v_[0] for v_ in _PHO_OF.values()}
             _hp = [x_ for x_ in _hp if x_[1] not in _tp] or _hp
-            h += '<img class="ap2-hp" src="%s" alt="" data-pho="%s" style="object-position:%s">' % (img('ext/tilepho/%s.jpg' % _hp[0][1], 1000), _hp[0][1], _crop(_hp[0][1], 'wide'))
+            h += '<img class="ap2-hp" src="%s" alt="" data-pho="%s" style="object-position:%s">' % (_tph(_hp[0][1], 1000), _hp[0][1], _crop(_hp[0][1], 'wide'))
         elif pic: h += '<img class="ap2-hp" src="%s" alt="" style="%s">' % (pic.group(1), pic.group(2))
         h += '<div class="ap2-hfade"></div>' + (star.group(0) if star else '')
         h += '<div class="ap2-htx"><h1>%s</h1><p class="ap2-meta">%d Pickathon%s &middot; %s%s%s</p>' % (
