@@ -2662,7 +2662,10 @@
         (buy
           ? '<button type="button" class="t8-link t8-wk" data-a="wknd">Your weekend: what to pack, getting there and home</button>'
           : '<p class="t8-h">Your weekend</p>' + planSecs(r)) +
-        '</div>'
+        '</div>' +
+        /* Dec 24 (Zale 22:01, "keep it fixed"): on phones Review uses the same frame as every other step. The total and the gold
+           button sit in the fixed bar; the copy inside the order card is for laptops only (1068 hides it on phones) */
+        bar8(cta, !!o.ready, 'checkout')
       );
     }
     return (
@@ -6024,7 +6027,7 @@
   /* Dec 23 (Zale 17:07, laptops): where a step's choices scroll inside the pane, mark the scroller while more is below (t8-below: 1068
      fades its foot), so nobody misses that there is more */
   function paneMore() {
-    var L = document.querySelectorAll('#tk7 .t8-2p .t8-body');
+    var L = document.querySelectorAll('#tk7 .t8-2p .t8-body, #tk7 .t8-p-plan .t8-body'); /* Dec 24: Review on phones scrolls inside too */
     for (var i = 0; i < L.length; i++) L[i].classList.toggle('t8-below', L[i].scrollHeight - L[i].scrollTop - L[i].clientHeight > 6);
   }
   window.addEventListener(

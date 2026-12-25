@@ -3455,3 +3455,44 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   text-wrap: balance;
 }
 
+
+/* Home's copy of the Tickets rule (the trimmer never sees a saved order). Dec 24 (Zale 22:01: Review scrolled on his phone and broke the pattern): on phones and upright tablets Review is the same fixed
+   frame as the other steps. Photo on top, the total and the gold button in the fixed bar, and only the order in between scrolls
+   when it is long. The total and button inside the order card are the laptop layout's. */
+@media (max-width: 1023px) {
+  #tk7 .t8-page.t8-p-plan {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - var(--pk-navh, 0px));
+    overflow: hidden;
+  }
+  #tk7 .t8-page.t8-p-plan .t8-grid,
+  #tk7 .t8-page.t8-p-plan .t8-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  #tk7 .t8-page.t8-p-plan .t8-hero {
+    flex: 0 0 auto;
+    height: clamp(170px, 31dvh, 264px);
+  }
+  #tk7 .t8-page.t8-p-plan .t8-body {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  #tk7 .t8-page.t8-p-plan .t8-askl {
+    flex: 0 0 auto;
+  }
+  #tk7 .t8-page.t8-p-plan .t8-below {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+  }
+  #tk7 .t8-page.t8-p-plan .t8-obox > .t8-tt,
+  #tk7 .t8-page.t8-p-plan .t8-obox > .t8-go {
+    display: none;
+  }
+}
