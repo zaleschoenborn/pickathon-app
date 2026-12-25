@@ -35,6 +35,8 @@ def web_copy(src, name):
 
 # where the year's line is about another set of the same act, Copy's words for this series (copy_review-666)
 # the film's own frame beats the held photo here (a posed portrait, not the session): looked at side by side, Dec 25
+# crop points corrected by eye on a phone (the singer was cut out); Photo Catalog told
+POS_HERE = {'PHO-0022149': '51% 15%'}
 KEEP_FRAME = {('On The Farm Sessions', 'Hurray For The Riff Raff', '2022')}
 HOOK_HERE = {('Slab Sessions', 'ART-001307', '2019'): 'Six years before an arena in Stockholm.'}
 
@@ -85,6 +87,8 @@ def main():
             si = shows.index(s); ep = [e for e in w['e'] if e[3] == si and e[4] >= 0 and w['ar'][e[4]][0] == a and str(e[2]) == y]
             if not ep: continue
             e = ep[0]; d = {'u': e[0], 'act': a, 'slug': w['ar'][e[4]][1], 'song': e[1], 'year': y, 'episode': e[8]}; photo(d, r); slides.append(d)
+        for x in slides:
+            if x.get('img', '').split('/')[-1][:-4] in POS_HERE: x['pos'] = POS_HERE[x['img'].split('/')[-1][:-4]]
         out[s] = {'slides': slides}
     # replacements to ask Photo Catalog for: the next acts of the series (episode order) with a wide ranked photo on that stage
     if os.path.exists(RANK):
