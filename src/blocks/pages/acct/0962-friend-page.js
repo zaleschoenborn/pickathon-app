@@ -1,12 +1,9 @@
 /* friend-page: what a friend sees when they open a shared link: a five (#top3=), a bingo card (&bg=), a weekend (&st= set ids) or years (#yrs=). The sharer's picks first, then two actions; "Make mine" remembers the friend so My Pickathon can show where the two overlap (0966). Zale, Dec 25 2026. */
 (function () {
   var css =
-    /* the title sits beside the round Back button, never under it (same fix as the Schedule, design_lineup_watch-552) */
-    'html.pk-apptop:not(.ds-base) #root .pk-mineh1{display:flex;align-items:center;min-height:44px!important;margin-top:-12px!important;padding:0 100px 0 54px!important;box-sizing:border-box}@media (max-width:480px){html.pk-apptop:not(.ds-base) #root .pk-mineh1{font-size:27px!important}}' +
     'html.pk-friend .pk-mine>*:not(#pk-friend):not(.keep){display:none!important}#pk-friend:empty{display:none}' +
     '#pk-friend{padding-bottom:120px}' + /* room to scroll the two buttons above the cookie bar */
     '#pk-friend .ff-h{margin:0;font-family:var(--ds-font-display);font-weight:400;font-size:34px;line-height:1.08;letter-spacing:.02em;color:var(--ds-text)}' +
-    'html.pk-apptop:not(.ds-base) #pk-friend .ff-h{padding:52px 0 0}' +
     '#pk-friend .ff-s{margin:8px 0 16px;font-size:17px;color:var(--ds-text-2)}' +
     '.ff-bi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:460px}.ff-bi div{display:flex;align-items:center;justify-content:center;aspect-ratio:1;min-width:0;padding:6px;border-radius:var(--ds-r-media);border:1px solid var(--ds-line);background:var(--ds-bg-raised);color:var(--ds-text);font-weight:800;font-size:16px;line-height:1.15;text-align:center;overflow-wrap:anywhere}.ff-bi .f{border-color:var(--ds-gold);color:var(--ds-gold);font-family:var(--ds-font-display);font-weight:400}' +
     '#root#root#root#root #pk-friend .ff-bi .f{text-transform:uppercase;font-family:var(--ds-font-display)!important}.ff-im{position:absolute;inset:0;background-size:cover;background-position:50% 22%}' +
@@ -151,7 +148,7 @@
       B;
     if (q.kind === 'bingo') {
       T = 'lineup bingo';
-      S = 'Eight guesses for 2027. What are yours?';
+      S = window.__pkBingo && window.__pkBingo.lineup() ? 'Guesses made before the lineup came out.' : 'Guesses only: the 2027 lineup isn’t out yet. What are yours?';
       B = square(q.bg);
     } else if (q.kind === 'schedule') {
       T = 'Pickathon weekend';
@@ -169,7 +166,7 @@
     var h = '<h1 class="ff-h">' + own + ' ' + T + '</h1><p class="ff-s">' + S + '</p>' + B;
     return (
       h +
-      '<div class="ff-b"><button type="button" class="pk-cta pri" data-ff="tix">See 2027 tickets</button><button type="button" class="pk-cta pri sec" data-ff="mine">Make mine</button></div>'
+      '<div class="ff-b"><button type="button" class="pk-cta pri" data-ff="mine">Make mine</button><button type="button" class="pk-cta pri sec" data-ff="tix">See 2027 tickets</button></div>' /* user_testing-56: people reached for Make mine first */
     );
   }
   /* the act's own photo from that year; no photo leaves a plain card, never a broken picture */
