@@ -1219,8 +1219,11 @@
 <section class="pk-mine" style="{{wrapTop}}">
 <div id="pk-friend" data-pk-own="1"></div>
 <h1 class="pk-mineh1" style="{{h1Page}}">{{mineH1}}</h1>
-<p style="margin: 6px 0 14px; color: var(--ds-text-2)">{{mine.sub}}</p>
+<p class="pk-minesub" style="margin: 6px 0 14px; color: var(--ds-text-2)">{{mine.sub}}</p>
+<div id="pk-prev" data-pk-own="1"></div>
 <div id="pk-bingo" data-pk-own="1"></div>
+<div id="pk-lead" data-pk-own="1"></div>
+<div id="pk-pal" data-pk-own="1"></div>
 <div id="pk-acct" data-pk-own="1"></div>
 <sc-if value="{{mine.hasFriend}}" hint-placeholder-val="{{false}}"><section aria-label="A friend's plan" style="margin: 0 0 18px; padding: 16px 18px; border-radius: 16px; background: var(--ds-bg-deep); border: 1px solid var(--ds-gold); max-width: 760px"><p style="margin: 0 0 10px; font-weight: 800; font-size: 17px">{{mine.friendLine}}</p><div style="display: grid; gap: 6px; margin-bottom: 12px"><sc-for list="{{mine.friendRows}}" as="fw" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--ds-bg-raised)"><span style="flex: 1 1 auto; min-width: 0"><span style="display: block; font-weight: 700">{{fw.name}}</span><span class="pkp-mono" style="display: block; font-size: 13px; color: var(--ds-text-3)">{{fw.when}}</span></span><span style="{{fw.tagStyle}}">{{fw.tag}}</span><sc-if value="{{fw.canAdd}}" hint-placeholder-val="{{true}}"><button class="ds-tab" type="button" onClick="{{fw.add}}" aria-label="Add {{fw.name}} to mine" style="flex: none; min-height: 44px; padding: 0 12px; border-radius: 4px; border: 0; background: var(--ds-text); color: #12160F; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">+ Add</button></sc-if></div></sc-for></div><div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="pk-sch-fix pk-sqb" onClick="{{mine.friendAdd}}">Add all to mine</button><sc-if value="{{mine.friendGrid}}" hint-placeholder-val="{{false}}"><button type="button" class="pk-sch-fix pk-sqb" onClick="{{mine.friendToGrid}}">See it on the schedule</button></sc-if><button type="button" class="pk-sch-fix pk-sqb" onClick="{{mine.friendKeep}}">{{mine.friendKeepLabel}}</button><button type="button" class="ds-iconbtn pk-money ds-pb-gold" onClick="{{mine.friendTix}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: #F2B33D; color: #12160F; font: inherit; font-weight: 800; cursor: pointer">{{mine.friendTixLabel}}</button><button type="button" class="pk-sch-fix pk-sqb" onClick="{{mine.friendDismiss}}">Close</button></div></section></sc-if>
 <sc-if value="{{mine.early}}" hint-placeholder-val="{{false}}"><section class="pk-wp pk-wq" aria-label="Your weekend plan"><p class="pk-mx"><b>{{mine.earlyT}}.</b></p><button type="button" class="pk-wl" onClick="{{mine.earlyGo}}">{{mine.earlyBtn}} →</button></section></sc-if>
@@ -1317,7 +1320,7 @@
 <style id="pk-tablet">/*@src blocks/0930-pk-tablet.css*/</style>
 <script>/*@src blocks/0940-pk-star.js*/</script>
 <script>/*@src blocks/0950-pk-five.js*/</script>
-<script>/*@src blocks/0960-pk-sg.js*/</script><script>/*@src blocks/0962-friend-page.js*/</script><script>/*@src blocks/0964-lineup-bingo.js*/</script><script>window.__pkLoad&&__pkLoad(44)</script>
+<script>/*@src blocks/0960-pk-sg.js*/</script><script>/*@src blocks/0962-friend-page.js*/</script><script>/*@src blocks/0964-lineup-bingo.js*/</script><script>/*@src blocks/0966-my-stage.js*/</script><script>window.__pkLoad&&__pkLoad(44)</script>
 <script>/*@src blocks/0970-pk-acct.js*/</script>
 <script>/*@src blocks/0980-pk-fit2.js*/</script>
 

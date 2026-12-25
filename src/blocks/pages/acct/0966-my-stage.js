@@ -1,0 +1,466 @@
+/* my-stage: what leads My Pickathon through the year, one stage at a time (Zale, Dec 25 2026): bingo, then the 2027 five, then the weekend five, and past summers. Under each, "You and Sam" shows where you and the friend whose link you opened overlap. OFF unless window.__pkMode.mineStage names a stage. A preview with a made-up fan opens at ?mine=preview#/mine and never touches the visitor's own stars. */
+(function () {
+  var F = window.__pkFriend,
+    B = window.__pkBingo,
+    esc = F.esc,
+    STAGES = ['bingo', 'lineup', 'schedule', 'past'];
+  var css =
+    '#pk-prev:empty,#pk-lead:empty,#pk-pal:empty{display:none}html[data-pkst] .pk-minesub{display:none}html[data-pkst=lineup] #pk-stars2 .mf,html[data-pkst=schedule] #pk-stars2 .mf{display:none}html[data-pkst] .pk-mineh1{margin-bottom:14px}' +
+    '#pk-lead,#pk-pal{margin:0 0 32px}#pk-lead h2,#pk-pal h2{margin:0}#pk-lead .le-s,#pk-pal .le-s{margin:6px 0 14px;font-size:16px;color:var(--ds-text-2)}#pk-lead .pk-cta,#pk-pal .pk-cta,#pk-bingo>.pk-cta{width:100%;max-width:420px;margin:16px 0 0}' +
+    '#pk-lead .le-e{margin:0 0 4px;padding:18px 16px;max-width:760px;border:1px dashed var(--ds-line);border-radius:var(--ds-r-media);color:var(--ds-text-2);font-size:16px}' +
+    '#pk-pal{max-width:760px;padding:18px 16px 20px;border-radius:var(--ds-r-box);background:var(--ds-bg-deep);border:1px solid var(--ds-line)}#pk-pal .pa-l{margin:8px 0 0;font-size:18px;line-height:1.35;font-weight:800;color:var(--ds-text)}#pk-pal .ff-g,#pk-pal .ff-r,#pk-pal .ff-y{margin-top:14px}#pk-pal .ff-g[data-c="1"]{max-width:420px}' +
+    '#pk-prev{margin:0 0 20px}#pk-prev p{margin:0 0 8px;font-size:14px;color:var(--ds-text-2)}#pk-prev .pv{display:flex;flex-wrap:wrap;gap:6px}#root#root#root#root #pk-prev .pv button{width:auto;min-height:44px;margin:0;padding:0 14px;border-radius:var(--ds-r-chip);border:2px solid #6A6163;background:transparent;color:var(--ds-text);font:inherit;font-size:15px;font-weight:700;cursor:pointer}#root#root#root#root #pk-prev .pv button[aria-current=true]{border-color:var(--ds-gold);color:var(--ds-gold)}';
+  function app() {
+    return window.__pkApp || null;
+  }
+  function data() {
+    var a = app();
+    return (a && a.state && a.state.data) || {};
+  }
+  function J(k, d) {
+    try {
+      return JSON.parse(localStorage.getItem(k) || 'null') || d;
+    } catch (e) {
+      return d;
+    }
+  }
+
+  /* ---------- the preview: a made-up fan and a made-up friend, held in memory ---------- */
+  var P = null;
+  var ME5 = ['44354', '44372', '44353', '44389', '44367'],
+    SAM5 = ['44354', '44371', '44370', '44367', '44352'],
+    MYBG = ['Big Thief', 'Khruangbin', 'Black Pumas', 'Tyler Childers', '', 'Billy Strings', 'Sierra Ferrell', 'Kevin Morby', 'Alela Diane'],
+    SAMBG = ['Khruangbin', 'Billy Strings', 'Geese', 'Courtney Barnett', 'Ty Segall', 'Big Thief', 'Quasi', 'Fruit Bats'],
+    STEPS = [['bingo', 'Bingo'], ['reveal', 'Lineup day'], ['lineup', '2027 five'], ['schedule', 'Weekend'], ['past', 'Past summers']];
+  function names(ids) {
+    return ids
+      .map(F.setInfo)
+      .filter(Boolean)
+      .map(function (z) {
+        return z.n;
+      });
+  }
+  function sam(step) {
+    var q = { who: 'Sam' };
+    if (step === 'bingo' || step === 'reveal') q.bg = SAMBG;
+    else if (step === 'schedule') q.sets = SAM5;
+    else if (step === 'past') q.yrs = ['2011', '2014', '2018', '2019', '2023'];
+    else
+      q.top3 = names(SAM5).map(function (n) {
+        return [n, '2027'];
+      });
+    return q;
+  }
+  (function () {
+    var m = /[?&]mine=(\w+)/.exec(location.search || '');
+    if (!m) return;
+    var s = m[1];
+    P = {
+      step: STEPS.some(function (x) {
+        return x[0] === s;
+      })
+        ? s
+        : 'bingo',
+      fr: false,
+    };
+  })();
+  function step(s) {
+    P.step = s;
+    P.fr = false;
+    F.show(null);
+    if (s === 'bingo') B.test(null, { c: MYBG.slice(0, 7).concat('', ''), lock: false });
+    else if (s === 'reveal') B.test(['Khruangbin', 'Sierra Ferrell', 'Kevin Morby'], { c: MYBG.slice(), lock: true });
+    else B.test(null, null, true);
+    window.__pkStage.paint();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- what this person has ---------- */
+  function stage() {
+    if (P) return P.step === 'reveal' ? 'bingo' : P.step;
+    var s = (window.__pkMode && window.__pkMode.mineStage) || '';
+    return STAGES.indexOf(s) >= 0 ? s : '';
+  }
+  function pile(kind) {
+    return (window.__pkStar && window.__pkStar.all ? window.__pkStar.all() : []).filter(function (z) {
+      return z.kind === kind;
+    });
+  }
+  /* the bands of the 2027 five: starred bands, then the bands of starred sets; their own order from Edit my five wins */
+  function acts() {
+    if (P) return names(ME5);
+    var pick = (window.__pkFive && window.__pkFive.chosen ? window.__pkFive.chosen() : []).filter(function (z) {
+      return z.kind === 'act';
+    });
+    var L = pick.concat(pile('act')).map(function (z) {
+        return z.n;
+      }),
+      S = pile('set')
+        .map(function (z) {
+          return F.setInfo(z.id);
+        })
+        .filter(Boolean)
+        .map(function (z) {
+          return z.n;
+        });
+    return L.concat(S)
+      .filter(function (n, i, a) {
+        return n && a.indexOf(n) === i;
+      })
+      .slice(0, 5);
+  }
+  function sets() {
+    if (P) return ME5;
+    return pile('set')
+      .map(function (z) {
+        return F.setInfo(z.id);
+      })
+      .filter(Boolean)
+      .slice(0, 5)
+      .map(function (z) {
+        return z.id;
+      });
+  }
+  function years() {
+    if (P) return ['2014', '2016', '2018', '2022', '2024'];
+    var a = app();
+    return ((a && a.state.myYears) || [])
+      .map(String)
+      .filter(function (y) {
+        return /^\d{4}$/.test(y);
+      })
+      .sort();
+  }
+  function guesses() {
+    var c = B.card().c;
+    return c.slice(0, 4).concat(c.slice(5)).filter(Boolean);
+  }
+  function pal() {
+    var q = P ? sam(P.step) : J('pk-pal', null);
+    if (!q) return null;
+    return F.read({
+      who: q.who,
+      top3:
+        q.top3 ||
+        (q.acts || []).map(function (z) {
+          return [z.n, z.y];
+        }),
+      yrs: q.yrs,
+      bg: q.bg,
+      sets: q.sets,
+    });
+  }
+
+  /* ---------- the lead of the page ---------- */
+  function cta(k, t, sec) {
+    return '<button type="button" class="pk-cta pri' + (sec ? ' sec' : '') + '" data-le="' + k + '">' + t + '</button>';
+  }
+  function left(n, one, many) {
+    return 5 - n + ' more ' + (5 - n === 1 ? one : many);
+  }
+  function lead(s) {
+    var L, h;
+    if (s === 'lineup') {
+      L = acts();
+      h = '<h2 class="pw-t">Your 2027 five</h2><p class="le-s">' + (L.length === 5 ? 'The bands you’d drive all night for.' : L.length ? 'Star ' + left(L.length, 'band', 'bands') + ' to fill it.' : 'Five bands you can’t miss.') + '</p>';
+      if (L.length)
+        h += F.tiles(
+          L.map(function (n) {
+            return { n: n, y: '2027' };
+          })
+        );
+      return h + (L.length ? cta('lineup', 'Share my five') : '') + (L.length < 5 ? cta('go-lineup', 'Star bands in the lineup', L.length) : '');
+    }
+    if (s === 'schedule') {
+      L = sets();
+      h = '<h2 class="pw-t">Your weekend five</h2><p class="le-s">' + (L.length === 5 ? 'Five sets, one weekend.' : L.length ? 'Star ' + left(L.length, 'set', 'sets') + ' to fill it.' : 'Five sets you’ll be at the front for.') + '</p>';
+      return h + (L.length ? F.rows(L) + cta('schedule', 'Share my weekend') : '') + (L.length < 5 ? cta('go-schedule', 'Star sets in the schedule', L.length) : '');
+    }
+    if (s === 'past') {
+      L = years();
+      h = '<h2 class="pw-t">Your summers</h2><p class="le-s">' + (L.length ? L.length + (L.length === 1 ? ' summer, ' + L[0] : ' summers since ' + L[0]) + '.' : 'Which summers were you here?') + '</p>';
+      return h + (L.length ? F.badges(L) + cta('past', 'Share my summers') : cta('go-past', 'Pick my summers'));
+    }
+    return '';
+  }
+
+  /* ---------- you and your friend: the one clever thing. Both lists are already on this phone; nothing is sent anywhere. ---------- */
+  function andList(a) {
+    return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  }
+  function common(a, b) {
+    var N = b.map(B.norm);
+    return a.filter(function (n) {
+      return N.indexOf(B.norm(n)) >= 0;
+    });
+  }
+  function together(s) {
+    var q = pal();
+    if (!q) return '';
+    var who = q.who || 'your friend',
+      Who = q.who || 'Your friend',
+      C,
+      line = '',
+      body = '';
+    if (q.bg.length && B.card().lock && B.lineup() && (s === 'bingo' || s === 'lineup')) {
+      var hits = function (L) {
+        return common(L, B.lineup()).length;
+      };
+      var me = hits(guesses()),
+        them = hits(q.bg);
+      line = 'You called ' + me + '. ' + Who + ' called ' + them + '.' + (me === them ? ' A tie.' : '');
+    } else if (s === 'bingo' && q.bg.length) {
+      if (!guesses().length) return '';
+      C = common(guesses(), q.bg);
+      line = C.length ? 'You both guessed ' + andList(C) + '.' : 'Not one guess in common so far.';
+    } else if (s === 'lineup' && q.acts.length) {
+      if (!acts().length) return '';
+      C = common(
+        acts(),
+        q.acts.map(function (z) {
+          return z.n;
+        })
+      );
+      line = C.length ? 'You both picked ' + andList(C) + '.' : 'Five different bands each. Trade a few.';
+      if (!C.length && (acts().length < 5 || q.acts.length < 5)) line = 'No bands in common so far.';
+      if (C.length)
+        body = F.tiles(
+          C.map(function (n) {
+            return { n: n, y: '2027' };
+          })
+        );
+    } else if (s === 'schedule' && q.sets.length) {
+      if (!sets().length) return '';
+      C = sets().filter(function (x) {
+        return q.sets.indexOf(x) >= 0;
+      });
+      line = C.length ? 'Meet ' + who + ' at ' + (C.length === 1 ? 'this set.' : 'these ' + C.length + ' sets.') : 'No sets in common so far.';
+      if (C.length) body = F.rows(C);
+    } else if (s === 'past' && q.yrs.length) {
+      if (!years().length) return '';
+      C = years().filter(function (y) {
+        return q.yrs.indexOf(y) >= 0;
+      });
+      line = C.length ? 'You were both here in ' + andList(C) + '. Did you meet?' : 'You two have never been here the same summer. 2027?';
+      if (C.length) body = F.badges(C);
+    } else return '';
+    return '<h2 class="pw-t">You and ' + esc(who) + '</h2><p class="pa-l">' + esc(line) + '</p>' + body + (s === 'bingo' && !B.card().lock ? '' : '<button type="button" class="pk-cta pri sec" data-le="' + s + '">Send ' + (q.who ? esc(q.who) + ' yours' : 'yours back') + '</button>');
+  }
+
+  /* ---------- share: one picture and one link per stage ---------- */
+  function bingoArt(names) {
+    var W = 1080,
+      H = 1920,
+      c = document.createElement('canvas'),
+      g = c.getContext('2d'),
+      logo = new Image();
+    c.width = W;
+    c.height = H;
+    var ready = [
+      new Promise(function (ok) {
+        logo.onload = logo.onerror = ok;
+        logo.src = 'logo27-gold.png';
+      }),
+    ];
+    if (document.fonts && document.fonts.load) ready.push(document.fonts.load('120px "Pickathon 2014"').catch(function () {}), document.fonts.load('800 44px "Bricolage Grotesque"').catch(function () {}));
+    return Promise.all(ready).then(function () {
+      g.fillStyle = '#2B2628';
+      g.fillRect(0, 0, W, H);
+      g.textAlign = 'center';
+      if (logo.width) g.drawImage(logo, (W - (logo.width * 150) / logo.height) / 2, 130, (logo.width * 150) / logo.height, 150);
+      g.fillStyle = '#F2EDE3';
+      g.font = '112px "Pickathon 2014"';
+      g.fillText('LINEUP BINGO', W / 2, 450);
+      g.font = '600 40px "Bricolage Grotesque", sans-serif';
+      g.fillText('My guesses for 2027', W / 2, 520);
+      var S = 296,
+        G = 18,
+        X = (W - S * 3 - G * 2) / 2,
+        Y = 590;
+      names
+        .slice(0, 4)
+        .concat(null, names.slice(4, 8))
+        .forEach(function (n, i) {
+          var x = X + (i % 3) * (S + G),
+            y = Y + Math.floor(i / 3) * (S + G);
+          g.fillStyle = n === null ? '#F2CF62' : '#1C191A';
+          g.beginPath();
+          if (g.roundRect) g.roundRect(x, y, S, S, 24);
+          else g.rect(x, y, S, S);
+          g.fill();
+          g.fillStyle = n === null ? '#2B2628' : '#F2EDE3';
+          if (n === null) {
+            g.font = '64px "Pickathon 2014"';
+            g.fillText('FREE', x + S / 2, y + S / 2 + 22);
+            return;
+          }
+          var px = 46,
+            L;
+          do {
+            g.font = '800 ' + px + 'px "Bricolage Grotesque", sans-serif';
+            L = [''];
+            n.split(' ').forEach(function (w) {
+              var t = (L[L.length - 1] + ' ' + w).trim();
+              if (g.measureText(t).width > S - 32 && L[L.length - 1]) L.push(w);
+              else L[L.length - 1] = t;
+            });
+            px -= 2;
+          } while (
+            px > 24 &&
+            (L.length > 4 ||
+              L.some(function (t) {
+                return g.measureText(t).width > S - 32;
+              }))
+          );
+          px += 2;
+          L.forEach(function (t, j) {
+            g.fillText(t, x + S / 2, y + S / 2 + px * 0.35 + (j - (L.length - 1) / 2) * px * 1.12, S - 24);
+          });
+        });
+      g.fillStyle = '#F2CF62';
+      g.font = '64px "Pickathon 2014"';
+      g.fillText('WHO’S ON YOURS?', W / 2, 1650);
+      g.fillStyle = '#F2EDE3';
+      g.font = '600 34px "Bricolage Grotesque", sans-serif';
+      g.fillText('Aug 5 to 8, 2027 · Pendarvis Farm, Oregon', W / 2, 1722);
+      return c;
+    });
+  }
+  function link(s) {
+    return s === 'bingo' ? F.bingoLink(guesses()) : s === 'schedule' ? F.setsLink(sets()) : s === 'past' ? F.yearsLink(years()) : F.fiveLink(
+      acts().map(function (n) {
+        return { n: n, kind: 'act' };
+      })
+    );
+  }
+  function share(s) {
+    var V = window.__pkFive,
+      L,
+      go = function () {
+        return link(s);
+      };
+    if (s === 'bingo') {
+      L = guesses();
+      return bingoArt(L).then(function (c) {
+        V.view(c, 'mix', [], { link: go, file: 'bingo', text: 'My guesses for the 2027 Pickathon lineup. Who’s on yours?', alt: 'My lineup bingo card: ' + L.join(', ') });
+      });
+    }
+    if (s === 'past') {
+      L = years();
+      var a = app();
+      if (!P && document.querySelector('#pk-past [data-pp="yrs"]')) return document.querySelector('#pk-past [data-pp="yrs"]').click();
+      return V.draw(
+        'mix',
+        L.slice(-5).map(function (y) {
+          return { n: 'Summer ' + y, sub: '', im: ['i/y' + y.slice(2) + '-poster-s.webp', 'i/yb/y' + y.slice(2) + '.webp'] };
+        }),
+        { title: L.length + (L.length === 1 ? ' summer' : ' summers'), kick: 'MY PICKATHON', foot: 'How many for you?' }
+      ).then(function (c) {
+        V.view(c, 'mix', [], { link: go, file: 'summers', text: 'My Pickathon summers. How many have you been to?', alt: 'My Pickathon summers: ' + L.join(', ') });
+      });
+    }
+    var AR = data().artists || {},
+      pic = {};
+    Object.keys(AR).forEach(function (k) {
+      if (AR[k].i && !pic[AR[k].n]) pic[AR[k].n] = AR[k].i;
+    });
+    L =
+      s === 'schedule'
+        ? sets()
+            .map(F.setInfo)
+            .filter(Boolean)
+            .sort(function (x, y) {
+              return x.at < y.at ? -1 : 1;
+            })
+            .map(function (z) {
+              return { n: z.n, sub: z.when + (z.pl ? ' · ' + z.pl : ''), im: z.im ? [z.im] : null };
+            })
+        : acts().map(function (n) {
+            return { n: n, sub: '', im: pic[n] ? [pic[n]] : null };
+          });
+    return V.draw('mix', L, { title: s === 'schedule' ? 'My weekend' : 'My 2027 five', kick: 'MY PICKATHON', foot: s === 'schedule' ? 'Where will you be?' : 'What are yours?' }).then(function (c) {
+      V.view(c, 'mix', L, {
+        link: go,
+        file: s === 'schedule' ? 'weekend' : '2027-five',
+        text: s === 'schedule' ? 'My Pickathon weekend. Where will you be?' : 'My 2027 Pickathon five. What are yours?',
+      });
+    });
+  }
+
+  /* ---------- paint ---------- */
+  function put(id, h) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    if (el.__h !== h || (h && !el.firstChild)) {
+      el.__h = h;
+      el.innerHTML = h;
+    }
+    return el;
+  }
+  function bar() {
+    if (P.fr) return '<div class="pv"><button type="button" data-pv="back">Preview: back to the fan’s page</button></div>';
+    return (
+      '<p>Preview: a made-up fan, with past bands standing in for 2027.</p><div class="pv">' +
+      STEPS.map(function (x) {
+        return '<button type="button" data-pv="' + x[0] + '"' + (P.step === x[0] ? ' aria-current="true"' : '') + '>' + x[1] + '</button>';
+      }).join('') +
+      '<button type="button" data-pv="friend">What a friend sees</button></div>'
+    );
+  }
+  var started = false;
+  function paint() {
+    if (!document.getElementById('pk-lead')) return;
+    if (P && !started) {
+      if (!(data().sets || []).length || !window.__pkAcct) return;
+      started = true;
+      window.__pkAcct.sample('six');
+      step(P.step);
+      return;
+    }
+    var s = stage();
+    if (s) document.documentElement.setAttribute('data-pkst', s);
+    else document.documentElement.removeAttribute('data-pkst');
+    var pv = put('pk-prev', P ? bar() : '');
+    if (pv) pv.classList.toggle('keep', !!(P && P.fr));
+    var a = put('pk-lead', s ? lead(s) : ''),
+      b = put('pk-pal', s ? together(s) : '');
+    if (a) F.photos(a);
+    if (b) F.photos(b);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-le],[data-pv]');
+    if (!t) return;
+    var a = app(),
+      k = t.dataset.le;
+    if (t.dataset.pv) {
+      if (!P) return;
+      if (t.dataset.pv === 'friend') {
+        P.fr = true;
+        var q = sam(P.step);
+        F.show(q);
+        paint();
+        window.scrollTo(0, 0);
+      } else if (t.dataset.pv === 'back') step(P.step);
+      else step(t.dataset.pv);
+      return;
+    }
+    if (k === 'go-lineup') a.go('lineup');
+    else if (k === 'go-schedule') a.go('schedule');
+    else if (k === 'go-past') {
+      var el = document.getElementById('pk-past');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else share(k);
+  });
+  /* in the preview, a friend's "Make mine" comes back to the fan's page */
+  document.addEventListener('click', function (e) {
+    if (P && P.fr && e.target.closest && e.target.closest('#pk-friend [data-ff]')) {
+      P.fr = false;
+      setTimeout(paint, 60);
+    }
+  });
+  var st = document.createElement('style');
+  st.id = 'pk-stage-css';
+  st.textContent = css;
+  document.head.appendChild(st);
+  window.__pkStage = { stage: stage, paint: paint, share: share, link: link };
+})();

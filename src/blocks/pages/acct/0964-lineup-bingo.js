@@ -1,4 +1,4 @@
-/* lineup-bingo: guess the 2027 lineup on a 3 by 3 card with a free center (Zale, Dec 25 2026). OFF until window.__pkMode.bingo is true or a test sample turns it on; saves on this phone only. No prize is named here: the prize and the rules are Zale's call. */
+/* lineup-bingo: guess the 2027 lineup on a 3 by 3 card with a free center (Zale, Dec 25 2026). Shows in the 'bingo' stage of 0966 (off by default); saves on this phone only. No prize is named here: the prize and the rules are Zale's call. */
 (function () {
   var KEY = 'pk-bingo-2027',
     LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]],
@@ -28,6 +28,7 @@
       .replace(/[^a-z0-9]/g, '');
   }
   function load() {
+    if (TEST && TEST.card) return TEST.card;
     var o = null;
     try {
       o = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -38,6 +39,10 @@
     return { c: out, lock: !!(o && o.lock) };
   }
   function save(o) {
+    if (TEST && TEST.card) {
+      TEST.card = o;
+      return;
+    }
     try {
       localStorage.setItem(KEY, JSON.stringify(o));
     } catch (e) {}
@@ -59,13 +64,32 @@
       }),
     };
   }
+  /* the real lineup, known only once the site's own data is the 2027 festival; until then nothing here can hint at it */
+  function lineup() {
+    if (TEST) return TEST.lineup;
+    var a = window.__pkApp,
+      D = (a && a.state && a.state.data) || {},
+      AR = D.artists || {};
+    if (+D.year !== 2027) return null;
+    var L = Object.keys(AR)
+      .filter(function (k) {
+        return (AR[k].l || 'music') === 'music';
+      })
+      .map(function (k) {
+        return AR[k].n;
+      });
+    return L.length ? L : null;
+  }
   function on() {
-    return !!(TEST || (window.__pkMode && window.__pkMode.bingo === true));
+    var s = window.__pkStage && window.__pkStage.stage();
+    if (!TEST && s === 'lineup') return load().lock && !!lineup(); /* lineup day: a locked card shows its result above the 2027 five */
+    return !!(TEST || (window.__pkStage && window.__pkStage.stage() === 'bingo'));
   }
   function html(me) {
     var o = load(),
       n = o.c.filter(Boolean).length,
-      R = TEST && TEST.lineup && o.lock ? score(o.c, TEST.lineup) : null;
+      LU = o.lock ? lineup() : null,
+      R = LU ? score(o.c, LU) : null;
     var h =
       '<h2 class="pw-t">' +
       (R && R.bingo ? 'Bingo!' : 'Lineup bingo') +
@@ -103,6 +127,7 @@
     if (ERR) h += '<p class="bi-m er" role="alert">' + esc(ERR) + '</p>';
     else if (!o.lock)
       h += '<p class="bi-m">' + (n < 8 ? 8 - n + (n === 7 ? ' square' : ' squares') + ' to go. Saved on this phone.' : 'Card full. Once it’s locked, it can’t change.') + '</p>';
+    if (o.lock) h += '<button type="button" class="pk-cta pri" data-bi="share">Share my card</button>';
     if (!o.lock && n === 8 && EDIT < 0)
       h += me
         ? '<button type="button" class="pk-cta pri" data-bi="lock">Lock my card</button>'
@@ -123,6 +148,10 @@
     var b = e.target.closest && e.target.closest('#pk-bingo [data-bi]');
     if (!b) return;
     var o = load();
+    if (b.dataset.bi === 'share') {
+      if (window.__pkStage) window.__pkStage.share('bingo');
+      return;
+    }
     if (o.lock) return;
     ERR = '';
     if (b.dataset.bi === 'lock') {
@@ -169,9 +198,14 @@
     paint: paint,
     score: score,
     /* test only: turn it on, and pass a made-up lineup to see the reveal */
-    test: function (lineup) {
-      TEST = { lineup: lineup || null };
+    test: function (lineup, card, off) {
+      TEST = off ? null : { lineup: lineup || null, card: card || null };
+      EDIT = -1;
+      ERR = '';
       paint();
     },
+    card: load,
+    lineup: lineup,
+    norm: norm,
   };
 })();

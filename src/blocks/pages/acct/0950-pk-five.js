@@ -353,7 +353,9 @@
         g.font = BR(800)(30);
         if ('letterSpacing' in g) g.letterSpacing = '6px';
         g.fillText(
-          TT
+          opt && opt.kick
+            ? opt.kick
+            : TT
             ? mix
               ? 'MY PICKATHON FIVE'
               : 'PICKATHON ' + y + ' · MY FIVE'
@@ -446,7 +448,7 @@
         g.fillStyle = cr(C.ink, '#15110F') >= 4.5 ? C.ink : '#F2CF62';
         g.font = P14(64);
         if ('letterSpacing' in g) g.letterSpacing = '2px';
-        g.fillText('WERE YOU THERE?', W / 2, 1770);
+        g.fillText(((opt && opt.foot) || 'Were you there?').toUpperCase(), W / 2, 1770);
         if ('letterSpacing' in g) g.letterSpacing = '0px';
         g.fillStyle = '#F5EFE2';
         g.font = BR(600)(30);
@@ -695,6 +697,7 @@
     '@media (min-width:1025px){.pk5-o{bottom:24px}}.pk5-o .tp{display:flex;gap:12px;align-items:center}.pk5-o img{width:52px;height:52px;flex:none}.pk5-o p{margin:0;font-size:16px;line-height:1.35}' +
     '.pk5-o .bb{display:flex;gap:10px;margin-top:14px}.pk5-b{flex:1;min-height:48px;border-radius:var(--ds-r-chip);font:800 15px "Bricolage Grotesque",sans-serif;cursor:pointer;padding:0 14px}.pk5-b.y{background:transparent;color:#F2CF62;border:2px solid var(--ds-gold)}.pk5-b.n{background:transparent;color:#F5EFE2;border:2px solid #5a5254}' +
     '.pk5-t{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9000;max-width:440px;margin:0 auto;background:#15110F;color:#F5EFE2;border-radius:var(--ds-r-box);padding:12px 14px;font:600 15px "Bricolage Grotesque",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}@media (min-width:1025px){.pk5-t{bottom:24px}}' +
+    '.pk5-nm{display:flex;align-items:center;gap:10px;color:#F2EDE3;font:700 15px "Bricolage Grotesque",sans-serif}.pk5-nm input{width:130px;height:44px;padding:0 10px;border-radius:8px;border:2px solid #6A6163;background:transparent;color:#F2EDE3;font:inherit;font-size:16px}' +
     '.pk5-v{position:fixed;inset:0;z-index:9500;background:rgba(10,8,8,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}.pk5-v img{max-height:calc(100vh - 120px);max-width:100%;border-radius:var(--ds-r-media);box-shadow:0 10px 40px rgba(0,0,0,.6)}.pk5-v .bb{display:flex;gap:10px;width:100%;max-width:420px}';
   function css1() {
     if (document.getElementById('pk5-css')) return;
@@ -899,11 +902,16 @@
       view(c, y, L);
     });
   }
-  function view(c, y, L) {
+  /* o (optional): {link(), text, alt, file} for a picture that isn't a five */
+  function view(c, y, L, o) {
     css1();
+    o = o || {};
+    var link = o.link || function () {
+      return window.__pkFriend.fiveLink(L);
+    };
     c.toBlob(function (bl) {
       var u = URL.createObjectURL(bl),
-        nm = 'my-pickathon-' + (y === 'mix' ? 'five' : y + '-five') + '.png',
+        nm = 'my-pickathon-' + (o.file || (y === 'mix' ? 'five' : y + '-five')) + '.png',
         f = null;
       try {
         f = new File([bl], nm, { type: 'image/png' });
@@ -914,17 +922,21 @@
       v.setAttribute('role', 'dialog');
       v.setAttribute('aria-label', 'Your five card');
       var canShare = !!(f && navigator.canShare && navigator.canShare({ files: [f] })),
-        many = pile().length > L.length || pile().length > 5;
+        many = !o.link && (pile().length > L.length || pile().length > 5);
       v.innerHTML =
         '<img src="' +
         u +
-        '" alt="My Pickathon five: ' +
+        '" alt="' +
         esc(
-          L.map(function (z) {
-            return z.n;
-          }).join(', ')
+          o.alt ||
+            'My Pickathon five: ' +
+              L.map(function (z) {
+                return z.n;
+              }).join(', ')
         ) +
-        '"><div class="bb">' +
+        '"><label class="pk5-nm">First name on the link <input maxlength="24" autocomplete="given-name" placeholder="Optional" value="' +
+        esc(window.__pkFriend.myName()) +
+        '"></label><div class="bb">' +
         (canShare ? '<button type="button" class="pk5-b y" data-p5="sh">Share</button>' : '') +
         '<a class="pk5-b ' +
         (canShare ? 'n' : 'y') +
@@ -948,7 +960,7 @@
           return;
         }
         if (b && b.dataset.p5 === 'cp') {
-          navigator.clipboard.writeText(window.__pkFriend.fiveLink(L)).then(
+          navigator.clipboard.writeText(link()).then(
             function () {
               b.textContent = 'Link copied';
             },
@@ -961,7 +973,7 @@
             .share({
               files: [f],
               title: title() || 'My Pickathon five',
-              text: 'My Pickathon five. What are yours? ' + window.__pkFriend.fiveLink(L),
+              text: (o.text || 'My Pickathon five. What are yours?') + ' ' + link(),
             })
             .catch(function () {});
       });
@@ -970,6 +982,11 @@
           v.remove();
           document.removeEventListener('keydown', k);
         }
+      });
+      v.querySelector('.pk5-nm input').addEventListener('input', function (e) {
+        try {
+          localStorage.setItem('pk-myname', e.target.value.trim());
+        } catch (x) {}
       });
       document.body.appendChild(v);
     }, 'image/png');
@@ -1120,6 +1137,7 @@
     shareAny: shareAny,
     swap: swap,
     chosen: chosen,
+    view: view,
     share: share,
     draw: draw,
     drawGift: drawGift,
