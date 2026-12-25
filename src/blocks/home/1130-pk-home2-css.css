@@ -3545,8 +3545,8 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   #tk7 .t8-page {
     max-width: 720px;
   }
-  #tk7 .t8-page .t8-body .t8-link + .t8-link {
-    margin-left: 28px;
+  #tk7 .t8-page .t8-body .t8-link:not([data-a="haspass"]) {
+    margin-right: 20px; /* Dec 25: the gap sits on the first link, so both fit one line and a wrapped line starts flush left */
   }
   #tk7 .t8-bar {
     left: max(0px, calc(50% - 360px));
@@ -3641,4 +3641,11 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
 }
 #tk7#tk7#tk7 .t8-hero.t8-tight :is(h1, h2, h3) br {
   display: none;
+}
+/* Dec 25: "Pick your days" stays on one line beside Continue on small phones */
+@media (max-width: 379px) {
+  #tk7 .t8-tot b {
+    font-size: 18px;
+    white-space: nowrap;
+  }
 }
