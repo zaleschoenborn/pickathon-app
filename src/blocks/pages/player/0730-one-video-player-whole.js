@@ -9503,18 +9503,33 @@
       var ph = phEl('div', '');
       ph.style.cssText = 'height:' + fh + 'px;background:#2a2527 center/cover no-repeat;' + (t.th ? 'background-image:url("' + String(t.th).replace(/"/g, '%22') + '");' : '') + (t.po ? 'background-position:' + t.po + ';' : '');
       var bx = phEl('div', ''); bx.style.cssText = 'padding:21px 18px 0';
-      var k1 = phEl('div', '', (j + 1) + ' of ' + Q.length); k1.style.cssText = 'font:700 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62';
-      var nm = phEl('div', '', t.a || M.a || ''); nm.style.cssText = 'margin-top:14px;color:#F2EDE3;' + (cs ? 'font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing + ';text-transform:' + cs.textTransform : 'font:800 28px/1.1 "Bricolage Grotesque",system-ui,sans-serif');
+/* Dec 25 (design_studio-1234): the line on top, the name's size and the band's color are the ones the page lands on */
+      var kk = o.querySelector('.pk-gbc .kk'), kb = kk && kk.querySelector('b'), ke = kk && kk.querySelector('em'), ki = kk && kk.querySelector('img'), F0 = '"Bricolage Grotesque",system-ui,sans-serif';
+      var k1 = phEl('div', ''); k1.style.cssText = 'display:flex;align-items:center;height:24px;margin-top:-5px;white-space:nowrap';
+      if (ki && ki.getAttribute('src')) { var k2 = document.createElement('img'); k2.alt = ''; k2.src = ki.src; k2.style.cssText = 'width:24px;height:24px;object-fit:contain;margin-right:8px'; k1.appendChild(k2); }
+      if (kb && kb.textContent) { var k3 = phEl('b', '', kb.textContent); k3.style.cssText = 'font:700 13px/1.25 ' + F0 + ';letter-spacing:.09em;text-transform:uppercase;color:#F2CF62;margin-right:8px'; k1.appendChild(k3); }
+      var k4 = phEl('span', '', ke && ke.textContent.indexOf(String(i + 1)) >= 0 ? ke.textContent.replace(String(i + 1), String(j + 1)) : (j + 1) + ' of ' + Q.length); k4.style.cssText = 'font:500 13px/1.25 ' + F0 + ';color:#CFC8BD'; k1.appendChild(k4);
+      var nm = phEl('div', '', t.a || M.a || ''); nm.style.cssText = 'color:#F2EDE3;' + (cs ? 'max-width:' + h2.clientWidth + 'px;font-family:' + cs.fontFamily + ';font-size:36px;font-weight:' + cs.fontWeight + ';line-height:1.02' + ';letter-spacing:' + cs.letterSpacing + ';text-transform:' + cs.textTransform : 'font:800 28px/1.1 "Bricolage Grotesque",system-ui,sans-serif');
       if (cs) { try { nm.style.setProperty('font-family', cs.fontFamily, 'important'); nm.style.setProperty('font-weight', cs.fontWeight, 'important'); } catch (x) {} }
-      var sg = phEl('div', '', gbSong(t.s || M.s || '')); sg.style.cssText = 'margin-top:10px;font:500 18px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3';
-      bx.appendChild(k1); bx.appendChild(nm); if (sg.textContent) bx.appendChild(sg);
+      var gs1 = String(M.song || t.s || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(gs1)) gs1 = '';   /* the song as gbPaint names it */
+      var sg = phEl('div', '', gbSong(gs1)); sg.style.cssText = 'margin-top:2px;font:500 18px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3';
+      var nw = phEl('div', ''); nw.style.cssText = 'display:flex;align-items:center;min-height:44px;margin-top:9px'; nw.appendChild(nm);
+      bx.appendChild(k1); bx.appendChild(nw); if (sg.textContent) bx.appendChild(sg);
       var W = NB[nbKey(t)] || {}, F1 = '"Bricolage Grotesque",system-ui,sans-serif';
       if (W.sty) { var s1 = phEl('div', '', W.sty); s1.style.cssText = 'margin-top:9px;font:700 12px/1.35 ' + F1 + ';letter-spacing:.1em;text-transform:uppercase;color:#B9B1A5'; bx.appendChild(s1); }
-      if (W.ti) { var h1 = phEl('div', '', W.ti); h1.style.cssText = 'margin:37px 2px 0 -2px;font:800 22px/1.2 ' + F1 + ';letter-spacing:-.005em;color:#F2EDE3'; bx.appendChild(h1); }
+      if (W.ti) { var h1 = phEl('div', '', W.ti); h1.style.cssText = 'margin:37px 2px 0 -2px;font:800 22px/1.2 ' + F1 + ';letter-spacing:-.005em;color:#F2EDE3'; bx.appendChild(h1); G._ti = h1; }
       if (W.p) { var p1 = phEl('div', '', W.p); p1.style.cssText = 'margin:10px 2px 0 -2px;font:400 16px/1.45 ' + F1 + ';color:#E6DFD3'; bx.appendChild(p1); }
       G._ph = ph; G._fh = fh; G._tx = !!(W.ti || W.p);
+      /* the band's own color under the words: the page's blurred photo, blurred at a quarter of the size and scaled up (a sixteenth of the work) */
+      var sc = o.querySelector('.pk-gbc .sc'), sr = sc && sc.getBoundingClientRect(), pu = t.th || '';
+      if (sr && sr.height && pu) {
+        var tw = phEl('div', ''), ti = phEl('div', ''), tg0 = phEl('div', ''); tw.style.cssText = 'position:absolute;left:0;right:0;top:' + fh + 'px;height:' + Math.round(sr.height) + 'px;overflow:hidden';
+        ti.style.cssText = 'position:absolute;left:-40px;top:-40px;width:calc(25% + 20px);height:calc(25% + 20px);transform-origin:0 0;transform:scale(4);filter:blur(8.5px) saturate(1.4) brightness(.62);background:center/cover no-repeat url("' + String(pu).replace(/"/g, '%22') + '")';
+        tg0.style.cssText = 'position:absolute;inset:0;background-image:' + getComputedStyle(sc).backgroundImage; tw.appendChild(ti); tw.appendChild(tg0); G.appendChild(tw); bx.style.position = 'relative';
+      }
       G.appendChild(ph); G.appendChild(bx);
       o.appendChild(G);
+      if (cs) { var fs = 36; while (fs > 18 && nm.offsetHeight > Math.ceil(fs * 2.04) + 1) { fs -= 1; nm.style.fontSize = fs + 'px'; } if (fs < 36 && G._ti) G._ti.style.marginTop = 37 + Math.round((36 - fs) * 2.04) - 1 + 'px'; }   /* two lines at most, as gbPaint fits the page's own name */
     };
     var gmv = function (x, tr) { if (!G) return; G.style.transition = tr || 'none'; G.style.transform = 'translate3d(' + Math.round(x) + 'px,0,0)'; };
     /* listen in the capture phase (the liner notes stop their own touches) and leave sideways card rows to scroll themselves */
