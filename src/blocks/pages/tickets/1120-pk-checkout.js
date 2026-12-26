@@ -237,7 +237,7 @@ if (!window.pkOrders)
     if (!d) return;
     d.classList.toggle('is-err', on);
     e.hidden = !on;
-    e.textContent = on ? (k === 'plan' ? 'Tick this box to pay over time.' : O.free ? 'Tick the box to get your passes.' : 'Tick the box to pay.') : '';
+    e.textContent = on ? (k === 'plan' ? 'Check this box to pay over time.' : O.free ? 'Check the box to get your passes.' : 'Check the box to pay.') : '';
     i.setAttribute('aria-invalid', on ? 'true' : 'false');
   }
   /* true when every box is ticked; otherwise marks each one missing and takes the buyer to the first */
@@ -282,7 +282,7 @@ if (!window.pkOrders)
         return '<p>' + esc(x.trim()).replace(/\n/g, '<br>') + '</p>';
       })
       .join('');
-    if (!plan && !own) h += '<p><a href="' + FULLTERMS + '" target="_blank" rel="noopener">Read the full terms on pickathon.com</a></p>';
+    if (!plan) h += '<p><a href="' + FULLTERMS + '" target="_blank" rel="noopener">Read the full terms on pickathon.com</a></p>';
     h +=
       '</div><button type="button" class="tk-pill tk-pill-cream tk-sheet-go" data-close' +
       (S.ok[k] ? '>Done' : ' data-agree>I agree') +
