@@ -9,15 +9,15 @@ window.__pkGetInvolved = {
       gold: 'Earn your pass', text: 'Help build the festival or pack it up, and spend the weekend with us.', see: 'See how it works', ask: 'Tell me when it opens',
       h: 'You give, you get',
       rows: [
-        ['You give', 'A few days of work', 'About 16 to 24 hours, before or after the festival.'],
-        ['You get', 'A weekend pass', 'One adult ticket, for the whole weekend.'],
-        ['Who', '18 or older', 'Spots fill up, so sign up early.'],
+        ['You give', 'A few days of work', 'Before or after the festival.'],
+        ['You get', 'A weekend pass', 'For the whole weekend.'],
+        ['Who', '18 or older', 'Spots fill up.'],
         ['When', 'Opens in spring', 'Leave your email and we’ll tell you the day.'],
       ],
     },
     {
       k: 'sell', name: 'Sell', ph: 'ju-sell-p', wide: 'ju-sell', pos: '50% 42%', alt: 'People talking and eating beside a timber food stall under string lights',
-      gold: 'Food, drinks and craft', text: 'Bring what you make to the farm.', see: 'See what fits', ask: 'Tell me when it opens',
+      gold: 'Food, drinks and craft', text: 'Bring what you make to the farm.', see: 'See if it fits', ask: 'Tell me when it opens',
       h: 'What we look for',
       rows: [
         ['Food', 'Trucks and booths', 'Served on real dishes, not throwaways.'],
@@ -27,27 +27,27 @@ window.__pkGetInvolved = {
       ],
     },
     {
-      k: 'sponsor', name: 'Sponsor', ph: 'ju-sponsor-p', wide: 'gi-brewdr-night', pos: '50% 50%', alt: 'Two people laughing behind the counter of the Brew Dr. Kombucha wagon at night',
+      k: 'sponsor', name: 'Sponsor', ph: 'ju-sponsor-p', wide: 'ju-sponsor', pos: '50% 50%', alt: 'Two people laughing behind the counter of the Brew Dr. Kombucha wagon at night',
       gold: 'Bring your brand', text: 'A four-day music festival on a forest farm.', see: 'See what’s possible', ask: 'Start a conversation',
     },
     {
-      k: 'build', name: 'Build', ph: 'ju-build-p', wide: 'i/build/bp-before-lucky.webp', pos: '50% 50%', alt: 'People resting under purple-roofed timber shelters at Pickathon',
+      k: 'build', name: 'Build', ph: 'ju-build-p', wide: 'ju-build', pos: '50% 50%', alt: 'People resting under purple-roofed timber shelters at Pickathon',
       gold: 'Places people love', text: 'Hire Creative Neighborhoods, our nonprofit, to build yours.', see: 'See how it works', ask: 'Start a conversation',
     },
     {
       k: 'give', name: 'Give', ph: 'ju-give-p', wide: 'ju-give', pos: '50% 60%', alt: 'Timber shelters with dark roofs in a clearing at Parrott Creek',
-      gold: 'Parrott Creek', text: 'Outdoor meeting spaces for kids and families, built by our nonprofit.', see: 'See the projects', ask: 'Start a conversation',
+      gold: 'Parrott Creek', text: 'The shade over Lucky is now outdoor meeting space for kids and families.', see: 'See the projects', ask: 'Start a conversation',
       h: 'Next: 2027',
       x: 'Your support goes to housing, youth, job training, public art and upcycling. Creative Neighborhoods, our nonprofit, picks the projects as teams form.',
       done: 'Already done',
-      /* every one is marked delivered in Pickathon History's mission_heroes table. No dollar amount is ever tied to one */
+      /* delivered in Pickathon History's mission_heroes table, except the nets (under way). No dollar amount is ever tied to one */
       rows: [
         ['Youth · 2026', 'Parrott Creek', 'Outdoor meeting spaces for kids and families', 'ju-r-parrott'],
-        ['Houseless community · 2026', 'Oasis Day Center', 'Tables and seating from the Paddock stage', 'ju-r-oasis'],
+        ['Houseless community · 2026', 'Oasis Day Center', 'Furniture made from the Paddock stage', 'ju-r-oasis'],
         ['Affordable housing · 2026', 'Sabin CDC', 'Garden beds and kiosks from the Windmill', 'ju-r-sabin'],
         ['Job training · 2025', 'Building to Scale', 'Hands-on building for youth in the trades', 'ju-r-scale'],
         ['Public art · 2024', 'Blackbird Public Arts', 'Courtyard lumber turned into new artwork', 'ju-r-blackbird'],
-        ['Upcycling · 2026', 'Net Your Problem', 'Cherry Hill’s nets now help shield villages in Ukraine', 'ju-r-nets'],
+        ['Upcycling · under way', 'Net Your Problem', 'Cherry Hill’s nets were headed to Ukraine, where fishing nets help stop drones', 'ju-r-nets'],
       ],
       own: ['Have a project of your own?', 'We build for schools, cities, businesses and nonprofits.'],
     },

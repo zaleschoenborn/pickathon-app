@@ -43,7 +43,8 @@
     media: '<path d="M4 10h16v10H4z"/><path d="M7 10l10-6"/><circle cx="9" cy="15" r="2"/><path d="M14 14h3M14 17h3"/>',
     unsure: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
   };
-  function src(k) { return k.indexOf('/') >= 0 ? k : 'i/getinvolved/' + k + '.webp'; }
+  /* a name is a picture in i/getinvolved. The examples (gi-) and the builds (bp-) have a small copy ending in -p, which phones load */
+  function src(k) { var f = k.indexOf('/') >= 0 ? k : 'i/getinvolved/' + k + '.webp'; return phone() && /\/(gi|bp)-[^/]+$/.test(f) ? f.replace('.webp', '-p.webp') : f; }
   function img(k, pos, alt) { return '<img src="' + esc(src(k)) + '" alt="' + esc(alt || '') + '" style="object-position:' + esc(pos || '50% 50%') + '" loading="lazy" decoding="async">'; }
   function phone() { return Math.min(screen.width, screen.height) < 600; }
 
@@ -140,7 +141,7 @@
         (soon ? '<label class="gi-check"><input type="checkbox" name="news"' + (typed.news ? ' checked' : '') + '><span>' + esc(f.news) + '</span></label>' : field('note', F.note + ' (optional)', { area: 1 })) +
         '<button type="submit" hidden></button><input class="gi-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="gi-err" role="alert"></p><p class="gi-fine">' + esc(F.fine) + '</p></form>',
     };
-    if (!soon) { o.big = true; o.photo = phone() ? 'i/getinvolved/ju-form.webp' : src('ju-form'); o.photoAlt = 'People resting under purple-roofed timber shelters'; }
+    if (!soon) { o.big = true; o.photo = src(phone() ? 'ju-form-p' : 'ju-form'); o.photoAlt = 'People resting under purple-roofed timber shelters'; }
     window.pkInfoSheet.open(o);
   }
   function form() { return document.querySelector('.ds-info .gi-form'); }
@@ -254,11 +255,11 @@
     if (!by(S.topics, want)) want = d;
     var k = fit ? fit + '|' + (e.love || '') : 'join|' + (data().partners || []).length;
     if (el === root && k === key && el.querySelector('.cp')) { if (page && !fit && want !== page.topic()) { page.toTop(); page.show(want); } return; }
-    var again = el === root; root = el; key = k;
+    var again = el === root, up = phone() && innerWidth < innerHeight; root = el; key = k;
     if (fit) { world = fit; loves = (e.love || '').split(',').filter(function (l) { return by(S.loves, l); }); }
     page = window.pkCoverPage(el, {
       label: 'Join us', first: fit ? 'picked' : want, at: e.at === 'list' ? 'list' : 'cover', onTopic: function (t) { at(t); },
-      topics: fit ? [picked()] : S.topics.map(function (t) { return { k: t.k, name: t.name, icon: svg(IC[t.k]), ph: src(phone() ? t.ph : t.wide), pos: phone() ? '50% 0%' : t.pos, alt: t.alt, gold: t.gold, text: t.text, see: t.see, ask: [t.ask, function () { ask(t.k); }], body: body(t) }; }),
+      topics: fit ? [picked()] : S.topics.map(function (t) { return { k: t.k, name: t.name, icon: svg(IC[t.k]), ph: src(up ? t.ph : t.wide), pos: up ? '50% 0%' : t.pos, alt: t.alt, gold: t.gold, text: t.text, see: t.see, ask: [t.ask, function () { ask(t.k); }], body: body(t) }; }),
     });
     if (again) page.toTop();
     if (e.r === 'build' && e.door && !e.met) { e.met = 1; setTimeout(function () { if (root === el) ask('build', S.build.picks[e.pick] ? [S.build.picks[e.pick]] : []); }, 120); }
