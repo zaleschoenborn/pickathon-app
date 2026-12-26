@@ -83,11 +83,11 @@
 }
 
 #root .pk-nh-a:hover {
-  color: #F2CF62;
+  color: var(--ds-gold);
 }
 
 #root .pk-nh-a:focus-visible {
-  outline: 2px solid #F2CF62;
+  outline: 2px solid var(--ds-gold);
   outline-offset: 2px;
 }
 

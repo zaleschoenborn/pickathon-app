@@ -13,6 +13,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0005-page-marks.js` | first screen | Page marks (Farm for Studio, Dec 25; Zale: "do speed up idea"). |
 | `start/0007-one-shelf.js` | first screen | ONE SHELF (Zale Dec 22 12:58 to 14:08; standard: photo-catalog/design_specs/shelf_standard_dec22_draft1.md). |
 | `start/0003-hero-first.js` | first screen | Home's hero photos, chosen in the page head (Site Build, Dec 9: speed). |
+| `start/0006-early-files.js` | first screen | Early files (Site Build, Dec 26 2026). |
 | `start/0001-pk-splash.js` | first screen | Loading screen (Zale, Dec 7 15:20 and 15:5x: "make this feel like there's something going on"; wordmark with a gold line). |
 | `start/0004-first-taps.js` | first screen | Taps on the instant first screen (Site Build, Dec 9; design_home-38: "Queue the tap and act on it once the app is ready. |
 | `start/0008-fullpage-early.js` | first screen | Farm -405 (Zale's redraw hunt): a class on the page is written only when it changes, so timer passes at rest write nothing |
@@ -25,6 +26,9 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0016-one-lock-farm.js` | first screen | ONE LOCK, the Farm (Zale Dec 22 12:58 to 16:34; standard section 5). |
 | `start/0017-one-lock-computer.js` | first screen | ONE LOCK, COMPUTER (Zale Dec 22 18:38 "Yes" to the four computer pictures; changed Dec 22 21:50: "have it in the bar below already. |
 | `start/0018-cover-template.js` | first screen | COVER TEMPLATE, stage 1 (Zale Dec 23 12:15 to 13:42; checklist work/design_studio/cover_build_checklist_dec23_draft1.md; owned by Design: Sitewide Rules). |
+| `start/0019-info-sheet.js` | with cover | INFO SHEET: the one info pop-up for the whole site (Zale, Dec 25 22:10 "Yes, Tickets' version everywhere"; owned by Design: Sitewide Rules). |
+| `start/0023-cover-page.js` | with cover | COVER PAGE: the one shape for pages that explain (Plan your trip, Join us, About). |
+| `start/0022-video-card.js` | first screen | VIDEO CARD: the one card for a video or an act inside the player (Studio's component list, Dec 25). |
 | `start/0015-home-doors.js` | first screen | Home doors (Zale, Dec 20 18:12-18:20, design_studio; R022): every card on Home looks like the page it opens. |
 | `start/0020-yt-no-hq720-list.js` | first screen | YouTube videos that have no large (hq720) thumbnail: the site asks for the smaller one instead (list made by tools/check_video_thumbs.py). |
 | `start/0029-fms-test-switch.js` | first screen | TEST TICKET SYSTEM SWITCH (Zale, Dec 10 2026: "build it, behind a test switch"). |
@@ -32,7 +36,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0040-app-no-pinch-zoom.js` | first screen | In the installed app only, the page does not pinch-zoom (a browser tab still zooms). |
 | `start/0050-class-colors.js` | first screen | Colors for the three artist classes (Discovery, Legend, Deep cut): window.pkKc(kind). |
 | `start/0060-phone-photo-swap.js` | first screen | On phones, photos that have a smaller phone copy (pf/) load that copy instead (list made by tools/make_site_phone_copies.py). |
-| `start/0062-phone-copies.js` | first screen | Phone copies of every other oversized site photo (Site Build; made by tools/phone_copies_all.py, do not edit by hand). |
+| `start/0062-phone-copies.js` | first screen | Phone copies of every other oversized site photo (Site Build; the list at the end is written by tools/phone_copies_all.py). |
 | `start/0190-links-and-carousels.js` | first screen | Music links open the Spotify or Apple Music app on phones, and the arrow buttons of sideways card rows turn on and off at the ends. |
 | `start/0200-scrolling-class.js` | first screen | Phones and tablets: html.pk-scrolling while the page scrolls down, so the top bar can tuck away. |
 | `start/0230-update-bar.js` | first screen | Service worker updates: shows "New version" when a build lands and reloads only when it is safe (never under a reader). |
@@ -83,7 +87,6 @@ Small features that adjust the page after each render (fit text, crossfades, ban
 |---|---|---|
 | `touchups/0080-pk-tfw-js.js` | first screen | Year-tour photos: wide copies (i/tfw) on desktop, narrow (i/tf) elsewhere. |
 | `touchups/0300-pk-cn-js.js` | first screen | Creative Neighborhoods links (#pk-nh-cn [data-go]) open their page inside the app. |
-| `touchups/0470-pk-yg-js.js` | first screen | Year pages: picks readable text and button colors from each year's palette (contrast check). |
 | `touchups/0610-pk-sch-js.js` | first screen | F2: the Schedule day/kind bar sticks just under whatever top chrome is showing (header, ticket bar), measured, never hand-set |
 | `touchups/0740-thumb-bars-detect.js` | first screen | Finds black bars in video thumbnails and zooms the picture just enough to hide them. |
 | `touchups/0750-yt-thumb-fallback.js` | first screen | A missing large YouTube thumbnail falls back to the smaller one; window.PKFULL tells full sets from single songs. |
@@ -97,7 +100,6 @@ Small features that adjust the page after each render (fit text, crossfades, ban
 | `touchups/1020-pk-kg.js` | first screen | pk-kg |
 | `touchups/1030-pk-hr-js.js` | first screen | js |
 | `touchups/1380-pk-ovl-js.js` | first screen | Marks the page while a full-screen panel is open, so the page behind it stops scrolling. |
-| `touchups/1470-pk-act-play.js` | first screen | Nov 10: the big photo on an artist page is a small reel: the photo, then a still from each of the act's clips with where it was filmed (neighborhood seal), the year and the song. |
 | `touchups/1560-pk-g1-js.js` | first screen | Gate 1 fixes (Nov 12 2026): small DOM touch-ups the templates can't express. |
 | `touchups/1580-pk-y1-js.js` | first screen | Years package (Nov 12 2026): DOM touch-ups the templates can't express. |
 | `touchups/1670-pk-xfade.js` | first screen | Zale, Nov 19. |
@@ -112,6 +114,7 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 |---|---|---|
 | `styles/0005-ds-tokens.css` | first screen | Design system TOKENS (Design: Sitewide Rules, Dec 6 2026; site_build-62). |
 | `styles/0006-ds-components.css` | first screen | Design system COMPONENTS (Design: Sitewide Rules, Dec 6 2026; site_build-62). |
+| `styles/0024-cover-page.css` | with cover | COVER PAGE (0023-cover-page.js). |
 | `styles/0070-pk-rsp-css.css` | first screen | Zale Nov 21: Summer camp opens on Music; a small gold label names the places above the strip |
 | `styles/0090-pk-tf-css.css` | first screen | Year-tour photos: the act name over the photo is kept for screen readers only. |
 | `styles/0100-pk-as-intro-css.css` | first screen | Artist story: an empty heading is hidden and the first paragraph reads a little larger. |
@@ -122,7 +125,7 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 | `styles/0160-pk-bk2.css` | first screen | pk-bk2 |
 | `styles/0170-root.css` | first screen | The base look of the whole site: colors, type, header, tabs, cards and most page sections (the original stylesheet). |
 | `styles/0180-pk-yhero.css` | first screen | Second base layer: links, tap behavior, year heroes and many page sections; later fixes build on it. |
-| `styles/0240-pk-btns.css` | first screen | Round 3.5 (Design #7): year-page tab labels are ink on paper ("MUSIC" was cream on cream); the chosen tab keeps its gold underline |
+| `styles/0240-pk-btns.css` | first screen | Round 3.5 (Design #1-2): the artist play circle is centered on the IMAGE (its own wrapper), not the photo + name block; button styling unchanged |
 | `styles/0250-pk-noPill.css` | first screen | Nov 8 (Zale): the gold "Watch from Pickathon" pill is retired sitewide; videos carry a round play ring instead |
 | `styles/0260-pk-nh.css` | first screen | Nov 8 2026, design_studio-21 / home_flow.md: Home as one flow (hero with the season, three swipe rows, one quote, facts, closing) |
 | `styles/0270-pk-btn-nov14.css` | first screen | Speed (Design: Home for Site Build, Dec 6): each selector list below was one :is(...) rule; split so the browser can skip non-matching elements by class. |
@@ -137,10 +140,8 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 | `styles/0400-pk-tm-lineup.css` | first screen | artist pages in the Time Machine (Nov 13): ring on the hero, year headings, Years here. |
 | `styles/0410-pk-lnb-css.css` | first screen | Desktop header: the Lineup button's gold underline look. |
 | `styles/0430-pk-tn-css.css` | first screen | Then and now: one dot per music band, class on the chosen date (year_page.md, story card graphic). |
-| `styles/0480-pk-r3d-css.css` | first screen | Round 3, design batch B (Nov 12). |
 | `styles/0500-pk-r3c-css.css` | first screen | pk-r3c (Round 3 batch C, Nov 12): Share, the status line, and the year wall (B8). |
 | `styles/0520-pk-cy-css.css` | first screen | Home "Live inside a temporary city of wonder" on every screen: the picked neighborhood's photo beside a strip of the real farm map (home_flow.md section 3; Zale, Nov 9: "I wanna see the new map come o |
-| `styles/0540-pk-yp-css.css` | first screen | year page poster hero (year_page.md "Poster hero") |
 | `styles/0550-pk-ayl-css.css` | first screen | the year's look on the artist page |
 | `styles/0560-pk-qafix-css.css` | first screen | QA fix Nov 13: shared pk-cta buttons are 50px tall on phone and tablet (below 1200px). |
 | `styles/0580-pk-asb-css.css` | first screen | design_studio-23 (1): Plan your trip page headings in Pickathon 2014 |
@@ -194,7 +195,6 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 | `styles/1530-pk-way-css.css` | first screen | the way-finder row (flow/wayfinder/plan.md). |
 | `styles/1550-pk-g1-css.css` | first screen | ==== Gate 1 fixes (Nov 12 2026). |
 | `styles/1570-pk-y1-css.css` | first screen | Years package (Nov 12 2026). |
-| `styles/1640-pk-sl-poster.css` | first screen | Year poster: dims the other classes when one class is picked. |
 | `styles/1660-pk-xfade-css.css` | first screen | pk-xfade |
 | `styles/1680-pk-pv-top.css` | first screen | Hides the preview controls once the page scrolls; fades the edges of Home's card rows on phones. |
 | `styles/1740-pk-brw-css.css` | first screen | Nov 29 (Zale, design_home): phone and tablet BROWSER header and menu. |
@@ -208,15 +208,15 @@ One folder per page group in src/pages.json: code and styles that load only when
 |---|---|---|
 | `pages/neighborhoods/0350-pk-hm-js.js` | with hood | Neighborhood page: the small farm map with this neighborhood lit (pan, zoom, labels). |
 | `pages/share-and-links/0420-pk-tm-js.js` | with explore | Full-page shell for year, artist, Lineup and Watch pages below 900 px: the round back arrow and the page's own top styles. |
-| `pages/past-summers/0450-pk-yg-css.css` | with years | each year's own dark ground on its year page and its artist pages (Zale, Nov 9 08:10: option B "year ground color"). |
-| `pages/past-summers/0460-pk-yart-css.css` | with years | year pages built from each year's own artwork (Zale, Nov 15): photo is the cover, the year's art frames it; generated by tools, 7 years |
 | `pages/share-and-links/0510-pk-r3c-js.js` | with explore | Round 3 batch C (Nov 12 2026). |
 | `pages/neighborhoods/0530-pk-cy-js.js` | with hood | Neighborhood page: map positions of each neighborhood and the "where it is" panel. |
 | `pages/player/0730-one-video-player-whole.js` | with player | One video player for the whole site (its own group since Dec 9; app/0729 stands in until it loads): every clip (links, cards, radio, year films, the farm map) opens here, embedded, over the page. |
 | `pages/player/0731-place-view.js` | with player | The place view (Design: Lineup and Watch, Dec 14 2026; Zale's journey spec, design_specs/journey_view_dec14_draft1.md, mocks draft 3-4). |
 | `pages/my-pickathon/0950-pk-five.js` | with acct | the share offer at the fifth star on a past year, and the year share card (Design My Pickathon, Nov 24; spec header_bottom_bar_stars_nov24_draft1.md sections 5 and 5b; Zale "Build as drawn" 20:30). |
 | `pages/my-pickathon/0960-pk-sg.js` | with acct | Schedule grid r2 (Design My Pickathon, Nov 24; Zale "Build as drawn"). |
+| `pages/my-pickathon/0961-act-photos.js` | with acct | act-photos: made by tools/my_pickathon/act_photos.py, do not edit. |
 | `pages/my-pickathon/0962-friend-page.js` | with acct | friend-page: what a friend sees when they open a shared link: a five (#top3=), a bingo card (&bg=), a weekend (&st= set ids) or years (#yrs=). |
+| `pages/my-pickathon/0963-bingo-picture.js` | with acct | bingo-picture: the lineup bingo card as a picture to post (Zale, Dec 26 2026). |
 | `pages/my-pickathon/0964-lineup-bingo.js` | with acct | lineup-bingo: guess the 2027 lineup on a 3 by 3 card with a free center (Zale, Dec 25 2026). |
 | `pages/my-pickathon/0966-my-stage.js` | with acct | my-stage: what leads My Pickathon through the year, one stage at a time (Zale, Dec 25 2026): bingo, then the 2027 five, then the weekend five, and past summers. |
 | `pages/my-pickathon/0970-pk-acct.js` | with acct | My Pickathon account (sample data only until the FMS account service is live) and Past Pickathons (stars and years saved in this browser). |
@@ -234,16 +234,16 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/tickets/1115-pk-orders-fms.js` | with tickets | CHECKOUT ON THE TEST TICKET SYSTEM (Site Build, Dec 10 2026). |
 | `pages/tickets/1120-pk-checkout.js` | with tickets | Checkout, round 2 design (Nov 11 2026). |
 | `pages/plan-your-trip/1500-pk-plan2-css.css` | with plan-style | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
+| `pages/plan-your-trip/1502-plan-cover.css` | with plan-style | PLAN YOUR TRIP, inside the shared Info Sheet (design_trip_info). |
+| `pages/plan-your-trip/1512-plan-cover.js` | with plan | PLAN YOUR TRIP, THE PAGE (Zale, Dec 25 2026: "Photo answers", then "Build everything"). |
 | `pages/plan-your-trip/1510-pk-plan2.js` | with plan | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
 | `pages/share-and-links/1540-pk-way.js` | with explore | the way-finder (Nov 19 design plan, question 6; plan: flow/wayfinder/plan.md). |
-| `pages/our-story/1590-pk-about1-css.css` | with about | the About story page, draft 4 (Nov 24 2026). |
-| `pages/our-story/1600-pk-about1.js` | with about | the About story page, draft 4 (Nov 24 2026; shape approved by Zale Nov 24). |
-| `pages/build-with-us/1610-pk-build1-css.css` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
-| `pages/build-with-us/1620-pk-build1.js` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
-| `pages/our-story/1700-pk-about1-data.js` | with about | About us story page: its words and photos (data; the page is 1600-pk-about1.js). |
-| `pages/get-involved/1710-pk-gi1-css.css` | with getinv | Get involved, Brands at the farm and their sheets, build 3 (Dec 25 2026). |
-| `pages/get-involved/1720-pk-gi1-data.js` | with getinv | Get involved and Brands at the farm: the words, choices and examples (data; the pages are 1730-pk-gi1.js). |
-| `pages/get-involved/1730-pk-gi1.js` | with getinv | Get involved and Brands at the farm, build 3 (Dec 25 2026). |
+| `pages/our-story/1590-pk-about1-css.css` | with about | About's own pieces: the badge wall, press quotes and photos, and a card's links. |
+| `pages/our-story/1600-pk-about1.js` | with about | About: one page, four topics (Our story, Contact, Press, Neighbors) on the shared Cover Page (start/0023) and Info Sheet (start/0019). |
+| `pages/our-story/1700-pk-about1-data.js` | with about | About: its words and photos (the page itself is 1600-pk-about1.js). |
+| `pages/get-involved/1710-pk-gi1-css.css` | with getinv | JOIN US: only what the shared Cover Page (0024) and Info Sheet (0006) do not have. |
+| `pages/get-involved/1720-pk-gi1-data.js` | with getinv | JOIN US (Work, Sell, Sponsor, Build, Give): the words, choices and examples (data; the page is 1730-pk-gi1.js). |
+| `pages/get-involved/1730-pk-gi1.js` | with getinv | JOIN US: one page, five topics (Work, Sell, Sponsor, Build, Give). |
 | `pages/plan-your-trip/1980-rv-info.js` | with plan | rv-info: the values the Plan your trip (info) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/lineup-artists-watch/1982-rv-act.js` | with music | rv-act: the values the Past artist (act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
 | `pages/lineup-artists-watch/1982-rv-artist.js` | with music | rv-artist: the values the Artist (2027 lineup act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
@@ -252,8 +252,6 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/my-pickathon/1985-rv-schedule.js` | with acct | rv-schedule: the values the Schedule template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/my-pickathon/1986-rv-mine.js` | with acct | rv-mine: the values the My Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/neighborhoods/1988-rv-hood.js` | with hood | rv-hood: the values the Neighborhood page template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
-| `pages/build-with-us/1989-rv-build.js` | with build | rv-build: the values the Build with Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/build-with-us/1989-rv-buildstory.js` | with build | rv-buildstory: the values the Build stories template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/my-pickathon/1986-rv-mine-sched.js` | with acct | rv-mineSched: the values the My Pickathon in schedule season template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/my-pickathon/1986-rv-account.js` | with acct | rv-account: the values the Account template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/neighborhoods/1992-rv-hoods.js` | with hood | rv-hoods: the values the The Farm (hoods) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |

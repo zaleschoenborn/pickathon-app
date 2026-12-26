@@ -57,6 +57,17 @@
         'html.pk-apptop-off body::after,html.ds-pinbar body::after,html[data-has~="vo"]:not(.pkz.pkz) body::after{display:none}}';
     (document.head || document.documentElement).appendChild(s);
   })();
+  /* The five tab words with the phone's text set very large (site_qa-96): at twice the size they ran into each other and off the screen. When the longest
+     word outgrows its fifth of the bar, all five shrink together to the biggest size that fits. At normal text nothing changes. */
+  function tabWords() {
+    var W = document.querySelectorAll('#root nav[aria-label="App"] .ds-navtab>span:last-child'), z = 1;
+    if (!W.length || !W[0].getClientRects().length) return;
+    var was = parseFloat(getComputedStyle(H).getPropertyValue('--ds-navz')) || 1;
+    [].forEach.call(W, function (e) { var room = e.parentNode.clientWidth - 4, need = e.getBoundingClientRect().width / was; if (need > room) z = Math.min(z, room / need); });
+    z = Math.floor(z * 100) / 100; if (z !== was) { if (z < 1) H.style.setProperty('--ds-navz', z); else H.style.removeProperty('--ds-navz'); }
+  }
+  addEventListener('resize', tabWords); addEventListener('load', tabWords); setTimeout(tabWords, 1500);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tabWords);
   /* the rise: keep the tabs over the page until they are back in place, then hand their room back to the layout */
   (function () {
     var H = document.documentElement, was = H.classList.contains('pk-tkframe'), t = 0;
@@ -294,7 +305,7 @@
       if (!r) return;
       try {
         own = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).filter(function (n) {
-          return !bar.contains(n) && n.closest && n.closest('button,a[href],[role=button],input');
+          return !bar.contains(n) && n.closest && !n.closest('.cp') && n.closest('button,a[href],[role=button],input');   /* a Cover Page (0023) keeps this row for these buttons: what scrolls under its header is covered */
         })[0];
         /* Lineup & Watch pages draw inside a shadow root (and some pages in a frame): look inside those too */
         if (!own) {
@@ -367,7 +378,10 @@
      little high; wide cards (stages, sessions) and big frames keep the ring beside the words */
   /* Zale 17:25: a ring above the words looks odd off center; small tiles take it dead center (the whole tile plays anyway) */
   var C36 = 'position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;margin:-18px 0 0 -18px!important;width:36px!important;height:36px!important;transform:none!important;' + RING;
-  var LX = '.sx-ph > .sx-ring:not(#pkz#pkz){' + C36 + '}.sx-ph > .sx-ring:not(#pkz#pkz) svg{width:16px!important;height:16px!important;margin-left:1px!important}' +
+  /* Dec 26 (design_studio-1292): on the Watch tiles with words on the picture (.sx-lab2, .sx-ac) the ring keeps this size but sits in the middle of the
+     picture above the words; stream.css lays those tiles out in two rows */
+  var LX = '.sx-lab2 > .sx-ring:not(#pkz#pkz#pkz),.sx-ac .sx-ph > .sx-ring:not(#pkz#pkz#pkz){position:relative!important;inset:auto!important;margin:0!important;grid-area:1/1;place-self:center}' +
+    '.sx-ph > .sx-ring:not(#pkz#pkz){' + C36 + '}.sx-ph > .sx-ring:not(#pkz#pkz) svg{width:16px!important;height:16px!important;margin-left:1px!important}' +
     '.sx-tb .sx-ph > .sx-ring:not(#pkz#pkz#pkz){' + T36 + '}' +
     '.sx-ph.sx-now > .sx-ring:not(#pkz#pkz),.sx-ph[aria-current] > .sx-ring:not(#pkz#pkz){display:none!important}' +
     '.sx-hero-b > .sx-ring:not(#pkz#pkz){position:absolute!important;left:auto!important;right:16px!important;bottom:auto!important;top:var(--ds-hry,auto)!important;margin:0!important;width:52px!important;height:52px!important;transform:none!important;' + RING + '}' +

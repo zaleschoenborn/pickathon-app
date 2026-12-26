@@ -41,7 +41,7 @@
 }
 
 #root#root .pk-hm-s:focus-visible {
-  outline: 2px solid #F2CF62;
+  outline: 2px solid var(--ds-gold);
   outline-offset: 2px;
 }
 

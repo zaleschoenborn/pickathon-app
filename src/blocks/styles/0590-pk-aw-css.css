@@ -12,7 +12,7 @@
 #root#root .pk-aw-chip:focus-visible,
 #root#root .pk-aw-ring:focus-visible,
 #root#root .pk-aw-sx:focus-visible {
-  outline: 2px solid #F2CF62;
+  outline: 2px solid var(--ds-gold);
   outline-offset: 2px;
 }
 
@@ -114,7 +114,7 @@
   min-height: 44px;
   margin-top: 6px;
   padding-top: 12px;
-  color: #F2CF62;
+  color: var(--ds-gold);
   font-weight: 700;
   font-size: 16px;
   cursor: pointer;

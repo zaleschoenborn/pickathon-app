@@ -1,9 +1,3 @@
-/* Round 3.5 (Design #7): year-page tab labels are ink on paper ("MUSIC" was cream on cream); the chosen tab keeps its gold underline */
-
-html.pk-ypp #root .pk-lnt-b:not(.on):hover {
-  opacity: 1;
-}
-
 /* Round 3.5 (Design #1-2): the artist play circle is centered on the IMAGE (its own wrapper), not the photo + name block; button styling unchanged */
 
 /* Round 3.5 opener spec: the year in the bar is the one opener; 44 px target; arrow cursor (it opens a chooser, not a page) */

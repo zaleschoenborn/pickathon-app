@@ -210,7 +210,8 @@ window.pkClimbRank = function (C, dd) {
         verb: 'Get tickets',
         btn: 'Get tickets',
         go: 'tickets',
-        cta: 'Get tickets',
+        /* Dec 25 (Zale 23:38): the button says what the tap does; an order in progress is finished, not started */
+        cta: window.__pkTix && window.__pkTix().state === 'cart' ? 'Finish tickets' : 'Get tickets',
         side: [r.name + ' prices', 'Tickets are running out'],
         from: from,
       };
@@ -530,8 +531,8 @@ window.pkClimbRank = function (C, dd) {
                 var t2p = document.querySelector('#tk7.t7-hm .t8-2p'),
                   s2p = t2p && t2p.closest('section');
                 return s2p
-                  ? p.scrollTop + s2p.getBoundingClientRect().top - pt - hb
-                  : p.scrollTop + sec.getBoundingClientRect().top - pt - (hb > 0 ? hb + 16 : 0);
+                  ? p.scrollTop + s2p.getBoundingClientRect().top - Math.max(pt, hb) /* the page's own scroll box can already start under the header (an iPad in the app): never count it twice (design_studio-1342) */
+                  : p.scrollTop + sec.getBoundingClientRect().top - Math.max(pt, hb > 0 ? hb + 16 : 0);
               })();
       }
       return { p: p, y: Math.max(0, Math.round(y)) };
@@ -736,6 +737,7 @@ window.pkClimbRank = function (C, dd) {
   window.addEventListener('pk-tkst', function () {
     try {
       drawButtons();
+      drawCTA();
     } catch (x) {}
   });
   /* Dec 18 (Zale 17:05; design_studio-587/-597, site_build-221): the desktop pill reads window.__pkTix() (0009):
@@ -901,12 +903,12 @@ window.pkClimbRank = function (C, dd) {
         );
       }).join('') +
       '</div><div class="h2-oh-g" aria-hidden="true"></div>' +
-      '<img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" decoding="async" aria-hidden="true">' +
+      '<img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" loading="lazy" decoding="async" aria-hidden="true">' +
       /* Zale, Nov 15: one button on the hero; Photo tour removed from Home */
       /* Dec 23 (Zale 16:07 and 16:20, design_studio-1166): Home's top row on phones: the logo, then the dates and the place on one line.
          It rides on the hero and scrolls away with it. Styles are in home-top-row (1146). The dates open Tickets; the place opens Plan
          your trip. */
-      '<div class="pg-home-toprow" data-h2="toprow"><img class="pg-home-toprow-logo" src="logo27-bat.png" alt="Pickathon 2027" width="700" height="260" decoding="async">' +
+      '<div class="pg-home-toprow" data-h2="toprow"><img class="pg-home-toprow-logo" src="logo27-bat-h.webp" alt="Pickathon 2027" width="504" height="187" decoding="async">' + /* the header's own logo file (504 wide, 3x here), so one download serves both; the bat above is hidden on phones and lazy, so phones never fetch it */
       '<p class="pg-home-toprow-ww"><button type="button" class="pg-home-toprow-when pkp-head" data-h2tix="1">Aug 5\u20138, 2027</button>' +
       '<button type="button" class="pg-home-toprow-where pkp-head" data-h2="toplan">Happy Valley, Oregon</button></p>' +
       '</div>' +
@@ -1149,7 +1151,6 @@ window.pkClimbRank = function (C, dd) {
       /* Dec 23 (Zale 14:26): this build's message is one outside voice, so a first-time visitor sees it before scrolling. Paste's own
          headline, Aug 2023 (press-18, opened and checked); the buy-now line lives on Tickets step one */
       line = '\u201cThe Best Indie Festival in the Country\u201d \u00b7 Paste';
-      btn = 'Get tickets';
     } else line = t.side[0] || '';
     return (
       (line ? '<p class="h2-oh-sea pk-krtk' + (sale ? ' h2-oh-pq' : '') + '">' + esc(line) + '</p>' : '') +
@@ -1811,7 +1812,7 @@ window.pkClimbRank = function (C, dd) {
           y: String(a.yr || ''),
           line: shortLine(a.line),
           img: up ? 'i/' + up + '.jpg' : img,
-          ss: up ? 'i/' + up + '-s.jpg 720w, i/' + up + '.jpg 1080w' : '',
+          ss: up ? 'i/hl/' + up + '-720.webp 720w, i/hl/' + up + '-1080.webp 1080w' : '', /* Dec 25 (site_build-546): webp, about half the weight; the jpg stays as src */
           vu: watch ? a.vu : '',
           vt: watch ? a.vt : '',
           m: a.m,
@@ -2096,6 +2097,35 @@ window.pkClimbRank = function (C, dd) {
         .catch(function () {});
     return DLP;
   }
+  var BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  /* Dec 25 (site_build-546): a picture far below or beside the screen loads when it is within about 600px of view. The browser's own
+     "lazy" starts up to 2,500px away on a slow phone, so every experience card came down with the first screen. */
+  var NEARO = null;
+  function nearLoad(box) {
+    var L = box.querySelectorAll('img[data-near]'),
+      go = function (im) {
+        var ss = im.getAttribute('data-near');
+        if (!ss) return;
+        im.removeAttribute('data-near');
+        im.setAttribute('srcset', ss);
+        im.setAttribute('src', im.getAttribute('data-near-src'));
+      };
+    if (!window.IntersectionObserver) return [].forEach.call(L, go);
+    if (!NEARO)
+      NEARO = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            NEARO.unobserve(e.target);
+            go(e.target);
+          });
+        },
+        { rootMargin: '600px 600px 600px 600px' }
+      );
+    [].forEach.call(L, function (im) {
+      NEARO.observe(im);
+    });
+  }
   function drawBand() {
     discLoad(); /* Dec 22: the episode list decides each card's video, so it loads with the page */
     if (!root) return;
@@ -2114,9 +2144,19 @@ window.pkClimbRank = function (C, dd) {
     }
     s.hidden = false;
     var box = $('[data-h2="cards"]', s),
-      key = L.length + '|' + (L[0] || {}).n;
+      key = L.length + '|' + (L[0] || {}).n,
+      /* Dec 25 (site_build-546): until the artist data lands (about 0.3 s) the row holds three stand-ins it throws away. They keep
+         their place but no longer load their photos (455 KB nobody saw). If the data never comes, their photos load after 8 s. */
+      early = L.length < 8 && !box._late;
     if (box._k === key) return;
     box._k = key;
+    if (early && !box._lt)
+      box._lt = setTimeout(function () {
+        box._late = 1;
+        if (box._k !== key) return;
+        box._k = null;
+        drawBand();
+      }, 8000);
     /* Zale, Nov 13: on Home, Future Islands takes Typhoon's spot (Home only; the archive keeps the ranking) */
     /* Zale, Nov 13: Avett Brothers and Trampled by Turtles (Spotify-only, dark old photos) leave Home; Ty Segall (Woods) and Courtney Barnett (Galaxy Barn) take their slots. The archive keeps the full ranking. */
     L = L.slice();
@@ -2220,12 +2260,12 @@ window.pkClimbRank = function (C, dd) {
           '">' +
           '</button><div class="h2-cc-ph" aria-hidden="true">' +
           '<img src="' +
-          esc(a.img) +
+          (early ? BLANK : esc(a.img)) +
           '"' +
-          (a.ss
+          (a.ss && !early
             ? ' srcset="' +
               esc(a.ss) +
-              '" sizes="(min-width:1200px) 380px, (min-width:600px) 46vw, 84vw" class="h2-cc-up"'
+              '" sizes="(min-width:1200px) 380px, (min-width:600px) 80vw, 84vw" class="h2-cc-up"'
             : '') +
           ' alt="" loading="' +
           (i < 3 ? 'eager' : 'lazy') +
@@ -2276,7 +2316,7 @@ window.pkClimbRank = function (C, dd) {
     requestAnimationFrame(ccFitAll);
     try {
       /* the words wrap again when a card changes width */
-      if (window.ResizeObserver) { var cro = new ResizeObserver(function (E) { E.forEach(function (x) { var w = Math.round(x.contentRect.width); if (w && x.target._cw !== w) { x.target._cw = w; ccFit(x.target); } }); }); $$('.h2-cc', box).forEach(function (c) { cro.observe(c); }); if (box._cro) box._cro.disconnect(); box._cro = cro; }
+      if (window.ResizeObserver) { var cro = new ResizeObserver(function (E) { ccFitSome(E.filter(function (x) { var w = Math.round(x.contentRect.width); if (!w || x.target._cw === w) return false; x.target._cw = w; return true; }).map(function (x) { return x.target; })); }); $$('.h2-cc', box).forEach(function (c) { cro.observe(c); }); if (box._cro) box._cro.disconnect(); box._cro = cro; }
     } catch (x) {}
     try {
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(ccFitAll);
@@ -4003,9 +4043,17 @@ window.pkClimbRank = function (C, dd) {
             : (c.t ? c.t + ', ' : '') + (H.n || '') + '. Open its page'
         ) +
         '">' +
-        '<img class="h2-xci2" src="' +
-        esc(c.img) +
-        '" alt="" loading="lazy" decoding="async" style="object-position:' +
+        '<img class="h2-xci2" ' +
+        (/^i\/xp[468]-/.test(c.img)
+          ? 'src="' +
+            BLANK +
+            '" data-near-src="' +
+            esc(c.img) +
+            '" data-near="' +
+            esc(c.img.replace(/^i\/(.*)\.jpg$/, 'i/hl/$1-720.webp 720w, i/hl/$1-1080.webp 1080w')) +
+            '" sizes="(min-width:1200px) 380px, (min-width:600px) 80vw, 84vw"'
+          : 'src="' + esc(c.img) + '" loading="lazy"') +
+        ' alt="" decoding="async" style="object-position:' +
         esc(c.pos) +
         '"><span class="h2-xsh"></span>' +
         (c.xe
@@ -4038,6 +4086,7 @@ window.pkClimbRank = function (C, dd) {
       );
     }).join('');
     box._L = L;
+    nearLoad(box);
     box.scrollLeft = 0;
     var dt = $('[data-h2="xcdots"]', root);
     if (dt)
@@ -4374,42 +4423,60 @@ window.pkClimbRank = function (C, dd) {
      the label line (Discovery · year) rides just above the words' button instead of inside its box, and the sound button sits on
      that line, between the two. Same look; measured per card because the words wrap differently. */
   function ccFit(c) {
-    var t = c.querySelector('.h2-cc-t'),
-      k = c.querySelector('.h2-cc-k');
-    if (!t || !k) return;
-    t.style.paddingTop = '';
-    k.style.cssText = '';
-    var cb = c.getBoundingClientRect();
-    if (!cb.height) return;
-    var tb = t.getBoundingClientRect(),
-      kb = k.getBoundingClientRect(),
-      gap = parseFloat(getComputedStyle(t).rowGap) || 4;
-    t.style.paddingTop = '0px';
-    k.style.cssText =
-      'position:absolute;left:' + Math.round(kb.left - tb.left) + 'px;right:' + Math.round(tb.right - kb.right) + 'px;bottom:calc(100% + ' + gap + 'px)';
-    var nt = t.getBoundingClientRect().top - cb.top,
-      st = Math.round(nt - 42);
-    /* Dec 25 (Zale 20:44, "the play button is in the wrong spot"): these were pixels from the card's TOP, measured once while the card was still short;
-       when the card grew they stayed, and the ring drifted up onto the band. All three now hang from the card's BOTTOM, where the words are,
-       and the ring is level with the name itself. */
-    c.style.setProperty('--h2-wh', 'calc(100% - ' + Math.round(cb.height - Math.max(0, st - 2)) + 'px)');
-    var nb = (c.querySelector('.h2-cc-n') || t).getBoundingClientRect(),
-      up = Math.round(cb.bottom - (nb.top + nb.bottom) / 2);
-    var rg = c.querySelector('.h2-ring'); /* R035: ring level with the name block, right side (inline, to beat the older top rules) */
-    if (rg) { rg.style.setProperty('top', 'auto', 'important'); rg.style.setProperty('bottom', up - 26 + 'px', 'important'); }
-    if (rg && !t._pr) {
-      t._pr = 1; /* the words keep clear of the ring (inline: the older padding rules win otherwise); refit once with the new wrap */
-      t.style.setProperty('padding-right', '78px', 'important');
-      return ccFit(c);
-    }
-    var m = c.querySelector('.h2-cc-snd');
-    if (m) { m.style.top = 'auto'; m.style.bottom = up - 20 + 'px'; }
+    ccFitSome([c]);
+  }
+  /* Dec 26 (speed): every card is measured together. Measuring and moving one card at a time made the phone lay the page out again for each
+     card, about 0.7 s of a slow phone's first visit. The steps below take turns: change all, then measure all. */
+  function ccFitSome(cards) {
+    var L = [];
+    cards.forEach(function (c) {
+      var t = c.querySelector('.h2-cc-t'),
+        k = c.querySelector('.h2-cc-k'),
+        rg = c.querySelector('.h2-ring'); /* R035: ring level with the name block, right side (inline, to beat the older top rules) */
+      if (!t || !k) return;
+      t.style.paddingTop = '';
+      k.style.cssText = '';
+      if (rg && !t._pr) {
+        t._pr = 1; /* the words keep clear of the ring (inline: the older padding rules win otherwise) */
+        t.style.setProperty('padding-right', '78px', 'important');
+      }
+      L.push({ c: c, t: t, k: k, rg: rg });
+    });
+    L.forEach(function (x) {
+      x.cb = x.c.getBoundingClientRect();
+      if (!x.cb.height) return;
+      x.tb = x.t.getBoundingClientRect();
+      x.kb = x.k.getBoundingClientRect();
+      x.gap = parseFloat(getComputedStyle(x.t).rowGap) || 4;
+    });
+    L = L.filter(function (x) {
+      return x.cb.height;
+    });
+    L.forEach(function (x) {
+      x.t.style.paddingTop = '0px';
+      x.k.style.cssText =
+        'position:absolute;left:' + Math.round(x.kb.left - x.tb.left) + 'px;right:' + Math.round(x.tb.right - x.kb.right) + 'px;bottom:calc(100% + ' + x.gap + 'px)';
+    });
+    L.forEach(function (x) {
+      var nb = (x.c.querySelector('.h2-cc-n') || x.t).getBoundingClientRect();
+      x.st = Math.round(x.t.getBoundingClientRect().top - x.cb.top - 42);
+      x.up = Math.round(x.cb.bottom - (nb.top + nb.bottom) / 2);
+    });
+    L.forEach(function (x) {
+      /* Dec 25 (Zale 20:44, "the play button is in the wrong spot"): these were pixels from the card's TOP, measured once while the card was still short;
+         when the card grew they stayed, and the ring drifted up onto the band. All three now hang from the card's BOTTOM, where the words are,
+         and the ring is level with the name itself. */
+      x.c.style.setProperty('--h2-wh', 'calc(100% - ' + Math.round(x.cb.height - Math.max(0, x.st - 2)) + 'px)');
+      if (x.rg) { x.rg.style.setProperty('top', 'auto', 'important'); x.rg.style.setProperty('bottom', x.up - 26 + 'px', 'important'); }
+      var m = x.c.querySelector('.h2-cc-snd');
+      if (m) { m.style.top = 'auto'; m.style.bottom = x.up - 20 + 'px'; }
+    });
   }
   function sndPlace(c) {
     ccFit(c);
   }
   function ccFitAll() {
-    $$('.h2-s5 .h2-cc', root).forEach(ccFit);
+    ccFitSome($$('.h2-s5 .h2-cc', root));
   }
   function hasSound(v) {
     try {
@@ -4427,6 +4494,8 @@ window.pkClimbRank = function (C, dd) {
   /* Dec 25 (Zale 01:16): the clip moves the moment a card reaches the middle, and it never stops looping. The cards on either side load
      their clip ahead of time; so does the middle card's copy at the far end of the row, so the silent jump there doesn't flash the photo. */
   function pvSrc(r, i) {
+    /* Dec 25 (Zale 22:52, "Photos is what I want"; 23:24, video on desktop): phones and tablets show the photo; a computer still plays the clip */
+    if (window.innerWidth < 1200 || !(window.matchMedia && matchMedia('(hover: hover)').matches)) return '';
     var L = (r.closest('.h2-s5') || {})._L || [],
       c = r.children[i],
       wi = c && c.querySelector('[data-i]') /* the card's index lives on its Watch button (Dec 21) */,

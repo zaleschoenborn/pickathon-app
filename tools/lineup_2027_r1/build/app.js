@@ -124,9 +124,9 @@
   // without one sits in the list as a still (its photo in the window, no play ring) with the same pull-down shelf and notes.
   function luIt(x) {
     var im = x.querySelector('img'), an = x.dataset.an, kk = window.__lu27Kick ? window.__lu27Kick(an) : '', sets = x.closest('.ss-lu27') && window.__lu27Sets ? window.__lu27Sets(an) : [], hk = ((x.querySelector('.ss-cx span') || {}).textContent || '').trim();   /* Dec 19 (ds-723): the tile's hook rides on the item as h */
-    if (!x.dataset.u) return { still: true, g: (x.dataset.g || '').split('|')[0], c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
+    if (!x.dataset.u) return { still: true, g: (x.dataset.g || '').split('|')[0], c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', big: im ? im.dataset.b || '' : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
     // Dec 17 00:40 (Zale): a lineup tile is not an episode and not a "Promo": it reads the act's style, the name, and the song when we hold it
-    return { u: x.dataset.u, c: an, k: null, a: an, s: x.dataset.song || '', g: (x.dataset.g || '').split('|')[0], y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
+    return { u: x.dataset.u, c: an, k: null, a: an, s: x.dataset.song || '', g: (x.dataset.g || '').split('|')[0], y: x.dataset.ay || '', th: im ? im.src : '', big: im ? im.dataset.b || '' : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
   }
     // Dec 19 (ds-675, Zale 10:48-11:10): a filtered summer names its filter in the player's series spot ('Pickathon 2013 · Folk & songwriters')
   window.__luFlt = function (lu) { var sl = lu && lu.querySelector('.ss-sel'); if (!sl) return ''; var dd = lu.querySelector('.ss-dd'); if (dd && dd.hidden) return '';
@@ -182,7 +182,8 @@
         // Dec 13: Play on the photo starts at the act shown. Dec 15 (Zale: "played the wrong video"): read the act from the photo that is
         // showing now (the ring's data-start is not set until the first change, so the first photo started the list's first act), match
         // names loosely, and if the act on the photo is outside the picked filter, it plays first and the filtered list follows.
-        var onp = op27.querySelector('.ss-ph.on'), st0 = (onp && onp.dataset.n) || c.getAttribute('data-start') || '', i0 = 0,
+        var was = op27.__was && Date.now() - op27.__was.t < 600 ? op27.__was.n : '',   /* the photo turned under the finger: play the act that was still named (site_qa-89) */
+          onp = op27.querySelector('.ss-ph.on'), st0 = was || (onp && onp.dataset.n) || c.getAttribute('data-start') || '', i0 = 0,
           cn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
         if (st0) {
           i0 = -1; L27.forEach(function (x, i) { if (i0 < 0 && cn(x.a) === cn(st0)) i0 = i; });
@@ -558,7 +559,7 @@
     var per = op.classList.contains('o27') ? 4000 : 7000, still = !(ph.length > 1) || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     function tick() { if (!op.isConnected) { clearInterval(iv); return; } if (!op.getClientRects().length || document.hidden || window.__lxHeroHold) return;   /* Dec 24 (ds-1216): __lxHeroHold = a finger is down on the opening page; the photo waits */   /* Dec 20 22:06 (ds-885): a hidden or prebuilt page never advances, so the first photo seen is the first slide */
       if (!ph[(c + 1) % ph.length].naturalWidth) return;   /* the next photo is still on its way: this one stays up */
-      step(1); }
+      op.__was = { n: ph[c].dataset.n || '', t: Date.now() }; step(1); }
     op.__go = function (d) { if (ph.length < 2) return; step(d < 0 ? -1 : 1); clearInterval(iv); if (!still) iv = setInterval(tick, per); };
     if (!still) iv = setInterval(tick, per);
     /* Dec 21 00:00 (Zale via ds-915): a name in the hero list opens the same card a grid tile opens, never the old artist page */
@@ -591,17 +592,29 @@
     var cards = Array.prototype.slice.call(lu.querySelectorAll('.ss-c')), sel = lu.querySelector('.ss-sel'), b = lu.querySelector('.ss-pg b'), tot = lu.querySelector('.ss-pg i'), fl = lu.querySelector('.ss-tr i');
     var op = lu.parentNode && lu.parentNode.querySelector('.ss-op'), ring = op && op.querySelector('.ss-ring'), y = lu.dataset.y;
     function vis() { return cards.filter(function (x) { return !x.hidden; }); }
-    function prog() { if (!lu.isConnected) return; var v = vis().filter(function (x) { return lu.classList.contains('ss-lu27') || x.dataset.u; }), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
+    function prog() { if (!lu.isConnected) return; var v = vis().filter(function (x) { return lu.classList.contains('ss-lu27') || x.dataset.u; }), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); /* write only what changed: this runs on every frame of a scroll, and the bar repaints when these move (Dec 26) */ var kv = k + '/' + v.length; if (prog._k === kv) return; prog._k = kv; b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
     var chips = Array.prototype.slice.call(lu.querySelectorAll('.lu27')), dd = lu.querySelector('.ss-dd');
+    /* Dec 26 (page card, planning_hub-604): the 2027 wall carries one ticket card inside it, after the first 12 acts on a phone or tablet and 24 on wider
+       screens, so the way to tickets shows up while people are still looking. Only where the page has its ticket close (tickets on sale), and not
+       in a short filtered list, where that close is already near. */
+    function wallTk() {
+      var end = lu.querySelector('.lu27tk'), q = lu.querySelector('.ss-q'); if (!end || !q) return;
+      var n = innerWidth < 1024 ? 12 : 24, v = vis().filter(function (x) { return !x.classList.contains('ss-dup'); }), w = q.querySelector('.lu27tkw');
+      if (v.length < n + 8) { if (w) w.remove(); return; }
+      if (!w) { w = document.createElement('div'); w.className = 'lu27tkw'; w.innerHTML = '<div><b>Pickathon 2027</b><p>Four days at Pendarvis Farm, August 5&ndash;8</p></div>'; var a = end.querySelector('a').cloneNode(true); w.appendChild(a); }
+      if (v[n - 1].nextSibling !== w) q.insertBefore(w, v[n - 1].nextSibling);
+    }
     function apply() {
       // Dec 11 (2027 prototype): one lineup at a time (chips, Music first); the style picker only filters Music
       var on = chips.filter(function (c) { return c.classList.contains('on'); })[0], L = on ? on.dataset.lu : '', g = sel && (!L || L === 'music') ? sel.value : '', G = sel && (!L || L === 'music') ? (sel.dataset.m ? sel.dataset.m.split('|') : (g ? [g] : [])) : [];
       if (dd) dd.hidden = !!L && L !== 'music';
       cards.forEach(function (x) { x.hidden = (!!L && x.dataset.lu !== L) || (G.length > 0 && !G.some(function (g1) { return (x.dataset.g || '').split('|').indexOf(g1) >= 0; })); });
+      wallTk();
       if (ring) { var v = vis().filter(function (x) { return x.dataset.u; }); if (v.length) { ring.setAttribute('data-q', v.map(function (x) { return x.dataset.u + '|' + x.dataset.an + ' · Pickathon ' + (L ? '2027' : y); }).join(';;')); ring.setAttribute('data-clip', v[0].dataset.u); } }
       prog();
     }
     if (sel) sel.addEventListener('change', function () { apply(); if (V === 'sch') drawSch(); });
+    wallTk();
     // Dec 12 (Zale's OK 19:28; spec lineup_2027_after_reveal_dec11 item 6): the Schedule view is the Farm's music grid (design_farm -96,
     // gsRows/gsHTML in tools/places_r1/places.js), ported across lineups: day tabs, places down the left (96px), 132px an hour, 118px rows,
     // empty rows dimmed, after midnight counts as the same night, set cards with photo, name and star (star = the set id, shared with the Farm).
@@ -1124,7 +1137,8 @@
         if (C.offsetHeight) op.style.setProperty('--gl-ch', C.offsetHeight + 'px');
         C.querySelector('.gl-sh').hidden = !SH;
       }
-      function play() { var c = cardOf(cur); if (c) { window.__lxHeroGo = Date.now(); c.click(); } }   /* Zale Dec 24 22:02: a hero's play button starts the series; it never opens a page that waits for a second play */
+      function play() { var w = op.__was, c = cardOf(w && w.n && Date.now() - w.t < 600 ? w.n : cur);   /* the photo turned under the finger: play the act that was named when it came down (site_qa-89) */
+        if (c) { window.__lxHeroGo = Date.now(); c.click(); } }   /* Zale Dec 24 22:02: a hero's play button starts the series; it never opens a page that waits for a second play */
       function toList(then) { try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { lu.scrollIntoView(true); } if (then) setTimeout(then, 500); }   /* the app scrolls a container, not the window */
       C.addEventListener('click', function (e) {
         var sb = e.target.closest('.gl-sh2'); if (sb) { e.stopPropagation(); var su = location.href, st = y27 ? 'The 2027 Lineup \u00b7 Pickathon' : 'Pickathon ' + yr;

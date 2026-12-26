@@ -194,7 +194,7 @@ html body #root .pk-lsn-p {
 #pkh2 .h2-ann .pk-tl2 {
   min-height: 44px;
   max-height: 48px;
-  background: #15110F;
+  background: var(--ds-bg-media);
 }
 
 @media (min-width:600px) {

@@ -28,7 +28,7 @@ src/                    the source: the part people read and edit
     touchups/           small after-the-fact fixes (being folded into their pages; add nothing here)
     pages/              one folder per page group, loaded only when that page opens:
       tickets/  gift-tickets/  my-pickathon/ (and Schedule)  plan-your-trip/  lineup-artists-watch/  past-summers/
-      player/ (the video player and place view)  neighborhoods/  build-with-us/  get-involved/  our-story/
+      player/ (the video player and place view)  neighborhoods/  get-involved/ (with Build with us and the brand page)  our-story/
       search-press-stories/  share-and-links/
 ```
 

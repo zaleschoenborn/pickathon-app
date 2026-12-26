@@ -4,11 +4,14 @@
   var BASE = 'lx/', IDX = null, CSS = null, FR = {}, FONTS = 0;
   function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function fold(x) { try { return String(x || '').replace(/ı/g, 'i').replace(/İ/g, 'I').replace(/ø/g, 'o').replace(/Ø/g, 'O').replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); } catch (e) { return slug(x); } }
+  /* the name an act goes by now, for a title made from an address (an old link can carry an old name or no apostrophe) */
+  window.__lxName = function (n) { var k = IDX && pageSlug(n); return (k && IDX.names[k]) || ''; };
   function pageSlug(n) { var s = slug(n); if (IDX.names[s]) return s; var f = fold(n); if (IDX.fold[f]) return IDX.fold[f]; f = f.replace(/^the/, ''); if (IDX.names[f]) return f; return IDX.fold[f] || ''; }
   /* one download per file: the router draws again while a page is still on its way, and each draw used to start a fresh download of the
      same file next to the first one (Watch's 228 KB came down two to four times at once; Site QA -22, Dec 24) */
   var ONWAY = {};
   function fetchText(u) {
+    if (!/^(localhost$|127\.)/.test(location.hostname)) u = u.replace(/\.html$/, '');   /* Dec 26 (Site Build): the live host answers x.html with a redirect to x, one wasted round trip; block 0006 asks for the same address early */
     if (!ONWAY[u]) { ONWAY[u] = fetch(u, { priority: 'high' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }); var done = function () { setTimeout(function () { delete ONWAY[u]; }, 0); }; ONWAY[u].then(done, done); }
     return ONWAY[u];
   }
@@ -22,6 +25,12 @@
     var f = IDX && IDX.first && IDX.first[key]; if (!f || ASKED[key]) return; ASKED[key] = 1;
     if (key === 'arc') { var i = window.__sxHero; if (i == null) { i = 0; try { var k = localStorage.getItem('pk-sx-hero'); i = k == null ? 0 : (+k + 1) % f.length; } catch (e) {} } f = f[i]; if (!f) return; }
     var im = new Image(); im.fetchPriority = 'high'; im.src = f[window.innerWidth < 700 ? 0 : f.length - 1]; ASKED[key] = im;
+  }
+  /* a cover photo can carry its own tall file for a phone (data-p) and the face point in it (data-pf): put in place before the page is drawn (sharp27.py) */
+  function phoneCovers(html) {
+    return window.innerWidth >= 700 ? html : html.replace(/<img class="ss-ph[^>]* data-p="([^"]+)"[^>]*>/g, function (t, p) {
+      var f = / data-pf="([^"]+)"/.exec(t); t = t.replace(/((?: |data-)src=")[^"]*/, '$1' + p); return f ? t.replace(/( data-fc=")[^"]*/, '$1' + f[1]) : t;
+    });
   }
   function holdTiles(html) { return html.indexOf('class="ss-ph on"') < 0 ? html : html.replace(/<img loading="lazy" src="/g, '<img loading="lazy" data-lzs="'); }
   function freeTiles(root) {
@@ -545,9 +554,9 @@ function pkPick(box, opt) {
   // without one sits in the list as a still (its photo in the window, no play ring) with the same pull-down shelf and notes.
   function luIt(x) {
     var im = x.querySelector('img'), an = x.dataset.an, kk = window.__lu27Kick ? window.__lu27Kick(an) : '', sets = x.closest('.ss-lu27') && window.__lu27Sets ? window.__lu27Sets(an) : [], hk = ((x.querySelector('.ss-cx span') || {}).textContent || '').trim();   /* Dec 19 (ds-723): the tile's hook rides on the item as h */
-    if (!x.dataset.u) return { still: true, g: (x.dataset.g || '').split('|')[0], c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
+    if (!x.dataset.u) return { still: true, g: (x.dataset.g || '').split('|')[0], c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', big: im ? im.dataset.b || '' : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
     // Dec 17 00:40 (Zale): a lineup tile is not an episode and not a "Promo": it reads the act's style, the name, and the song when we hold it
-    return { u: x.dataset.u, c: an, k: null, a: an, s: x.dataset.song || '', g: (x.dataset.g || '').split('|')[0], y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
+    return { u: x.dataset.u, c: an, k: null, a: an, s: x.dataset.song || '', g: (x.dataset.g || '').split('|')[0], y: x.dataset.ay || '', th: im ? im.src : '', big: im ? im.dataset.b || '' : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
   }
     // Dec 19 (ds-675, Zale 10:48-11:10): a filtered summer names its filter in the player's series spot ('Pickathon 2013 · Folk & songwriters')
   window.__luFlt = function (lu) { var sl = lu && lu.querySelector('.ss-sel'); if (!sl) return ''; var dd = lu.querySelector('.ss-dd'); if (dd && dd.hidden) return '';
@@ -603,7 +612,8 @@ function pkPick(box, opt) {
         // Dec 13: Play on the photo starts at the act shown. Dec 15 (Zale: "played the wrong video"): read the act from the photo that is
         // showing now (the ring's data-start is not set until the first change, so the first photo started the list's first act), match
         // names loosely, and if the act on the photo is outside the picked filter, it plays first and the filtered list follows.
-        var onp = op27.querySelector('.ss-ph.on'), st0 = (onp && onp.dataset.n) || c.getAttribute('data-start') || '', i0 = 0,
+        var was = op27.__was && Date.now() - op27.__was.t < 600 ? op27.__was.n : '',   /* the photo turned under the finger: play the act that was still named (site_qa-89) */
+          onp = op27.querySelector('.ss-ph.on'), st0 = was || (onp && onp.dataset.n) || c.getAttribute('data-start') || '', i0 = 0,
           cn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
         if (st0) {
           i0 = -1; L27.forEach(function (x, i) { if (i0 < 0 && cn(x.a) === cn(st0)) i0 = i; });
@@ -979,7 +989,7 @@ function pkPick(box, opt) {
     var per = op.classList.contains('o27') ? 4000 : 7000, still = !(ph.length > 1) || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     function tick() { if (!op.isConnected) { clearInterval(iv); return; } if (!op.getClientRects().length || document.hidden || window.__lxHeroHold) return;   /* Dec 24 (ds-1216): __lxHeroHold = a finger is down on the opening page; the photo waits */   /* Dec 20 22:06 (ds-885): a hidden or prebuilt page never advances, so the first photo seen is the first slide */
       if (!ph[(c + 1) % ph.length].naturalWidth) return;   /* the next photo is still on its way: this one stays up */
-      step(1); }
+      op.__was = { n: ph[c].dataset.n || '', t: Date.now() }; step(1); }
     op.__go = function (d) { if (ph.length < 2) return; step(d < 0 ? -1 : 1); clearInterval(iv); if (!still) iv = setInterval(tick, per); };
     if (!still) iv = setInterval(tick, per);
     /* Dec 21 00:00 (Zale via ds-915): a name in the hero list opens the same card a grid tile opens, never the old artist page */
@@ -1012,17 +1022,29 @@ function pkPick(box, opt) {
     var cards = Array.prototype.slice.call(lu.querySelectorAll('.ss-c')), sel = lu.querySelector('.ss-sel'), b = lu.querySelector('.ss-pg b'), tot = lu.querySelector('.ss-pg i'), fl = lu.querySelector('.ss-tr i');
     var op = lu.parentNode && lu.parentNode.querySelector('.ss-op'), ring = op && op.querySelector('.ss-ring'), y = lu.dataset.y;
     function vis() { return cards.filter(function (x) { return !x.hidden; }); }
-    function prog() { if (!lu.isConnected) return; var v = vis().filter(function (x) { return lu.classList.contains('ss-lu27') || x.dataset.u; }), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
+    function prog() { if (!lu.isConnected) return; var v = vis().filter(function (x) { return lu.classList.contains('ss-lu27') || x.dataset.u; }), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); /* write only what changed: this runs on every frame of a scroll, and the bar repaints when these move (Dec 26) */ var kv = k + '/' + v.length; if (prog._k === kv) return; prog._k = kv; b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
     var chips = Array.prototype.slice.call(lu.querySelectorAll('.lu27')), dd = lu.querySelector('.ss-dd');
+    /* Dec 26 (page card, planning_hub-604): the 2027 wall carries one ticket card inside it, after the first 12 acts on a phone or tablet and 24 on wider
+       screens, so the way to tickets shows up while people are still looking. Only where the page has its ticket close (tickets on sale), and not
+       in a short filtered list, where that close is already near. */
+    function wallTk() {
+      var end = lu.querySelector('.lu27tk'), q = lu.querySelector('.ss-q'); if (!end || !q) return;
+      var n = innerWidth < 1024 ? 12 : 24, v = vis().filter(function (x) { return !x.classList.contains('ss-dup'); }), w = q.querySelector('.lu27tkw');
+      if (v.length < n + 8) { if (w) w.remove(); return; }
+      if (!w) { w = document.createElement('div'); w.className = 'lu27tkw'; w.innerHTML = '<div><b>Pickathon 2027</b><p>Four days at Pendarvis Farm, August 5&ndash;8</p></div>'; var a = end.querySelector('a').cloneNode(true); w.appendChild(a); }
+      if (v[n - 1].nextSibling !== w) q.insertBefore(w, v[n - 1].nextSibling);
+    }
     function apply() {
       // Dec 11 (2027 prototype): one lineup at a time (chips, Music first); the style picker only filters Music
       var on = chips.filter(function (c) { return c.classList.contains('on'); })[0], L = on ? on.dataset.lu : '', g = sel && (!L || L === 'music') ? sel.value : '', G = sel && (!L || L === 'music') ? (sel.dataset.m ? sel.dataset.m.split('|') : (g ? [g] : [])) : [];
       if (dd) dd.hidden = !!L && L !== 'music';
       cards.forEach(function (x) { x.hidden = (!!L && x.dataset.lu !== L) || (G.length > 0 && !G.some(function (g1) { return (x.dataset.g || '').split('|').indexOf(g1) >= 0; })); });
+      wallTk();
       if (ring) { var v = vis().filter(function (x) { return x.dataset.u; }); if (v.length) { ring.setAttribute('data-q', v.map(function (x) { return x.dataset.u + '|' + x.dataset.an + ' · Pickathon ' + (L ? '2027' : y); }).join(';;')); ring.setAttribute('data-clip', v[0].dataset.u); } }
       prog();
     }
     if (sel) sel.addEventListener('change', function () { apply(); if (V === 'sch') drawSch(); });
+    wallTk();
     // Dec 12 (Zale's OK 19:28; spec lineup_2027_after_reveal_dec11 item 6): the Schedule view is the Farm's music grid (design_farm -96,
     // gsRows/gsHTML in tools/places_r1/places.js), ported across lineups: day tabs, places down the left (96px), 132px an hour, 118px rows,
     // empty rows dimmed, after midnight counts as the same night, set cards with photo, name and star (star = the set id, shared with the Farm).
@@ -1545,7 +1567,8 @@ function pkPick(box, opt) {
         if (C.offsetHeight) op.style.setProperty('--gl-ch', C.offsetHeight + 'px');
         C.querySelector('.gl-sh').hidden = !SH;
       }
-      function play() { var c = cardOf(cur); if (c) { window.__lxHeroGo = Date.now(); c.click(); } }   /* Zale Dec 24 22:02: a hero's play button starts the series; it never opens a page that waits for a second play */
+      function play() { var w = op.__was, c = cardOf(w && w.n && Date.now() - w.t < 600 ? w.n : cur);   /* the photo turned under the finger: play the act that was named when it came down (site_qa-89) */
+        if (c) { window.__lxHeroGo = Date.now(); c.click(); } }   /* Zale Dec 24 22:02: a hero's play button starts the series; it never opens a page that waits for a second play */
       function toList(then) { try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { lu.scrollIntoView(true); } if (then) setTimeout(then, 500); }   /* the app scrolls a container, not the window */
       C.addEventListener('click', function (e) {
         var sb = lxT(e).closest('.gl-sh2'); if (sb) { e.stopPropagation(); var su = location.href, st = y27 ? 'The 2027 Lineup \u00b7 Pickathon' : 'Pickathon ' + yr;
@@ -1679,7 +1702,7 @@ function pkPick(box, opt) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' + css + '\n.phone{max-width:none;margin:0;padding-bottom:32px;min-height:0;background:transparent}.screen{display:block}'
       + '.lx-bk{display:flex;align-items:center;min-height:52px;padding:4px 8px;background:var(--ground);border-bottom:1px solid var(--line)}.lx-bk-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 4px;border-radius:4px;font:700 16px var(--text);color:var(--cream)}.lx-bk-b svg{width:22px;height:22px}.lx-bk-b:hover,.lx-bk-b:focus-visible{color:var(--gold);outline:none}@media (min-width:1000px){.lx-bk{display:none}}'
-      + FPCSS + '</style><div class="phone">' + holdTiles(html) + '</div>'; freeTiles(root); host.style.minHeight = '';
+      + FPCSS + '</style><div class="phone">' + holdTiles(phoneCovers(html)) + '</div>'; freeTiles(root); host.style.minHeight = '';
     if (STAND && (key === 's27' || key === 'y' + (window.__pkMode || {}).standin)) standIn(root, String(window.__pkMode.standin));
     host._k = key; wire(root); starBridge(root); try { fitWatch(root); } catch (e) {} try { widgets(root); } catch (e) { if (window.console) console.error('lx widgets', e); } runInline(root, html);
     if (LASTK !== key) { LASTK = key; toTop(); }

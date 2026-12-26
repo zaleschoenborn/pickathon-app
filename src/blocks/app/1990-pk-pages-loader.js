@@ -216,7 +216,7 @@
       } catch (e) {}
       return o;
     };
-  /* some page states are set outside a render (the year colors put html.pk-yg on a timer): watch only the <html> and <body> class names */
+  /* some page states are set outside a render (a timer or a tap can mark <html>): watch only the <html> and <body> class names */
   try {
     var mo = new MutationObserver(check);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });

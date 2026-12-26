@@ -8,21 +8,21 @@
    - the header cart button (.tk-hcart), the Tickets tab count (.tk-tabn), the scroll lock (html.tk-lock), the account sign-in box (.ms-in)
    The full old file is in git history (build 5705, e606cf806) if anything needs to come back. */
 
-.tk2 { --ground: #2B2628;
+.tk2 { --ground: var(--ds-bg);
   --deep: #221E20;
   --raise: #383133;
-  --line: #5A5254;
+  --line: var(--ds-line);
   --line-strong: #8E8386;
-  --cream: #F2EDE3;
+  --cream: var(--ds-text);
   --cream-dim: #CFC9BC;
   --mute: #A9A294;
-  --ink: #2B2628;
+  --ink: var(--ds-bg);
   --ink-dim: #5B5154;
-  --paper: #F2EDE3;
+  --paper: var(--ds-text);
   --paper-2: #E6E0D3;
   --gold: var(--ds-gold);
   --gold-deep: var(--ds-gold);
-  --plum: #86526B;
+  --plum: var(--ds-class-spare);
   --plum-lt: #D7B3C6;
   --plum-deep: #5E3549;
   --ok: #A9D08F;
@@ -305,12 +305,12 @@ html.tk-co #pk-toast { display: none !important; }
 #tk2#tk2#tk2 .tk-pill:not(.tk-pill-gold):not(.tk-pill-ink),
 .tk2.tk2.tk2 .tk-pill:not(.tk-pill-gold):not(.tk-pill-ink) { border-color: rgba(242,237,227,.88);
   background: rgba(18,22,15,.26);
-  color: #F2EDE3; }
+  color: var(--ds-text); }
 #tk2#tk2#tk2 .tk-pill-gold,
 .tk2.tk2.tk2 .tk-pill-gold,
 #tk2#tk2#tk2 .tk-paper .tk-pill-gold,
 #tk2#tk2#tk2 .tk-paper .tk-pill-cream { border-color: var(--ds-gold);
-  background: linear-gradient(rgba(242,207,98,.18),rgba(242,207,98,.18)),#2B2628;
+  background: linear-gradient(rgba(242,207,98,.18),rgba(242,207,98,.18)),var(--ds-bg);
   color: var(--ds-gold); }
 #tk2#tk2#tk2 .tk-pill-gold:hover,
 .tk2.tk2.tk2 .tk-pill-gold:hover { border-color: var(--ds-gold); }
@@ -351,7 +351,7 @@ html.tk-lock #root .pkp main { overflow: hidden !important;
   padding: 0 5px;
   border-radius: 10px;
   background: var(--ds-gold);
-  color: #2B2628;
+  color: var(--ds-text-on-gold);
   font: 800 14px/20px "Bricolage Grotesque",system-ui,sans-serif;
   font-style: normal;
   text-align: center; }
@@ -363,7 +363,7 @@ html.tk-lock #root .pkp main { overflow: hidden !important;
   padding: 0 5px;
   border-radius: 8px;
   background: var(--ds-gold);
-  color: #2B2628;
+  color: var(--ds-text-on-gold);
   font: 800 12px/18px "Bricolage Grotesque",system-ui,sans-serif;
   font-style: normal;
   text-align: center;

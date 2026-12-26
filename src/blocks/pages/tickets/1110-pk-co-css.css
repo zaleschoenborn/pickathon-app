@@ -75,7 +75,7 @@
   background: var(--deep);
   font-size: var(--t-sm);
   font-weight: 600;
-  border-bottom: 1px solid #4F4749;
+  border-bottom: 1px solid var(--ds-line-soft);
 }
 
 #pk-co .co-hold b {
@@ -697,7 +697,7 @@
   border-radius: 8px;
   border: 2px solid rgba(242,237,227,.35);
   background: #211D1F;
-  color: #F2EDE3;
+  color: var(--ds-text);
   padding: 0 14px;
   font: 500 16px "Bricolage Grotesque",sans-serif;
   width: 100%;
@@ -707,8 +707,8 @@
 /* Zale, Dec 7: the order in checkout is the same dark card as "Your order" on every ticket step; only You're in stays a cream paper ticket */
 
 #pk-co .co-recv.co-recv-dark {
-  background: #2B2628;
-  color: #F2EDE3;
+  background: var(--ds-bg);
+  color: var(--ds-text);
   border: 1.5px solid var(--ds-line);
   outline: 0;
   border-radius: 10px;
@@ -716,17 +716,17 @@
 }
 
 #pk-co .co-recv-dark .tk-dim {
-  color: #CFC7B8;
+  color: var(--ds-text-2);
 }
 
 #pk-co .co-recv-dark hr,
 #pk-co .co-recv-dark .tk-rule {
-  border-color: #5A5254;
+  border-color: var(--ds-line);
 }
 
 #pk-co .co-recv-dark li.fee,
 #pk-co .co-recv-dark li.fee span {
-  color: #CFC7B8 !important;
+  color: var(--ds-text-2) !important;
   opacity: 1 !important;
 }
 
@@ -749,10 +749,10 @@
 /* Dec 10 audit: the decline message is the sitewide error box (control_states 7, design_studio-126/-129):
    #352F31 fill, 1.5px error-red border and icon, cream words, no tint, no side bar */
 #pk-co .co-alert {
-  background: #352f31 !important;
-  border: 1.5px solid #e58a6e !important;
+  background: var(--ds-bg-raised) !important;
+  border: 1.5px solid var(--ds-error) !important;
   border-left-width: 1.5px !important;
-  color: #f2ede3 !important;
+  color: var(--ds-text) !important;
   padding: 12px 14px 12px 44px !important;
   position: relative;
   font-size: 16px;
@@ -767,8 +767,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1.5px solid #e58a6e;
-  color: #e58a6e;
+  border: 1.5px solid var(--ds-error);
+  color: var(--ds-error);
   font-weight: 800;
   font-size: 13px;
 }

@@ -2130,7 +2130,7 @@ html.tk7h-on #pkh2 .tk2-home {
   gap: 12px;
   margin: 0 0 14px;
   padding: 12px 14px;
-  border: 1.5px solid var(--ds-gold,#F2CF62);
+  border: 1.5px solid var(--ds-gold,var(--ds-gold));
   border-radius: 10px;
   color: #f5efe2;
   font-size: 15px;
@@ -2139,7 +2139,7 @@ html.tk7h-on #pkh2 .tk2-home {
 #tk7 .t7-open .t7-link {
   flex: none;
   min-height: 44px;
-  color: var(--ds-gold,#F2CF62);
+  color: var(--ds-gold,var(--ds-gold));
 }
 #tk7 .t7-pay {
   margin: 12px 0 0;
@@ -2151,9 +2151,9 @@ html.tk7h-on #pkh2 .tk2-home {
 #tk7 .t7-pay-x {
   padding: 12px 14px;
   border-radius: 8px;
-  background: #352f31;
-  border: 1.5px solid #e58a6e;
-  color: #f2ede3;
+  background: var(--ds-bg-raised);
+  border: 1.5px solid var(--ds-error);
+  color: var(--ds-text);
   font-size: 16px;
   text-align: left;
 }
@@ -2165,8 +2165,8 @@ html.tk7h-on #pkh2 .tk2-home {
   height: 20px;
   margin-right: 8px;
   border-radius: 50%;
-  border: 1.5px solid #e58a6e;
-  color: #e58a6e;
+  border: 1.5px solid var(--ds-error);
+  color: var(--ds-error);
   font-weight: 800;
   font-size: 13px;
   vertical-align: -3px;
@@ -2174,7 +2174,7 @@ html.tk7h-on #pkh2 .tk2-home {
 #tk7 .t7-pay .t7-link {
   display: inline;
   min-height: 0;
-  color: var(--ds-gold,#F2CF62);
+  color: var(--ds-gold,var(--ds-gold));
   text-decoration: underline;
 }
 /* Dec 10 (Zale): the Checkout step is the order and the pay button, on every screen size */

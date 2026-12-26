@@ -32,7 +32,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   padding: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  color: #F2CF62 !important;
+  color: var(--ds-gold) !important;
   font-size: 12px !important;
   line-height: 1 !important;
 }

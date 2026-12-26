@@ -1,4 +1,4 @@
-/* pk-checkout: Checkout, round 2 design (Nov 11 2026). Source: tools/tickets_r2/co2.js.
+/* pk-checkout: Checkout, round 2 design (Nov 11 2026). Written here; the old tools/tickets_r2 copy is retired.
    A full page laid over the site (no tabs, no banners). The order comes from the Tickets page (window.__pkTk2.order()).
    PREVIEW ENDING, KEPT ON PURPOSE: nothing is charged and nothing typed here is sent anywhere. There is no card form and no payment key on this page.
    Stripe's own elements mount in the two labeled blocks: #pk-stripe-express (Express Checkout Element: Apple Pay, Google Pay, Link) and

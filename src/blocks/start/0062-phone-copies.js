@@ -1,8 +1,12 @@
-/* Phone copies of every other oversized site photo (Site Build; made by tools/phone_copies_all.py, do not edit by hand).
+/* Phone copies of every other oversized site photo (Site Build; the list at the end is written by tools/phone_copies_all.py).
    On a phone (shorter screen side under 600 px) each listed photo, in an <img> or an inline background-image, loads its WebP copy
    sized to 2.5x the largest box a phone shows it in (sharp on every current phone); a copy that fails to load falls back to the original. Tablets and desktops keep
-   the originals. The i/ JPGs with their own copies (0060 m/ list, 0705 pf/ list) are not repeated here. */
+   the originals. Code that writes a photo's address itself should ask window.__pkPhonePhoto(address) for it: the swap below comes after
+   the page is drawn, and by then a phone may have asked for the big photo too. The i/ JPGs with their own copies (0060 m/ list, 0705 pf/ list) are not repeated here. */
 (function (M) {
+  window.__pkPhonePhoto = function (u) {
+    return u;
+  };
   try {
     if (!(Math.min(screen.width, screen.height) < 600)) return;
   } catch (e) {
@@ -13,6 +17,9 @@
     var m = a.split(/[?#]/)[0];
     return M[m] ? m : '';
   }
+  window.__pkPhonePhoto = function (u) {
+    return M[rel(u)] || u;
+  };
   function img(im) {
     if (im.dataset.ppo) return;
     var s = im.getAttribute('src'),
@@ -166,6 +173,22 @@
   'i/p502.jpg': 'pp/i/p502.webp',
   'i/p9509.jpg': 'pp/i/p9509.webp',
   'i/ppl/tk-day-sat.jpg': 'pp/i/ppl/tk-day-sat.webp',
+  'i/ppl/tk-j1-cherryhill.jpg': 'pp/i/ppl/tk-j1-cherryhill.webp',
+  'i/ppl/tk-j4-frontgate.jpg': 'pp/i/ppl/tk-j4-frontgate.webp',
+  'i/ppl/tk-j5-curation.jpg': 'pp/i/ppl/tk-j5-curation.webp',
+  'i/ppl/tk-j6-paddock-dusk.jpg': 'pp/i/ppl/tk-j6-paddock-dusk.webp',
+  'i/ppl/tk-j7-market.jpg': 'pp/i/ppl/tk-j7-market.webp',
+  'i/ppl/tk8-adults.jpg': 'pp/i/ppl/tk8-adults.webp',
+  'i/ppl/tk8-bike.jpg': 'pp/i/ppl/tk8-bike.webp',
+  'i/ppl/tk8-day-fri.jpg': 'pp/i/ppl/tk8-day-fri.webp',
+  'i/ppl/tk8-day-thu.jpg': 'pp/i/ppl/tk8-day-thu.webp',
+  'i/ppl/tk8-day-wed.jpg': 'pp/i/ppl/tk8-day-wed.webp',
+  'i/ppl/tk8-drive.jpg': 'pp/i/ppl/tk8-drive.webp',
+  'i/ppl/tk8-give.jpg': 'pp/i/ppl/tk8-give.webp',
+  'i/ppl/tk8-near.jpg': 'pp/i/ppl/tk8-near.webp',
+  'i/ppl/tk8-shuttle.jpg': 'pp/i/ppl/tk8-shuttle.webp',
+  'i/ppl/tk8-teens.jpg': 'pp/i/ppl/tk8-teens.webp',
+  'i/ppl/tk8-vehicle.jpg': 'pp/i/ppl/tk8-vehicle.webp',
   'i/pv-angelaautumn-2025.jpg': 'pp/i/pv-angelaautumn-2025.webp',
   'i/pv-beingdead-2025.jpg': 'pp/i/pv-beingdead-2025.webp',
   'i/pv-benseretan-2025.jpg': 'pp/i/pv-benseretan-2025.webp',

@@ -55,7 +55,7 @@
     '.s1op.ss-27.cv .ss-r .ssn.cvon:not(#z#z#z#z#z#z#z){font-size:clamp(13px,calc(var(--zt,20)*.62px),19px)!important;margin:0!important}' +
     '@media (min-width:900px){.d1op.ss-27.cv .ss-r .ssn.cvon:not(#z#z#z#z#z#z#z){font-size:clamp(18px,calc(var(--zt,20)*.95px),30px)!important;margin:0!important}}' +
     /* the sheet edge under the phone cover (Zale Dec 23 14:34): the first row is there to be seen at rest, gray and dim, and comes up to full color as the sheet is pulled (--cv 0 to 1). One faded treatment, no tint taken from the photo. */
-    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z#z#z){filter:grayscale(calc((1 - var(--cv,0))*.9)) brightness(calc(.74 + var(--cv,0)*.26))!important;opacity:var(--cv,0)!important}' +
+    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z#z#z){filter:grayscale(calc((1 - var(--cvk,0))*.9)) brightness(calc(.74 + var(--cvk,0)*.26))!important;opacity:calc(2*var(--cvk,0) - 1)!important}' +   /* Dec 26: the strip's words go first, then the list comes, so the two never lie over each other */
     /* computer: the strip under the photo is the handle and the same one line; the list waits below the window's edge, no cropped tiles (Dec 24) */
     '@media (min-width:900px){.d1lu.cv:not(.cv1)>*:not(.d1b):not(#z#z#z#z){top:0!important}' +
     '.d1b.cv>.d1pk:not(#z#z#z){position:absolute;left:var(--d1g,64px);top:0;height:100%;max-height:72px;margin:0;display:flex;align-items:center;font:400 20px/1 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#F2EDE3;white-space:nowrap;pointer-events:none;opacity:calc(1 - var(--cv,0));visibility:visible}' +
@@ -89,7 +89,7 @@
     /* computer: the same block as the phone, larger. No count line, no stacked year, name and ring off the left edge */
     '@media (min-width:900px){.d1c.cv>.d1k:not(#z#z#z#z){display:none!important}' +
     '.d1c.cv .cvh .cvt.cvy:not(#z#z#z){font-size:58px!important;line-height:1.02!important;white-space:nowrap}.d1c.cv .cvh .cvt .cvpk:not(#z#z#z){display:inline!important;font-size:inherit!important;letter-spacing:.02em!important;margin:0!important}.d1c.cv .cvh .cvt .cvpk::after{content:" "}' +
-    '.d1c.cv .cvh:not(#z#z#z){gap:22px!important}.d1c.cv .cvx .cvxl{font-size:14px;margin:0 0 6px}.d1c.cv .cvx .cvxn{font-size:34px}.d1c.cv .cvx .cvxh:not(#z#z){font-size:20px;margin-top:10px;max-width:720px;min-height:26px}.d1c.cv .cvh .cvt>.cvx:not(#z#z#z){margin-top:12px;column-gap:16px}' +
+    '.d1c.cv .cvh:not(#z#z#z){gap:22px!important}.d1c.cv .cvx .cvxl{font-size:14px;margin:0 0 6px}.d1c.cv .cvx .cvxn{font-size:34px}.d1c.cv .cvx .cvxh:not(#z#z){font-size:20px;margin-top:10px;max-width:min(720px,calc(100vw - 480px));white-space:normal;min-height:26px}.d1c.cv .cvh .cvt>.cvx:not(#z#z#z){margin-top:12px;column-gap:16px}' +
     '.d1c.cv .cvx:not(.c27):not(.cser) .cvxl:empty:not(#z#z){height:14px}.d1c.cv .cvx.c27 .cvxn,.d1c.cv .cvx.cser.nol .cvxn{line-height:44px!important}.d1c.cv .cvx .cvxs{font-size:18px;margin-top:6px}' +
     '}' +
     /* Dec 24: the ring left the middle of the photo; the page's own play block stays in the page (the ring by the name presses it) but is not drawn */
@@ -133,7 +133,15 @@
     if (!x.querySelector('.cvr')) {
       x.innerHTML = '<button type="button" class="cvr" aria-label="Play">' + RING + '</button><span class="cvxl"></span><b class="cvxn"></b><span class="cvxs"></span><span class="cvxh"></span>'; x.removeAttribute('data-n');
       /* the ring presses the page's own play button (Lineup & Watch's), so what plays is the page's call */
-      x.querySelector('.cvr').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var b = op.querySelector('.gl-on .gl-p,.sx-glon .sx-glgo'); if (b) b.click(); });
+      var ring = x.querySelector('.cvr'), named = '';
+      ring.addEventListener('pointerdown', function () { named = x.querySelector('.cvxn').textContent; });
+      ring.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        /* the photo can turn just before this block's name does: play the act that was named when the finger came down (the page reads __was) */
+        var ph = named && [].filter.call(op.querySelectorAll('.ss-ph[data-n]'), function (f) { return nz(f.getAttribute('data-n')) === nz(named); })[0]; named = '';
+        if (ph) op.__was = { n: ph.getAttribute('data-n'), t: Date.now() };
+        var b = op.querySelector('.gl-on .gl-p,.sx-glon .sx-glgo'); if (b) b.click();
+      });
     }
     return x;
   }
@@ -209,14 +217,22 @@
   }
   /* the strip's hue: the average of the photo's lower fifth, kept dark (lightness 9 to 16%) and quiet (saturation to 34%), so it belongs to the photo
      and the line on it always reads. Worked out once per photo; a photo that cannot be read leaves the plain dark strip. */
-  var CV = null;
+  /* Dec 26: the photo is read off the main thread, from the file the browser already has. Reading it from the picture on the page made the phone unpack the
+     whole photo again and froze a pull for 0.2 to 0.45 s each time the cover changed. The color goes on the strip and the bar, not on the list of every act. */
+  var HUE = {};
   function tint(op, lu) {
     var im = op.querySelector('img.ss-ph.on') || op.querySelector('img.sx-glp'), src = im && im.complete && im.naturalWidth ? (im.currentSrc || im.src) : ''; if (!src || lu._tn === src) return; lu._tn = src;
-    try { CV = CV || document.createElement('canvas'); CV.width = 8; CV.height = 8; var c = CV.getContext('2d', { willReadFrequently: true }); c.drawImage(im, 0, im.naturalHeight * .8, im.naturalWidth, im.naturalHeight * .2, 0, 0, 8, 8);
-      var d = c.getImageData(0, 0, 8, 8).data, r = 0, g = 0, b = 0, i; for (i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } r /= 16320; g /= 16320; b /= 16320;
-      var mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, S = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * L - 1)), H = mx === mn ? 0 : mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4;
-      lu.style.setProperty('--s1tn', 'hsl(' + Math.round((H * 60 + 360) % 360) + ' ' + Math.round(Math.min(.34, S) * 100) + '% ' + Math.round(Math.max(.09, Math.min(.16, L * .45)) * 100) + '%)');
-    } catch (e) { lu.style.removeProperty('--s1tn'); }
+    function put(v) { if (lu._tn === src) [].forEach.call(lu.querySelectorAll(':scope>.s1cap,:scope>.s1b'), function (e) { if (v) e.style.setProperty('--s1tn', v); else e.style.removeProperty('--s1tn'); }); }
+    if (HUE[src] != null) return put(HUE[src]); if (!window.createImageBitmap || !window.fetch) return put('');
+    var w = im.naturalWidth, h = im.naturalHeight;
+    fetch(src).then(function (r) { return r.blob(); }).then(function (b) { return createImageBitmap(b, 0, Math.floor(h * .8), w, Math.floor(h * .2), { resizeWidth: 8, resizeHeight: 8 }); }).then(function (bm) {
+      var cv = document.createElement('canvas'); cv.width = cv.height = 8; var c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(bm, 0, 0); put(HUE[src] = dark(c.getImageData(0, 0, 8, 8).data));
+    }).catch(function () { put(HUE[src] = ''); });
+  }
+  function dark(d) {
+    var r = 0, g = 0, b = 0, i; for (i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } r /= 16320; g /= 16320; b /= 16320;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, S = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * L - 1)), H = mx === mn ? 0 : mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4;
+    return 'hsl(' + Math.round((H * 60 + 360) % 360) + ' ' + Math.round(Math.min(.34, S) * 100) + '% ' + Math.round(Math.max(.09, Math.min(.16, L * .45)) * 100) + '%)';
   }
   function draw(R) {
     var all = R.querySelectorAll ? R.querySelectorAll('.ss-op.gl') : []; for (var a = 0; a < all.length; a++) if (all[a].offsetHeight) settle(all[a]);

@@ -645,7 +645,7 @@
     '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-r1{padding:0 46px!important}' +
     '#pkgl .pkgl-card .pkgl-embw{display:none!important}' +
     '#pkgl.ds-whole .pkgl-ph .pkgl-sl{position:relative;overflow:hidden}' +
-    '#pkgl.ds-whole .pkgl-ph .pkgl-sl::before{content:"";position:absolute;inset:-40px;background:var(--ds-bg) center/cover no-repeat;filter:blur(30px) brightness(.72) saturate(1.15);z-index:0}' +
+    '#pkgl.ds-whole .pkgl-ph .pkgl-sl::before{content:"";position:absolute;inset:-40px;background:var(--pkgl-pic) center/cover no-repeat;filter:blur(30px) brightness(.72) saturate(1.15);z-index:0}' +
     '#pkgl.ds-whole .pkgl-ph .pkgl-sl img.pkgl-im{position:relative;z-index:1;object-fit:contain!important;object-position:50% 36%!important}' +
     '#pkgl .pkgl-list[data-dsh]::before{content:attr(data-dsh);display:block;padding:24px 20px 6px;font:400 26px/1.05 "Pickathon 2014",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3}' +
     'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 88px)!important;min-height:520px}' +   /* review C3: the schedule heading and the first day line peek under the card */
@@ -712,7 +712,7 @@
     /* Zale Dec 21 13:53 (picked): before anything is picked the card is the guide's opening card, not "Music lineup" */
     var front = st0.mode === 'front' && !st0.e;
     dsCls(C, 'ds-front', !!front);
-    if (gt) { var want = front ? 'Pickathon Neighborhood Guide' : noX ? place : !place ? ({ Architecture: 'Art', DJs: 'DJ' }[gnm] || gnm) + ' guide' /* Zale Dec 24 21:41: every guide says guide */ : gl ? place + ' ' + gl[1] : place + ' ' + dsGw(gnm) + ' lineup'; if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
+    if (gt) { var t9 = !front && window.__pkGlass && window.__pkGlass.title && window.__pkGlass.title(); /* the Farm names its own page where place + guide reads wrong: Lush Camp, Shade & sun, Woods drinks */ var want = t9 ? t9 : front ? 'Pickathon Neighborhood Guide' : noX ? place : !place ? ({ Architecture: 'Art', DJs: 'DJ' }[gnm] || gnm) + ' guide' /* Zale Dec 24 21:41: every guide says guide */ : gl ? place + ' ' + gl[1] : place + ' ' + dsGw(gnm) + ' lineup'; if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
     if (tt && gt && !tt.querySelector('.ds-tbtn')) {
       var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
       /* Zale 03:18: the chevron didn't read as changeable; the title carries the site's filter control (sliders, like Lineup's) */
@@ -729,7 +729,7 @@
        width in the upper hero, over a dimmed, blurred copy of itself */
     var whole = false;   /* Zale 23:22: shown whole looked terrible; photos fill the full height. No zoom is solved by picking pulled-back photos, not by shrinking them */
     dsCls(g, 'ds-whole', whole);
-    if (whole) [].forEach.call(g.querySelectorAll('.pkgl-ph .pkgl-sl'), function (sl) { var im = sl.querySelector('img.pkgl-im'); var u = im && (im.currentSrc || im.src); if (u && sl._u !== u) { sl._u = u; sl.style.setProperty('--ds-bg', 'url("' + u + '")'); } });
+    if (whole) [].forEach.call(g.querySelectorAll('.pkgl-ph .pkgl-sl'), function (sl) { var im = sl.querySelector('img.pkgl-im'); var u = im && (im.currentSrc || im.src); if (u && sl._u !== u) { sl._u = u; sl.style.setProperty('--pkgl-pic', 'url("' + u + '")'); } });
     var lst = g.querySelector('.pkgl-list'), pr2 = C.querySelector('.pkgl-emb [aria-pressed="true"]'), gd = ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim();
     /* the list header says what the list is; an empty list (no schedule for this guide or place) shows nothing, never "Nothing on ... yet" */
     if (lst) { var gw = gl ? '' : dsGw(gnm) + ' ', hh = (pr2 ? dsPlace(pr2.getAttribute('aria-label')) + ' ' + gw : (gl ? gl[0] : gnm) + ' ') + 'schedule'; if (gl) hh = (pr2 ? dsPlace(pr2.getAttribute('aria-label')) + ' ' : '') + gl[0];
@@ -760,7 +760,7 @@
     if (!FS) {
       var st = document.createElement('style'); st.textContent = '.ds-fs-dim{position:fixed;inset:0;z-index:2147483590;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .26s ease}.ds-fs-dim.on{opacity:1;pointer-events:auto}' +
         '.ds-fs{position:fixed;left:0;right:0;bottom:0;z-index:2147483591;max-height:86svh;overflow-y:auto;padding:14px 18px calc(24px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:#2B2628;color:#F2EDE3;box-shadow:0 -14px 36px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.25,1);font-family:var(--ds-font,"Bricolage Grotesque"),sans-serif}.ds-fs.on{transform:none}' +
-        '.ds-fs .hd{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);margin:0 auto 10px}.ds-fs h4{margin:16px 0 10px;font:800 12px/1 inherit;letter-spacing:.14em;text-transform:uppercase;color:#C9C2B5}' +
+        '.ds-fs .hd{width:var(--ds-grip-w,44px);height:var(--ds-grip-h,5px);border-radius:3px;background:var(--ds-grip,rgba(242,237,227,.72));margin:0 auto 10px}.ds-fs h4{margin:16px 0 10px;font:800 12px/1 inherit;letter-spacing:.14em;text-transform:uppercase;color:#C9C2B5}' +
         '.ds-fs .ch{display:flex;flex-wrap:wrap;gap:8px}.ds-fs .ch button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4a4244;background:none;color:#F2EDE3;font:700 15px/1 inherit;cursor:pointer}.ds-fs .ch button.on{background:#F2CF62;border-color:#F2CF62;color:#1E1A1C}' +
         '.ds-fs .go{display:block;width:100%;margin-top:20px;min-height:52px;border:0;border-radius:999px;background:#F2CF62;color:#1E1A1C;font:800 16px/1 inherit;cursor:pointer}';
       document.head.appendChild(st);
@@ -881,7 +881,7 @@
       /* the photo label never runs under the top discs (Back left; share and ticket right) */
       '#pkgl .pkgl-cap{left:64px!important;right:116px!important;width:auto!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       'html.pkgl-half #pkgl .pkgl-cap,html.pkgl-half #pkgl .pkgl-dots{opacity:0!important;visibility:hidden!important;transition:opacity .2s ease}' +
-      'html.pkgl-half #pkgl .pkgl-card::after{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(242,237,227,.55);pointer-events:none}' +
+      'html.pkgl-half #pkgl .pkgl-card::after{content:"";position:absolute;top:7px;left:50%;width:var(--ds-grip-w,44px);height:var(--ds-grip-h,5px);margin-left:calc(var(--ds-grip-w,44px)/-2);border-radius:3px;background:var(--ds-grip,rgba(242,237,227,.72));pointer-events:none}' +
       'html.ds-unit.pkgl-half #pkgl .pkgl-card{top:auto!important;bottom:8px!important;padding-bottom:98px!important}' +
       'html.ds-unit.ds-ufold #pkgl#pkgl .pkgl-card.pkgl-card>:not(.pkgl-r1){display:none!important}' +
       'html.ds-unit.ds-ufold #pkgl .pkgl-card{padding-top:20px!important}' +

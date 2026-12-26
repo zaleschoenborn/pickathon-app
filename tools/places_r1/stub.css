@@ -1,2 +1,13 @@
 /* Keeps the page hidden for the moment the Farm map's files are loading (pages/places.*), so it never shows half-styled. */
 body.pkpl-ld #root{visibility:hidden}
+/* the app's own bar at the foot is the same on every page: it stays where it is while the Farm loads */
+body.pkpl-ld #root nav[aria-label="App"]{visibility:visible}
+/* the page's plain fallback list sits after #pkpl; while the map's files load it must not fetch its photos (Dec 25) */
+body.pkpl-ld #root #pkpl#pkpl#pkpl~*{display:none}
+/* the farm map before its code is in (early() in stub.js). Same numbers as startView() in places.js: 1700 map units fill the width, the farm starts 280 units in,
+   and its bottom edge (the picture is 2041 by 3810) meets the opening card 249px above the foot of the screen. Change one, change both */
+#pkpl-early{--bar:calc(55px + max(12px, env(safe-area-inset-bottom, 0px)));/* the app's bar at the foot */position:fixed;inset:0 0 var(--bar);z-index:1;overflow:hidden;background:rgb(13,19,14);pointer-events:none}
+#pkpl-early img{position:absolute;left:calc(-280 / 1700 * 100vw);bottom:calc(249px - var(--bar));width:calc(2041 / 1700 * 100vw);max-width:none;height:calc(3810 / 1700 * 100vw)}
+#pkpl-early{transition:opacity .25s ease-out}
+#pkpl-early.go{opacity:0}
+@media (prefers-reduced-motion:reduce){#pkpl-early{transition:none}}

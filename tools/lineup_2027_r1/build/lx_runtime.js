@@ -4,11 +4,14 @@
   var BASE = 'lx/', IDX = null, CSS = null, FR = {}, FONTS = 0;
   function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function fold(x) { try { return String(x || '').replace(/ı/g, 'i').replace(/İ/g, 'I').replace(/ø/g, 'o').replace(/Ø/g, 'O').replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); } catch (e) { return slug(x); } }
+  /* the name an act goes by now, for a title made from an address (an old link can carry an old name or no apostrophe) */
+  window.__lxName = function (n) { var k = IDX && pageSlug(n); return (k && IDX.names[k]) || ''; };
   function pageSlug(n) { var s = slug(n); if (IDX.names[s]) return s; var f = fold(n); if (IDX.fold[f]) return IDX.fold[f]; f = f.replace(/^the/, ''); if (IDX.names[f]) return f; return IDX.fold[f] || ''; }
   /* one download per file: the router draws again while a page is still on its way, and each draw used to start a fresh download of the
      same file next to the first one (Watch's 228 KB came down two to four times at once; Site QA -22, Dec 24) */
   var ONWAY = {};
   function fetchText(u) {
+    if (!/^(localhost$|127\.)/.test(location.hostname)) u = u.replace(/\.html$/, '');   /* Dec 26 (Site Build): the live host answers x.html with a redirect to x, one wasted round trip; block 0006 asks for the same address early */
     if (!ONWAY[u]) { ONWAY[u] = fetch(u, { priority: 'high' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }); var done = function () { setTimeout(function () { delete ONWAY[u]; }, 0); }; ONWAY[u].then(done, done); }
     return ONWAY[u];
   }
@@ -22,6 +25,12 @@
     var f = IDX && IDX.first && IDX.first[key]; if (!f || ASKED[key]) return; ASKED[key] = 1;
     if (key === 'arc') { var i = window.__sxHero; if (i == null) { i = 0; try { var k = localStorage.getItem('pk-sx-hero'); i = k == null ? 0 : (+k + 1) % f.length; } catch (e) {} } f = f[i]; if (!f) return; }
     var im = new Image(); im.fetchPriority = 'high'; im.src = f[window.innerWidth < 700 ? 0 : f.length - 1]; ASKED[key] = im;
+  }
+  /* a cover photo can carry its own tall file for a phone (data-p) and the face point in it (data-pf): put in place before the page is drawn (sharp27.py) */
+  function phoneCovers(html) {
+    return window.innerWidth >= 700 ? html : html.replace(/<img class="ss-ph[^>]* data-p="([^"]+)"[^>]*>/g, function (t, p) {
+      var f = / data-pf="([^"]+)"/.exec(t); t = t.replace(/((?: |data-)src=")[^"]*/, '$1' + p); return f ? t.replace(/( data-fc=")[^"]*/, '$1' + f[1]) : t;
+    });
   }
   function holdTiles(html) { return html.indexOf('class="ss-ph on"') < 0 ? html : html.replace(/<img loading="lazy" src="/g, '<img loading="lazy" data-lzs="'); }
   function freeTiles(root) {
@@ -449,7 +458,7 @@
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' + css + '\n.phone{max-width:none;margin:0;padding-bottom:32px;min-height:0;background:transparent}.screen{display:block}'
       + '.lx-bk{display:flex;align-items:center;min-height:52px;padding:4px 8px;background:var(--ground);border-bottom:1px solid var(--line)}.lx-bk-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 4px;border-radius:4px;font:700 16px var(--text);color:var(--cream)}.lx-bk-b svg{width:22px;height:22px}.lx-bk-b:hover,.lx-bk-b:focus-visible{color:var(--gold);outline:none}@media (min-width:1000px){.lx-bk{display:none}}'
-      + FPCSS + '</style><div class="phone">' + holdTiles(html) + '</div>'; freeTiles(root); host.style.minHeight = '';
+      + FPCSS + '</style><div class="phone">' + holdTiles(phoneCovers(html)) + '</div>'; freeTiles(root); host.style.minHeight = '';
     if (STAND && (key === 's27' || key === 'y' + (window.__pkMode || {}).standin)) standIn(root, String(window.__pkMode.standin));
     host._k = key; wire(root); starBridge(root); try { fitWatch(root); } catch (e) {} try { widgets(root); } catch (e) { if (window.console) console.error('lx widgets', e); } runInline(root, html);
     if (LASTK !== key) { LASTK = key; toTop(); }

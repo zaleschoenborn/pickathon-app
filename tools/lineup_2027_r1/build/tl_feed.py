@@ -94,7 +94,10 @@ def newest(pattern):
 
 
 CP = os.path.join(HERE, 'ledger', 'career_points.csv')
-RS = newest('stream/room_steps_*.csv')
+RS = newest('stream/room_steps_all_*.csv')
+# single steps held until Artist Classification confirms the act headlined there (mailed Dec 26); empty the file to release them
+_RH = os.path.join(HERE, 'stream', 'room_steps_hold.csv')
+ROOM_HOLD = {(r['art_id'], r['date'], r['tier']) for r in csv.DictReader(open(_RH, encoding='utf-8'))} if os.path.exists(_RH) else set()
 SC = newest('stream/shelf_copy_*.csv')
 # facts about someone else with the same name, until Artist Classification's export drops them (art_id, fact_id, why)
 _NT = os.path.join(HERE, 'stream', 'not_this_act_facts.csv')
@@ -217,6 +220,10 @@ def line_of(b):
     return t if len(t.split()) <= 14 else ''
 def ital_of(b):
     """record titles print in italics (the master: And the War Came, Movie of the Week); Copy wraps none, so the leading title of a record beat"""
+    t = b.get('copy_text') or b.get('text') or ''
+    # Dec 26 (design_studio-1299): a title is a title in any case: "viagr aboys made year-end lists", "Released decoder on Jealous Butcher"
+    m = re.match(r'^(.{2,80}?) made year-end lists\b', t) if b['kind'] == 'list' else re.match(r'^Released (.{2,80}?)(?: on [A-Z].*)?$', t) if b['kind'] == 'album' else None
+    if m: return [m.group(1).strip()]
     if glyph_of(b) not in ('record', 'chart'): return []
     m = re.match(r"^([A-Z][^,]{1,60}?)(?:,| debuts| reached| reaches| is out| out on| on [A-Z]| released| RIAA| goes| went| certified)", b.get('copy_text') or b.get('text') or '')
     return [m.group(1).strip()] if m and len(m.group(1).split()) <= 8 else []
@@ -286,12 +293,19 @@ def build(art, name, slug, pts, rooms, copy):
     # v2 (Dec 20 22:30, Zale via ds-889, master shelf_master_shakey_dec16): a room step is one dot on the line with one label
     # ("Now playing theaters") at the first time the act reaches that tier. Repeat rows and the venue are not display fields; the venue
     # stays in the record as evidence_venue so nothing is lost.
+    first_rec = min((str(b['y']) for b in beats if b['kind'] in ('album', 'record', 'origin') and re.search(r'\b(released?|debut|album|EP|record|single|came out|out on)\b', b['text'], re.I)), default='')
     rm = []
     for r in sorted(rooms.get(art, []), key=lambda r: (r['date'], TIERS.index(r['tier']) if r['tier'] in TIERS else 9)):
         if r['tier'] not in TIERS or r['kind'] != 'first_reach': continue
+        if (art, r['date'], r['tier']) in ROOM_HOLD: continue
+        if first_rec and r['date'][:4] < first_rec: continue   # Dec 26 (design_studio-1299): no room step before the act's first record
         # Dec 22 (artist_classification-436, Sharon Van Etten): a first reach counts as a step only when the act's typical top room
         # (year_tier) reaches that tier in that year or later. A one-off peak, often a support slot or a shared bill, is not a step.
-        if not any(q['kind'] == 'year_tier' and q['tier'] in TIERS and TIERS.index(q['tier']) >= TIERS.index(r['tier']) and q['date'][:4] >= r['date'][:4]
+        # Dec 26: from room steps v7 on, Artist Classification has already taken out every theater or bigger step the act did not headline
+        # (artist_classification-609), so those stand as they come (Viagra Boys at the Avicii Arena, Nov 2025); clubs and halls keep the test.
+        # An amphitheater or arena also needs the act's typical room to have been a theater at some point: a small act in an arena was a guest there.
+        if TIERS.index(r['tier']) > TIERS.index('Theaters') and not any(q['kind'] == 'year_tier' and q['tier'] in TIERS and TIERS.index(q['tier']) >= TIERS.index('Theaters') for q in rooms.get(art, [])): continue
+        if TIERS.index(r['tier']) < TIERS.index('Theaters') and not any(q['kind'] == 'year_tier' and q['tier'] in TIERS and TIERS.index(q['tier']) >= TIERS.index(r['tier']) and q['date'][:4] >= r['date'][:4]
                    for q in rooms.get(art, [])): continue
         rm.append({'date': r['date'], 'tier': TIERS.index(r['tier']), 'word': r['tier'], 'label': 'Now playing ' + r['tier'].lower(),
                    'evidence_venue': r['venue'], 'first': True, 'kind': 'room_step', 'art_id': art})
@@ -305,7 +319,7 @@ def build(art, name, slug, pts, rooms, copy):
         b['show'] = (b['kind'] == 'pickathon' and not b['dup_of']) or bool(b['line']) and not b['dup_of'] and b.get('printable', True) is not False and (b['kind'] == 'pickathon' or bool(b['copy_text']) or b['checked'] == 'yes')
     # Dec 23 (design_studio-533: Viagra Boys' Street Worms debut twice): one record, one beat a year. When two shown record beats of a
     # year name the same title, the one with the month (then the longer line) stays; the other is marked a repeat.
-    _rec = [b for b in beats if b.get('show') and glyph_of(b) == 'record' and b['kind'] != 'pickathon']
+    _rec = [b for b in beats if b.get('show') and glyph_of(b) == 'record' and b['kind'] not in ('pickathon', 'list')]
     for a_ in _rec:
         t_ = (a_.get('ital') or [''])[0].strip()
         if len(t_) < 4 or a_.get('dup_of'): continue
@@ -316,7 +330,7 @@ def build(art, name, slug, pts, rooms, copy):
             lose['dup_of'] = keep.get('source') or keep['date']; lose['show'] = False
     # the first room tier is where the line starts: no step is drawn for it (the master opens on the first color, then "Now playing theaters")
     if rm: rm[0]['baseline'] = True
-    return {'art_id': art, 'name': name, 'slug': slug or '', 'built': TODAY, 'rules': 'tl_feed v3.4 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)', 'pickathon': sorted(int(y) for y in visits),
+    return {'art_id': art, 'name': name, 'slug': slug or '', 'built': TODAY, 'rules': 'tl_feed v3.5 (one beat per record a year; visits join by page slug: The/accents folded; every visit shows; sustained room steps only; room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)', 'pickathon': sorted(int(y) for y in visits),
             'sources': {'career_points': 'sha ' + sha(CP), 'room_steps': os.path.basename(RS) + ' sha ' + sha(RS),
                         'shelf_copy': os.path.basename(SC) + ' sha ' + sha(SC), 'shelf_page': 'lx/a/%s.html' % slug if slug else ''},
             'counts': {'beats': len(beats), 'repeats': sum(1 for b in beats if b['dup_of']), 'rooms': len(rm), 'first_reach': sum(1 for r in rm if r['first']),

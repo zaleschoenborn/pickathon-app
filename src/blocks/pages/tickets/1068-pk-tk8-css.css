@@ -52,6 +52,80 @@
   font-weight: 800;
   color: var(--ds-text);
 }
+/* Dec 25 (Zale 23:36): the step's name opens the step list */
+#tk7 button.t8-wbtn {
+  text-transform: none;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 8px;
+  margin-left: -8px;
+  border: 0;
+  background: transparent;
+  font-family: var(--ds-font);
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+}
+#tk7 button.t8-wbtn .t8-chev {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 3px;
+  transform: rotate(135deg);
+}
+.t8-stl .t8-chev {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border: solid rgba(242, 237, 227, 0.65);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.t8-stl {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.t8-stl li {
+  border-top: 1px solid rgba(242, 237, 227, 0.14);
+}
+html .t8-sheet .t8-stl li > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--ds-font);
+  text-align: left;
+  color: var(--ds-text);
+}
+html .t8-sheet .t8-stl button {
+  cursor: pointer;
+}
+.t8-stl b {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+.t8-stl small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: rgba(242, 237, 227, 0.72);
+}
+.t8-stl .now b {
+  color: var(--ds-gold);
+}
+.t8-stl .off {
+  opacity: 0.55;
+}
 #tk7 .t8-names {
   display: none;
 }
@@ -529,13 +603,15 @@
 }
 
 /* ---------- Days ---------- */
+/* four equal tiles; with the phone's text set very large they grow taller and wrap, so no day or price is ever cut (site_qa-97) */
 #tk7 .t8-days {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 #tk7 .t8-day {
-  height: 78px;
+  flex: 1 1 0;
+  min-width: min-content;
   border-radius: 12px;
   background: var(--t8-row);
   border: 1px solid var(--t8-hair);
@@ -754,9 +830,9 @@
 #tk7 .t8-go {
   margin-left: auto;
   min-width: 170px;
-  height: 52px;
-  padding: 0 24px;
-  border-radius: 999px; /* Dec 19 (design_studio-660): actions are round pills (Dec 6 button voice; Dec 5 ticket exception: solid gold) */
+  min-height: 52px;
+  padding: 4px 24px;
+  border-radius: 28px; /* a full pill at every height it has; only wrapped, very large text shows a corner. Dec 19 (design_studio-660): actions are round pills (Dec 6 button voice; Dec 5 ticket exception: solid gold) */
   background: var(--ds-gold);
   color: var(--ds-text-on-gold);
   font-size: 16px;
@@ -957,6 +1033,9 @@
   #tk7 .t8-where {
     display: none;
   }
+  #tk7 button.t8-wbtn {
+    display: none;
+  }
   #tk7 .t8-names {
     display: flex;
     gap: 34px;
@@ -1049,7 +1128,7 @@
     font-size: 14px;
   }
   #tk7 .t8-oc .t8-go {
-    height: 56px;
+    min-height: 56px;
   }
   #tk7 .t8-ord {
     display: none;
@@ -1428,7 +1507,7 @@ html .t8-sheet .t8-sgo {
   width: 100%;
   height: 52px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--ds-gold);
   color: var(--ds-text-on-gold);
   font: 800 16px/1 var(--ds-font);
@@ -1488,7 +1567,7 @@ html .t8-sheet .t8-sgo {
     padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   }
   #tk7 .t8-go {
-    height: 46px;
+    min-height: 46px;
   }
   .t8-sheet {
     max-height: calc(100vh - 16px);
@@ -1707,12 +1786,12 @@ html .t8-sheet .t8-cundo button {
   #tk7 .t8-2p .t8-dk {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(500px, 46%);
-    min-height: calc(100vh - var(--t8-hd, 0px));
+    min-height: calc(100vh - var(--t8-hd, 0px) - var(--pk-navh, 0px));
   }
   #tk7 .t8-2p .t8-dkl {
     position: sticky;
     top: var(--t8-hd, 0px);
-    height: calc(100vh - var(--t8-hd, 0px));
+    height: calc(100vh - var(--t8-hd, 0px) - var(--pk-navh, 0px));
   }
   #tk7 .t8-2p .t8-dkl .t8-hero {
     height: 100%;
@@ -1957,7 +2036,7 @@ html .t8-sheet .t8-cundo button {
    the photo's caption, so Continue sits in the same spot on every step; X Leave is a 44px disc at the pane's top right */
 @media (min-width: 1024px) {
   #tk7 .t8-2p .t8-dkr {
-    min-height: calc(100vh - var(--t8-hd, 0px));
+    min-height: calc(100vh - var(--t8-hd, 0px) - var(--pk-navh, 0px));
     padding-bottom: 56px;
   }
   #tk7 .t8-2p .t8-grid {
@@ -2015,7 +2094,7 @@ html .t8-sheet .t8-cundo button {
     position: relative;
     top: auto;
     height: auto;
-    min-height: calc(100vh - var(--t8-hd, 0px));
+    min-height: calc(100vh - var(--t8-hd, 0px) - var(--pk-navh, 0px));
   }
   #tk7 .t8-2p .t8-oc,
   #tk7 .t8-2p .t8-grid > .t8-oc {
@@ -2077,7 +2156,8 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
 
 /* Dec 23 (Zale 14:26, design_studio-1140): each day button shows its price; the line under the days opens with the reason to buy now */
 #tk7 .t8-day {
-  height: 92px;
+  min-height: 92px;
+  padding: 6px 4px;
 }
 #tk7 .t8-day .t8-dp {
   margin-top: 4px;
@@ -2092,6 +2172,8 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
   font-weight: 700;
 }
 
+/* Dec 26 (design_studio-1329): an iPad on its side in the installed app has the bottom tabs, so every full-height pane stops above them
+   (--pk-navh, 0 without tabs) and Continue is never under them. */
 /* Dec 23 (Zale 15:49) narrower laptops: the six step names close up so Review never runs under X Leave */
 @media (min-width: 1024px) and (max-width: 1399px) {
   #tk7 .t8-2p .t8-names {
@@ -2103,6 +2185,15 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
     gap: 12px;
   }
 }
+@media (min-width: 1024px) and (max-width: 1099px) {
+  #tk7 .t8-2p .t8-names {
+    gap: 10px;
+  }
+  #tk7 .t8-2p .t8-strip .t8-names li > button,
+  #tk7 .t8-2p .t8-strip .t8-names li > b.t8-nm {
+    font-size: 15px;
+  }
+}
 
 /* Dec 23 (Zale 17:07, laptops): every ticket step before Review is one screen, the same as step one on Home. The right pane is the step names, the
    choices and the order bar with Continue; Continue never leaves the screen. When a short laptop window cannot hold a step's choices,
@@ -2111,12 +2202,12 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
    summary with the full order card, so it keeps scrolling as one page. */
 @media (min-width: 1024px) {
   #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dk {
-    height: calc(100vh - var(--t8-hd, 0px));
+    height: calc(100vh - var(--t8-hd, 0px) - var(--pk-navh, 0px));
     min-height: 0;
     grid-template-rows: minmax(0, 1fr);
   }
   html[data-has~="ck"] #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dk {
-    height: calc(100vh - var(--t8-hd, 0px) - 64px);
+    height: calc(100vh - var(--t8-hd, 0px) - var(--pk-navh, 0px) - 64px);
   }
   #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dkl,
   #tk7:not(.t7-hm) .t8-2p:not(.t8-p-plan) .t8-dkr {
@@ -2283,4 +2374,185 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
     font-size: 18px;
     white-space: nowrap;
   }
+}
+
+/* ---------- Dec 26 (Zale): the info pop-up is a card: full height, a gap all round, no handle. The order keeps its sheet ---------- */
+.t8-sheet.card,
+.t8-sheet.card.up {
+  left: 10px;
+  right: 10px;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  height: auto;
+  max-height: none;
+  border-radius: 24px;
+  overflow: hidden;
+  transform: translateY(calc(100% + 20px));
+}
+.t8-sheet.card.in {
+  transform: none;
+}
+.t8-sheet.card .t8-grab {
+  display: none;
+}
+.t8-sheet.card .t8-shd {
+  flex-wrap: wrap;
+  padding: 14px 16px 12px;
+}
+.t8-sheet.card .t8-sft {
+  padding-bottom: 14px;
+}
+.t8-pst {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(242, 237, 227, 0.72);
+}
+.t8-pst b {
+  color: var(--ds-text);
+}
+.t8-tabs.camp {
+  flex: 1 0 100%;
+  padding: 0;
+  gap: 6px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html .t8-sheet .t8-tabs.camp button {
+  flex: 1 1 auto;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.t8-tabs.camp .mine::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 10px;
+  margin: 0 8px 1px 2px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.t8-why {
+  margin: 10px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ds-gold);
+}
+.t8-pvt {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+html .t8-sheet .t8-pvt button {
+  min-height: 46px;
+  padding: 4px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 237, 227, 0.25);
+  background: transparent;
+  color: var(--ds-text);
+  font: 700 15px/1.15 var(--ds-font);
+  cursor: pointer;
+}
+html .t8-sheet .t8-pvt button.on {
+  border-color: var(--ds-gold);
+  box-shadow: inset 0 0 0 1px var(--ds-gold);
+}
+html .t8-sheet .t8-pvt button[disabled] {
+  color: rgba(242, 237, 227, 0.6);
+  cursor: default;
+}
+.t8-pvt small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+html .t8-sheet .t8-ppw {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ds-text);
+  font: 600 15px/1.2 var(--ds-font);
+  text-align: left;
+  cursor: pointer;
+}
+.t8-ppw span {
+  flex: 1;
+}
+.t8-ppw i {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(242, 237, 227, 0.5);
+}
+.t8-ppw.on i {
+  background: var(--ds-gold);
+  border-color: var(--ds-gold);
+}
+.t8-ppw.on i::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 2px;
+  width: 6px;
+  height: 12px;
+  border: solid var(--ds-text-on-gold);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+html .t8-sheet .t8-sgo[disabled] {
+  background: rgba(242, 237, 227, 0.14);
+  color: rgba(242, 237, 227, 0.75);
+  cursor: default;
+}
+
+#tk7 .t8x-quiet[data-id='ada'] {
+  gap: 6px;
+}
+
+/* the way in, on each place: the row picks, the gold question opens the card */
+#tk7 .t8-askw {
+  position: relative;
+}
+#tk7 .t8-askw > .t8-row.t8-row.t8-row {
+  padding-bottom: 42px;
+}
+#tk7 .t8-askw > .t8-how {
+  position: absolute;
+  left: 60px;
+  bottom: 1px;
+  min-height: 44px;
+  padding: 6px 0 4px;
+  color: var(--ds-gold);
+  font: 700 15px/1.2 var(--ds-font);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+#tk7 .t8-askw.in > .t8-how {
+  left: 17px;
+}
+@media (min-width: 1024px) {
+  .t8-sheet.card,
+  .t8-sheet.card.up {
+    left: auto;
+    top: 16px;
+    right: 16px;
+    bottom: 16px;
+    transform: translateX(calc(100% + 32px));
+  }
+}
+/* the page's own Back arrow floats over everything: it steps aside while a card is open, so the card's X is the only button there */
+html.t7-sh .pk-tkbk {
+  visibility: hidden;
 }

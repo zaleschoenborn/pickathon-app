@@ -4,17 +4,33 @@
    prefetch a few seconds after the first screen, or at once when the address is already a Places or neighborhood page. */
 (function () {
   'use strict';
-  var B = String(window.__pkBuild || '').replace(/^.*-/, ''), V = B ? '?v=' + B : '', J = 'pages/places.js' + V, C = 'pages/places.css' + V, st = 0, warm = 0;
+  /* the build number comes from the page's own tag: window.__pkBuild is not set yet when this runs, so until Dec 26 the Farm's files were asked for without it */
+  var B = document.querySelector('meta[name="pk-build"]'), V = B ? '?v=' + B.content : '', J = 'pages/places.js' + V, C = 'pages/places.css' + V, st = 0, warm = 0;
   /* the page never pinch-zooms (Zale, Nov 20); this stays on from the first screen, as before */
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
   function hint(rel, href, as, hi) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (as) l.as = as; if (hi) l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); }
   /* the farm map is the first thing the page shows: it starts with the code, not after it (Dec 25). The name must match mapSrc() in places.js */
-  var mapOn = 0; function map() { if (mapOn) return; mapOn = 1; hint('preload', 'farmmap/' + ((window.innerWidth || 999) < 600 ? 'map6.webp?v=10' : 'map5.webp?v=10'), 'image', 1); }
+  var MAP = 'farmmap/' + ((window.innerWidth || 999) < 600 ? 'map6.webp?v=10' : 'map5.webp?v=10');
+  var mapOn = 0; function map() { if (mapOn) return; mapOn = 1; hint('preload', MAP, 'image', 1); }
+  /* The Farm's front page on a phone or an upright tablet: the map picture shows as soon as it is in, about half a second before the code can draw it (site_build-593).
+     It sits exactly where startView() in places.js puts the map (see stub.css), and goes once the real map has painted over the same spot. */
+  function early() {
+    var w = window.innerWidth || 0, guide = ''; try { guide = sessionStorage.getItem('pkfarm.guide') || ''; } catch (e) { }
+    if (guide || w >= 900 || (window.innerHeight || 0) < w || !/^#\/neighborhoods\/?$/.test(location.hash) || document.getElementById('pkpl-early')) return;
+    var d = document.createElement('div'); d.id = 'pkpl-early'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<img src="' + MAP + '" alt="" decoding="async">'; document.body.appendChild(d);
+    var t0 = Date.now(), off = function () { if (d.parentNode) d.parentNode.removeChild(d); };
+    (function look() {
+      var im = document.querySelector('.pkpl-base'), box = im && im.parentNode;
+      if (!/^#\/neighborhoods/.test(location.hash) || Date.now() - t0 > 20000) return off();
+      if (st === 2 && im && im.complete && box.style.transform) return requestAnimationFrame(function () { requestAnimationFrame(function () { d.className = 'go'; setTimeout(off, 260); }); });   /* it fades, because the real map lays its shading over the same picture */
+      requestAnimationFrame(look);
+    })();
+  }
   function prefetch(kind) { if (kind === 'preload') map(); if (warm) return; warm = 1; hint(kind, C, 'style'); hint(kind, J, 'script'); }
   function end() { st = 2; document.body.classList.remove('pkpl-ld'); }
   function load() {
     if (st) return; st = 1;
-    document.body.classList.add('pkpl-ld');
+    document.body.classList.add('pkpl-ld'); early();
     prefetch('preload');
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = C;
     l.onload = function () { var s = document.createElement('script'); s.src = J; s.onload = function () { end(); if (!window.__pkPlaces) st = 0; }; s.onerror = function () { end(); st = 0; }; document.head.appendChild(s); };

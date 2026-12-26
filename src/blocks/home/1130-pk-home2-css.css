@@ -6,20 +6,20 @@
 
 .pkh2,
 .pk-tb2w {
-  --ground: #2B2628;
+  --ground: var(--ds-bg);
   --deep: #221E20;
   --raise: #383133;
   --line: var(--ds-line);
   --line-strong: #8E8386;
-  --cream: #F2EDE3;
+  --cream: var(--ds-text);
   --cream-dim: #CFC9BC;
   --mute: #A9A294;
-  --ink: #2B2628;
+  --ink: var(--ds-bg);
   --ink-dim: #5B5154;
-  --paper: #F2EDE3;
+  --paper: var(--ds-text);
   --gold: var(--ds-gold);
   --gold-deep: var(--ds-gold);
-  --plum: #86526B;
+  --plum: var(--ds-class-spare);
   --display: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif;
   --text: "Bricolage Grotesque",Inter,system-ui,sans-serif;
   --t-min: .75rem;
@@ -304,7 +304,7 @@
 
 #root#root#root #pkh2 .pk-bkb.pk-cl-ex {
   background: transparent !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
 }
 
 /* Round 1: closing headline a notch larger, one quiet link (Plan your trip); the Photo tour link left Home (the tour pill stays on the neighborhood pages) */
@@ -1275,7 +1275,7 @@
   padding: 0 10px 0 12px;
   border-radius: 6px;
   background: var(--ds-gold);
-  color: #2B2628;
+  color: var(--ds-text-on-gold);
 }
 
 #root .pk-tl2.is-sale .pk-tl2-go svg {
@@ -1286,7 +1286,7 @@
 #root .pk-tb2.is-sale {
   background: var(--ds-gold);
   border-color: var(--ds-gold);
-  color: #2B2628;
+  color: var(--ds-text-on-gold);
 }
 
 #root .pk-tb2.is-sale:hover {
@@ -1346,7 +1346,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(rgba(18,22,15,.55) 0%,rgba(18,22,15,.1) 22%,rgba(18,22,15,.3) 42%,rgba(18,22,15,.56) 64%,rgba(24,21,22,.74) 86%,#2B2628 100%);
+  background: linear-gradient(rgba(18,22,15,.55) 0%,rgba(18,22,15,.1) 22%,rgba(18,22,15,.3) 42%,rgba(18,22,15,.56) 64%,rgba(24,21,22,.74) 86%,var(--ds-bg) 100%);
 }
 
 /* Zale Dec 7 22:30: the bottom was too faded and lost the photo; lighter and later, the headline keeps its contrast */
@@ -1365,7 +1365,7 @@
   line-height: 1.05 !important;
   letter-spacing: -.01em !important;
   max-width: 880px !important;
-  color: #F2EDE3;
+  color: var(--ds-text);
   text-shadow: 0 2px 16px rgba(0,0,0,.55);
 }
 
@@ -1427,7 +1427,7 @@
 #root #pkh2 .h2-oh-btn.is-sale {
   background: var(--ds-gold);
   border-color: var(--ds-gold);
-  color: #2B2628;
+  color: var(--ds-text-on-gold);
 }
 
 #root #pkh2 .h2-oh-btn.is-sale:hover {
@@ -1737,7 +1737,7 @@
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--ds-class-discovery, #A9D38C);
+  color: var(--ds-class-discovery, var(--ds-class-discovery));
   line-height: 1.2;
 }
 
@@ -2367,7 +2367,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 #pkh2#pkh2 .h2-xcl {
   margin: 12px 0 14px !important;
   font: 700 clamp(17px,1.5vw,22px)/1.3 "Bricolage Grotesque",system-ui,sans-serif;
-  color: #F2EDE3;
+  color: var(--ds-text);
   max-width: 46ch;
   text-wrap: pretty;
 }
@@ -2416,7 +2416,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   background: #17140F;
   cursor: pointer;
   text-align: left;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: inherit;
 }
 
@@ -2514,7 +2514,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   overflow: hidden;
   margin: 0 0 10px;
   text-wrap: balance;
-  color: #F2EDE3;
+  color: var(--ds-text);
   text-shadow: 0 1px 10px rgba(0,0,0,.6);
 }
 
@@ -2522,7 +2522,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   display: block;
   margin-top: 12px;
   font: 500 clamp(15px,1.15vw,17px)/1.35 "Bricolage Grotesque",system-ui,sans-serif;
-  color: #F2EDE3;
+  color: var(--ds-text);
   text-wrap: pretty;
   height: 5.4em;
   overflow: hidden;
@@ -2843,7 +2843,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   display: grid;
   place-items: center;
   background: rgba(20,17,18,.55);
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 /* Band name is the biggest type on the card (Dec 7, same rule as Watch) */
@@ -2915,8 +2915,8 @@ html body #root #pkh2#pkh2#pkh2 h3 {
   min-height: 50px; padding: 0 10px; border-radius: 6px; white-space: nowrap;
   font: 800 16px/1.2 "Bricolage Grotesque", system-ui, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important;
 }
-#root#root#root#root #pkh2 .h2-two > .pk-bkb.pk-bkb.pri { background: rgba(214,181,74,.16); border: 2px solid #D6B54A; color: #F2CF62; }
-#root#root#root#root #pkh2 .h2-two > .pk-bkb.pk-bkb.sec { background: transparent; border: 2px solid #F2EDE3; color: #F2EDE3; }
+#root#root#root#root #pkh2 .h2-two > .pk-bkb.pk-bkb.pri { background: rgba(214,181,74,.16); border: 2px solid #D6B54A; color: var(--ds-gold); }
+#root#root#root#root #pkh2 .h2-two > .pk-bkb.pk-bkb.sec { background: transparent; border: 2px solid var(--ds-text); color: var(--ds-text); }
 #root#root#root #pkh2 .h2-xcm1 { display: flex; margin-top: 16px; }
 @media (min-width:1200px) { #root#root#root#root #pkh2 .h2-two > .pk-bkb.pk-bkb { min-height: 56px; } #root#root#root #pkh2 .h2-xcm1 > .pk-bkb { flex: 0 0 auto !important; padding: 0 28px; } }
 /* the season's "Next step" strip (Site Build's 0710) repeats the ticket section on Home: Home ends on tickets */
@@ -2960,7 +2960,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 #pkh2 .t7h-ph { position: relative; }
 #pkh2 .t7h-pq { position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: 18px 20px 56px; z-index: 2; pointer-events: none;
   background: linear-gradient(rgba(21,17,15,.86), rgba(21,17,15,.55) 60%, rgba(21,17,15,0)); border-radius: inherit; }
-#pkh2 .t7h-pq blockquote { margin: 0; color: #F2EDE3; font: 700 20px/1.25 "Bricolage Grotesque", system-ui, sans-serif; text-wrap: balance; }
+#pkh2 .t7h-pq blockquote { margin: 0; color: var(--ds-text); font: 700 20px/1.25 "Bricolage Grotesque", system-ui, sans-serif; text-wrap: balance; }
 #pkh2 .t7h-pq figcaption { margin-top: 8px; color: #D6B54A; font: 800 13px/1.3 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 @media (min-width:768px) {
   #pkh2 .t7h-pq { padding: 28px 32px 72px; }
@@ -3011,8 +3011,8 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 }
 /* Dec 14 (Zale): each panel shows its edge with alternating full-width tones from the site palette: panels 1 and 3 on deep warm black
    (#15110F), panel 2 on the ground (#2B2628). No frames: the 1, 2, 3 numbers carry the connection. */
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s6, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s6 { background: #15110F !important; }
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3:not(.h2-bt-s6), html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s3.h2-xcs { background: #2B2628 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s6, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s6 { background: var(--ds-bg-media) !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3:not(.h2-bt-s6), html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s3.h2-xcs { background: var(--ds-bg) !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s6 #tk7.t7-hm { background: transparent !important; }
 /* Dec 14 17:45 (Zale, real iPhone): the panels are already full width, so the tone needs no clip (the clip cut off the fixed ticket bar).
    Phones: "Why Pickathon?" steps aside (the 1, 2, 3 say it) so panel 1 fits a real iPhone in Safari and in the app. */
@@ -3072,7 +3072,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ttl { position: relative !important; left: auto !important; right: auto !important; bottom: auto !important; z-index: 1 !important; order: 1; margin: 0 16px 10px !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ttl .d { font-size: 19px !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pq { position: relative !important; inset: auto !important; order: 2; z-index: 1 !important; background: none !important; padding: 0 16px 16px !important; margin: 0 !important; }
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pq blockquote { font: italic 400 16px/1.35 "Bricolage Grotesque", system-ui, sans-serif !important; color: #F2EDE3 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pq blockquote { font: italic 400 16px/1.35 "Bricolage Grotesque", system-ui, sans-serif !important; color: var(--ds-text) !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pq figcaption { font-size: 14px !important; margin-top: 4px !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ph:after { background: linear-gradient(180deg, rgba(21,17,15,0) 30%, rgba(21,17,15,.9) 100%) !important; }
 @media (min-width:768px) {
@@ -3088,7 +3088,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-yt, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-y, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-gen { display: none !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-k { display: block !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-cls { color: #D6B54A !important; letter-spacing: .08em !important; }
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-bl, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xb2 { color: #F2EDE3 !important; opacity: 1 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-bl, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xb2 { color: var(--ds-text) !important; opacity: 1 !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-ccw:not(:has(.is-mid)) .h2-cc { opacity: 1 !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc .h2-ring { top: 36% !important; }
 /* 3. One button shape: 48px, 8px corners, no wrap; gold outline for the one action, cream outline for the second. */
@@ -3096,17 +3096,17 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-two > .pk-bkb.pri { background: transparent !important; }
 /* 4. Day tiles: dark tiles, a gold ring and gold words on the picked day, Wednesday dashed as the add-on; only the picked pass keeps
       the gold box (16px corners); Wednesday early arrival / Friday-Sunday and Patron become plain rows with hairlines. */
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile { background: #1C191A !important; color: #F2EDE3 !important; border: 1px solid rgba(242,237,227,.22) !important; box-shadow: none !important; outline: none !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile { background: #1C191A !important; color: var(--ds-text) !important; border: 1px solid rgba(242,237,227,.22) !important; box-shadow: none !important; outline: none !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile:first-child { border-style: dashed !important; }
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile.on { border: 2px solid #D6B54A !important; color: #F2CF62 !important; }
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile.on * { color: #F2CF62 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile.on { border: 2px solid #D6B54A !important; color: var(--ds-gold) !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile.on * { color: var(--ds-gold) !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-cp { border: 2px solid #D6B54A !important; border-radius: 16px !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-up, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-alt { background: transparent !important; border: 0 !important; border-top: 1px solid rgba(242,237,227,.16) !important; border-radius: 0 !important; box-shadow: none !important; padding: 12px 4px !important; margin: 0 !important; }
 /* 5. One bottom bar, 64px: "1 item · $270.90 ^" on the left, the gold Continue on the right. */
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar.t7-hbar { min-height: 64px !important; padding-top: 8px !important; padding-bottom: 8px !important; background: #15110F !important; border-top: 1px solid rgba(242,237,227,.12) !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar.t7-hbar { min-height: 64px !important; padding-top: 8px !important; padding-bottom: 8px !important; background: var(--ds-bg-media) !important; border-top: 1px solid rgba(242,237,227,.12) !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 4px !important; height: 48px !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord > span { display: flex !important; flex-direction: row !important; align-items: baseline !important; gap: 8px !important; }
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-pri { height: 48px !important; min-height: 48px !important; border-radius: 8px !important; background: #D6B54A !important; border-color: #D6B54A !important; color: #15110F !important; white-space: nowrap !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-pri { height: 48px !important; min-height: 48px !important; border-radius: 8px !important; background: #D6B54A !important; border-color: #D6B54A !important; color: var(--ds-bg-media) !important; white-space: nowrap !important; }
 /* 6. Nothing lands under the header: scroll padding on the phone scroller and the page, panels clear the header when jumped to. */
 /* (no scroll-padding on the phone scroller: it added to the step-entry shift, site_build-142) */
 html { scroll-padding-top: var(--pk-hdrh, 89px); }
@@ -3141,7 +3141,7 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-oh-btn { border-radius: 999px !important; /* Dec 23 (Zale, design_studio-1149 #5): the standard round ticket button, buttons.md kind 1a */ min-height: 52px !important; font: 750 17px/1 "Bricolage Grotesque", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-pill { border-radius: 8px !important; min-height: 48px !important; padding: 0 18px !important; font: 700 16px/1 "Bricolage Grotesque", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
 /* 2. "Tickets are running out" stays a small tracked label, in gold */
-html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-oh-sea:not(.h2-oh-pq) { letter-spacing: .08em !important; font-size: 14px !important; color: #F2CF62 !important; }
+html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-oh-sea:not(.h2-oh-pq) { letter-spacing: .08em !important; font-size: 14px !important; color: var(--ds-gold) !important; }
 /* 4. the Summer camp lead uses the short line on every size */
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-s5head-x .h2-lp { display: none !important; }
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-s5head-x .h2-ld { display: inline !important; }
@@ -3153,13 +3153,13 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 .h2-s6 { min-height: calc(100svh - 72px) !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
   html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h { align-items: center !important; }
   html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-r { align-self: center !important; display: flex !important; flex-direction: column !important; gap: 16px !important; max-width: 380px !important; }
-  html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7#tk7.t7-hm .t7h-r .t7h-ask { display: block !important; margin: 0 !important; font: 400 30px/1.02 "Pickathon 2014", sans-serif !important; text-transform: uppercase !important; letter-spacing: 0 !important; color: #F2EDE3 !important; }
-  html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pr { font-size: 18px !important; line-height: 1.45 !important; color: #F2EDE3 !important; padding-bottom: 14px !important; border-bottom: 1px solid #4F4749 !important; }
+  html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7#tk7.t7-hm .t7h-r .t7h-ask { display: block !important; margin: 0 !important; font: 400 30px/1.02 "Pickathon 2014", sans-serif !important; text-transform: uppercase !important; letter-spacing: 0 !important; color: var(--ds-text) !important; }
+  html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pr { font-size: 18px !important; line-height: 1.45 !important; color: var(--ds-text) !important; padding-bottom: 14px !important; border-bottom: 1px solid var(--ds-line-soft) !important; }
   html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-alt b { font-size: 16px !important; }
   html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-alt span { font-size: 15px !important; }
   html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-next { min-height: 56px !important; border-radius: 8px !important; font-size: 17px !important; }
   html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-next[disabled] { background: transparent !important; border: 2px solid rgba(242,207,98,.5) !important; color: rgba(242,207,98,.8) !important; opacity: 1 !important; }
-  html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-fine { font-size: 14px !important; color: #CFC7B8 !important; text-align: left !important; }
+  html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-fine { font-size: 14px !important; color: var(--ds-text-2) !important; text-align: left !important; }
 }
 /* 6. the phone bar's waiting Continue is a gold outline, not a dim gold fill */
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-hbar .t7-pri[disabled] { background: transparent !important; border: 2px solid rgba(242,207,98,.5) !important; color: rgba(242,207,98,.85) !important; opacity: 1 !important; border-radius: 8px !important; }
@@ -3168,8 +3168,8 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
 
 /* Dec 17 (design_studio-497 a): Home's waiting Continue (phone bar and laptop column) is the same outline as the steps, and stays tappable */
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-pri[aria-disabled="true"] { background: transparent !important; border: 1.5px solid #D6B54A !important; color: rgba(242,207,98,.6) !important; opacity: 1 !important; box-shadow: none !important; cursor: pointer; }
-html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-hbar .t7-wwhy { position: absolute; left: 16px; right: 16px; bottom: calc(100% + 8px); margin: 0; padding: 10px 14px; background: #1C191A; border: 1px solid rgba(214,181,74,.55); border-radius: 8px; font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: #F2CF62; text-align: center; z-index: 5; }
-html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-r .t7-wwhy { font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: #F2CF62; margin-top: 8px; }
+html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-hbar .t7-wwhy { position: absolute; left: 16px; right: 16px; bottom: calc(100% + 8px); margin: 0; padding: 10px 14px; background: #1C191A; border: 1px solid rgba(214,181,74,.55); border-radius: 8px; font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-gold); text-align: center; z-index: 5; }
+html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-r .t7-wwhy { font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-gold); margin-top: 8px; }
 
 /* Dec 18 (design_studio-587/-597): the desktop pill reads __pkTix(): gold for Tickets / Finish tickets, quiet glass for My Pickathon */
 #root .pk-tb2.pk-tb2x {
@@ -3343,7 +3343,7 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
    scrolls only when content truly can't fit"). Steps 2-6 do the same in 1068 (Zale 17:07). From 1024 wide, where the two panes start. */
 @media (min-width: 1024px) {
   #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-dk {
-    height: calc(100vh - var(--t8-hd, 0px));
+    height: calc(100vh - var(--t8-hd, 0px) - var(--pk-navh, 0px));
     min-height: 0;
     grid-template-rows: minmax(0, 1fr);
   }
@@ -3389,7 +3389,7 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
 /* until the cookie question is answered its bar covers the foot of the screen; the frame stops above it so Continue is never under it */
 @media (min-width: 1024px) {
   html[data-has~="ck"] #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-2p .t8-dk {
-    height: calc(100vh - var(--t8-hd, 0px) - 64px);
+    height: calc(100vh - var(--t8-hd, 0px) - var(--pk-navh, 0px) - 64px);
   }
 }
 /* most laptop windows are under 960 tall: the pane gives back top and bottom room so the choices rarely need to scroll */
@@ -3582,7 +3582,7 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
     mask-image: linear-gradient(transparent, #000 15%, #000 74%, transparent);
   }
   #root#root#root#root#root#root#root#root #pkh2 .h2-s0 .h2-oh-g {
-    background: linear-gradient(rgba(18,22,15,0) 0%,rgba(18,22,15,.04) 45%,rgba(18,22,15,.45) 60%,rgba(24,21,22,.74) 86%,#2B2628 100%);
+    background: linear-gradient(rgba(18,22,15,0) 0%,rgba(18,22,15,.04) 45%,rgba(18,22,15,.45) 60%,rgba(24,21,22,.74) 86%,var(--ds-bg) 100%);
   }
 }
 @media (max-width: 379px) and (orientation: portrait) {

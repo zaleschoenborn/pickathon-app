@@ -134,10 +134,13 @@ function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { va
 var POFIX = { 'y:ZU_OAC9pOZo': '5% 50%', 'y:Q-NxgP_vDwE': '0% 40%', 'y:kjLYlRMBu70': '95% 30%', 'y:9rpgQBctLP4': '26% 40%', 'y:iHjl2ncwx04': '12% 55%',
   'y:ca4gedDhgPM': '88% 43%', 'f1983f5549c7.jpg': '76% 40%', '09f556ae10d8.jpg': '50% 16%', '6ef2d0da1087.jpg': '50% 13%' };
 function pofix(im, po) { if (!im) return po; var k = im.slice(0, 2) === 'y:' ? im.split('/')[0] : im.split('/').pop(); return POFIX[k] || po; }
+/* Dec 26 (site_build-564): the front page's photos have lighter copies in img/w/, the same whole frame at the size a tile needs (build/tile_small.py) */
+var WBS = '039733ad0806 03eebb1a5896 050b2ef020af 08e97fb37bb6 09f556ae10d8 0a0c94f6455a 0ce972f3e62b 0e8fe6840ab2 11b224a89ccd 1e061ead8e4b 212df3c15bb4 22717b1c1020 34e6ca349533 3b176bde716e 3e4f00ba7222 416bf5d62a1f 428a9895950c 4352da9cf159 482b2f03dda1 487ba9a18dd4 4974c1a8d313 4d27ff1c044e 5d30ecaa3bbe 6331500687ce 642b730d2f08 6b43c8324512 6c256730afbe 6d8a84d3979c 6e449197bd90 7433c0fb8882 7863e18f5a34 7feb5431a646 8004a0ffe1ca 8004d1687767 82b82e9307ff 83a383e21d72 85e67ee284c3 8602fafdbc3d 879e9ef9b5c3 89d3d9f9d7dd 8a8ffbed6c44 8b7867433ac3 8ccfafac2162 900de0c9a326 92760a2bfc09 935fd2a3053f 94790ebcd9cf 95569e00358b 9b87b85685e4 9e387fb325b1 a26c8e28ff26 a2bee40480e4 b0b573b587e4 b2d2cb844c54 b7543963bb7e c0ed6d0972d4 c1ffe45fa3e8 c623278efc0b c8df08ed2ee7 ca9052c5adf7 cccd27aec67f ce06ad3f3d65 d0b5fdf2531a d1de617791c5 d69f2344c684 da756f938a8d da7859bbe354 dc296795f6a5 e225778bd402 e5ccb6ec5f4d ea8b4c0a2dd7 ec512827d0c7 ec526c3d293d effbf82a69ec f2f27014417f fad50422a40f fd709bb76295 fe8e8133f180 PHO-0001869 PHO-0005053 PHO-0005125 PHO-0007431 PHO-0007753 PHO-0007882 PHO-0010341 PHO-0012635 PHO-0013028 PHO-0013190 PHO-0016504 PHO-0016518 PHO-0016764 PHO-0016792 PHO-0032997 PHO-0055540 PHO-0022149';
+function wb(im) { var k = im && im.slice(0, 2) !== 'y:' && im.slice(-4) === '.jpg' ? im.split('/').pop().slice(0, -4) : ''; return k && (' ' + WBS + ' ').indexOf(' ' + k + ' ') >= 0 ? 'tools/lineup_2027_r1/img/w/' + k + '.webp' : iurl(im); }
 function pic(im, po, lazy, cls) {
   po = pofix(im, po);
   var yt = im && im.slice(0, 2) === 'y:';   /* YouTube stills are 4:3 with the video letterboxed: the yt class zooms the bars away */
-  return im ? '<img' + (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" src="' + esc(iurl(im)) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(im.slice(2).split('/')[0]) + '/mq2.jpg"' : '') + (po ? ' style="object-position:' + esc(po) + '"' : '') + ((cls || yt) ? ' class="' + ((cls || '') + (yt ? ' yt' : '')).trim() + '"' : '') + '>' : '';
+  return im ? '<img' + (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" src="' + esc(lazy === false ? iurl(im) : wb(im)) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(im.slice(2).split('/')[0]) + '/mq2.jpg"' : '') + (po ? ' style="object-position:' + esc(po) + '"' : '') + ((cls || yt) ? ' class="' + ((cls || '') + (yt ? ' yt' : '')).trim() + '"' : '') + '>' : '';
 }
 /* the episode picture: photo, else a designed tile with the show's name */
 /* Dec 9 (Zale, copy_review-24): content partners get a credit on the card, where the class word used to sit; words are Copy Review's */
@@ -355,6 +358,8 @@ function catRows(tile) {
 function hHome() {
   var ses = idx('ses'), stg = idx('stage'), mor = idx('more').concat(idx('orig').filter(function (i) { return SH[i].t !== 'Curation Series'; }));
   return hHero()
+    /* the page's own title (Zale Dec 16 14:00: it looks naked without one; back Dec 26, planning_hub-604) */
+    + '<h2 class="sx-d sx-wtt">Wait, they all played here?</h2>'
     + chanRow('disc')
     + '<section class="sx-sec">' + rowHead('Stages', 'Every stage on the farm, every summer it stood') + rail(stg.map(stageTile)) + '</section>'
     + summers()
@@ -563,7 +568,7 @@ function glTick(g) {
     var L = g._L, k = (g._n + 1) % L.length, im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.cssText = 'opacity:0;transition:opacity .9s ease'; im.style.objectPosition = L[k].po; glAr(im, L[k]);
     im.onload = function () { if (!g.isConnected || g._dr || g._L !== L) return; var old = [].slice.call(g.querySelectorAll('img.sx-glp')); glPut(g, im);
       var v = g.querySelector('.sx-glv'); if (v && !v.hidden) { im.style.transition = 'none'; im.style.opacity = '1'; glClipOff(g, 1); } else { void im.offsetWidth; im.style.opacity = '1'; }
-      glSet(g, k); if (L[k].clip) setTimeout(function () { glClip(g); }, 950); setTimeout(function () { old.forEach(function (o) { if (o.parentNode) o.remove(); }); }, 950); };
+      g._pe = g._ep; g._pt = Date.now(); glSet(g, k); if (L[k].clip) setTimeout(function () { glClip(g); }, 950); setTimeout(function () { old.forEach(function (o) { if (o.parentNode) o.remove(); }); }, 950); };
     im.onerror = function () { if (g._L === L && !g._dr) g._n = k; };
     im.src = L[k].src;
   };
@@ -981,7 +986,7 @@ function glSync() {
       if (b.classList.contains('sx-glx')) { try { v.pause(); } catch (x) {} back(); return; }
       if (b.classList.contains('sx-glsh') || b.classList.contains('sx-glsh2')) { var su = location.href.split('#')[0] + '#/watch?s=' + encodeURIComponent(SH[CUR.sh].t) + '&y=' + encodeURIComponent(CUR.y);
         if (navigator.share) navigator.share({ title: SH[CUR.sh].t + ' \u00b7 Pickathon ' + CUR.y, url: su }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(su); return; }
-      if (b.classList.contains('sx-glgo') && g._ep != null) { try { v.pause(); } catch (x) {} goEp(g._ep); return; }   /* the reel's play starts the act in the picture, in its own season */
+      if (b.classList.contains('sx-glgo') && g._ep != null) { try { v.pause(); } catch (x) {} goEp(g._pe != null && Date.now() - g._pt < 500 ? g._pe : g._ep); return; }   /* a tap in the half second after the picture turned was meant for the one before (site_qa-89) */   /* the reel's play starts the act in the picture, in its own season */
       if (b.classList.contains('sx-glgo')) { try { v.pause(); } catch (x) {} play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' \u00b7 ' + yl(CUR.y), true, g._at || 0); return; }
       if (b.classList.contains('sx-glln')) { var nm9 = SH[CUR.sh].t, go9 = function (k) { if (window.__pkSeriesNotes) window.__pkSeriesNotes(true, nm9); else if (k < 40) setTimeout(function () { go9(k + 1); }, 150); }; if (!window.__pkSeriesNotes && window.__pkPagesLoad) window.__pkPagesLoad('player'); go9(0); } });
     try { var ch = $('.sx-season'); if (ch) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting && g.isConnected) glLeave(g); }, { rootMargin: '0px 0px -140px 0px' }).observe(ch); } catch (x) {}   /* the episodes come up from under the picture (the chips are lifted into the bar, so they can't be watched) */
