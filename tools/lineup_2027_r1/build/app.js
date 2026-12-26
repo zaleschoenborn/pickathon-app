@@ -182,7 +182,7 @@
         // Dec 13: Play on the photo starts at the act shown. Dec 15 (Zale: "played the wrong video"): read the act from the photo that is
         // showing now (the ring's data-start is not set until the first change, so the first photo started the list's first act), match
         // names loosely, and if the act on the photo is outside the picked filter, it plays first and the filtered list follows.
-        var was = op27.__was && Date.now() - op27.__was.t < 1000 ? op27.__was.n : '',   /* the photo turned under the finger: play the act that was still named (site_qa-89) */
+        var was = op27.__was && Date.now() - op27.__was.t < 600 ? op27.__was.n : '',   /* the photo turned under the finger: play the act that was still named (site_qa-89) */
           onp = op27.querySelector('.ss-ph.on'), st0 = was || (onp && onp.dataset.n) || c.getAttribute('data-start') || '', i0 = 0,
           cn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
         if (st0) {
@@ -1137,7 +1137,8 @@
         if (C.offsetHeight) op.style.setProperty('--gl-ch', C.offsetHeight + 'px');
         C.querySelector('.gl-sh').hidden = !SH;
       }
-      function play() { var c = cardOf(cur); if (c) { window.__lxHeroGo = Date.now(); c.click(); } }   /* Zale Dec 24 22:02: a hero's play button starts the series; it never opens a page that waits for a second play */
+      function play() { var w = op.__was, c = cardOf(w && w.n && Date.now() - w.t < 600 ? w.n : cur);   /* the photo turned under the finger: play the act that was named when it came down (site_qa-89) */
+        if (c) { window.__lxHeroGo = Date.now(); c.click(); } }   /* Zale Dec 24 22:02: a hero's play button starts the series; it never opens a page that waits for a second play */
       function toList(then) { try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { lu.scrollIntoView(true); } if (then) setTimeout(then, 500); }   /* the app scrolls a container, not the window */
       C.addEventListener('click', function (e) {
         var sb = e.target.closest('.gl-sh2'); if (sb) { e.stopPropagation(); var su = location.href, st = y27 ? 'The 2027 Lineup \u00b7 Pickathon' : 'Pickathon ' + yr;
