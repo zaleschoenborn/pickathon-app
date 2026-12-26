@@ -27,7 +27,6 @@ Catalog (media).
 | `pf/` | live (built) | Phone-size WebP copies of photos, loaded only on phones | Site Build and Neighborhoods (`make_site_phone_copies.py`, `places_r1/make_phone_copies.py`) |
 | `m/`, `ss/`, `reel/`, `alum/` | live | Medium copies, video stills, reel frames, alumni photos | Photo / Video Catalog |
 | `amen/`, `ic/`, `ic2/`, `ic3/`, `nb-logos/`, `deco/`, `bev/`, `food/`, `craft/` | live | Amenity and neighborhood icons, decorations, small photo sets | Neighborhoods and Map, Design Studio |
-| `stories/` | live | Story data | Copy Review and Festival History |
 | Root photos (`court-*.jpg`, `paddock-night.jpg`, `logo27-*.png`, `footer-logo.png`, `a1.png`, `a2.png`) | live | Photos and logos named in code before the `i/` convention | owners as above; move into `assets/` in phase 2 |
 | `tests/` | check | Site QA's kit: layout, errors, speed, rotation, tickets | Site QA |
 | `docs/` | docs | This map, architecture, conventions | Site Build |
@@ -38,14 +37,17 @@ Catalog (media).
 |---|---|
 | `cl.png`, `fin.png`, `yp_d.png`, `yp_p.png` | Scratch screenshots; nothing references them |
 | `review-shots/`, `shots/nov8/` | Old review screenshots (Site QA's current shots live on the `qa-shots` branch) |
-| `photo-picks/`, `photo_picks_2022_2024.json` | Old pick lists, superseded by the photo catalog |
-| `CURATION_NOTES.md`, `MORNING_NOTES.md`, `docs/*_nov13.*` | Working notes; the team's notes live in the shared project and Dropbox |
+| `photo-picks/` | Old pick lists, superseded by the photo catalog (`photo_picks_2022_2024.json` stays: the Farm build reads it) |
 | `lab/` | Design lab from November; no page links to it |
+
+Moved to Dropbox `_catalogs/archive/site_code/dec25/` on Dec 25 2026: the old splicers (`gate1`, `qa_fix_nov13`, `round3_c`,
+`round3_design`), `year_pages/src_nov12`, `archive/home_full_dec10`, `MORNING_NOTES.md`, `CURATION_NOTES.md`, `stories/`, `docs/*_nov13.*`.
 
 ## tools/
 
 | Path | Status | What it does | Owner |
 |---|---|---|---|
+| `publish/` | build | `release.py` makes the finished site from `main` and writes it to `gh-pages`; `build_site.py` and `site_manifest.json` choose the files | Site Build |
 | `site_src.py`, `site_src_deps.py` | build | Builds `index.html` and `pages/` from `src/`; checks; dependency report | Site Build |
 | `stamp_build.py` | build | Stamps a build number, rebuilds, updates `sw.js`, `version.json`, `data.rt.json` | Site Build |
 | `data_runtime.py` | build | Writes `data.rt.json` from `data.json` | Site Build |
@@ -64,10 +66,9 @@ Catalog (media).
 | `build_r1/`, `getinvolved_r1/` | build | Build with Pickathon and Get involved sources | Get involved and Partners |
 | `presents/` | mixed | `build_showdown.py` (data) is live; `apply_r1.py` is a legacy splicer | Shows and News |
 | `years1/` | mixed | `dedupe_bill.py`, `camp_photos.py` feed data; `splice.py` is a legacy splicer | Site Build |
-| `archive/home_full_dec10/` | archive | The retired full Home (`?fullhome=1`): its unused styles and the script as of build 5691, with a README on restoring it | Home |
 | `home_css_subset.py`, `home_css_subset.js` | check | Finds which Tickets and Plan style rules Home uses and writes `src/home_css_keep.json` (see ARCHITECTURE) | Site Build |
 | `home_r2/` | legacy | Old Home build; running it would revert live Home (Home now lives in `src/blocks`) | Home |
-| `gate1/`, `qa_fix_nov13/`, `wayfinder/`, `round3_c/`, `round3_design/` | legacy | Splicers that pasted blocks into `index.html`; their code now lives in `src/blocks` | Site Build |
+| `wayfinder/` | legacy | Splicers that pasted blocks into `index.html`; their code now lives in `src/blocks` | Site Build |
 | `tablet-remap.py`, `year_art_css.py` | legacy | One-off rewrites of the old `index.html` | Site Build |
 | `city_strip/`, `hood_map/`, `then_now/`, `year_ground/` | sketch | Single-page design studies | Design owners |
 | `__pycache__/` | none | Python cache; ignored from now on | — |

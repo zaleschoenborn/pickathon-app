@@ -29,7 +29,7 @@ def show(ref, f):
     return r.stdout if r.returncode == 0 else None
 
 def main():
-    base = sys.argv[1] if len(sys.argv) > 1 else 'origin/gh-pages'
+    base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'   # main holds the source (Dec 25 2026)
     now = subprocess.run(['git', 'ls-files', 'src/'], capture_output=True, text=True).stdout.split()
     now = [f for f in now if f.endswith('.css')] + (['src/shell.html'] if 'src/shell.html' in now else [])
     bad = []

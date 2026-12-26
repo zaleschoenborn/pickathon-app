@@ -27,12 +27,23 @@ src/                    the source: the part people read and edit
     styles/             sitewide styles: design tokens first, then the base look
     touchups/           small after-the-fact fixes (being folded into their pages; add nothing here)
     pages/              one folder per page group, loaded only when that page opens:
-      tickets/  acct/ (My Pickathon, Schedule)  plan/  music/ (Lineup, Artist, past summers, Watch)
-      player/ (the video player and place view)  hood/ (neighborhoods)  years/  build/  about/  getinv/  more/
+      tickets/  gift-tickets/  my-pickathon/ (and Schedule)  plan-your-trip/  lineup-artists-watch/  past-summers/
+      player/ (the video player and place view)  neighborhoods/  build-with-us/  get-involved/  our-story/
+      search-press-stories/  share-and-links/
 ```
 
 Files are named `NNNN-name.js` or `.css`. The number is only a sort order left over from an earlier layout; the
 name after it says what the file is. `src/blocks/INDEX.md` lists every file with one line on what it does.
+
+## Two branches: what people write, and what visitors get
+
+| Branch | What it holds | Who writes to it |
+|---|---|---|
+| `main` | Everything on this page: page code, content, pictures, tools, docs | Everyone, through a branch and Site Build's merge |
+| `gh-pages` | Only the finished site: the files visitors load | Only `tools/publish/release.py`, run by Site Build after Zale's yes |
+
+Start every change from `main`. The finished pages (`index.html` and the code files in `pages/`) are not in `main`:
+run the build once after cloning and they appear on your computer.
 
 ## What is built, not written
 
@@ -75,12 +86,12 @@ One owner per file. To change something you don't own, ask its owner.
 
 ## How a change reaches the live site
 
-1. The owner makes the change on a branch named `design/<page>-<change>`, editing `src/` or their page's tool.
+1. The owner starts from `main` on a branch named `design/<page>-<change>`, editing `src/` or their page's tool.
 2. They test it and send it to Site Build.
-3. Site Build merges it, rebuilds, runs the checks, and gives the release a build number.
+3. Site Build merges it into `main`, rebuilds, runs the checks, and gives the release a build number.
 4. Zale approves the release.
-5. Site Build publishes to the `gh-pages` branch. Cloudflare builds only the files visitors load
-   (`tools/publish/site_manifest.json` is the list) and the site updates in about five minutes.
+5. `python3 tools/publish/release.py` makes the finished site from `main` (`tools/publish/site_manifest.json` lists what
+   goes in) and Site Build publishes it to `gh-pages`. Cloudflare picks it up and the site updates in about five minutes.
 
 ## Rules for new work
 
@@ -100,9 +111,11 @@ pages, one page at a time as that page's design settles. The numbered file names
 ## Run it on your computer
 
 ```sh
-python3 -m http.server 8765      # from the project folder, then open http://127.0.0.1:8765/
-python3 tools/site_src.py build  # after editing src/, rebuild the site
-python3 tools/site_src.py check  # confirm the built site matches src/
+npm install --prefix /tmp esbuild@0.25.12   # once: the build needs exactly this version
+python3 tools/places_r1/build.py            # once after cloning, and after editing the Farm (tools/places_r1/)
+python3 tools/site_src.py build             # once after cloning, and after editing src/
+python3 -m http.server 8765                 # from the project folder, then open http://127.0.0.1:8765/
+python3 tools/site_src.py check             # confirm the built site matches src/
 ```
 
 ## Deeper reading

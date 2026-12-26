@@ -1,7 +1,8 @@
 # Architecture
 
 A single-page web app served as static files. There is no server code: everything the visitor needs is built ahead of
-time and published by Cloudflare (a static-assets Worker built from the `gh-pages` branch; `tools/publish/site_manifest.json` lists what is published). Ticket prices and sign-in come from the Pickathon ticketing system (the FMS, a
+time and published by Cloudflare (a static-assets Worker). The source is on `main`; `tools/publish/release.py` puts the finished site, and nothing else, on `gh-pages`, which Cloudflare serves; `tools/publish/site_manifest.json` lists what is published.
+Ticket prices and sign-in come from the Pickathon ticketing system (the FMS, a
 separate repository) over its public endpoints.
 
 ## The four layers

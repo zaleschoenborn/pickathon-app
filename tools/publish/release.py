@@ -23,7 +23,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 rm -rf _site; mkdir _site
 find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name _site ! -name BUILT_FROM.txt -exec cp -al {} _site/ \\;
-rm -rf _site/tools/publish
+rm -rf _site/tools/publish; touch _site/.nojekyll
 n=$(find _site -type f | wc -l); echo "site files: $n"
 [ "$n" -gt 10000 ] || { echo "too few files, stopping"; exit 1; }
 '''
@@ -70,7 +70,10 @@ def published(files):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--compare', default=''); ap.add_argument('--live', default='origin/gh-pages'); a = ap.parse_args()
     if git('status', '--porcelain', '--untracked-files=no').strip(): sys.exit('commit your changes first: only committed work is released')
+    # the Farm map has its own build; it writes pages/places.* first, then site_src.py makes the rest
+    subprocess.check_call([sys.executable, 'tools/places_r1/build.py'], cwd=ROOT, stdout=subprocess.DEVNULL)
     subprocess.check_call([sys.executable, 'tools/site_src.py', 'build'], cwd=ROOT, stdout=subprocess.DEVNULL)
+    if git('status', '--porcelain', '--untracked-files=no').strip(): sys.exit('the build changed source files (git status shows them): commit those, then release again')
     subprocess.check_call([sys.executable, 'tools/site_src.py', 'check'], cwd=ROOT)
     files = tree('HEAD')
     made = ['index.html'] + ['pages/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'pages'))) if f.endswith(('.js', '.css'))]
