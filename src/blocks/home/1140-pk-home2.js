@@ -1756,7 +1756,7 @@ window.pkClimbRank = function (C, dd) {
           y: String(a.yr || ''),
           line: shortLine(a.line),
           img: up ? 'i/' + up + '.jpg' : img,
-          ss: up ? 'i/' + up + '-s.jpg 720w, i/' + up + '.jpg 1080w' : '',
+          ss: up ? 'i/hl/' + up + '-720.webp 720w, i/hl/' + up + '-1080.webp 1080w' : '', /* Dec 25 (site_build-546): webp, about half the weight; the jpg stays as src */
           vu: watch ? a.vu : '',
           vt: watch ? a.vt : '',
           m: a.m,
@@ -2041,6 +2041,35 @@ window.pkClimbRank = function (C, dd) {
         .catch(function () {});
     return DLP;
   }
+  var BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  /* Dec 25 (site_build-546): a picture far below or beside the screen loads when it is within about 600px of view. The browser's own
+     "lazy" starts up to 2,500px away on a slow phone, so every experience card came down with the first screen. */
+  var NEARO = null;
+  function nearLoad(box) {
+    var L = box.querySelectorAll('img[data-near]'),
+      go = function (im) {
+        var ss = im.getAttribute('data-near');
+        if (!ss) return;
+        im.removeAttribute('data-near');
+        im.setAttribute('srcset', ss);
+        im.setAttribute('src', im.getAttribute('data-near-src'));
+      };
+    if (!window.IntersectionObserver) return [].forEach.call(L, go);
+    if (!NEARO)
+      NEARO = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            NEARO.unobserve(e.target);
+            go(e.target);
+          });
+        },
+        { rootMargin: '600px 600px 600px 600px' }
+      );
+    [].forEach.call(L, function (im) {
+      NEARO.observe(im);
+    });
+  }
   function drawBand() {
     discLoad(); /* Dec 22: the episode list decides each card's video, so it loads with the page */
     if (!root) return;
@@ -2059,9 +2088,19 @@ window.pkClimbRank = function (C, dd) {
     }
     s.hidden = false;
     var box = $('[data-h2="cards"]', s),
-      key = L.length + '|' + (L[0] || {}).n;
+      key = L.length + '|' + (L[0] || {}).n,
+      /* Dec 25 (site_build-546): until the artist data lands (about 0.3 s) the row holds three stand-ins it throws away. They keep
+         their place but no longer load their photos (455 KB nobody saw). If the data never comes, their photos load after 8 s. */
+      early = L.length < 8 && !box._late;
     if (box._k === key) return;
     box._k = key;
+    if (early && !box._lt)
+      box._lt = setTimeout(function () {
+        box._late = 1;
+        if (box._k !== key) return;
+        box._k = null;
+        drawBand();
+      }, 8000);
     /* Zale, Nov 13: on Home, Future Islands takes Typhoon's spot (Home only; the archive keeps the ranking) */
     /* Zale, Nov 13: Avett Brothers and Trampled by Turtles (Spotify-only, dark old photos) leave Home; Ty Segall (Woods) and Courtney Barnett (Galaxy Barn) take their slots. The archive keeps the full ranking. */
     L = L.slice();
@@ -2165,12 +2204,12 @@ window.pkClimbRank = function (C, dd) {
           '">' +
           '</button><div class="h2-cc-ph" aria-hidden="true">' +
           '<img src="' +
-          esc(a.img) +
+          (early ? BLANK : esc(a.img)) +
           '"' +
-          (a.ss
+          (a.ss && !early
             ? ' srcset="' +
               esc(a.ss) +
-              '" sizes="(min-width:1200px) 380px, (min-width:600px) 46vw, 84vw" class="h2-cc-up"'
+              '" sizes="(min-width:1200px) 380px, (min-width:600px) 80vw, 84vw" class="h2-cc-up"'
             : '') +
           ' alt="" loading="' +
           (i < 3 ? 'eager' : 'lazy') +
@@ -3938,9 +3977,17 @@ window.pkClimbRank = function (C, dd) {
             : (c.t ? c.t + ', ' : '') + (H.n || '') + '. Open its page'
         ) +
         '">' +
-        '<img class="h2-xci2" src="' +
-        esc(c.img) +
-        '" alt="" loading="lazy" decoding="async" style="object-position:' +
+        '<img class="h2-xci2" ' +
+        (/^i\/xp[468]-/.test(c.img)
+          ? 'src="' +
+            BLANK +
+            '" data-near-src="' +
+            esc(c.img) +
+            '" data-near="' +
+            esc(c.img.replace(/^i\/(.*)\.jpg$/, 'i/hl/$1-720.webp 720w, i/hl/$1-1080.webp 1080w')) +
+            '" sizes="(min-width:1200px) 380px, (min-width:600px) 80vw, 84vw"'
+          : 'src="' + esc(c.img) + '" loading="lazy"') +
+        ' alt="" decoding="async" style="object-position:' +
         esc(c.pos) +
         '"><span class="h2-xsh"></span>' +
         (c.xe
@@ -3973,6 +4020,7 @@ window.pkClimbRank = function (C, dd) {
       );
     }).join('');
     box._L = L;
+    nearLoad(box);
     box.scrollLeft = 0;
     var dt = $('[data-h2="xcdots"]', root);
     if (dt)
