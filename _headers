@@ -1,0 +1,36 @@
+/pages/*
+  Cache-Control: public, max-age=2592000, immutable
+/lx/lx.js
+  Cache-Control: public, max-age=2592000, immutable
+/focus.js
+  Cache-Control: public, max-age=2592000, immutable
+/fonts/*
+  Cache-Control: public, max-age=2592000, immutable
+/i/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/m/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/pf/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/pp/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/ss/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/reel/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/alum/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/amen/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/ic/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/ic2/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/ic3/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/nb-logos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/tools/lineup_2027_r1/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/tools/lineup_2027_r1/previews/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
