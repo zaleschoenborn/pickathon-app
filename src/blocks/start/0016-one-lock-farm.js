@@ -159,14 +159,14 @@
   function day(id) { var sec = G().day && G().day(id); if (!sec || !W) return; var top = W.sc.scrollTop + sec.getBoundingClientRect().top - (phone() ? W.B.getBoundingClientRect().bottom + 8 : W.g.getBoundingClientRect().top + W.B.offsetHeight + W.dr.offsetHeight + 10); W.sc.scrollTo({ top: top, behavior: 'smooth' }); }
   /* the list's heading word and what its rows are called (Zale Dec 21 23:59: vendors, makers, practices, causes; Dec 23: Schedule, Lineup or Builds) */
   function words(s) {
-    var e = s.e || '';
+    var e = s.e || '', w9 = G().words && G().words(); if (w9) return w9;   /* the Farm's own lists name themselves: At the bar, Arriving here */
     return /Art|Archit/.test(e) ? ['Builds', 'build', 'builds'] : /Mission/.test(e) ? ['Causes', 'cause', 'causes'] : /Sustain/.test(e) ? ['Practices', 'practice', 'practices']
       : s.timed ? ['Schedule'].concat(/Well|Family/.test(e) ? ['event', 'events'] : ['set', 'sets']) : /Food/.test(e) ? ['Lineup', 'vendor', 'vendors'] : /Craft/.test(e) ? ['Lineup', 'maker', 'makers'] : ['Lineup', '', ''];
   }
   function cap() {
     if (S().mode === 'place') return words(S())[0];
     var s = S(); if (s.mode === 'front') return ''; var ls = W.lu.getAttribute('data-dsh') || '';
-    if (s.mode === 'xp') { var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJs' : /Archit/.test(s.e || '') ? 'art' : (s.e || '').toLowerCase(); return /Sustain/.test(s.e || '') ? 'Practices' : nm ? nm + ' ' + g : ls; }   /* Sustainability belongs to the whole festival (Zale Dec 20 20:44): no neighborhood named until one is picked */   /* the shelf names the neighborhood in the photo, in the title's own words: "Woods music", never schedule */
+    if (s.mode === 'xp') { var c9 = G().cap && G().cap(); if (c9) return c9; var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJs' : /Archit/.test(s.e || '') ? 'art' : (s.e || '').toLowerCase(); return /Sustain/.test(s.e || '') ? 'Practices' : nm ? nm + ' ' + g : ls; }   /* Sustainability belongs to the whole festival (Zale Dec 20 20:44): no neighborhood named until one is picked */   /* the shelf names the neighborhood in the photo, in the title's own words: "Woods music", never schedule */
     return s.timed ? ls : ls.replace(/ schedule$/i, ' lineup');
   }
   window.__s1Farm = function (g, C, sc, hero, front) {
@@ -226,10 +226,16 @@
   }
   document.addEventListener('touchstart', function (e) {
     if (!W || !W.C.isConnected || !H.classList.contains('pkgl-on') || !phone() || e.touches.length > 1 || Date.now() < (W.busy || 0)) return;
-    var t = e.target; if (!t.closest || !(t.closest('#pkgl .s1c') || t.closest('#pkgl .pkgl-hero') || t.closest('#pkgl .pkgl-ph'))) return;
+    var t = e.target; if (!t.closest || !(t === W.sc || t.closest('#pkgl .s1c') || t.closest('#pkgl .pkgl-hero') || t.closest('#pkgl .pkgl-ph'))) return;   /* W.sc itself: the drawer's peeking edge, its title and handle */
     var p = e.touches[0]; D = { t: t, x: p.clientX, y: p.clientY };
     t.addEventListener('touchmove', mv, { passive: false }); t.addEventListener('touchend', up); t.addEventListener('touchcancel', up);   /* on the thing touched, so a redraw can't lose the pull */
   }, { capture: true, passive: true });
+  /* a tap on the drawer's peeking edge opens it, like the closed drawer on every page (User Testing Dec 26: the title did nothing). On a guide it first opens the neighborhood it names */
+  document.addEventListener('click', function (e) {
+    if (!W || !W.f || !phone() || e.target !== W.sc || !H.classList.contains('pkgl-full') || W.sc.scrollTop > 1 || e.clientY < W.f.cap.getBoundingClientRect().top) return;
+    var m = S().mode; if (m === 'xp' && G().pick) G().pick(); else if (m !== 'place') return;
+    setTimeout(function () { if (!W || !W.f) return; dress(); window.__s1LockMove(W.f); W.sc.scrollTo({ top: Math.ceil(W.f.y2) + 1, behavior: RM.matches ? 'auto' : 'smooth' }); }, 60);   /* once its days are drawn, so it stops on the first one */
+  });
   /* leaving the map, or a new guide or place: never left at the smallest height by accident */
   setInterval(function () { if (W && !H.classList.contains('pkgl-on')) W.seen = false; if (H.classList.contains('s1small') && !H.classList.contains('pkgl-half')) H.classList.remove('s1small'); if (W && phone() && H.classList.contains('pkgl-on') && H.classList.contains('pkgl-half') && !H.classList.contains('s1small') && S().mode !== 'front') { small(true); dress(); } }, 300);
 })();
