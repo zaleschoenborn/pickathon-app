@@ -254,7 +254,6 @@
       moved = false,
       stopTap = false,
       tdn = 0,
-      sideways = false,
       lastScrollT = null;   /* Dec 22: this was read below but never declared, so a tap right after a scroll threw an error instead of being checked */
     var lastY = new WeakMap();
     window.addEventListener(
@@ -275,7 +274,6 @@
           return;
         lastScroll = Date.now();
         lastScrollT = t;
-        sideways = dx > dy;
         if (st) moved = true;
       },
       { capture: true, passive: true }
@@ -289,9 +287,9 @@
         st = Date.now();
         moved = false;
         /* Dec 25 20:07 (Zale: the first tap on a Home video does nothing, the second works): a moving surface sends a scroll every frame, so a
-           row that has been quiet for an eighth of a second when the finger lands has stopped, and the tap is meant. Up and down keeps a
-           wider margin, because a tap is how people stop a long scroll. */
-        stopTap = Date.now() - lastScroll < (sideways ? 125 : 260) && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target)));
+           row that has been quiet for an eighth of a second when the finger lands has stopped, and the tap is meant. A tap that stops a
+           flying page is dropped by the browser itself. */
+        stopTap = Date.now() - lastScroll < 125 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target)));
         tdn = Date.now();
       },
       { capture: true, passive: true }
