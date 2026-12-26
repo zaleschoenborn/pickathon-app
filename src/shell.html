@@ -957,7 +957,7 @@
 </section>
 </sc-if>
 
-<sc-if value="{{r.build}}" hint-placeholder-val="{{false}}"><div id="bd1" class="pl2 bd1" data-pk-own="1"></div></sc-if>
+<sc-if value="{{r.build}}" hint-placeholder-val="{{false}}"><div id="bd1" data-pk-own="1"></div></sc-if>
 
 <sc-if value="{{r.account}}" hint-placeholder-val="{{false}}">
 <section style="{{wrapTop}}">
@@ -1045,22 +1045,6 @@
 <sc-if value="{{stories.hasMore}}" hint-placeholder-val="{{false}}"><div style="text-align: center; margin: -32px 0 56px"><button class="ds-iconbtn ds-pb-line" type="button" onClick="{{stories.showMore}}" style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid #727D6B; background: transparent; color: var(--ds-text); font: inherit; font-weight: 700; cursor: pointer">{{stories.moreLabel}}</button></div></sc-if>
 </section>
 </sc-if>
-
-<sc-if value="{{r.buildstory}}" hint-placeholder-val="{{false}}">
-<div class="pkbs">
-<sc-if value="{{bs.isList}}" hint-placeholder-val="{{false}}"><header class="pkbs-hero pkbs-small"><div class="pkbs-hin"><button type="button" class="pkbs-crumb" onClick="{{bs.back}}">‹ Build with Pickathon · All builds</button><p class="pkbs-kick">Pickathon builds</p><h1 class="pkbs-h1">Built to be given away</h1></div></header><main class="pkbs-main"><h3 class="pkbs-rowh">2026</h3><div class="pkbs-grid"><sc-for list="{{bs.list26}}" as="m" hint-placeholder-count="4"><button type="button" class="pkbs-card" onClick="{{m.open}}"><img loading="lazy" src="{{m.img}}" alt=""><span><em>{{m.kick}}</em><strong>{{m.name}}</strong><sc-if value="{{m.hasNext}}" hint-placeholder-val="{{true}}"><small>{{m.next}}</small></sc-if></span></button></sc-for></div><h3 class="pkbs-rowh">2025</h3><div class="pkbs-grid"><sc-for list="{{bs.list25}}" as="m" hint-placeholder-count="4"><button type="button" class="pkbs-card" onClick="{{m.open}}"><img loading="lazy" src="{{m.img}}" alt=""><span><em>{{m.kick}}</em><strong>{{m.name}}</strong><sc-if value="{{m.hasNext}}" hint-placeholder-val="{{true}}"><small>{{m.next}}</small></sc-if></span></button></sc-for></div></main></sc-if>
-<sc-if value="{{bs.isOne}}" hint-placeholder-val="{{true}}"><header class="pkbs-hero" style="{{bs.heroStyle}}"><div class="pkbs-hin"><button type="button" class="pkbs-crumb" onClick="{{bs.back}}">{{bs.crumb}}</button><p class="pkbs-kick">{{bs.kick}}</p><h1 class="pkbs-h1">{{bs.t}}</h1></div></header>
-<main class="pkbs-main">
-<sc-if value="{{bs.hasCreds}}" hint-placeholder-val="{{true}}"><div class="pkbs-creds"><sc-for list="{{bs.creds}}" as="c" hint-placeholder-count="3"><div class="pkbs-cred"><b>{{c.l}}</b><span>{{c.v}}</span></div></sc-for></div></sc-if>
-<sc-for list="{{bs.parts}}" as="p" hint-placeholder-count="1"><section class="pkbs-part"><h2>{{p.h}}</h2><p>{{p.p}}</p></section></sc-for>
-<section class="pkbs-part"><div class="pkbs-note"><i>Still to come</i>{{bs.note}}</div></section>
-<h3 class="pkbs-rowh">{{bs.moreH}}</h3>
-<div class="pkbs-row"><sc-for list="{{bs.more}}" as="m" hint-placeholder-count="3"><button type="button" class="pkbs-card" onClick="{{m.open}}"><img loading="lazy" src="{{m.img}}" alt=""><span><em>{{m.kick}}</em><strong>{{m.name}}</strong><sc-if value="{{m.hasNext}}" hint-placeholder-val="{{true}}"><small>{{m.next}}</small></sc-if></span></button></sc-for></div>
-<button type="button" class="pkbs-cta" onClick="{{bs.cta}}">Start a project like this</button>
-</main></sc-if>
-</div>
-</sc-if>
-
 <sc-if value="{{r.story}}" hint-placeholder-val="{{false}}">
 <div class="pkbs pkst">
 <header class="pkbs-hero" style="{{story.heroStyle}}"><div class="pkbs-hin"><button type="button" class="pkbs-back" onClick="{{story.back}}">← All stories</button><p class="pkbs-kick">{{story.meta}}</p><h1 class="pkbs-h1">{{story.t}}</h1><p class="pkst-read">{{story.read}}</p></div></header>
@@ -1369,8 +1353,8 @@
 <script id="pk-y1-js">/*@src blocks/1580-pk-y1-js.js*/</script>
 <style id="pk-about1-css">/*@src blocks/1590-pk-about1-css.css*/</style>
 <script id="pk-about1">/*@src blocks/1600-pk-about1.js*/</script>
-<style id="pk-build1-css">/*@src blocks/1610-pk-build1-css.css*/</style>
-<script id="pk-build1">/*@src blocks/1620-pk-build1.js*/</script><style id="pk3-ctl">
+
+<style id="pk3-ctl">
 
 
 
@@ -1412,5 +1396,5 @@
 <style id="pk-hgt-css">/*@src blocks/1760-pk-hgt-css.css*/</style>
 <script id="pk-hgt-js">/*@src blocks/1770-pk-hgt-js.js*/</script>
 <script>/*@src blocks/1780-design-studio.js*/</script>
-<script>/*@src blocks/1980-rv-info.js*/</script><script>/*@src blocks/1982-rv-act.js*/</script><script>/*@src blocks/1982-rv-artist.js*/</script><script>/*@src blocks/1983-rv-past.js*/</script><script>/*@src blocks/1984-rv-watch.js*/</script><script>/*@src blocks/1985-rv-schedule.js*/</script><script>/*@src blocks/1986-rv-mine.js*/</script><script>/*@src blocks/1988-rv-hood.js*/</script><script>/*@src blocks/1989-rv-build.js*/</script><script>/*@src blocks/1989-rv-buildstory.js*/</script><script>/*@src blocks/1986-rv-mine-sched.js*/</script><script>/*@src blocks/1986-rv-account.js*/</script><script>/*@src blocks/1992-rv-hoods.js*/</script><script>/*@src blocks/1991-rv-search.js*/</script><script>/*@src blocks/1993-rv-presents.js*/</script><script>/*@src blocks/1994-rv-press.js*/</script><script>/*@src blocks/1995-rv-stories.js*/</script><script>/*@src blocks/1995-rv-story.js*/</script><script>/*@src blocks/1996-rv-page.js*/</script><script>/*@src blocks/1997-rv-about.js*/</script>
+<script>/*@src blocks/1980-rv-info.js*/</script><script>/*@src blocks/1982-rv-act.js*/</script><script>/*@src blocks/1982-rv-artist.js*/</script><script>/*@src blocks/1983-rv-past.js*/</script><script>/*@src blocks/1984-rv-watch.js*/</script><script>/*@src blocks/1985-rv-schedule.js*/</script><script>/*@src blocks/1986-rv-mine.js*/</script><script>/*@src blocks/1988-rv-hood.js*/</script><script>/*@src blocks/1986-rv-mine-sched.js*/</script><script>/*@src blocks/1986-rv-account.js*/</script><script>/*@src blocks/1992-rv-hoods.js*/</script><script>/*@src blocks/1991-rv-search.js*/</script><script>/*@src blocks/1993-rv-presents.js*/</script><script>/*@src blocks/1994-rv-press.js*/</script><script>/*@src blocks/1995-rv-stories.js*/</script><script>/*@src blocks/1995-rv-story.js*/</script><script>/*@src blocks/1996-rv-page.js*/</script><script>/*@src blocks/1997-rv-about.js*/</script>
 <script id="pk-pages-loader">/*@src blocks/1990-pk-pages-loader.js*/</script>
