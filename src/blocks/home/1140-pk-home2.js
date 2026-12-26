@@ -1853,20 +1853,24 @@ window.pkClimbRank = function (C, dd) {
      PHO-0012139 (Woods, the set its film is from) is the tall shot among his draft7 picks. The Marías keeps PHO-0051013: its other pick is
      the Mt Hood Stage and the card's film is "Superclean" at the Starlight (Zale 21:37: the photo has to match the set). The other acts
      wait for tall picks from Photo Catalog. */
+  /* Dec 25 (Zale 22:51 to 23:05: "it needs to have a motion and a setting", not a face; his 5s, then 4s, for each listing): eight tight
+     photos became scenes, full height from the originals, all from the act's own set. Black Pumas PHO-0006918 (5), Leon Bridges
+     PHO-0001603 (5), The Marías PHO-0010589 (5), Billy Strings PHO-0001869 (4), Gregory PHO-0001263 (4), Tyler PHO-0012261 (4);
+     Big Thief PHO-0005127 and Caamp PHO-0012006 have no rated stage photo. */
   var UPT = {
     'Dr. Dog': 'up-drdog',
     'Ty Segall': 'up-tysegall',
     'Courtney Barnett': 'up-courtneybarnett',
     'Future Islands': 'up-futureislands',
-    'Tyler Childers': 'up-tylerchilders',
-    'Billy Strings': 'up-billystrings',
-    Caamp: 'up-caamp',
-    'Leon Bridges': 'up-leonbridges',
-    'Gregory Alan Isakov': 'up-gregoryalanisakov',
+    'Tyler Childers': 'up-tylerchilders2',
+    'Billy Strings': 'up-billystrings2',
+    Caamp: 'up-caamp2',
+    'Leon Bridges': 'up-leonbridges2',
+    'Gregory Alan Isakov': 'up-gregoryalanisakov2',
     'Thee Sacred Souls': 'up-theesacredsouls',
     Khruangbin: 'up-khruangbin',
-    'Big Thief': 'up-bigthief',
-    'Black Pumas': 'up-blackpumas',
+    'Big Thief': 'up-bigthief2',
+    'Black Pumas': 'up-blackpumas2',
     Thundercat: 'up-thundercat',
     'Colter Wall': 'up-colterwall',
     'Charley Crockett': 'up-charleycrockett',
@@ -1878,7 +1882,7 @@ window.pkClimbRank = function (C, dd) {
     'Viagra Boys': 'up-viagraboys',
     'Goth Babe': 'up-gothbabe',
     'Sturgill Simpson': 'up-sturgillsimpson',
-    'The Marías': 'up-themarias',
+    'The Marías': 'up-themarias2',
     Alvvays: 'up-alvvays',
     'Unknown Mortal Orchestra': 'up-unknownmortalorchestra',
     Typhoon: 'up-typhoon',
@@ -4408,6 +4412,7 @@ window.pkClimbRank = function (C, dd) {
   /* Dec 25 (Zale 01:16): the clip moves the moment a card reaches the middle, and it never stops looping. The cards on either side load
      their clip ahead of time; so does the middle card's copy at the far end of the row, so the silent jump there doesn't flash the photo. */
   function pvSrc(r, i) {
+    return ''; /* Dec 25 (Zale 22:52, "Photos is what I want"): these cards show photos; no silent clips. A tap still plays the video. */
     var L = (r.closest('.h2-s5') || {})._L || [],
       c = r.children[i],
       wi = c && c.querySelector('[data-i]') /* the card's index lives on its Watch button (Dec 21) */,
