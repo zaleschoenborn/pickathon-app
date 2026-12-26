@@ -232,9 +232,10 @@
     return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   }
   function common(a, b) {
-    var N = b.map(B.norm);
     return a.filter(function (n) {
-      return N.indexOf(B.norm(n)) >= 0;
+      return b.some(function (m) {
+        return B.same(n, m);
+      });
     });
   }
   function together(s) {
@@ -309,10 +310,10 @@
       var LU = B.lineup(),
         won = LU ? common(L, LU) : null; /* lineup day: the picture shows which guesses were right */
       var pic = function (shape) {
-        return window.__pkBingoPicture.draw({ names: L, won: won, bingo: !!LU && B.score(B.card().c, LU).bingo, shape: shape });
+        return window.__pkBingoPicture.draw({ names: L, won: won, bingo: !!LU && B.score(B.card().c, LU).bingo, shape: shape, me: B.first(F.myName()), with: B.card().wt, prize: B.prize() });
       };
       return pic('story').then(function (c) {
-        V.view(c, 'mix', [], { shapes: pic, link: go, file: 'bingo', text: B.lineup() ? 'I called ' + common(L, B.lineup()).length + ' of 8 in Pickathon lineup bingo. How did you do?' : 'My guesses for the 2027 Pickathon lineup. Who’s on yours?', alt: 'My lineup bingo card: ' + L.join(', ') });
+        V.view(c, 'mix', [], { shapes: pic, title: 'My Pickathon lineup guesses', link: go, file: 'bingo', text: B.lineup() ? 'I called ' + common(L, B.lineup()).length + ' of 8 in Pickathon lineup bingo. How did you do?' : 'My guesses for the 2027 Pickathon lineup. Who’s on yours?', alt: 'My lineup bingo card: ' + L.join(', ') });
       });
     }
     if (s === 'past') {

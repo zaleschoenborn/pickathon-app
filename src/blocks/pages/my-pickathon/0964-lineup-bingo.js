@@ -14,17 +14,18 @@
     ':is(#pk-bingo,#pk-friend) .bi-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
     R4 + '.bi-c{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:0;height:auto;aspect-ratio:1;margin:0;padding:8px;border-radius:var(--ds-r-media);border:0;background:var(--ds-class-spare)!important;color:var(--ds-text)!important;font:inherit;font-weight:800;font-size:16px;line-height:1.12;letter-spacing:0;text-transform:none;text-align:center;overflow-wrap:anywhere;cursor:pointer}' +
     R4 + '.bi-c.p{align-items:flex-end;padding-bottom:10px}:is(#pk-bingo,#pk-friend) .bi-c i{position:absolute;inset:0;background-size:cover}:is(#pk-bingo,#pk-friend) .bi-c i:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,17,15,.92))}:is(#pk-bingo,#pk-friend) .bi-c span{position:relative}' +
-    R4 + '.bi-c.e{background:rgba(31,27,28,.86)!important;border:2px dashed var(--ds-line-strong);font-size:28px;font-weight:500;color:var(--ds-text-2)!important}' +
+    R4 + '.bi-c.n0{background:#F2EDE3!important;color:#6A2E4C!important}' + R4 + '.bi-c.n1{background:var(--ds-class-spare)!important}' + R4 + '.bi-c.n2{background:#241A20!important;color:var(--ds-gold)!important}' + R4 + '.bi-c.n3{background:#C9A227!important;color:#241A20!important}' + R4 + '.bi-c.po{font-family:var(--ds-font-display)!important;font-weight:400;font-size:19px;text-transform:uppercase}' + R4 + '.bi-c.po span{font-family:var(--ds-font-display)!important}' + R4 + '.bi-c.sm{font-size:15px}' + R4 + '.bi-c.po.sm{font-size:14px;letter-spacing:-.01em}' +
+    R4 + '.bi-c.f span{display:block;max-width:100%;overflow:hidden;font-family:var(--ds-font-display)!important;font-size:14px;line-height:1.1;white-space:nowrap}' + R4 + '.bi-c.e{background:rgba(31,27,28,.86)!important;border:2px dashed var(--ds-line-strong);font-size:28px;font-weight:500;color:var(--ds-text-2)!important}' +
     R4 + '.bi-c.f{flex-direction:column;gap:2px;cursor:default;background:var(--ds-gold)!important;color:var(--ds-text-on-gold)!important;font-family:var(--ds-font-display)!important;font-weight:400;text-transform:uppercase}:is(#pk-bingo,#pk-friend) .bi-c.f img{display:block;width:62%;height:auto}' +
     R4 + '.bi-c.hit{box-shadow:inset 0 0 0 4px var(--ds-gold)}:is(#pk-bingo,#pk-friend) .bi-c.hit i{inset:4px;border-radius:calc(var(--ds-r-media) - 4px);overflow:hidden}:is(#pk-bingo,#pk-friend) .bi-c.miss i{filter:grayscale(1) brightness(.6)}' + R4 + '.bi-c.miss{color:var(--ds-text-2)!important}' +
     R4 + '.bi-c.sel{outline:3px solid var(--ds-gold);outline-offset:2px}:is(#pk-bingo,#pk-friend) .bi-c[disabled]{cursor:default;opacity:1}' +
     ':is(#pk-bingo,#pk-friend) form{display:grid;gap:10px;margin:0}:is(#pk-bingo,#pk-friend) .bi-r{display:flex;gap:8px}:is(#pk-bingo,#pk-friend) label{display:grid;gap:4px;font-size:15px;font-weight:700;color:var(--ds-text)}:is(#pk-bingo,#pk-friend) input:not([type=checkbox]){flex:1;width:100%;min-width:0;height:52px;box-sizing:border-box;padding:0 14px;border-radius:var(--ds-r-chip);border:2px solid var(--ds-line-strong);background:var(--ds-bg-deep);color:var(--ds-text);font:inherit;font-size:17px}:is(#pk-bingo,#pk-friend) label.bi-ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.4}:is(#pk-bingo,#pk-friend) .bi-ck input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ds-gold)}' +
-    ':is(#pk-bingo,#pk-friend) .bi-id{display:flex;flex-wrap:wrap;gap:8px}' + R4 + '.bi-id button{width:auto;min-height:44px;margin:0;padding:0 14px;border-radius:var(--ds-r-chip);border:1px solid var(--ds-line-strong);background:var(--ds-bg-deep);color:var(--ds-text);font:inherit;font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;cursor:pointer}' +
+    ':is(#pk-bingo,#pk-friend) .bi-who{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#pk-bingo,#pk-friend) .bi-ru{font-size:15px;line-height:1.45;color:var(--ds-text-2)}:is(#pk-bingo,#pk-friend) .bi-ru summary{display:flex;align-items:center;min-height:44px;font-weight:800;color:var(--ds-text);cursor:pointer}:is(#pk-bingo,#pk-friend) .bi-ru p{margin:0;font-size:15px}:is(#pk-bingo,#pk-friend) .bi-id{display:flex;flex-wrap:wrap;gap:8px}' + R4 + '.bi-id button{width:auto;min-height:44px;margin:0;padding:0 14px;border-radius:var(--ds-r-chip);border:1px solid var(--ds-line-strong);background:var(--ds-bg-deep);color:var(--ds-text);font:inherit;font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;cursor:pointer}' +
     R4 + '.bi-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:0 24px;border-radius:999px;border:2px solid var(--ds-gold);background:var(--ds-gold);color:var(--ds-text-on-gold);box-shadow:none;font:inherit;font-size:16px;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer}' + R4 + '.bi-l{width:auto;min-height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--ds-text);font:inherit;font-size:16px;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer}' + R4 + '.bi-r .bi-b{flex:none;width:auto}' + R4 + '.bi-b.o{border-color:var(--ds-cream-edge);background:transparent;color:var(--ds-text)}' +
     ':is(#pk-bingo,#pk-friend) .bi-a{display:grid;gap:10px}:is(#pk-bingo,#pk-friend) .bi-m{margin:0;font-size:15px;line-height:1.4;color:var(--ds-text-2)}:is(#pk-bingo,#pk-friend) .bi-m.er{color:var(--ds-text);font-weight:800}:is(#pk-bingo,#pk-friend) .bi-m b{color:var(--ds-text)}' +
     ':is(#pk-bingo,#pk-friend) .bi-tk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px;border-radius:var(--ds-r-box);background:var(--ds-bg-deep);border:1px solid var(--ds-line)}:is(#pk-bingo,#pk-friend) .bi-tk b{font-size:17px;line-height:1.25;color:var(--ds-text)}:is(#pk-bingo,#pk-friend) .bi-tk p{margin:0;font-size:15px;line-height:1.35;color:var(--ds-text-2)}' + R4 + '.bi-tk .bi-b{grid-column:2;grid-row:1/3;width:auto;min-height:44px;padding:0 16px;font-size:15px}' +
     '@media (min-width:601px) and (max-width:1199px){:is(#pk-bingo,#pk-friend) .bi-ph{left:calc(50% - 50vw);right:calc(50% - 50vw)}}' +
-    '@media (min-width:1200px){:is(#pk-bingo,#pk-friend) .bi-ph{left:calc(50% - 50vw);right:calc(50% - 50vw);top:-160px;height:760px}:is(#pk-bingo,#pk-friend) .bi-ph:after{background:linear-gradient(90deg,rgba(43,38,40,.92),rgba(43,38,40,.35) 60%,rgba(43,38,40,.6)),linear-gradient(transparent 55%,var(--ds-bg))}:is(#pk-bingo,#pk-friend) .bi-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto 1fr;column-gap:64px;row-gap:22px;padding-top:0}:is(#pk-bingo,#pk-friend) .bi-g{grid-column:2;grid-row:1/5;max-width:600px;justify-self:end;gap:12px}:is(#pk-bingo,#pk-friend) .bi-t,:is(#pk-bingo,#pk-friend) .bi-a,:is(#pk-bingo,#pk-friend) .bi-tk{grid-column:1}:is(#pk-bingo,#pk-friend) .bi-a{max-width:460px}:is(#pk-bingo,#pk-friend) .bi-tk{max-width:460px;align-self:start}' + R4 + '.bi-h{font-size:56px}:is(#pk-bingo,#pk-friend) .bi-s{font-size:20px;max-width:440px}' + R4 + '.bi-c{font-size:20px}}';
+    '@media (min-width:1200px){:is(#pk-bingo,#pk-friend) .bi-ph{left:calc(50% - 50vw);right:calc(50% - 50vw);top:-160px;height:760px}:is(#pk-bingo,#pk-friend) .bi-ph:after{background:linear-gradient(90deg,rgba(43,38,40,.92),rgba(43,38,40,.35) 60%,rgba(43,38,40,.6)),linear-gradient(transparent 55%,var(--ds-bg))}:is(#pk-bingo,#pk-friend) .bi-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto 1fr;column-gap:64px;row-gap:22px;padding-top:0}:is(#pk-bingo,#pk-friend) .bi-g{grid-column:2;grid-row:1/5;max-width:600px;justify-self:end;gap:12px}:is(#pk-bingo,#pk-friend) .bi-t,:is(#pk-bingo,#pk-friend) .bi-a,:is(#pk-bingo,#pk-friend) .bi-tk{grid-column:1}:is(#pk-bingo,#pk-friend) .bi-a{max-width:460px}:is(#pk-bingo,#pk-friend) .bi-tk{max-width:460px;align-self:start}' + R4 + '.bi-h{font-size:56px}:is(#pk-bingo,#pk-friend) .bi-s{font-size:20px;max-width:440px}' + R4 + '.bi-c,' + R4 + '.bi-c.sm{font-size:20px}' + R4 + '.bi-c.po{font-size:32px}' + R4 + '.bi-c.po.sm{font-size:22px}' + R4 + '.bi-c.f span{font-size:20px}}';
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return '&#' + c.charCodeAt(0) + ';';
@@ -39,6 +40,34 @@
       .replace(/^the\s+/, '')
       .replace(/[^a-z0-9]/g, '');
   }
+  /* people type these: a letter or two wrong still counts, more only in a longer name, never in a very short one */
+  function same(a, b) {
+    a = norm(a);
+    b = norm(b);
+    if (!a || !b) return false;
+    if (a === b) return true;
+    var n = Math.min(a.length, b.length),
+      most = n < 6 ? 0 : n < 10 ? 1 : 2;
+    if (Math.abs(a.length - b.length) > most) return false;
+    var row = [];
+    for (var j = 0; j <= b.length; j++) row[j] = j;
+    for (var i = 1; i <= a.length; i++) {
+      var prev = row[0];
+      row[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        var was = row[j];
+        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = was;
+      }
+    }
+    return row[b.length] <= most;
+  }
+  function prize() {
+    return !!(window.__pkMode && window.__pkMode.bingoPrize);
+  }
+  function first(v) {
+    return String(v || '').replace(/[^\p{L}\p{N} .'’-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
+  }
   function load() {
     if (TEST && TEST.card) return TEST.card;
     var o = null;
@@ -48,7 +77,7 @@
     var c = (o && Array.isArray(o.c) && o.c) || [],
       out = [];
     for (var i = 0; i < 9; i++) out.push(i === 4 ? '' : String(c[i] || '').slice(0, 40));
-    return { c: out, lock: !!(o && o.lock), chg: !!(o && o.lock && o.chg && !lineup()), em: String((o && o.em) || '').slice(0, 80), news: !!(o && o.news), at: (o && o.at) || '' };
+    return { c: out, wt: first(o && o.wt), lock: !!(o && o.lock), chg: !!(o && o.lock && o.chg && !lineup()), em: String((o && o.em) || '').slice(0, 80), news: !!(o && o.news), at: (o && o.at) || '' };
   }
   function save(o) {
     if (TEST && TEST.card) {
@@ -61,12 +90,13 @@
   }
   /* pure: which squares hit, and whether any row, column or diagonal is full. The center is always in. */
   function score(card, lineup) {
-    var L = {};
-    (lineup || []).forEach(function (n) {
-      if (norm(n)) L[norm(n)] = 1;
-    });
     var hit = card.map(function (n, i) {
-      return i === 4 || !!L[norm(n)];
+      return (
+        i === 4 ||
+        (lineup || []).some(function (m) {
+          return same(n, m);
+        })
+      );
     });
     return {
       hit: hit,
@@ -160,13 +190,24 @@
     var big = window.innerWidth > 899;
     return '<div class="bi-ph" style="background-image:url(' + (out ? (big ? 'i/318.jpg' : 'm/hero-paddock-2025-lanterns.jpg') : big ? 'i/r3-home-hero.jpg' : 'm/hero-paddock-2024-crowd.jpg') + ')"></div>';
   }
+  function longest(t) {
+    return Math.max.apply(
+      null,
+      t.split(' ').map(function (w) {
+        return w.length;
+      })
+    );
+  }
   function board(c, q) {
     var P = window.__pkBingoPicture,
       R = q.R,
       h = '<div class="bi-g">';
     c.forEach(function (t, i) {
       if (i === 4) {
-        h += '<div class="bi-c f"><img src="logo27-bat-only.png" alt="">You</div>';
+        h +=
+          '<div class="bi-c f"><img src="logo27-bat-only.png" alt="">' +
+          (q.me || q.wt ? [q.me, q.wt].filter(Boolean).map(function (t, k) { return '<span>' + (k ? '+ ' : '') + esc(t) + '</span>'; }).join('') : 'You') +
+          '</div>';
         return;
       }
       var p = t && P ? P.photo(t) : null,
@@ -175,7 +216,7 @@
       h +=
         '<' + tag + ' class="bi-c' +
         (t ? '' : ' e') +
-        (p ? ' p' : '') +
+        (p ? ' p' : t && P ? ' n' + P.which[i] + (P.plain(t) && longest(t) < 10 ? ' po' : '') + (longest(t) > 7 ? ' sm' : '') : '') +
         (R ? (hit ? ' hit' : ' miss') : '') +
         (q.edit === i ? ' sel' : '') +
         '"' +
@@ -188,6 +229,19 @@
     });
     return h + '</div>';
   }
+  /* two first names for the center square: the prize is two passes, so the second is who they'd bring. Both optional. */
+  function names(o) {
+    return (
+      '<form data-bi-f="who" class="bi-who"><label>Your first name<input name="m" maxlength="14" autocomplete="given-name" placeholder="Optional" value="' +
+      esc(first(saved('pk-myname'))) +
+      '"></label><label>' + (prize() ? 'If I win, I’m bringing' : 'Playing with') + '<input name="w" maxlength="14" autocomplete="off" placeholder="A friend’s name" value="' +
+      esc(o.wt) +
+      '"></label></form>'
+    );
+  }
+  /* DRAFT, not legal wording until Pickathon's lawyer has read it; dates and the sponsor's address are still to come */
+  var RULES =
+    '<details class="bi-ru"><summary>The rules, draft 1</summary><p>No purchase necessary to enter or win. A ticket doesn’t improve your chances. One free entry a person. Open to US residents 18 and older; void where prohibited. Not open to Pickathon staff, anyone booked for or working on the 2027 lineup, or their households. You can change your card until entries close. After the lineup is out, one winner is drawn at random from every card with three in a row; if no card has a row, from the cards with the most right. The odds depend on how many cards qualify. The prize is two 2027 4-day passes. Instagram, Facebook and TikTok don’t sponsor or run this.</p></details>';
   function html(me) {
     var o = load(),
       n = o.c.filter(Boolean).length,
@@ -203,10 +257,10 @@
           ? 'Three in a row. You called ' + R.n + ' of 8.'
           : 'The lineup is out. The gold squares are yours.'
         : o.lock && !o.chg
-          ? 'Your card is entered. Now see who else can call it.'
-          : 'Guess 8 bands for 2027 before the lineup is out.') +
+          ? prize() ? 'Good luck' + (o.wt ? ' to you and ' + esc(o.wt) : '') + '. Now see who else can call it.' : 'Your card is entered. Now see who else can call it.'
+          : 'Guess 8 bands for 2027 before the lineup is out.' + (prize() ? ' <b>Win two 4-day passes.</b>' : '')) +
       '</p></div>' +
-      board(o.c, { lock: o.lock && !o.chg, R: R, edit: EDIT });
+      board(o.c, { lock: o.lock && !o.chg, R: R, edit: EDIT, me: first(saved('pk-myname')), wt: o.wt });
     h += '<div class="bi-a">';
     var er = ERR ? '<p class="bi-m er" role="alert">' + esc(ERR) + '</p>' : '';
     var share = '<button type="button" class="bi-b' + (o.lock ? '' : ' o') + '" data-bi="share">Share my card</button>';
@@ -222,25 +276,30 @@
       h +=
         '<form data-bi-f="band"><div class="bi-r"><input name="b" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-label="Band name" placeholder="Any band you like" value="' +
         esc(o.c[EDIT]) +
-        '"><button type="submit" class="bi-b">Add</button></div><div class="bi-id" aria-label="Ideas">' +
+        '"><button type="submit" class="bi-b">Add</button></div><p class="bi-m">' + (EDIT >= 0 && !o.c[EDIT] ? 'Type any band, or start with one who played here:' : 'Played here before:') + '</p><div class="bi-id">' +
         chips(o.c[EDIT], o) +
         '</div></form>' +
         er;
     else if (n < 8)
-      h += '<button type="button" class="bi-b" data-bi="add">' + (n ? 'Add another band' : 'Pick my first band') + '</button><p class="bi-m">' + (n ? 8 - n + (n === 7 ? ' square' : ' squares') + ' to go. ' : '') + 'No sign-up to play.</p>';
+      h += '<button type="button" class="bi-b" data-bi="add">' + (n ? 'Add another band' : 'Pick my first band') + '</button><p class="bi-m">' + (n ? 8 - n + (n === 7 ? ' square' : ' squares') + ' to go. ' : '') + 'Type any band. No sign-up to play.</p>';
     else if (MAIL)
       h +=
         '<form data-bi-f="mail" novalidate><label>Email<input type="email" name="e" autocomplete="email" inputmode="email" value="' +
         esc(DRAFT.e || '') +
-        '"></label><label>First name<input name="f" maxlength="24" autocomplete="given-name" value="' +
-        esc(DRAFT.f || saved('pk-myname')) +
-        '"></label><label class="bi-ck"><input type="checkbox" name="news"' +
+        '"></label>' +
+        (prize()
+          ? '<label class="bi-ck"><input type="checkbox" name="ok"' + (DRAFT.ok ? ' checked' : '') + '><span>I’m 18 or older, I live in the US, and I agree to the rules.</span></label>'
+          : '') +
+        '<label class="bi-ck"><input type="checkbox" name="news"' +
         (DRAFT.n ? ' checked' : '') +
         '><span>Send me Pickathon news and ticket dates</span></label>' +
         er +
-        '<button type="submit" class="bi-b">Enter my card</button><p class="bi-m">One card a person. Change it any time until the lineup is out. Test only: nothing is sent yet.</p></form>';
+        '<button type="submit" class="bi-b">Enter my card</button><p class="bi-m">One card a person. Change it any time until the lineup is out. Test only: nothing is sent yet.</p></form>' + (prize() ? RULES : '');
     else if (o.lock) h += '<button type="button" class="bi-b" data-bi="done">Save my changes</button><p class="bi-m">Tap a square to change it.</p>';
-    else h += '<button type="button" class="bi-b" data-bi="lock">Enter my card</button>' + share + '<p class="bi-m">Enter it and we’ll score it for you when the lineup is out.</p>';
+    else
+      h +=
+        names(o) +
+        '<button type="button" class="bi-b" data-bi="lock">' + (prize() ? 'Enter to win' : 'Enter my card') + '</button>' + share + '<p class="bi-m">Entering takes an email, so we can send your score. Sharing doesn’t.</p>';
     h += '</div>';
     if (!TIX && EDIT < 0 && !MAIL && !(o.lock && o.chg))
       h +=
@@ -318,7 +377,7 @@
     if (k === 'done') return o.c.filter(Boolean).length === 8 && lock(o.em, o.news);
     if (k === 'lock') {
       if (o.c.filter(Boolean).length !== 8) return;
-      if (ME) return lock('', false); /* signed in: we already know who it is */
+      if (ME && !prize()) return lock('', false); /* signed in: we already know who it is */
       MAIL = true;
       paint();
       return field('e');
@@ -332,25 +391,39 @@
     var f = e.target.closest && e.target.closest('#pk-bingo form');
     if (!f) return;
     if (f.dataset.biF === 'band') f.querySelector('.bi-id').innerHTML = chips(e.target.value, load());
-    else DRAFT = { e: f.elements.e.value, f: f.elements.f.value, n: f.elements.news.checked };
+    else if (f.dataset.biF === 'who') {
+      var o = load(),
+        sq = document.querySelector('#pk-bingo .bi-c.f');
+      o.wt = first(f.elements.w.value);
+      save(o);
+      try {
+        localStorage.setItem('pk-myname', first(f.elements.m.value));
+      } catch (x) {}
+      if (sq) {
+        var d = document.createElement('div');
+        d.innerHTML = board(o.c, { me: first(f.elements.m.value), wt: o.wt });
+        sq.innerHTML = d.querySelector('.bi-c.f').innerHTML; /* only the center changes, so typing is never interrupted */
+      }
+    } else DRAFT = { e: f.elements.e.value, n: f.elements.news.checked, ok: !!(f.elements.ok && f.elements.ok.checked) };
   });
   document.addEventListener('submit', function (e) {
     var f = e.target.closest && e.target.closest('#pk-bingo form');
     if (!f) return;
     e.preventDefault();
     if (f.dataset.biF === 'band') return put(f.elements.b.value);
-    var em = f.elements.e.value.trim(),
-      fn = f.elements.f.value.trim();
-    DRAFT = { e: em, f: fn, n: f.elements.news.checked };
+    if (f.dataset.biF === 'who') return document.activeElement && document.activeElement.blur();
+    var em = f.elements.e.value.trim();
+    DRAFT = { e: em, n: f.elements.news.checked, ok: !!(f.elements.ok && f.elements.ok.checked) };
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) {
       ERR = 'That doesn’t look like a full email address.';
       paint();
       return field('e');
     }
+    if (prize() && !DRAFT.ok) {
+      ERR = 'Tick the box to enter the drawing. You can still share your card without it.';
+      return paint();
+    }
     ERR = '';
-    try {
-      localStorage.setItem('pk-myname', fn);
-    } catch (x) {}
     lock(em, f.elements.news.checked);
   });
   var st = document.createElement('style');
@@ -363,8 +436,8 @@
     board: board,
     cover: cover,
     /* a card opened from its own link, on another phone or out of Instagram's browser */
-    mine: function (c) {
-      save({ c: c, lock: false });
+    mine: function (c, wt) {
+      save({ c: c, wt: first(wt), lock: false });
       paint();
     },
     empty: function () {
@@ -381,5 +454,8 @@
     card: load,
     lineup: lineup,
     norm: norm,
+    same: same,
+    prize: prize,
+    first: first,
   };
 })();

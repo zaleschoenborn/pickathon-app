@@ -62,7 +62,7 @@
         })
         .slice(0, 5)
         .map(String);
-    return { who: who, acts: acts, yrs: yrs, bg: bg, sets: sets, kind: bg.length ? 'bingo' : sets.length ? 'schedule' : yrs.length && !acts.length ? 'past' : 'lineup' };
+    return { who: who, wt: window.__pkBingo && window.__pkBingo.first ? window.__pkBingo.first(q.wt) : '', acts: acts, yrs: yrs, bg: bg, sets: sets, kind: bg.length ? 'bingo' : sets.length ? 'schedule' : yrs.length && !acts.length ? 'past' : 'lineup' };
   }
   /* a set's name, day, time and place, from the schedule the site is showing */
   function setInfo(id) {
@@ -139,11 +139,11 @@
       '<div class="bi-in"><div class="bi-t"><div class="bi-h" role="heading" aria-level="1">' +
       own +
       ' lineup bingo</div><p class="bi-s">' +
-      (R ? (q.who ? esc(q.who) : 'They') + ' called ' + R.n + ' of 8.' : 'Eight guesses for Pickathon 2027, not the lineup. That isn’t out yet.') +
+      (R ? (q.who ? esc(q.who) : 'They') + ' called ' + R.n + ' of 8.' : 'Eight guesses for Pickathon 2027. The real lineup isn’t out yet.' + (K.prize() ? ' <b>' + (q.wt ? 'If ' + (q.who ? esc(q.who) : 'this card') + ' wins, ' + esc(q.wt) + '’s coming.' : 'Two 4-day passes to win.') + '</b>' : '')) +
       '</p></div>' +
-      K.board(c, { view: true, R: R }) +
+      K.board(c, { view: true, R: R, me: K.first(q.who), wt: q.wt }) +
       '<div class="bi-a"><button type="button" class="bi-b" data-ff="mine">' +
-      (R ? 'See my score' : 'Make my card') +
+      (R ? 'See my score' : K.prize() ? 'Play for two 4-day passes' : 'Make my card') +
       '</button>' +
       (K.empty() ? '<p class="bi-m">Is this your card? <button type="button" class="bi-l" data-ff="own">Open it here →</button></p>' : '') +
       '</div><div class="bi-tk"><b>New to Pickathon?</b><p>Four days of music and camping on a forest farm near Portland, August 5 to 8.</p><button type="button" class="bi-b o" data-ff="home">Take a look</button></div><p class="bi-m"><button type="button" class="bi-l" data-ff="tix">Early Bird passes are on sale →</button></p></div>'
@@ -235,7 +235,7 @@
     if (!/^#(top3|yrs)=/.test(h)) return;
     var bg = h.match(/&bg=([^&]+)/),
       sets = h.match(/&st=([\d.]+)/);
-    RAW = { bg: bg ? bg[1].split('|') : [], sets: sets ? sets[1].split('.') : [] };
+    RAW = { bg: bg ? bg[1].split('|') : [], sets: sets ? sets[1].split('.') : [], wt: (h.match(/&wt=([^&]+)/) || [])[1] || '' };
   }
   grab();
   function now() {
@@ -302,7 +302,7 @@
     var b = e.target.closest && e.target.closest('#pk-friend [data-ff]');
     if (b && b.dataset.ff === 'own') {
       var q = now();
-      if (q) window.__pkBingo.mine(q.bg.slice(0, 4).concat('', q.bg.slice(4, 8)));
+      if (q) window.__pkBingo.mine(q.bg.slice(0, 4).concat('', q.bg.slice(4, 8)), q.wt);
       return leave('own');
     }
     if (b) leave({ tix: 'tickets', home: 'home' }[b.dataset.ff] || 'mine');
@@ -361,7 +361,8 @@
             return encodeURIComponent(safe(t).replace(/~/g, ' ')).replace(/%20/g, '+');
           })
           .join('~') +
-        (n ? '&w=' + encodeURIComponent(n) : '')
+        (n ? '&w=' + encodeURIComponent(n) : '') +
+        (window.__pkBingo.card().wt ? '&f=' + encodeURIComponent(window.__pkBingo.card().wt) : '')
       );
     },
     setsLink: function (ids) {
