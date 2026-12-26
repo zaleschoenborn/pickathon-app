@@ -1178,14 +1178,24 @@
             '</div></div>' /* Studio -841 #3: one price, in the bar */
           : /* Dec 23 (Zale 14:26): the day prices sit on the day buttons now; this line gives the reason to buy today (rulebook: "Tickets are
                running out" in every round, no end date), the pass prices and what is included */
+            /* Dec 25 (user_testing-69, Zale's go 22:27): the two passes get a line each, with the days and the price, before anything is
+               tapped; they sat in the small print. A tap picks those days. Prices are the same, from the price data. */
+            [
+              ['p3', 'go3', '3\u2011Day Pass', 'Fri\u2013Sun'],
+              ['p4', 'go4', '4\u2011Day Pass', 'Thu\u2013Sun'],
+            ]
+              .map(function (x) {
+                var so = sold(x[0]);
+                return (
+                  '<button type="button" class="t7-up" style="align-items:center"' +
+                  (so ? ' disabled' : ' data-a="' + x[1] + '"') +
+                  '><span>' + x[2] + ' · ' + x[3] + '</span><b class="num">' + (so ? 'Sold out' : money(unit(x[0]))) + '</b></button>'
+                );
+              })
+              .join('') +
             '<div class="t8-pass none"><p class="t8-pm"><b class="t8-now">' +
             (o.roundName ? esc(o.roundName) + ' prices. ' : '') +
-            'Tickets are running out.</b> ' +
-            /* non-breaking hyphen and space, so "4-Day $598.50" never splits across lines */
-            (sold('p3') ? '3\u2011Day sold out' : '3\u2011Day\u00a0' + money(unit('p3'))) +
-            ' · ' +
-            (sold('p4') ? '4\u2011Day sold out' : '4\u2011Day\u00a0' + money(unit('p4'))) +
-            '.' +
+            'Tickets are running out.</b>' +
             /* Dec 23 (Zale 15:30): the pass price is a big number to meet cold; when the payment plan switch is on, say so here */
             (o.planOffer ? ' Orders over ' + esc(o.planMinS) + ' can be paid monthly.' : '') +
             ' Tent camping included, kids 12 and under free, fee included in every price.</p></div>';
@@ -1309,7 +1319,7 @@
         '</div></div><div class="t7h-r t8h-r"><div class="t8-hcard">' +
         (DB.ok ? '' : '<div class="t8-k">Tap the days you’re coming</div>') +
         T.soldA +
-        T.pass8 +
+        T.pass8.replace(/class="t7-up"/g, 'class="t8x-up"').replace(/<\/span><b /g, '</span> <b ') +
         T.up.replace(/class="t7-up"/g, 'class="t8x-up"').replace(/<\/span><b>/g, '</span> <b>') /* Studio -542: never "Thursday+$99.75" */ +
         '<div class="t8-rows">' +
         T.wed8 +

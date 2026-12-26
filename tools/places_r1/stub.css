@@ -1,2 +1,4 @@
 /* Keeps the page hidden for the moment the Farm map's files are loading (pages/places.*), so it never shows half-styled. */
 body.pkpl-ld #root{visibility:hidden}
+/* the page's plain fallback list sits after #pkpl; while the map's files load it must not fetch its photos (Dec 25) */
+body.pkpl-ld #root #pkpl#pkpl#pkpl~*{display:none}
