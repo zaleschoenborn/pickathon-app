@@ -7,7 +7,7 @@
   var css =
     '@media(min-width:601px) and (max-width:1199px){.pk-mine>#pk-lead,.pk-mine>#pk-bingo,.pk-mine>#pk-pal,.pk-mine>#pk-prev,.pk-mine>#pk-friend{max-width:660px;margin-left:auto!important;margin-right:auto!important}}' + /* the page's own column on a tablet (design_studio-1232) */
     '#pk-prev:empty,#pk-lead:empty,#pk-pal:empty{display:none}html[data-pkst] .pk-minesub{display:none}html[data-pkst=lineup] #pk-stars2 .mf,html[data-pkst=schedule] #pk-stars2 .mf{display:none}html[data-pkst] .pk-mineh1{margin-bottom:14px}' +
-    '#pk-lead:not(:empty),html[data-pkst] #pk-bingo{padding-top:12px}#pk-lead,#pk-pal{margin:0 0 32px}#pk-lead h2,#pk-pal h2{margin:0}#pk-lead .le-s,#pk-pal .le-s{margin:6px 0 14px;font-size:16px;color:var(--ds-text-2)}#pk-lead .pk-cta,#pk-pal .pk-cta,#pk-bingo>.pk-cta{width:100%;max-width:420px;margin:16px 0 0}' +
+    '#pk-lead:not(:empty){padding-top:12px}html[data-pkst=bingo] .pk-mineh1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}#pk-lead,#pk-pal{margin:0 0 32px}#pk-lead h2,#pk-pal h2{margin:0}#pk-lead .le-s,#pk-pal .le-s{margin:6px 0 14px;font-size:16px;color:var(--ds-text-2)}#pk-lead .pk-cta,#pk-pal .pk-cta{width:100%;max-width:420px;margin:16px 0 0}' +
     '.ff-c .pk-star1{position:absolute!important;top:2px;right:2px;z-index:2;background:transparent!important;filter:drop-shadow(0 0 1px rgba(20,17,15,.9)) drop-shadow(0 1px 4px rgba(20,17,15,.75))}#pk-lead .le-six{margin-top:16px}@media (min-width:700px){.ff-g[data-c="6"]{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}}' +
     '#pk-lead .le-e{margin:0 0 4px;padding:18px 16px;max-width:760px;border:1px dashed var(--ds-line);border-radius:var(--ds-r-media);color:var(--ds-text-2);font-size:16px}' +
     '#pk-pal .pa-s{margin:12px 0 0}#pk-pal .ac-link{display:inline-flex;align-items:center;min-height:44px;width:auto;margin:0;padding:0;border:0;background:transparent;color:var(--ds-text);font:inherit;font-size:16px;font-weight:800;text-transform:none;letter-spacing:0;cursor:pointer}#pk-pal .le-s{font-size:15px!important}#pk-pal .pa-l{font-size:20px!important}#pk-pal{box-sizing:border-box;max-width:760px;padding:18px 16px 20px;border-radius:var(--ds-r-box);background:var(--ds-bg-deep);border:1px solid var(--ds-line)}#pk-pal .pa-l{margin:8px 0 0;font-size:18px;line-height:1.35;font-weight:800;color:var(--ds-text)}#pk-pal .ff-g,#pk-pal .ff-r,#pk-pal .ff-y{margin-top:14px}#pk-pal .ff-g[data-c="1"]{max-width:420px}' +
@@ -80,7 +80,9 @@
   /* ---------- what this person has ---------- */
   function stage() {
     if (P) return P.step === 'reveal' ? 'bingo' : P.step;
-    var s = (window.__pkMode && window.__pkMode.mineStage) || '';
+    /* a stage named in the site mode wins; with none named it follows the season, so the build that goes out before the lineup opens on bingo ('' turns it off) */
+    var M = window.__pkMode || {},
+      s = M.mineStage === undefined ? { off: 'bingo', lineup: 'lineup', sched: 'schedule', fest: 'schedule' }[M.season] : M.mineStage;
     return STAGES.indexOf(s) >= 0 ? s : '';
   }
   function pile(kind) {
@@ -289,87 +291,6 @@
   }
 
   /* ---------- share: one picture and one link per stage ---------- */
-  function bingoArt(names) {
-    var W = 1080,
-      H = 1920,
-      c = document.createElement('canvas'),
-      g = c.getContext('2d'),
-      logo = new Image();
-    c.width = W;
-    c.height = H;
-    var ready = [
-      new Promise(function (ok) {
-        logo.onload = logo.onerror = ok;
-        logo.src = 'logo27-gold.png';
-      }),
-    ];
-    if (document.fonts && document.fonts.load) ready.push(document.fonts.load('120px "Pickathon 2014"').catch(function () {}), document.fonts.load('800 44px "Bricolage Grotesque"').catch(function () {}));
-    return Promise.all(ready).then(function () {
-      g.fillStyle = '#2B2628';
-      g.fillRect(0, 0, W, H);
-      g.textAlign = 'center';
-      if (logo.width) g.drawImage(logo, (W - (logo.width * 150) / logo.height) / 2, 130, (logo.width * 150) / logo.height, 150);
-      g.fillStyle = '#F2EDE3';
-      g.font = '112px "Pickathon 2014"';
-      g.fillText('LINEUP BINGO', W / 2, 450);
-      g.font = '600 40px "Bricolage Grotesque", sans-serif';
-      var LU = B.lineup(),
-        won = LU ? common(names, LU) : []; /* lineup day: the picture shows which guesses were right */
-      g.fillText(LU ? 'I called ' + won.length + ' of 8.' : 'My guesses. The 2027 lineup isn’t out yet.', W / 2, 520);
-      var S = 296,
-        G = 18,
-        X = (W - S * 3 - G * 2) / 2,
-        Y = 590;
-      names
-        .slice(0, 4)
-        .concat(null, names.slice(4, 8))
-        .forEach(function (n, i) {
-          var x = X + (i % 3) * (S + G),
-            y = Y + Math.floor(i / 3) * (S + G);
-          var hit = won.indexOf(n) >= 0;
-          g.fillStyle = hit || (n === null && !LU) ? '#F2CF62' : '#1C191A';
-          g.beginPath();
-          if (g.roundRect) g.roundRect(x, y, S, S, 24);
-          else g.rect(x, y, S, S);
-          g.fill();
-          g.fillStyle = hit || (n === null && !LU) ? '#2B2628' : n === null ? '#F2CF62' : LU ? '#B7AFA8' : '#F2EDE3';
-          if (n === null) {
-            g.font = '64px "Pickathon 2014"';
-            g.fillText('FREE', x + S / 2, y + S / 2 + 22);
-            return;
-          }
-          var px = 46,
-            L;
-          do {
-            g.font = '800 ' + px + 'px "Bricolage Grotesque", sans-serif';
-            L = [''];
-            n.split(' ').forEach(function (w) {
-              var t = (L[L.length - 1] + ' ' + w).trim();
-              if (g.measureText(t).width > S - 32 && L[L.length - 1]) L.push(w);
-              else L[L.length - 1] = t;
-            });
-            px -= 2;
-          } while (
-            px > 24 &&
-            (L.length > 4 ||
-              L.some(function (t) {
-                return g.measureText(t).width > S - 32;
-              }))
-          );
-          px += 2;
-          L.forEach(function (t, j) {
-            g.fillText(t, x + S / 2, y + S / 2 + px * 0.35 + (j - (L.length - 1) / 2) * px * 1.12, S - 24);
-          });
-        });
-      g.fillStyle = '#F2CF62';
-      g.font = '64px "Pickathon 2014"';
-      g.fillText(LU ? 'HOW DID YOU DO?' : 'WHO’S ON YOURS?', W / 2, 1650);
-      g.fillStyle = '#F2EDE3';
-      g.font = '600 34px "Bricolage Grotesque", sans-serif';
-      g.fillText('Aug 5 to 8, 2027 · Pendarvis Farm, Oregon', W / 2, 1722);
-      return c;
-    });
-  }
   function link(s) {
     return s === 'bingo' ? F.bingoLink(guesses()) : s === 'schedule' ? F.setsLink(sets()) : s === 'past' ? F.yearsLink(years()) : F.fiveLink(
       acts().map(function (n) {
@@ -385,8 +306,13 @@
       };
     if (s === 'bingo') {
       L = guesses();
-      return bingoArt(L).then(function (c) {
-        V.view(c, 'mix', [], { link: go, file: 'bingo', text: B.lineup() ? 'I called ' + common(L, B.lineup()).length + ' of 8 in Pickathon lineup bingo. How did you do?' : 'My guesses for the 2027 Pickathon lineup. Who’s on yours?', alt: 'My lineup bingo card: ' + L.join(', ') });
+      var LU = B.lineup(),
+        won = LU ? common(L, LU) : null; /* lineup day: the picture shows which guesses were right */
+      var pic = function (shape) {
+        return window.__pkBingoPicture.draw({ names: L, won: won, bingo: !!LU && B.score(B.card().c, LU).bingo, shape: shape });
+      };
+      return pic('story').then(function (c) {
+        V.view(c, 'mix', [], { shapes: pic, link: go, file: 'bingo', text: B.lineup() ? 'I called ' + common(L, B.lineup()).length + ' of 8 in Pickathon lineup bingo. How did you do?' : 'My guesses for the 2027 Pickathon lineup. Who’s on yours?', alt: 'My lineup bingo card: ' + L.join(', ') });
       });
     }
     if (s === 'past') {

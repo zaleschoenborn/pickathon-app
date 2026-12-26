@@ -5,8 +5,8 @@
     '#pk-friend{padding-bottom:120px}' + /* room to scroll the two buttons above the cookie bar */
     '#pk-friend .ff-h{margin:0;font-family:var(--ds-font-display);font-weight:400;font-size:34px;line-height:1.08;letter-spacing:.02em;color:var(--ds-text)}' +
     '#pk-friend .ff-s{margin:8px 0 16px;font-size:17px;color:var(--ds-text-2)}' +
-    '.ff-bi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:460px}.ff-bi div{display:flex;align-items:center;justify-content:center;aspect-ratio:1;min-width:0;padding:6px;border-radius:var(--ds-r-media);border:1px solid var(--ds-line);background:var(--ds-bg-raised);color:var(--ds-text);font-weight:800;font-size:16px;line-height:1.15;text-align:center;overflow-wrap:anywhere}.ff-bi .f{border-color:var(--ds-gold);color:var(--ds-gold);font-family:var(--ds-font-display);font-weight:400}' +
-    '#root#root#root#root #pk-friend .ff-bi .f{text-transform:uppercase;font-family:var(--ds-font-display)!important}.ff-im{position:absolute;inset:0;background-size:cover;background-position:50% 22%}' +
+    '' +
+    '.ff-im{position:absolute;inset:0;background-size:cover;background-position:50% 22%}' +
     '.ff-r{list-style:none;margin:0;padding:0;max-width:760px}.ff-r li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--ds-line)}.ff-r .ff-c{flex:none;width:64px;height:64px;aspect-ratio:auto}.ff-r .ff-c:after{display:none}.ff-r b{display:block;font-size:17px;font-weight:800;line-height:1.2;color:var(--ds-text)}.ff-r i{display:block;margin-top:2px;font-style:normal;font-size:15px;color:var(--ds-text-2)}' +
     '.ff-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:760px}' +
     '.ff-c{position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:var(--ds-r-media);background:var(--ds-bg-raised)}.ff-c:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:2/1}@media (min-width:900px){.ff-g{max-width:1080px}.ff-g[data-c="5"]{grid-template-columns:2fr 1fr 1fr}.ff-g[data-c="5"] .ff-c:first-child{grid-column:1;grid-row:1/3;aspect-ratio:auto}}' +
@@ -128,14 +128,25 @@
       '</ul>'
     );
   }
-  function square(c) {
-    var L = c.slice(0, 4).concat(null, c.slice(4, 8));
+  /* a friend's bingo card: their guesses, one button to play, then what Pickathon is and the ways in, for someone who has never heard of it */
+  function bingo(q, own) {
+    var K = window.__pkBingo,
+      c = q.bg.slice(0, 4).concat('', q.bg.slice(4, 8)),
+      LU = K.lineup(),
+      R = LU ? K.score(c, LU) : null;
     return (
-      '<div class="ff-bi">' +
-      L.map(function (n) {
-        return n === null ? '<div class="f">Free</div>' : '<div>' + esc(n) + '</div>';
-      }).join('') +
-      '</div>'
+      K.cover(!!R) +
+      '<div class="bi-in"><div class="bi-t"><div class="bi-h" role="heading" aria-level="1">' +
+      own +
+      ' lineup bingo</div><p class="bi-s">' +
+      (R ? (q.who ? esc(q.who) : 'They') + ' called ' + R.n + ' of 8.' : 'Eight guesses for Pickathon 2027, not the lineup. That isn’t out yet.') +
+      '</p></div>' +
+      K.board(c, { view: true, R: R }) +
+      '<div class="bi-a"><button type="button" class="bi-b" data-ff="mine">' +
+      (R ? 'See my score' : 'Make my card') +
+      '</button>' +
+      (K.empty() ? '<p class="bi-m">Is this your card? <button type="button" class="bi-l" data-ff="own">Open it here →</button></p>' : '') +
+      '</div><div class="bi-tk"><b>New to Pickathon?</b><p>Four days of music and camping on a forest farm near Portland, August 5 to 8.</p><button type="button" class="bi-b o" data-ff="home">Take a look</button></div><p class="bi-m"><button type="button" class="bi-l" data-ff="tix">Early Bird passes are on sale →</button></p></div>'
     );
   }
   function html(q) {
@@ -146,11 +157,8 @@
       T,
       S,
       B;
-    if (q.kind === 'bingo') {
-      T = 'lineup bingo';
-      S = window.__pkBingo && window.__pkBingo.lineup() ? 'Guesses made before the lineup came out.' : 'Guesses only: the 2027 lineup isn’t out yet. What are yours?';
-      B = square(q.bg);
-    } else if (q.kind === 'schedule') {
+    if (q.kind === 'bingo') return bingo(q, own);
+    if (q.kind === 'schedule') {
       T = 'Pickathon weekend';
       S = 'The sets not to miss. What are yours?';
       B = rows(q.sets);
@@ -169,63 +177,28 @@
       '<div class="ff-b"><button type="button" class="pk-cta pri" data-ff="mine">Make mine</button><button type="button" class="pk-cta pri sec" data-ff="tix">See 2027 tickets</button></div>' /* user_testing-56: people reached for Make mine first */
     );
   }
-  /* the act's own photo from that year; no photo leaves a plain card, never a broken picture */
+  /* the act's own photo from that year, else its press photo; only files that exist are asked for (0961), and no photo leaves a plain card */
   function photos(el) {
     var a = app(),
-      PO = (a && a.state.data && a.state.data.photoOf) || {};
+      D = (a && a.state.data) || {},
+      AR = D.artists || {},
+      PO = D.photoOf || {},
+      P = window.__pkBingoPicture;
     el.querySelectorAll('.ff-c:not([data-p])').forEach(function (c) {
       c.setAttribute('data-p', '1');
-      var y = c.dataset.y === '2027' ? '' : c.dataset.y.slice(2),
-        s = slug(c.dataset.n),
-        AR = (a && a.state.data && a.state.data.artists) || {},
-        own = Object.keys(AR)
-          .filter(function (k) {
-            return AR[k].n === c.dataset.n && AR[k].i;
-          })
-          .slice(0, 1)
-          .map(function (k) {
-            return AR[k].i;
-          }),
-        L = (y ? ['b-', 'n-', '-'] : [])
-          .map(function (k) {
-            return 'i/y' + y + k + s + '.jpg';
-          })
-          .concat(y ? [] : own, PO[c.dataset.n] || [], own);
-/* ask for every likely file at once and keep the best that exists: one wait, not three in a row (site_qa-49) */
-      var got = L.map(function () {
-          return 0;
-        }),
-        done = false;
-      function settle() {
-        if (done) return;
-        for (var k = 0; k < L.length; k++) {
-          if (got[k] === 0) return;
-          if (got[k]) return use(got[k], L[k]);
-        }
-      }
-      function use(i, u) {
-        done = true;
-        var el = i;
-        if (i.naturalHeight > i.naturalWidth) {
-          el = document.createElement('div'); /* a tall press photo in a wide card: keep the face (the sitewide crop list is made for tall cards) */
-          el.className = 'ff-im';
-          el.style.backgroundImage = 'url("' + u + '")';
-        }
-        c.insertBefore(el, c.firstChild);
-      }
-      L.forEach(function (u, k) {
-        var i = new Image();
-        i.alt = '';
-        i.onload = function () {
-          got[k] = i;
-          settle();
-        };
-        i.onerror = function () {
-          got[k] = null;
-          settle();
-        };
-        i.src = u;
-      });
+      var n = c.dataset.n,
+        coming = c.dataset.y === '2027',
+        z = P && !coming ? P.photo(n, c.dataset.y) : null,
+        own = Object.keys(AR).filter(function (k) {
+          return AR[k].n === n && AR[k].i;
+        })[0],
+        u = z ? z.src : (own && AR[own].i) || PO[n] || (P && P.photo(n) || {}).src;
+      if (!u) return;
+      var d = document.createElement('div');
+      d.className = 'ff-im';
+      d.style.backgroundImage = 'url("' + u + '")'; /* a background, so the sitewide crop list for tall cards never moves it */
+      if (z) d.style.backgroundPosition = z.x + '% 30%';
+      c.insertBefore(d, c.firstChild);
     });
   }
   /* on a phone the app scrolls inside its own frame, not the window */
@@ -247,7 +220,7 @@
     document.documentElement.classList.remove('pk-friend');
     if (a) a.setState({ incoming: null });
     /* the same door every ticket button uses */
-    if (to === 'tickets' && a) a.go('tickets');
+    if (to !== 'mine' && to !== 'own' && a) a.go(to);
     else location.hash = '#/mine';
     top();
   }
@@ -327,7 +300,12 @@
   document.head.appendChild(st);
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#pk-friend [data-ff]');
-    if (b) leave(b.dataset.ff === 'tix' ? 'tickets' : 'mine');
+    if (b && b.dataset.ff === 'own') {
+      var q = now();
+      if (q) window.__pkBingo.mine(q.bg.slice(0, 4).concat('', q.bg.slice(4, 8)));
+      return leave('own');
+    }
+    if (b) leave({ tix: 'tickets', home: 'home' }[b.dataset.ff] || 'mine');
   });
   /* the link a share carries: picks and first name only, on whatever address the site is served from */
   function base() {
@@ -373,7 +351,18 @@
       return five(L) + who();
     },
     bingoLink: function (names) {
-      return five([{ n: names[0], y: '2027' }]) + '&bg=' + encodeURIComponent(names.map(safe).join('|')) + who();
+      /* its own short page (bingo/index.html), so a text or a post shows the bingo picture and title, then opens the card */
+      var n = myName();
+      return (
+        base() +
+        'bingo/?c=' +
+        names
+          .map(function (t) {
+            return encodeURIComponent(safe(t).replace(/~/g, ' ')).replace(/%20/g, '+');
+          })
+          .join('~') +
+        (n ? '&w=' + encodeURIComponent(n) : '')
+      );
     },
     setsLink: function (ids) {
       var z = setInfo(ids[0]);

@@ -1151,7 +1151,7 @@
       }
     }
     if (window.__pkFriend) window.__pkFriend.paint();
-    if (window.__pkBingo) window.__pkBingo.paint(!!ME);
+    if (window.__pkBingo) window.__pkBingo.paint(!!ME, !!(ME && ME.order));
     if (window.__pkStage) window.__pkStage.paint(!!(ME && ME.order));
     sizeBtns();
     fillCards();
@@ -1437,7 +1437,9 @@
         esc(g5.f || 'they') +
         ' sent it to. We’ll email you a link to sign in, or to make your account if you’re new. No password.</p><form data-sh="acc" novalidate><input type="email" name="e" autocomplete="email" inputmode="email" aria-label="Email" value="' +
         esc(S.email || g5.em || '') +
-        '">' +
+        '"><label class="ck"><input type="checkbox" name="ok" required' +
+        (S.okT ? ' checked' : '') +
+        '><span>I agree to the <a href="https://pickathon.com/terms/" target="_blank" rel="noopener">ticket terms</a>. <b>All sales are final.</b></span></label>' +
         (S.err ? '<p class="er" role="alert">' + esc(S.err) + '</p>' : '') +
         '<button class="pri" type="submit">Accept</button></form>';
     }
@@ -1755,11 +1757,20 @@
       var ae = (fm.querySelector('input').value || '').trim();
       S.email = ae;
       S.err = '';
+      if (fm.elements.ok && fm.elements.ok.checked) S.okT = S.okT || new Date().toISOString();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(ae)) {
         S.err = 'That doesn’t look like a full email address.';
         drawSheet(true);
         return;
       }
+      /* everyone who gets a ticket agrees to the terms first, never ticked for them (Zale, Dec 25); termsAcceptedAt goes with the real accept call */
+      S.okT = fm.elements.ok.checked ? S.okT || new Date().toISOString() : '';
+      if (!S.okT) {
+        S.err = 'Tick the box to get your ticket.';
+        drawSheet(true);
+        return;
+      }
+      GIN.termsAcceptedAt = S.okT;
       GIN.st = 'ok';
       closeSheet();
       paint();
@@ -1895,7 +1906,7 @@
         if (xr) xr.re = 1;
       });
       paint();
-    } else if (k === 'accept') openSheet('accept', { email: '' });
+    } else if (k === 'accept') openSheet('accept', { email: '', okT: '' });
     else if (k === 'joinstar') {
       var gj = unpack(hq('gift')) || unpack(hq('join')) || {};
       starList((gj.k || []).map(fat));

@@ -216,7 +216,9 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/player/0731-place-view.js` | with player | The place view (Design: Lineup and Watch, Dec 14 2026; Zale's journey spec, design_specs/journey_view_dec14_draft1.md, mocks draft 3-4). |
 | `pages/my-pickathon/0950-pk-five.js` | with acct | the share offer at the fifth star on a past year, and the year share card (Design My Pickathon, Nov 24; spec header_bottom_bar_stars_nov24_draft1.md sections 5 and 5b; Zale "Build as drawn" 20:30). |
 | `pages/my-pickathon/0960-pk-sg.js` | with acct | Schedule grid r2 (Design My Pickathon, Nov 24; Zale "Build as drawn"). |
+| `pages/my-pickathon/0961-act-photos.js` | with acct | act-photos: made by tools/my_pickathon/act_photos.py, do not edit. |
 | `pages/my-pickathon/0962-friend-page.js` | with acct | friend-page: what a friend sees when they open a shared link: a five (#top3=), a bingo card (&bg=), a weekend (&st= set ids) or years (#yrs=). |
+| `pages/my-pickathon/0963-bingo-picture.js` | with acct | bingo-picture: the lineup bingo card as a picture to post (Zale, Dec 26 2026). |
 | `pages/my-pickathon/0964-lineup-bingo.js` | with acct | lineup-bingo: guess the 2027 lineup on a 3 by 3 card with a free center (Zale, Dec 25 2026). |
 | `pages/my-pickathon/0966-my-stage.js` | with acct | my-stage: what leads My Pickathon through the year, one stage at a time (Zale, Dec 25 2026): bingo, then the 2027 five, then the weekend five, and past summers. |
 | `pages/my-pickathon/0970-pk-acct.js` | with acct | My Pickathon account (sample data only until the FMS account service is live) and Past Pickathons (stars and years saved in this browser). |
