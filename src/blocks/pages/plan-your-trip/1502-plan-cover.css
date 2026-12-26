@@ -10,6 +10,12 @@
 .pl2 .pl-h:last-child { border-bottom: 0; }
 .pl2 .pl-h b { display: block; font-size: 16px; font-weight: 800; }
 .pl2 .pl-h > span { display: block; font-size: 14px; color: var(--ds-text-2); }
-.pl2 .pl-h div { display: flex; gap: 22px; }
+.pl2 .pl-h div { display: flex; flex-wrap: wrap; column-gap: 22px; }
 .pl2 .pl-h a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--ds-gold); text-decoration: none; }
 .pl2 .pl-far { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0; border: 0; background: none; font: 700 15px/1.2 var(--ds-font); color: var(--ds-gold); text-align: left; cursor: pointer; }
+@media (max-width: 380px) { .pl2 .pl-h div { column-gap: 12px; } }
+/* visitor guides: Mt. Hood Territory, Travel Oregon, Travel Portland */
+.pl2.pl-gs { margin-top: 26px; }
+.pl2.pl-gs h3 { margin: 0 0 4px; font: 800 18px/1.25 var(--ds-font); }
+.pl2 a.pl-far { padding: 8px 0; box-sizing: border-box; text-decoration: none; }
+.pl2 .pl-far small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; color: var(--ds-text-2); }
