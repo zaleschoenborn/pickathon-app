@@ -172,7 +172,8 @@ if (!window.pkOrders)
   var esc = K.esc,
     ic = K.ic;
   var TERMS =
-    'All sales are final. Your passes are tied to the event dates and cannot be refunded. If an event date changes or Pickathon cancels, we will email you with your options. Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.';
+    /* Dec 26 (Zale: no refunds is the policy): says what pickathon.com/terms says, nothing softer */
+    'All sales are final, and passes can’t be refunded. Pickathon happens rain or shine. There are no refunds if severe weather, a public health issue or anything else beyond our control cancels or shortens the festival, or if an act cancels.\n\nSend a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.';
   var PLANTERMS =
     'A Pickathon Payment Plan splits your total into a first payment today and monthly payments after that, charged to the card you enter here. Your passes are issued when the plan is complete. Missed payments can cancel the order, and payments already made aren’t refunded, except where the law requires it.';
   /* Dec 26 (Zale: buyers must agree to the terms before they pay). Two required boxes, never ticked for the buyer and never kept
