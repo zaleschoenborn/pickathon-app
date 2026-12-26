@@ -198,6 +198,9 @@
           vm[1] +
           '?autoplay=1&title=0&byline=0&portrait=0&dnt=1&texttrack=false&vimeo_logo=0&unmute_button=0&controls=0&transparent=0' +   /* Dec 21: black side bars on 4:3 films, never white */    /* Dec 15 (video rules, Zale OK 20:00): our bar drives our own Vimeo videos (Pro plan) */
           (h ? '&h=' + h : '') +
+          /* Dec 26 (Zale's test, iPhone to Apple TV: sound but no picture): on Apple devices Vimeo's player feeds the film in pieces, which
+             AirPlay cannot pass on. prefer_mms=0 is Vimeo's own documented switch to one normal stream (vimeo/player.js README, Dev Options). */
+          (nvApl() ? '&prefer_mms=0' : '') +
           (st ? '#t=' + st + 's' : ''),
       };
     }
