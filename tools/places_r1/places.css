@@ -3591,3 +3591,20 @@ html.pkgl-on.pkgl-front #pkgl#pkgl .pkgl-top .pkgl-bk,html.pkgl-on.pkgl-front .p
 html.pkgl-on #pkgl#pkgl#pkgl .pkgl-card .pkgl-emb>button.pkgl-at{border-color:#F2CF62!important;background:rgba(242,207,98,.16)!important;color:#F2CF62!important;box-shadow:none!important}
 html.pkgl-on #pkgl#pkgl#pkgl .pkgl-card .pkgl-emb>button.pkgl-at .pkgl-em{background:#F2CF62!important}
 html:not(.pkgl-front) #pkgl#pkgl .pkgl-cap{top:auto!important;right:auto!important;width:auto!important;max-width:256px;text-align:left;font-size:15px!important;white-space:normal!important;pointer-events:none}
+
+/* Dec 26: the last guides' own rows (bar, mission, practices, arriving, staying). Same edges, sizes and lines as the schedule rows */
+#pkgl .pkgl-ln{display:block;padding:14px 20px;border-top:1px solid rgba(242,237,227,.1);color:#F2EDE3}
+#pkgl .pkgl-ln strong{display:block;font:700 17px/1.25 var(--text,"Bricolage Grotesque"),sans-serif;color:#F2EDE3}
+#pkgl .pkgl-ln small{display:block;margin-top:4px;font:400 15px/1.42 var(--text,"Bricolage Grotesque"),sans-serif;color:#D5CEC2}
+#pkgl .pkgl-lni,#pkgl .pkgl-lnp{display:flex;gap:14px;align-items:flex-start}
+#pkgl .pkgl-ln>span{flex:1;min-width:0}
+#pkgl .pkgl-lni>i{flex:none;width:40px;height:40px;border-radius:10px;background:rgba(242,237,227,.1);display:grid;place-items:center}
+#pkgl .pkgl-lni svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pkgl .pkgl-ln em{flex:none;font:700 15px/1.4 var(--text,"Bricolage Grotesque"),sans-serif;font-style:normal;color:#F0CD5F}
+#pkgl .pkgl-lnp img{flex:none;width:118px;height:100px;object-fit:cover;border-radius:10px}
+#pkgl .pkgl-lnp u{display:block;margin-bottom:3px;text-decoration:none;font:700 13px/1.25 var(--text,"Bricolage Grotesque"),sans-serif;color:#F0CD5F}
+#pkgl .pkgl-lnn{margin:0;padding:16px 20px 4px;border-top:1px solid rgba(242,237,227,.1);font:400 15px/1.45 var(--text,"Bricolage Grotesque"),sans-serif;color:#D5CEC2}
+#pkgl .pkgl-btns{display:flex;gap:10px;padding:14px 20px 28px}
+#pkgl .pkgl-btns button{flex:1;min-height:50px;border-radius:6px;border:1.5px solid rgba(242,237,227,.5);background:none;color:#F2EDE3;font:700 15px/1.1 var(--text,"Bricolage Grotesque"),sans-serif;cursor:pointer}
+#pkgl .pkgl-btns .g{background:#F0CD5F;border-color:#F0CD5F;color:#1D1815}
+#pkgl .pkgl-emb .pkgl-prs{width:20px!important;height:20px!important;flex:none}
