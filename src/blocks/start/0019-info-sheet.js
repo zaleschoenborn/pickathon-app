@@ -1,5 +1,5 @@
 /* INFO SHEET: the one info pop-up for the whole site (Zale, Dec 25 22:10 "Yes, Tickets' version everywhere"; owned by Design: Sitewide Rules).
-   The cover invites, the drawer browses, the Info Sheet explains. Rules: work/design_studio/page_kinds_ruling_dec25_draft1.md. Looks: .ds-info in 0006.
+   The cover invites, the drawer browses, the Info Sheet explains. Rules: work/design_studio/page_kinds_ruling_dec25_draft1.md. Looks: 0025. Loads with the "cover" page group; from any other page call window.__pkPagesLoad('cover', fn) first.
    Phone: a bottom sheet. Computer (1024+): a side sheet from the right. It replaces the unused .ds-sheet. No page builds its own copy.
 
    pkInfoSheet.open({
