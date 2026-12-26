@@ -55,7 +55,7 @@
     '.s1op.ss-27.cv .ss-r .ssn.cvon:not(#z#z#z#z#z#z#z){font-size:clamp(13px,calc(var(--zt,20)*.62px),19px)!important;margin:0!important}' +
     '@media (min-width:900px){.d1op.ss-27.cv .ss-r .ssn.cvon:not(#z#z#z#z#z#z#z){font-size:clamp(18px,calc(var(--zt,20)*.95px),30px)!important;margin:0!important}}' +
     /* the sheet edge under the phone cover (Zale Dec 23 14:34): the first row is there to be seen at rest, gray and dim, and comes up to full color as the sheet is pulled (--cv 0 to 1). One faded treatment, no tint taken from the photo. */
-    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z#z#z){filter:grayscale(calc((1 - var(--cv,0))*.9)) brightness(calc(.74 + var(--cv,0)*.26))!important;opacity:var(--cv,0)!important}' +
+    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z#z#z){filter:grayscale(calc((1 - var(--cvk,0))*.9)) brightness(calc(.74 + var(--cvk,0)*.26))!important;opacity:calc(2*var(--cvk,0) - 1)!important}' +   /* Dec 26: the strip's words go first, then the list comes, so the two never lie over each other */
     /* computer: the strip under the photo is the handle and the same one line; the list waits below the window's edge, no cropped tiles (Dec 24) */
     '@media (min-width:900px){.d1lu.cv:not(.cv1)>*:not(.d1b):not(#z#z#z#z){top:0!important}' +
     '.d1b.cv>.d1pk:not(#z#z#z){position:absolute;left:var(--d1g,64px);top:0;height:100%;max-height:72px;margin:0;display:flex;align-items:center;font:400 20px/1 var(--display,"Pickathon 2014",sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#F2EDE3;white-space:nowrap;pointer-events:none;opacity:calc(1 - var(--cv,0));visibility:visible}' +

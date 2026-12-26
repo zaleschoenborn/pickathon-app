@@ -294,7 +294,7 @@
       if (!r) return;
       try {
         own = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).filter(function (n) {
-          return !bar.contains(n) && n.closest && n.closest('button,a[href],[role=button],input');
+          return !bar.contains(n) && n.closest && !n.closest('.cp') && n.closest('button,a[href],[role=button],input');   /* a Cover Page (0023) keeps this row for these buttons: what scrolls under its header is covered */
         })[0];
         /* Lineup & Watch pages draw inside a shadow root (and some pages in a frame): look inside those too */
         if (!own) {
