@@ -13,6 +13,7 @@ site_manifest.json, then write those files as one commit. Pictures are never dow
 Stops when the working folder has changes that are not committed.
 """
 import argparse, json, os, shutil, subprocess, sys, tempfile
+from split_artists import split
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TEXT = ('.html', '.htm', '.js', '.mjs', '.json', '.css', '.svg', '.webmanifest', '.txt', '.xml')
@@ -27,6 +28,16 @@ rm -rf _site/tools/publish; touch _site/.nojekyll
 n=$(find _site -type f | wc -l); echo "site files: $n"
 [ "$n" -gt 10000 ] || { echo "too few files, stopping"; exit 1; }
 '''
+
+
+# How long browsers may keep a file without asking again. Code is always asked for with its build number (?v=5842), so it may stay.
+# Pictures can be replaced under the same name, so they are used at once and rechecked quietly after a day. Everything else (the page,
+# data, lx/) is checked every time, as before.
+HEADERS = ''.join('%s\n  Cache-Control: %s\n' % (p, c) for paths, c in (
+    (('/pages/*', '/lx/lx.js', '/focus.js', '/fonts/*'), 'public, max-age=2592000, immutable'),
+    (('/i/*', '/m/*', '/pf/*', '/pp/*', '/ss/*', '/reel/*', '/alum/*', '/amen/*', '/ic/*', '/ic2/*', '/ic3/*', '/nb-logos/*',
+      '/tools/lineup_2027_r1/img/*', '/tools/lineup_2027_r1/previews/*'), 'public, max-age=86400, stale-while-revalidate=2592000'),
+) for p in paths)
 
 
 def git(*a, inp=None, env=None):
@@ -87,7 +98,14 @@ def main():
         print('compare with what %s published: %d files then, %d now; missing %d, added %d, different %d' % (a.compare, len(was), len(site), len(gone), len(new), len(diff)))
         for t, l in (('missing', gone), ('added', new), ('different', diff)):
             for p in l[:15]: print('  ', t, p)
-    extra = {'tools/publish/site_files.sh': SITE_FILES, 'BUILT_FROM.txt': 'Built site, build %s. Do not edit here: the source is main, commit %s.\n' % (ver.get('build'), src),
+    # one small file per artist, made here only (the letter files stay for phones still running an older build)
+    small = split(lambda p: git('cat-file', 'blob', site[p][1]).decode(), pub)
+    tmp = tempfile.mkdtemp(); names = sorted(small)
+    for n, p in enumerate(names): open(os.path.join(tmp, str(n)), 'w', encoding='utf-8').write(small[p])
+    ids = git('hash-object', '-w', '--no-filters', '--stdin-paths', inp='\n'.join(os.path.join(tmp, str(n)) for n in range(len(names))).encode()).decode().split()
+    shutil.rmtree(tmp); site.update({p: ('100644', i) for p, i in zip(names, ids)})
+    print('artist files:', len(names))
+    extra = {'tools/publish/site_files.sh': SITE_FILES, '_headers': HEADERS, 'BUILT_FROM.txt': 'Built site, build %s. Do not edit here: the source is main, commit %s.\n' % (ver.get('build'), src),
              '.github/workflows/publish.yml': git('show', 'HEAD:.github/workflows/publish.yml').decode()}
     out = dict(site)
     for p, t in extra.items(): out[p] = ('100755' if p.endswith('.sh') else '100644', git('hash-object', '-w', '--stdin', inp=t.encode()).decode().strip())

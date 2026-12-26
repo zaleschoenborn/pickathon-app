@@ -1,5 +1,6 @@
-/* Artist pages, timelines and hooks: window.pkArtist loads them from letter bundles (lx/artists/s.json holds every artist starting with s).
-   Built by tools/lineup_2027_r1/build/pack_artists.py. Every screen that shows an artist page or timeline asks here; nothing fetches lx/a or lx/tl. */
+/* Artist pages, timelines and hooks: window.pkArtist loads one small file per artist, lx/artist/<slug>.json ({p: page html, t: timeline}).
+   The source keeps them together by first letter (lx/artists, lx/timelines; tools/lineup_2027_r1/build/pack_artists.py); the release step
+   cuts them apart (tools/publish/split_artists.py). On your own computer there are only letter files, so those are read instead. Every screen that shows an artist page or timeline asks here; nothing fetches lx/a or lx/tl. */
 (function () {
   var files = {};   // each bundle file is fetched once and shared
 
@@ -10,6 +11,14 @@
         .catch(function () { delete files[url]; return {}; });   // offline or missing: answer empty now, try again next time
     }
     return files[url];
+  }
+
+  var LOCAL = /^(localhost|127\.)/.test(location.hostname);
+  // what: 'p' the page, 't' the timeline
+  function one(slug, what) {
+    if (LOCAL)
+      return load('lx/' + (what === 'p' ? 'artists' : 'timelines') + '/' + letter(slug) + '.json').then(function (b) { return b[slug]; });
+    return load('lx/artist/' + encodeURIComponent(slug) + '.json').then(function (b) { return b[what]; });
   }
 
   // a key's bundle is its first letter; digits share 0.json (pack_artists.py uses the same rule)
@@ -26,8 +35,8 @@
       if (slug.indexOf('farm-') === 0) {   // the Farm's own listing pages are still one file each (tools/places_r1/make_listing_pages.py)
         return fetch('lx/a/' + slug + '.html').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; });
       }
-      return load('lx/artists/' + letter(slug) + '.json').then(function (b) {
-        var p = b[slug] || '';
+      return one(slug, 'p').then(function (p) {
+        p = p || '';
         // a short value with no tag is a pointer: another spelling of the act holds the real slug ('thewarondrugs' -> 'warondrugs')
         if (p && p.length < 120 && p.charAt(0) !== '<' && p !== slug) return window.pkArtist.page(p);
         return p;
@@ -37,8 +46,7 @@
     timeline: function (key) {
       var slug = slugOf(key);
       if (!slug) return Promise.resolve(null);
-      return new Promise(window.__lxAfterHero || function (f) { f(); }).then(function () { return load('lx/timelines/' + letter(slug) + '.json'); }).then(function (b) {
-        var t = b[slug];
+      return new Promise(window.__lxAfterHero || function (f) { f(); }).then(function () { return one(slug, 't'); }).then(function (t) {
         if (typeof t === 'string' && t !== slug) return window.pkArtist.timeline(t);   // a second page of the same act points at the first
         return t && typeof t === 'object' ? t : null;
       });

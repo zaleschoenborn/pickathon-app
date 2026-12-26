@@ -286,7 +286,10 @@
         sy = t.clientY;
         st = Date.now();
         moved = false;
-        stopTap = Date.now() - lastScroll < 260 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target)));
+        /* Dec 25 20:07 (Zale: the first tap on a Home video does nothing, the second works): a moving surface sends a scroll every frame, so a
+           row that has been quiet for an eighth of a second when the finger lands has stopped, and the tap is meant. A tap that stops a
+           flying page is dropped by the browser itself. */
+        stopTap = Date.now() - lastScroll < 125 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target)));
         tdn = Date.now();
       },
       { capture: true, passive: true }
@@ -316,7 +319,7 @@
         /* R3.5: only real play controls; the year page's 'Who played 2013' section matched "Play" and swallowed every tap in the lineup */ if (
           pv &&
           !bad &&
-          (Date.now() - lastScroll < 450 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target))) || Date.now() - tdn < 20)   /* Dec 21 15:13 (Zale: "I clicked play, but it didn't go"): only a scroll of the surface under the finger doubts a play tap; a strip scrolling by itself elsewhere no longer swallows it */
+          Date.now() - tdn < 20 /* no finger is that quick; whether the page was still moving is settled when the finger lands (stopTap) */
         )
           bad = true;
         st = 0;

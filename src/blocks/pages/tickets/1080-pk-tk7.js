@@ -4242,6 +4242,7 @@
     document.documentElement.classList.toggle('pk-tkframe', !!(TKF.home || TKF.page));
     /* the tab bar may hide with the frame, which changes the room; refit once it has */
     if (was !== document.documentElement.classList.contains('pk-tkframe')) setTimeout(hm8FitSoon, 80);
+    if (was && !document.documentElement.classList.contains('pk-tkframe') && window.__pkHomeRefit) setTimeout(window.__pkHomeRefit, 0);
     /* Dec 24: and when the frame comes on, the panel settles flush at the top (Home's pin), so Continue is on screen */
     if (!was && document.documentElement.classList.contains('pk-tkframe'))
       setTimeout(function () {
@@ -5229,8 +5230,9 @@
       /* the app's own frame (the box around header, page and tabs) never scrolls; a scrollIntoView can slide it (Dec 11) */
       for (var a = n.parentElement; a && a !== document.body && a !== H; a = a.parentElement) if (a.scrollTop > 0) a.scrollTop = 0;
     }
-    H.style.setProperty('--pk-navh', h + 'px');
-    H.classList.toggle('pk-navb', h > 0);
+    /* only when it changed: this runs on every frame of a scroll (Dec 25, site_qa-79) */
+    if (H.style.getPropertyValue('--pk-navh') !== h + 'px') H.style.setProperty('--pk-navh', h + 'px');
+    if (H.classList.contains('pk-navb') !== h > 0) H.classList.toggle('pk-navb', h > 0);
   }
   var navT = 0;
   function navSoon() {

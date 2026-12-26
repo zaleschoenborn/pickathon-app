@@ -43,6 +43,12 @@ const A = '<!--FIRST-SCREEN-->',
     const ph = r.querySelector('.h2-oh-ph');
     if (ph) ph.insertAdjacentHTML('afterbegin', '<img class="h2-hf is-on" id="pk-h0" alt="" fetchpriority="high" decoding="async">');
     r.querySelectorAll('[aria-live]').forEach((e) => (e.textContent = ''));
+    /* the browser fetches every <img src> it reads, even in a copy that is thrown away on other pages; the gate (shell.html) turns
+       data-fs back into src only when the visit starts on Home */
+    r.querySelectorAll('img[src]').forEach((e) => {
+      e.setAttribute('data-fs', e.getAttribute('src'));
+      e.removeAttribute('src');
+    });
     return r.innerHTML;
   });
   /* the styles those elements use: every rule (inside @media/@supports too) whose selector matches one of them, plus fonts and

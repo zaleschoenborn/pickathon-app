@@ -3317,7 +3317,8 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  /* not "contain" (Dec 25): that swallowed every swipe on the day tiles, even with nothing to scroll in here, so Home stood still */
+  overscroll-behavior: auto;
   scrollbar-width: none;
 }
 #pkh2 .h2-s6-t8 #tk7.t7-hm .t8-body::-webkit-scrollbar {
@@ -3365,7 +3366,7 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
     flex: 0 1 auto;
     min-height: 0;
     overflow-y: auto;
-    overscroll-behavior: contain;
+    overscroll-behavior: auto;
     /* Dec 23 (Zale 17:07: many buyers are older, keep it clear): when the choices do scroll, a slim scroll bar shows it (1068 styles it) */
     scrollbar-width: thin;
   }
