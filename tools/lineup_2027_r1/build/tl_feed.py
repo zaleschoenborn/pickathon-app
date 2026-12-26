@@ -94,7 +94,10 @@ def newest(pattern):
 
 
 CP = os.path.join(HERE, 'ledger', 'career_points.csv')
-RS = newest('stream/room_steps_*.csv')
+RS = newest('stream/room_steps_all_*.csv')
+# single steps held until Artist Classification confirms the act headlined there (mailed Dec 26); empty the file to release them
+_RH = os.path.join(HERE, 'stream', 'room_steps_hold.csv')
+ROOM_HOLD = {(r['art_id'], r['date'], r['tier']) for r in csv.DictReader(open(_RH, encoding='utf-8'))} if os.path.exists(_RH) else set()
 SC = newest('stream/shelf_copy_*.csv')
 # facts about someone else with the same name, until Artist Classification's export drops them (art_id, fact_id, why)
 _NT = os.path.join(HERE, 'stream', 'not_this_act_facts.csv')
@@ -294,6 +297,7 @@ def build(art, name, slug, pts, rooms, copy):
     rm = []
     for r in sorted(rooms.get(art, []), key=lambda r: (r['date'], TIERS.index(r['tier']) if r['tier'] in TIERS else 9)):
         if r['tier'] not in TIERS or r['kind'] != 'first_reach': continue
+        if (art, r['date'], r['tier']) in ROOM_HOLD: continue
         if first_rec and r['date'][:4] < first_rec: continue   # Dec 26 (design_studio-1299): no room step before the act's first record
         # Dec 22 (artist_classification-436, Sharon Van Etten): a first reach counts as a step only when the act's typical top room
         # (year_tier) reaches that tier in that year or later. A one-off peak, often a support slot or a shared bill, is not a step.

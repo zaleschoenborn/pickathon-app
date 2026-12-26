@@ -6,6 +6,8 @@ by section. A section with the same films in the same order takes the new words 
 picture spots changed stays as committed, and so does "If you like" (its words are about other acts). Pages Lineup took out (OUT) stay out.
 Run from the repository root after pack_artists.py."""
 import collections, glob, json, re, subprocess
+import os
+BASE = os.environ.get('PK_KEEP_FROM', 'HEAD')   # the commit whose pictures and films stay
 git = lambda *a: subprocess.run(['git', *a], capture_output=True, text=True).stdout
 TAG = re.compile(r'<img\b[^>]*>|url\([^)]+\)|data-(?:im|img|ph|photo|poster)="[^"]*"')
 FILM = re.compile(r'data-(?:u|clip)="([^"]*)"')
@@ -32,13 +34,13 @@ def words(old, new, slug):
 
 
 for p in sorted(glob.glob('lx/artists/*.json')):
-    o, n = json.loads(git('show', 'HEAD:' + p) or '{}'), json.load(open(p, encoding='utf-8'))
+    o, n = json.loads(git('show', BASE + ':' + p) or '{}'), json.load(open(p, encoding='utf-8'))
     n = {k: words(o[k], h, k) if k in o and o[k] != h else h for k, h in n.items() if k not in OUT}
     json.dump(n, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 # the timelines carry each visit's picture, film and sets from the page: the committed ones stay with them
 back = 0
 for p in sorted(glob.glob('lx/timelines/*.json')):
-    o, n = json.loads(git('show', 'HEAD:' + p) or '{}'), json.load(open(p, encoding='utf-8'))
+    o, n = json.loads(git('show', BASE + ':' + p) or '{}'), json.load(open(p, encoding='utf-8'))
     for k, t in n.items():
         if not isinstance(t, dict) or not isinstance(o.get(k), dict): continue
         was = {b['date']: b for b in o[k]['beats'] if b['kind'] == 'pickathon'}
