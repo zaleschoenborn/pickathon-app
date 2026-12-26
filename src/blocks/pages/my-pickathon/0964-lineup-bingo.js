@@ -208,9 +208,14 @@
     }
   }
   /* the nine squares, one scheme for all: cream with plum letters, gold for YOU and for a right guess; used here and on a friend's page (0962) */
-  function cover(out) {
-    var big = window.innerWidth > 899;
-    return '<div class="bi-ph" style="background-image:url(' + (out ? (big ? 'i/318.jpg' : 'm/hero-paddock-2025-lanterns.jpg') : big ? 'i/r3-home-hero.jpg' : 'm/hero-paddock-2024-crowd.jpg') + ')"></div>';
+  /* which photo sits behind the title, phone then computer: the crowd, the Paddock lanterns on lineup day, the Courtyard for the weekend */
+  var PHOTO = {
+    crowd: ['m/hero-paddock-2024-crowd.jpg', 'i/r3-home-hero.jpg'],
+    lanterns: ['m/hero-paddock-2025-lanterns.jpg', 'i/318.jpg'],
+    courtyard: ['m/hero-courtyard-2026-lotus.jpg', 'i/hr07-courtyard-farm-2026.jpg'],
+  };
+  function cover(k) {
+    return '<div class="bi-ph" style="background-image:url(' + PHOTO[k][window.innerWidth > 899 ? 1 : 0] + ')"></div>';
   }
   /* letters as large as the longest word allows, from the poster letters' own widths (hundredths of the type size, A to Z then 0 to 9), so a name fills its square and never breaks */
   var WIDE = '70 60 67 62 58 57 69 67 31 54 65 61 73 63 70 61 72 60 57 60 69 53 77 70 51 66 70 28 57 54 62 59 61 53 47 58'.split(' ').map(Number);
@@ -275,7 +280,7 @@
       LU = o.lock ? lineup() : null,
       R = LU ? score(o.c, LU) : null;
     var h =
-      cover(!!R) +
+      cover(R ? 'lanterns' : 'crowd') +
       '<div class="bi-in"><div class="bi-t"><div class="bi-h" role="heading" aria-level="2">' +
       (R ? (R.bingo ? 'Bingo!' : 'You called ' + R.n + ' of 8') : o.lock && !o.chg ? 'You’re in' : 'Lineup bingo') +
       '</div><p class="bi-s">' +
@@ -295,7 +300,7 @@
       h +=
         share +
         (R
-          ? ''
+          ? '<button type="button" class="bi-b o" data-bi="five">Pick my 2027 five</button>'
           : '<p class="bi-m">' +
             (o.em ? 'We’ll email <b>' + esc(o.em) + '</b> your score when the lineup is out. ' : '') +
             '<button type="button" class="bi-l" data-bi="change">Change my card →</button></p>');
@@ -405,6 +410,7 @@
     var o = load(),
       k = b.dataset.bi;
     if (k === 'share') return window.__pkStage && window.__pkStage.share('bingo');
+    if (k === 'five') return window.__pkApp && window.__pkApp.go('lineup');
     if (k === 'tix') return window.__pkApp && window.__pkApp.go('tickets');
     if (k === 'change' && o.lock && !lineup()) {
       o.chg = true;

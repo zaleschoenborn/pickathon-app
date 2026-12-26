@@ -135,7 +135,7 @@
       LU = K.lineup(),
       R = LU ? K.score(c, LU) : null;
     return (
-      K.cover(!!R) +
+      K.cover(R ? 'lanterns' : 'crowd') +
       '<div class="bi-in"><div class="bi-t"><div class="bi-h" role="heading" aria-level="1">' +
       own +
       ' guesses.' + (R ? '' : ' What are yours?') + '</div><p class="bi-s">' +

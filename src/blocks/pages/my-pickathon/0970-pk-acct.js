@@ -2050,6 +2050,14 @@
     none: null,
   };
   window.__pkAcct = {
+    /* how many passes the fan could give now, and the sheet that gives one; read by the weekend five (0966) */
+    giveable: function () {
+      return giftable().length;
+    },
+    give: function () {
+      var i = giftable()[0];
+      if (i !== undefined) openSheet('give', { mode: 'give', i: i, sel: [i], chg: '', f: { pk: true } });
+    },
     sample: function (k) {
       if (k === 'out') {
         ME = null;
