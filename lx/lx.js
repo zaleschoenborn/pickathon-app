@@ -231,9 +231,14 @@
     var yl = Object.keys(ys).sort().reverse();
     return { list: L, label: vn + ' · Pickathon ' + y, yr: yl.length < 2 ? null : pill2(vn, yl, y, sh), ctx: wserCtx(sh, y), i0: i0 };
   };
-  /* on the Farm's front nothing plays yet, so the 220 KB table waits until the page has settled or the first touch (Dec 25) */
-  var weEarly = function () { try { weLoad(function () {}); } catch (x) {} };
-  if (/^#\/neighborhoods/.test(location.hash)) { var weT = setTimeout(weEarly, 9000); window.addEventListener('pointerdown', function () { clearTimeout(weT); weEarly(); }, { once: true, capture: true, passive: true }); } else weEarly();   /* load the episode table early so the answer is ready at the first tap */
+  /* the episode table (about 200 KB on the wire) has to be here by the first tap on a video, but nothing on the first screen reads it. It comes at the first
+     touch, wheel or key (not scroll: pages scroll themselves as they open), or once the page has loaded and gone quiet, whichever is first (Dec 25, site_build-548); until then it held up the opening photo */
+  (function () {
+    var done = 0, EV = ['pointerdown', 'touchstart', 'wheel', 'keydown'], go = function () { if (done) return; done = 1; EV.forEach(function (t) { removeEventListener(t, go, true); }); try { weLoad(function () {}); } catch (x) {} };
+    EV.forEach(function (t) { addEventListener(t, go, { capture: true, passive: true }); });
+    var quiet = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else go(); }, 3000); };
+    if (document.readyState === 'complete') quiet(); else addEventListener('load', quiet, { once: true });
+  })();
   function pill2(vn, yl, cur, sh) { return { ys: yl, cur: String(cur), peek: function (yy) { var q = wseason(vn, yy); var sy = (WE.sh[sh].sea || {})[yy] || {}; return pkPeek(q && q.list, sy.h, sy.p); }, pick: function (yy) { var q = wseason(vn, yy); return { list: q.list, label: WE.sh[sh].t + ' · Pickathon ' + yy, yr: pill2(vn, yl, yy, sh), ctx: wserCtx(sh, yy) }; } }; }
   function aCtx(A, y) {
     var yi = A.ys.indexOf(y);

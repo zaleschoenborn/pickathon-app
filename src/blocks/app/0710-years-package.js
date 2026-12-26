@@ -5374,6 +5374,16 @@ class Component extends DCLogic {
           if (self.state.archTab) self.setState({ archTab: false });
           var cur = self._curTab;
           if (k === 'home' && SEA !== 'fest') {
+            /* Dec 25 (planning_hub-600): an unfinished order opens straight from the page you're on. Going by way of Home put Home
+               behind the first step, so Back from Days never returned to Lineup, the Farm or a past summer. */
+            if (window.__pkTkHalf && window.__pkTkHalf()) {
+              if (self.state.menu) self.setState({ menu: false });
+              if (!/^#\/tickets\//.test(window.location.hash)) {
+                window.__pkTkIn = 1;
+                window.location.hash = '#/tickets/days';
+              }
+              return;
+            }
             self.reset(k);
             setTimeout(function () {
               if (window.__pkToStep3) window.__pkToStep3();
