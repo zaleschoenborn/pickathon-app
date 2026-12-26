@@ -159,14 +159,14 @@
   function day(id) { var sec = G().day && G().day(id); if (!sec || !W) return; var top = W.sc.scrollTop + sec.getBoundingClientRect().top - (phone() ? W.B.getBoundingClientRect().bottom + 8 : W.g.getBoundingClientRect().top + W.B.offsetHeight + W.dr.offsetHeight + 10); W.sc.scrollTo({ top: top, behavior: 'smooth' }); }
   /* the list's heading word and what its rows are called (Zale Dec 21 23:59: vendors, makers, practices, causes; Dec 23: Schedule, Lineup or Builds) */
   function words(s) {
-    var e = s.e || '';
+    var e = s.e || '', w9 = G().words && G().words(); if (w9) return w9;   /* the Farm's own lists name themselves: At the bar, Arriving here */
     return /Art|Archit/.test(e) ? ['Builds', 'build', 'builds'] : /Mission/.test(e) ? ['Causes', 'cause', 'causes'] : /Sustain/.test(e) ? ['Practices', 'practice', 'practices']
       : s.timed ? ['Schedule'].concat(/Well|Family/.test(e) ? ['event', 'events'] : ['set', 'sets']) : /Food/.test(e) ? ['Lineup', 'vendor', 'vendors'] : /Craft/.test(e) ? ['Lineup', 'maker', 'makers'] : ['Lineup', '', ''];
   }
   function cap() {
     if (S().mode === 'place') return words(S())[0];
     var s = S(); if (s.mode === 'front') return ''; var ls = W.lu.getAttribute('data-dsh') || '';
-    if (s.mode === 'xp') { var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJs' : /Archit/.test(s.e || '') ? 'art' : (s.e || '').toLowerCase(); return /Sustain/.test(s.e || '') ? 'Practices' : nm ? nm + ' ' + g : ls; }   /* Sustainability belongs to the whole festival (Zale Dec 20 20:44): no neighborhood named until one is picked */   /* the shelf names the neighborhood in the photo, in the title's own words: "Woods music", never schedule */
+    if (s.mode === 'xp') { var c9 = G().cap && G().cap(); if (c9) return c9; var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJs' : /Archit/.test(s.e || '') ? 'art' : (s.e || '').toLowerCase(); return /Sustain/.test(s.e || '') ? 'Practices' : nm ? nm + ' ' + g : ls; }   /* Sustainability belongs to the whole festival (Zale Dec 20 20:44): no neighborhood named until one is picked */   /* the shelf names the neighborhood in the photo, in the title's own words: "Woods music", never schedule */
     return s.timed ? ls : ls.replace(/ schedule$/i, ' lineup');
   }
   window.__s1Farm = function (g, C, sc, hero, front) {
