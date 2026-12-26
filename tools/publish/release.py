@@ -114,9 +114,10 @@ def main():
     t = git('write-tree', '--missing-ok', env=env).decode().strip()
     live = git('rev-parse', a.live).decode().strip()
     c = git('commit-tree', t, '-p', live, '-m', 'Build %s, made from main %s' % (ver.get('build'), src[:8])).decode().strip()
-    # films and words that must never be published (one per line in withheld.txt; Zale, Dec 26: the Rosali 2025 rough cut)
-    bad = subprocess.run(['git', 'grep', '-l', '-i', '-F', '-f', 'tools/publish/withheld.txt', c, '--', '*.json', '*.js', '*.html'], cwd=ROOT, capture_output=True, text=True).stdout.split()
-    if bad: sys.exit('NOT RELEASED: withheld items (tools/publish/withheld.txt) are in ' + ', '.join(b.split(':', 1)[1] for b in bad[:8]))
+    # films that must never be published: ids in withheld.txt, and any film titled "do not release" (Zale, Dec 26: the Rosali 2025 rough cut)
+    look = lambda *q: subprocess.run(['git', 'grep', '-l', '-i', '-F', *q], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    bad = look('-f', 'tools/publish/withheld.txt', c, '--', '*.json', '*.js', '*.html') + look('-e', 'do not release', c, '--', '*.json')
+    if bad: sys.exit('NOT RELEASED: withheld films (tools/publish/withheld.txt, or titled do not release) are in ' + ', '.join(b.split(':', 1)[1] for b in bad[:8]))
     git('branch', '-f', 'gh-pages-next', c)
     print('gh-pages-next = %s: build %s from main %s, %d site files. Not pushed.' % (c[:8], ver.get('build'), src[:8], len(site)))
 
