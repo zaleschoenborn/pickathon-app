@@ -967,7 +967,9 @@ class Component extends DCLogic {
         }
         return o;
       };
-      var onHome = !/^#\/?[^\/?#]/.test(location.hash || '');
+      var onHome =
+        !/^#\/?[^\/?#]/.test(location.hash || '') ||
+        /^#\/neighborhoods$/.test(location.hash); /* Dec 25: the Farm's front draws from the first file too, so it no longer waits 2 seconds for stories and videos it doesn't show */
       var core = getData('data.rt.json' /*PK_DATA*/),
         more = onHome ? null : getData('data.rt2.json');
       Promise.all([core, more])

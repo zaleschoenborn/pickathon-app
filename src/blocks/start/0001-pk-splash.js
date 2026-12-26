@@ -72,7 +72,9 @@
       /* Dec 17 (user_testing): full-screen pages (the Farm, Lineup, Watch, years, artists, Tickets, My Pickathon) hide the footer, so its
          box sits at 0 and the wait ran its full 6 s: every shared link except Home sat on this screen ~7 s. A footer with no box is done. */
       if (f && !f.getClientRects().length) top = 1e9;
-      if (top > innerHeight * 0.8 || Date.now() - t1 > 6000) {
+      /* Dec 25: the Farm draws once its map code is here; the logo stays until then, never a blank page in between */
+      var farm = /^#\/neighborhoods/.test(location.hash) && !window.__pkPlaces;
+      if ((top > innerHeight * 0.8 && !farm) || Date.now() - t1 > 6000) {
         clearInterval(w);
         requestAnimationFrame(finish);
         return 1;
