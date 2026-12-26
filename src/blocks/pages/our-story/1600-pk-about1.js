@@ -7,10 +7,10 @@
   var D = null, ORDER = ['story', 'contact', 'press', 'neighbors'];
   function svg(p) { return '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
   var ICON = {
-    story: svg('<path d="M5 19 20 6l15 13M9 16v18h22V16"/><path d="M20 29.500l-5.200-5a3.100 3.100 0 0 1 4.400-4.400l.8.8.8-.8a3.100 3.100 0 0 1 4.400 4.400z"/>'),
-    contact: svg('<rect x="5" y="9" width="30" height="22" rx="3"/><path d="M6 11l14 11 14-11"/>'),
-    press: svg('<path d="M5 8h23v24H9a4 4 0 0 1-4-4z"/><path d="M28 15h7v13a4 4 0 0 1-8 0M10 14h13M10 20h13M10 26h8"/>'),
-    neighbors: svg('<path d="M4 19 13 11l9 8v14H4zM10 33v-8h6v8"/><path d="M22 14l5-5 9 8v16H22M27 23h4"/>')
+    story: svg('<g data-pki="our_story" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M2.5 11.5 12 3.5l9.5 8"/><path d="M5 10v11h14V10"/><path fill="currentColor" stroke-width="1" d="M12 18l-3.2-3.1a2 2 0 0 1 3.2-2.3 2 2 0 0 1 3.2 2.3z"/></g>'),
+    contact: svg('<g data-pki="contact" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 8l2.5-2.5h13L21 8v8l-2.5 2.5h-13L3 16z"/><path d="M4 7.3 12 13.5l8-6.2"/></g>'),
+    press: svg('<g data-pki="press" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 4.5h13.5v15.5H5L3 18z"/><path d="M16.5 9.5H21V18l-2 2h-2.5"/><path d="M6.7 9h6M6.7 13.3h6"/></g>'),
+    neighbors: svg('<g data-pki="neighbors" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M2.5 13 7.7 8.5l5.2 4.5v7H2.5z"/><path d="M12 7.5 16 4l5.5 4.8V20h-4.6"/></g>')
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function app() { return window.comp || window.__pkApp || null; }

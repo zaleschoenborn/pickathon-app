@@ -316,7 +316,7 @@
     var im = a.querySelector('img'), lg = a.classList.contains('lg'), d = a.dataset;
     var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var p = document.createElement('section'); p.className = 'nmp'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', d.an || '');
-    p.innerHTML = '<div class="nmp-in"><button type="button" class="nmp-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+    p.innerHTML = '<div class="nmp-in"><button type="button" class="nmp-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="close" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button>' +
       '<div class="nmp-pic' + (lg ? ' lg' : '') + '">' + (im ? '<img alt="" src="' + esc(im.getAttribute('src')) + '" style="' + esc(im.getAttribute('style') || '') + '">' : '<span class="nmp-n">' + esc(d.an) + '</span>') + '</div>' +
       '<div class="nmp-tx"><p class="nmp-k">' + esc(d.nml) + ' \u00b7 Pickathon ' + esc(yr) + '</p><h2>' + esc(d.an) + '</h2>' + (d.nmk && d.nmk !== d.nml ? '<p class="nmp-kind">' + esc(d.nmk) + '</p>' : '') +
       (d.nmp ? '<p class="nmp-at"><b>Pouring at</b> ' + esc(d.nmp) + '</p>' : '') + (d.nmb ? '<p class="nmp-b">' + esc(d.nmb) + '</p>' : '') +
@@ -335,7 +335,7 @@
     if (!/^(y\d{4}|a\/)/.test(key)) return;
     var st = window.__pkSt, s = st && st.stack || [], prev = s.length > 1 ? s[s.length - 2] : null, lab = !prev || (prev.r === 'lineup' && prev.arch) ? 'Archive' : prev.r === 'past' ? String(prev.y || 'Back') : 'Back';
     var ph = root.querySelector('.phone'); if (!ph || ph.querySelector('.lx-bk')) return;
-    ph.insertAdjacentHTML('afterbegin', '<div class="lx-bk"><button type="button" class="lx-bk-b" aria-label="Back to ' + lab + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + lab + '</button></div>');
+    ph.insertAdjacentHTML('afterbegin', '<div class="lx-bk"><button type="button" class="lx-bk-b" aria-label="Back to ' + lab + '"><svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="back" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg>' + lab + '</button></div>');
     ph.querySelector('.lx-bk-b').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); back(); });
   }
 
@@ -1079,7 +1079,7 @@ function pkPick(box, opt) {
     function hoodOf(D, z) { var h = ''; (D.stages || []).forEach(function (x) { if (x.id === z.st) h = x.h; }); h = h || SPOT[z.st] || ''; return h && D.hoods && D.hoods[h] ? h : ''; }
     function rows27() { var D = D27(); if (!D) return []; return (D.sets || []).filter(function (z) { return z && z.s && z.d; }).map(function (z) { return { z: z, h: hoodOf(D, z) }; }).filter(function (q) { return q.h; }); }
     function swOn() { return chips.filter(function (c) { return c.classList.contains('on'); }).map(function (c) { return c.dataset.sl; }); }
-    var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+    var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="follow" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 3.7l2.5 5.4 5.9.7-4.4 4 1.2 5.9L12 16.8l-5.2 2.9L8 13.8l-4.4-4 5.9-.7z"/></g></svg>';
     function starB(D, q, nm) { var z = q.z; var x = { t: nm, d: dnL(z.d, 1) + ' ' + t12((z.s || '').split(' ')[1]), hk: q.h, p: D.hoods[q.h].n, l: z.l, a: z.a }; return '<button type="button" class="pkpl-star" data-pkstar="set" data-id="' + esc(z.id) + '" data-x="' + esc(JSON.stringify(x)) + '" aria-pressed="false" aria-label="Star ' + esc(nm) + '">' + STAR + '</button>'; }
     function drawSch() {
       var D = D27(), R = rows27(); if (!D || !sch) { if (sch) sch.innerHTML = '<p class="lu27n">The schedule is loading.</p>'; return; }
@@ -1265,7 +1265,7 @@ function pkPick(box, opt) {
     // the style's place: "I want to see [Music] on [Friday]". The old controls stay in the page, hidden, and do the work underneath.
     if (lu.classList.contains('ss-lu27') && vw && sch && sgb) (function () {
       var bar = lu.querySelector('.ss-bar'), SB = document.createElement('div'); SB.className = 'lu27sb'; bar.insertBefore(SB, bar.firstChild); lu.classList.add('sb');
-      var IP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>', IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+      var IP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>', IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="schedule" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><circle cx="12" cy="12" r="8.7"/><path d="M12 7v5.3l3.6 2"/></g></svg>';
       var menu = null;
       function onC() { return chips.filter(function (c) { return c.classList.contains('on') && !c.hidden; }); }
       function cName(c) { return (c.firstChild && c.firstChild.textContent || c.textContent).trim(); }
@@ -1281,7 +1281,7 @@ function pkPick(box, opt) {
           (mus ? '' : '<button type="button" class="lu27cx" data-cx="1" aria-label="Back to Music">✕</button>') +
           (mus && sel ? '<span class="lu27in" aria-hidden="true">in</span><button type="button" class="lu27ch st" data-pk="st" aria-haspopup="listbox" aria-label="Style: ' + esc(sel.value || 'all styles') + '. Choose a style">' + esc(sel.value || 'All styles') + '<i aria-hidden="true">▾</i></button>' : '') + '</div>';
         // Dec 13 20:24-20:46 (Zale, one bar): on a phone the bar pins flush to the top and carries the bat and "The 2027 Lineup"
-        SB.innerHTML = '<button type="button" class="lu27bk" data-bk="1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+        SB.innerHTML = '<button type="button" class="lu27bk" data-bk="1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg></button>' +
           '<img class="lu27bat" src="logo27-bat-h.webp" alt="Pickathon 2027"><div class="lu27mid"><span class="lu27k">The 2027 Lineup</span></div>' +
           '<div class="lu27tg" role="tablist" aria-label="View"><button type="button" role="tab" data-tv="lu" class="' + (sc ? '' : 'on') + '" aria-selected="' + !sc + '">' + IP + '<span>Lineup</span></button>' +
           '<button type="button" role="tab" data-tv="sch" class="' + (sc ? 'on' : '') + '" aria-selected="' + sc + '">' + IC + '<span>Schedule</span></button></div>' + cr;
@@ -1383,7 +1383,7 @@ function pkPick(box, opt) {
     // The old controls stay in the page, hidden, and do the work underneath (chips, the style select, the view tabs).
     (function () {
       var y27 = lu.classList.contains('ss-lu27'), yr = y27 ? '2027' : (lu.dataset.y || ''), bdg = op && op.querySelector('.ss-bdg');
-      var IF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>', IP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>', IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+      var IF = '<svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="filter" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 8h8M17 8h3.5M3.5 16H7M12.5 16h8"/><circle cx="14.2" cy="8" r="2.6"/><circle cx="9.8" cy="16" r="2.6"/></g></svg>', IP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>', IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="schedule" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><circle cx="12" cy="12" r="8.7"/><path d="M12 7v5.3l3.6 2"/></g></svg>';
       var B = document.createElement('div'); B.className = 'lub' + (y27 ? ' y27' : '');
       B.innerHTML = '<div class="lub1"><span class="lub-y">' + (bdg ? '<img loading="lazy" src="' + bdg.getAttribute('src') + '" alt="">' : '') + '<b>' + yr + '</b></span>' +
         (y27 && vw ? '<div class="lub-sw" role="tablist" aria-label="View"><i class="lub-pl"></i><button type="button" role="tab" data-v="lu" aria-selected="true">' + IP + '<span>Lineup</span></button><button type="button" role="tab" data-v="sch" aria-selected="false">' + IC + '<span>Schedule</span></button></div>' : '') +
@@ -1504,10 +1504,10 @@ function pkPick(box, opt) {
   // follow the band in the picture. Scrolling fades the card away; it never slides off the top. .ds-g* rules are copied into the shadow root.
   (function () {
     if (!window.matchMedia || (!matchMedia('(max-width: 899px)').matches && !window.__S1)) return;   /* Dec 22: the computer opens with the same panel (0017) */
-    var IF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>';
-    var IPL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
-    var IUP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
-    var IDN = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    var IF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g data-pki="filter" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 8h8M17 8h3.5M3.5 16H7M12.5 16h8"/><circle cx="14.2" cy="8" r="2.6"/><circle cx="9.8" cy="16" r="2.6"/></g></svg>';
+    var IPL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g data-pki="play_solid" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg>';
+    var IUP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="up" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 15l7-7 7 7"/></g></svg>';
+    var IDN = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="down" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 9l7 7 7-7"/></g></svg>';
     var esc2 = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var cn2 = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
     function dsCss(R) {
@@ -1541,7 +1541,7 @@ function pkPick(box, opt) {
       C.innerHTML = '<div class="ds-grow"><span class="ds-glogo gl-logo' + (y27 ? '' : ' is-full') + '">' + (y27 ? '<img class="gl-lt" src="i/y27-player-tile.png" alt="">' : '<img src="i/ytile/y' + esc2(yr) + '.png" alt=""' + (bdg ? ' onerror="this.onerror=null;this.src=\'' + esc2(bdg.getAttribute('src')) + '\'"' : '') + '>')   /* Dec 19 (ds-770): Artwork's past-summer player tiles (artwork-61) */ + '</span>' +
         '<span class="ds-gttl"><p class="ds-gt gl-t">Pickathon ' + esc2(yr) + '</p></span></div>' +
         '<p class="gl-pl gl-sh">' + esc2(SH) + '</p>' +
-        '<div class="gl-lr"><button type="button" class="gl-ln"><span class="gl-lk">Liner notes ' + IUP + '</span><span class="gl-lc">' + nPlay + ' acts</span></button><button type="button" class="gl-sh2" aria-label="Share ' + (y27 ? 'the 2027 Lineup' : 'Pickathon ' + esc2(yr)) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div>';   /* R002 (Zale Dec 20 00:40): share sits in the glass card's last row */
+        '<div class="gl-lr"><button type="button" class="gl-ln"><span class="gl-lk">Liner notes ' + IUP + '</span><span class="gl-lc">' + nPlay + ' acts</span></button><button type="button" class="gl-sh2" aria-label="Share ' + (y27 ? 'the 2027 Lineup' : 'Pickathon ' + esc2(yr)) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="share" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 14.5V3.5M8 7.3l4-3.8 4 3.8"/><path d="M8 11H5v7.5L6.5 20h11l1.5-1.5V11h-3"/></g></svg></button></div>';   /* R002 (Zale Dec 20 00:40): share sits in the glass card's last row */
       /* Dec 20 (Zale 00:10 via ds-796/801, entry_mock_v2): the performer in the picture sits ON the photo (name, style, gold play disc beside),
          the card is the lineup's: "Pickathon 2027", no kicker, its one line, LINER NOTES and the count. The 2027 opening also lists the
          first 12 names top right under the lineup or style name. */

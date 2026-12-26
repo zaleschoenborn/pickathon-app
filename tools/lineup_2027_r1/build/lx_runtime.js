@@ -316,7 +316,7 @@
     var im = a.querySelector('img'), lg = a.classList.contains('lg'), d = a.dataset;
     var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var p = document.createElement('section'); p.className = 'nmp'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', d.an || '');
-    p.innerHTML = '<div class="nmp-in"><button type="button" class="nmp-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+    p.innerHTML = '<div class="nmp-in"><button type="button" class="nmp-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="close" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button>' +
       '<div class="nmp-pic' + (lg ? ' lg' : '') + '">' + (im ? '<img alt="" src="' + esc(im.getAttribute('src')) + '" style="' + esc(im.getAttribute('style') || '') + '">' : '<span class="nmp-n">' + esc(d.an) + '</span>') + '</div>' +
       '<div class="nmp-tx"><p class="nmp-k">' + esc(d.nml) + ' \u00b7 Pickathon ' + esc(yr) + '</p><h2>' + esc(d.an) + '</h2>' + (d.nmk && d.nmk !== d.nml ? '<p class="nmp-kind">' + esc(d.nmk) + '</p>' : '') +
       (d.nmp ? '<p class="nmp-at"><b>Pouring at</b> ' + esc(d.nmp) + '</p>' : '') + (d.nmb ? '<p class="nmp-b">' + esc(d.nmb) + '</p>' : '') +
@@ -335,7 +335,7 @@
     if (!/^(y\d{4}|a\/)/.test(key)) return;
     var st = window.__pkSt, s = st && st.stack || [], prev = s.length > 1 ? s[s.length - 2] : null, lab = !prev || (prev.r === 'lineup' && prev.arch) ? 'Archive' : prev.r === 'past' ? String(prev.y || 'Back') : 'Back';
     var ph = root.querySelector('.phone'); if (!ph || ph.querySelector('.lx-bk')) return;
-    ph.insertAdjacentHTML('afterbegin', '<div class="lx-bk"><button type="button" class="lx-bk-b" aria-label="Back to ' + lab + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + lab + '</button></div>');
+    ph.insertAdjacentHTML('afterbegin', '<div class="lx-bk"><button type="button" class="lx-bk-b" aria-label="Back to ' + lab + '"><svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="back" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg>' + lab + '</button></div>');
     ph.querySelector('.lx-bk-b').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); back(); });
   }
 

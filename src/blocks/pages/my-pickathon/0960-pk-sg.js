@@ -27,11 +27,7 @@
   var STOP = { before: 1, music: 1, school: 1, under: 1, night: 1, after: 1, morning: 1, classes: 1, curation: 1 };
   var SV = function (on) {
     return (
-      '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.4l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z" fill="' +
-      (on ? '#F2CF62' : 'none') +
-      '" stroke="' +
-      (on ? '#F2CF62' : 'rgba(245,239,226,.6)') +
-      '" stroke-width="1.8"/></svg>'
+      '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g data-pki="follow" fill="' + (on ? '#F2CF62' : 'none') + '" stroke="' + (on ? '#F2CF62' : 'rgba(245,239,226,.6)') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 3.7l2.5 5.4 5.9.7-4.4 4 1.2 5.9L12 16.8l-5.2 2.9L8 13.8l-4.4-4 5.9-.7z"/></g></svg>'
     );
   };
   var esc = function (t) {

@@ -748,7 +748,7 @@ window.pkClimbRank = function (C, dd) {
     } catch (x) {}
   });
   var TIXG =
-    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="transform:rotate(-18deg)"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.4a2.6 2.6 0 0 0 0 5.2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.4a2.6 2.6 0 0 0 0-5.2z"/><path d="M15 6.5v1.6M15 11.2v1.6M15 15.9v1.6" stroke-linecap="round"/></svg>';
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="transform:rotate(-18deg)"><g data-pki="tickets" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 8.5 5.5 6h13L21 8.5v1.7a2 2 0 0 0 0 3.6v1.7L18.5 18h-13L3 15.5v-1.7a2 2 0 0 0 0-3.6z"/><path d="M14.5 9.4v.8M14.5 13.8v.8"/></g></svg>';
   function drawButtons() {
     var t = null;
     try {
@@ -1978,7 +1978,7 @@ window.pkClimbRank = function (C, dd) {
   };
   var NCARD = 31; /* the top 31 by today's rank (30 plus Dr. Dog, Zale Nov 22); See all opens the whole archive */
   var RING =
-    '<span class="h2-ring" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5 L19 12 L8.5 18.5 Z"/></svg></span>';
+    '<span class="h2-ring" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg></span>';
   /* a song name from a raw video title: drop the act's name, "Pickathon YYYY", @pickathon tags and series names; nothing left = no song */
   function cleanSong(t, n) {
     var x = String(t || ''),

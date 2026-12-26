@@ -138,7 +138,7 @@
         (lg ? '<i class="pk-g1-seal" aria-hidden="true"><img src="' + lg + '" alt=""></i>' : '') +
         '<b>' +
         y +
-        '</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        '</b><svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="down" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 9l7 7 7-7"/></g></svg>';
       var cs = getComputedStyle(h);
       ['font-size', 'letter-spacing', 'font-family', 'font-weight', 'text-transform'].forEach(function (k) {
         b.style.setProperty(k, cs.getPropertyValue(k), 'important');

@@ -124,7 +124,7 @@
     [].forEach.call(op.querySelectorAll('.ss-r .ssn[data-hook]'), function (r) { if (!set[r.getAttribute('data-an')]) return; t.textContent = r.getAttribute('data-hook'); m = Math.max(m, t.offsetHeight); });
     x.removeChild(t); if (m) { x._rw = w; hk.style.minHeight = m + 'px'; }
   }
-  var RING = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.4v13.2L19 12z"/></svg>';
+  var RING = '<svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg>';
   function nz(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   /* the caption block under the title: ring, label, name, episode line (series), hook. Made once per cover. */
   function block(op, T) {

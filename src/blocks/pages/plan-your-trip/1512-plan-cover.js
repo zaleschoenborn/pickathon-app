@@ -12,13 +12,13 @@ window.__pkPlanCover = function (K) {
   function svg(p) { return '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
   /* Design Studio's topic icons (icons_plan_join_dec25) */
   var IC = {
-    days: '<rect x="5" y="8" width="30" height="26" rx="3"/><path d="M5 16.5h30M13 4.5v7M27 4.5v7"/><path d="M12 25.5h0M17.4 25.5h0M22.8 25.5h0M28.2 25.5h0" stroke-width="3.8"/>',
-    people: '<circle cx="13" cy="11" r="4.6"/><circle cx="27.5" cy="19.5" r="3.6"/><path d="M4 34v-6.5a9 9 0 0 1 18 0V34M26.2 27.3a6.6 6.6 0 0 1 8.8 6.2V34"/>',
-    stay: '<path d="M4 33 20 8l16 25zM20 8 17.5 4M20 8l2.5-4M14 33l6-10 6 10"/>',
-    travel: '<rect x="5" y="9" width="30" height="21" rx="3"/><path d="M5 20h30M12 30v3M28 30v3"/><path d="M12 25h0M28 25h0" stroke-width="3.4"/>',
-    extras: '<path d="M6 20h28a14 13 0 0 1-28 0zM14 35h12M14 14.5c-2-2.2 2-4 0-6.5M20 14.5c-2-2.2 2-4 0-6.5M26 14.5c-2-2.2 2-4 0-6.5"/>',
-    basics: '<path d="M20 4v3.5M20 17v3.5M20 30v6M14 36h12M9 7.5h17.5L32 12.25 26.5 17H9zM31 20.5H13.5L8 25.25 13.5 30H31z"/>',
-    bike: '<circle cx="10" cy="26" r="6"/><circle cx="30" cy="26" r="6"/><path d="M10 26l7-13h8l5 13M17 13h-4M20 26l5-13"/>',
+    days: '<g data-pki="days" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 8.5 6 6h12l2.5 2.5V18L18 20.5H6L3.5 18z"/><path d="M3.5 11h17M8 3.5V7M16 3.5V7"/><path d="M8 15.7h0M12 15.7h0M16 15.7h0" stroke-width="2.7"/></g>',
+    people: '<g data-pki="people" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><circle cx="8.5" cy="7.5" r="3.3"/><path d="M2.5 20v-2a6 6 0 0 1 12 0v2"/><circle cx="17.3" cy="11.5" r="2.5"/><path d="M17.5 16.5a4 4 0 0 1 4 3.5"/></g>',
+    stay: '<g data-pki="sleep" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M2.5 20 12 5.5 21.5 20z"/><path d="M12 5.5l-1.7-2.7M12 5.5l1.7-2.7"/><path d="M8.7 20 12 14.5l3.3 5.5"/></g>',
+    travel: '<g data-pki="shuttle" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M4 17.5H1.5v-11L3 5h15.5l4 6.5v6H20"/><path d="M9.5 17.5h5"/><path d="M1.5 11.5h21"/><path d="M7.5 5v6.5M13.5 5v6.5"/><circle cx="6.75" cy="17.8" r="2.4"/><circle cx="17.25" cy="17.8" r="2.4"/></g>',
+    extras: '<g data-pki="food" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 12.3h17a8.5 7.7 0 0 1-17 0z"/><path d="M8.5 21h7"/><path d="M9.7 9c-1.4-1.4 1.2-2.8 0-5M14.3 9c-1.4-1.4 1.2-2.8 0-5"/></g>',
+    basics: '<g data-pki="basics" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 3.5h11l3 2.5-3 2.5H5z"/><path d="M19 12.5H8L5 15l3 2.5h11z"/><path d="M12 8.5v4M12 17.5v4"/></g>',
+    bike: '<g data-pki="bike" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><circle cx="5.6" cy="16" r="3.8"/><circle cx="18.4" cy="16" r="3.8"/><path d="M5.6 16 9.7 9h5.8l2.9 7M9.7 9l2.6 5.5L15.5 9"/><path d="M8.2 9h3M15.5 9l-1-3h2.5"/></g>',
     pack: '<path d="M10 35V18a10 10 0 0 1 20 0v17zM15.5 9V7a4.5 4.5 0 0 1 9 0v2M14 24h12v7H14zM16 16.5h8"/>',
     bed: '<path d="M5 32V10M5 26h30v6M35 26v-4a5 5 0 0 0-5-5H16v9M10.5 20h0" /><circle cx="10.5" cy="20.5" r="2.6"/>'
   };
