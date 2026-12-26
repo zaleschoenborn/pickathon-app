@@ -231,8 +231,7 @@
   function buildPage() {
     var B = S.build;
     return (
-      '<section class="gi-hero gi-hero2 gi-tall">' + img(B.im, B.pos, B.alt, true) + '<div class="gi-shade"></div><div class="gi-htext"><div class="gi-kick">' + esc(B.kick) + '</div><h1 class="gi-title">' + B.h.map(esc).join('<br>') + '</h1><p class="gi-hook">' + esc(B.hook) + '</p><button type="button" class="gi-b gi-pill" data-gi="hire">' + esc(B.go) + '</button></div>' +
-      peek('data-gi="down"', B.peek, '4 parts') + '</section><div class="gi-body gi-body2">' +
+      '<section class="gi-hero gi-hero2 gi-tall">' + img(B.im, B.pos, B.alt, true) + '<div class="gi-shade"></div><div class="gi-htext"><div class="gi-kick">' + esc(B.kick) + '</div><h1 class="gi-title">' + B.h.map(esc).join('<br>') + '</h1><p class="gi-hook">' + esc(B.hook) + '</p><button type="button" class="gi-b gi-pill" data-gi="hire">' + esc(B.go) + '</button></div></section><div class="gi-body gi-body2">' +
       part(1, B.steps.h, '<ol class="gi-when">' + B.steps.rows.map(function (w) { return '<li><div class="gi-kick">' + esc(w[0]) + '</div><div><h3 class="pkp-head">' + esc(w[1]) + '</h3><p>' + esc(w[2]) + '</p></div></li>'; }).join('') + '</ol>', 'gi-first') +
       part(2, B.pairs.h, '<div class="gi-pairs">' + B.pairs.rows.map(function (q) { return '<figure class="gi-pair2"><div class="gi-two2">' + half(q.a) + half(q.b) + '</div><figcaption><h3 class="pkp-head">' + esc(q.t) + '</h3><p>' + esc(q.x) + '</p></figcaption></figure>'; }).join('') + '</div><button type="button" class="gi-tlink" data-gi="go" data-v="farm:art">' + esc(B.pairs.more) + '</button>') +
       part(3, B.crew.h, '<dl class="gi-crew">' + B.crew.rows.map(function (q) { return '<div><dt class="gi-kick">' + esc(q[0]) + '</dt><dd>' + q[1].map(esc).join('<br>') + '</dd></div>'; }).join('') + '</dl><p class="gi-lead">' + esc(B.crew.x) + '</p>') +

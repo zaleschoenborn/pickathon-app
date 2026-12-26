@@ -113,7 +113,6 @@ window.__pkGetInvolved = {
     im: 'i/build/bp-hero.webp',
     pos: '47% 50%',
     alt: 'Two people stand in a glowing timber passage at night',
-    peek: 'How it works',
     steps: {
       h: 'Three steps, one build',
       rows: [
