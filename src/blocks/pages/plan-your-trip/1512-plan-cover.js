@@ -152,7 +152,7 @@ window.__pkPlanCover = function (K) {
           { b: 'travel', t: 'MAX and the shuttle', s: 'From Lents Town Center', p: f('shuttle'), u: 'a rider', to: 'shuttle' },
           { b: 'bike', t: 'Bike in', s: 'Reserve a spot in the corral', p: 'Free', to: 'bike' },
           { ph: 'i/plan/drop-s.webp', t: 'Get dropped off', s: 'At the Farmhouse entrance', p: 'Free', to: 'drop' }
-        ]) + '<div class="pl2 pl-gs"><h3>While you’re in Oregon</h3></div>' + rows([{ b: 'pack', t: 'Stay a few more days', s: 'Mt. Hood, the coast and Portland', g: 'Trip ideas', to: 'more' }]),
+        ]) + '<h2 class="cp-h">While you’re here</h2>' + rows([{ b: 'pack', t: 'Stay a few more days', s: 'Mt. Hood, the coast and Portland', g: 'Trip ideas', to: 'more' }]),
         questions: [
           ['What happens to my gear?', p('The gear shuttle picks it up at the Welcome Lot or the Farmhouse entrance. It drops it at the nearest of four Gear Drops along the logging road.')],
           ['I’m flying in', p('The farm is about 25 minutes from PDX. Take a rideshare to the Farmhouse entrance, or ride the MAX Red Line to Gateway, the Green Line to Lents Town Center, and our shuttle.')],
