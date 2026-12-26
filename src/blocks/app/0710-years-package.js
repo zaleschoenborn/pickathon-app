@@ -5353,6 +5353,24 @@ class Component extends DCLogic {
       self.setState({ menu: false, luArch: true, luYear: 'all', lineup: 'music', archLead: null });
       self.go('lineup', { keepArch: true, arch: 'all' });
     }); /* Zale Nov 29: the Archive is its own page (lx screen arc) */
+    /* A tap on a tab answers at once: the tab lights up, that is painted, and only then is the new page drawn. Drawing Watch or Lineup takes
+       a slow phone a quarter to half a second, and until Dec 26 the tap showed nothing until it was done (site_qa-100). */
+    function lightTab(b) {
+      if (!b || !b.parentElement) return;
+      [].forEach.call(b.parentElement.children, function (x) {
+        x.setAttribute('aria-current', x === b ? 'page' : 'false');
+      });
+    }
+    function afterPaint(run) {
+      var done = 0,
+        once = function () {
+          if (!done) run((done = 1));
+        };
+      requestAnimationFrame(function () {
+        setTimeout(once, 0);
+      });
+      setTimeout(once, 150); // a page in the background gets no frames
+    }
     out.tabs = TABS.map(function (t) {
       var k = t[0];
       var on =
@@ -5382,60 +5400,64 @@ class Component extends DCLogic {
         /* Dec 25 (Zale 23:38): with an order in progress the Tickets tab says so ("Finish tickets" is wider than a tab) */
         label: k === 'home' && SEA !== 'fest' && window.__pkTix && window.__pkTix().state === 'cart' ? 'Finish' : t[1],
         cur: on ? 'page' : 'false',
-        go: function () {
+        go: function (e) {
           if (k === 'more') {
             self.setState({ menu: !self.state.menu });
             return;
           }
-          if (k === 'archive') {
-            openArch();
-            return;
-          }
-          if (self.state.archTab) self.setState({ archTab: false });
-          var cur = self._curTab;
-          if (k === 'home' && SEA !== 'fest') {
-            /* Dec 25 (planning_hub-600): an unfinished order opens straight from the page you're on. Going by way of Home put Home
-               behind the first step, so Back from Days never returned to Lineup, the Farm or a past summer. */
-            if (window.__pkTkHalf && window.__pkTkHalf()) {
-              if (self.state.menu) self.setState({ menu: false });
-              if (!/^#\/tickets\//.test(window.location.hash)) {
-                window.__pkTkIn = 1;
-                window.location.hash = '#/tickets/days';
-              }
-              return;
-            }
-            self.reset(k);
-            setTimeout(function () {
-              if (window.__pkToStep3) window.__pkToStep3();
-            }, 120);
-            return;
-          } /* the Tickets tab lands on step 3 (testing review) */
-          if (cur === k) {
-            self.reset(k);
-            return;
-          }
-          /* Zale Nov 15: Home is always the Home page, never a remembered inner page like About */ var mn =
-            document.querySelector('main');
-          self._tabMem = self._tabMem || {};
-          if (cur) self._tabMem[cur] = { stack: (self.state.stack || []).slice(), top: mn ? mn.scrollTop : 0 };
-          var mm = self._tabMem[k];
-          if (mm && mm.stack && mm.stack.length) {
-            /* a remembered page also needs its own year and archive flags back, or Lineup reopens as Watch (site_qa-36, Dec 25) */
-            var mt = mm.stack[mm.stack.length - 1];
-            if (mt.r === 'lineup') {
-              self.state.luArch = !!mt.arch;
-              self.state.luYear = mt.arch || '';
-            }
-            if (mt.r === 'past' && mt.y) self.state.pastY = mt.y;
-            self.setState({ stack: mm.stack, menu: false });
-            self.announce();
-            setTimeout(function () {
-              var m2 = document.querySelector('main');
-              if (m2) m2.scrollTop = mm.top || 0;
-            }, 60);
-          } else self.reset(k);
+          lightTab(e && e.currentTarget);
+          afterPaint(open);
         },
       };
+      function open() {
+        if (k === 'archive') {
+          openArch();
+          return;
+        }
+        if (self.state.archTab) self.setState({ archTab: false });
+        var cur = self._curTab;
+        if (k === 'home' && SEA !== 'fest') {
+          /* Dec 25 (planning_hub-600): an unfinished order opens straight from the page you're on. Going by way of Home put Home
+             behind the first step, so Back from Days never returned to Lineup, the Farm or a past summer. */
+          if (window.__pkTkHalf && window.__pkTkHalf()) {
+            if (self.state.menu) self.setState({ menu: false });
+            if (!/^#\/tickets\//.test(window.location.hash)) {
+              window.__pkTkIn = 1;
+              window.location.hash = '#/tickets/days';
+            }
+            return;
+          }
+          self.reset(k);
+          setTimeout(function () {
+            if (window.__pkToStep3) window.__pkToStep3();
+          }, 120);
+          return;
+        } /* the Tickets tab lands on step 3 (testing review) */
+        if (cur === k) {
+          self.reset(k);
+          return;
+        }
+        /* Zale Nov 15: Home is always the Home page, never a remembered inner page like About */ var mn =
+          document.querySelector('main');
+        self._tabMem = self._tabMem || {};
+        if (cur) self._tabMem[cur] = { stack: (self.state.stack || []).slice(), top: mn ? mn.scrollTop : 0 };
+        var mm = self._tabMem[k];
+        if (mm && mm.stack && mm.stack.length) {
+          /* a remembered page also needs its own year and archive flags back, or Lineup reopens as Watch (site_qa-36, Dec 25) */
+          var mt = mm.stack[mm.stack.length - 1];
+          if (mt.r === 'lineup') {
+            self.state.luArch = !!mt.arch;
+            self.state.luYear = mt.arch || '';
+          }
+          if (mt.r === 'past' && mt.y) self.state.pastY = mt.y;
+          self.setState({ stack: mm.stack, menu: false });
+          self.announce();
+          setTimeout(function () {
+            var m2 = document.querySelector('main');
+            if (m2) m2.scrollTop = mm.top || 0;
+          }, 60);
+        } else self.reset(k);
+      }
     });
     var curT = st.stack[st.stack.length - 1];
     out.showWord =
