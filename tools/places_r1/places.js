@@ -2315,15 +2315,16 @@
     if (window.__pkPlaceRows) go9(); else if (window.__pkPagesLoad) window.__pkPagesLoad('player', go9);
   }
   function glSer() {
-    var b = $('.pkgl-ser', GL.el); if (!b) return; var k = GL.mode === 'place' ? GL.k : ((glSlides()[GL.i] || {}).k || '');
+    var b = $('.pkgl-ser', GL.el); if (!b) return; var put = function (h) { if (b._ser !== h) { b._ser = h; b.innerHTML = h; } };   /* runs on every frame of a scroll: draw only what changed (Dec 26) */
+    var k = GL.mode === 'place' ? GL.k : ((glSlides()[GL.i] || {}).k || '');
     var sc = $('.pkgl-sc', GL.el), inL = !!(sc && GL.mode !== 'front' && !GL.half && sc.scrollTop > 40); HT9().classList.toggle('pkgl-con', inL);
     b.classList.toggle('pkgl-dayst', !!inL);
     if (inL) {   /* Zale 21:48 + Studio's console mock #4: scrolled into the schedule, the card is a slim glass console at the bottom: what's showing, the count, the days */
       var cur = GL.dayOn || (GL.days[0] || {}).id, ek = GL.mode === 'place' ? GL.k : '';
-      b.innerHTML = '<span class="pkgl-crow"><span class="ds-glogo pkgl-clogo">' + (ek ? glEmb(ek, 0) : xpIcon(GL.e)) + '</span><span class="pkgl-ctt"><span class="ds-gk">The Farm \u00b7 2027</span><span class="pkgl-cti">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : XN(GL.e)) + '</span></span><span class="ds-gcount"><b>' + (GL.n || 0) + '</b> ' + (glLk(GL.e) === 'art' ? (GL.n === 1 ? 'build' : 'builds') : 'sets') + '</span></span>'
-        + '<span class="pkgl-cdays">' + GL.days.map(function (d) { return '<span class="pkgl-dd' + (d.id === cur ? ' on' : '') + '" data-gldj="' + d.id + '"><i>' + esc(d.w[0]) + '</i><b>' + esc(String(d.w[1])) + '</b></span>'; }).join('') + '</span>';
+      put('<span class="pkgl-crow"><span class="ds-glogo pkgl-clogo">' + (ek ? glEmb(ek, 0) : xpIcon(GL.e)) + '</span><span class="pkgl-ctt"><span class="ds-gk">The Farm \u00b7 2027</span><span class="pkgl-cti">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : XN(GL.e)) + '</span></span><span class="ds-gcount"><b>' + (GL.n || 0) + '</b> ' + (glLk(GL.e) === 'art' ? (GL.n === 1 ? 'build' : 'builds') : 'sets') + '</span></span>'
+        + '<span class="pkgl-cdays">' + GL.days.map(function (d) { return '<span class="pkgl-dd' + (d.id === cur ? ' on' : '') + '" data-gldj="' + d.id + '"><i>' + esc(d.w[0]) + '</i><b>' + esc(String(d.w[1])) + '</b></span>'; }).join('') + '</span>');
       sA9(b, 'aria-label', 'Days'); return; }
-    b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + (glLk(GL.e) === 'art' ? (GL.n === 1 ? ' build' : ' builds') : ' sets') : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
+    put('<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + (glLk(GL.e) === 'art' ? (GL.n === 1 ? ' build' : ' builds') : ' sets') : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>');
     b.setAttribute('aria-label', 'Open the schedule');
   }
   function glPaint() { glHistSoon(); var fl9 = window.__s1FarmFlip && GL.on ? window.__s1FarmFlip() : null; GL.busy = 1; try { glPaint0(); if (window.__dsFarm && GL.on) window.__dsFarm(); } finally { GL.busy = 0; } if (GL.on) { glLiftAll(); setTimeout(glLiftAll, 400); } if (fl9) fl9(); }   /* Dec 25 (Zale 22:58): the photo is fitted once the card has its real height. It used to be fitted before, shown, and cut again 0.4 s later */   /* Dec 22 17:20: dressed before it is painted, and it moves to its new place instead of jumping there */

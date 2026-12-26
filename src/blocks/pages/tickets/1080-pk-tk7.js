@@ -1397,7 +1397,8 @@
     fitRaf = 0;
     var r = document.getElementById('tk7');
     if (!r || !r.classList.contains('t7-hm') || !r.isConnected || !r.getClientRects().length) {
-      document.documentElement.classList.remove('pk-hdr-tuck', 'tk7-hbar-on');
+      /* only when there is something to take off: this runs on every frame of every page's scroll (Dec 26) */
+      if (/pk-hdr-tuck|tk7-hbar-on/.test(document.documentElement.className)) document.documentElement.classList.remove('pk-hdr-tuck', 'tk7-hbar-on');
       return;
     }
     var ph = r.querySelector('.t7h-ph'),
