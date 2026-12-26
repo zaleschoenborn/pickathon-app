@@ -5,39 +5,10 @@
     GOLD = '#F2CF62',
     BACK = '#482538',
     /* one scheme for every square (Zale, Dec 26: no photos): cream with plum letters. Gold is only ever YOU and, on lineup day, a right guess; a wrong one sinks into the plum. */
-    TILE = ['#F2EDE3', '#5A2540'],
-    RIGHT = ['#F2CF62', '#5A2540'],
-    WRONG = ['#5E3A4D', '#D3C0CA'],
-    MAP = null;
-  function slug(n) {
-    return String(n || '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, '');
-  }
-  /* the newest photo we hold of a band, or of one summer: {src, y, x} */
-  function photo(n, y) {
-    if (!MAP) {
-      MAP = {};
-      (window.__pkActPhotos || '').split('|').forEach(function (r) {
-        var p = r.split(':');
-        if (p[1])
-          MAP[p[0]] = p[1].split(',').map(function (t) {
-            var m = /^(\d\d)([a-z])(\d*)$/.exec(t),
-              s = p[0],
-              yy = m[1],
-              full = (yy === '99' ? '19' : '20') + yy;
-            return { y: full, x: m[3] === '' ? 50 : +m[3], src: 'i/' + (m[2] === 'p' ? 'pv-' + s + '-' + full : m[2] === 'r' ? 'r3-yr' + yy + '-' + s : 'y' + yy + (m[2] === 'y' ? '' : m[2]) + '-' + s) + '.jpg' };
-          });
-      });
-    }
-    var s = slug(n),
-      L = MAP[s] || MAP['the' + s] || MAP[s.replace(/^the/, '')] || [];
-    return (
-      L.filter(function (z) {
-        return !y || z.y === String(y);
-      })[0] || null
-    );
-  }
+    PLUM = '#5A2540',
+    TILE = [CREAM, PLUM],
+    RIGHT = [GOLD, PLUM],
+    WRONG = ['#5E3A4D', '#D3C0CA'];
   function load(src) {
     return new Promise(function (ok) {
       var i = new Image();
@@ -177,5 +148,5 @@
       return c;
     });
   }
-  window.__pkBingoPicture = { draw: draw, photo: photo, plain: plain };
+  window.__pkBingoPicture = { draw: draw, plain: plain, plum: PLUM, wrong: WRONG };
 })();

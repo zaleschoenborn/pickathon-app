@@ -5,5 +5,5 @@
    so ticket prices stay on the current round (Early Bird), not the Jan 13 model date in sched.json.
    payPlan (Zale Dec 13, PAYMENT PLAN under TICKETS): false = no payment plan is offered or mentioned anywhere; true = rounds marked plans offer one.
    mineStage (Dec 26, Zale: on for test): what leads My Pickathon: bingo | lineup | schedule | past, or '' for none. Left out, it follows the season.
-   bingoPrize (Dec 26, Zale: two 4-day passes, one winner): on for test only; the real site stays without it until the lawyer has approved the rules. */
-window.__pkMode = { season: 'sched', today: '', standin: '2026', tixSeason: 'off', payPlan: true, mineStage: 'bingo', bingoPrize: true };
+   bingoPrize (Dec 26, Zale: two 4-day passes, one winner): stays false until the lawyer has approved the rules; the preview (?mine=bingo) turns it on to look at. */
+window.__pkMode = { season: 'sched', today: '', standin: '2026', tixSeason: 'off', payPlan: true, mineStage: 'bingo', bingoPrize: false };

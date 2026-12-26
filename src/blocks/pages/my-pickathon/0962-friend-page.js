@@ -148,7 +148,7 @@
       '</div>' +
       K.board(c, { view: true, R: R, me: K.first(q.who), wt: q.wt }) +
       (K.empty() ? '<p class="bi-m">Is this your card? <button type="button" class="bi-l" data-ff="own">Open it here →</button></p>' : '') +
-      '<div class="bi-tk"><b>New to Pickathon?</b><p>See who played here before they were big.</p><button type="button" class="bi-b o" data-ff="home">Take a look</button></div><p class="bi-m"><button type="button" class="bi-l" data-ff="tix">Early Bird passes are on sale →</button></p></div>'
+      '<div class="bi-tk"><b>New to Pickathon?</b><p>See who played here before they were big.</p><button type="button" class="bi-b o" data-ff="home">Take a look</button></div><p class="bi-m"><button type="button" class="bi-l" data-ff="tix">' + window.__pkBingo.passes() + ' →</button></p></div>'
     );
   }
   function html(q) {
@@ -179,22 +179,46 @@
       '<div class="ff-b"><button type="button" class="pk-cta pri" data-ff="mine">Make mine</button><button type="button" class="pk-cta pri sec" data-ff="tix">See 2027 tickets</button></div>' /* user_testing-56: people reached for Make mine first */
     );
   }
+  var MAP = null; /* read once from the photo list in 0961 */
+  /* the newest photo we hold of a band, or of one summer: {src, y, x} */
+  function photo(n, y) {
+    if (!MAP) {
+      MAP = {};
+      (window.__pkActPhotos || '').split('|').forEach(function (r) {
+        var p = r.split(':');
+        if (p[1])
+          MAP[p[0]] = p[1].split(',').map(function (t) {
+            var m = /^(\d\d)([a-z])(\d*)$/.exec(t),
+              s = p[0],
+              yy = m[1],
+              full = (yy === '99' ? '19' : '20') + yy;
+            return { y: full, x: m[3] === '' ? 50 : +m[3], src: 'i/' + (m[2] === 'p' ? 'pv-' + s + '-' + full : m[2] === 'r' ? 'r3-yr' + yy + '-' + s : 'y' + yy + (m[2] === 'y' ? '' : m[2]) + '-' + s) + '.jpg' };
+          });
+      });
+    }
+    var s = slug(n),
+      L = MAP[s] || MAP['the' + s] || MAP[s.replace(/^the/, '')] || [];
+    return (
+      L.filter(function (z) {
+        return !y || z.y === String(y);
+      })[0] || null
+    );
+  }
   /* the act's own photo from that year, else its press photo; only files that exist are asked for (0961), and no photo leaves a plain card */
   function photos(el) {
     var a = app(),
       D = (a && a.state.data) || {},
       AR = D.artists || {},
-      PO = D.photoOf || {},
-      P = window.__pkBingoPicture;
+      PO = D.photoOf || {};
     el.querySelectorAll('.ff-c:not([data-p])').forEach(function (c) {
       c.setAttribute('data-p', '1');
       var n = c.dataset.n,
         coming = c.dataset.y === '2027',
-        z = P && !coming ? P.photo(n, c.dataset.y) : null,
+        z = !coming ? photo(n, c.dataset.y) : null,
         own = Object.keys(AR).filter(function (k) {
           return AR[k].n === n && AR[k].i;
         })[0],
-        u = z ? z.src : (own && AR[own].i) || PO[n] || (P && P.photo(n) || {}).src;
+        u = z ? z.src : (own && AR[own].i) || PO[n] || (photo(n) || {}).src;
       if (!u) return;
       var d = document.createElement('div');
       d.className = 'ff-im';

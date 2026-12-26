@@ -86,10 +86,10 @@
   /* design_studio-144 and design_home-48 (Zale Dec 6, buttons.md): ACTIONS are round pills in sentence case, weight 700; choices stay square.
      Errors use the sitewide error box (#352F31 fill, 1.5px error border and icon, cream words). Nothing under 14px. Last in the file so it wins. */
   css.textContent +=
-    '#pk-acct .ac-sm,#pk-acct .tx-a .ac-sm,.pk-mine .ac-sm,#pk-past .pp-ch button.pp-e,#pk-acct .ac-pri,.pk-mb,#pk-past .pp-b,#pk-sheet .pri,#pk-sheet .sh.yr .pri,#pk-stars2 .ms-inb{border-radius:var(--ds-r-chip);min-height:48px;text-transform:none;letter-spacing:0;font-weight:700;font-size:16px}' +
+    '#pk-acct .ac-sm,#pk-acct .tx-a .ac-sm,.pk-mine .ac-sm,#pk-past .pp-ch button.pp-e,#pk-acct .ac-pri,.pk-mb,#pk-past .pp-b,#pk-sheet .pri,#pk-sheet .sh.yr .pri,#pk-stars2 .ms-inb{border-radius:999px;min-height:48px;text-transform:none;letter-spacing:0;font-weight:700;font-size:16px}' +
     '#pk-acct .tx .tx-a .ac-sm{padding:0 14px;font-size:16px;letter-spacing:0}#pk-acct .ac-line .ac-sm{min-height:44px;padding:0 18px}' +
         /* 0270-pk-btn-nov14.css forces square uppercase .pk-cta with a 13x #root chain plus an id inside :not(); this outranks it only inside My Pickathon until design_studio retires 0270 */
-    '#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-mine .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-acct .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-stars2 .pk-cta{border-radius:var(--ds-r-chip)!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important;font-size:16px!important}' +
+    '#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-mine .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-acct .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-stars2 .pk-cta{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important;font-size:16px!important}' +
     '#pk-sheet .er{position:relative;margin:10px 0 0;padding:12px 14px 12px 44px;border:1.5px solid var(--ds-error,#E58A6E);border-radius:var(--ds-r-box);background:var(--ds-bg-raised,#352F31);color:var(--ds-text,#F2EDE3);font-size:16px;line-height:1.4}' +
     '#pk-sheet .er::before{content:"!";position:absolute;left:14px;top:12px;width:20px;height:20px;display:grid;place-items:center;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--ds-error,#E58A6E);color:var(--ds-error,#E58A6E);font-size:14px;font-weight:800;line-height:1}' +
     '#pk-acct .ac-card.late{position:relative;padding-left:44px;border:1.5px solid var(--ds-error,#E58A6E);background:var(--ds-bg-raised,#352F31)}#pk-acct .ac-card.late .ac-note{color:var(--ds-text,#F2EDE3);font-size:16px}' +
@@ -1233,7 +1233,7 @@
         '</h2><p>' +
         S.sel.length +
         ' of 5 chosen. ' +
-        (S.sel.length >= 5 ? 'Untick one to swap.' : 'Tick the ones that go on your card.') +
+        (S.sel.length >= 5 ? 'Uncheck one to swap.' : 'Pick the ones that go on your card.') +
         '</p><div class="pk" role="group" aria-label="Your stars">' +
         opts
           .map(function (z) {
@@ -1766,7 +1766,7 @@
       /* everyone who gets a ticket agrees to the terms first, never ticked for them (Zale, Dec 25); termsAcceptedAt goes with the real accept call */
       S.okT = fm.elements.ok.checked ? S.okT || new Date().toISOString() : '';
       if (!S.okT) {
-        S.err = 'Tick the box to get your ticket.';
+        S.err = 'Check the box to get your ticket.';
         drawSheet(true);
         return;
       }
