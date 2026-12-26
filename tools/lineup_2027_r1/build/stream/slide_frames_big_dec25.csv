@@ -1,13 +1,54 @@
-series,act,year,video,img,file
-Old Growth Sessions,The Oh Hellos,2016,V178561897/b2e477f0f0,https://i.vimeocdn.com/video/586237846-db3ba17c4b87f4a0503da4271a064684845b1eac74532939d62e2c999632acf8-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V178561897.jpg
-Luna Sessions,Patrick Watson,2016,V193976348/62cc43cc6a,https://i.vimeocdn.com/video/609189169-03ae76b315e4b70a1ccff99dd8bf0a894fbb84976dfce2768303959b6609d04c-d_1280x720?&r=pad&region=us,tools/lineup_2027_r1/img/reels/F-V193976348.jpg
-Luna Sessions,Luke Bell,2017,V231118891/dd4b2acf99,https://i.vimeocdn.com/video/651852608-b7a2f6f171feed14b1d6413ef41101113d77a5bb2c0a3fb56912849f2a0631f3-d_1280x720?&r=pad&region=us,tools/lineup_2027_r1/img/reels/F-V231118891.jpg
-Seriously?,Cool Kicks,2018,V301922778/1910506e92,https://i.vimeocdn.com/video/740876577-2fd397a66e401a3ef0624dc00203153531561d4b97bff18a4fa850d1e158cc35-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V301922778.jpg
-Seriously?,With Wine!,2012,V47673320/46bf9efc26,https://i.vimeocdn.com/video/330604105-43c20a611c4b1a938d6419d7f33f6c6fa721e429aad537afb4d54b3a7ac77e6c-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V47673320.jpg
-Seriously?,Yerba Mate Break,2012,V47673319/b4672c3d5c,https://i.vimeocdn.com/video/330605089-1ec3f3b4ab9a6ace28ffc9602ef88417e15ca878d43be2e0a82ca22a0e15d89b-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V47673319.jpg
-Laugh,Marcus Coleman,2017,V237150111/6ada2e2064,https://i.vimeocdn.com/video/659467148-b303090d23c0ac1fcf38bfb3812ad092f5f5110b7f1302725c882d25d49aa64e-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V237150111.jpg
-Laugh,Brandon Lyons,2017,V244932018/6fc043207b,https://i.vimeocdn.com/video/669464889-154a7728d51e05df5b00a40d96d9a6a19e5775d436d4ef94f4ef827404b975ea-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V244932018.jpg
-Laugh,Chris Charpentier,2018,V303173764/044955c9b0,https://i.vimeocdn.com/video/742124919-16de68e51b092e9e10103550e2edf4582ce5acda48820fc02090711e96959753-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V303173764.jpg
-Laugh,JoAnn Schinderle,2016,V200274592/4f43039915,https://i.vimeocdn.com/video/613737055-41b115621da3cfe65dcc1a091119a51216f2691499f87246b0ca6f2bdfb0b078-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V200274592.jpg
-Laugh,David Mascorro,2016,V194132547/96e6461d60,https://i.vimeocdn.com/video/606018034-c30a46f398a3f37e7ed4e4126f4987ae5f665a4f8d5650b10c85e6661e9243a4-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V194132547.jpg
-Spoken,Shayla Lawson,2017,V237165164/0d2ea3c1ba,https://i.vimeocdn.com/video/659487792-19f878a24c32f7c43670734a4bd05e0648d8e3f36fe0757a3e94fcf70b830d91-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V237165164.jpg
+series,act,year,video,img,file,pos
+Old Growth Sessions,The Oh Hellos,2016,V178561897/b2e477f0f0,https://i.vimeocdn.com/video/586237846-db3ba17c4b87f4a0503da4271a064684845b1eac74532939d62e2c999632acf8-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V178561897.jpg,
+Luna Sessions,Patrick Watson,2016,V193976348/62cc43cc6a,https://i.vimeocdn.com/video/609189169-03ae76b315e4b70a1ccff99dd8bf0a894fbb84976dfce2768303959b6609d04c-d_1280x720?&r=pad&region=us,tools/lineup_2027_r1/img/reels/F-V193976348.jpg,
+Luna Sessions,Luke Bell,2017,V231118891/dd4b2acf99,https://i.vimeocdn.com/video/651852608-b7a2f6f171feed14b1d6413ef41101113d77a5bb2c0a3fb56912849f2a0631f3-d_1280x720?&r=pad&region=us,tools/lineup_2027_r1/img/reels/F-V231118891.jpg,
+Seriously?,Cool Kicks,2018,V301922778/1910506e92,https://i.vimeocdn.com/video/740876577-2fd397a66e401a3ef0624dc00203153531561d4b97bff18a4fa850d1e158cc35-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V301922778.jpg,
+Seriously?,With Wine!,2012,V47673320/46bf9efc26,https://i.vimeocdn.com/video/330604105-43c20a611c4b1a938d6419d7f33f6c6fa721e429aad537afb4d54b3a7ac77e6c-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V47673320.jpg,
+Seriously?,Yerba Mate Break,2012,V47673319/b4672c3d5c,https://i.vimeocdn.com/video/330605089-1ec3f3b4ab9a6ace28ffc9602ef88417e15ca878d43be2e0a82ca22a0e15d89b-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V47673319.jpg,
+Laugh,Marcus Coleman,2017,V237150111/6ada2e2064,https://i.vimeocdn.com/video/659467148-b303090d23c0ac1fcf38bfb3812ad092f5f5110b7f1302725c882d25d49aa64e-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V237150111.jpg,
+Laugh,Brandon Lyons,2017,V244932018/6fc043207b,https://i.vimeocdn.com/video/669464889-154a7728d51e05df5b00a40d96d9a6a19e5775d436d4ef94f4ef827404b975ea-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V244932018.jpg,
+Laugh,Chris Charpentier,2018,V303173764/044955c9b0,https://i.vimeocdn.com/video/742124919-16de68e51b092e9e10103550e2edf4582ce5acda48820fc02090711e96959753-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V303173764.jpg,
+Laugh,JoAnn Schinderle,2016,V200274592/4f43039915,https://i.vimeocdn.com/video/613737055-41b115621da3cfe65dcc1a091119a51216f2691499f87246b0ca6f2bdfb0b078-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V200274592.jpg,
+Laugh,David Mascorro,2016,V194132547/96e6461d60,https://i.vimeocdn.com/video/606018034-c30a46f398a3f37e7ed4e4126f4987ae5f665a4f8d5650b10c85e6661e9243a4-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V194132547.jpg,
+Spoken,Shayla Lawson,2017,V237165164/0d2ea3c1ba,https://i.vimeocdn.com/video/659487792-19f878a24c32f7c43670734a4bd05e0648d8e3f36fe0757a3e94fcf70b830d91-d_1280x720.jpg,tools/lineup_2027_r1/img/reels/F-V237165164.jpg,
+Slab Sessions,MJ Lenderman,2023,V1257588398/f081b9bfa8,y:ShrsOtNw52E/maxres1,tools/lineup_2027_r1/img/reels/F-V1257588398.jpg,46% 35%
+On The Farm Sessions,Tyler Childers,2019,V455101634/506c9633c8,y:ca4gedDhgPM/maxres2,tools/lineup_2027_r1/img/reels/F-V455101634.jpg,41% 35%
+On The Farm Sessions,Durand Jones,2024,V1257593049/ac5d91a955,y:weUHo9-SsFQ/maxres2,tools/lineup_2027_r1/img/reels/F-V1257593049.jpg,28% 35%
+Edge Sessions,Thee Sacred Souls,2022,V764301370/5df35a177a,y:Q-NxgP_vDwE/maxres3,tools/lineup_2027_r1/img/reels/F-V764301370.jpg,50% 35%
+Edge Sessions,The James Hunter Six,2016,V183591774/0d8c9eeee1,c8845e6a0d1b.jpg,tools/lineup_2027_r1/img/reels/F-V183591774.jpg,0% 35%
+Edge Sessions,Elephant Revival,2024,V1257593177/68bdef7196,y:MrqlI3mk818/maxres1,tools/lineup_2027_r1/img/reels/F-V1257593177.jpg,
+Slab Sessions,Geese,2024,V1257593979/6e53046ffc,tools/lineup_2027_r1/img/reels/VID-007934.jpg,tools/lineup_2027_r1/img/reels/F-V1257593979.jpg,25% 35%
+Old Growth Sessions,Built to Spill,2018,V313296044/1b17eec456,y:FciG8lkq8lU/maxres2,tools/lineup_2027_r1/img/reels/F-V313296044.jpg,32% 35%
+Old Growth Sessions,Jalen Ngonda,2017,V273380257/214b487a9e,y:3r1Y4BGWdYM/maxresdefault,tools/lineup_2027_r1/img/reels/F-V273380257.jpg,23% 35%
+Luna Sessions,Daniel Norgren,2016,V187417595/0aeac423b2,fb3cce8cd9ba.jpg,tools/lineup_2027_r1/img/reels/F-V187417595.jpg,32% 35%
+Luna Sessions,Cut Worms,2018,V304680689/839f5f5b8f,y:Iad0C-NTUpI/maxres3,tools/lineup_2027_r1/img/reels/F-V304680689.jpg,41% 35%
+Seriously?,Flip Cup,2016,V1257612649/29e7c6d870,y:rWEnbdZ12EI/maxres1,tools/lineup_2027_r1/img/reels/F-V1257612649.jpg,50% 35%
+Seriously?,Metal Not Metal,2016,V1257613231/e7a879b908,y:ZTF3ugQG1_w/maxres1,tools/lineup_2027_r1/img/reels/F-V1257613231.jpg,50% 35%
+Seriously?,King of the Hill,2017,V1257617971/91a939c442,y:1M4a_g_nKCI/maxres2,tools/lineup_2027_r1/img/reels/F-V1257617971.jpg,
+Seriously?,Rock Talk,2018,V1257624004/d004a4cd53,y:wlJSrQYzzCk/maxres3,tools/lineup_2027_r1/img/reels/F-V1257624004.jpg,68% 35%
+Seriously?,Rapper Not Rapper,2017,V1257626954/f26227ede9,y:75H_iuHT0Lk/maxres3,tools/lineup_2027_r1/img/reels/F-V1257626954.jpg,50% 35%
+My Pickathon,The Gator Stealers,2015,V1257571338/81bb87b610,y:CXZjAMlcSm0/maxres2,tools/lineup_2027_r1/img/reels/F-V1257571338.jpg,
+My Pickathon,Mt. Hood Stage Biome,2017,V1257616421/396994ff06,y:_68_2IUl6a8/maxres1,tools/lineup_2027_r1/img/reels/F-V1257616421.jpg,86% 35%
+My Pickathon,Matt the DJ Bridging the Flow,2017,V1257616358/57fc47e45c,y:MvwVYB-Jh0M/maxres2,tools/lineup_2027_r1/img/reels/F-V1257616358.jpg,
+My Pickathon,Tom Hood KBOO,2018,V1257622206/c4e9a7c5f9,y:BfpRqINWw3Y/maxres3,tools/lineup_2027_r1/img/reels/F-V1257622206.jpg,65% 35%
+Curation Series,Chef Sam Smith,2017,V259271670/57457f15e3,y:zUj9_OCVTcU/maxres2,tools/lineup_2027_r1/img/reels/F-V259271670.jpg,35% 35%
+Curation Series,Chef Carlo Lamagna,2017,V267934353/cadcd5aa6c,y:CSBAAJEOiFs/maxresdefault,tools/lineup_2027_r1/img/reels/F-V267934353.jpg,35% 35%
+Curation Series,Chef Han Ly Hwang and Revel in Dimes,2018,V314918564/21f925911c,y:E_xzZhukBr4/maxresdefault,tools/lineup_2027_r1/img/reels/F-V314918564.jpg,46% 35%
+Curation Series,Chef Karl Holl,2017,V269108426/7c21c95a69,y:1TodelgJESc,tools/lineup_2027_r1/img/reels/F-V269108426.jpg,59% 35%
+Curation Series,Chef Maya Lovelace,2017,V252658534/c52d6d8c0a,y:LpXbP9tuQXQ,tools/lineup_2027_r1/img/reels/F-V252658534.jpg,32% 35%
+Curation Series,Chef John Berube and Lost Bayou Ramblers,2018,V325978730/e35dbdec96,y:eVQMtB0myuI/maxres2,tools/lineup_2027_r1/img/reels/F-V325978730.jpg,23% 35%
+Laugh,Bri Pruett,2016,V1257610265/48416014bd,y:IM-gb_Og8ss/maxres1,tools/lineup_2027_r1/img/reels/F-V1257610265.jpg,50% 35%
+Laugh,Caitlin Weierhauser,2018,V1257619404/837e389449,y:QKeBzUXu8Xs/maxres3,tools/lineup_2027_r1/img/reels/F-V1257619404.jpg,50% 35%
+Spoken,"Zachary Schomburg from ""Agnes the Elephant""",2015,V1257609967/dfd2091d07,y:XKX0T0UC5MU/maxres2,tools/lineup_2027_r1/img/reels/F-V1257609967.jpg,
+Spoken,James Gendron,2015,V1257608397/475d4ed3b7,y:J7d0WdJx9nw/maxres2,tools/lineup_2027_r1/img/reels/F-V1257608397.jpg,
+Spoken,John Niekrasz,2016,V1257610619/b1377e0cd5,y:t0N8qiDdayo/maxres2,tools/lineup_2027_r1/img/reels/F-V1257610619.jpg,
+Spoken,Anis Mojgani,2016,V1257610167/cef8e43dfd,y:7ivV-otFYe0/maxres3,tools/lineup_2027_r1/img/reels/F-V1257610167.jpg,
+Spoken,Julia Tillinghast,2017,V1257615272/ed2be0f481,y:Wf1KCxhVs2U/maxres3,tools/lineup_2027_r1/img/reels/F-V1257615272.jpg,
+Spoken,Bre Renae,2018,V1257619114/a4af4084d4,y:7_qfL1k30mI/maxres2,tools/lineup_2027_r1/img/reels/F-V1257619114.jpg,50% 35%
+Spoken,Erin Gurley,2018,V1257620434/c9836ecef6,y:6doOMpy9V6s/maxres3,tools/lineup_2027_r1/img/reels/F-V1257620434.jpg,50% 35%
+Imagine,Ray Christian,2017,V1257617099/bc44d808db,y:GQiUrNXni6Y/maxres3,tools/lineup_2027_r1/img/reels/F-V1257617099.jpg,83% 35%
+Imagine,Dame Wilburn,2018,V1257627486/0ae14139ae,y:2Ll8u9pARXE/maxres1,tools/lineup_2027_r1/img/reels/F-V1257627486.jpg,
+Imagine,Nicholas Ward,2018,V331322704/38c833499c,y:UEOjWjFL9aU/maxres3,tools/lineup_2027_r1/img/reels/F-V331322704.jpg,100% 35%
+Imagine,Donna Otter,2017,V1257614268/21f8dacf1d,y:7LU2OxMWJmA/maxres1,tools/lineup_2027_r1/img/reels/F-V1257614268.jpg,90% 35%
+Imagine,Erika Worth,2017,V1257614693/e14de0d03f,y:TMeXDTiMtKw/maxres3,tools/lineup_2027_r1/img/reels/F-V1257614693.jpg,86% 35%
+Imagine,Patricia Wheeler,2018,V1257622952/28a240995a,y:-Lo_rR2HsAQ/maxres2,tools/lineup_2027_r1/img/reels/F-V1257622952.jpg,86% 35%
