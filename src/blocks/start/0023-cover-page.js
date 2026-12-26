@@ -59,7 +59,8 @@
       tt.textContent = t.name; $('.cp-ic').innerHTML = $('.cp-hi').innerHTML = t.icon; $('.cp-ht').textContent = t.name; see.textContent = t.see; ask.textContent = t.ask[0];
       var nx = one || hide.indexOf(topic) >= 0 ? null : T[idx(topic) + 1]; /* an opening cover lists the topics itself */
       body.innerHTML = '<div class="cp-bi">' + t.body + '</div>' + (nx ? '<button type="button" class="cp-nx" data-nx="' + nx.k + '"><i>' + nx.icon + '</i><span><small>Next</small><b class="pkp-head">' + esc(nx.name) + '</b></span></button>' : '');
-      setTimeout(function () { if (C.isConnected && topic === t.k) { var i = idx(topic); if (T[i - 1]) load(T[i - 1]); if (T[i + 1]) load(T[i + 1]); } }, 500);
+      /* the photos to each side wait until this one is in, so a phone never downloads three to show one (site_build-576) */
+      var im = new Image(); im.onload = im.onerror = function () { setTimeout(function () { if (C.isConnected && topic === t.k) { var i = idx(topic); if (T[i + 1]) load(T[i + 1]); if (T[i - 1]) load(T[i - 1]); } }, 1200); }; im.src = t.ph || '';
       var pl = $('.cp-p[aria-pressed="true"]'); if (pl) pl.parentNode.scrollLeft = pl.offsetLeft - (pl.parentNode.clientWidth - pl.offsetWidth) / 2;
       spot();
     }
