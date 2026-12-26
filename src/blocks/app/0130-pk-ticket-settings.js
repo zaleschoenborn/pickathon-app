@@ -48,6 +48,7 @@ window.PK_TICKETS = {
   ],
   regularRound: 'fan',
   holdMinutes: 10,
+  feeRounding: '' /* 'up' when the live ticket system rounds each price with its fee up to the dollar (pkFeeUp) */,
   feeRate: 0.05 /* Zale, Nov 11 2026: every price shown includes this fee (pkWithFee); Checkout breaks it out on its own line */,
   sameAgain: false,
   /* checkoutUrl: where "Checkout" hands the order (Zale, Nov 11: the hand-off for Nov 19). The page posts tickets[<ticket system id>]=quantity
@@ -181,8 +182,19 @@ window.pkFeeRate = function () {
   var r = (window.PK_TICKETS || {}).feeRate;
   return typeof r === 'number' ? r : 0.05;
 };
+/* Dec 26 (Zale 10:35, "round things up to the nearest dollar"): each price with its fee goes up to the next whole dollar, so $598.50 is $599.
+   The ticket system must charge the same, so it says when: event.feeRounding 'up' in its feed. With no feed answer the settings block's
+   feeRounding decides ('' = to the cent, as the live ticket system charges today); set it to 'up' when that system does. */
+window.pkFeeUp = function () {
+  var f = window.pkFeed || {};
+  return (f.state === 'live' ? (f.event || {}).feeRounding : (window.PK_TICKETS || {}).feeRounding) === 'up';
+};
+window.pkFeeWords = function () {
+  return Math.round(window.pkFeeRate() * 100) + '% fee' + (window.pkFeeUp() ? ', rounded up to the dollar' : '');
+};
 window.pkWithFee = function (base) {
-  return Math.round((+base || 0) * (1 + window.pkFeeRate()) * 100) / 100;
+  var c = Math.round((+base || 0) * 100 * (1 + window.pkFeeRate())); // whole cents first, so $100 is $105 and never $106
+  return (window.pkFeeUp() ? Math.ceil(c / 100) * 100 : c) / 100;
 };
 /* Reads the block. testDay = the "When" date from the staff test bar (a whole day, so a round counts as open on its opening day); season = off | lineup | sched | fest. */
 window.pkTix = function (testDay, season) {

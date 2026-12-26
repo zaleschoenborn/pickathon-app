@@ -362,14 +362,10 @@ if (!window.pkOrders)
         : '') +
       (O.unadded ? '<li class="fee"><span>Parking or shuttle: not added</span><span></span></li>' : '') +
       (O.feeIn
-        ? '<li class="fee"><span>Prices include the ' +
-          O.feeRate * 100 +
-          '% fee, ' +
+        ? '<li class="fee"><span>Prices include the ' + window.pkFeeWords() + ', ' +
           esc(O.feeS) +
           '</span><span></span></li>'
-        : '<li class="fee"><span>Fee, ' +
-          O.feeRate * 100 +
-          '%</span><span class="tk-num">' +
+        : '<li class="fee"><span>' + (window.pkFeeUp() ? 'Fee, 5% rounded up' : 'Fee, ' + O.feeRate * 100 + '%') + '</span><span class="tk-num">' +
           esc(O.feeS) +
           '</span></li>')
     );

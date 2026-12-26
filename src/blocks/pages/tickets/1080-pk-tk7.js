@@ -2749,7 +2749,7 @@
       (U.door === 'trip' ? 'Change your plan' : 'Change your order') +
       '</button><p class="t7-fine">' +
       (U.door === 'trip'
-        ? 'Prices include the 5% fee and can change between sale rounds.'
+        ? 'Prices include the ' + window.pkFeeWords() + (window.pkFeeUp() ? ', ' : ' ') + 'and can change between sale rounds.'
         : 'All sales final. Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.') +
       '</p></div>' +
       (buy
@@ -3326,7 +3326,7 @@
             'Every stage, every set, on your days',
             'Tent camping in the forest',
             'Kids 12 and under come free with you',
-            'The 5% fee is already in the price',
+            'The ' + window.pkFeeWords() + (window.pkFeeUp() ? ', ' : ' ') + 'is already in the price',
           ],
         ],
       ],
@@ -3770,7 +3770,7 @@
           days: [
             ['Which days should I pick?', ['Tap the days you want to be there. If those days cost more than a pass, you get the pass instead, and we show you why with the numbers.', 'Almost every act plays two sets on two stages, so even one day is a lot of music.']],
             ['3-Day or 4-Day?', ['The 3-Day is Friday to Sunday (' + M('p3') + '). The 4-Day adds Thursday (' + M('p4') + ').', 'Only the 4-Day can add Wednesday early arrival on Aug 4 (+' + M('early') + ' a person).']],
-            ['What does a pass cover?', ['Every stage and every set on your days.', 'The 3-Day and 4-Day include tent camping in the forest. Kids 12 and under come free with you.', 'The 5% fee is already in every price.']],
+            ['What does a pass cover?', ['Every stage and every set on your days.', 'The 3-Day and 4-Day include tent camping in the forest. Kids 12 and under come free with you.', 'The ' + window.pkFeeWords() + (window.pkFeeUp() ? ', ' : ' ') + 'is already in every price.']],
             ['What is the Patron Pass?', ['Backstage all weekend, for any age. Every person on the order needs their own Patron Pass (' + M('patron') + '), kids included. Wednesday early arrival is included.', 'Patrons camp like everyone else: nothing is reserved, and car, van and RV camping is not included.']],
             ['Already have a pass?', ['Add camping, parking or meals from the link under the days, or any time from My Pickathon.']],
           ],
@@ -4980,7 +4980,7 @@
       '<p class="t8-fine">' +
       (w === 'sale' ? 'Card, Apple Pay or Google Pay.' + (o.hasPlan && o.plan ? ' Or pay over time: <b>' + esc(o.plan) + '</b>.' : '') + ' ' : '') +
       (U.door === 'trip'
-        ? 'Prices include the 5% fee and can change between sale rounds.'
+        ? 'Prices include the ' + window.pkFeeWords() + (window.pkFeeUp() ? ', ' : ' ') + 'and can change between sale rounds.'
         : 'All sales final. Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.') +
       '</p>'
     );

@@ -1047,8 +1047,7 @@
         })
         .join('') +
       '<li class="fee tk-feeq"><span>Prices include the ' +
-      FEE * 100 +
-      '% fee.</span><span></span></li>'
+      window.pkFeeWords() + '.</span><span></span></li>'
     );
   }
   /* Cart (Design: Home, Nov 28; Zale: "it's really hard to cancel out tickets in your order"): every line can come out.
@@ -1220,7 +1219,7 @@
         esc(UNDO.what) +
         '.</span><button type="button" class="tk-tlink" data-g="undo">Undo</button></li>' +
         h;
-    return h + '<li class="fee tk-feeq"><span>Prices include the ' + FEE * 100 + '% fee.</span><span></span></li>';
+    return h + '<li class="fee tk-feeq"><span>Prices include the ' + window.pkFeeWords() + '.</span><span></span></li>';
   }
   function hasPlan(t) {
     return !!(T.plans && t.sub > T.planMin && window.PK_PAY_LATER !== false);
@@ -1438,8 +1437,7 @@
       '<b>All sales final.</b> Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off. ' +
       (T.show.plans ? 'Orders over ' + money(T.planMin) + ' can be paid monthly. ' : '') +
       'Every price includes the ' +
-      FEE * 100 +
-      '% fee.'
+      window.pkFeeWords() + '.'
     );
   }
   function passCard(v, title, sub, on, price, extra) {
@@ -3753,8 +3751,7 @@
     h += '<div class="tk-cols"><div class="tk-build">';
     h +=
       '<fieldset><div class="tk-leg"><legend class="tk-d tk-d-label">Pick a ticket</legend><button type="button" class="tk-pill tk-pill-sm" data-act="help" aria-haspopup="dialog">Pick by days</button></div><p class="tk-feenote">Prices include the ' +
-      FEE * 100 +
-      '% fee.</p><div class="tk-grps" id="tk-grps" hidden></div><div class="tk-passes" id="tk-passes">' +
+      window.pkFeeWords() + '.</p><div class="tk-grps" id="tk-grps" hidden></div><div class="tk-passes" id="tk-passes">' +
       group('wk', 'Weekend passes', 'Camping with 3- and 4-Day · teens 13–17 ' + money(PS('teen'))) +
       passCard('p4', '4 days', span('dthu', 'dsun'), [0, 1, 1, 1, 1], pprice('p4')) +
       '<label class="tk-wed" id="tk-wed" hidden><input type="checkbox" id="tk-wedc"><span><b>Arrive ' +
@@ -6106,7 +6103,7 @@
     return (
       '<aside class="tk-g-side" aria-label="So far"><p class="tk-g-k">So far</p><ul class="tk-g-olist">' +
       olines(t) +
-      '</ul><p class="tk-g-ototal"><span><b>Total</b><small>5% fee included</small></span><b class="tk-num">' +
+      '</ul><p class="tk-g-ototal"><span><b>Total</b><small>' + window.pkFeeWords() + ' included</small></span><b class="tk-num">' +
       money(t.total) +
       '</b></p></aside>'
     );
@@ -6120,7 +6117,7 @@
       olines(t) +
       '</ul><p class="tk-g-ototal"><span><b>' +
       money(t.total) +
-      '</b><small>5% fee included</small></span><button type="button" class="tk-tlink" data-g="review">Close ▾</button></p></div>'
+      '</b><small>' + window.pkFeeWords() + ' included</small></span><button type="button" class="tk-tlink" data-g="review">Close ▾</button></p></div>'
     );
   }
   function gDraw(focus) {
