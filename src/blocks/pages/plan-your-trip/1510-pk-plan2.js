@@ -1699,7 +1699,7 @@
   function hdrBuild() {
     try {
       var n = document.querySelector('#root nav[aria-label="Main"]');
-      return !!(n && n.offsetParent && /Build with us/i.test(n.textContent));
+      return !!(n && n.offsetParent && /Build with us|Join us/i.test(n.textContent));
     } catch (e) {
       return false;
     }
