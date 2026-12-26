@@ -25,9 +25,11 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pic(src, alt, c) { return src ? '<img class="' + c + '" src="' + esc(src) + '" alt="' + esc(alt) + '" decoding="async">' : ''; }
   function body(o) {
-    return (o.lead ? '<p class="ds-info-lead">' + esc(o.lead) + '</p>' : '') +
+    /* one place (the second level): its photo leads, full width, then the words, and the map on its own under the facts */
+    var big = o.back && o.photo;
+    return (big ? '<div class="ds-info-pics one lead">' + pic(o.photo, o.photoAlt, 'ds-info-photo') + '</div>' : '') + (o.lead ? '<p class="ds-info-lead">' + esc(o.lead) + '</p>' : '') +
       (o.facts && o.facts.length ? '<div class="ds-info-facts">' + o.facts.slice(0, 3).map(function (f) { return '<div><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>' : '') +
-      (o.photo || o.map ? '<div class="ds-info-pics' + (o.photo && o.map ? '' : ' one') + '">' + pic(o.photo, o.photoAlt, 'ds-info-photo') + pic(o.map, o.mapAlt, 'ds-info-map') + '</div>' : '') + (o.html || '') +
+      ((big ? o.map : o.photo || o.map) ? '<div class="ds-info-pics' + (!big && o.photo && o.map ? '' : ' one') + '">' + (big ? '' : pic(o.photo, o.photoAlt, 'ds-info-photo')) + pic(o.map, o.mapAlt, 'ds-info-map') + '</div>' : '') + (o.html || '') +
       (o.questions && o.questions.length ? '<div class="ds-info-qs">' + o.questions.map(function (q, i) {
         var on = i === 0 && o.openFirst; return '<div class="ds-info-q' + (on ? ' open' : '') + '"><button type="button" class="ds-info-qh" aria-expanded="' + !!on + '"><span>' + esc(q[0]) + '</span><i aria-hidden="true"></i></button><div class="ds-info-qa">' + q[1] + '</div></div>'; }).join('') + '</div>' : '') + (o.after || '');
   }
@@ -41,7 +43,9 @@
   function close() { if (!sheet) return; if (pushed && history.state && history.state.dsInfo) history.back(); else gone(); }
   function open(o) {
     /* never a sheet from a sheet: the new one takes the old one's place, and one Back still returns to the page */
-    if (sheet) { var b = sheet.querySelector('.ds-info-body'); b.innerHTML = body(o); b.scrollTop = 0; sheet.setAttribute('aria-label', o.title); sheet.querySelector('.ds-info-title').textContent = o.title; foot(o);
+    if (sheet) { var b = sheet.querySelector('.ds-info-body');
+      if (o.back && !sheet._back) sheet.style.setProperty('--ih', Math.max(sheet.offsetHeight, Math.round(innerHeight * .7)) + 'px');   /* the second level keeps the first one's size, so the card never jumps */
+      b.innerHTML = body(o); b.scrollTop = 0; sheet.setAttribute('aria-label', o.title); sheet.querySelector('.ds-info-title').textContent = o.title; foot(o);
       var to = o.focus && b.querySelector(o.focus); if (to) to.scrollIntoView({ block: 'nearest' }); (to || sheet.querySelector('.ds-info-title')).focus({ preventScroll: true }); return; }
     from = document.activeElement;
     dim = document.createElement('div'); dim.className = 'ds-info-dim'; dim.addEventListener('click', close);
@@ -64,7 +68,7 @@
     try { s.querySelector('.ds-info-x').focus({ preventScroll: true }); } catch (e) {}
   }
   function foot(o) { sheet.querySelector('.ds-info-go').textContent = o.button || 'Done'; sheet._go = o.onButton || null; sheet._back = o.back || null; sheet._shut = o.onClose || null;
-    var x = sheet.querySelector('.ds-info-x'); x.classList.toggle('bk', !!o.back); x.setAttribute('aria-label', o.back ? 'Back' : 'Close'); if (!o.back) sheet.classList.remove('tall'); }
+    var x = sheet.querySelector('.ds-info-x'); x.classList.toggle('bk', !!o.back); sheet.classList.toggle('two', !!o.back); x.setAttribute('aria-label', o.back ? 'Back' : 'Close'); if (!o.back) sheet.classList.remove('tall'); }
   /* that Back was ours alone: a page's own pop-up underneath, or the router, must not act on it too */
   window.addEventListener('popstate', function (e) { if (!sheet) return;
     if (!e.state) { gone(); return; }   /* a new address (a link to another page), not a Back: the router needs it */
