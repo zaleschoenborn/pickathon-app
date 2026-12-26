@@ -197,7 +197,7 @@
 
   /* ---------- the lead of the page ---------- */
   function cta(k, t, sec) {
-    return '<button type="button" class="bi-b' + (sec ? ' o' : '') + '" data-le="' + k + '">' + t + '</button>';
+    return '<button type="button" class="ds-btn bi-b' + (sec ? ' ds-btn-secondary' : '') + '" data-le="' + k + '">' + t + '</button>';
   }
   function left(n, one, many) {
     return 5 - n + ' more ' + (5 - n === 1 ? one : many);
@@ -313,7 +313,7 @@
       line = C.length ? 'You were both here in ' + andList(C) + '. Did you meet?' : 'You two have never been here the same summer. 2027?';
       if (C.length) body = F.badges(C);
     } else return '';
-    return '<div class="pa-in"><div class="pa-w"><h2 class="pw-t">You and ' + esc(who) + '</h2><p class="le-s">' + (q.who ? esc(q.who) + ' sent you a link. Here’s where you two match.' : 'A friend sent you a link. Here’s where you two match.') + '</p><p class="pa-l">' + esc(line) + (body ? '</p><div class="pa-n">' + body + '</div>' : '</p>') + (s === 'bingo' && guesses().length < 8 ? '' : '<button type="button" class="bi-b o" data-le="' + s + '">Send ' + (q.who ? esc(q.who) + ' yours' : 'yours back') + '</button>') + '<p class="pa-s"><button type="button" class="ac-link" data-le="pal">See ' + (q.who ? esc(q.who) + '’s' : 'your friend’s') + ' picks →</button></p></div>' + (body ? '<div class="pa-m">' + body + '</div>' : '') + '</div>';
+    return '<div class="pa-in"><div class="pa-w"><h2 class="pw-t">You and ' + esc(who) + '</h2><p class="le-s">' + (q.who ? esc(q.who) + ' sent you a link. Here’s where you two match.' : 'A friend sent you a link. Here’s where you two match.') + '</p><p class="pa-l">' + esc(line) + (body ? '</p><div class="pa-n">' + body + '</div>' : '</p>') + (s === 'bingo' && guesses().length < 8 ? '' : '<button type="button" class="ds-btn ds-btn-secondary bi-b" data-le="' + s + '">Send ' + (q.who ? esc(q.who) + ' yours' : 'yours back') + '</button>') + '<p class="pa-s"><button type="button" class="ac-link" data-le="pal">See ' + (q.who ? esc(q.who) + '’s' : 'your friend’s') + ' picks →</button></p></div>' + (body ? '<div class="pa-m">' + body + '</div>' : '') + '</div>';
   }
 
   /* ---------- share: one picture and one link per stage ---------- */

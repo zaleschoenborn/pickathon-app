@@ -22,9 +22,9 @@
     R4 + '.bi-c.sel{outline:3px solid var(--ds-gold);outline-offset:2px}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-c[disabled]{cursor:default;opacity:1}' +
     ':is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) form{display:grid;gap:10px;margin:0}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-r{display:flex;gap:8px}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) label{display:grid;gap:4px;font-size:15px;font-weight:700;color:var(--ds-text)}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) input:not([type=checkbox]){flex:1;width:100%;min-width:0;height:52px;box-sizing:border-box;padding:0 14px;border-radius:var(--ds-r-chip);border:2px solid var(--ds-line-strong);background:var(--ds-bg-deep);color:var(--ds-text);font:inherit;font-size:17px}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) label.bi-ck{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:8px;box-sizing:border-box;font-weight:400;line-height:1.4}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-ck input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ds-gold)}' +
     ':is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-who{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-ru{font-size:15px;line-height:1.45;color:var(--ds-text-2)}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-ru summary{display:flex;align-items:center;min-height:44px;font-weight:800;color:var(--ds-text);cursor:pointer}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-ru p{margin:0;font-size:15px}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-id{display:flex;flex-wrap:wrap;gap:8px}' + R4 + '.bi-id button{width:auto;min-height:44px;margin:0;padding:0 14px;border-radius:var(--ds-r-chip);border:1px solid var(--ds-line-strong);background:var(--ds-bg-deep);color:var(--ds-text);font:inherit;font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;cursor:pointer}' +
-    R4 + '.bi-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:0 24px;border-radius:999px;border:2px solid var(--ds-gold);background:var(--ds-gold);color:var(--ds-text-on-gold);box-shadow:none;font:inherit;font-size:16px;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer}' + R4 + '.bi-l{width:auto;min-height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--ds-text);font:inherit;font-size:16px;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer}' + R4 + '.bi-r .bi-b{flex:none;width:auto}' + R4 + '.bi-b.o{border-color:var(--ds-cream-edge);background:transparent;color:var(--ds-text)}' +
+    R4 + '.bi-l{width:auto;min-height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--ds-text);font:inherit;font-size:16px;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer}' + R4 + '.bi-r .bi-b{flex:none;width:auto}' +
     ':is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-a{display:grid;gap:10px}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-m{margin:0;font-size:15px;line-height:1.4;color:var(--ds-text-2)}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-m.er{color:var(--ds-text);font-weight:800}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-m b{color:var(--ds-text)}' +
-    ':is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-tk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px;border-radius:var(--ds-r-box);background:var(--ds-bg-deep);border:1px solid var(--ds-line)}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-tk b{font-size:17px;line-height:1.25;color:var(--ds-text)}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-tk p{margin:0;font-size:15px;line-height:1.35;color:var(--ds-text-2)}' + R4 + '.bi-tk .bi-b{grid-column:2;grid-row:1/3;width:auto;min-height:44px;padding:0 16px;font-size:15px}' +
+    ':is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-tk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px;border-radius:var(--ds-r-box);background:var(--ds-bg-deep);border:1px solid var(--ds-line)}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-tk b{font-size:17px;line-height:1.25;color:var(--ds-text)}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-tk p{margin:0;font-size:15px;line-height:1.35;color:var(--ds-text-2)}' + R4 + '.bi-tk .bi-b{grid-column:2;grid-row:1/3}' +
     '@media (min-width:601px) and (max-width:1199px){:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-ph{left:calc(50% - 50vw);right:calc(50% - 50vw)}}' +
     '@media (min-width:1200px){:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-ph{left:calc(50% - 50vw);right:calc(50% - 50vw);top:-160px;height:760px}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-ph:after{background:linear-gradient(90deg,rgba(43,38,40,.92),rgba(43,38,40,.35) 60%,rgba(43,38,40,.6)),linear-gradient(transparent 55%,var(--ds-bg))}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto 1fr;column-gap:64px;row-gap:22px;padding-top:0}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-g{grid-column:2;grid-row:1/5;max-width:600px;justify-self:end;gap:12px}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-t,:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-a,:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-tk{grid-column:1}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-a{max-width:460px}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-tk{max-width:460px;align-self:start}' + R4 + '.bi-h{font-size:56px}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-s{font-size:20px;max-width:440px}' + R4 + '.bi-c.f span{font-size:20px}}';
   function esc(s) {
@@ -299,12 +299,12 @@
       board(o.c, { lock: (o.lock && !o.chg) || !!R, R: R, edit: EDIT, me: first(saved('pk-myname')), wt: o.wt });
     h += '<div class="bi-a">';
     var er = ERR ? '<p class="bi-m er" role="alert">' + esc(ERR) + '</p>' : '';
-    var share = '<button type="button" class="bi-b' + (o.lock || R || !entry() ? '' : ' o') + '" data-bi="share">Share my card</button>';
+    var share = '<button type="button" class="ds-btn bi-b' + (o.lock || R || !entry() ? '' : ' ds-btn-secondary') + '" data-bi="share">Share my card</button>';
     if ((o.lock && !o.chg) || R)
       h +=
         share +
         (R
-          ? '<button type="button" class="bi-b o" data-bi="five">Pick my 2027 five</button>'
+          ? '<button type="button" class="ds-btn ds-btn-secondary bi-b" data-bi="five">Pick my 2027 five</button>'
           : '<p class="bi-m">' +
             (o.em ? 'We’ll email <b>' + esc(o.em) + '</b> your score when the lineup is out. ' : '') +
             '<button type="button" class="bi-l" data-bi="change">Change my card →</button></p>');
@@ -312,14 +312,14 @@
       h +=
         '<form data-bi-f="band"><div class="bi-r"><input name="b" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-label="Band name" placeholder="Any band you like" value="' +
         esc(o.c[EDIT]) +
-        '"><button type="submit" class="bi-b">' + (o.c[EDIT] ? 'Save' : 'Add') + '</button></div><p class="bi-m">' + (EDIT >= 0 && !o.c[EDIT] ? 'Type any band, or start with one who played here:' : 'Played here before:') + '</p><div class="bi-id">' +
+        '"><button type="submit" class="ds-btn bi-b">' + (o.c[EDIT] ? 'Save' : 'Add') + '</button></div><p class="bi-m">' + (EDIT >= 0 && !o.c[EDIT] ? 'Type any band, or start with one who played here:' : 'Played here before:') + '</p><div class="bi-id">' +
         chips(o.c[EDIT], o) +
         '</div></form>' +
         er +
         '<button type="button" class="bi-l" data-bi="stop">' + (n === 8 ? 'Keep it as it was' : 'Stop for now') + '</button>';
-    else if (o.lock && n < 8) h += '<button type="button" class="bi-b" data-bi="add">Fill the empty square</button><p class="bi-m">You’re still entered with your last full card until you save this one.</p>';
+    else if (o.lock && n < 8) h += '<button type="button" class="ds-btn bi-b" data-bi="add">Fill the empty square</button><p class="bi-m">You’re still entered with your last full card until you save this one.</p>';
     else if (n < 8)
-      h += '<button type="button" class="bi-b" data-bi="add">' + (n ? 'Add another band' : 'Pick my first band') + '</button><p class="bi-m">' + (n ? 8 - n + (n === 7 ? ' square' : ' squares') + ' to go. ' : '') + 'Type any band. No sign-up to play.</p>';
+      h += '<button type="button" class="ds-btn bi-b" data-bi="add">' + (n ? 'Add another band' : 'Pick my first band') + '</button><p class="bi-m">' + (n ? 8 - n + (n === 7 ? ' square' : ' squares') + ' to go. ' : '') + 'Type any band. No sign-up to play.</p>';
     else if (MAIL)
       h +=
         '<form data-bi-f="mail" novalidate><label>Email<input type="email" name="e" autocomplete="email" inputmode="email" value="' +
@@ -332,12 +332,12 @@
         (DRAFT.n ? ' checked' : '') +
         '><span>Send me Pickathon news and ticket dates</span></label>' +
         er +
-        '<button type="submit" class="bi-b">Enter my card</button><p class="bi-m">One card a person. Change it any time until the lineup is out. Test only: nothing is sent yet.</p></form><button type="button" class="bi-l" data-bi="back">← Back to my card</button>' + (prize() ? RULES : '');
-    else if (o.lock) h += '<button type="button" class="bi-b" data-bi="done">Save my changes</button><p class="bi-m">Tap a square to change it.</p>';
+        '<button type="submit" class="ds-btn bi-b">Enter my card</button><p class="bi-m">One card a person. Change it any time until the lineup is out. Test only: nothing is sent yet.</p></form><button type="button" class="bi-l" data-bi="back">← Back to my card</button>' + (prize() ? RULES : '');
+    else if (o.lock) h += '<button type="button" class="ds-btn bi-b" data-bi="done">Save my changes</button><p class="bi-m">Tap a square to change it.</p>';
     else
       h +=
         names(o) +
-        (!entry() ? share + '<p class="bi-m">Saved on this device. Come back when the lineup is out and we’ll score it.</p>' : '<button type="button" class="bi-b" data-bi="lock">' + (prize() ? 'Enter to win' : 'Enter my card') + '</button>' + share + '<p class="bi-m">' + (prize() ? '<b>Three in a row puts you in the drawing.</b> ' : '') + 'Entering takes an email, so we can send your score. Sharing doesn’t.</p>');
+        (!entry() ? share + '<p class="bi-m">Saved on this device. Come back when the lineup is out and we’ll score it.</p>' : '<button type="button" class="ds-btn bi-b" data-bi="lock">' + (prize() ? 'Enter to win' : 'Enter my card') + '</button>' + share + '<p class="bi-m">' + (prize() ? '<b>Three in a row puts you in the drawing.</b> ' : '') + 'Entering takes an email, so we can send your score. Sharing doesn’t.</p>');
     h += '</div>';
     if (!TIX && EDIT < 0 && !MAIL && !(o.lock && o.chg))
       h +=
@@ -345,7 +345,7 @@
         (R ? 'Now come see them' : passes()) +
         '</b><p>' +
         (R ? 'August 5 to 8, 2027, on the farm.' : o.lock && !o.chg ? 'Sure of your picks? Get in before the names are out.' : 'Get in before the lineup is out. Camping included.') +
-        '</p><button type="button" class="bi-b o" data-bi="tix">Get tickets</button></div>';
+        '</p><button type="button" class="ds-btn ds-btn-secondary ds-btn-medium bi-b" data-bi="tix">Get tickets</button></div>';
     return h + '</div>';
   }
   var MAIL = false,

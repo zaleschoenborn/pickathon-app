@@ -57,7 +57,6 @@ html.cp-up #pk-apptop .sr { opacity: 0; pointer-events: none; }
 #root .cp .cp-b { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; height: 64px; padding: 0; border: 0; border-radius: 16px; background: none; color: var(--ds-text); font: 700 14px/1 var(--ds-font); letter-spacing: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cp-b svg { width: 26px; height: 26px; color: var(--ds-gold); }
 #root .cp .cp-b[aria-pressed="true"] { background: var(--ds-gold-tint); box-shadow: inset 0 0 0 1.5px var(--ds-gold); color: var(--ds-gold); }
-html .cp .cp-see, html .cp .cp-go { display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; padding: 0 16px; border: 0; border-radius: var(--ds-r-pill); background: var(--ds-gold); color: var(--ds-text-on-gold); font: 800 16px/1.1 var(--ds-font); letter-spacing: 0; text-transform: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cp button:focus-visible { outline: 2px solid var(--ds-text); outline-offset: 2px; }
 /* the answers. The first heading is the peek */
 .cp-body { position: relative; z-index: 1; min-height: calc(var(--cp-h) - var(--cp-hh) - 75px); padding: 0 20px 24px; }
@@ -98,7 +97,7 @@ html .cp .cp-nx b { display: block; margin-top: 3px; font-family: var(--ds-font-
 @media (max-width: 370px) { #root .cp .cp-b { letter-spacing: -.02em; } .cp-ps { margin: 10px 10px 0; gap: 0; } #root .cp .cp-p { padding: 0 5px; } }
 @media (max-height: 640px) and (max-width: 899px) { #root .cp .cp-b { height: 56px; }  }
 /* tablets: the same page, the words in a column */
-@media (min-width: 600px) and (max-width: 1023px) { .cp-in { max-width: 560px; } .cp-body { padding: 0 max(20px, calc((100% - 680px) / 2)) 28px; } .cp-ask .cp-go { max-width: 420px; margin: 0 auto; } }
+@media (min-width: 600px) and (max-width: 1023px) { .cp-in { max-width: 560px; } .cp-body { padding: 0 max(20px, calc((100% - 680px) / 2)) 28px; } html .cp .cp-go { max-width: 420px; margin: 0 auto; } }
 /* computers have the menu on top: nothing locks, the words sit left on the photo, the answers run in a column under it */
 @media (min-width: 1024px) {
   .cp { --cp-h: max(560px, calc(100vh - 88px)); --cp-peek: 0px; --cp-side: max(40px, calc((100% - 1080px) / 2)); --cp-x: calc(var(--cp-side) + 70px); }
@@ -114,7 +113,6 @@ html .cp .cp-nx b { display: block; margin-top: 3px; font-family: var(--ds-font-
   #root .cp .cp-x { max-width: 520px; font-size: 19px; }
   #root .cp .cp-b { height: 76px; font-size: 15px; }
   .cp-b svg { width: 30px; height: 30px; }
-  html .cp .cp-see { height: 56px; }
   .cp.one .cp-gl { padding: 0; width: 320px; }
   .cp-body { min-height: 0; padding: 0 var(--cp-side) 20px; }
   #root .cp .cp-h { padding: 30px 0 18px; font-size: 26px; }
@@ -124,9 +122,9 @@ html .cp .cp-nx b { display: block; margin-top: 3px; font-family: var(--ds-font-
   .cp-rg, .cp-rs2 { font-size: 17px; }
   html .cp .cp-nx { max-width: 420px; }
   .cp-ask { position: relative; padding: 12px var(--cp-side) 48px; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
-  html .cp .cp-go { width: 320px; height: 56px; }
+  html .cp .cp-go { width: 320px; }
 }
-@media (hover: hover) { #root .cp .cp-b[aria-pressed="false"]:hover { background: var(--ds-hover); } html .cp .cp-see:hover, html .cp .cp-go:hover { filter: brightness(1.06); } }
+@media (hover: hover) { #root .cp .cp-b[aria-pressed="false"]:hover { background: var(--ds-hover); } }
 @media (prefers-reduced-motion: reduce) { .cp-ph, .cp-ph.drag.go, .cp-tx, .cp-ask, .cp.past .cp-hd::after { transition: none; } }
 /* a phone on its side: the words left, the topics and the gold button right, all on one screen */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {

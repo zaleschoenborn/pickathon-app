@@ -52,7 +52,7 @@
     dim = document.createElement('div'); dim.className = 'ds-info-dim'; dim.addEventListener('click', close);
     sheet = document.createElement('div'); sheet.className = 'ds-info';
     sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', o.title);
-    sheet.innerHTML = '<div class="ds-info-head"><button type="button" class="ds-info-x" aria-label="Close"></button><h2 class="ds-info-title" tabindex="-1">' + esc(o.title) + '</h2></div><div class="ds-info-body">' + body(o) + '</div><div class="ds-info-foot"><button type="button" class="ds-info-go"></button></div>';
+    sheet.innerHTML = '<div class="ds-info-head"><button type="button" class="ds-info-x" aria-label="Close"></button><h2 class="ds-info-title" tabindex="-1">' + esc(o.title) + '</h2></div><div class="ds-info-body">' + body(o) + '</div><div class="ds-info-foot"><button type="button" class="ds-btn ds-info-go"></button></div>';
     document.body.appendChild(dim); document.body.appendChild(sheet); foot(o); H.classList.add('ds-info-on');
     sheet.addEventListener('click', function (e) {
       var t = e.target.closest('.ds-info-x,.ds-info-go,.ds-info-qh'); if (!t) return;

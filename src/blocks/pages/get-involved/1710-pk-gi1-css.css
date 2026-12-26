@@ -12,8 +12,7 @@ html .gi-card { display: flex; align-items: center; gap: 14px; width: 100%; marg
 .gi-card b + span { color: var(--ds-text-2); }
 .gi-opts { display: grid; gap: 10px; margin-bottom: 10px; }
 html .gi-opts .gi-card { margin: 0; }
-html .gi-ghost { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-top: 16px; padding: 0 24px; border: 1.5px solid var(--ds-line-strong); border-radius: var(--ds-r-pill); background: none; color: var(--ds-text); font: 700 16px/1.1 var(--ds-font); cursor: pointer; }
-html .gi-ghost[hidden] { display: none; }
+html .gi-ghost { margin-top: 16px; }
 
 /* photo cards that swipe */
 .gi-ex { position: relative; height: 340px; margin: 0; border-radius: var(--ds-r-box); overflow: hidden; background: var(--ds-bg-deep); }
@@ -86,7 +85,7 @@ html .gi-fine { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ds-te
   .gi-exs .gi-ex { flex: 1 1 0; height: 380px; }
   .gi-many { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .gi-wide { height: 400px; }
-  html .gi-ghost { width: 280px; }
+  html .gi-ghost.ds-btn { width: 280px; }
   .gi-pairs { grid-template-columns: 1fr 1fr; }
   .gi-crew { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .gi-opts { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
@@ -99,6 +98,6 @@ html .gi-fine { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ds-te
   .gi-card b { font-size: 19px; }
   html .gi-contact, html .gi-contact .gi-t { font-size: 17px; }
 }
-@media (hover: hover) { html .gi-card:hover, html .gi-ghost:hover, .gi-chip:hover input:not(:checked) + span, .gi-tile:hover input:not(:checked) + span { background: var(--ds-hover); } }
+@media (hover: hover) { html .gi-card:hover, .gi-chip:hover input:not(:checked) + span, .gi-tile:hover input:not(:checked) + span { background: var(--ds-hover); } }
 /* the app's empty Back row (its button is hidden on computers) left a 16px strip above the photo */
 #pk-scroll-desk > div:has(+ :is(#gi1, #br1, #bd1)) { display: none; }

@@ -141,14 +141,14 @@
       ' guesses.' + (R ? '' : ' What are yours?') + '</div><p class="bi-s">' +
       (R ? (q.who ? esc(q.who) : 'They') + ' called ' + R.n + ' of 8.' : 'Pickathon is four days of music and camping on a forest farm near Portland, Oregon, August 5 to 8. The 2027 lineup isn’t out yet.' + (K.prize() ? '' : '')) +
       '</p></div>' +
-      '<div class="bi-a"><button type="button" class="bi-b" data-ff="mine">' +
+      '<div class="bi-a"><button type="button" class="ds-btn bi-b" data-ff="mine">' +
       (R ? 'See my score' : 'Make my card') +
       '</button>' +
       (R || !K.prize() ? '' : '<p class="bi-m"><b>' + (q.wt ? 'If ' + (q.who ? esc(q.who) : 'this card') + ' wins, ' + esc(q.wt) + '’s coming.</b> Two 4-day passes, free to play.' : 'Win two 4-day passes.</b> Free to play.') + '</p>') +
       '</div>' +
       K.board(c, { view: true, R: R, me: K.first(q.who), wt: q.wt }) +
       (K.empty() ? '<p class="bi-m">Is this your card? <button type="button" class="bi-l" data-ff="own">Open it here →</button></p>' : '') +
-      '<div class="bi-tk"><b>New to Pickathon?</b><p>See who played here before they were big.</p><button type="button" class="bi-b o" data-ff="home">Take a look</button></div><p class="bi-m"><button type="button" class="bi-l" data-ff="tix">' + window.__pkBingo.passes() + ' →</button></p></div>'
+      '<div class="bi-tk"><b>New to Pickathon?</b><p>See who played here before they were big.</p><button type="button" class="ds-btn ds-btn-secondary ds-btn-medium bi-b" data-ff="home">Take a look</button></div><p class="bi-m"><button type="button" class="bi-l" data-ff="tix">' + window.__pkBingo.passes() + ' →</button></p></div>'
     );
   }
   function html(q) {

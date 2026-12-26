@@ -74,7 +74,7 @@
     var T = data().partners || [], n = T.reduce(function (n, t) { return n + t.p.length; }, 0);
     if (!n) return '';
     return h(S.brand.all) + '<div class="gi-logos">' + T[0].p.map(function (q) { return logo(q, 6500, 84); }).join('') + '</div>' +
-      (T.length > 1 ? '<button type="button" class="gi-ghost" data-gi="all" aria-expanded="false">See all ' + n + '</button><div class="gi-logos gi-small" hidden></div>' : '');
+      (T.length > 1 ? '<button type="button" class="ds-btn ds-btn-secondary gi-ghost" data-gi="all" aria-expanded="false">See all ' + n + '</button><div class="gi-logos gi-small" hidden></div>' : '');
   }
   function sponsor() {
     var B = S.brand;

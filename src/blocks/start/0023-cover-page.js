@@ -30,11 +30,11 @@
       '<div class="cp-t"><i class="cp-ic" aria-hidden="true"></i><h1 class="cp-tt pkp-head"></h1></div>' +
       '<div class="cp-in"><div class="cp-txs">' + T.map(function (t) { return '<div class="cp-tx" data-tx="' + t.k + '"><div class="cp-g">' + esc(t.gold) + '</div><p class="cp-x">' + esc(t.text) + '</p></div>'; }).join('') + '</div><div class="cp-gl">' +
       (strip.length > 1 ? '<div class="cp-st" role="group" aria-label="Topics">' + strip.map(function (t) { return '<span role="button" tabindex="0" class="cp-b" data-tp="' + t.k + '">' + t.icon + '<span>' + esc(t.name) + '</span></span>'; }).join('') + '</div>' : '') +
-      '<button type="button" class="cp-see"></button></div></div></div>' +
+      '<button type="button" class="ds-btn cp-see"></button></div></div></div>' +
       /* the drawer: its own top (handle, icon and title, the topics) grows out of its edge as it is pulled */
       '<div class="cp-sheet"><div class="cp-hd"><div class="cp-hr"><i class="cp-hi" aria-hidden="true"></i><b class="cp-ht pkp-head"></b></div>' +
       (strip.length > 1 ? '<div class="cp-ps" role="group" aria-label="Topics">' + strip.map(function (t) { return '<span role="button" tabindex="0" class="cp-p" data-tp="' + t.k + '">' + esc(t.name) + '</span>'; }).join('') + '</div>' : '') +
-      '</div><i class="cp-grip" aria-hidden="true"></i><div class="cp-body"></div><div class="cp-ask"><button type="button" class="cp-go"></button></div></div></div>';
+      '</div><i class="cp-grip" aria-hidden="true"></i><div class="cp-body"></div><div class="cp-ask"><button type="button" class="ds-btn cp-go"></button></div></div></div>';
     var C = el.firstChild, $ = function (s) { return C.querySelector(s); }, all = function (s, f) { [].forEach.call(C.querySelectorAll(s), f); };
     var tt = $('.cp-tt'), see = $('.cp-see'), ask = $('.cp-go'), body = $('.cp-body'), sheet = $('.cp-sheet'), hd = $('.cp-hd'), H = document.documentElement, big = function () { return innerWidth >= 1024; };
     function sc() { for (var n = el.parentElement; n && n !== document.body; n = n.parentElement) if (/auto|scroll/.test(getComputedStyle(n).overflowY)) return n; return document.scrollingElement; }
