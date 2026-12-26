@@ -82,6 +82,7 @@
   background: linear-gradient(var(--ds-gold), var(--ds-gold)) top center / 26px 3px no-repeat;
 }
 
+.ds-navtab > span:last-child { white-space: nowrap; zoom: var(--ds-navz, 1); }   /* 0012 sets it only when very large text would not fit */
 .ds-navtab svg {
   width: 26px;
   height: 26px;
