@@ -435,7 +435,7 @@ html .ds-info .ds-info-hero .ds-info-title { position: absolute; z-index: 1; lef
    Dec 26: the installed app on an iPad on its side drew its own Back (.ds-back) beside the disc; same rule. */
 @media (min-width: 1024px) {
   html[data-has~="dbk"] .pk-backb,
-  html[data-has~="dbk"]:not(.pk-tkframe) .ds-back { display: none !important; }   /* !important: the bar sets display inline */
+  html[data-has~="dbk"]:not(.pk-tkframe) .ds-back:not(#z#z#z#z) { display: none !important; }   /* !important: the bar sets display inline */
 }
 
 
