@@ -11,7 +11,7 @@ let seed = 5; const rnd = n => (seed = (seed * 1103515245 + 12345) & 0x7fffffff)
 const tabs = p => p.evaluate(() => { const n = [...document.querySelectorAll('nav')].filter(x => x.checkVisibility() && x.getBoundingClientRect().top > innerHeight * .7)[0]; if (!n) return []; return [...n.querySelectorAll('button,a')].filter(b => b.checkVisibility()).map(b => { const r = b.getBoundingClientRect(); return { t: (b.innerText || b.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' '), x: r.x + r.width / 2, y: r.y + r.height / 2 }; }).filter(b => b.t); });
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const B = arg('base', '') || (await require('./lib/serve')(path.join(__dirname, '..')))[1];
-  const b = await pw.chromium.launch(); const bad = []; let n = 0;
+  const b = await pw.chromium.launch().catch(() => pw.chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })); const bad = []; let n = 0;
   for (const mode of arg('modes', 'app').split(',')) {
     const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
     await c.addInitScript({ content: '(' + IP.initScript + ')("' + mode + '")' }); await c.addInitScript(() => { window.__LT = []; new PerformanceObserver(l => { for (const e of l.getEntries()) window.__LT.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: 'longtask', buffered: true }); });

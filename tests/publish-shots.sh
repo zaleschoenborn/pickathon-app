@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Publish one sweep's screenshots + report to the qa-shots branch (tests/shots/latest/),
-# replacing the previous sweep so the branch stays small. The site branch (gh-pages) is untouched.
+# replacing the previous sweep so the branch stays small. main and gh-pages are untouched.
 #   bash tests/publish-shots.sh tests/out/<run>
 set -euo pipefail
 OUT="$(cd "${1:?usage: publish-shots.sh <run folder>}" && pwd)"
@@ -13,7 +13,7 @@ mkdir -p tests/shots/latest
 cp -r "$OUT/shots/." tests/shots/latest/ 2>/dev/null || true
 cp "$OUT"/issues.md "$OUT"/keys.json "$OUT"/results.json tests/shots/latest/ 2>/dev/null || true
 cat > README.md <<EOF
-Screenshots from the latest Pickathon site QA sweep (run $(basename "$OUT")). Made by tests/run.js on gh-pages.
+Screenshots from the latest Pickathon site QA sweep (run $(basename "$OUT")). Made by tests/run.js on a build of main.
 - tests/shots/latest/ref/<size>-<tab|app>/<page>.jpg  reference screens of every page (tab mode; 6 per template type)
 - tests/shots/latest/fail/<size>-<tab|app>/<page>.jpg screens where a check failed (named in issues.md)
 - tests/shots/latest/issues.md, results.json, keys.json the report and raw results
