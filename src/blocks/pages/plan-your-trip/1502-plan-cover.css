@@ -1,0 +1,15 @@
+/* PLAN YOUR TRIP, inside the shared Info Sheet (design_trip_info). The page itself is the shared Cover Page (0023, 0024).
+   .pl-do directions   .pl-h hotels   .pl-far the link to the Farm */
+.pl2 .pl-r-go { flex: none; width: 9px; height: 9px; margin: 0 4px 0 2px; border: solid var(--ds-gold); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.pl2.pl-do { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: d; }
+.pl2.pl-do li { position: relative; padding: 0 0 16px 40px; counter-increment: d; }
+.pl2.pl-do li::before { content: counter(d); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 28px; height: 28px; border: 1.5px solid var(--ds-gold); border-radius: 50%; font-size: 14px; font-weight: 800; line-height: 1; color: var(--ds-gold); }
+.pl2.pl-do b { display: block; padding-top: 3px; font-size: 16px; font-weight: 800; }
+.pl2.pl-do span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.45; color: var(--ds-text-2); }
+.pl2 .pl-h { padding: 14px 0; border-bottom: 1px solid rgba(242,237,227,.14); }
+.pl2 .pl-h:last-child { border-bottom: 0; }
+.pl2 .pl-h b { display: block; font-size: 16px; font-weight: 800; }
+.pl2 .pl-h > span { display: block; font-size: 14px; color: var(--ds-text-2); }
+.pl2 .pl-h div { display: flex; gap: 22px; }
+.pl2 .pl-h a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--ds-gold); text-decoration: none; }
+.pl2 .pl-far { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0; border: 0; background: none; font: 700 15px/1.2 var(--ds-font); color: var(--ds-gold); text-align: left; cursor: pointer; }

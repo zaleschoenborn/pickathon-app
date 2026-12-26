@@ -88,13 +88,15 @@
     if (r === 'story') return '#/story/' + encodeURIComponent(e.s == null ? '' : e.s);
     if (r === 'info' && e.step)
       return '#/plan/' + encodeURIComponent(e.step) + (e.c ? '/' + encodeURIComponent(e.c) : '');
+    if (r === 'aboutus' && e.t) return '#/about-us/' + encodeURIComponent(e.t) + (e.c ? '/' + encodeURIComponent(e.c) : ''); /* About's topics (Dec 26) */
+    if (r === 'aboutus' && e.c) return '#/about-us/story/' + encodeURIComponent(e.c);
     if (r === 'page') return '#/page/' + encodeURIComponent(e.p || '');
     if (r === 'tickets' && e.step)
       return (
         '#/tickets/' + encodeURIComponent(e.step) + (e.trip ? '?trip=1' : '')
       ); /* each ticket step is its own address (Dec 5) */
     if (r === 'build' && e.door) return '#/build?door=need' + (e.pick ? '&pick=' + encodeURIComponent(e.pick) : '');
-    if (r === 'getinv' && e.want) return '#/get-involved?want=' + encodeURIComponent(e.want);
+    if ((r === 'getinv' || r === 'build' || (r === 'partners' && !e.fit)) && e.want) return '#/get-involved?want=' + encodeURIComponent(e.want); /* Join us: five topics, one page (Dec 26) */
     if (r === 'partners' && e.fit)
       return '#/partners?for=' + encodeURIComponent(e.fit) + (e.love ? '&love=' + e.love : ''); /* the page built from a brand's picks (Dec 25), a link that can be sent */
     return '#/' + (NAMED[r] || r);
@@ -177,13 +179,17 @@
       if (bd === 'need') return { r: 'build', x: { door: 'need', pick: bp } };
       if (bd === 'sponsor' || bh === 'sponsor') return { r: 'partners', x: {} };
       if (bd === 'give' || bd === 'back' || bh === 'donate') return { r: 'getinv', x: { want: 'give' } };
-      if (bd || bh) return { r: 'getinv', x: { want: 'help' } };
+      if (bd || bh) return { r: 'getinv', x: { want: 'build' } };
       return { r: 'build', x: {} };
     }
     if (k === 'partners') {
       var pf = /[?&]for=([a-z]+)/.exec(h),
         pl = /[?&]love=([a-z,]+)/.exec(h);
       return { r: 'partners', x: pf ? { fit: pf[1], love: pl ? pl[1] : '' } : {} };
+    }
+    if (k === 'about-us' && v) {
+      var av = v.split('/');
+      return { r: 'aboutus', x: av[1] ? { t: av[0], c: av[1] } : { t: av[0] } };
     }
     if (NAMED2[k]) return { r: NAMED2[k], x: {} };
     if (PLAIN.indexOf(k) >= 0) return { r: k, x: {} };

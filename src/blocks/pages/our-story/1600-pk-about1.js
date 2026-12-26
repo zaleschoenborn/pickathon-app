@@ -1,316 +1,123 @@
-/* pk-about1: the About story page, draft 4 (Nov 24 2026; shape approved by Zale Nov 24). Route 'aboutus', address #/about-us.
-   Source: tools/about_r1/ab.js, spliced into index.html by tools/about_r1/build.py (<script id="pk-about1">, <style id="pk-about1-css">).
-   Draws into <div id="ab1" class="pl2 ab1" data-pk-own>. Words and photos come from data.json aboutStory (copied there from about_story.json by build.py, Dec 2); until then
-   there, build.py embeds tools/about_r1/about_story.json as window.__pkAboutStory. Posters show whole, never cropped. */
+/* About: one page, four topics (Our story, Contact, Press, Neighbors) on the shared Cover Page (start/0023) and Info Sheet (start/0019). Owner: Design: About.
+   Zale, Dec 26 2026: 02:44 (what About holds), 03:05 (the cover's button only goes down; the page's real ask locks once you are there), 03:06 (build it).
+   Route 'aboutus': #/about-us, #/about-us/press, #/about-us/story/home (an era's card is open). Old links to Our story, Press, Contact and Neighbors
+   come here (pkAboutRoom, app/0135). Words and photos: 1700-pk-about1-data.js. Styles: 1590-pk-about1-css.css. */
 (function () {
   'use strict';
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+  var D = null, ORDER = ['story', 'contact', 'press', 'neighbors'];
+  function svg(p) { return '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+  var ICON = {
+    story: svg('<path d="M5 19 20 6l15 13M9 16v18h22V16"/><path d="M20 29.500l-5.200-5a3.100 3.100 0 0 1 4.400-4.400l.8.8.8-.8a3.100 3.100 0 0 1 4.400 4.400z"/>'),
+    contact: svg('<rect x="5" y="9" width="30" height="22" rx="3"/><path d="M6 11l14 11 14-11"/>'),
+    press: svg('<path d="M5 8h23v24H9a4 4 0 0 1-4-4z"/><path d="M28 15h7v13a4 4 0 0 1-8 0M10 14h13M10 20h13M10 26h8"/>'),
+    neighbors: svg('<path d="M4 19 13 11l9 8v14H4zM10 33v-8h6v8"/><path d="M22 14l5-5 9 8v16H22M27 23h4"/>')
+  };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function app() { return window.comp || window.__pkApp || null; }
+  function top() { var a = app(), s = a && a.state && a.state.stack; return (s && s[s.length - 1]) || {}; }
+  var root = null, page = null, topic = '', sheet = '', busy = false;
+
+  /* ---------- the topics ---------- */
+  function head(t, x) { return '<h2 class="cp-h pkp-head">' + esc(t) + '</h2>' + (x ? '<p class="cp-l">' + esc(x) + '</p>' : ''); }
+  function img(src, alt, pos) { return '<img src="' + esc(src) + '" alt="' + esc(alt) + '"' + (pos ? ' style="object-position:' + pos + '"' : '') + ' loading="lazy" decoding="async">'; }
+  function far(x) { return '<button type="button" class="pg-about-far" data-to="' + esc(x[1]) + '">' + esc(x[0]) + '<i class="cp-ra" aria-hidden="true"></i></button>'; }
+  function facts(r) { return '<div class="ds-info-facts pg-about-facts">' + r.map(function (f) { return '<div><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>'; }).join('') + '</div>'; }
+  var rows = function (r) { return window.pkCoverPage.rows(r); };
+  function years() { var o = []; for (var y = 2026; y >= 1999; y--) if (y !== 2020 && y !== 2021) o.push(y); return o; }
+  var BODY = {
+    story: function (S) {
+      return head(S.eras.h) + rows(S.eras.r.map(function (k) { var e = D.eras[k]; return { icon: '<img src="i/yb/y' + e.badge + '.webp" alt="">', g: e.y, t: e.t, s: e.s, to: 'era:' + k }; })) +
+        head(S.began.h, S.began.x) + rows(S.began.r) + far(S.began.go) +
+        head(S.art.h, S.art.x) + '<div class="pg-about-wall">' + years().map(function (y) { return '<button type="button" data-to="route:past:y=' + y + '" aria-label="Pickathon ' + y + '">' + img('i/yb/y' + String(y).slice(2) + '.webp', '') + '<span aria-hidden="true">' + y + '</span></button>'; }).join('') + '</div>' +
+        head(S.stands.h) + rows(S.stands.r);
+    },
+    contact: function (S) { return head(S.h) + rows(S.r); },
+    press: function (S) {
+      return head(S.facts.h, S.facts.x) + facts(S.facts.r) +
+        head(S.quotes.h) + '<div class="pg-about-quotes">' + S.quotes.r.map(function (q) { return '<a href="' + esc(q[2]) + '" target="_blank" rel="noopener"><span><q>' + esc(q[0]) + '</q><small>' + esc(q[1]) + '</small></span><i class="cp-ra" aria-hidden="true"></i></a>'; }).join('') + '</div>' +
+        head(S.awards.h) + rows(S.awards.r) +
+        head(S.ideas.h) + rows(S.ideas.r) +
+        head(S.photos.h, S.photos.x) + '<div class="pg-about-photos">' + S.photos.r.map(function (p) { return '<figure>' + img(p[0], p[1] + ', Pickathon ' + S.photos.y) + '<figcaption>' + esc(p[1]) + ', ' + S.photos.y + '<small>Photo: ' + esc(p[2]) + '</small></figcaption></figure>'; }).join('') + '</div>';
+    },
+    neighbors: function (S) { return head(S.h) + rows(S.r); }
+  };
+
+  /* ---------- the address: a view of this page, never a new step back ---------- */
+  function at(t, c, held) {
+    var e = top(); if (e.r !== 'aboutus') return;
+    if (t === 'story' && !c) t = '';
+    if (t) e.t = t; else delete e.t;
+    if (c) e.c = c; else delete e.c;
+    try {
+      var x = { r: 'aboutus' }; if (t) x.t = t; if (c) x.c = c;
+      var h = window.pkRoute.hashOf(x), st = Object.assign({}, history.state, { e: x, h: h }); if (!held) delete st.dsInfo;
+      history.replaceState(st, '', location.pathname + location.search + h);
+    } catch (z) {}
   }
-  function app() {
-    return window.comp || window.__pkApp || null;
-  }
-  function site() {
-    var a = app();
-    return (a && a.state) || window.__pkSt || {};
-  }
-  var FOC = null;
-  function focusOf(src) {
-    if (!FOC) {
-      FOC = {};
-      try {
-        var x = new XMLHttpRequest();
-        x.open('GET', 'focus.json', false);
-        x.send();
-        if (x.status === 200) FOC = JSON.parse(x.responseText) || {};
-      } catch (e) {}
-    }
-    var f = FOC[src];
-    return f ? f[0] + '% ' + f[1] + '%' : '50% 50%';
+  function go(to) {
+    var a = app(), p = to.split(':'), k = p[0], v = p.slice(1).join(':'); if (!a) return;
+    if (k === 'room') { show(v); return; }
+    if (k === 'era') { era(v); return; }
+    if (k === 'mail') { location.href = 'mailto:' + v; return; }
+    if (k === 'url') { window.open(v, '_blank', 'noopener'); return; }
+    /* off to another page: if the answers were open, Back comes back to them and not to the photo */
+    if (!sheet && page && page.where() === 'list') at(topic, 'list');
+    if (k === 'page') a.go('page', { p: v });
+    else if (k === 'hood') a.go('hood', { h: v });
+    else if (k === 'plan') a.go('info', p[2] ? { step: p[1], c: p[2] } : { step: p[1] });
+    else if (p[2]) { var q = p[2].split('='), x = {}; x[q[0]] = q[1]; a.go(p[1], x); }
+    else a.go(p[1]);
   }
 
-  function chev() {
-    return '<svg class="ab-rc" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* ---------- an era: one card, the shared Info Sheet ---------- */
+  function era(k) {
+    var e = D.eras[k]; if (!e || !window.pkInfoSheet) return;
+    var held = !!(history.state && history.state.dsInfo);
+    busy = true;
+    try {
+      window.pkInfoSheet.open({
+        title: e.t, photo: e.ph, photoAlt: e.alt, big: !!e.ph, here: held,
+        html: '<div class="ab1 pg-about-card">' + (e.art ? img(e.art[0], e.art[1]) : '') + facts(e.facts) + '<p>' + esc(e.x) + '</p>' + e.go.map(far).join('') + '</div>',
+        onClose: function () { if (busy) return; sheet = ''; at(topic, page && page.where() === 'list' ? 'list' : ''); }
+      });
+    } finally { busy = false; }
+    sheet = k; at('story', k, true);
+    var el = document.querySelector('.ds-info'); if (!el || el._ab) return; el._ab = 1;
+    el.addEventListener('click', function (x) {
+      var b = x.target.closest('[data-to]'); if (!b) return;
+      /* the card comes down but its address stays in this history entry, so Back opens it again */
+      busy = true; try { window.pkInfoSheet.gone(); } finally { busy = false; }
+      go(b.getAttribute('data-to')); sheet = '';
+    });
   }
-  function tag(go, cls, inner, label) {
-    return go
-      ? '<button type="button" class="' +
-          cls +
-          ' ab-go" data-ab-go="' +
-          esc(go) +
-          '"' +
-          (label ? ' aria-label="' + esc(label) + '"' : '') +
-          '>' +
-          inner +
-          '</button>'
-      : '<div class="' + cls + '">' + inner + '</div>';
+
+  /* ---------- the page ---------- */
+  function show(t) { topic = t; page.toTop(); page.show(t); at(t, ''); }
+  function build(el, t, c) {
+    page = window.pkCoverPage(el, {
+      topics: ORDER.map(function (k) { var S = D[k]; return { k: k, name: S.name, icon: ICON[k], ph: S.ph, pos: S.pos, alt: S.alt, gold: S.gold, text: S.text, see: S.see, ask: [S.ask[0], function () { go(S.ask[1]); }], body: BODY[k](S) }; }),
+      first: t, at: c ? 'list' : 'cover',
+      onTopic: function (k) { topic = k; at(k, ''); }
+    });
+    topic = t;
+    el.firstChild.addEventListener('click', function (e) { var b = e.target.closest('[data-to]'); if (b && el.contains(b)) go(b.getAttribute('data-to')); });
   }
-  function html(S) {
-    var o = '',
-      H = S.hero || {},
-      W = S.stands || {},
-      E = S.eras || {},
-      M = S.more || {},
-      J = S.join || {};
-    o +=
-      '<section class="ab-hero"><img src="' +
-      esc(H.im) +
-      '" alt="' +
-      esc(H.alt) +
-      '" style="object-position:' +
-      focusOf(H.im) +
-      '" fetchpriority="high" decoding="async">' +
-      '<div class="ab-hx"><h1 class="ab-d ab-h1">' +
-      esc(H.t) +
-      '</h1><p class="ab-lede">' +
-      esc(H.x) +
-      '</p></div></section>';
-    o += '<div class="ab-in">';
-    o +=
-      '<section class="ab-sec"><h2 class="ab-d ab-h2">' +
-      esc(W.h) +
-      '</h2><ul class="ab-stands">' +
-      (W.r || [])
-        .map(function (w, i) {
-          return (
-            '<li>' +
-            tag(
-              w.go,
-              'ab-st',
-              '<span class="ab-sp2"><img src="' +
-                esc(w.im) +
-                '" alt="' +
-                esc(w.alt) +
-                '" style="object-position:' +
-                (w.pos || focusOf(w.im)) +
-                '"' +
-                (i ? ' loading="lazy"' : '') +
-                ' decoding="async"></span>' +
-                '<span class="ab-sx"><span class="ab-wk">' +
-                esc(w.k) +
-                '</span><span class="ab-wt">' +
-                esc(w.t) +
-                '</span><span class="ab-wl">' +
-                esc(w.x) +
-                '</span>' +
-                (w.b ? '<span class="ab-sb">' + esc(w.b) + ' <span aria-hidden="true">→</span></span>' : '') +
-                '</span>',
-              w.k + ': ' + w.t
-            ) +
-            '</li>'
-          );
-        })
-        .join('') +
-      '</ul></section>';
-    o +=
-      '<section class="ab-sec" id="ab-story"><h2 class="ab-d ab-h2">' +
-      esc(E.h) +
-      '</h2><p class="ab-sub">' +
-      esc(E.x) +
-      '</p><ul class="ab-eras">' +
-      (E.r || [])
-        .map(function (e, i) {
-          return (
-            '<li>' +
-            tag(
-              ERA_CH[i] ? 'story:' + ERA_CH[i] : E.go,
-              'ab-era',
-              '<span class="ab-pf"><img src="' +
-                esc(e.im) +
-                '" alt="Pickathon ' +
-                esc(e.py) +
-                ' year badge" loading="lazy" decoding="async"></span>' +
-                '<span class="ab-ey">' +
-                esc(e.y) +
-                '</span><span class="ab-en">' +
-                esc(e.n) +
-                '</span><span class="ab-ex">' +
-                esc(e.x) +
-                '</span>'
-            ) +
-            '</li>'
-          );
-        })
-        .join('') +
-      '</ul>';
-    if ((E.strip || []).length)
-      o +=
-        '<ul class="ab-strip" aria-label="More posters">' +
-        E.strip
-          .map(function (y) {
-            return (
-              '<li>' +
-              tag(
-                'route:past:y=' + y,
-                'ab-sp',
-                '<img src="i/about/y' +
-                  String(y).slice(-2) +
-                  '-icon.webp" alt="" loading="lazy" decoding="async"><span>' +
-                  esc(y) +
-                  '</span>',
-                'Pickathon ' + y
-              ) +
-              '</li>'
-            );
-          })
-          .join('') +
-        '</ul>';
-    if (E.all)
-      o +=
-        '<button type="button" class="ab-link ab-go" data-ab-go="' +
-        esc(E.all[1]) +
-        '">' +
-        esc(E.all[0]) +
-        ' <span aria-hidden="true">→</span></button>';
-    o += '</section>';
-    if ((M.r || []).length)
-      o +=
-        '<section class="ab-sec ab-more"><h2 class="ab-d ab-h2">' +
-        esc(M.h) +
-        '</h2><ul class="ab-rows">' +
-        M.r
-          .map(function (r) {
-            return (
-              '<li><button type="button" class="ab-row ab-go" data-ab-go="' +
-              esc(r[2]) +
-              '"><span class="ab-rt">' +
-              esc(r[0]) +
-              '</span><span class="ab-rx">' +
-              esc(r[1]) +
-              '</span>' +
-              chev() +
-              '</button></li>'
-            );
-          })
-          .join('') +
-        '</ul></section>';
-    o +=
-      '<section class="ab-join"><h2 class="ab-d ab-h2">' +
-      esc(J.h) +
-      '</h2><p class="ab-jx">' +
-      esc(J.x) +
-      '</p>' +
-      (J.b
-        ? '<button type="button" class="pk-cta pri pl-btn ab-btn ab-go" data-ab-go="' +
-          esc(J.b[1]) +
-          '">' +
-          esc(J.b[0]) +
-          '</button>'
-        : '') +
-      '</section>';
-    return o + '</div>';
-  }
-  var ERA_CH = ['before', 'home', 'again', 'last']; // Dec 2 (Zale: one job per page): each era card opens Our story at that chapter, so the history is told once
-  function go(to) {
-    var a = app();
-    if (!a) return;
-    var c = to.indexOf(':'),
-      k = to.slice(0, c),
-      v = to.slice(c + 1);
-    if (k === 'story') {
-      a.go('about');
-      var n = 0,
-        tm = setInterval(function () {
-          var t = document.getElementById('pk-ab-' + v);
-          if (t || ++n > 20) {
-            clearInterval(tm);
-            if (t) t.scrollIntoView({ block: 'start' });
-          }
-        }, 100);
-      return;
-    }
-    if (k === 'scroll') {
-      var t = document.getElementById(v);
-      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    if (k === 'route') {
-      var p = v.split(':');
-      if (p[1]) {
-        var kv = p[1].split('='),
-          q = {};
-        q[kv[0]] = kv[1] === '1' ? true : kv[1];
-        a.go(p[0], q);
-      } else a.go(v);
-      return;
-    }
-    if (k === 'page') {
-      a.go('page', { p: v });
-      return;
-    }
-    if (k === 'url') {
-      window.open(v, '_blank', 'noopener');
-      return;
-    }
-    if (k === 'plan') {
-      var s = v.split(':');
-      a.go('info', s[1] ? { step: s[0], c: s[1] } : { step: s[0] });
-      return;
-    }
-  }
-  function story() {
-    return (site().data || {}).aboutStory || window.__pkAboutStory || null;
-  }
-  var root = null,
-    lastKey = '';
   function sync() {
     var el = document.getElementById('ab1');
-    if (!el) {
-      root = null;
-      return;
-    }
-    var S = story();
-    if (!S) return;
-    var k = JSON.stringify(S).length + '|' + ((S.hero || {}).t || '');
-    if (el !== root || !el.firstChild || k !== lastKey) {
-      root = el;
-      lastKey = k;
-      el.innerHTML = html(S);
-      [].forEach.call(el.querySelectorAll('p,li'), function (e) {
-        e.classList.add('pk-krtk');
-      });
-      [].forEach.call(el.querySelectorAll('.ab-d'), function (e) {
-        e.classList.add('pkp-head');
-      });
-    }
+    if (!el) { root = null; sheet = ''; return; }
+    D = window.__pkAboutStory; if (!window.pkCoverPage || !D) return; /* the words load just after this file */
+    var e = top(); if (e.r !== 'aboutus') return;
+    var t = ORDER.indexOf(e.t) >= 0 ? e.t : 'story', c = String(e.c || '');
+    if (c !== 'list' && !(t === 'story' && D.eras[c])) c = '';
+    if (el !== root || !el.querySelector('.cp')) { root = el; build(el, t, c); }
+    else if (t !== topic) { topic = t; page.toTop(); page.show(t); if (c) page.toList(); }
+    if (!c || c === 'list' || c === sheet) return;
+    if (history.state && history.state.dsInfo) { era(c); return; }
+    /* a shared link to a card: put the page under it first, and open once the address has settled */
+    sheet = c; at(t, 'list');
+    setTimeout(function () { sheet = ''; if (root && document.contains(root) && topic === t && !document.querySelector('.ds-info.in')) era(c); }, 60);
   }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-ab-go]') : null;
-    if (!b || !root || !root.contains(b)) return;
-    e.preventDefault();
-    go(b.getAttribute('data-ab-go'));
-  });
   var render0 = window.__render;
-  if (typeof render0 === 'function')
-    window.__render = function () {
-      var r = render0.apply(this, arguments);
-      try {
-        sync();
-      } catch (e) {
-        if (window.console) console.error('pk-about1', e);
-      }
-      return r;
-    };
-  function boot(n) {
-    var a = app();
-    if (!a || !a.state || !a.state.data) {
-      if (n < 200)
-        setTimeout(function () {
-          boot(n + 1);
-        }, 50);
-      return;
-    }
-    try {
-      sync();
-    } catch (e) {}
-  }
-  boot(0);
-  window.__pkAbout1 = {
-    refresh: function () {
-      lastKey = '';
-      sync();
-    },
-  };
+  if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); try { sync(); } catch (e) { if (window.console) console.error('about', e); } return r; };
+  (function boot(n) { var a = app(); if (a && a.state && a.state.data) { try { sync(); } catch (e) {} } else if (n < 200) setTimeout(function () { boot(n + 1); }, 50); })(0);
 })();

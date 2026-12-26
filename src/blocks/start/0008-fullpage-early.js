@@ -232,7 +232,7 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
       if (r === 'hoods' || r === 'hood' || r === 'places') return 'The Farm';
       if (r === 'act' && e.n) return String(e.n);
       if (r === 'past' && e.y) return 'Pickathon ' + e.y;
-      var M = { watch: 'Watch', build: 'Build with us', getinv: 'Build with us', partners: 'Build with us', tickets: 'Tickets', mine: 'My Pickathon',
+      var M = { watch: 'Watch', build: 'Join us', getinv: 'Join us', partners: 'Join us', tickets: 'Tickets', mine: 'My Pickathon',
         schedule: 'Schedule', info: 'Plan your trip', plan: 'Plan your trip', stories: 'Stories', search: 'Search', press: 'Press', about: 'About', aboutus: 'About' };
       return M[r] || 'previous page';
     }
