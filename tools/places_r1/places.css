@@ -3607,4 +3607,10 @@ html:not(.pkgl-front) #pkgl#pkgl .pkgl-cap{top:auto!important;right:auto!importa
 #pkgl .pkgl-btns{display:flex;gap:10px;padding:14px 20px 28px}
 #pkgl .pkgl-btns button{flex:1;min-height:50px;border-radius:6px;border:1.5px solid rgba(242,237,227,.5);background:none;color:#F2EDE3;font:700 15px/1.1 var(--text,"Bricolage Grotesque"),sans-serif;cursor:pointer}
 #pkgl .pkgl-btns .g{background:#F0CD5F;border-color:#F0CD5F;color:#1D1815}
-#pkgl .pkgl-emb .pkgl-prs{width:20px!important;height:20px!important;flex:none}
+#pkgl .pkgl-ln a{color:#F0CD5F;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
+#pkgl .pkgl-lni0{flex:none;position:relative;width:118px;height:100px}
+#pkgl .pkgl-lni0 i{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;border-radius:0 0 10px 10px;background:linear-gradient(transparent,rgba(16,13,12,.88));font:600 13px/1 var(--text,"Bricolage Grotesque"),sans-serif;font-style:normal;color:#F2EDE3}
+#pkgl .pkgl-lk{display:block;min-height:44px;margin:-14px 20px 24px;padding:0;border:0;background:none;font:700 16px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;color:#F0CD5F;cursor:pointer}
+html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz) svg.pkgl-prs{width:21px!important;height:21px!important;flex:none}
+@media (min-width:900px){html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz){width:112px!important;flex:0 0 112px!important}html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz) svg.pkgl-prs{width:30px!important;height:30px!important}html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz)::after{white-space:normal!important;text-align:center;line-height:1.15!important}}
+html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz) svg.pkgl-prs{color:#F2EDE3!important;stroke:currentColor!important;opacity:1!important;visibility:visible!important}html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"][aria-pressed="true"]:not(#pkz#pkz) svg.pkgl-prs{color:#F0CD5F!important}
