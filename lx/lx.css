@@ -2435,6 +2435,12 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ss-lu27 .lu27tk{display:flex;flex-direction:column;align-items:center;gap:12px;margin:28px 0 8px;padding:24px 0 8px;border-top:1px solid rgba(242,237,227,.14);text-align:center}
 .ss-lu27 .lu27tk p{margin:0;font:700 14px/1.3 var(--text,'Bricolage Grotesque');letter-spacing:.12em;text-transform:uppercase;color:#C9C2B5}
 .ss-lu27 .lu27tkb{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:24px;background:#F2CF62;color:#14110E;font:800 16px/1 var(--text,'Bricolage Grotesque');text-decoration:none}
+.ss-lu27 .ss-q{grid-auto-flow:row dense}
+.ss-lu27 .lu27tkw{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:10px 0;padding:22px 20px;border-radius:14px;background:var(--ds-surface-2,#3a3436)}
+.ss-lu27 .lu27tkw b{display:block;font:400 26px/1.05 'Pickathon 2014',var(--text,'Bricolage Grotesque');letter-spacing:.02em;text-transform:uppercase;color:var(--ds-text,#F2EDE3)}
+.ss-lu27 .lu27tkw p{margin:6px 0 0;font:500 16px/1.35 var(--text,'Bricolage Grotesque');color:var(--ds-text-2,#CFC7B8)}
+.ss-lu27 .lu27tkw .lu27tkb{flex:none}
+@media (max-width:599px){.ss-lu27 .lu27tkw{flex-direction:column;align-items:stretch;gap:16px}}
 .ss-lu27 .lu27sch:not([hidden]) ~ .lu27tk,.ss-lu27 .ss-q[hidden] + .lu27tk{display:none}
 @media (min-width:1024px){.ss-lu27 .ss-q .ss-c1{grid-column:span 2;aspect-ratio:auto}}
 /* Dec 15 (Zale approved the final shelf 10:45; design_studio-272): an act's notes built from Copy Review's table. Order: kicker + star,
@@ -2503,6 +2509,8 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ap2f li.ap2-d{padding-bottom:20px!important}
 .ap2f li.ap2-d span{display:block;margin:-1px 0 0;font:700 14px/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#F2CF62}
 .ap2f li.ap2-d span:before{content:"Now playing "}
+/* a room step's year sits in the date column, like every other beat (page_rooms.py writes data-y) */
+.ap2f li.ap2-d[data-y]:after{content:attr(data-y);position:absolute;left:-100px;top:0;font:400 18px/1 var(--disp,'Pickathon 2014',sans-serif);color:var(--ds-gold)}
 .ap2f li.ap2-s{padding-bottom:26px!important}
 .ap2f li.ap2-s .ap2-c{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
 .ap2f li.ap2-s .ap2-cv{display:none!important}
