@@ -3359,7 +3359,7 @@ html.pkgl-on.pkgl-full .pkpl-fb{visibility:hidden!important}
 #pkgl .pkgl-ph{position:absolute;inset:0;background:#1C1816;pointer-events:auto;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 html.pkgl-full #pkgl .pkgl-ph{opacity:1;visibility:visible;transition:opacity .3s}
 #pkgl .pkgl-sl,#pkgl .pkgl-im{position:absolute;inset:0;width:100%;height:100%}
-#pkgl .pkgl-im{object-fit:cover;transition:opacity .45s}
+#pkgl .pkgl-im{object-fit:cover;transition:opacity .45s;-webkit-mask-image:linear-gradient(#000 calc(100% - 84px),transparent);mask-image:linear-gradient(#000 calc(100% - 84px),transparent)}
 #pkgl .pkgl-im.out{opacity:0}
 #pkgl .pkgl-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,18,.45) 0,rgba(20,17,18,0) 22%,rgba(20,17,18,0) 38%,rgba(20,17,18,.78) 72%,rgba(20,17,18,.92) 100%);pointer-events:none}
 #pkgl .pkgl-dots{position:absolute;top:calc(22px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
@@ -3573,19 +3573,14 @@ html.pkgl-on.pkgl-front #pkgl#pkgl .pkgl-top .pkgl-bk,html.pkgl-on.pkgl-front .p
 #pkgl#pkgl .pkgl-card.pkgl-front .pkgl-row1 .pkgl-xp{flex:0 0 92px;width:92px;scroll-snap-align:start}
 #pkgl#pkgl .pkgl-card.pkgl-front .pkgl-row1 .pkgl-xp.sh{box-shadow:inset 0 0 0 1.5px #F2CF62;color:#F2CF62}
 #pkgl#pkgl .pkgl-card.pkgl-front .pkgl-row1 .pkgl-xp.sh span{color:#F2CF62}
-#pkgl .pkgl-fb{display:block;position:relative;box-sizing:border-box;width:calc(100% + 32px);height:108px;margin:10px -16px 2px;padding:0;border:0;border-radius:0;overflow:hidden;background:#15110F;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#pkgl .pkgl-fb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#pkgl .pkgl-fb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,15,0) 40%,rgba(21,17,15,.66) 100%)}
-#pkgl .pkgl-fbd{position:absolute;right:16px;bottom:12px;z-index:1;display:flex;gap:5px}#pkgl .pkgl-fbd i{width:5px;height:5px;border-radius:3px;background:rgba(242,237,227,.5)}#pkgl .pkgl-fbd i.on{width:14px;background:#F2EDE3}   /* Dec 24: the band says there are more, as the mock did */
-#pkgl .pkgl-fb b{position:absolute;left:16px;bottom:9px;z-index:1;font:700 13px/1 var(--ds-font,"Bricolage Grotesque"),sans-serif;letter-spacing:.01em;color:#F2EDE3;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 #pkgl .pkgl-ft{position:absolute;left:0;right:0;z-index:3;display:block;box-sizing:border-box;width:100%;margin:0;padding:90px 24px 16px;border:0;border-radius:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,rgba(21,17,15,0) 0%,rgba(21,17,15,.62) 42%,rgba(21,17,15,.86) 100%)}
 #pkgl .pkgl-ft h2{margin:0;font:400 34px/1.06 "Pickathon 2014",sans-serif!important;font-family:"Pickathon 2014",sans-serif!important;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}
 #pkgl .pkgl-ft h2 span{font-family:"Pickathon 2014",sans-serif!important;color:#F2CF62}
-#pkgl .pkgl-ft p{margin:8px 0 0;max-width:320px;font:500 16px/1.35 var(--ds-font,"Bricolage Grotesque"),sans-serif;color:#E8E2D6}
+#pkgl .pkgl-ft p{margin:8px 0 0;max-width:min(320px,calc(100% - 112px));font:500 16px/1.35 var(--ds-font,"Bricolage Grotesque"),sans-serif;color:#E8E2D6}
 #pkgl .pkgl-ft:focus-visible{outline:2px solid #F2CF62;outline-offset:-4px}
 #pkgl .pkgl-card.pkgl-front{z-index:5}
 @media (min-width:900px){#pkgl#pkgl .pkgl-card.pkgl-front .pkgl-row1 .pkgl-xp{flex-basis:88px;width:88px}#pkgl .pkgl-ft{padding:120px 28px 14px}#pkgl .pkgl-ft h2{font-size:40px!important}#pkgl .pkgl-ft p{font-size:17px;max-width:360px}}
-@media (max-width:374px){#pkgl .pkgl-ft h2{font-size:30px!important}#pkgl .pkgl-fb{height:96px}html.pkgl-front #pkgl#pkgl .pkgl-card.pkgl-front .s1k p{font-size:12px!important;letter-spacing:.08em!important}}   /* the gold line fits a 360 phone whole */
+@media (max-width:374px){#pkgl .pkgl-ft h2{font-size:30px!important}html.pkgl-front #pkgl#pkgl .pkgl-card.pkgl-front .s1k p{font-size:12px!important;letter-spacing:.08em!important}}   /* the gold line fits a 360 phone whole */
 
 /* Dec 24 (Site QA -14/-15, a shared link to a place): the link opens the map in its place view, which draws its own Pickathon mark and Listen disc.
    On a phone with the glass Farm up, the mark sat half under Back and the disc stood beside the ticket; opened inside the app neither shows. Same now by link. */

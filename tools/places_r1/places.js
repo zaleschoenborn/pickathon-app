@@ -756,7 +756,7 @@
   }
   function startView() {   /* desktop and sideways tablet: the festival core fills the width (the full farm is a narrow strip); phone: the whole farm */
     if (PANEL && wide()) { var cP = clear(), bP = union(CORE), sP = Math.min(cP.w / ((bP[2] - bP[0]) * 1.1), cP.h / ((bP[3] - bP[1]) * 0.62)); return [sP, cP.x + cP.w / 2 - (bP[0] + bP[2]) / 2 * sP, cP.y + cP.h / 2 - (bP[1] + bP[3]) / 2 * sP]; }   /* Nov 28: desktop opens on the festival core, big beside the panel; Woods and the Courtyard sit at the edges */   /* Nov 28 (Zale): desktop opens on the whole festival, beside the panel */
-    if (v2p()) { var cr0 = clear(), b0 = union(ids().filter(function (q) { return (data().hoods[q].k || 'around') !== 'camp'; })), s0 = M.vw / 1700;   /* round 2: open on the festival, not the campground */ return [s0, -280 * s0, cr0.y + cr0.h / 2 - (b0[1] + b0[3]) / 2 * s0]; }   /* tried starting at the top-most place (Nov 22): the forest camps sit at the top, so it showed more forest; centered stays */   /* Zale, Nov 22 06:35: phone and tablet fill the screen like desktop: the farm's width edge to edge, the core centered in the strip above the sheet */
+    if (v2p()) { var cr0 = clear(), b0 = union(ids().filter(function (q) { return (data().hoods[q].k || 'around') !== 'camp'; })), s0 = M.vw / 1700;   /* round 2: open on the festival, not the campground */ var y0 = cr0.y + cr0.h / 2 - (b0[1] + b0[3]) / 2 * s0; if (glPhone() && !glDesk()) { var ct0 = (window.__s1FarmTop && window.__s1FarmTop()) || window.innerHeight - (document.querySelector('.pk-vo-dock') ? 329 : 253), me0 = M.el && $('.pkpl-map', M.el), mt0 = me0 ? me0.getBoundingClientRect().top : 0; y0 = ct0 - mt0 + 4 - H * s0; }   /* Dec 25: the opening card is short now, so the farm's bottom edge meets its top: no empty band under the map */ return [s0, -280 * s0, y0]; }   /* tried starting at the top-most place (Nov 22): the forest camps sit at the top, so it showed more forest; centered stays */   /* Zale, Nov 22 06:35: phone and tablet fill the screen like desktop: the farm's width edge to edge, the core centered in the strip above the sheet */
     if (!wide()) return fitBox([0, 0, W, H], { x: 0, y: 0, w: M.vw, h: M.vh }, 8);
     var b = union(CORE), s = M.vw / 1700;   /* the farm's own width (map units 280-1980) fills the screen */
     return [s, M.vw / 2 - 1130 * s, M.vh / 2 - (b[1] + b[3]) / 2 * s];
@@ -2097,7 +2097,7 @@
      neighborhoods and the emblem follows. Pick a neighborhood: the same card reads "Paddock Music". Pull down: the map comes back with it lit.
      The schedule opens from the series bar at the bottom (the place card). No docking and no corner map (Zale 20:30-20:44). Built on Studio's 0006 parts. */
   var GLX = [['Music', 'music'], ['DJs', 'djs'], ['Architecture', 'art'], ['Family', 'family'], ['Food', 'food'], ['Craft', 'craft'], ['Wellness', 'wellness'], ['Mission', 'mission'], ['Sustainability', 'sustainability']];
-  var GL = { on: 0, mode: 'front', e: '', k: '', i: 0, half: 1, from: '', el: null, sched: 0 };
+  var GL = { on: 0, mode: 'front', e: '', k: '', i: 0, half: 1, fh: 1 /* the opening page: map (1) or photos (0), kept for Back */, from: '', el: null, sched: 0 };
   /* Dec 21 (Studio -926, Zale 01:55): the desktop Farm runs this same flow as a full-screen pop-up. Studio switches it on with window.__pkGlassDesk = true;
      then the glass runs at any width, never sits at half over the map, and arrow keys step the photos */
   /* Dec 21 (Studio -951): Studio sets __pkGlassDesk on every device and leaves it. Then the glass flow runs at every size and turn
@@ -2152,7 +2152,6 @@
   }
   /* Dec 21 (Zale 13:53, Studio -1004): the opening card. Draft line, waiting on Copy Review (design_farm mail to copy_review) */
   var GLFRONT = 'Summer camp for your soul';   /* Dec 24 (Zale 02:46): the opening card carries no paragraph; this is its gold line, and the words live on the heroes */
-  function glFrontCap(z) { var g = XN(z.x); return glNm(z.k).replace(/^The /, '') + ' ' + (g === 'DJs' ? g : g.toLowerCase()); }
   function glCard() {
     var c = $('.pkgl-card', GL.el); if (!c) return;
     if (GL.mode === 'place' && GL.none) {
@@ -2165,7 +2164,6 @@
     if (GL.mode === 'front') {
       c.className = 'ds-glass ds-gcard pkgl-card pkgl-front'; var FS = glFrontS(), FZ = FS[GL.i] || FS[0];   /* the hero showing: its guide's tile is lit, nothing is picked */
       c.innerHTML = '<div class="pkgl-hd"><span class="ds-glogo"><img src="i/y27-bat.webp" alt=""></span><div class="pkgl-tt"><p class="ds-gk">' + esc(GLFRONT) + '</p><h2 class="ds-gt">Pickathon Neighborhood Guide</h2></div></div>'
-        + (FZ && GL.half && !glDesk() ? '<button type="button" class="pkgl-fb" aria-label="' + esc('See ' + glNm(FZ.k) + ' ' + XN(FZ.x).toLowerCase() + ' and more of the farm') + '"><img src="' + esc(FZ.i) + '" alt="" style="object-position:50% 38%"><b>' + esc(glFrontCap(FZ)) + '</b><span class="pkgl-fbd" aria-hidden="true">' + FS.map(function (q, n) { return '<i' + (n === (GL.i || 0) ? ' class="on"' : '') + '></i>'; }).join('') + '</span></button>' : '')
         + '<div class="pkgl-grid pkgl-row1">' + GLX.map(function (x) { return glPlaces(x[0]).length ? '<button type="button" class="pkgl-xp' + (FZ && FZ.x === x[0] ? ' sh' : '') + '" data-glx="' + x[0] + '">' + xpIcon(x[0]) + '<span>' + XN(x[0]) + '</span></button>' : ''; }).join('') + '</div>';
       return;
     }
@@ -2190,7 +2188,6 @@
   function glRowTo(k, now) {
     var c = $('.pkgl-card', GL.el), at = c && $('[data-glk="' + k + '"]', c), row = at && at.parentNode; if (!row || !now && (GLROW.down || Date.now() - GLROW.t < 4000)) return;   /* a page just opened always shows its own button */
     var a = at.getBoundingClientRect(), b = row.getBoundingClientRect(), to = Math.max(0, Math.min(row.scrollWidth - row.clientWidth, Math.round(row.scrollLeft + a.left - b.left - (b.width - a.width) / 2)));
-    if (Math.abs(row.scrollLeft - to) < 3) return;
     if (now || calm() || !row.scrollTo) row.scrollLeft = to; else row.scrollTo({ left: to, behavior: 'smooth' });
   }
   /* the photo turned: only the light moves in the row, the card is not drawn again */
@@ -2211,17 +2208,15 @@
   }
   /* Dec 21 (Zale 15:30, Studio -1028): the glass must not cut the band out of the photo. The photo still fills the full height, but a subject that sits low
      (its focus y below the card's top) is lifted: the frame grows taller and moves up, so the faces land above the card. Capped at 40% of the screen */
-  function glLift(im, p) {
-    /* the photo frame ends just under the card's top edge, so every face in the shot sits above the glass (no focus data needed); the dark slide shows behind the card */
-    var c = $('.pkgl-card', GL.el), C = window.__s1FarmTop && !glDesk() ? Math.round(window.__s1FarmTop()) + 28 : c ? Math.round(c.getBoundingClientRect().top) + 28 : 0;
-    if (glDesk()) {   /* Dec 23 (Zale 10:50, laptop: the band was under the panel): the same frame on computers, measured at rest inside the column; while the page is scrolled it keeps its size */
-      var sc = $('.pkgl-sc', GL.el), hd = $('.pkgl-ph', GL.el); if (sc && sc.scrollTop > 3) { var o = im.nextElementSibling; if (!im.style.height && o && o.style.height) { im.style.top = '0'; im.style.height = o.style.height; } return; }
-      var H = c && hd ? Math.round(c.getBoundingClientRect().top - hd.getBoundingClientRect().top) + 28 : 0; im.style.top = H > 200 ? '0' : ''; im.style.height = H > 200 ? H + 'px' : ''; return;
-    }
-    if ((GL.mode !== 'place' && !(window.__s1FarmTop && (GL.mode === 'xp' || GL.mode === 'front'))) || glDesk() || C < 200) { im.style.top = ''; im.style.height = ''; return; }
-    im.style.top = '0'; im.style.height = C + 'px';
+  /* Dec 25 (Zale 22:58): the photo ends ABOVE the words, never behind them, and fades out there, so it is cut less and the people are clear of the text.
+     On a guide or a place the words are the one line by the Map button; on the opening page they are the place's name and its line. */
+  function glLift(im) {
+    var c = $('.pkgl-card', GL.el), hd = $('.pkgl-ph', GL.el), sc = $('.pkgl-sc', GL.el), desk = glDesk(), under = GL.mode === 'front' ? -64 : -6, H = 0; if (!c || !hd) return;
+    if (desk && sc && sc.scrollTop > 3) { var o = im.nextElementSibling; if (!im.style.height && o && o.style.height) im.style.height = o.style.height; return; }   /* while the page is scrolled the frame keeps its size */
+    H = !desk && window.__s1FarmTop ? Math.round(window.__s1FarmTop()) : Math.round(c.getBoundingClientRect().top - hd.getBoundingClientRect().top);
+    H += under; im.style.height = H > 160 ? H + 'px' : '';
   }
-  function glLiftAll() { $$('#pkgl .pkgl-sl img').forEach(function (im) { glLift(im); }); }
+  function glLiftAll() { $$('#pkgl .pkgl-sl img:not(.out)').forEach(function (im, n) { if (!n || !im.style.height) glLift(im); }); }   /* only the photo coming in is fitted: the one leaving keeps the cut it had */
   /* one photo ahead, never the whole set: the next slide is fetched once the photo on screen has arrived. At rest over the map nothing turns, so nothing is fetched */
   var AHEAD = {};
   function glNext() { var S = glSlides(); return S.length > 1 ? S[(GL.i + 1) % S.length].i : ''; }
@@ -2229,7 +2224,7 @@
   function glPhoto() {
     var ph = $('.pkgl-ph', GL.el), sl = $('.pkgl-sl', ph), S = glSlides(); if (GL.i >= S.length) GL.i = 0; var z = S[GL.i];
     if (!z) { sl.innerHTML = ''; glFrontWords(null); return; }
-    var cur = sl.firstChild; if (!cur || cur.getAttribute('data-src') !== z.i) { var im = document.createElement('img'); im.className = 'pkgl-im'; im.alt = ''; im.setAttribute('data-src', z.i); im.src = z.i; im.style.objectPosition = z.p || '50% 50%'; glLift(im, z.p); sl.insertBefore(im, sl.firstChild);
+    var cur = sl.firstChild; if (!cur || cur.getAttribute('data-src') !== z.i) { var im = document.createElement('img'); im.className = 'pkgl-im'; im.alt = ''; im.setAttribute('data-src', z.i); im.src = z.i; im.style.objectPosition = z.p || '50% 50%'; sl.insertBefore(im, sl.firstChild); if (!GL.busy) glLift(im);
       var olds = [].slice.call(sl.children, 1), swap = function () { if (!olds) return; olds.forEach(function (o) { o.classList.add('out'); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 450); }); olds = null; glAhead(); };   /* the photo before stays until the new one is here, so a slow connection never shows a dark gap */
       if (im.complete) swap(); else { im.onload = im.onerror = swap; setTimeout(swap, 4000); } } else glAhead();
     var dz9 = $('.pkgl-dots', GL.el), dn9 = S.length > 1 ? S.length : 0;   /* the dots are redrawn only when their number changes; a new slide just moves the lit one */
@@ -2248,7 +2243,7 @@
     ft.innerHTML = '<h2>' + esc(glNm(z.k).replace(/^The /, '')) + ' <span>' + esc(g === 'DJs' ? g : g.toLowerCase()) + '</span></h2>' + (z.ln ? '<p>' + esc(z.ln) + '</p>' : '');
     $$('.pkgl-card.pkgl-front .pkgl-xp', el).forEach(function (b) { b.classList.toggle('sh', b.getAttribute('data-glx') === z.x); });
     var lit = $('.pkgl-card.pkgl-front .pkgl-xp.sh', el), row = lit && lit.parentNode;   /* the lit guide is always in view: the row slides to it (its own scroll only, the page never moves) */
-    if (row && row.scrollWidth > row.clientWidth + 2) { var to = Math.max(0, Math.min(row.scrollWidth - row.clientWidth, lit.offsetLeft - (row.clientWidth - lit.offsetWidth) / 2)); if (Math.abs(row.scrollLeft - to) > 2) { try { row.scrollTo({ left: to, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { row.scrollLeft = to; } } }
+    if (row && row.scrollWidth > row.clientWidth + 2) { var to = Math.max(0, Math.min(row.scrollWidth - row.clientWidth, lit.offsetLeft - (row.clientWidth - lit.offsetWidth) / 2)); { /* always asked, even when it looks in place: an earlier glide may still be on its way elsewhere (Dec 25: quick swipes left the lit guide off screen) */ try { row.scrollTo({ left: to, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { row.scrollLeft = to; } } }
     var seat = function () { var c = $('.pkgl-card', el), box = c && c.parentNode; if (!box || !el.contains(ft) && ft._off) return;   /* the words sit in the card's own layer (the fold moves the card), just above it */
       if (ft.parentNode !== box) box.insertBefore(ft, c); ft.style.bottom = Math.max(0, Math.round(box.getBoundingClientRect().bottom - c.getBoundingClientRect().top + 6)) + 'px'; };
     seat(); requestAnimationFrame(seat); setTimeout(seat, 360);
@@ -2326,13 +2321,12 @@
     b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + (glLk(GL.e) === 'art' ? (GL.n === 1 ? ' build' : ' builds') : ' sets') : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
     b.setAttribute('aria-label', 'Open the schedule');
   }
-  function glPaint() { glHistSoon(); var fl9 = window.__s1FarmFlip && GL.on ? window.__s1FarmFlip() : null; glPaint0(); if (window.__dsFarm && GL.on && !glDesk()) window.__dsFarm(); if (fl9) fl9(); }   /* Dec 22 17:20: dressed before it is painted, and it moves to its new place instead of jumping there */
+  function glPaint() { glHistSoon(); var fl9 = window.__s1FarmFlip && GL.on ? window.__s1FarmFlip() : null; GL.busy = 1; try { glPaint0(); if (window.__dsFarm && GL.on) window.__dsFarm(); } finally { GL.busy = 0; } if (GL.on) { glLiftAll(); setTimeout(glLiftAll, 400); } if (fl9) fl9(); }   /* Dec 25 (Zale 22:58): the photo is fitted once the card has its real height. It used to be fitted before, shown, and cut again 0.4 s later */   /* Dec 22 17:20: dressed before it is painted, and it moves to its new place instead of jumping there */
   function glPaint0() { if (glDesk()) GL.half = 0;
     if (!GL.on) return; var el = glEl(); HT9().classList.toggle('pkgl-half', !!GL.half); HT9().classList.toggle('pkgl-full', !GL.half); HT9().classList.toggle('pkgl-front', GL.mode === 'front');
     var tk9 = GL.mode + '|' + GL.e + '|' + GL.k + '|' + (GL.none ? 1 : 0); if (GL._tk !== tk9) { GL._tk = tk9; GL.first = null; GL.n = 0; HT9().classList.remove('pkgl-con'); var sc8 = $('.pkgl-sc', el); if (sc8) sc8.scrollTop = 0; GL.dayOn = ''; }
     glCard(); glPhoto(); if (GL.mode !== 'front') glList(); glSer();
     var lk9 = GL.mode === 'xp' && !glDesk(); HT9().classList.toggle('pkgl-xplock', lk9); if (lk9) { var sc7 = $('.pkgl-sc', el); if (sc7 && sc7.scrollTop) sc7.scrollTop = 0; }   /* Zale Dec 22 12:51: with no neighborhood picked the page itself doesn't scroll; a pull up picks the neighborhood in the photo (glPull) */
-    glLiftAll(); setTimeout(glLiftAll, 400);   /* card height settles after paint */
     var cd9 = $('.pkgl-card', el); if (cd9) el.style.setProperty('--pkgl-cap', Math.round(window.innerHeight - cd9.getBoundingClientRect().top + 18) + 'px');
     var k = GL.mode === 'place' ? GL.k : (GL.mode === 'xp' && !glDesk()) ? ((glSlides()[GL.i] || {}).k || '') : '';   /* Dec 21 (Studio -1003): on desktop the whole farm shows while no neighborhood is picked */
     if ((GL.half || glDesk()) && M) { if (k) { if (M.cur !== k) { M.cur = k; lit(); frame(k); } } else if (M.cur) home(); }
@@ -2346,7 +2340,7 @@
     if (want === !!GL.on) { if (want) { var ask0 = r === 'hoods' ? glAsk() : ''; if (ask0) glXp(ask0); else glPaint(); } return; }
     GL.on = want ? 1 : 0; HT9().classList.toggle('pkgl-on', !!want);
     if (!want) { GLH.out = r === 'tickets' || (r === 'home' && Date.now() - (window.__pkTixAt || 0) < 3000) ? 'tickets' : r || '';   /* with no order started, Tickets is a step on Home (0710 go()) */ HT9().classList.remove('pkgl-half', 'pkgl-full', 'pkgl-front', 'pkgl-sched'); return; }
-    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; GL.from = 'front'; GLH.base = 0; if (k && glPlace(k, '')) return; var ask = r === 'hoods' ? glAsk() : ''; if (ask) { GLH.base = 1; glXp(ask); return; }
+    glRot(); GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = GL.fh = 1; GL.from = 'front'; GLH.base = 0; if (k && glPlace(k, '')) return; var ask = r === 'hoods' ? glAsk() : ''; if (ask) { GLH.base = 1; glXp(ask); return; }
     var S = glEntry(), was = (S && S.pkgl) || []; if (was.length && GLH.out === 'tickets') { glShow(was); return; }   /* back from Tickets: exactly where they were (Zale Dec 18 16:58) */
     glPaint();   /* Zale 19:57: the Farm opens at half, every visit; a guide asked for by name opens on that guide */
   }
@@ -2407,8 +2401,8 @@
     return true;
   }
   function glBack() {
-    if (GL.mode === 'place') { if (GL.from === 'xp') { var L = glPlaces(GL.e); GL.mode = 'xp'; GL.i = Math.max(0, L.indexOf(GL.k)); GL.k = ''; glPaint(); return; } GL.mode = 'front'; GL.k = ''; GL.e = ''; GL.i = 0; GL.half = 1; glPaint(); return; }   /* Dec 24: back on the opening page nothing is picked, so no guide name or tools linger */
-    if (GL.mode === 'xp') { GL.mode = 'front'; GL.e = ''; GL.half = 1; if (M) home(); glPaint(); return; }
+    if (GL.mode === 'place') { if (GL.from === 'xp') { var L = glPlaces(GL.e); GL.mode = 'xp'; GL.i = Math.max(0, L.indexOf(GL.k)); GL.k = ''; glPaint(); return; } GL.mode = 'front'; GL.k = ''; GL.e = ''; GL.i = 0; GL.half = GL.fh; if (M) home(); glPaint(); return; }   /* Dec 24: back on the opening page nothing is picked, so no guide name or tools linger */
+    if (GL.mode === 'xp') { GL.mode = 'front'; GL.e = ''; GL.i = 0; GL.half = GL.fh; if (M) home(); glPaint(); return; }
   }
   /* Dec 20 (Zale via Studio -886): the hero photos rotate gently on their own, same 5.2 s as the Farm hero; a swipe or tap holds it 9 s;
      it stops while the schedule is open, when the tab is hidden, while a video plays, and for reduced motion */
@@ -2437,11 +2431,10 @@
   function glWire(el) {
     el.addEventListener('click', function (ev) {
       var t = ev.target.closest('button'); if (!t || !el.contains(t)) return;
-      if (t.classList.contains('pkgl-off')) return; var x = t.getAttribute('data-glx'); if (x) { if (GL.mode === 'xp' && x === GL.e) { GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.half = 1; if (M) home(); glPaint(); return; }   /* Zale 13:53: tapping the picked one again un-picks it */
+      if (t.classList.contains('pkgl-off')) return; var x = t.getAttribute('data-glx'); if (x) { if (GL.mode === 'xp' && x === GL.e) { GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = GL.fh; if (M) home(); glPaint(); return; }   /* Zale 13:53: tapping the picked one again un-picks it */
         if (GL.mode === 'place' && glGal(x, GL.k).length) { GL.e = x; GL.i = 0; GL.none = 0; glPaint(); } else glXp(x); return; }
       var k = t.getAttribute('data-glk'); if (k) { if (GL.mode === 'place' && GL.k === k && GL.half) { GL.half = 0; glPaint(); return; } glPlace(k); return; }
       if (t.classList.contains('pkgl-bk')) { glBack(); return; }
-      if (t.classList.contains('pkgl-fb')) { GL.half = 0; glPaint(); return; }   /* the opening card's photo: tapping it opens the heroes, the same as pulling the card up */
       if (t.classList.contains('pkgl-sh')) { var u = location.href; try { if (navigator.share) navigator.share({ title: 'Pickathon \u00b7 The Farm', url: u }); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (e9) { } return; }
       if (t.classList.contains('pkgl-ser')) { var sc9 = $('.pkgl-sc', el); var dj = ev.target.closest('[data-gldj]'); if (dj) { var sec = $('[data-gld="' + dj.getAttribute('data-gldj') + '"]', el); if (sec) sc9.scrollTo({ top: $('.pkgl-list', el).offsetTop + sec.offsetTop - 74, behavior: calm() ? 'auto' : 'smooth' }); return; } sc9.scrollTo({ top: $('.pkgl-list', el).offsetTop - 70, behavior: calm() ? 'auto' : 'smooth' }); return; }
       if (t.getAttribute('data-pl') === 'bwp') { go('build'); return; }
@@ -2481,7 +2474,7 @@
   function rz9() { if (RZ.t) { RZ.late = 1; return; } var w = window.innerWidth, d = glDesk(); if (GL.on && w === RZ.w && d === RZ.d) { if (GL.mode === 'place') glLiftAll(); return; } RZ.w = w; RZ.d = d; glOn(); }
   window.addEventListener('resize', rz9);
   document.addEventListener('keydown', function (e) { if (!GL.on || !glDesk()) return; var t = e.target; if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return; if (e.key === 'ArrowRight') { glStep(1); glHold(); } else if (e.key === 'ArrowLeft') { glStep(-1); glHold(); } });
-  window.__pkGlass = { half: function (h) { GL.half = h ? 1 : 0; glPaint(); }, days: function () { return (GL.days || []).map(function (d) { return { id: d.id, w: d.w, on: d.id === (GL.dayOn || (GL.days[0] || {}).id) }; }); }, day: function (id) { var sec = $('[data-gld="' + id + '"]', GL.el); return sec || null; }, shown: function () { var z = glSlides()[GL.i] || {}; return z.k ? glNm(z.k) : ''; }, /* Dec 25 (Zale 12:09): the opening page pulled up answers a further pull too: it opens the place and guide in the photo, the same as a tap on its words */ pick: function () { var z = glSlides()[GL.i], fr = GL.mode === 'front', e = (z && z.x) || GL.e; if ((GL.mode !== 'xp' && !fr) || !z || !z.k) return false; if (fr) GL.from = 'front'; if (!glPlace(z.k, e)) return false; var at = -1; glGal(e, z.k).some(function (q, n) { if (q.i === z.i) { at = n; return true; } return false; }); if (at > 0) { GL.i = at; glPhoto(); glSer(); } glHold(); return true; }, hold: function () { glHold(); }, /* Dec 22: one lock (Studio 0016) */ mainXp: function (k) { return glMain(k); }, desk: function (on) { window.__pkGlassDesk = !!on; try { glOn(); } catch (x) { } }, state: function () { return JSON.parse(JSON.stringify({ on: GL.on, mode: GL.mode, e: GL.e, k: GL.k, i: GL.i, half: GL.half, none: GL.none ? 1 : 0, n: GL.n || 0, timed: GL.timed ? 1 : 0, here: GL.mode === 'place' ? glHere(GL.k) : [] })); }, xp: function (e) { glXp(e); }, place: function (k, e) { glPlace(k, e); }, back: glBack, step: glStep, sched: glSched, refresh: glOn };
+  window.__pkGlass = { fit: function () { glLiftAll(); glCapSeat(); }, half: function (h) { GL.half = h ? 1 : 0; if (GL.mode === 'front') GL.fh = GL.half; glPaint(); }, days: function () { return (GL.days || []).map(function (d) { return { id: d.id, w: d.w, on: d.id === (GL.dayOn || (GL.days[0] || {}).id) }; }); }, day: function (id) { var sec = $('[data-gld="' + id + '"]', GL.el); return sec || null; }, shown: function () { var z = glSlides()[GL.i] || {}; return z.k ? glNm(z.k) : ''; }, /* Dec 25 (Zale 12:09): the opening page pulled up answers a further pull too: it opens the place and guide in the photo, the same as a tap on its words */ pick: function () { var fr = GL.mode === 'front', z = (fr ? glFrontS() : glSlides())[GL.i], e = (z && z.x) || GL.e; if ((GL.mode !== 'xp' && !fr) || !z || !z.k) return false; if (fr) { GL.from = 'front'; GL.half = 0; } if (!glPlace(z.k, e)) return false; var at = -1; glGal(e, z.k).some(function (q, n) { if (q.i === z.i) { at = n; return true; } return false; }); if (at > 0) { GL.i = at; glPhoto(); glSer(); } glHold(); return true; }, hold: function () { glHold(); }, /* Dec 22: one lock (Studio 0016) */ mainXp: function (k) { return glMain(k); }, desk: function (on) { window.__pkGlassDesk = !!on; try { glOn(); } catch (x) { } }, state: function () { return JSON.parse(JSON.stringify({ on: GL.on, mode: GL.mode, e: GL.e, k: GL.k, i: GL.i, half: GL.half, none: GL.none ? 1 : 0, n: GL.n || 0, timed: GL.timed ? 1 : 0, here: GL.mode === 'place' ? glHere(GL.k) : [] })); }, xp: function (e) { glXp(e); }, place: function (k, e) { glPlace(k, e); }, back: glBack, step: glStep, sched: glSched, refresh: glOn };
   var mountG = mount; mount = function () { mountG(); setTimeout(glOn, 0); };
   /* Dec 23 (design_home-289; Zale Dec 20 16:56): the farm map as a LAYER over whatever page is showing (the ticket steps' "See it on the map").
      A still picture, not the tool: the map framed on the named places, those places lit, an X back to the page beneath. No address change; focus returns to the opener. */
