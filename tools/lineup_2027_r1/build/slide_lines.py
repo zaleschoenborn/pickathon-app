@@ -5,6 +5,12 @@ B=os.path.dirname(os.path.abspath(__file__)); F=os.path.join(B,'../../../lx/seri
 key=lambda u:u.split('/')[0]; L={}
 for r in csv.DictReader(open(B+'/stream/series_slide_lines_dec25_draft3.csv',encoding='utf-8-sig')):
     if r['line'].strip(): L[(r['series'],key(r['video']))]=r
+# Zale Dec 25 21:08: a video frame is taken at the biggest size there is. These slides have the very same frame at 1920x1080
+BIG={(r['series'],key(r['video'])):r for r in csv.DictReader(open(B+'/stream/slide_frames_big_dec25.csv',encoding='utf-8'))}
+for s,v in J['series'].items():
+    for x in v['slides']:
+        b=BIG.get((s,key(x['u'])))
+        if b and x['img']==b['img']: x['img']=b['file']
 n=set(); OPEN={('Curation Series','V1257615031'):'Chef John Gorham',('My Pickathon','V338758388'):'Megan Tiller'}   # the act a series opens on is not one of the reel's slides: it gets a row with no picture, which the page skips and the cover reads
 for s,v in J['series'].items():
     for x in v['slides']:
