@@ -82,7 +82,7 @@
           if (busy) return; sheet = '';
           if (!history.state) return; /* a typed address, not a Back: the router needs it as it is */
           at(topic, page && page.where() === 'list' ? 'list' : '');
-          setTimeout(function () { var b = root && root.querySelector('[data-to="era:' + k + '"]'); if (b) b.focus({ preventScroll: true }); }, 0);
+          setTimeout(function () { var b = root && root.querySelector('[data-to="era:' + k + '"]'); if (b && !sheet) b.focus({ preventScroll: true }); }, 0);
         }
       });
     } finally { busy = false; }
@@ -104,7 +104,7 @@
   }
   function build(el, t, c) {
     page = window.pkCoverPage(el, {
-      topics: ORDER.map(function (k) { var S = D[k]; return { k: k, name: S.name, icon: ICON[k], ph: S.ph, pos: S.pos, alt: S.alt, gold: S.gold, text: S.text, see: S.see, ask: [S.ask[0], function () { go(S.ask[1]); }], body: BODY[k](S) }; }),
+      topics: ORDER.map(function (k) { var S = D[k], P = innerWidth >= 1024 && S.wide || S; return { k: k, name: S.name, icon: ICON[k], ph: P.ph, pos: P.pos, alt: P.alt, gold: S.gold, text: S.text, see: S.see, ask: [S.ask[0], function () { go(S.ask[1]); }], body: BODY[k](S) }; }),
       first: t, at: c ? 'list' : 'cover',
       onTopic: function (k) { topic = k; at(k, ''); title(); }
     });
