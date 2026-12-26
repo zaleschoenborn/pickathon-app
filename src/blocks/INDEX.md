@@ -225,6 +225,7 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/my-pickathon/0961-act-photos.js` | with acct | act-photos: made by tools/my_pickathon/act_photos.py, do not edit. |
 | `pages/my-pickathon/0962-friend-page.js` | with acct | friend-page: what a friend sees when they open a shared link: a five (#top3=), a bingo card (&bg=), a weekend (&st= set ids) or years (#yrs=). |
 | `pages/my-pickathon/0963-bingo-picture.js` | with acct | bingo-picture: the lineup bingo card as a picture to post (Zale, Dec 26 2026). |
+| `pages/my-pickathon/0965-bingo-save.js` | with acct | bingo-save: sends an entered bingo card (0964) to the ticket system and opens it again from the link in the player's email. |
 | `pages/my-pickathon/0964-lineup-bingo.js` | with acct | lineup-bingo: guess the 2027 lineup on a 3 by 3 card with a free center (Zale, Dec 25 2026). |
 | `pages/my-pickathon/0966-my-stage.js` | with acct | my-stage: what leads My Pickathon through the year, one stage at a time (Zale, Dec 25 2026): bingo, then the 2027 five, then the weekend five, and past summers. |
 | `pages/my-pickathon/0970-pk-acct.js` | with acct | My Pickathon account (sample data only until the FMS account service is live) and Past Pickathons (stars and years saved in this browser). |

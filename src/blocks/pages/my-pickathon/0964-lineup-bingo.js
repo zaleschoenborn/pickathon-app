@@ -1,4 +1,4 @@
-/* lineup-bingo: guess the 2027 lineup on a 3 by 3 card with a free center (Zale, Dec 25 2026). Anyone can play and share with no sign-up; entering the card asks for an email, so we know who played and can send the score. A card can change until the lineup is out. Shows in the 'bingo' stage of 0966. Test only: the card and the email stay on this phone. No prize is named here: the prize and the rules are Zale's call. */
+/* lineup-bingo: guess the 2027 lineup on a 3 by 3 card with a free center (Zale, Dec 25 2026). Anyone can play and share with no sign-up; entering the card asks for an email, so we know who played and can send the score. A card can change until the lineup is out. Shows in the 'bingo' stage of 0966. The card stays on this device; 0965 sends an entered one once that is switched on. No prize is named here: the prize and the rules are Zale's call. */
 (function () {
   var KEY = 'pk-bingo-2027',
     LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]],
@@ -103,7 +103,7 @@
     var c = (o && Array.isArray(o.c) && o.c) || [],
       out = [];
     for (var i = 0; i < 9; i++) out.push(i === 4 ? '' : String(c[i] || '').slice(0, 40));
-    return { c: out, wt: first(o && o.wt), lock: !!(o && o.lock), chg: !!(o && o.lock && o.chg && !lineup()), em: String((o && o.em) || '').slice(0, 80), news: !!(o && o.news), at: (o && o.at) || '' };
+    return { c: out, wt: first(o && o.wt), lock: !!(o && o.lock), chg: !!(o && o.lock && o.chg && !lineup()), em: String((o && o.em) || '').slice(0, 80), news: !!(o && o.news), tk: (o && o.tk) || '', at: (o && o.at) || '' };
   }
   function save(o) {
     if (TEST && TEST.card) {
@@ -307,7 +307,9 @@
           ? '<button type="button" class="bi-b o" data-bi="five">Pick my 2027 five</button>'
           : '<p class="bi-m">' +
             (o.em ? 'We’ll email <b>' + esc(o.em) + '</b> your score when the lineup is out. ' : '') +
-            '<button type="button" class="bi-l" data-bi="change">Change my card →</button></p>');
+            /* once cards are really stored, only the emailed link can change one */
+            (stored() && !o.tk ? 'Check your email: your card’s link is there. Use it to change your card.' : '<button type="button" class="bi-l" data-bi="change">Change my card →</button>') +
+            '</p>');
     else if (EDIT >= 0)
       h +=
         '<form data-bi-f="band"><div class="bi-r"><input name="b" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-label="Band name" placeholder="Any band you like" value="' +
@@ -319,7 +321,7 @@
         '<button type="button" class="bi-l" data-bi="stop">' + (n === 8 ? 'Keep it as it was' : 'Stop for now') + '</button>';
     else if (o.lock && n < 8) h += '<button type="button" class="bi-b" data-bi="add">Fill the empty square</button><p class="bi-m">You’re still entered with your last full card until you save this one.</p>';
     else if (n < 8)
-      h += '<button type="button" class="bi-b" data-bi="add">' + (n ? 'Add another band' : 'Pick my first band') + '</button><p class="bi-m">' + (n ? 8 - n + (n === 7 ? ' square' : ' squares') + ' to go. ' : '') + 'Type any band. No sign-up to play.</p>';
+      h += er + '<button type="button" class="bi-b" data-bi="add">' + (n ? 'Add another band' : 'Pick my first band') + '</button><p class="bi-m">' + (n ? 8 - n + (n === 7 ? ' square' : ' squares') + ' to go. ' : '') + 'Type any band. No sign-up to play.</p>';
     else if (MAIL)
       h +=
         '<form data-bi-f="mail" novalidate><label>Email<input type="email" name="e" autocomplete="email" inputmode="email" value="' +
@@ -332,8 +334,8 @@
         (DRAFT.n ? ' checked' : '') +
         '><span>Send me Pickathon news and ticket dates</span></label>' +
         er +
-        '<button type="submit" class="bi-b">Enter my card</button><p class="bi-m">One card a person. Change it any time until the lineup is out. Test only: nothing is sent yet.</p></form><button type="button" class="bi-l" data-bi="back">← Back to my card</button>' + (prize() ? RULES : '');
-    else if (o.lock) h += '<button type="button" class="bi-b" data-bi="done">Save my changes</button><p class="bi-m">Tap a square to change it.</p>';
+        '<button type="submit" class="bi-b"' + (BUSY ? ' disabled' : '') + '>' + (BUSY ? 'Sending…' : 'Enter my card') + '</button><p class="bi-m">One card a person. Change it any time until the lineup is out.' + (stored() ? '' : ' Test only: nothing is sent yet.') + '</p></form><button type="button" class="bi-l" data-bi="back">← Back to my card</button>' + (prize() ? RULES : '');
+    else if (o.lock) h += er + '<button type="button" class="bi-b" data-bi="done">Save my changes</button><p class="bi-m">Tap a square to change it.</p>';
     else
       h +=
         names(o) +
@@ -348,6 +350,10 @@
         '</p><button type="button" class="bi-b o" data-bi="tix">Get tickets</button></div>';
     return h + '</div>';
   }
+  function stored() {
+    return !!(window.__pkBingoSave && window.__pkBingoSave.on());
+  }
+  var BUSY = false;
   var MAIL = false,
     DRAFT = {},
     TIX = false;
@@ -438,7 +444,19 @@
         save(o);
       }
     }
-    if (k === 'done') return o.c.filter(Boolean).length === 8 && lock(o.em, o.news);
+    if (k === 'done') {
+      if (o.c.filter(Boolean).length !== 8) return;
+      if (!stored()) return lock(o.em, o.news);
+      return window.__pkBingoSave.change(o.tk, o).then(
+        function () {
+          lock(o.em, o.news);
+        },
+        function (say) {
+          ERR = say;
+          paint();
+        }
+      );
+    }
     if (k === 'lock') {
       if (o.c.filter(Boolean).length !== 8) return;
       if (ME && !prize()) return lock('', false); /* signed in: we already know who it is */
@@ -490,8 +508,46 @@
       return paint();
     }
     ERR = '';
-    lock(em, f.elements.news.checked);
+    if (!stored()) return lock(em, DRAFT.n);
+    if (BUSY) return;
+    var o = load();
+    BUSY = true;
+    paint();
+    window.__pkBingoSave
+      .enter({ c: o.c, wt: o.wt, me: first(saved('pk-myname')), em: em, news: DRAFT.n, ok: DRAFT.ok })
+      .then(
+        function () {
+          BUSY = false;
+          lock(em, DRAFT.n);
+        },
+        function (say) {
+          BUSY = false;
+          ERR = say;
+          paint();
+        }
+      );
   });
+  /* opened from the link in the entry email: that card replaces whatever this device had */
+  function fromLink() {
+    if (!stored()) return;
+    window.__pkBingoSave.fromLink().then(
+      function (c) {
+        if (!c) return;
+        save({ c: c.c, wt: c.wt, tk: c.tk, lock: true });
+        if (c.me)
+          try {
+            localStorage.setItem('pk-myname', first(c.me));
+          } catch (e) {}
+        paint();
+      },
+      function (say) {
+        ERR = say;
+        paint();
+      }
+    );
+  }
+  window.addEventListener('hashchange', fromLink);
+  fromLink();
   var st = document.createElement('style');
   st.id = 'pk-bingo-css';
   st.textContent = css;

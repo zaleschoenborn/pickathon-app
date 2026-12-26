@@ -419,12 +419,12 @@ window.pkXc = window.pkXc || {
     },
   };
 
-  /* 0970 keeps what a gift or join link carried (#/mine?gift=...); the router drops the ?query before that code loads, so keep it here */
+  /* 0970 keeps what a gift, join or bingo card link carried (#/mine?gift=...); the router drops the ?query before that code loads, so keep it here */
   window.__pkHQ0 = location.hash + '&' + location.search;
   window.addEventListener(
     'hashchange',
     function (e) {
-      if (/[?&](gift|join)=/.test(e.newURL || '')) window.__pkHQ0 = (e.newURL || '').split('#')[1] || '';
+      if (/[?&](gift|join|bingo)=/.test(e.newURL || '')) window.__pkHQ0 = (e.newURL || '').split('#')[1] || '';
     },
     true
   );

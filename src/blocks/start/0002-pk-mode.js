@@ -6,5 +6,6 @@
    payPlan (Zale Dec 13, PAYMENT PLAN under TICKETS): false = no payment plan is offered or mentioned anywhere; true = rounds marked plans offer one.
    mineStage (Dec 26, Zale: on for test): what leads My Pickathon: bingo | lineup | schedule | past, or '' for none. Left out, it follows the season.
    bingoPrize (Dec 26, Zale: two 4-day passes, one winner): stays false until the lawyer has approved the rules; the preview (?mine=bingo) turns it on to look at.
-   bingoEntry (Dec 26): the email form on a full card; stays false until entries are stored (platform-31). */
-window.__pkMode = { season: 'sched', today: '', standin: '2026', tixSeason: 'off', payPlan: true, mineStage: 'bingo', bingoPrize: false, bingoEntry: false };
+   bingoEntry (Dec 26): the email form on a full card; stays false until entries are stored (platform-31).
+   bingoApi: the address that stores entries, '' = send nothing (0965). Zale's call to fill in. */
+window.__pkMode = { season: 'sched', today: '', standin: '2026', tixSeason: 'off', payPlan: true, mineStage: 'bingo', bingoPrize: false, bingoEntry: false, bingoApi: '' };
