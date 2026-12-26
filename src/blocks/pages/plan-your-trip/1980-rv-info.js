@@ -73,14 +73,14 @@
     {
       t: '4 · At the farm',
       img: 'i/p451.jpg',
-      x: 'Twenty neighborhoods on one map. Tap one for its stages, food and what’s there for kids.',
+      x: 'Every neighborhood on one map. Tap one for its stages, food and what’s there for kids.',
       l: [tripLn('Neighborhoods and map', 'route', 'hoods')],
     },
   ];
   var tripEvery = [tripLn('Accessibility', 'page', 'ada-info')];
   var tripBasics = [
     { b: 'Aug 5–8, 2027', s: 'Gates open Wed, Aug 4' },
-    { b: 'Happy Valley, OR', s: '12 miles from Portland' },
+    { b: 'Happy Valley, OR', s: 'Half an hour from Portland' },
     { b: 'Camping included', s: 'Tents in the woods, free' },
     { b: 'From ' + m27(pr27f('p3')), s: '3-day weekend pass' },
   ];

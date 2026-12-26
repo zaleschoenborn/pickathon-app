@@ -26,7 +26,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0017-one-lock-computer.js` | first screen | ONE LOCK, COMPUTER (Zale Dec 22 18:38 "Yes" to the four computer pictures; changed Dec 22 21:50: "have it in the bar below already. |
 | `start/0018-cover-template.js` | first screen | COVER TEMPLATE, stage 1 (Zale Dec 23 12:15 to 13:42; checklist work/design_studio/cover_build_checklist_dec23_draft1.md; owned by Design: Sitewide Rules). |
 | `start/0019-info-sheet.js` | first screen | INFO SHEET: the one info pop-up for the whole site (Zale, Dec 25 22:10 "Yes, Tickets' version everywhere"; owned by Design: Sitewide Rules). |
-| `start/0023-cover-page.js` | first screen | COVER PAGE: the one shape for pages that explain (Plan your trip, Join us, About). |
+| `start/0023-cover-page.js` | with cover | COVER PAGE: the one shape for pages that explain (Plan your trip, Join us, About). |
 | `start/0015-home-doors.js` | first screen | Home doors (Zale, Dec 20 18:12-18:20, design_studio; R022): every card on Home looks like the page it opens. |
 | `start/0020-yt-no-hq720-list.js` | first screen | YouTube videos that have no large (hq720) thumbnail: the site asks for the smaller one instead (list made by tools/check_video_thumbs.py). |
 | `start/0029-fms-test-switch.js` | first screen | TEST TICKET SYSTEM SWITCH (Zale, Dec 10 2026: "build it, behind a test switch"). |
@@ -114,7 +114,7 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 |---|---|---|
 | `styles/0005-ds-tokens.css` | first screen | Design system TOKENS (Design: Sitewide Rules, Dec 6 2026; site_build-62). |
 | `styles/0006-ds-components.css` | first screen | Design system COMPONENTS (Design: Sitewide Rules, Dec 6 2026; site_build-62). |
-| `styles/0024-cover-page.css` | first screen | COVER PAGE (0023-cover-page.js). |
+| `styles/0024-cover-page.css` | with cover | COVER PAGE (0023-cover-page.js). |
 | `styles/0070-pk-rsp-css.css` | first screen | Zale Nov 21: Summer camp opens on Music; a small gold label names the places above the strip |
 | `styles/0090-pk-tf-css.css` | first screen | Year-tour photos: the act name over the photo is kept for screen readers only. |
 | `styles/0100-pk-as-intro-css.css` | first screen | Artist story: an empty heading is hidden and the first paragraph reads a little larger. |
@@ -238,7 +238,7 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/tickets/1115-pk-orders-fms.js` | with tickets | CHECKOUT ON THE TEST TICKET SYSTEM (Site Build, Dec 10 2026). |
 | `pages/tickets/1120-pk-checkout.js` | with tickets | Checkout, round 2 design (Nov 11 2026). |
 | `pages/plan-your-trip/1500-pk-plan2-css.css` | with plan-style | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
-| `pages/plan-your-trip/1502-plan-cover.css` | with plan-style | PLAN YOUR TRIP, THE PAGE (design_trip_info, Dec 25 2026). |
+| `pages/plan-your-trip/1502-plan-cover.css` | with plan-style | PLAN YOUR TRIP, inside the shared Info Sheet (design_trip_info). |
 | `pages/plan-your-trip/1512-plan-cover.js` | with plan | PLAN YOUR TRIP, THE PAGE (Zale, Dec 25 2026: "Photo answers", then "Build everything"). |
 | `pages/plan-your-trip/1510-pk-plan2.js` | with plan | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
 | `pages/share-and-links/1540-pk-way.js` | with explore | the way-finder (Nov 19 design plan, question 6; plan: flow/wayfinder/plan.md). |
