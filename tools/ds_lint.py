@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Design-system guard (Design: Sitewide Rules, Dec 11 2026).
-Counts, per CSS file in src/blocks: hard-coded hex colors, font sizes under 14px, !important, #root#root stacking and [style*=] inline-style hacks.
-Fails if any file goes UP versus tools/ds_baseline.json. Lowering is always fine.
+Counts, per CSS file in src/blocks, lx/lx.css (Lineup, Watch, artists) and tools/places_r1/places.css (the Farm): hard-coded hex colors, font sizes under 14px, !important, #root#root stacking and [style*=] inline-style hacks.
+Fails if any file goes UP versus tools/ds_baseline.json; tools/publish/release.py runs it, so a release stops (Dec 25). Lowering is always fine.
   python3 tools/ds_lint.py          check
   python3 tools/ds_lint.py --update rewrite the baseline (only after a deliberate cleanup)
 Rule: new CSS uses var(--ds-...) colors, text 14px or more, no !important, no #root stacking, no [style*=] selectors; give the element a ds- class instead."""
@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, 'tools', 'ds_baseline.json')
 def counts():
     out = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, 'src/blocks/**/*.css'), recursive=True)):
+    for f in sorted(glob.glob(os.path.join(ROOT, 'src/blocks/**/*.css'), recursive=True)) + [os.path.join(ROOT, 'lx/lx.css'), os.path.join(ROOT, 'tools/places_r1/places.css')]:
         t = re.sub(r'/\*.*?\*/', '', open(f).read(), flags=re.S)
         t = re.sub(r'--[\w-]+\s*:[^;}]*[;}]', '', t)  # token definitions may hold hex
         out[os.path.relpath(f, ROOT)] = {
