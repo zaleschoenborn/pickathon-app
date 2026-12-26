@@ -4,12 +4,12 @@
 window.__pkAboutStory = {
   story: {
     name: 'Our story', ph: 'i/pk-woods-12.jpg', pos: '74% 40%', alt: 'A crowd in the Woods passing an upright bass overhead',
-    gold: 'Built by its community', text: 'A music festival on a farm near Portland, Oregon. It began in 1999.',
+    gold: 'Built by its community', text: 'Pickathon is a music festival on a farm near Portland, Oregon, since 1999.',
     see: 'See our story', ask: ['Join us', 'route:getinv'],
     eras: { h: 'Four eras', r: ['before', 'home', 'again', 'last'], go: ['Hear it on the podcast', 'page:pickathon-podcast-guide'] },
     began: {
       h: 'How the neighborhoods began',
-      x: 'Portland State students built a new Treeline Stage every summer from 2014 to 2019. In 2022 the whole farm started working that way.',
+      x: 'Portland State students built a new Treeline Stage every summer from 2014 to 2019. In 2022 the whole farm came back as neighborhoods, each built by its own team.',
       r: [
         { g: '2016', t: 'Leaning studs', s: 'Students built the stage, and the wide steps to sit on.', ph: 'i/farm27/pho-0002974.webp', pos: '64% 20%', to: 'route:past:y=2016' },
         { g: '2017', t: 'Roof trusses', s: 'After the festival they became sleeping pods for a veterans village.', ph: 'i/farm27/pho-0004695.webp', pos: '50% 26%', to: 'route:past:y=2017' },
@@ -22,8 +22,8 @@ window.__pkAboutStory = {
       h: 'Made by its community',
       r: [
         { t: 'Work, sell or build', s: 'Volunteers ran the first one. There is a way in for you too.', ph: 'i/300.jpg', pos: '50% 40%', to: 'route:getinv' },
-        { t: 'Leave the farm better', s: 'Reusable cups since 2010, real dishes since 2011. Builds get a second life.', ph: 'i/about/world-zero.jpg', pos: '38% 30%', to: 'page:commitment-to-sustainability' },
-        { t: 'Good for artists', s: 'Most play more than once, on different stages.', ph: 'm/y26b-dylanearl.jpg', pos: '50% 50%', to: 'route:lineup' },
+        { t: 'Leave the farm better', s: 'Reusable cups since 2010, real dishes since 2011.', ph: 'i/about/world-zero.jpg', pos: '38% 30%', to: 'page:commitment-to-sustainability' },
+        { t: 'Good for artists', s: 'Most play more than once, on different stages.', ph: 'i/about/press-dylan-earl.jpg', pos: '50% 50%', to: 'route:lineup' },
       ],
     },
   },
@@ -44,7 +44,7 @@ window.__pkAboutStory = {
     name: 'Press', ph: 'i/p574.jpg', pos: '44% 50%', alt: 'A band on the Paddock Stage at night in green light',
     gold: 'Write about Pickathon', text: 'Facts, quotes and photos, and how to get a press pass.',
     see: 'See the facts', ask: ['Ask for a press pass', 'mail:press@pickathon.com?subject=Press%20pass%2C%20Pickathon%202027&body=Outlet%3A%0AWhat%20you%20are%20writing%3A%0ADays%20you%20would%20like%20to%20come%3A%0A'],
-    facts: { h: 'The short version', r: [['1999', 'First Pickathon'], ['2006', 'On Pendarvis Farm since'], ['Aug 5–8', 'Pickathon 2027']], x: 'A four-day music festival in Happy Valley, Oregon, 12 miles from Portland.' },
+    facts: { h: 'The short version', r: [['1999', 'First Pickathon'], ['2006', 'On Pendarvis Farm since'], ['Aug 5–8', 'Pickathon 2027']], x: 'Pickathon is a four-day music festival on Pendarvis Farm in Happy Valley, Oregon, 12 miles from Portland. It began in 1999 as a one-day benefit for KBOO community radio. Architects, builders and students design its stages and neighborhoods, and many builds get a second life after the festival.' },
     quotes: {
       h: 'What they’ve said',
       r: [
@@ -66,25 +66,26 @@ window.__pkAboutStory = {
       r: [
         { g: 'Played here early', t: 'Before they were big', s: 'Billy Strings came in 2015 as half of a duo with no label. The Marías came in 2019 with two EPs.', to: 'route:lineup:arch=disc' },
         { g: 'Architecture', t: 'Stages you walk through', s: 'Architects, builders and students design the neighborhoods. Many builds get a second life.', to: 'route:build' },
-        { g: 'Reuse', t: 'Real dishes, every meal', s: 'Reusable cups since 2010 and real dishes since 2011.', to: 'page:commitment-to-sustainability' },
+        { g: 'Reuse', t: 'Real dishes, every meal', s: 'Reusable cups since 2010, real dishes since 2011, and a 2020 Clearwater Award.', to: 'page:commitment-to-sustainability' },
         { g: 'Film', t: 'Filmed on the farm', s: 'Sets and sessions from past summers.', to: 'route:lineup:arch=all' },
       ],
     },
     photos: {
-      h: 'Photos to use', x: 'Write to press@pickathon.com for permission and full-size files. Please credit the photographer.',
+      h: 'Photos you can request', x: 'Write to press@pickathon.com for permission and full-size files. Please credit the photographer.',
       r: [
-        ['m/y26b-dylanearl.jpg', 'Dylan Earl, Woods', 'Graeme Harrison'],
-        ['m/r3-yr26-folkbitchtrio.jpg', 'Folk Bitch Trio, Cherry Hill', 'Graeme Harrison'],
-        ['m/y26b-setting.jpg', 'Setting, Windmill', 'Justin Kent'],
-        ['m/y26b-theesinseers.jpg', 'Thee Sinseers, Paddock', 'Norman Eder'],
-        ['m/p574.jpg', 'Paddock at night', 'Norman Eder'],
-        ['m/p640.jpg', 'Galaxy Barn', 'Norman Eder'],
+        ['i/about/press-dylan-earl.jpg', 'Dylan Earl, Woods', 'Graeme Harrison'],
+        ['i/about/press-folk-bitch-trio.jpg', 'Folk Bitch Trio, Cherry Hill', 'Graeme Harrison'],
+        ['i/about/press-setting.jpg', 'Setting, Windmill', 'Justin Kent'],
+        ['i/about/press-thee-sinseers.jpg', 'Thee Sinseers, Paddock', 'Norman Eder'],
+        ['i/about/press-paddock-night.jpg', 'Paddock at night', 'Norman Eder'],
+        ['i/about/press-galaxy-barn.jpg', 'Galaxy Barn', 'Norman Eder'],
       ],
       y: '2026',
     },
   },
   neighbors: {
     name: 'Neighbors', ph: 'i/pk-paddock-01.jpg', pos: '50% 50%', alt: 'Mt. Hood and nearby houses behind the Paddock stage at dusk',
+    wide: { ph: 'i/pk-orchard-14.jpg', pos: '50% 40%', alt: 'The barns and trees at Pendarvis Farm on a quiet day' },
     gold: 'For the people who live here', text: 'Dates, roads, and how to reach us about noise or traffic.',
     see: 'See what to expect', ask: ['Write to us', 'mail:info@pickathon.com'],
     h: 'What to expect',
@@ -99,7 +100,7 @@ window.__pkAboutStory = {
   eras: {
     before: {
       y: '1999–2005', t: 'Before the farm', s: 'It began as a one-day benefit for KBOO community radio, run by volunteers.', badge: '99',
-      art: ['i/y99-poster.webp', 'The first Pickathon poster, 1999: a benefit for KBOO, September 25th'],
+      art: ['i/about/poster-1999.webp', 'The first Pickathon poster, 1999: a benefit for KBOO, September 25th'],
       facts: [['1999', 'One day, for KBOO'], ['2003', 'Two days in August'], ['2005', 'A year at Pudding River']],
       x: 'Pickathon began on September 25, 1999, as a one-day benefit for KBOO community radio at Horning’s Hideout, near North Plains, Oregon. Volunteers ran it, and the money went to the station. By 2003 it was a two-day roots music festival with a Friday night square dance.',
       go: [['The first summer, 1999', 'route:past:y=1999'], ['Summer 2005', 'route:past:y=2005']],
