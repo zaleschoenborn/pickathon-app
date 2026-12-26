@@ -25,6 +25,7 @@ node "$HERE/arc_first.js"            #    Watch's first screen as its own small 
 python3 "$HERE/pack_artists.py"  # 8. artist pages and timelines into letter bundles; lx/a and lx/tl leave the published folder
 python3 "$HERE/page_rooms.py"         #    room steps on the pages from the timelines, each with its year
 python3 "$HERE/clean_titles.py"      # 9. no file-name tails ("_001.mp4") in the words
+python3 "$HERE/rename_acts.py"         #    acts under their current name, so keep_pictures.py finds the same pages; run again at the end
 # PK_NOTES_ONLY=1: a new research store or story table changes the artist pages, summers and timelines only. The Watch data depends on photo folders
 # this machine may not hold (series_reels.py, stream.py), so its last committed files are put back instead of being rebuilt thinner.
 if [ -n "${PK_NOTES_ONLY:-}" ]; then
@@ -35,4 +36,5 @@ if [ -n "${PK_NOTES_ONLY:-}" ]; then
     $B/stream/session_one_per_artist_dec23.csv $B/stream/facecrop_cache.json $B/ledger/series_reels_swaps.csv $B/roster_log.json
   node "$HERE/arc_first.js"   # the first photo each page asks for, from the pages as they now are
 fi
+python3 "$HERE/rename_acts.py"      # acts that go by a new name show it everywhere
 echo "build_all: done"

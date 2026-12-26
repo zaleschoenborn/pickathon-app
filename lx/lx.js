@@ -4,6 +4,8 @@
   var BASE = 'lx/', IDX = null, CSS = null, FR = {}, FONTS = 0;
   function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function fold(x) { try { return String(x || '').replace(/ı/g, 'i').replace(/İ/g, 'I').replace(/ø/g, 'o').replace(/Ø/g, 'O').replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); } catch (e) { return slug(x); } }
+  /* the name an act goes by now, for a title made from an address (an old link can carry an old name or no apostrophe) */
+  window.__lxName = function (n) { var k = IDX && pageSlug(n); return (k && IDX.names[k]) || ''; };
   function pageSlug(n) { var s = slug(n); if (IDX.names[s]) return s; var f = fold(n); if (IDX.fold[f]) return IDX.fold[f]; f = f.replace(/^the/, ''); if (IDX.names[f]) return f; return IDX.fold[f] || ''; }
   /* one download per file: the router draws again while a page is still on its way, and each draw used to start a fresh download of the
      same file next to the first one (Watch's 228 KB came down two to four times at once; Site QA -22, Dec 24) */
