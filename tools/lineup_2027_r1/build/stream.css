@@ -338,8 +338,14 @@
 .sx-show-t .sx-hi{width:42px;height:42px;display:block;margin-bottom:6px}
 .sx-show .sx-show-n{text-transform:uppercase;line-height:.95}
 
-.sx-et .sx-ring,.sx-ac .sx-ring{top:32%!important}
-.sx-et .sx-ring{width:44px!important;height:44px!important;margin:-22px 0 0 -22px!important}
+/* Dec 26 (design_studio-1292; Zale: the ring is in the middle of the picture or beside the name, never on the words): the words take the room they need at the bottom, and the ring sits in the middle of what is left */
+#arc .sx .sx-lab2,#arc .sx .sx-ac .sx-ph{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+#arc .sx .sx-lab2 .sx-ring,#arc .sx .sx-ac .sx-ring{position:relative;left:auto;top:auto;margin:0;grid-area:1/1;place-self:center}
+#arc .sx .sx-lab2 .sx-ov,#arc .sx .sx-ac .sx-ac-t{position:relative;left:auto;right:auto;grid-area:2/1}
+#arc .sx .sx-lab2 .sx-ov{bottom:auto;margin:0 10px 8px}
+#arc .sx .sx-ac .sx-ac-t{bottom:auto;margin:0 14px 12px}
+#arc .sx .sx-wtt{margin:22px 0 -6px;padding:0 var(--px);font-size:clamp(20px,5.75vw,40px);line-height:1.05}
+.sx-et .sx-ring{width:44px!important;height:44px!important}
 
 /* Dec 12: partner credit (copy_review-24): gold small caps above the band on episode tiles, and above the season's words */
 #arc .sx-ocr{display:block;font-size:14px;letter-spacing:.08em}
@@ -365,12 +371,12 @@
 .sx .sx-lux{width:32px !important;border:0 !important;background:none !important;color:rgba(242,237,227,.7) !important;font-size:16px !important;margin-left:-4px !important}
 /* Dec 15 (design_studio-245, Zale's phone shot): the play ring never sits on the words. Shared tile rule: ring at 36% from the top,
    words capped (artist 2 lines, song 1, series 1, credit 1); 52px ring like .ds-card-play. */
-#arc .sx-lab2 .sx-ring,#arc .sx-eps .sx-lab2 .sx-ring{top:36%!important;width:52px;height:52px;margin:-26px 0 0 -26px;border-width:3px;background:rgba(21,17,15,.35)}
+#arc .sx-lab2 .sx-ring,#arc .sx-eps .sx-lab2 .sx-ring{width:52px;height:52px;border-width:3px;background:rgba(21,17,15,.35)}
 #arc .sx-lab2 .sx-ring svg{width:26px;height:26px}
 #arc .sx-ov .sx-os{-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis}
 #arc .sx-ov .sx-ocr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #arc .sx-ov .sx-oser{flex:none}
-#arc .sx-lab2 .sx-ov{bottom:8px!important;gap:2px}
+#arc .sx-lab2 .sx-ov{gap:2px}
 #arc .sx-lab2 .sx-ov .sx-tn{font-size:16px;line-height:1.05}
 #arc .sx-lab2 .sx-ov .sx-os{font-size:13.5px;line-height:1.2}
 #arc .sx-lab2 .sx-oser{margin-top:1px;font-size:12px}

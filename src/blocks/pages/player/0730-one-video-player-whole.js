@@ -156,6 +156,8 @@
       vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-z]+))?/),
       tm = u.match(/[?&#](?:t|start)=(\d+)s?/),
       st = tm ? +tm[1] : 0;
+    /* songs that start part-way in, wherever they are played from (Video Catalog's start_seconds; video_catalog-244): Geese, Tomorrow's Crusade */
+    if (!st && vm && vm[1] === '1257593979') st = 15;
     var yp =
       'autoplay=1&rel=0&playsinline=1&controls=' + (window.__S1 && matchMedia('(min-width:900px)').matches ? 0 : 1) + '&fs=1&disablekb=0&cc_load_policy=0&iv_load_policy=3&modestbranding=1&enablejsapi=1&origin=' +
       encodeURIComponent(location.origin);
