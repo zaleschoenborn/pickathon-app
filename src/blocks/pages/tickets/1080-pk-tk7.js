@@ -2030,7 +2030,7 @@
       camp(
         'willow',
         'Willow Camp',
-        'A quiet field under a big willow, half a mile from the farm. A nice retreat: walk in or ride the shuttle.'
+        'An open field under a big willow, half a mile from the farm. A nice retreat: walk in or ride the shuttle.'
       ) +
       '</div></div>' +
       '<div class="t7-fcfs">Camping is first come, first served. Your spot is held when you check out.</div>';
@@ -3502,7 +3502,7 @@
     return {
       tent: 'Included with your pass',
       south: 'Steps from the front gate',
-      willow: Math.abs(w * 2 - s) < 0.01 ? 'Half the price of South Camp' : w < s ? money(s - w) + ' less than South Camp' : 'A quiet field under a big willow',
+      willow: Math.abs(w * 2 - s) < 0.01 ? 'Half the price of South Camp' : w < s ? money(s - w) + ' less than South Camp' : 'An open field under a big willow',
       none: 'A real bed, a short drive away',
     }[key];
   }
@@ -4666,9 +4666,6 @@
       adult: 'What’s included',
       teen: 'Teens',
       kid: 'Kids at Pickathon',
-      tent: 'Tent camps',
-      veh: 'Camp maps',
-      none: 'Where to stay',
       drive: 'Where to park',
       shuttle: 'Shuttle stops',
       bike: 'Biking in',
@@ -4866,7 +4863,7 @@
         : n
           ? U.door === 'trip'
             ? 'Estimate · fee included'
-            : 'Fee included'
+            : (U.gn || partyN(rec()) < 2 ? '' : 'For ' + partyN(rec()) + ' · ') + (U.gn || partyN(rec()) < 2 ? 'Fee' : 'fee') + ' included' /* Dec 26 (design_studio-1307): the total says how many people it covers */
           : U.step === 'days'
             ? 'Fee included' /* Dec 20 (design_studio-862 #3): two lines, never three */
             : '') +
@@ -5434,6 +5431,46 @@
       { passive: false }
     );
   }
+  /* Dec 26 (design_trip_info-70): "Camp at Willow" in Plan your trip leaves the camp's name in this visit (pk_tkcamp). Sleep picks it, says so,
+     and it stays theirs to change. Days without camping, or a sold-out camp, drop it with a plain line. Read once, then gone. */
+  function campPre() {
+    var c = '',
+      r = rec(),
+      say;
+    try {
+      c = sessionStorage.getItem('pk_tkcamp') || '';
+    } catch (e) {}
+    if (!VEH[c] || !r.pass || r.pass === 'none' || !/^(stay|go)$/.test(U.step)) return;
+    var ok = camps(r),
+      nm = c === 'willow' ? 'Willow Camp' : 'South Camp';
+    if (ok && U.step === 'go') return;
+    try {
+      sessionStorage.removeItem('pk_tkcamp');
+    } catch (e) {}
+    if (!ok) say = 'Your days don’t include camping, so ' + nm + ' isn’t in your order.';
+    else {
+      var isV = VEHID.test(r.sleep || ''),
+        vt = isV ? VEH[campOf(r.sleep)].indexOf(r.sleep) : U.vt || 0,
+        vid = VEH[c][vt],
+        v = vt === 2 ? 'an RV' : 'a ' + VN[vt].toLowerCase();
+      if (sold(vid)) say = nm + ' is sold out for ' + v + '.';
+      else {
+        if (r.sleep !== vid) {
+          if (!isV) U.tents = 0;
+          K().set({ sleep: vid, sites: 1 });
+        }
+        U.lk = U.lk || {};
+        U.lk.stay = 'veh';
+        U.tch = U.tch || {};
+        U.tch.stay = 1;
+        U.vc = c;
+        U.vt = vt;
+        say = nm + ' is picked for ' + v + ', from Plan your trip. You can change it here.';
+      }
+    }
+    U.say = { s: U.step, t: say, c: 1 };
+    keep();
+  }
   function draw() {
     navSoon();
     /* Zale Dec 14 (jerky pages): size the photo before the first paint; the photo drew at 160px and grew to 360px a frame later, pushing the day tiles down */
@@ -5494,6 +5531,7 @@
         panel(RET);
       }, 60); /* Dec 9 (Zale): coming back from Coyote or the Farm lands on the panel they left, not just the step */
     if (t8on()) {
+      campPre();
       var body8 = t8askLine(stepHTML());
       if (U.say && U.say.s !== U.step) U.say = null;
       if (U.say) body8 = body8.replace(/<div class="t8-body[^>]*>/, function (m) { return m + '<div class="t8-wbx" role="status">' + esc(U.say.t) + '</div>'; });
@@ -5544,6 +5582,7 @@
       sayWhy(b);
       return;
     }
+    if (U.say && U.say.c && /^(sl|vt|sleep|pwr|pwrw|cpick|tn|n:|pk:)/.test(a)) U.say = null; /* they changed the camp: the line has done its job */
     if (a === 'maplayer') {
       try {
         (window.__pkMapLayer || mapStopgap)(String(id || '').split('|'));
