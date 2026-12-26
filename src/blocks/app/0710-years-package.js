@@ -2834,6 +2834,7 @@ class Component extends DCLogic {
         } catch (e) {}
         window.addEventListener('popstate', function (ev) {
           try {
+            if (window.pkInfoSheet && window.pkInfoSheet.pop(ev)) { ev.stopImmediatePropagation(); return; } /* an open card closes; nothing under it moves */
             var __hm = window.__pkApp || window.comp;
             if (!__hm) return;
             if (__hm._skipPop) {

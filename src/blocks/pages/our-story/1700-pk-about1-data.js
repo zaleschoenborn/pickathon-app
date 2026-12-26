@@ -90,7 +90,7 @@ window.__pkAboutStory = {
     h: 'What to expect',
     r: [
       { g: 'When', t: 'August 5 to 8, 2027', s: 'Thursday to Sunday. Gates open Wed, Aug 4.' },
-      { g: 'Roads', t: 'Most cars park off the farm', s: 'People ride a shuttle to the gate from the Welcome Lot.', to: 'plan:arrive' },
+      { g: 'Roads', t: 'Most cars park off the farm', s: 'People ride a shuttle to the gate from the Welcome Lot.', to: 'plan:travel' },
       { g: 'Giving back', t: 'Builds get a second life', s: 'They have gone to schools, gardens and community spaces.', to: 'page:community' },
       { g: 'Zero waste', t: 'Real plates, reusable cups', s: 'All weekend, for food and drinks.', to: 'page:commitment-to-sustainability' },
       { g: 'Talk to us', t: 'A problem or an idea', s: 'Noise, traffic, something at your property? We’d rather hear early.', to: 'mail:info@pickathon.com' },

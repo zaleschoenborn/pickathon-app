@@ -71,12 +71,11 @@
   function foot(o) { sheet.querySelector('.ds-info-go').textContent = o.button || 'Done'; sheet._go = o.onButton || null; sheet._back = o.back || null; sheet._shut = o.onClose || null;
     var x = sheet.querySelector('.ds-info-x'); x.classList.toggle('bk', !!o.back); sheet.classList.toggle('two', !!o.back); sheet.classList.toggle('hero', !!((o.back || o.big) && o.photo)); sheet.classList.remove('past'); x.setAttribute('aria-label', o.back ? 'Back' : 'Close'); if (!o.back) sheet.classList.remove('tall'); }
   /* that Back was ours alone: a page's own pop-up underneath, or the router, must not act on it too */
-  window.addEventListener('popstate', function (e) { if (!sheet) return;
-    if (!e.state) { gone(); return; }   /* a new address (a link to another page), not a Back: the router needs it */
-    e.stopImmediatePropagation();
+  function pop(e) { if (!sheet) return false;
+    if (!e.state) { gone(); return false; }   /* a new address (a link to another page), not a Back: the router needs it */
     /* on the second level Back goes to the list: the entry just left is put back, so one more Back closes the sheet */
-    if (sheet._back) { try { history.pushState(Object.assign({}, history.state, { dsInfo: 1 }), '', location.href); } catch (x) {} sheet._back(); return; }
-    gone(); }, true);
+    if (sheet._back) { try { history.pushState(Object.assign({}, history.state, { dsInfo: 1 }), '', location.href); } catch (x) {} sheet._back(); return true; }
+    gone(); return true; }   /* the app's Back (0710) asks this first: Chrome calls Back listeners in the order they were loaded, and this file can load late */
   window.addEventListener('hashchange', function () { if (sheet && !(history.state && history.state.dsInfo)) gone(); });   /* an entry marked dsInfo is the sheet's own: leave it open */
   document.addEventListener('keydown', function (e) {
     if (!sheet) return;
@@ -85,5 +84,5 @@
     var F = [].filter.call(sheet.querySelectorAll('button,a[href],input,select,textarea'), function (x) { return x.getClientRects().length; }), a = document.activeElement, i = F.indexOf(a);
     if (e.shiftKey ? i <= 0 : i === F.length - 1) { e.preventDefault(); F[e.shiftKey ? F.length - 1 : 0].focus(); }
   }, true);
-  window.pkInfoSheet = { open: open, close: close, gone: gone };
+  window.pkInfoSheet = { open: open, close: close, gone: gone, pop: pop };
 })();
