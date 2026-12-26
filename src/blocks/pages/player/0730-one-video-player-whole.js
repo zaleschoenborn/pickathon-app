@@ -8578,7 +8578,7 @@
         tch();
         st = 0; d = 0;
         if (e.touches.length !== 1) return;
-        var t = e.target; if (t.closest && t.closest('.pk-gq,.gq,.ds-sheet,input,textarea,.hsc')) return;
+        var t = e.target; if (t.closest && t.closest('.pk-gq,.gq,input,textarea,.hsc')) return;
         var sc = g.querySelector('.sc'); if (sc && sc.scrollTop > 0) return;
         if (o.classList.contains('pk-vo-dock')) return;
         st = 1; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now();

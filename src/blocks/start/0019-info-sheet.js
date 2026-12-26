@@ -1,0 +1,66 @@
+/* INFO SHEET: the one info pop-up for the whole site (Zale, Dec 25 22:10 "Yes, Tickets' version everywhere"; owned by Design: Sitewide Rules).
+   The cover invites, the drawer browses, the Info Sheet explains. Rules: work/design_studio/page_kinds_ruling_dec25_draft1.md. Looks: .ds-info in 0006.
+   Phone: a bottom sheet. Computer (1024+): a side sheet from the right. It replaces the unused .ds-sheet. No page builds its own copy.
+
+   pkInfoSheet.open({
+     title: 'Tent camping',                              required, plain text
+     lead: 'Pitch your tent in the forest...',           one sentence, plain text
+     facts: [['Where', 'Lush Camp'], ...],               up to three, plain text
+     photo: 'i/x.jpg', photoAlt: '', map: 'i/y.webp', mapAlt: '',
+     questions: [['Where do tents go?', '<p>html</p>'], ...], openFirst: true,
+     html: '...',                                        anything else, for example a form (after the photo)
+     button: 'Done', onButton: function () {}            the button closes it; onButton runs after
+   });  pkInfoSheet.close();
+   X, the button, the dimmed page, Escape, Back and (on a phone) a pull down all close it, and focus returns to what was tapped. */
+(function () {
+  var sheet = null, dim = null, from = null, pushed = false, after = null, H = document.documentElement;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pic(src, alt, c) { return src ? '<img class="' + c + '" src="' + esc(src) + '" alt="' + esc(alt) + '" decoding="async">' : ''; }
+  function body(o) {
+    return '<h2 class="ds-info-title" tabindex="-1">' + esc(o.title) + '</h2>' + (o.lead ? '<p class="ds-info-lead">' + esc(o.lead) + '</p>' : '') +
+      (o.facts && o.facts.length ? '<div class="ds-info-facts">' + o.facts.slice(0, 3).map(function (f) { return '<div><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>' : '') +
+      (o.photo || o.map ? '<div class="ds-info-pics' + (o.photo && o.map ? '' : ' one') + '">' + pic(o.photo, o.photoAlt, 'ds-info-photo') + pic(o.map, o.mapAlt, 'ds-info-map') + '</div>' : '') + (o.html || '') +
+      (o.questions && o.questions.length ? '<div class="ds-info-qs">' + o.questions.map(function (q, i) {
+        var on = i === 0 && o.openFirst; return '<div class="ds-info-q' + (on ? ' open' : '') + '"><button type="button" class="ds-info-qh" aria-expanded="' + !!on + '"><span>' + esc(q[0]) + '</span><i aria-hidden="true"></i></button><div class="ds-info-qa">' + q[1] + '</div></div>'; }).join('') + '</div>' : '');
+  }
+  function gone() {
+    if (!sheet) return;
+    var s = sheet, d = dim, f = from, cb = after; sheet = dim = from = after = null; pushed = false;
+    H.classList.remove('ds-info-on'); s.classList.remove('in'); s.style.transform = ''; d.classList.remove('in');
+    setTimeout(function () { s.remove(); d.remove(); }, 240);
+    if (f && f.isConnected && f.focus) try { f.focus({ preventScroll: true }); } catch (e) {}
+    if (cb) cb();
+  }
+  function close() { if (!sheet) return; if (pushed && history.state && history.state.dsInfo) history.back(); else gone(); }
+  function open(o) {
+    /* never a sheet from a sheet: the new one takes the old one's place, and one Back still returns to the page */
+    if (sheet) { var b = sheet.querySelector('.ds-info-body'); b.innerHTML = body(o); b.scrollTop = 0; sheet.setAttribute('aria-label', o.title); foot(o); return; }
+    from = document.activeElement;
+    dim = document.createElement('div'); dim.className = 'ds-info-dim'; dim.addEventListener('click', close);
+    sheet = document.createElement('div'); sheet.className = 'ds-info';
+    sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', o.title);
+    sheet.innerHTML = '<div class="ds-info-grab" aria-hidden="true"></div><div class="ds-info-head"><button type="button" class="ds-info-x" aria-label="Close"></button></div><div class="ds-info-body">' + body(o) + '</div><div class="ds-info-foot"><button type="button" class="ds-info-go"></button></div>';
+    document.body.appendChild(dim); document.body.appendChild(sheet); foot(o); H.classList.add('ds-info-on');
+    sheet.addEventListener('click', function (e) {
+      var t = e.target.closest('.ds-info-x,.ds-info-go,.ds-info-qh'); if (!t) return;
+      if (t.classList.contains('ds-info-qh')) { var on = t.parentNode.classList.toggle('open'); t.setAttribute('aria-expanded', on); return; }
+      if (t.classList.contains('ds-info-go')) after = sheet._go;
+      close();
+    });
+    try { history.pushState(Object.assign({}, history.state, { dsInfo: 1 }), '', location.href); pushed = true; } catch (e) {}
+    if (window.__pkSheetDrag && innerWidth < 1024) window.__pkSheetDrag(sheet, { grips: [sheet.querySelector('.ds-info-grab'), sheet.querySelector('.ds-info-head')], body: sheet.querySelector('.ds-info-body'), stops: [function () {}, 'close'], at: function () { return sheet ? 0 : -1; }, open: function () {}, close: close, skip: function (e) { return !!(e.target.closest && e.target.closest('button,input,a')); } });
+    var s = sheet, d = dim; s.getBoundingClientRect(); s.classList.add('in'); d.classList.add('in');
+    try { s.querySelector('.ds-info-x').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function foot(o) { sheet.querySelector('.ds-info-go').textContent = o.button || 'Done'; sheet._go = o.onButton || null; }
+  window.addEventListener('popstate', function () { if (sheet) gone(); });
+  window.addEventListener('hashchange', function () { if (sheet) gone(); });
+  document.addEventListener('keydown', function (e) {
+    if (!sheet) return;
+    if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var F = [].filter.call(sheet.querySelectorAll('button,a[href],input,select,textarea'), function (x) { return x.getClientRects().length; }), a = document.activeElement, i = F.indexOf(a);
+    if (e.shiftKey ? i <= 0 : i === F.length - 1) { e.preventDefault(); F[e.shiftKey ? F.length - 1 : 0].focus(); }
+  }, true);
+  window.pkInfoSheet = { open: open, close: close };
+})();
