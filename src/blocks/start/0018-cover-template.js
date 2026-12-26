@@ -209,14 +209,22 @@
   }
   /* the strip's hue: the average of the photo's lower fifth, kept dark (lightness 9 to 16%) and quiet (saturation to 34%), so it belongs to the photo
      and the line on it always reads. Worked out once per photo; a photo that cannot be read leaves the plain dark strip. */
-  var CV = null;
+  /* Dec 26: the photo is read off the main thread, from the file the browser already has. Reading it from the picture on the page made the phone unpack the
+     whole photo again and froze a pull for 0.2 to 0.45 s each time the cover changed. The color goes on the strip and the bar, not on the list of every act. */
+  var HUE = {};
   function tint(op, lu) {
     var im = op.querySelector('img.ss-ph.on') || op.querySelector('img.sx-glp'), src = im && im.complete && im.naturalWidth ? (im.currentSrc || im.src) : ''; if (!src || lu._tn === src) return; lu._tn = src;
-    try { CV = CV || document.createElement('canvas'); CV.width = 8; CV.height = 8; var c = CV.getContext('2d', { willReadFrequently: true }); c.drawImage(im, 0, im.naturalHeight * .8, im.naturalWidth, im.naturalHeight * .2, 0, 0, 8, 8);
-      var d = c.getImageData(0, 0, 8, 8).data, r = 0, g = 0, b = 0, i; for (i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } r /= 16320; g /= 16320; b /= 16320;
-      var mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, S = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * L - 1)), H = mx === mn ? 0 : mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4;
-      lu.style.setProperty('--s1tn', 'hsl(' + Math.round((H * 60 + 360) % 360) + ' ' + Math.round(Math.min(.34, S) * 100) + '% ' + Math.round(Math.max(.09, Math.min(.16, L * .45)) * 100) + '%)');
-    } catch (e) { lu.style.removeProperty('--s1tn'); }
+    function put(v) { if (lu._tn === src) [].forEach.call(lu.querySelectorAll(':scope>.s1cap,:scope>.s1b'), function (e) { if (v) e.style.setProperty('--s1tn', v); else e.style.removeProperty('--s1tn'); }); }
+    if (HUE[src] != null) return put(HUE[src]); if (!window.createImageBitmap || !window.fetch) return put('');
+    var w = im.naturalWidth, h = im.naturalHeight;
+    fetch(src).then(function (r) { return r.blob(); }).then(function (b) { return createImageBitmap(b, 0, Math.floor(h * .8), w, Math.floor(h * .2), { resizeWidth: 8, resizeHeight: 8 }); }).then(function (bm) {
+      var cv = document.createElement('canvas'); cv.width = cv.height = 8; var c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(bm, 0, 0); put(HUE[src] = dark(c.getImageData(0, 0, 8, 8).data));
+    }).catch(function () { put(HUE[src] = ''); });
+  }
+  function dark(d) {
+    var r = 0, g = 0, b = 0, i; for (i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } r /= 16320; g /= 16320; b /= 16320;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, S = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * L - 1)), H = mx === mn ? 0 : mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4;
+    return 'hsl(' + Math.round((H * 60 + 360) % 360) + ' ' + Math.round(Math.min(.34, S) * 100) + '% ' + Math.round(Math.max(.09, Math.min(.16, L * .45)) * 100) + '%)';
   }
   function draw(R) {
     var all = R.querySelectorAll ? R.querySelectorAll('.ss-op.gl') : []; for (var a = 0; a < all.length; a++) if (all[a].offsetHeight) settle(all[a]);
