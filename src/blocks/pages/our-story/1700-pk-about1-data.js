@@ -1,9 +1,10 @@
 /* About: its words and photos (the page itself is 1600-pk-about1.js). Owner: Design: About.
    Words: draft for Copy Review (Dec 26 2026). Facts: Pickathon History our_story_eras_draft1 (all scored 7 or higher) and Press's quote file.
+   tall: the same cover photo cut upright and small, for phones. wide: another photo for computers.
    to: route:x | route:x:key=value | hood:id | page:x | plan:step:case | room:x (another topic here) | era:x (a card here) | mail:address | url:https://... */
 window.__pkAboutStory = {
   story: {
-    name: 'Our story', ph: 'i/pk-woods-12.jpg', pos: '74% 40%', alt: 'A crowd in the Woods passing an upright bass overhead',
+    name: 'Our story', ph: 'i/pk-woods-12.jpg', pos: '74% 40%', tall: 'i/about/cover-story-p.webp', alt: 'A crowd in the Woods passing an upright bass overhead',
     gold: 'Built by its community', text: 'Pickathon is a music festival on a farm near Portland, Oregon, since 1999.',
     see: 'See our story', ask: ['Join us', 'route:getinv'],
     eras: { h: 'Four eras', r: ['before', 'home', 'again', 'last'], go: ['Hear it on the podcast', 'page:pickathon-podcast-guide'] },
@@ -28,7 +29,7 @@ window.__pkAboutStory = {
     },
   },
   contact: {
-    name: 'Contact', ph: 'i/pk-welcomelot-13.jpg', pos: '78% 50%', alt: 'People with camping gear arriving at the front gate',
+    name: 'Contact', ph: 'i/pk-welcomelot-13.jpg', pos: '78% 50%', tall: 'i/about/cover-contact-p.webp', alt: 'People with camping gear arriving at the front gate',
     gold: 'Questions? Write to us', text: 'We are a small staff and get a lot of mail, so please give us a few days.',
     see: 'See who to ask', ask: ['Write to us', 'mail:info@pickathon.com'],
     h: 'Who to ask',
@@ -41,14 +42,14 @@ window.__pkAboutStory = {
     ],
   },
   press: {
-    name: 'Press', ph: 'i/p574.jpg', pos: '44% 50%', alt: 'A band on the Paddock Stage at night in green light',
+    name: 'Press', ph: 'i/p574.jpg', pos: '44% 50%', tall: 'i/about/cover-press-p.webp', alt: 'A band on the Paddock Stage at night in green light',
     gold: 'Write about Pickathon', text: 'Facts, quotes and photos, and how to get a press pass.',
     see: 'See the facts', ask: ['Ask for a press pass', 'mail:press@pickathon.com?subject=Press%20pass%2C%20Pickathon%202027&body=Outlet%3A%0AWhat%20you%20are%20writing%3A%0ADays%20you%20would%20like%20to%20come%3A%0A'],
     facts: { h: 'The short version', r: [['1999', 'First Pickathon'], ['2006', 'On Pendarvis Farm since'], ['Aug 5–8', 'Pickathon 2027']], x: 'Pickathon is a four-day music festival on Pendarvis Farm in Happy Valley, Oregon, 12 miles from Portland. It began in 1999 as a one-day benefit for KBOO community radio. Architects, builders and students design its stages and neighborhoods, and many builds get a second life after the festival.' },
     quotes: {
       h: 'What they’ve said',
       r: [
-        ['“might be the most interesting venue in the country”', 'NPR on the Woods Stage, 2016', 'https://www.npr.org/2016/08/02/488364787/watch-ty-segall-perform-feel-live-at-pickathon'],
+        ['“might be the most interesting venue in the country”', 'NPR / OPB Music, 2016, on the Woods Stage', 'https://www.npr.org/2016/08/02/488364787/watch-ty-segall-perform-feel-live-at-pickathon'],
         ['“Pickathon Showed Why It’s the Best Indie Festival in the Country”', 'Paste headline, 2023', 'https://www.pastemagazine.com/music/pickathon/pickathon-2023'],
         ['“the best festival I’ve ever been to, by a fairly wide margin”', 'Grist, 2012', 'https://grist.org/article/friday-music-blogging-pickathon-2012/'],
       ],
@@ -84,7 +85,7 @@ window.__pkAboutStory = {
     },
   },
   neighbors: {
-    name: 'Neighbors', ph: 'i/pk-paddock-01.jpg', pos: '50% 50%', alt: 'Mt. Hood and nearby houses behind the Paddock stage at dusk',
+    name: 'Neighbors', ph: 'i/pk-paddock-01.jpg', pos: '50% 50%', tall: 'i/about/cover-neighbors-p.webp', alt: 'Mt. Hood and nearby houses behind the Paddock stage at dusk',
     wide: { ph: 'i/pk-orchard-14.jpg', pos: '50% 40%', alt: 'The barns and trees at Pendarvis Farm on a quiet day' },
     gold: 'For the people who live here', text: 'Dates, roads, and how to reach us about noise or traffic.',
     see: 'See what to expect', ask: ['Write to us', 'mail:info@pickathon.com'],

@@ -104,7 +104,7 @@
   }
   function build(el, t, c) {
     page = window.pkCoverPage(el, {
-      topics: ORDER.map(function (k) { var S = D[k], P = innerWidth >= 1024 && S.wide || S; return { k: k, name: S.name, icon: ICON[k], ph: P.ph, pos: P.pos, alt: P.alt, gold: S.gold, text: S.text, see: S.see, ask: [S.ask[0], function () { go(S.ask[1]); }], body: BODY[k](S) }; }),
+      topics: ORDER.map(function (k) { var S = D[k], P = innerWidth >= 1024 && S.wide || S, up = innerWidth < 600 && innerHeight > innerWidth; return { k: k, name: S.name, icon: ICON[k], ph: up ? S.tall : P.ph, pos: up ? '50% 50%' : P.pos, alt: P.alt, gold: S.gold, text: S.text, see: S.see, ask: [S.ask[0], function () { go(S.ask[1]); }], body: BODY[k](S) }; }),
       first: t, at: c ? 'list' : 'cover',
       onTopic: function (k) { topic = k; at(k, ''); title(); }
     });
