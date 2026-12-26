@@ -204,10 +204,11 @@ exports.checks = async (o) => {
   for (const im of QA('img')) {
     if (!vis(im)) continue; const r = im.getBoundingClientRect(); if (r.width < 2) continue;
     if (im.complete && im.naturalWidth === 0 && (im.currentSrc || im.src) && im.loading !== 'lazy' && new URL(im.currentSrc || im.src, location.href).origin === location.origin) { add('broken-img', 'image did not load: ' + (im.getAttribute('src') || '').slice(0, 60), im); continue; }
-    if (!im.naturalWidth || r.width < 200) continue;
-    const fit = getComputedStyle(im).objectFit, sx = r.width / im.naturalWidth, sy = r.height / im.naturalHeight;
+    if (!im.naturalWidth || r.width < 200 || /^data:/.test(im.currentSrc || '')) continue;
+    const N0 = im.srcset ? (await getNat(im.currentSrc)) || [im.naturalWidth, im.naturalHeight] : [im.naturalWidth, im.naturalHeight]; if (!N0[0]) continue; // with a srcset the browser reports a density-corrected size, not the file's (Dec 26: Home's 720 and 1080 copies looked soft and were not)
+    const fit = getComputedStyle(im).objectFit, sx = r.width / N0[0], sy = r.height / N0[1];
     const sc = fit === 'cover' ? Math.max(sx, sy) : fit === 'contain' ? Math.min(sx, sy) : Math.max(sx, sy);
-    if (1 / sc < minD) lowres.push([im.currentSrc || im.src, Math.round(r.width), im.naturalWidth, 1 / sc, im]);
+    if (1 / sc < minD) lowres.push([im.currentSrc || im.src, Math.round(r.width), N0[0], 1 / sc, im]);
   }
   for (const el of all) {
     const bg = getComputedStyle(el).backgroundImage; if (!bg || bg === 'none') continue; const m = bg.match(/url\(["']?([^"')]+)["']?\)/); if (!m || /^data:|\.svg/.test(m[1])) continue;
