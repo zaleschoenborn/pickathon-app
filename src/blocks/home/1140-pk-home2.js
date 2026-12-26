@@ -4214,20 +4214,20 @@ window.pkClimbRank = function (C, dd) {
   /* Zale Dec 7 06:45: a card moves only if its loop is as tight and sharp as its photo. Passed: these six. Waiting on recuts (video_catalog, design_home-128): Black Pumas, Khruangbin, Big Thief, Billy Strings, Leon Bridges, Kamasi Washington, Thee Sacred Souls, Gregory Alan Isakov. */
   /* Loops only where cut from the card's own (stage) video and as good as the photo: re-cut list in design_home-130 */
   var PV = {
-    'Billy Strings|2015': 'VID-000965',
-    'Tyler Childers|2019': 'VID-003295',
-    'Caamp|2019': 'VID-001448',
+    'Billy Strings|2015': 'VID-000965-h',
+    'Tyler Childers|2019': 'VID-003859-h',
+    'Caamp|2019': 'VID-003860-h',
     'Leon Bridges|2015': 'VID-001015',
-    'Goth Babe|2022': 'VID-001604',
-    'Gregory Alan Isakov|2014': 'VID-002524',
+    'Goth Babe|2022': 'VID-007893-h',
+    'Gregory Alan Isakov|2014': 'VID-006282-h',
     'Kamasi Washington|2015': 'VID-001010',
-    'The Marías|2019': 'VID-001522',
-    'Khruangbin|2019': 'VID-001477',
+    'The Marías|2019': 'VID-003673-h',
+    'Khruangbin|2019': 'VID-003675-h',
     'Big Thief|2017': 'VID-002441',
-    'Black Pumas|2018': 'VID-004434',
-    'Mac DeMarco|2014': 'VID-002527',
-    'Geese|2024': 'VID-001833',
-  }; /* Video Catalog -75 (Dec 7 09:45): 14 loops cut from each card's own song, framed to the card photo */
+    'Black Pumas|2018': 'VID-004434-h',
+    'Mac DeMarco|2014': 'VID-006309-h',
+    'Geese|2024': 'VID-007934-h',
+  }; /* Dec 25 (Zale's go 22:27; video_catalog-241, -243): -h = 720x1080, cut from the same song's film; Caamp's is Mockingbird Song at last. Leon Bridges, Big Thief and Kamasi keep the older loops (their films are 720 lines). */ /* Video Catalog -75 (Dec 7 09:45): 14 loops cut from each card's own song, framed to the card photo */
   /* Zale Dec 7 01:19 (video_catalog-68): these two cards play Pickathon's own full sets, opened at the loop's moment, so loop and song match */
   /* Dec 22 (Zale 00:12): a card's loop plays only if it was cut from the same video the card plays (its Discoveries episode); the others
      show their photo until Video Catalog cuts a loop from the episode (asked in design_home-347). Source videos per Video Ledger. */
