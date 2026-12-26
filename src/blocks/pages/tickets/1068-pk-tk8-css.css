@@ -1505,7 +1505,7 @@ html .t8-sheet .t8-sgo {
   width: 100%;
   height: 52px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--ds-gold);
   color: var(--ds-text-on-gold);
   font: 800 16px/1 var(--ds-font);
@@ -2365,4 +2365,185 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
     font-size: 18px;
     white-space: nowrap;
   }
+}
+
+/* ---------- Dec 26 (Zale): the info pop-up is a card: full height, a gap all round, no handle. The order keeps its sheet ---------- */
+.t8-sheet.card,
+.t8-sheet.card.up {
+  left: 10px;
+  right: 10px;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  height: auto;
+  max-height: none;
+  border-radius: 24px;
+  overflow: hidden;
+  transform: translateY(calc(100% + 20px));
+}
+.t8-sheet.card.in {
+  transform: none;
+}
+.t8-sheet.card .t8-grab {
+  display: none;
+}
+.t8-sheet.card .t8-shd {
+  flex-wrap: wrap;
+  padding: 14px 16px 12px;
+}
+.t8-sheet.card .t8-sft {
+  padding-bottom: 14px;
+}
+.t8-pst {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(242, 237, 227, 0.72);
+}
+.t8-pst b {
+  color: var(--ds-text);
+}
+.t8-tabs.camp {
+  flex: 1 0 100%;
+  padding: 0;
+  gap: 6px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html .t8-sheet .t8-tabs.camp button {
+  flex: 1 1 auto;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.t8-tabs.camp .mine::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 10px;
+  margin: 0 8px 1px 2px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.t8-why {
+  margin: 10px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ds-gold);
+}
+.t8-pvt {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+html .t8-sheet .t8-pvt button {
+  min-height: 46px;
+  padding: 4px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 237, 227, 0.25);
+  background: transparent;
+  color: var(--ds-text);
+  font: 700 15px/1.15 var(--ds-font);
+  cursor: pointer;
+}
+html .t8-sheet .t8-pvt button.on {
+  border-color: var(--ds-gold);
+  box-shadow: inset 0 0 0 1px var(--ds-gold);
+}
+html .t8-sheet .t8-pvt button[disabled] {
+  color: rgba(242, 237, 227, 0.6);
+  cursor: default;
+}
+.t8-pvt small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+html .t8-sheet .t8-ppw {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ds-text);
+  font: 600 15px/1.2 var(--ds-font);
+  text-align: left;
+  cursor: pointer;
+}
+.t8-ppw span {
+  flex: 1;
+}
+.t8-ppw i {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(242, 237, 227, 0.5);
+}
+.t8-ppw.on i {
+  background: var(--ds-gold);
+  border-color: var(--ds-gold);
+}
+.t8-ppw.on i::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 2px;
+  width: 6px;
+  height: 12px;
+  border: solid var(--ds-text-on-gold);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+html .t8-sheet .t8-sgo[disabled] {
+  background: rgba(242, 237, 227, 0.14);
+  color: rgba(242, 237, 227, 0.75);
+  cursor: default;
+}
+
+#tk7 .t7-quiet[data-id='ada'] {
+  gap: 6px;
+}
+
+/* the way in, on each place: the row picks, the gold question opens the card */
+#tk7 .t8-askw {
+  position: relative;
+}
+#tk7 .t8-askw > .t8-row.t8-row.t8-row {
+  padding-bottom: 42px;
+}
+#tk7 .t8-askw > .t8-how {
+  position: absolute;
+  left: 60px;
+  bottom: 1px;
+  min-height: 44px;
+  padding: 6px 0 4px;
+  color: var(--ds-gold);
+  font: 700 15px/1.2 var(--ds-font);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+#tk7 .t8-askw.in > .t8-how {
+  left: 17px;
+}
+@media (min-width: 1024px) {
+  .t8-sheet.card,
+  .t8-sheet.card.up {
+    left: auto;
+    top: 16px;
+    right: 16px;
+    bottom: 16px;
+    transform: translateX(calc(100% + 32px));
+  }
+}
+/* the page's own Back arrow floats over everything: it steps aside while a card is open, so the card's X is the only button there */
+html.t7-sh .pk-tkbk {
+  visibility: hidden;
 }

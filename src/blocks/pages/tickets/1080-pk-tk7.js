@@ -2035,7 +2035,7 @@
       camp(
         'willow',
         'Willow Camp',
-        'A quiet field under a big willow, half a mile from the farm. A nice retreat: walk in or ride the shuttle.'
+        'An open field under a big willow, half a mile from the farm. A nice retreat: walk in or ride the shuttle.'
       ) +
       '</div></div>' +
       '<div class="t7-fcfs">Camping is first come, first served. Your spot is held when you check out.</div>';
@@ -2088,6 +2088,7 @@
             l: where + ' · ' + money(unit(vid)) + (vt === 2 ? ' an RV site' : ' a ' + VN[vt].toLowerCase() + ' site') + pw,
             ctl: ctl,
           });
+      row8 = askRow('camp' + c, row8);
       if (vt && c === 'willow' && !so)
         row8 +=
           '<button type="button" class="t8-chip t8-pw' +
@@ -2130,7 +2131,7 @@
         'veh',
         isV,
         'Vehicle camping',
-        soldAll ? 'Sold out. Tent camping is still included.' : t8on() ? 'Car, van or RV' : 'Car, van or RV · Willow or South Camp',
+        soldAll ? 'Sold out. Tent camping is still included.' : t8on() ? 'Car, van or RV at South or Willow Camp' : 'Car, van or RV · Willow or South Camp',
         soldAll ? '' : (t8on() ? 'From ' : 'from ') +
           money(
             Math.min.apply(
@@ -3472,7 +3473,7 @@
   var T8OPEN = { south: 'Power and rules', willow: 'Power and rules', tent: 'Getting your gear in', park: 'The Welcome Lot', none: 'Our hotel partners', drop: 'Your driver can’t wait on site' };
   function t8facts(key) {
     var r = rec(),
-      vt = U.vt || 0,
+      vt = pvt(),
       F = {
         tent: [['Where', 'Lush and Wild Camps'], ['Price', 'Included'], ['Bring', 'Your own tent']],
         south: [['Where', 'Across from the gate'], [VN[vt] + ' site', money(unit(VEH.south[vt]))], ['Power', vt ? 'Included' : 'Vans and RVs']],
@@ -3486,7 +3487,64 @@
       };
     return F[key] || null;
   }
+  /* Dec 26 (Zale 01:45, 01:49): the Sleep card sells the choice. Its tabs, Car/Van/RV and power only LOOK (U.pvt, U.ppw); the gold button is
+     the one thing that changes the order. Prices, sold out and power all come from the same price data and rules as the step's own rows. */
+  var CAMPK = /^(tent|willow|south|none)$/;
+  function pvt() {
+    return U.pvt != null ? U.pvt : U.vt || 0;
+  }
+  function campNow() {
+    var r = rec();
+    return CAMPK.test(campOf(r.sleep || '')) ? campOf(r.sleep) : '';
+  }
+  function campPwr() {
+    var r = rec();
+    return pvt() > 0 && (U.ppw != null ? U.ppw : campNow() === 'willow' && !!r.pwr);
+  }
+  function campWhy(key) {
+    var w = unit(VEH.willow[pvt()]),
+      s = unit(VEH.south[pvt()]);
+    return {
+      tent: 'Included with your pass',
+      south: 'Steps from the front gate',
+      willow: Math.abs(w * 2 - s) < 0.01 ? 'Half the price of South Camp' : w < s ? money(s - w) + ' less than South Camp' : 'An open field under a big willow',
+      none: 'A real bed, a short drive away',
+    }[key];
+  }
+  function campFoot(key) {
+    var r = rec(),
+      now = campNow(),
+      go = function (l, x, dis) {
+        return '<button type="button" class="t8-sgo" data-a="' + (x || 'close') + '" data-id="' + key + '"' + (dis ? ' disabled' : '') + '>' + l + '</button>';
+      };
+    if (key === 'tent') return now === 'tent' ? go('Keep tent camping') : go('Choose tent camping · included', 'cpick');
+    if (key === 'none') return now === 'none' ? go('Keep staying nearby') : go('I’ll stay nearby', 'cpick');
+    var vt = pvt(),
+      vid = VEH[key][vt],
+      nm = key === 'south' ? 'South' : 'Willow',
+      pw = key === 'willow' && campPwr(),
+      n = now === key ? r.sites || 1 : 1,
+      amt = money((unit(vid) + (pw ? unit(vid + 'p') : 0)) * n),
+      same = r.sleep === vid && (key !== 'willow' || !vt || !!r.pwr === pw);
+    return (
+      '<div class="t8-pvt" role="group" aria-label="Your vehicle">' +
+      VN.map(function (v, i) {
+        var so = sold(VEH[key][i]);
+        return '<button type="button" data-a="pvt" data-id="' + i + '" class="' + (i === vt ? 'on' : '') + '" aria-pressed="' + (i === vt) + '"' + (so ? ' disabled' : '') + '>' + v + (so ? '<small>Sold out</small>' : '') + '</button>';
+      }).join('') +
+      '</div>' +
+      (key === 'willow' && vt && !sold(vid)
+        ? '<button type="button" class="t8-ppw' + (pw ? ' on' : '') + '" data-a="ppw" aria-pressed="' + pw + '"><i aria-hidden="true"></i><span>Add power</span><b>+' + money(unit(vid + 'p')) + '</b></button>'
+        : '') +
+      (sold(vid)
+        ? go(VN[vt] + ' sites are sold out', 'close', true)
+        : same
+          ? go('Keep ' + nm + (n > 1 ? ' · ' + n + ' sites' : ''))
+          : go((now === key ? 'Change to ' + (r.sleep === vid ? nm + (pw ? ' with power' : ' without power') : (vt === 2 ? 'an RV' : 'a ' + VN[vt].toLowerCase()) + ' site') : 'Choose ' + nm) + (n > 1 ? ' · ' + n + ' sites' : '') + ' · ' + amt, 'cpick'))
+    );
+  }
   function t8act(key) {
+    if (CAMPK.test(key) && U.step === 'stay') return campFoot(key);
     /* the ONE gold action: choose what you're reading, else back to tickets */
     var r = rec(),
       vt = U.vt || 0,
@@ -3818,8 +3876,10 @@
       foot = '<button type="button" class="t8-sgo" data-a="close">Back to ' + esc(stepNm) + '</button>';
     } else {
       var sib = o.sib ? SIBS[o.sib] : null;
+      var camp8 = o.sib === 'camp' && U.step === 'stay';
       head = sib
-        ? '<div class="t8-tabs" role="tablist">' +
+        ? (camp8 ? '<p class="t8-pst"><b>Sleep</b> · ' + stepNo() + '</p>' : '') +
+          '<div class="t8-tabs' + (camp8 ? ' camp' : '') + '" role="tablist">' +
           sib
             .map(function (s) {
               return (
@@ -3827,10 +3887,12 @@
                 (s[0] === key) +
                 '" class="' +
                 (s[0] === key ? 'on' : '') +
+                (camp8 && s[0] === campNow() ? ' mine' : '') +
                 '" data-a="panel" data-id="' +
                 s[0] +
                 '">' +
                 s[1] +
+                (camp8 && s[0] === campNow() ? '<span class="t8-vh">, your pick now</span>' : '') +
                 '</button>'
               );
             })
@@ -3841,7 +3903,9 @@
       body =
         '<h2 class="t8-sh">' +
         o.t +
-        '</h2><div class="t8-lead">' +
+        '</h2>' +
+        (camp8 ? '<p class="t8-why">' + campWhy(key) + '</p>' : '') +
+        '<div class="t8-lead">' +
         o.lead +
         '</div>' +
         (fx
@@ -3863,7 +3927,14 @@
         (o.map ? '<div class="map" style="background-image:url(' + o.map + ')" role="img" aria-label="Map: ' + esc(plain(o.mapnote || o.t)) + '"></div>' : '') +
         '</div>' +
         '<div class="t8-qs">' +
-        t8qs(o.secs, T8OPEN[key]) +
+        t8qs(
+          camp8 /* the likeliest question comes first, already open */
+            ? o.secs.slice().sort(function (x, y) {
+                return (y[1] === T8OPEN[key]) - (x[1] === T8OPEN[key]);
+              })
+            : o.secs,
+          T8OPEN[key]
+        ) +
         '</div>' +
         (o.link ? '<a class="t8-slink pv-link" data-ret="' + key + '" href="' + o.link[1] + '">' + o.link[0] + '</a>' : '');
       foot = t8act(key);
@@ -3886,7 +3957,9 @@
       sheetEl.querySelector('.t8-shd').innerHTML = '<button type="button" class="t8-x x0" data-a="close" aria-label="Close"></button>' + head; /* Dec 19 (design_studio-621, Zale 00:49): the X sits top left, where a back arrow would */
       sheetEl.querySelector('.t8-sbd').innerHTML = body;
       sheetEl.querySelector('.t8-sft').innerHTML = foot;
-      if (key !== '_cart') sheetEl.querySelector('.t8-sbd').scrollTop = 0;
+      if (key !== '_cart' && !U.pstay) sheetEl.querySelector('.t8-sbd').scrollTop = 0;
+      U.pstay = 0;
+      sheetEl.classList.toggle('card', key !== '_cart');
       U.pkey = keepK;
       return;
     }
@@ -3899,7 +3972,7 @@
       closeSheet(true);
     });
     sheetEl = document.createElement('div');
-    sheetEl.className = 't8-sheet';
+    sheetEl.className = 't8-sheet' + (key === '_cart' ? '' : ' card'); /* Dec 26 (Zale): every info pop-up is a full-height card with a gap all round and no handle; only the order stays a sheet */
     sheetEl.setAttribute('role', 'dialog');
     sheetEl.setAttribute('aria-modal', 'true');
     sheetEl.setAttribute('aria-label', label);
@@ -3933,8 +4006,8 @@
     if (window.__pkSheetDrag) window.__pkSheetDrag(sh8, {
       grips: [sh8.querySelector('.t8-grab'), sh8.querySelector('.t8-shd')],
       body: sh8.querySelector('.t8-sbd'),
-      stops: [function () { sh8.classList.add('up'); }, function () { sh8.classList.remove('up'); }, 'close'],
-      at: function () { return sh8.isConnected ? (sh8.classList.contains('up') ? 0 : 1) : -1; },
+      stops: sh8.classList.contains('card') ? [function () {}, 'close'] : [function () { sh8.classList.add('up'); }, function () { sh8.classList.remove('up'); }, 'close'],
+      at: function () { return sh8.isConnected ? (sh8.classList.contains('card') || sh8.classList.contains('up') ? 0 : 1) : -1; },
       open: function () {},
       close: function () { closeSheet(true); },
       skip: function (e) { return !!(e.target.closest && e.target.closest('button,input,a')); }
@@ -4598,9 +4671,6 @@
       adult: 'What’s included',
       teen: 'Teens',
       kid: 'Kids at Pickathon',
-      tent: 'Tent camps',
-      veh: 'Camp maps',
-      none: 'Where to stay',
       drive: 'Where to park',
       shuttle: 'Shuttle stops',
       bike: 'Biking in',
@@ -4608,6 +4678,12 @@
       cur: 'Seatings',
     };
     return mk ? '<button type="button" class="t8-more" data-a="panel" data-id="' + mk[0] + '">' + (T8MORE[id] || mk[2]) + '</button>' : '';
+  }
+  function stepNo() {
+    var list = STEPS.filter(function (s) {
+      return !(s === 'stay' && !camps(rec()));
+    });
+    return list.indexOf(U.step) + 1 + ' of ' + list.length;
   }
   /* the step's place on the phone: the name and "N of 6", right of the round back arrow; laptops get every name */
   function t8strip() {
@@ -4654,6 +4730,12 @@
       names +
       '</ol></nav>'
     );
+  }
+  /* Dec 26 (Zale 01:38 "HOW DO YOU POP UP THE INFO I DONT SEE IT"): the way in sits on each place, as the buyer's own question */
+  var ASK8 = { veh: ['south', 'Compare South and Willow'], tent: ['tent', 'What’s tent camping like?'], campsouth: ['south', 'What’s South like?'], campwillow: ['willow', 'What’s Willow like?'], none: ['none', 'Where would I stay?'] };
+  function askRow(id, row) {
+    var q = ASK8[id];
+    return q ? '<div class="t8-askw' + (/^camp/.test(id) ? ' in' : '') + '">' + row + '<button type="button" class="t8-how" data-a="panel" data-id="' + q[0] + '">' + q[1] + '</button></div>' : row;
   }
   function rowsWrap(h, c) {
     var r = rec(),
@@ -4719,7 +4801,7 @@
           o.on = t.on;
           if (t.on && NEST[t.id]) nest = NEST[t.id];
         }
-        return t8row(o) + (nest ? '<div class="t8-sub">' + nest + '</div>' : '');
+        return (U.step === 'stay' && !(t.id === 'veh' && o.on) ? askRow(t.id, t8row(o)) : t8row(o)) + (nest ? '<div class="t8-sub">' + nest + '</div>' : '');
       })
       .join('');
     var m = /<div class="t7-head"><div class="t7-eb">([\s\S]*?)<\/div><h1>([\s\S]*?)<\/h1><\/div>/.exec(h);
@@ -4727,7 +4809,7 @@
       STORY[cur.id] && /^(stay|go)$/.test(U.step) && (cur.on || (U.step === 'stay' && look === cur.id)) ? STORY[cur.id] : STEPLINE[U.step] || (m ? m[1] : '');
     if (U.step === 'who' && kindOf(r) === 'pat') line = m ? m[1] : line;
     if (U.step === 'go' && veh) line = 'Your car parks at your camp site and stays all weekend.';
-    var hz = m ? t8hero(TIMG[cur.on || U.step === 'stay' ? cur.id : ''] || TIMG[c[0].id] || IMG.hero, m[2], esc(plain(line)), t8more(cur.id)) : '';
+    var hz = m ? t8hero(TIMG[cur.on || U.step === 'stay' ? cur.id : ''] || TIMG[c[0].id] || IMG.hero, m[2], esc(plain(line)), U.step === 'stay' ? '' : t8more(cur.id)) : '';
     if (m) h = h.replace(m[0], '');
     var gm = /<!--gold-->([\s\S]*?)<!--\/gold-->/.exec(h),
       gold = gm ? gm[1] : '';
@@ -4786,7 +4868,7 @@
         : n
           ? U.door === 'trip'
             ? 'Estimate · fee included'
-            : 'Fee included'
+            : (U.gn || partyN(rec()) < 2 ? '' : 'For ' + partyN(rec()) + ' · ') + (U.gn || partyN(rec()) < 2 ? 'Fee' : 'fee') + ' included' /* Dec 26 (design_studio-1307): the total says how many people it covers */
           : U.step === 'days'
             ? 'Fee included' /* Dec 20 (design_studio-862 #3): two lines, never three */
             : '') +
@@ -5354,6 +5436,46 @@
       { passive: false }
     );
   }
+  /* Dec 26 (design_trip_info-70): "Camp at Willow" in Plan your trip leaves the camp's name in this visit (pk_tkcamp). Sleep picks it, says so,
+     and it stays theirs to change. Days without camping, or a sold-out camp, drop it with a plain line. Read once, then gone. */
+  function campPre() {
+    var c = '',
+      r = rec(),
+      say;
+    try {
+      c = sessionStorage.getItem('pk_tkcamp') || '';
+    } catch (e) {}
+    if (!VEH[c] || !r.pass || r.pass === 'none' || !/^(stay|go)$/.test(U.step)) return;
+    var ok = camps(r),
+      nm = c === 'willow' ? 'Willow Camp' : 'South Camp';
+    if (ok && U.step === 'go') return;
+    try {
+      sessionStorage.removeItem('pk_tkcamp');
+    } catch (e) {}
+    if (!ok) say = 'Your days don’t include camping, so ' + nm + ' isn’t in your order.';
+    else {
+      var isV = VEHID.test(r.sleep || ''),
+        vt = isV ? VEH[campOf(r.sleep)].indexOf(r.sleep) : U.vt || 0,
+        vid = VEH[c][vt],
+        v = vt === 2 ? 'an RV' : 'a ' + VN[vt].toLowerCase();
+      if (sold(vid)) say = nm + ' is sold out for ' + v + '.';
+      else {
+        if (r.sleep !== vid) {
+          if (!isV) U.tents = 0;
+          K().set({ sleep: vid, sites: 1 });
+        }
+        U.lk = U.lk || {};
+        U.lk.stay = 'veh';
+        U.tch = U.tch || {};
+        U.tch.stay = 1;
+        U.vc = c;
+        U.vt = vt;
+        say = nm + ' is picked for ' + v + ', from Plan your trip. You can change it here.';
+      }
+    }
+    U.say = { s: U.step, t: say, c: 1 };
+    keep();
+  }
   function draw() {
     navSoon();
     /* Zale Dec 14 (jerky pages): size the photo before the first paint; the photo drew at 160px and grew to 360px a frame later, pushing the day tiles down */
@@ -5414,6 +5536,7 @@
         panel(RET);
       }, 60); /* Dec 9 (Zale): coming back from Coyote or the Farm lands on the panel they left, not just the step */
     if (t8on()) {
+      campPre();
       var body8 = t8askLine(stepHTML());
       if (U.say && U.say.s !== U.step) U.say = null;
       if (U.say) body8 = body8.replace(/<div class="t8-body[^>]*>/, function (m) { return m + '<div class="t8-wbx" role="status">' + esc(U.say.t) + '</div>'; });
@@ -5464,6 +5587,7 @@
       sayWhy(b);
       return;
     }
+    if (U.say && U.say.c && /^(sl|vt|sleep|pwr|pwrw|cpick|tn|n:|pk:)/.test(a)) U.say = null; /* they changed the camp: the line has done its job */
     if (a === 'maplayer') {
       try {
         (window.__pkMapLayer || mapStopgap)(String(id || '').split('|'));
@@ -5972,7 +6096,44 @@
       }, 80);
       return;
     }
+    if (a === 'pvt' || a === 'ppw') {
+      if (a === 'pvt') U.pvt = +id;
+      else U.ppw = !campPwr();
+      U.pstay = 1;
+      panel(U.pkey);
+      var bk8 = sheetEl && sheetEl.querySelector(a === 'pvt' ? '[data-a="pvt"][data-id="' + id + '"]' : '[data-a="ppw"]');
+      if (bk8) bk8.focus({ preventScroll: true });
+      return;
+    }
+    if (a === 'cpick') {
+      /* the card's gold button: the same change the step's own rows make, then back to the step */
+      var ck = id,
+        cv = pvt(),
+        cp8 = campPwr(),
+        cid = VEH[ck] && VEH[ck][cv];
+      if (cid && sold(cid)) return;
+      closeSheet(true);
+      setTimeout(function () {
+        var r0 = rec(),
+          up = { sleep: cid || ck };
+        U.lk = U.lk || {};
+        U.lk.stay = cid ? 'veh' : ck;
+        U.tch = U.tch || {};
+        U.tch.stay = 1;
+        if (cid) {
+          if (!VEHID.test(r0.sleep)) U.tents = 0;
+          up.sites = campOf(r0.sleep) === ck ? r0.sites : 1;
+          if (ck === 'willow' && cv) up.pwr = cp8;
+          U.vc = ck;
+          U.vt = cv;
+        } else U.tents = ck === 'tent' ? partyN(r0) : 0;
+        keep();
+        set(up);
+      }, 80);
+      return;
+    }
     if (a === 'panel') {
+      if (!(b.closest && b.closest('.t8-sheet'))) U.pvt = U.ppw = null;
       U.psites = 0;
       U.pveh = null;
       panel(id);
