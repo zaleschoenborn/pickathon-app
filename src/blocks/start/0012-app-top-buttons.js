@@ -121,7 +121,7 @@
     try { __dsT(H, 'ds-base', window.innerWidth < 900 && isBase()); } catch (x) {}   /* a Lineup or Watch view opens without a hash change */
     if (inView && !document.getElementById('ds-fpsr') && document.body) {
       var b = document.createElement('button'); b.type = 'button'; b.id = 'ds-fpsr'; b.className = 'pk-fpbk'; b.setAttribute('aria-label', 'Search the site');
-      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g data-pki="search" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><circle cx="10.7" cy="10.7" r="6.4"/><path d="M15.5 15.5 20.5 20.5"/></g></svg>';
       b.onclick = function () { var h = document.querySelector('#root header button[aria-label="Search the site"]'); if (h) h.click(); else location.hash = '#/search'; };
       document.body.appendChild(b);
       var c = document.createElement('style'); c.textContent = '#ds-fpsr{left:auto!important;right:calc(64px + env(safe-area-inset-right,0px));display:none!important}html.ds-lxview:not(.pk-apptop):not(.ds-pinbar) #ds-fpsr{display:grid!important}';
@@ -136,7 +136,7 @@
     var ft = document.getElementById('ds-fptk');
     if (!ft && document.body) {
       ft = document.createElement('button'); ft.type = 'button'; ft.id = 'ds-fptk'; ft.className = 'pk-fpbk'; ft.setAttribute('aria-label', 'Tickets');
-      ft.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>';   /* the app's own ticket mark, same look */
+      ft.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="tickets" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 8.5 5.5 6h13L21 8.5v1.7a2 2 0 0 0 0 3.6v1.7L18.5 18h-13L3 15.5v-1.7a2 2 0 0 0 0-3.6z"/><path d="M14.5 9.4v.8M14.5 13.8v.8"/></g></svg>';   /* the app's own ticket mark, same look */
       ft.onclick = function () { location.hash = (window.__pkTkSt && window.__pkTkSt.href) || '#/tickets'; };
       document.body.appendChild(ft);
       var c2 = document.createElement('style'); c2.textContent = '#ds-fptk{position:fixed!important;top:calc(12px + env(safe-area-inset-top,0px))!important;left:auto!important;right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:auto!important;width:44px!important;height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;place-items:center;color:#F2EDE3!important;background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;z-index:60;cursor:pointer;display:none!important}#ds-fptk svg{width:20px;height:20px}' +
@@ -178,9 +178,9 @@
   function phoneTab() { try { return window.innerWidth < 900; } catch (e) { return false; } }
   if (!isApp() && !phoneTab()) return;
   var SV = {
-    s: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
-    t: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>',
-    b: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+    s: '<svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="search" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><circle cx="10.7" cy="10.7" r="6.4"/><path d="M15.5 15.5 20.5 20.5"/></g></svg>',
+    t: '<svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="tickets" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 8.5 5.5 6h13L21 8.5v1.7a2 2 0 0 0 0 3.6v1.7L18.5 18h-13L3 15.5v-1.7a2 2 0 0 0 0-3.6z"/><path d="M14.5 9.4v.8M14.5 13.8v.8"/></g></svg>',
+    b: '<svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg>'
   };
   var css =
     'html.pk-apptop body #root .pkp>header,html.pk-apptop body #root header:has(button[aria-label="Search the site"]){display:none!important}' +

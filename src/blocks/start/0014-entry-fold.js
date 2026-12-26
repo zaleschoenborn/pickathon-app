@@ -489,7 +489,7 @@
     if (!f.sp) {
       f.sp = document.createElement('div'); f.sp.className = 'ds-fsp';
       var m = (C.textContent || '').match(/(\d+)\s+(acts|episodes|films|videos|sets)/i);
-      f.sp.innerHTML = '<p class="ds-fhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span></span></p>';
+      f.sp.innerHTML = '<p class="ds-fhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="up" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 15l7-7 7 7"/></g></svg><span></span></p>';
       f.sp.querySelector('span').textContent = m ? 'Scroll for all ' + m[1] + ' ' + m[2].toLowerCase() : 'Scroll for more';
       B.parentNode.insertBefore(f.sp, B.nextSibling);
     }
@@ -716,7 +716,7 @@
     if (tt && gt && !tt.querySelector('.ds-tbtn')) {
       var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
       /* Zale 03:18: the chevron didn't read as changeable; the title carries the site's filter control (sliders, like Lineup's) */
-      tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+      tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="filter" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 8h8M17 8h3.5M3.5 16H7M12.5 16h8"/><circle cx="14.2" cy="8" r="2.6"/><circle cx="9.8" cy="16" r="2.6"/></g></svg>';
       (gt.querySelector('.ds-tlw') || gt).appendChild(tb);
       var sb = document.createElement('p'); sb.className = 'ds-tsub'; tt.appendChild(sb);
       [tb, gt, sb].forEach(function (el) { el.addEventListener('click', function (e) { e.stopPropagation(); if (window.__s1FarmTap && window.__s1FarmTap()) return; fSheet(true, C); }); });

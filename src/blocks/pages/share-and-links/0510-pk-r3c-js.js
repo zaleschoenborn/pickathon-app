@@ -256,7 +256,7 @@
       '<h2 class="pkw-h pkp-head" id="pkw-h">' +
       esc(c.title) +
       '</h2></div>' +
-      '<button type="button" class="pkw-x" data-yw="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>' +
+      '<button type="button" class="pkw-x" data-yw="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g data-pki="close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button></div>' +
       (c.line ? '<p class="pkw-ln">' + esc(c.line) + '</p>' : '') +
       (lg ? '<p class="pkw-lg">' + lg + '</p>' : '') +
       '<div class="pkl-gs"><div class="pkl-g" role="group" aria-labelledby="pkw-h">' +

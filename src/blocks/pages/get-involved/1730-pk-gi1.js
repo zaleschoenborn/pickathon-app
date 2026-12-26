@@ -19,15 +19,15 @@
   function by(list, id) { return !id ? null : (list || []).filter(function (x) { return x[0] === id || x.k === id; })[0] || null; }
   function svg(p, box) { return '<svg viewBox="0 0 ' + (box || '40 40') + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
   var IC = {
-    work: '<path d="M13 4l7 9 7-9"/><rect x="9" y="13" width="22" height="22" rx="3"/><circle cx="20" cy="21" r="3.2"/><path d="M14.5 30.5c1-3 3-4.3 5.5-4.3s4.5 1.3 5.5 4.3"/>',
-    sell: '<path d="M7 7h26l3 9H4z"/><path d="M4 16a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0"/><path d="M8 20.5V35M32 20.5V35M8 27h24"/>',
-    sponsor: '<path d="M10 36V5"/><path d="M10 6.5h22l-5 6.75L32 20H10z"/><path d="M6 36h8"/>',
-    build: '<path d="M5 18 20 6l15 12"/><path d="M9 15v20M31 15v20M9 35h22M9 25h22M9 25l11-10 11 10"/>',
-    give: '<path d="M20 34S5.5 25.5 5.5 15.2A7.7 7.7 0 0 1 20 11.5a7.7 7.7 0 0 1 14.5 3.7C34.5 25.5 20 34 20 34z"/>',
+    work: '<g data-pki="work" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 7.5 8 1.8h8z"/><path d="M6 7.5h12l1.5 1.5v11.5L18 22H6l-1.5-1.5V9z"/><path d="M12 12h0" stroke-width="4"/><path fill="currentColor" stroke-width="1" d="M8.2 19.3c0-2.7 1.5-4 3.8-4s3.8 1.3 3.8 4z"/></g>',
+    sell: '<g data-pki="sell" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 9.5 5.2 4h13.6l1.7 5.5"/><path d="M3.5 9.5a2.83 2.7 0 0 0 5.66 0a2.84 2.7 0 0 0 5.68 0a2.83 2.7 0 0 0 5.66 0"/><path d="M5.5 14.5v6h13v-6"/></g>',
+    sponsor: '<g data-pki="sponsor" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 21.5V3"/><path d="M5.5 4h14l-3.3 4.3 3.3 4.3h-14"/></g>',
+    build: '<g data-pki="build" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12.6 3.5 20.5 11.4 17 14.9 9.1 7z"/><path d="M12.3 11.7 4.5 19.5"/></g>',
+    give: '<g data-pki="give" transform="scale(1.6667)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 20 4.7 12.7a4.4 4.4 0 0 1 6.2-6.2L12 7.6l1.1-1.1a4.4 4.4 0 0 1 6.2 6.2z"/></g>',
   };
   /* the brand picker's worlds (24 grid) */
   var W = {
-    music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    music: '<g data-pki="lineup" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M9 17.5V6.2l10-2.4v11.7"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></g>',
     drinks: '<path d="M6 3h12l-1.5 7a4.5 4.5 0 0 1-9 0z"/><path d="M12 14.5V21M8 21h8"/>',
     art: '<path d="M12 3l9 17H3z"/><path d="M8 13h8"/>',
     family: '<circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7 0"/>',
@@ -41,7 +41,7 @@
     stay: '<path d="M3 19V7M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.6"/>',
     building: '<path d="M3 9l9-5 9 5-9 5z"/><path d="M3 9v6l9 5 9-5V9M12 14v6"/>',
     media: '<path d="M4 10h16v10H4z"/><path d="M7 10l10-6"/><circle cx="9" cy="15" r="2"/><path d="M14 14h3M14 17h3"/>',
-    unsure: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
+    unsure: '<g data-pki="question" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><circle cx="12" cy="12" r="8.7"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.7 2.3c-.9.5-1.3.9-1.3 1.7"/><path d="M12 16.8h0" stroke-width="2.7"/></g>',
   };
   /* a name is a picture in i/getinvolved. Phones load a small copy: the examples (gi-) and builds (bp-) have one ending in -p; Home's artists and the Market crowd have theirs here */
   function src(k) {

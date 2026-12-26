@@ -2756,7 +2756,7 @@
     /* Zale, Nov 23 23:45 ("the home run"): every card says where and when (neighborhood icon, name, year) upper left, what's in the photo
        as the title, and why it matters below. Photo, place and year must match: Music uses only acts with a video from that venue that year. */
     var XSTAR =
-      '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.4l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z"/></svg>';
+      '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g data-pki="follow" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 3.7l2.5 5.4 5.9.7-4.4 4 1.2 5.9L12 16.8l-5.2 2.9L8 13.8l-4.4-4 5.9-.7z"/></g></svg>';
     var card = function (act, i, img, pos, hk, place, yr, title, blurb, play, label, sk) {
       return (
         '<li class="tk-x-c"><button type="button" class="tk-x-ph" data-act="' +
@@ -4646,7 +4646,7 @@
       );
   }
   var RING =
-    '<span class="tk-ring" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5 L19 12 L8.5 18.5 Z"/></svg></span>';
+    '<span class="tk-ring" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg></span>';
   function why() {
     var L = discoveries().slice(0, 8),
       H = (site().data || {}).hoods || {},

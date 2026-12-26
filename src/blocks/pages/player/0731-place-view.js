@@ -453,9 +453,9 @@
 
   /* ---------- pieces ---------- */
   var IC = {
-    back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
-    share: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
-    play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#F4EFE6" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg>',
+    share: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="share" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 14.5V3.5M8 7.3l4-3.8 4 3.8"/><path d="M8 11H5v7.5L6.5 20h11l1.5-1.5V11h-3"/></g></svg>',
+    play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#F4EFE6" aria-hidden="true"><g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg>',
   };
   function head() {
     var h = hood(),
@@ -520,7 +520,7 @@
     djs: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/>',
     family: '<circle cx="8" cy="7" r="2.5"/><circle cx="16.5" cy="9.5" r="2"/><path d="M4 20v-4a4 4 0 0 1 8 0v4M13 20v-3a3.5 3.5 0 0 1 7 0v3"/>',
     food: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 2-2.5 5-2.5 8h3V21"/>',
-    drinks: '<path d="M7 3h10l-1.5 17h-7z"/><path d="M7.5 8h9"/>',
+    drinks: '<g data-pki="drinks" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 4.5h12L16.5 20.5h-9z"/><path d="M6.5 10h11"/></g>',
     comedy: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/>',
     wellness: '<path d="M12 20c-5-2.5-7-6-7-10 3 0 5.5 1.5 7 4 1.5-2.5 4-4 7-4 0 4-2 7.5-7 10z"/>',
     craft: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 18M8 16.5 20 6"/>',
@@ -582,7 +582,7 @@
   function bar(onTab) {
     var b = E('div', 'pkpv-bar');
     b.setAttribute('role', 'tablist');
-    [['sched', 'Schedule', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'], ['art', 'Art', '<path d="M4 20l6-11 4 7 2-3 4 7z"/><circle cx="16" cy="6" r="2"/>']].forEach(function (x) {
+    [['sched', 'Schedule', '<g data-pki="schedule" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><circle cx="12" cy="12" r="8.7"/><path d="M12 7v5.3l3.6 2"/></g>'], ['art', 'Art', '<path d="M4 20l6-11 4 7 2-3 4 7z"/><circle cx="16" cy="6" r="2"/>']].forEach(function (x) {
       var t = E('button', '');
       t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' + x[2] + '</svg><span>' + x[1] + '</span>';
       t.type = 'button';
@@ -859,7 +859,7 @@
   }
   function inVW() { return Math.round(Math.min(el ? el.clientWidth : innerWidth, 900) * 9 / 16); }
   function inPegs() { var pg = el && el.querySelector('.pkpv-pegs'); if (!pg) return; if (el.classList.contains('pkpv-play')) pg.style.setProperty('top', (inVW() + 72) + 'px', 'important'); else pg.style.setProperty('top', '72px', 'important'); }
-  function inBar(paused) { var pp = el && el.querySelector('.pkpv-hdl .pp'); if (!pp) return; pp.hidden = false; pp.style.removeProperty('display'); pp.setAttribute('aria-label', paused ? 'Play' : 'Pause'); pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (paused ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>'; }
+  function inBar(paused) { var pp = el && el.querySelector('.pkpv-hdl .pp'); if (!pp) return; pp.hidden = false; pp.style.removeProperty('display'); pp.setAttribute('aria-label', paused ? 'Play' : 'Pause'); pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (paused ? '<g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g>' : '<g data-pki="pause_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></g>') + '</svg>'; }
   function inState(st) {
     if (!el) return;
     if (!st) { inEnd(); return; }
@@ -871,7 +871,7 @@
   function inEnd() {
     if (el) { el.classList.remove('pkpv-play'); Array.prototype.forEach.call(el.querySelectorAll('.pkpv-ar.on'), function (x) { x.classList.remove('on'); }); }
     document.documentElement.classList.remove('pkpl-pvplay'); IN.sig = ''; inPegs();
-    var pp = el && el.querySelector('.pkpv-hdl .pp'); if (pp) pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    var pp = el && el.querySelector('.pkpv-hdl .pp'); if (pp) pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg>';
   }
   window.__pkPlaceInlineStop = function () { try { if (window.__pkInline && window.__pkInline.on()) window.__pkInline.stop(); } catch (e) {} inEnd(); };
   function inVh() { var vh = el.querySelector('.pkpv-vh'); if (!vh) { vh = E('div', 'pkpv-vh'); vh.innerHTML = '<i class="g" aria-hidden="true"></i>'; var hd = el.querySelector('.pkpv-hdl'); el.insertBefore(vh, hd || el.firstChild); } return vh; }
@@ -879,7 +879,7 @@
     var g = document.querySelector('.pkpv-grab');
     if (!g) {
       g = document.createElement('div'); g.className = 'pkpv-grab'; g.innerHTML = '<i aria-hidden="true"></i>';
-      [['x', 'Close, back to the guide', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', '.pkpv-cb.l'], ['s', 'Share', IC.share, '.pkpv-cb.r']].forEach(function (q) {   /* Studio -578 #2: X and share stay on the video's corner */
+      [['x', 'Close, back to the guide', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><g data-pki="close" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg>', '.pkpv-cb.l'], ['s', 'Share', IC.share, '.pkpv-cb.r']].forEach(function (q) {   /* Studio -578 #2: X and share stay on the video's corner */
         var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pkpv-gb ' + q[0]; bt.setAttribute('aria-label', q[1]); bt.innerHTML = q[2];
         bt.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var t = el && el.querySelector(q[3]); if (t) t.click(); }; g.appendChild(bt); });
       document.body.appendChild(g); }
@@ -1084,7 +1084,7 @@
     var bk = E('button', 'pkpv-cb l');
     bk.type = 'button';
     bk.setAttribute('aria-label', 'Close, back to the guide');
-    bk.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';   /* Dec 19 00:49 (Zale, Studio -620): a layer closes with an X top left on every size; never an arrow and an X together */   /* Dec 18 16:13 (Zale): inside the Farm an X steps back to the guide; the map's own back arrow leaves the Farm */
+    bk.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><g data-pki="close" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg>';   /* Dec 19 00:49 (Zale, Studio -620): a layer closes with an X top left on every size; never an arrow and an X together */   /* Dec 18 16:13 (Zale): inside the Farm an X steps back to the guide; the map's own back arrow leaves the Farm */
     bk.onclick = back;
     var sh = E('button', 'pkpv-cb r');
     sh.type = 'button';
@@ -1385,7 +1385,7 @@
     var d = el.querySelector('.pkpv-hdl');
     if (!d) {
       d = E('div', 'pkpv-hdl'); d.setAttribute('role', 'button'); d.setAttribute('tabindex', '0');
-      d.innerHTML = '<i class="g" aria-hidden="true"></i><i class="mk" aria-hidden="true"></i><span class="tx"><b></b><small></small></span><button type="button" class="pp" aria-label="Play this place"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
+      d.innerHTML = '<i class="g" aria-hidden="true"></i><i class="mk" aria-hidden="true"></i><span class="tx"><b></b><small></small></span><button type="button" class="pp" aria-label="Play this place"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg></button>';
       var vh0 = el.querySelector('.pkpv-vh'); el.insertBefore(d, vh0 ? vh0.nextSibling : el.firstChild);
       d.querySelector('.pp').onclick = function (e) {
         e.stopPropagation(); e.preventDefault();

@@ -135,7 +135,7 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
         btn.className = 'pk-tkbk';
         btn.setAttribute('aria-label', 'Back');
         btn.innerHTML =
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg>';
         btn.addEventListener('click', function () {
           /* Dec 25 (Zale 23:36): Back goes where you came from: the page before Tickets, or the step you were just on. It replaces
              "always the step before" (Dec 24 02:50); the step list on the step's name is the way to an earlier step.
@@ -220,7 +220,7 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
     function make() {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pk-dbk'; b.setAttribute('aria-label', 'Back');
-      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#F2EDE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="pk-dbk-l" aria-hidden="true"></span>';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#F2EDE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg><span class="pk-dbk-l" aria-hidden="true"></span>';
       return b;
     }
     /* the screen one step back: the entry under the top of the app's stack (Home when there is none), in the menu's words */

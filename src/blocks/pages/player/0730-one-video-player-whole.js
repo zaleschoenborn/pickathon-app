@@ -1801,7 +1801,7 @@
     var x = phEl('button', 'pk-vo-dkx');
     x.type = 'button';
     x.setAttribute('aria-label', 'Close the liner notes');
-    x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><g data-pki="close" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg>';
     x.onclick = function (e) {
       e.stopPropagation();
       dkOpen(false);
@@ -1868,7 +1868,7 @@
     d.appendChild(phEl('div', 'pk-vo-dkf'));
     var cue = phEl('button', 'pk-vo-dkc');
     cue.type = 'button';
-    cue.innerHTML = 'Pull up for the liner notes <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+    cue.innerHTML = 'Pull up for the liner notes <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="up" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 15l7-7 7 7"/></g></svg>';
     cue.onclick = function (ev) {
       ev.stopPropagation();
       dkOpen(true);
@@ -2729,7 +2729,7 @@
       '.ds-dbc .pr{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(242,237,227,.12)}.ds-dbc .pr u{position:absolute;left:0;top:0;bottom:0;background:#F2CF62}';
     document.head.appendChild(st);
   }
-  var DBI = { sh: '<path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M17 4l3 3-3 3M17 14l3 3-3 3"/>', pv: '<path d="M7 5v14M18 6l-8 6 8 6z"/>', nx: '<path d="M17 5v14M6 6l8 6-8 6z"/>', pa: '<path d="M9 6v12M15 6v12"/>', pl: '<path d="M8 5.5v13l10.5-6.5z"/>', q: '<path d="M4 6h12M4 12h12M4 18h8M19 15v6M16 18h6"/>', up: '<path d="M6 15l6-6 6 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
+  var DBI = { sh: '<g data-pki="shuffle" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 7h3.6l8.8 10h4.8M3 17h3.6l2.5-2.8M12.9 9.8 15.4 7h4.8"/><path d="M17.8 4.4 20.4 7l-2.6 2.6M17.8 14.4l2.6 2.6-2.6 2.6"/></g>', pv: '<g data-pki="previous" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M18.5 5.5v13L9 12z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 5.5v13"/></g>', nx: '<g data-pki="next" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 5.5v13L15 12z" fill="currentColor" stroke-width="1.4"/><path d="M18.5 5.5v13"/></g>', pa: '<g data-pki="pause" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8.5 5v14M15.5 5v14" stroke-width="4" stroke-linecap="butt"/></g>', pl: '<g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g>', q: '<path d="M4 6h12M4 12h12M4 18h8M19 15v6M16 18h6"/>', up: '<g data-pki="up" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 15l7-7 7 7"/></g>', x: '<g data-pki="close" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g>' };
   function dbB(k, lab, cls) { return '<button type="button" class="b ' + (cls || k) + '" aria-label="' + lab + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + DBI[k] + '</svg></button>'; }
   function dbarOn() {
     if (S1) { sdDown(); return; }   /* one shelf, computer: the card goes down behind the bar */
@@ -2951,19 +2951,19 @@
       var spn = document.createElement('i');
       spn.className = 'pk-vo-spn';
       spn.setAttribute('aria-hidden', 'true');
-      spn.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+      spn.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><g data-pki="play_solid" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg>';
       box.appendChild(spn);
       covEl = document.createElement('div');
       covEl.className = 'pk-vo-cov';
       covEl.setAttribute('aria-hidden', 'true');
-      covEl.innerHTML = '<i class="pk-vo-covp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i>';
+      covEl.innerHTML = '<i class="pk-vo-covp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><g data-pki="play_solid" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg></i>';
       /* Dec 16 (Zale 17:59-18:04, one player): paused or not yet started, our intro sits on the frame with previous · play · next */
       ['prev', 'next'].forEach(function (d) {
         var nb = document.createElement('button');
         nb.type = 'button';
         nb.className = 'pk-vo-covn ' + d;
         nb.setAttribute('aria-label', d === 'prev' ? 'Previous' : 'Next');
-        nb.innerHTML = d === 'prev' ? '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>' : '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>';
+        nb.innerHTML = d === 'prev' ? '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><g data-pki="previous" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M18.5 5.5v13L9 12z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 5.5v13"/></g></svg>' : '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><g data-pki="next" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 5.5v13L15 12z" fill="currentColor" stroke-width="1.4"/><path d="M18.5 5.5v13"/></g></svg>';
         nb.addEventListener('click', function (e) {
           e.preventDefault();
           e.stopPropagation();
@@ -2983,7 +2983,7 @@
       sndEl.type = 'button';
       sndEl.className = 'pk-vo-snd';
       sndEl.innerHTML =
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Tap for sound';
+        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><g data-pki="sound" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 9.5v5H7l5 4.2V5.3L7 9.5z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></g></svg>Tap for sound';
       sndEl.hidden = true;
       sndEl.onclick = unmute;
       box.appendChild(sndEl);
@@ -2991,7 +2991,7 @@
          while sound plays; it mutes every engine for the visit, and Tap for sound brings it back */
       var mtEl = document.createElement('button');
       mtEl.type = 'button'; mtEl.className = 'pk-vo-mt'; mtEl.setAttribute('aria-label', 'Mute');
-      mtEl.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+      mtEl.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><g data-pki="sound" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 9.5v5H7l5 4.2V5.3L7 9.5z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></g></svg>';
       mtEl.onclick = function (e) { e.stopPropagation(); muteAll(); };
       box.appendChild(mtEl);
     }
@@ -3137,7 +3137,7 @@
       fsb.type = 'button';
       fsb.className = 'pk-vo-fs';
       fsb.setAttribute('aria-label', 'Full screen');
-      fsb.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+      fsb.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><g data-pki="full_screen" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M4 9V6.5L6.5 4H9M15 4h2.5L20 6.5V9M20 15v2.5L17.5 20H15M9 20H6.5L4 17.5V15"/></g></svg>';
       fsb.onclick = function () {
         try {
           if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
@@ -3326,7 +3326,7 @@
       var nb = phEl('button', 'pk-vo-covn ' + d);
       nb.type = 'button';
       nb.setAttribute('aria-label', d === 'prev' ? 'Previous' : 'Next');
-      nb.innerHTML = d === 'prev' ? '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>' : '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>';
+      nb.innerHTML = d === 'prev' ? '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><g data-pki="previous" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M18.5 5.5v13L9 12z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 5.5v13"/></g></svg>' : '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><g data-pki="next" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 5.5v13L15 12z" fill="currentColor" stroke-width="1.4"/><path d="M18.5 5.5v13"/></g></svg>';
       nb.onclick = function (e) {
         e.preventDefault();
         e.stopPropagation();
@@ -3468,7 +3468,7 @@
     if (x != null) e.textContent = x;
     return e;
   }
-  var PHV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var PHV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="down" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 9l7 7 7-7"/></g></svg>';
   (function () {
     var s0 = document.createElement('style');
     s0.textContent = '.pk-vo:not(.pk-vo-dsk) .pk-vo-shf .pk-vo-nxd{display:none!important}.pk-vo:not(.pk-vo-dsk) .pk-vo-cb>img.lg{display:none!important}';
@@ -4100,8 +4100,8 @@
       var ti = document.createElement('div');
       ti.className = 'pk-vo-pgti';
       ti.innerHTML = '<div class="t"><span class="s"></span><span class="n"></span></div>' +
-        '<button type="button" class="pv" aria-label="Previous act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
-        '<button type="button" class="nx" aria-label="Next act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+        '<button type="button" class="pv" aria-label="Previous act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg></button>' +
+        '<button type="button" class="nx" aria-label="Next act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="forward" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8.5 5l7 7-7 7"/></g></svg></button>' +
         '<button type="button" class="pk-vo-pgnb" aria-pressed="false">Liner notes</button>';
       ti.querySelector('.pv').addEventListener('click', function () { step(-1); });
       ti.querySelector('.nx').addEventListener('click', function () { step(1); });
@@ -4144,14 +4144,14 @@
      Phone is untouched: this runs only when the player is in its desktop mode. ===== */
   var DC = { k: '', open: false, feed: {}, tick: 0, hov: 0 };
   var DCI = {
-    sh: '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none"/>',
-    l: '<path d="M15 5l-7 7 7 7"/>', r: '<path d="M9 5l7 7-7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
-    pz: '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/>', pl: '<path d="M7 4.5l12.5 7.5L7 19.5z" fill="currentColor" stroke="none"/>',
-    snd: '<path d="M11 5L6 9H3v6h3l5 4zM16 9a4 4 0 010 6"/>', mu: '<path d="M11 5L6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"/>',
-    fs: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', up: '<path d="M6 15l6-6 6 6"/>', dn: '<path d="M6 9l6 6 6-6"/>',
+    sh: '<g data-pki="share" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 14.5V3.5M8 7.3l4-3.8 4 3.8"/><path d="M8 11H5v7.5L6.5 20h11l1.5-1.5V11h-3"/></g>',
+    l: '<g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g>', r: '<g data-pki="forward" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8.5 5l7 7-7 7"/></g>', x: '<g data-pki="close" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g>',
+    pz: '<g data-pki="pause_solid" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></g>', pl: '<g data-pki="play_solid" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g>',
+    snd: '<g data-pki="sound" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 9.5v5H7l5 4.2V5.3L7 9.5z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></g>', mu: '<g data-pki="muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 9.5v5H7l5 4.2V5.3L7 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g>',
+    fs: '<g data-pki="full_screen" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M4 9V6.5L6.5 4H9M15 4h2.5L20 6.5V9M20 15v2.5L17.5 20H15M9 20H6.5L4 17.5V15"/></g>', up: '<g data-pki="up" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 15l7-7 7 7"/></g>', dn: '<g data-pki="down" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 9l7 7 7-7"/></g>',
     pin: '<path d="M12 21s-6-5.7-6-10a6 6 0 0112 0c0 4.3-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
     rec: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 015.5 5.5"/>',
-    star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+    star: '<g data-pki="follow" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 3.7l2.5 5.4 5.9.7-4.4 4 1.2 5.9L12 16.8l-5.2 2.9L8 13.8l-4.4-4 5.9-.7z"/></g>',
     tro: '<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M9 20h6M10 17h4"/>',
     bld: '<path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5"/>', cal: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
     tv: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8"/>',
@@ -4648,7 +4648,7 @@
         '<button type="button" class="pk-dc-c" data-dc="next" aria-label="Next">' + dcSvg('r') + '</button><span class="now"></span></div></div>' +
         '<button type="button" class="pk-dc-c pk-dc-nxe" data-dc="next" aria-label="Next episode"><img alt=""><span>Next episode</span></button>' +
         '<button type="button" class="pk-dc-c" data-dc="snd" aria-label="Sound">' + dcSvg('snd') + '</button>' +
-        '<button type="button" class="pk-dc-c pk-cast" data-dc="cast" aria-label="Play on TV (AirPlay or Cast)" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button>' +
+        '<button type="button" class="pk-dc-c pk-cast" data-dc="cast" aria-label="Play on TV (AirPlay or Cast)" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="cast" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 8.5v-2L4.5 5h15L21 6.5v11L19.5 19H14"/><path d="M3 12a7 7 0 0 1 7 7"/><path d="M3.8 18.2h0" stroke-width="2.7"/></g></svg></button>' +
         '<button type="button" class="pk-dc-c" data-dc="fs" aria-label="Full screen">' + dcSvg('fs') + '</button></div>' +
         '<button type="button" class="pk-dc-c pk-dc-ovs" data-dc="share" aria-label="Share this episode" hidden>' + dcSvg('sh') + '</button>';
       PH.dcAct = function (e) {
@@ -5427,7 +5427,7 @@
      them; the road so far; Up next with Shuffle; If you like, last. No season picker. It rises from behind the bar and goes back down behind
      it. The bar is there from the first play on, on every page and on the next visit. */
   var SD = { up: false, bar: null, P: null, k: '', n: 6 };
-  var SDI = { l: '<path d="M7 5v14M18 6l-8 6 8 6z"/>', r: '<path d="M17 5v14M6 6l8 6-8 6z"/>', pl: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>', pa: '<path d="M9 6v12M15 6v12"/>', snd: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>', mu: '<path d="M4 9.500v5h3.500l4.500 4v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>', fs: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', q: '<path d="M4 6h12M4 11h12M4 16h7"/><path d="M15 13.500v7l5.500-3.500z" fill="currentColor"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', dn: '<path d="M6 9l6 6 6-6"/>', sh: '<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>' };
+  var SDI = { l: '<g data-pki="previous" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M18.5 5.5v13L9 12z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 5.5v13"/></g>', r: '<g data-pki="next" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 5.5v13L15 12z" fill="currentColor" stroke-width="1.4"/><path d="M18.5 5.5v13"/></g>', pl: '<g data-pki="play_solid" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g>', pa: '<g data-pki="pause" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8.5 5v14M15.5 5v14" stroke-width="4" stroke-linecap="butt"/></g>', snd: '<g data-pki="sound" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 9.5v5H7l5 4.2V5.3L7 9.5z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></g>', mu: '<g data-pki="muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 9.5v5H7l5 4.2V5.3L7 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g>', fs: '<g data-pki="full_screen" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M4 9V6.5L6.5 4H9M15 4h2.5L20 6.5V9M20 15v2.5L17.5 20H15M9 20H6.5L4 17.5V15"/></g>', q: '<g data-pki="queue" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 6h17M3.5 11.5h8.5M3.5 17h8.5"/><path d="M16 12.3v7.4l5-3.7z" fill="currentColor" stroke-width="1.4"/></g>', x: '<g data-pki="close" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g>', dn: '<g data-pki="down" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 9l7 7 7-7"/></g>', sh: '<g data-pki="share" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 14.5V3.5M8 7.3l4-3.8 4 3.8"/><path d="M8 11H5v7.5L6.5 20h11l1.5-1.5V11h-3"/></g>' };
   function sdV(k, n) { return '<svg width="' + (n || 22) + '" height="' + (n || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SDI[k] + '</svg>'; }
   function sdOn() { return S1 && dskMQ(); }
   function sdLive() { return !!o && o.isConnected && !o.classList.contains('pk-vo-idle') && dcOn() && Q.length > 0; }
@@ -5506,7 +5506,7 @@
     var pre = document.getElementById('s1pre'); if (pre) { d.className = ''; }
     d.innerHTML = '<div class="w"><i></i></div><button type="button" class="t" aria-label="Open the artist card"><img alt=""><span><b></b><small></small></span></button>' +
       '<div class="c"><button type="button" class="pv" aria-label="Previous">' + sdV('l') + '</button><button type="button" class="b10" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7M4 3.5v3.6h3.6"/><text x="12" y="16" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="pp" aria-label="Play">' + sdV('pl') + '</button><button type="button" class="f10" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7M20 3.5v3.6h-3.6"/><text x="12" y="16" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="nx" aria-label="Next">' + sdV('r') + '</button></div>' +
-      '<div class="r"><button type="button" class="dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button><button type="button" class="sn" aria-label="Mute">' + sdV('snd') + '</button><button type="button" class="qu" aria-label="Up next">' + sdV('q') + '</button><button type="button" class="x" aria-label="Clear the player" hidden>' + sdV('x', 20) + '</button></div>';
+      '<div class="r"><button type="button" class="dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="cast" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 8.5v-2L4.5 5h15L21 6.5v11L19.5 19H14"/><path d="M3 12a7 7 0 0 1 7 7"/><path d="M3.8 18.2h0" stroke-width="2.7"/></g></svg></button><button type="button" class="sn" aria-label="Mute">' + sdV('snd') + '</button><button type="button" class="qu" aria-label="Up next">' + sdV('q') + '</button><button type="button" class="x" aria-label="Clear the player" hidden>' + sdV('x', 20) + '</button></div>';
     d.addEventListener('click', function (e) {
       var B = e.target.closest('button'), k = B ? B.className : ''; e.stopPropagation(); if (!B) return;
       if (k === 'x') { SD.P = null; try { localStorage.removeItem('pk-last'); } catch (x) {} if (sdLive()) { PH._dbarX = 1; try { close(true); } catch (x) {} PH._dbarX = 0; } sdGone(); return; }
@@ -5631,7 +5631,7 @@
     if (tb) { tb.querySelector('.sdsh').hidden = !epLink(); tb.querySelector('.sdfs').hidden = !!(Q[i] || {}).still; }
     var pr9 = box && box.querySelector('.pk-dc-pr'); if (pr9 && !pr9._sd) { pr9._sd = 1; pr9.addEventListener('click', function (e) { e.stopPropagation(); var r = pr9.getBoundingClientRect(), d = nvEl && nvEl.isConnected && nvEl.duration ? nvEl.duration : scrEl && scrEl.isConnected && scrEl._d ? scrEl._d : dur; if (d > 0 && r.width) seekTo(d * Math.max(0, Math.min(.995, (e.clientX - r.left) / r.width))); }); }
     var h = mid.querySelector('.sdh');
-    if (!h) { h = document.createElement('div'); h.className = 'sdh'; h.innerHTML = '<button type="button" class="sdser"><img alt=""><b></b><span></span>' + sdV('r', 0).replace(/<svg.*<\/svg>/, '') + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><h2 class="sdn"></h2><p class="sds"><em style="font-style:normal"></em><u></u></p>'; mid.insertBefore(h, mid.firstChild); var wz = document.createElement('div'); wz.className = 'sdw'; wz.innerHTML = '<i></i>'; mid.insertBefore(wz, h); h.querySelector('.sdser').onclick = sdSeries; }
+    if (!h) { h = document.createElement('div'); h.className = 'sdh'; h.innerHTML = '<button type="button" class="sdser"><img alt=""><b></b><span></span>' + sdV('r', 0).replace(/<svg.*<\/svg>/, '') + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><g data-pki="forward" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8.5 5l7 7-7 7"/></g></svg></button><h2 class="sdn"></h2><p class="sds"><em style="font-style:normal"></em><u></u></p>'; mid.insertBefore(h, mid.firstChild); var wz = document.createElement('div'); wz.className = 'sdw'; wz.innerHTML = '<i></i>'; mid.insertBefore(wz, h); h.querySelector('.sdser').onclick = sdSeries; }
     var pb = o.querySelector('.pk-dc-pb'), hk = pb && pb.querySelector('.hk'), q = Q[i] || {}, w = sdWho() || {}, im = h.querySelector('.sdser img'), i0 = hk && hk.querySelector('img');
     var nm0 = w.n || '';
     if (i0 && !i0.hidden && i0.getAttribute('src')) { im.src = i0.getAttribute('src'); im.hidden = false; } else im.hidden = true;
@@ -5736,7 +5736,7 @@
          arrow sits; the top-left always gets you out, never both an arrow and an X */
       bk.setAttribute('aria-label', 'Close');
       bk.title = 'Close';
-      bk.innerHTML = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></i>';
+      bk.innerHTML = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><g data-pki="close" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg></i>';
       bk.onclick = function (e) {
         e.stopPropagation();
         phBack();
@@ -5746,7 +5746,7 @@
       var shb = phEl('button', 'pk-vo-bk pk-vo-shr');
       shb.type = 'button';
       shb.setAttribute('aria-label', 'Share');
-      shb.innerHTML = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></i>';
+      shb.innerHTML = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="share" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 14.5V3.5M8 7.3l4-3.8 4 3.8"/><path d="M8 11H5v7.5L6.5 20h11l1.5-1.5V11h-3"/></g></svg></i>';
       shb.onclick = function (e) {
         e.stopPropagation();
         var a = (meta(Q[i] || {}).a || (Q[i] || {}).a || '').toString(), el0 = epLink();
@@ -6001,7 +6001,7 @@
     var mx = phEl('button', 'x');
     mx.type = 'button';
     mx.setAttribute('aria-label', 'Close video');
-    mx.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    mx.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><g data-pki="close" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg>';
     mx.onclick = function (e) {
       e.stopPropagation();
       close();
@@ -6143,7 +6143,7 @@
       if (b._pz === pz) return;
       b._pz = pz;
       b.setAttribute('aria-label', pz ? 'Play' : 'Pause');
-      b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (pz ? '<path d="M7 5v14l12-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>';
+      b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (pz ? '<g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g>' : '<g data-pki="pause_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></g>') + '</svg>';
     });
   }
   /* Dec 15 (video rules, Zale OK 20:00): our own Vimeo videos play with Vimeo's controls off, so the video carries our scrubber along its
@@ -6407,7 +6407,7 @@
       yb.appendChild(phEl('b', '', String(shm.y || '2027')));
       r1.appendChild(yb);
       var tg = phEl('span', 'sw' + ((PH.v || 'lu') === 'sch' ? ' r' : ''));
-      [['lu', 'Lineup', '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>'], ['sch', 'Schedule', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>']].forEach(function (x) {
+      [['lu', 'Lineup', '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>'], ['sch', 'Schedule', '<g data-pki="schedule" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><circle cx="12" cy="12" r="8.7"/><path d="M12 7v5.3l3.6 2"/></g>']].forEach(function (x) {
         var b = phEl('i', 'tb' + (x[0] === (PH.v || 'lu') ? ' on' : ''));
         b.setAttribute('data-pk', x[0] === 'lu' ? 'view-lu' : 'sch');
         b.setAttribute('aria-label', x[1]);
@@ -6418,7 +6418,7 @@
       var fb = phEl('i', 'fb');
       fb.setAttribute('data-pk', 'lu');
       fb.setAttribute('aria-label', 'Filter: ' + sq.lu + ', ' + sq.st);
-      fb.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>';
+      fb.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g data-pki="filter" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 8h8M17 8h3.5M3.5 16H7M12.5 16h8"/><circle cx="14.2" cy="8" r="2.6"/><circle cx="9.8" cy="16" r="2.6"/></g></svg>';
       r1.appendChild(fb);
       cb.appendChild(r1);
       var r2 = phEl('span', 'r2');
@@ -6609,7 +6609,7 @@
         if (dl || nn) st.appendChild(phEl('small', 'pk-vo-nxd', dl + (dl && nn ? ' \u00b7 ' : '') + (nn ? 'Next: ' + nn : '')));
         PH.shf.appendChild(st);
         var ctl = phEl('span', 'ctl');
-        [['prev', 'Previous', '<path d="M6 5h2v14H6zM20 5v14L9 12z"/>'], ['pp', 'Pause', '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'], ['next', 'Next', '<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>']].forEach(function (c) {
+        [['prev', 'Previous', '<g data-pki="previous" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M18.5 5.5v13L9 12z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 5.5v13"/></g>'], ['pp', 'Pause', '<g data-pki="pause" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8.5 5v14M15.5 5v14" stroke-width="4" stroke-linecap="butt"/></g>'], ['next', 'Next', '<g data-pki="next" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 5.5v13L15 12z" fill="currentColor" stroke-width="1.4"/><path d="M18.5 5.5v13"/></g>']].forEach(function (c) {
           var b = phEl('span', 'c ' + c[0]);
           b.setAttribute('data-ctl', c[0]);
           b.setAttribute('role', 'button');
@@ -6699,7 +6699,7 @@
     b.type = 'button';
     b.setAttribute('aria-haspopup', 'true');
     b.setAttribute('aria-expanded', 'false');
-    b.innerHTML = 'Season ' + y + ' <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    b.innerHTML = 'Season ' + y + ' <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="down" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 9l7 7 7-7"/></g></svg>';
     b.onclick = function (e) { e.stopPropagation(); phDcMenu(); };
     r.appendChild(b);
     r.appendChild(phEl('span', 'h', Q.length + (Q.length === 1 ? ' episode' : ' episodes') + (shm.h ? ' \u00b7 ' + shm.h : '')));
@@ -6809,7 +6809,7 @@
     hd.type = 'button';
     hd.setAttribute('aria-label', 'Back');
     /* Dec 17 13:29-13:49 (Zale, sitewide): no X on cards; back goes one step (here: the season list back to the player) */
-    hd.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    hd.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg>';
     hd.onclick = function () {
       phSheet(false);
     };
@@ -7016,7 +7016,7 @@
         b = PH.bar = phEl('div', 'pk-bar');
         b.setAttribute('role', 'button');
         b.setAttribute('tabindex', '0');
-        b.innerHTML = '<i class="g" aria-hidden="true"></i><i class="mk" aria-hidden="true"></i><img class="av" alt=""><span class="tx"><b></b><small><em></em><u> \u00b7 </u><span class="lk">Liner notes</span></small></span><button type="button" class="pv" aria-label="Previous" title="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M18 5L8 12l10 7zM5 5h2v14H5z"/></svg></button><button type="button" class="st pk-star1" data-pkstar="act" data-id="" aria-pressed="false" aria-label="Star"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.4l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z" stroke-width="1.8"/></svg></button><button type="button" class="pp" aria-label="Pause"></button><button type="button" class="nx" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 5l10 7-10 7zM17 5h2v14h-2z"/></svg></button>';
+        b.innerHTML = '<i class="g" aria-hidden="true"></i><i class="mk" aria-hidden="true"></i><img class="av" alt=""><span class="tx"><b></b><small><em></em><u> \u00b7 </u><span class="lk">Liner notes</span></small></span><button type="button" class="pv" aria-label="Previous" title="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><g data-pki="previous" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M18.5 5.5v13L9 12z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 5.5v13"/></g></svg></button><button type="button" class="st pk-star1" data-pkstar="act" data-id="" aria-pressed="false" aria-label="Star"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g data-pki="follow" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 3.7l2.5 5.4 5.9.7-4.4 4 1.2 5.9L12 16.8l-5.2 2.9L8 13.8l-4.4-4 5.9-.7z"/></g></svg></button><button type="button" class="pp" aria-label="Pause"></button><button type="button" class="nx" aria-label="Next" title="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><g data-pki="next" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 5.5v13L15 12z" fill="currentColor" stroke-width="1.4"/><path d="M18.5 5.5v13"/></g></svg></button>';
         o.appendChild(b);
         var y0 = null, moved = false;
         var tog = function () { if (PH.ln.classList.contains('open')) phLiner(false, 1); else phLiner(true); setTimeout(phBar, 30); };
@@ -7058,7 +7058,7 @@
       if (!lt0 || !lt0.isConnected) {
         lt0 = PH.lnT = phEl('div', 'pk-lnt');
         lt0.setAttribute('role', 'button'); lt0.setAttribute('tabindex', '0'); lt0.setAttribute('aria-label', 'Close liner notes');
-        lt0.innerHTML = '<i class="g" aria-hidden="true"></i><span class="sc"><i class="mk" aria-hidden="true"></i><img class="av" alt=""></span><span class="tt"><em></em><b></b></span><span class="dn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
+        lt0.innerHTML = '<i class="g" aria-hidden="true"></i><span class="sc"><i class="mk" aria-hidden="true"></i><img class="av" alt=""></span><span class="tt"><em></em><b></b></span><span class="dn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g data-pki="down" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 9l7 7 7-7"/></g></svg></span>';
         PH.ln.insertBefore(lt0, PH.ln.firstChild);
         var ly0 = null;
         lt0.addEventListener('pointerdown', function (e) { ly0 = e.clientY; });
@@ -7116,7 +7116,7 @@
       if (up && luNP() && shm.key !== 'lu27') { av.hidden = true; mk.hidden = true; }
       if (!up) mk.hidden = true;
       var pp = b.querySelector('.pp'), pz = !!PH.paused;
-      if (pp._pz !== pz) { pp._pz = pz; pp.setAttribute('aria-label', pz ? 'Play' : 'Pause'); pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (pz ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>'; }
+      if (pp._pz !== pz) { pp._pz = pz; pp.setAttribute('aria-label', pz ? 'Play' : 'Pause'); pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (pz ? '<g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g>' : '<g data-pki="pause_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></g>') + '</svg>'; }
       b.hidden = false;
       /* Dec 19 14:47 (Zale): the bar pinned under the video is the series only (mark, name, place in it); the band and controls stay in
          the player at the bottom, whose gold line is the set ("Thu 8 pm \u00b7 Paddock") instead of repeating Liner notes. */
@@ -7152,10 +7152,10 @@
          left (a tap opens the queue), then previous, the gold play/pause and next */
       /* Zale 00:49 picked: a small "Next: <band>" peek, then previous, play/pause, next and the queue icon (what people know from Spotify) */
       u.innerHTML = '<span class="w" role="button" tabindex="0" aria-label="Open the queue"><small>Next</small><b></b></span>' +
-        '<button type="button" class="pv" aria-label="Previous band" title="Previous band"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M18 5L8 12l10 7zM5 5h2v14H5z"/></svg></button>' +
+        '<button type="button" class="pv" aria-label="Previous band" title="Previous band"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><g data-pki="previous" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M18.5 5.5v13L9 12z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 5.5v13"/></g></svg></button>' +
         '<button type="button" class="pp" aria-label="Pause" title="Pause"></button>' +
-        '<button type="button" class="nx" aria-label="Next band" title="Next band"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 5l10 7-10 7zM17 5h2v14h-2z"/></svg></button>' +
-        '<button type="button" class="qi" aria-label="Queue" title="Queue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h11M4 11h11M4 16h7"/><circle cx="17.5" cy="17" r="2.5"/><path d="M20 17V8l2.5 1.2"/></svg></button>';
+        '<button type="button" class="nx" aria-label="Next band" title="Next band"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><g data-pki="next" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 5.5v13L15 12z" fill="currentColor" stroke-width="1.4"/><path d="M18.5 5.5v13"/></g></svg></button>' +
+        '<button type="button" class="qi" aria-label="Queue" title="Queue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><g data-pki="queue" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 6h17M3.5 11.5h8.5M3.5 17h8.5"/><path d="M16 12.3v7.4l5-3.7z" fill="currentColor" stroke-width="1.4"/></g></svg></button>';
       u.querySelector('.nx').onclick = function (e) { e.stopPropagation(); step(1); };
       u.querySelector('.pv').onclick = function (e) { e.stopPropagation(); step(-1); };
       u.querySelector('.pp').onclick = function (e) { e.stopPropagation(); phPP(this); setTimeout(phBar, 60); };
@@ -7171,7 +7171,7 @@
     while (Q[j] && Q[j].still && k0++ < n) j = (j + 1) % n;
     var q = Q[j] || {};
     var upp = u.querySelector('.pp'), pz2 = !!PH.paused;
-    if (upp._pz !== pz2) { upp._pz = pz2; upp.setAttribute('aria-label', pz2 ? 'Play' : 'Pause'); upp.title = pz2 ? 'Play' : 'Pause'; upp.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (pz2 ? '<path d="M8 5.5v13l10.5-6.5z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>'; }
+    if (upp._pz !== pz2) { upp._pz = pz2; upp.setAttribute('aria-label', pz2 ? 'Play' : 'Pause'); upp.title = pz2 ? 'Play' : 'Pause'; upp.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (pz2 ? '<g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g>' : '<g data-pki="pause_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></g>') + '</svg>'; }
     var nb = u.querySelector('b'), an = q.a || '';
     if (nb.textContent !== an) nb.textContent = an;
     u.hidden = !an;
@@ -7305,7 +7305,7 @@
       var wa = phEl('button', 'wa');
       wa.type = 'button';
       wa.hidden = true;
-      wa.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><u></u>';
+      wa.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g data-pki="play_solid" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg><u></u>';
       wa.onclick = function (e) { e.stopPropagation(); try { var all = null; [].some.call(ln.querySelectorAll('*'), function (x) { if (x.shadowRoot) { all = x.shadowRoot.querySelector('.ap2f-all,[data-aplay]'); return !!all; } return false; }); if (all) all.click(); } catch (x2) {} };
       t.appendChild(wa);
       h.appendChild(t);
@@ -7314,7 +7314,7 @@
          header, so play is in two places (here or on the shelf) and the video always has its controls */
       if (Q.length > 1 || (PH.shf && PH.shf.querySelector('.ctl'))) {
         var lc = phEl('span', 'ctl');
-        [['prev', 'Previous', '<path d="M6 5h2v14H6zM20 5v14L9 12z"/>'], ['pp', PH.paused ? 'Play' : 'Pause', PH.paused ? '<path d="M7 5v14l12-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'], ['next', 'Next', '<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>']].filter(function (c) { return c[0] === 'pp'; }).forEach(function (c) {
+        [['prev', 'Previous', '<g data-pki="previous" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M18.5 5.5v13L9 12z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 5.5v13"/></g>'], ['pp', PH.paused ? 'Play' : 'Pause', PH.paused ? '<g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g>' : '<g data-pki="pause" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8.5 5v14M15.5 5v14" stroke-width="4" stroke-linecap="butt"/></g>'], ['next', 'Next', '<g data-pki="next" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 5.5v13L15 12z" fill="currentColor" stroke-width="1.4"/><path d="M18.5 5.5v13"/></g>']].filter(function (c) { return c[0] === 'pp'; }).forEach(function (c) {
           var cb2 = phEl('button', 'c ' + c[0]);
           cb2.type = 'button';
           cb2.setAttribute('data-ctl', c[0]);
@@ -7333,7 +7333,7 @@
       var lx = phEl('button', 'pk-vo-lnc');
       lx.type = 'button';
       lx.setAttribute('aria-label', 'Back');
-      lx.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+      lx.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg>';
       lx.onclick = function (e) {
         e.stopPropagation();
         phLiner(false, 1);
@@ -7889,7 +7889,7 @@
             ph.className = 'ph';
             if (img && !ph0) ph.appendChild(img);
             [].forEach.call(c.querySelectorAll(':scope > .ph'), function (x) { if (x !== ph && !x.querySelector('img')) x.remove(); });
-            if (!ph.querySelector('.rg')) ph.insertAdjacentHTML('beforeend', '<span class="rg" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>');
+            if (!ph.querySelector('.rg')) ph.insertAdjacentHTML('beforeend', '<span class="rg" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><g data-pki="play_solid" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg></span>');
             if (!ph0) c.insertBefore(ph, c.firstChild);
             var ut = document.createElement('span'), e2 = function (t, cl, x) { var z = document.createElement(t); if (cl) z.className = cl; z.textContent = x; return z; };
             ut.className = 'ut';
@@ -8269,16 +8269,16 @@
   /* Dec 20 18:01 (Zale: "make sure all of them match up"): every way into the player on phone gets the one bar (lineups, Watch series, Discoveries and other channels, artist pages, reels, single clips, the Farm) */
   function gbOn() { return !!o && !!shm && phOn() && !dcOn() && !!(shm.key || shm.chan); }
   var GBI = {
-    dn: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
-    sh: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
-    st: '<svg viewBox="0 0 24 24" width="26" height="26" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>',
-    sf: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h4v4M4 20 20 4M20 16v4h-4M14.5 14.5 20 20M4 4l5 5"/></svg>',
-    pv: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg>',
-    nx: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg>',
-    pl: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
-    pz: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>',
-    q: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h7"/><circle cx="17" cy="17" r="2.4"/><path d="M19.4 17V9.5l2 .8"/></svg>',
-    up: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>'
+    dn: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="down" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 9l7 7 7-7"/></g></svg>',
+    sh: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="share" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 14.5V3.5M8 7.3l4-3.8 4 3.8"/><path d="M8 11H5v7.5L6.5 20h11l1.5-1.5V11h-3"/></g></svg>',
+    st: '<svg viewBox="0 0 24 24" width="26" height="26" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><g data-pki="follow" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M12 3.7l2.5 5.4 5.9.7-4.4 4 1.2 5.9L12 16.8l-5.2 2.9L8 13.8l-4.4-4 5.9-.7z"/></g></svg>',
+    sf: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="shuffle" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 7h3.6l8.8 10h4.8M3 17h3.6l2.5-2.8M12.9 9.8 15.4 7h4.8"/><path d="M17.8 4.4 20.4 7l-2.6 2.6M17.8 14.4l2.6 2.6-2.6 2.6"/></g></svg>',
+    pv: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="previous" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M18.5 5.5v13L9 12z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 5.5v13"/></g></svg>',
+    nx: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="next" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 5.5v13L15 12z" fill="currentColor" stroke-width="1.4"/><path d="M18.5 5.5v13"/></g></svg>',
+    pl: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg>',
+    pz: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><g data-pki="pause_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></g></svg>',
+    q: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g data-pki="queue" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 6h17M3.5 11.5h8.5M3.5 17h8.5"/><path d="M16 12.3v7.4l5-3.7z" fill="currentColor" stroke-width="1.4"/></g></svg>',
+    up: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="up" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 15l7-7 7 7"/></g></svg>'
   };
   function gbCss() {
     /* the mini's rules live with the console's styles; the console no longer comes up under the mini (switch on top), so load them here */
@@ -8549,10 +8549,10 @@
       '<div class="bgb"><img alt=""></div><div class="bgs"></div>' +
       '<div class="sc"><div class="stg">' +
       '<div class="top"><i class="hdl" aria-hidden="true"></i><button type="button" class="gc l ds-glass" aria-label="Close">' + GBI.dn + '</button><div class="dots" aria-hidden="true"></div><button type="button" class="gc r ds-glass" aria-label="Share">' + GBI.sh + '</button></div>' +
-      '<div class="ds-glass ds-gcard"><button type="button" class="kk"><img alt=""><span></span><svg class="kc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+      '<div class="ds-glass ds-gcard"><button type="button" class="kk"><img alt=""><span></span><svg class="kc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="forward" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8.5 5l7 7-7 7"/></g></svg></button>' +
       '<div class="nm"><h2 class="ds-gt"></h2><button type="button" class="stb" aria-pressed="false">' + GBI.st + '</button></div><p class="sg"></p><p class="ds-gsty"></p>' +
       '<p class="ds-ghook"></p><div class="pr" aria-hidden="true"><i></i></div>' +
-      '<div class="ctl"><button type="button" class="sf" aria-pressed="false" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button><button type="button" class="pp" aria-label="Play">' + GBI.pl + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div></div>' +
+      '<div class="ctl"><button type="button" class="sf" aria-pressed="false" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="cast" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 8.5v-2L4.5 5h15L21 6.5v11L19.5 19H14"/><path d="M3 12a7 7 0 0 1 7 7"/><path d="M3.8 18.2h0" stroke-width="2.7"/></g></svg></button><button type="button" class="pp" aria-label="Play">' + GBI.pl + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div></div>' +
       '</div><div class="nts"><p class="k">Liner notes</p><div class="gbn"></div></div></div>' +
       '<div class="gsl ds-glass"><div class="r"><button type="button" class="w" aria-label="Back to the top of the band"><p class="ds-gk"></p><p class="ds-gt"></p></button><button type="button" class="c pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="c pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="c nx" aria-label="Next band">' + GBI.nx + '</button></div><div class="pr" aria-hidden="true"><i></i></div></div>';
     o.appendChild(g);
@@ -8635,7 +8635,7 @@
     g.appendChild(pin);
     /* the mini player (pull down while playing): the small video stays where the dock puts it; beside it Now playing, the band, star, pause */
     var m = GB.mini = phEl('div', 'pk-gbm');
-    m.innerHTML = '<i class="mh" aria-hidden="true"></i><button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="qu pk-cast dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Up next">' + GBI.q + '</button><div class="pr" aria-hidden="true"><i></i></div>';
+    m.innerHTML = '<i class="mh" aria-hidden="true"></i><button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="qu pk-cast dv" aria-label="Play on a TV or speaker" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="cast" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3 8.5v-2L4.5 5h15L21 6.5v11L19.5 19H14"/><path d="M3 12a7 7 0 0 1 7 7"/><path d="M3.8 18.2h0" stroke-width="2.7"/></g></svg></button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Up next">' + GBI.q + '</button><div class="pr" aria-hidden="true"><i></i></div>';
     o.appendChild(m);
     /* Dec 23 (Zale, video_controls_spec rules 8 and 9): the phone bar carries one device button (shown only when this video can go to a
        TV or speaker) and no Next; the next band is a sideways swipe */
@@ -8643,7 +8643,7 @@
     m.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     /* the X that clears a kept player (shown only when you came back to it paused); pressing play keeps it and the X goes away */
     var px = document.createElement('button'); px.type = 'button'; px.className = 'ds-px'; px.setAttribute('aria-label', 'Clear the player');
-    px.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    px.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><g data-pki="close" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg>';
     px.onclick = function (e) { e.stopPropagation(); PH.park = null; PH.live = null; try { close(true); } catch (x) {} PH.live = null; };
     m.appendChild(px);
     m.querySelector('.qu').onclick = function (e) { e.stopPropagation(); gbQ(true); };
@@ -8916,7 +8916,7 @@
     document.addEventListener('keydown', esc, true);
     var hd0 = phEl('i', 'hd'); hd0.onclick = function (e) { e.stopPropagation(); kill(); }; sh.appendChild(hd0);
     var tp = phEl('div', 'tp'), bk = phEl('button', 'bk'); bk.type = 'button'; bk.setAttribute('aria-label', 'Back');
-    bk.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+    bk.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg>';
     bk.onclick = function (e) { e.stopPropagation(); kill(); };
     tp.appendChild(bk); tp.appendChild(phEl('p', 'k', 'Seasons')); sh.appendChild(tp);
     var ty0 = null; sh.addEventListener('touchstart', function (e) { ty0 = sh.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
@@ -9018,7 +9018,7 @@
         var st0 = phEl('span', 'gst'); st0.appendChild(phEl('b', '', 'Season ' + (shm.y || '')));
         st0.appendChild(phEl('small', '', Q.length + ' episodes · ' + curYr.ys.length + ' seasons'));
         sb0.appendChild(st0);
-        var cv0 = phEl('i', 'gcv'); cv0.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+        var cv0 = phEl('i', 'gcv'); cv0.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="down" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 9l7 7 7-7"/></g></svg>';
         sb0.appendChild(cv0);
         sb0.onclick = function (e) { e.stopPropagation(); gbSeaSheet(); };
         w.appendChild(sb0);
@@ -9032,7 +9032,7 @@
         var more = [S.st, se.r].filter(Boolean);
         if (more.length) {
           var rr = phEl('div', 'gmo'); rr.hidden = true; more.forEach(function (x) { rr.appendChild(phEl('p', 'ln', x)); }); rd.appendChild(rr);
-          var rm = phEl('button', 'grm'); rm.type = 'button'; rm.innerHTML = 'Read more <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+          var rm = phEl('button', 'grm'); rm.type = 'button'; rm.innerHTML = 'Read more <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="down" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5 9l7 7 7-7"/></g></svg>';
           rm.onclick = function (e) { e.stopPropagation(); rr.hidden = !rr.hidden; rm.classList.toggle('on', !rr.hidden); rm.firstChild.nodeValue = rr.hidden ? 'Read more ' : 'Less '; };
           rd.appendChild(rm);
         }
@@ -9153,7 +9153,7 @@
     if (!document.getElementById('pkend-css')) { var st = document.createElement('style'); st.id = 'pkend-css'; st.textContent = PE_CSS; document.head.appendChild(st); }
     if (!E) {
       E = phEl('div', 'pkend');
-      E.innerHTML = '<section class="ps un" hidden><div class="ph"><h3 class="pkp-head">Up next</h3><button type="button" class="sf" aria-pressed="false">Shuffle<i></i></button><button type="button" class="ar" aria-label="Earlier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ar" aria-label="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="rw"></div></section><section class="ps yl" hidden><div class="ph"><h3 class="pkp-head"></h3></div><div class="rw"></div></section>';
+      E.innerHTML = '<section class="ps un" hidden><div class="ph"><h3 class="pkp-head">Up next</h3><button type="button" class="sf" aria-pressed="false">Shuffle<i></i></button><button type="button" class="ar" aria-label="Earlier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg></button><button type="button" class="ar" aria-label="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="forward" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8.5 5l7 7-7 7"/></g></svg></button></div><div class="rw"></div></section><section class="ps yl" hidden><div class="ph"><h3 class="pkp-head"></h3></div><div class="rw"></div></section>';
       E.querySelector('.sf').onclick = function (e) { e.stopPropagation(); GB.shuf = !GB.shuf; phEndOn(); var x = g.querySelector('.ctl .sf'); if (x) x.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false'); };
       E.querySelector('.un .rw').addEventListener('scroll', function () { if (this.scrollLeft + this.clientWidth > this.scrollWidth - 500) peMore(this); peEnds(E); }, { passive: true });
       [].forEach.call(E.querySelectorAll('.ar'), function (b, n) { b.onclick = function (e) { e.stopPropagation(); var q = E.querySelector('.un .rw'), c = q.firstChild; q.scrollBy({ left: (n ? 1 : -1) * 2 * ((c ? c.offsetWidth : 160) + 14), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }; });
@@ -9428,7 +9428,7 @@
   function s1Bar(g) {
     var dk = g.querySelector('.gdk'); if (!dk || dk._s1) return; dk._s1 = 1;
     var x = document.createElement('button'); x.type = 'button'; x.className = 's1x'; x.setAttribute('aria-label', 'Put the player away');
-    x.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><g data-pki="close" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg>';
     x.onclick = function (e) { if (e) e.stopPropagation(); try { localStorage.removeItem('pk-last'); } catch (y) {} PH.park = null; PH.live = null; try { close(true); } catch (y) {} PH.live = null; };
     var ct = dk.querySelector('.ctl'); if (ct) ct.appendChild(x);
     var pr = document.createElement('div'); pr.className = 'pr s1pr'; pr.setAttribute('aria-hidden', 'true'); pr.innerHTML = '<i></i>'; g.appendChild(pr);
@@ -10037,7 +10037,7 @@
     b.setAttribute('role', 'button');
     b.setAttribute('tabindex', '0');
     b.innerHTML = '<i class="hdl" aria-hidden="true"></i><div class="r1"><span class="ds-glogo"><img alt=""></span><span class="ds-gttl"><p class="ds-gk"><span class="kt">Liner notes</span> ' + GBI.up + '</p><p class="ds-gt"></p></span><span class="ds-gcount"></span></div>' +
-      '<div class="r2"><div class="ds-gchips is-switch" role="tablist"><button type="button" class="ds-gchip" data-v="lu" aria-pressed="true">Lineup</button><button type="button" class="ds-gchip" data-v="sch" aria-pressed="false">Schedule</button></div><button type="button" class="ds-gicon fl" aria-label="Filter"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><i></i></button></div><div class="dys"></div><div class="pg"><i></i></div>';
+      '<div class="r2"><div class="ds-gchips is-switch" role="tablist"><button type="button" class="ds-gchip" data-v="lu" aria-pressed="true">Lineup</button><button type="button" class="ds-gchip" data-v="sch" aria-pressed="false">Schedule</button></div><button type="button" class="ds-gicon fl" aria-label="Filter"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><g data-pki="filter" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 8h8M17 8h3.5M3.5 16H7M12.5 16h8"/><circle cx="14.2" cy="8" r="2.6"/><circle cx="9.8" cy="16" r="2.6"/></g></svg><i></i></button></div><div class="dys"></div><div class="pg"><i></i></div>';
     document.body.appendChild(b);
     /* the console's controls are the page's own (Lineup & Watch): until they hand us an API, a tap passes to their button */
     b.querySelectorAll('.r2 [data-v]').forEach(function (x) { x.addEventListener('click', function (e) { e.stopPropagation(); var L = conLub(); var t = L && L.querySelector('.lub-sw [data-v="' + x.getAttribute('data-v') + '"]'); if (t) t.click(); setTimeout(conSync, 80); }); });
@@ -10292,13 +10292,13 @@
      video darkens its top and bottom and shows our controls (back, play or pause, next, a scrubber with times, sound, full screen where
      the phone allows it); they fade after 3 s without a touch, and the next tap brings them back. The host's own controls stay hidden. */
   var VCI = {
-    bk: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18 5v14l-10-7zM6 5h2v14H6z"/></svg>',
-    nx: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 5v14l10-7zM16 5h2v14h-2z"/></svg>',
-    pl: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
-    pa: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
-    on: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.7 3 2.7 8 0 11"/></svg>',
-    off: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
-    fs: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
+    bk: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><g data-pki="previous" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M18.5 5.5v13L9 12z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 5.5v13"/></g></svg>',
+    nx: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><g data-pki="next" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M5.5 5.5v13L15 12z" fill="currentColor" stroke-width="1.4"/><path d="M18.5 5.5v13"/></g></svg>',
+    pl: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><g data-pki="play_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M8 5.2v13.6L19 12z"/></g></svg>',
+    pa: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><g data-pki="pause_solid" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></g></svg>',
+    on: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g data-pki="sound" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 9.5v5H7l5 4.2V5.3L7 9.5z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></g></svg>',
+    off: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g data-pki="muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M3.5 9.5v5H7l5 4.2V5.3L7 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>',
+    fs: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><g data-pki="full_screen" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M4 9V6.5L6.5 4H9M15 4h2.5L20 6.5V9M20 15v2.5L17.5 20H15M9 20H6.5L4 17.5V15"/></g></svg>'
   };
   function vcFmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
   function vcCss() {
@@ -10573,7 +10573,7 @@
     var x = phEl('button', 'pk-ls-x');
     x.type = 'button';
     x.setAttribute('aria-label', 'Back');
-    x.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-pki="back" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M15.5 5l-7 7 7 7"/></g></svg>';
     x.onclick = function () { lsClose(); };
     var h = phEl('div', 'pk-ls-h'), im = phEl('img'), tt = phEl('span');
     im.alt = '';

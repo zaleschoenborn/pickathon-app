@@ -128,7 +128,7 @@
     return (
       '<div class="gx-top"><h2 class="gx-h" tabindex="-1">' +
       esc(t) +
-      '</h2><button type="button" class="gx-x" data-gx-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>'
+      '</h2><button type="button" class="gx-x" data-gx-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="close" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button></div>'
     );
   }
   function field(id, label, v, type, extra) {
@@ -550,7 +550,7 @@
         u = st().user;
       if (step === 0)
         w.innerHTML =
-          '<button type="button" class="gx-x gx-x-f" data-gx-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+          '<button type="button" class="gx-x gx-x-f" data-gx-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><g data-pki="close" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button>' +
           front(g) +
           '<p class="gx-p gx-c">Four days of music in the woods outside Portland, Aug 5–8, 2027.</p><button type="button" class="gx-btn" data-gx="turn" data-focus>Turn it over</button>';
       else if (step === 1)
