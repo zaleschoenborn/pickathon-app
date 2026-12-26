@@ -233,6 +233,8 @@
     mark(innerWidth < 900 && any0);   /* the shelf rests at its edge: the player bar is its bottom row (0016 dresses it) */
   }
   window.__s1LockPass = pass;
+  /* between its two resting places: a touch there catches the drawer, it is never a tap on what lies under the finger (0190 asks) */
+  window.__s1Mid = function () { return innerWidth < 900 && L.some(function (f) { return f.op.isConnected && f.op.offsetHeight && f.y > 1 && !f.on; }); };
   window.__s1Lock = add;
   window.__s1Rest = function () { tch = false; /* called as the finger lifts: when the thing touched was redrawn away (the opening page's words), the document never hears that lift */ clearTimeout(idle); idle = setTimeout(rest, 60); };
   window.__s1LockMove = function (f) { f.oy = null; words(f); move(f); };

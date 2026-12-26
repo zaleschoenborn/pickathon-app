@@ -304,6 +304,8 @@
                 break;
               }
           } catch (x) {}
+        /* Dec 26: caught in the pause before a drawer springs on, the page is still for a moment and the touch opened an act */
+        if (!pin && window.__s1Mid && window.__s1Mid()) stopTap = true;
         tdn = Date.now();
       },
       { capture: true, passive: true }
@@ -323,7 +325,8 @@
           st = 0;
           return;
         }
-        var bad = moved || stopTap || !!(pin && Math.abs(pin.el.getBoundingClientRect().top - pin.y) > 4);
+        /* Dec 26: and the tap must still be on it. A drawer sliding under a finger on the cover handed the tap to whichever act arrived there, and opened it */
+        var bad = moved || stopTap || !!(pin && (Math.abs(pin.el.getBoundingClientRect().top - pin.y) > 4 || e.composedPath().indexOf(pin.el) < 0));
         pin = null;
         var pv =
           e.target && e.target.closest
