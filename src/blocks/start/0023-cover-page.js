@@ -57,7 +57,7 @@
       all('.cp-tx', function (e) { e.classList.toggle('on', e.getAttribute('data-tx') === topic); });
       all('.cp-b,.cp-p', function (e) { e.setAttribute('aria-pressed', e.getAttribute('data-tp') === topic); });
       tt.textContent = t.name; $('.cp-ic').innerHTML = $('.cp-hi').innerHTML = t.icon; $('.cp-ht').textContent = t.name; see.textContent = t.see; ask.textContent = t.ask[0];
-      var nx = one ? null : T[idx(topic) + 1];
+      var nx = one || hide.indexOf(topic) >= 0 ? null : T[idx(topic) + 1]; /* an opening cover lists the topics itself */
       body.innerHTML = '<div class="cp-bi">' + t.body + '</div>' + (nx ? '<button type="button" class="cp-nx" data-nx="' + nx.k + '"><i>' + nx.icon + '</i><span><small>Next</small><b class="pkp-head">' + esc(nx.name) + '</b></span></button>' : '');
       setTimeout(function () { if (C.isConnected && topic === t.k) { var i = idx(topic); if (T[i - 1]) load(T[i - 1]); if (T[i + 1]) load(T[i + 1]); } }, 500);
       var pl = $('.cp-p[aria-pressed="true"]'); if (pl) pl.parentNode.scrollLeft = pl.offsetLeft - (pl.parentNode.clientWidth - pl.offsetWidth) / 2;
@@ -83,6 +83,7 @@
     C.addEventListener('touchstart', function () { tch = true; busy = 0; }, { passive: true });
     ['touchend', 'touchcancel'].forEach(function (k) { C.addEventListener(k, function () { tch = false; clearTimeout(idle); idle = setTimeout(rest, 130); }, { passive: true }); });
     if (window.ResizeObserver) new ResizeObserver(spot).observe(hd);
+    if (window.IntersectionObserver) new IntersectionObserver(spot, { threshold: [0, 1] }).observe(sheet); /* opened while hidden (Back from Tickets): read the place again once it shows */
     /* swipe the cover to the next topic; it stops at both ends. The phone's own back swipe keeps its edge */
     if (!one) (function () {
       var x0 = 0, y0 = 0, on = 0, dx = 0, cur = null, nxt = null, to = null, W = 0;

@@ -14,7 +14,7 @@
     'html.s1.pkgl-half #pkgl#pkgl .s1c' + X + '{bottom:6px!important;padding-bottom:calc(12px + var(--s1bn,0)*72px)!important;overflow:hidden!important}' +
     /* title row: icon and title, centered, one line */
     P + '.s1c .pkgl-r1' + X + '{order:0;position:sticky!important;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:3;display:flex!important;flex:0 0 44px;height:44px;align-items:center!important;justify-content:center!important;gap:10px!important;margin:0!important;padding:0 38px!important;box-sizing:border-box;min-width:0}' +
-    P + '.s1c .pkgl-r1' + X + '::before{content:"";position:absolute;left:50%;top:-8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(242,237,227,.42)}' +
+    P + '.s1c .pkgl-r1' + X + '::before{content:"";position:absolute;left:50%;top:-8px;width:var(--ds-grip-w,44px);height:var(--ds-grip-h,5px);margin-left:calc(var(--ds-grip-w,44px)/-2);border-radius:3px;background:var(--ds-grip,rgba(242,237,227,.72))}' +
     /* Dec 24 (Zale 14:21, opening pages one family): with a guide open the shelf below carries the one handle, so the title card shows none (it read as two stacked grabbers); the front card, which is itself the sheet, keeps its own */
     'html.s1.pkgl-on.pkgl-full:not(.pkgl-front) #pkgl#pkgl .s1c .pkgl-r1' + X + '::before{display:none!important;content:none!important}' +
     P + '.s1c .pkgl-tt' + X + '{flex:0 1 auto!important;display:block!important;min-width:0;width:auto!important;text-align:left}' +
