@@ -5575,6 +5575,14 @@ window.pkClimbRank = function (C, dd) {
       XPF || ''; /* the place opens inside the chosen experience (Back to Music at Pickathon), design_home-34 */
     go('hood', { h: k });
   }
+  function onRing(b, e) {
+    var card = b.closest('.h2-cc'),
+      ring = card && card.querySelector('.h2-ring'),
+      r = ring && ring.getBoundingClientRect();
+    if (!r || !r.width || !e.clientX) return false; /* a key press on the words has no point: it opens the archive, as its label says */
+    var pad = 6;
+    return e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad;
+  }
   function onClick(e) {
     var b = e.target.closest ? e.target.closest('button,[data-h2]') : null;
     if (!b) return;
@@ -5641,7 +5649,8 @@ window.pkClimbRank = function (C, dd) {
       var sl = $('.h2-s5', root),
         ba = sl && sl._L && sl._L[+b.getAttribute('data-i')];
       if (!ba) return;
-      if (a === 'barch' || !ba.vu) {
+      /* the play ring sits over the card's words, which open the archive; a tap on the ring itself plays (Zale Dec 25 20:07) */
+      if ((a === 'barch' && !onRing(b, e)) || !ba.vu) {
         toArchive(ba.n);
         return;
       }
