@@ -1353,7 +1353,7 @@ class Component extends DCLogic {
           /* Dec 17 (user_testing): Lineup, year, artist and Watch screens draw inside a shadow root with no h1 the app can see,
              so their tab and share-sheet title said only "Pickathon". Name them from the route. */
           var S = window.__pkSt, e = S && S.stack && S.stack[S.stack.length - 1];
-          if (e && e.r === 'act' && e.n) n = e.n + ' at Pickathon';   /* no year: a link can carry a year the act didn't play */
+          if (e && e.r === 'act' && e.n) n = ((window.__lxName && window.__lxName(e.n)) || e.n) + ' at Pickathon';   /* no year: a link can carry a year the act didn't play */
           else if (e && e.r === 'past' && e.y) n = 'Pickathon ' + e.y;
           else if (e && e.r === 'lineup') n = (e.arch ? 'Archive' : 'The 2027 lineup') + ' · Pickathon';
           else if (e && e.r === 'watch') n = 'Watch · Pickathon';
