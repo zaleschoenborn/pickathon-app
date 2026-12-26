@@ -4680,7 +4680,7 @@
     if (nextTo === 'none') return '';
     return (
       '<div class="t8-bar"><button type="button" class="t8-tot" data-a="cart" aria-label="Your order"><b class="num">' +
-      (n ? o.totalS : U.step === 'days' ? 'Pick your days' : '—') +
+      (n && !(U.step === 'days' && U.dt && !rec().pass) ? o.totalS : U.step === 'days' ? 'Pick your days' : '—') +
       '</b><small>' +
       (nextTo === 'resume'
         ? 'Saved · step ' + esc(resumeN()) /* Dec 24: short, so Finish your order stays on one line; the pass is named above */
@@ -5390,6 +5390,8 @@
         });
       keep();
       if (plan() && plan().k) applyDays();
+      /* Dec 26 (design_studio-1307): the last day taken off clears the pass too, so no old price stays in the bar or the saved order */
+      else if (!Object.keys(U.on).length && r.pass) K().set({ pass: null, day: null, wed: false });
       draw();
       /* Dec 13 (Zale, phone browser): Home's ticket section is the teaser. The first day picked there takes you straight into
          the locked Days step with that day already picked, so nobody is left in a half-locked section of a scrolling page. */
