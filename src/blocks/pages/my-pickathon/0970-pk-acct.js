@@ -565,11 +565,11 @@
     if (!B.length) return '';
     var sch = window.__pkMode && window.__pkMode.season === 'sched',
       PH = {
-        Pack: ['i/pk-coyote-15.jpg', 'Kids watching a band from the wooden fort at Coyote', 'plan', 'Plan your trip'],
-        'Getting there': ['i/pk-welcomelot-13.jpg', 'Campers arriving with packs at the front gate', 'plan', 'Plan your trip'],
-        'Settling in': ['i/pk-lushcamp-05.jpg', 'Tents among ferns and tall trees in Lush Camp', 'hoods', 'Farm guide'],
+        Pack: ['i/pk-coyote-15.jpg', 'Kids watching a band from the wooden fort at Coyote', '#/plan/pack', 'See the whole list'],
+        'Getting there': ['i/pk-welcomelot-13.jpg', 'Campers arriving with packs at the front gate', '#/plan/travel', 'See the ways here'],
+        'Settling in': ['i/pk-lushcamp-05.jpg', 'Tents among ferns and tall trees in Lush Camp', '#/plan/stay', 'See places to sleep'],
         'The weekend': ['i/pk-market-05.jpg', 'Food stalls and people in the sun at the Market', sch ? 'schedule' : 'lineup', sch ? 'Schedule' : 'Lineup'],
-        'Going home': ['i/pk-welcomelot-10.jpg', 'People boarding the yellow shuttle bus at the Welcome Lot', 'plan', 'Plan your trip'],
+        'Going home': ['i/pk-welcomelot-10.jpg', 'People boarding the yellow shuttle bus at the Welcome Lot', '#/plan/home', 'See going home'],
       };
     return (
       '<section class="wk" aria-label="Your weekend"><div class="pw-h"><h2 class="pw-t">Your weekend</h2></div><p class="wk-l">Made for your order.</p>' +
@@ -1127,15 +1127,8 @@
       }
     }
     if (el && SEND) setTimeout(sendNow, 0);
-    if (el && el.parentNode) {
-      var sx = document.getElementById('pk-stars2');
-      if (!sx) {
-        sx = document.createElement('div');
-        sx.id = 'pk-stars2';
-        sx.setAttribute('data-pk-own', '1');
-      }
-      if (el.nextSibling !== sx) el.parentNode.insertBefore(sx, el.nextSibling); /* Dec 6: tickets first, always */
-      sx.className = '';
+    var sx = document.getElementById('pk-stars2'); /* in shell.html, so a redraw never drops it and the page never hops */
+    if (sx) {
       var h3 = starsHtml();
       if (sx.__pkHtml !== h3) {
         sx.__pkHtml = h3;
@@ -1926,7 +1919,8 @@
     } else if (k === 'buy') {
       if (a) a.go('tickets');
     } else if (k === 'wk') {
-      if (a) a.go(b.dataset.go);
+      if (b.dataset.go[0] === '#') location.hash = b.dataset.go; /* its own page on Plan */
+      else if (a) a.go(b.dataset.go);
     } else if (k === 'manage') {
       /* sample mode: opens the fan's FMS order page in a new tab once the account service is live */
     } else if (k === 'years') openSheet('years', { sel: myYears() });
@@ -2134,6 +2128,14 @@
       }
     } /* test: move a sent ticket to 'opened' or 'accepted' */,
   };
+  /* a star or a year changes the app's state, not always its markup, so repaint after every app render too (the same hook 1990 uses) */
+  var r0 = window.__render;
+  if (typeof r0 === 'function')
+    window.__render = function () {
+      var o = r0.apply(this, arguments);
+      if (document.getElementById('pk-acct')) later();
+      return o;
+    };
   /* the app re-renders its own markup and can empty these mounts; repaint whenever anything changes (cheap: a string compare) */
   new MutationObserver(function () {
     if (document.getElementById('pk-acct') || document.getElementById('pk-past')) later();
