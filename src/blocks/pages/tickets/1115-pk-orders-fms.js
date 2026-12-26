@@ -8,7 +8,8 @@
       (#pk-stripe-address, #pk-stripe-payment), and turned into a payment method when the buyer pays. Card details go
       straight from the buyer's browser to Stripe; neither this site nor the FMS ever sees them.
    The Stripe key is the test publishable key the FMS sends with each hold (never a secret key).
-   Not in this pass: discount codes. Payment plans (Dec 21, design_home): the plan choice goes to the FMS as plan: true and the
+   Discount codes (Dec 26, platform-48): discount(id, code) puts one code on the held order, an empty code takes it off; every hold then
+   carries discount (cents) and discountCode. Payment plans (Dec 21, design_home): the plan choice goes to the FMS as plan: true and the
    FMS builds the same schedule the pay page shows (PublicCheckoutController::schedule, branch checkout-errors-dec21). */
 (function () {
   'use strict';
@@ -62,6 +63,14 @@
     },
     recover: function (id) {
       return call('POST', '/orders', { recoveredOrderId: id }).then(hold);
+    },
+    /* -> the hold with the code on it (or off it), { codeError: 'why not' } with the order left as it was, or { expired: true } */
+    discount: function (id, code) {
+      return call('POST', '/orders/' + encodeURIComponent(id) + '/discount', { code: code }).then(function (r) {
+        if (r._status === 409 && r.expired) return { expired: true };
+        if (r.codeInvalid || r.codeNotForOrder || r.codeUsedUp) return { codeError: r.error || 'That code can’t be used on this order.' };
+        return hold(r);
+      });
     },
     complete: function (id, request) {
       var url = '/orders/' + encodeURIComponent(id) + '/complete';
@@ -262,7 +271,7 @@
               paymentMethods: { applePay: 'always', googlePay: 'always', link: 'never', paypal: 'never', amazonPay: 'never', klarna: 'never' },
               buttonType: { applePay: 'buy', googlePay: 'buy' },
               buttonHeight: 48,
-              layout: { maxColumns: 2, maxRows: 1, overflow: 'never' },
+              layout: { maxColumns: 2, maxRows: 1, overflow: 'auto' },
             });
             express.on('ready', function (e) {
               var any = !!(e && e.availablePaymentMethods && (e.availablePaymentMethods.applePay || e.availablePaymentMethods.googlePay));

@@ -655,6 +655,20 @@
   line-height: 1.4;
 }
 
+#pk-co .co-codemsg.is-err {
+  color: var(--cream);
+  font-weight: 700;
+}
+
+#pk-co .tk-olines .co-disc {
+  align-items: center;
+}
+
+#pk-co .co-disc .tk-tlink {
+  min-height: 44px;
+  margin-left: 6px;
+}
+
 #pk-co .co-codemsg:empty {
   display: none;
 }

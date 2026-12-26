@@ -1265,6 +1265,7 @@
       /* the payment plan is offered in this round (before anything is picked): step one says so beside the prices */
       planOffer: !!(T.plans && window.PK_PAY_LATER !== false),
       planMinS: money(T.planMin),
+      planMin: T.planMin,
       strip: strip(S),
       dates: dates(S),
       summary: short(S),
@@ -6675,6 +6676,7 @@
     },
     gate: gate,
     lastBy: lastBy,
+    planLine: planLine,
     unit: function (id) {
       return WF(P(id));
     },

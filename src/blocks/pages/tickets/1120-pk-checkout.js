@@ -17,7 +17,7 @@
    get(id)               -> order      after a reload or a sleeping phone; status 'held' | 'expired' | 'completed' | 'gone'
    recover(id)           -> order      the hold ended: a new order made from the old one (recoveredOrderId = id), with a fresh expiresAt
    complete(id, request) -> result     pay (request also carries termsAcceptedAt and paymentPlanTermsAcceptedAt, ISO times; the plan one is null when paying in full)
-     request  { buyer: { email, first, last, address }, paymentMethodId: null, plan: false, code: '', subscribe: false }   paymentMethodId comes from Stripe (elements.submit, then createPaymentMethod);
+     request  { buyer: { email, first, last, address }, paymentMethodId: null, plan: false, subscribe: false }   paymentMethodId comes from Stripe (elements.submit, then createPaymentMethod);
               first, last and address { line1, line2, city, state, postal_code, country } come from Stripe's Address Element (#pk-stripe-address)
      result   on a wallet whose address is incomplete: { ok: false, address: true }; a sold-out pass while holding: start() resolves { soldOut: true }
      result   { ok: true, orderNumber: 'PK27-48213' }  or  { ok: false, declined: true }                         a failed payment charges nothing and keeps the hold
@@ -351,6 +351,15 @@ if (!window.pkOrders)
           return '<li><span>' + esc(l.label) + '</span><span class="tk-num">' + esc(pr) + '</span></li>';
         })
         .join('') +
+      (O.code
+        ? '<li class="co-disc"><span>Code ' +
+          esc(O.code.code) +
+          ' <button type="button" class="tk-tlink" data-a="uncode" aria-label="Remove code ' +
+          esc(O.code.code) +
+          '">Remove</button></span><span class="tk-num">\u2212' +
+          cents(O.discount) +
+          '</span></li>'
+        : '') +
       (O.unadded ? '<li class="fee"><span>Parking or shuttle: not added</span><span></span></li>' : '') +
       (O.feeIn
         ? '<li class="fee"><span>Prices include the ' +
@@ -411,6 +420,21 @@ if (!window.pkOrders)
       '</p></header>'
     );
   }
+  function schedHTML() {
+    var ps = planSched();
+    if (!ps) return '';
+    return (
+      '<div class="co-sched-t" role="table" aria-label="Your payments"><div class="co-sched-r is-now" role="row"><span role="cell">Today</span><b role="cell">' +
+      ps.first +
+      '</b></div>' +
+      ps.rows
+        .map(function (r) {
+          return '<div class="co-sched-r" role="row"><span role="cell">' + r.d + '</span><b role="cell">' + r.amt + '</b></div>';
+        })
+        .join('') +
+      '</div>'
+    );
+  }
   function payHTML() {
     var h = header(false);
     h +=
@@ -437,35 +461,22 @@ if (!window.pkOrders)
     h += '<form class="co-form" id="co-form" novalidate>';
     if (O.hasPlan)
       h +=
-        '<section aria-labelledby="co-h-w" style="margin-top:22px"><h2 class="tk-d tk-d-label co-h2" id="co-h-w">When to pay</h2><div class="co-plan" role="radiogroup" aria-labelledby="co-h-w"><label class="co-opt"><input type="radio" name="plan" value="0"' +
+        '<section id="co-when" aria-labelledby="co-h-w" style="margin-top:22px"><h2 class="tk-d tk-d-label co-h2" id="co-h-w">When to pay</h2><div class="co-plan" role="radiogroup" aria-labelledby="co-h-w"><label class="co-opt"><input type="radio" name="plan" value="0"' +
         (S.plan !== '1' ? ' checked' : '') +
-        '><span><b>Pay in full today</b>' +
+        '><span><b>Pay in full today</b><span id="co-fullw">' +
         esc(O.totalS) +
-        ' now</span></label><label class="co-opt"><input type="radio" name="plan" value="1"' +
+        ' now</span></span></label><label class="co-opt"><input type="radio" name="plan" value="1"' +
         (S.plan === '1' ? ' checked' : '') +
-        '><span><b>Pay over time</b>' +
+        '><span><b>Pay over time</b><span id="co-overw">' +
         esc(O.plan) +
-        '</span></label></div></section>';
+        '</span></span></label></div></section>';
     if (O.hasPlan)
       h +=
         '<div class="co-sched" id="co-sched"' +
         (S.plan === '1' ? '' : ' hidden') +
-        '><b>Your payments</b>' +
-        (function () {
-          var ps = planSched();
-          if (!ps) return '';
-          return (
-            '<div class="co-sched-t" role="table" aria-label="Your payments"><div class="co-sched-r is-now" role="row"><span role="cell">Today</span><b role="cell">' +
-            ps.first +
-            '</b></div>' +
-            ps.rows
-              .map(function (r) {
-                return '<div class="co-sched-r" role="row"><span role="cell">' + r.d + '</span><b role="cell">' + r.amt + '</b></div>';
-              })
-              .join('') +
-            '</div>'
-          );
-        })() +
+        '><b>Your payments</b><div id="co-schedt">' +
+        schedHTML() +
+        '</div>' +
         'The first payment is today on the card below; the rest come out of the same card on the 21st of each month, with an email reminder before each. Pay off the rest early any time.</div>' +
         agreeBox('plan');
     h += agreeBox('terms');
@@ -710,6 +721,9 @@ if (!window.pkOrders)
         };
       });
       O.unadded = false;
+      O.feeIn = false; // these lines are before the fee, so the fee gets its own amount and the list adds up to the total
+      O.discount = r.discount || 0;
+      O.code = O.discount && r.discountCode ? r.discountCode : null;
       if (typeof r.fee === 'number') O.feeS = cents(r.fee);
       if (typeof r.total === 'number') {
         O.totalS = cents(r.total);
@@ -721,19 +735,118 @@ if (!window.pkOrders)
         root.querySelector('.co-recv .tk-otot b').textContent = O.totalS;
         K.guard(root);
       }
+      if (O.totalS !== was && moneyMoved(r)) return;
       $('#co-pay').textContent = payLabel();
-      var pw = $('#co-planw');
-      if (pw && O.totalS !== was) {
-        // the ticket system's total is not the one the buyer agreed to: say the new amount and ask again
-        pw.innerHTML = planWords();
-        setOk('plan', false);
-      }
     }
     keep();
     tick();
     if (say && left() > 0)
       $('#co-live').textContent = 'Your passes are held again for ' + Math.round(left() / 60) + ' minutes.';
     if (left() <= 0) expired();
+  }
+  /* the total changed (a code, or the ticket system's own sum): every amount on the page follows, without redrawing Stripe's fields, so a
+     card already typed stays. The payment plan is for orders over its minimum before the fee, after any code: under it the choice goes away.
+     -> true when the whole page had to be drawn again (an order that became free, or stopped being free) */
+  function moneyMoved(r) {
+    var sub = r.lines.reduce(function (a, l) {
+        return a + l.price;
+      }, 0) - (O.discount || 0),
+      free = O.totalNum === 0,
+      had = O.hasPlan;
+    if (O.planCan == null) O.planCan = had; // the round offers a plan and the order qualified when Checkout opened
+    O.hasPlan = !!(O.planCan && !free && sub > (O.planMin || 0) * 100);
+    if (O.hasPlan && K.planLine) O.plan = K.planLine(O.totalNum);
+    if (!O.hasPlan && S.plan === '1') {
+      S.plan = '0';
+      S.planGone = true;
+    }
+    setOk('plan', false); // the buyer agreed to other amounts: ask again
+    if (free !== !!O.free || (O.hasPlan && !$('#co-when'))) {
+      O.free = free;
+      S.exp = Date.parse(r.expiresAt);
+      read();
+      render();
+      keep();
+      return true;
+    }
+    if (!$('#co-when')) return false;
+    $('#co-when').hidden = !O.hasPlan;
+    $('#co-fullw').textContent = O.totalS + ' now';
+    $('#co-overw').textContent = O.plan;
+    $('#co-schedt').innerHTML = schedHTML();
+    $('#co-planw').innerHTML = planWords();
+    var i = root.querySelector('input[name=plan][value="' + S.plan + '"]');
+    if (i) i.checked = true;
+    $('#co-sched').hidden = $('#co-ag-plan').hidden = S.plan !== '1';
+    K.guard(root);
+    return false;
+  }
+  /* Have a code? One code per order; Apply asks the ticket system and the hold it sends back sets every amount */
+  function codeTyped() {
+    return String(($('#co-code') || {}).value || '')
+      .replace(/\s+/g, '')
+      .toUpperCase();
+  }
+  function codeSay(t, bad) {
+    var m = $('#co-codemsg');
+    if (!m) return;
+    m.textContent = t;
+    m.classList.toggle('is-err', !!bad);
+    var i = $('#co-code');
+    if (i) i.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+  function useCode(c) {
+    if (S.busy || S.codeBusy) return;
+    if (!window.pkOrders.discount) {
+      codeSay('Preview: the ticket system checks codes when checkout goes live. Your total updates here if it applies.');
+      return;
+    }
+    if (!S.orderId || !S.exp) {
+      codeSay('Your passes aren’t held yet. Try the code again in a moment.', true);
+      return;
+    }
+    S.codeBusy = true;
+    codeSay(c ? 'Checking your code\u2026' : 'Taking the code off\u2026');
+    window.pkOrders.discount(S.orderId, c).then(
+      function (r) {
+        if (!S || !root) return;
+        S.codeBusy = false;
+        if (r.expired) {
+          codeSay('');
+          expired();
+          return;
+        }
+        if (r.codeError) {
+          codeSay(r.codeError, true);
+          return;
+        }
+        S.planGone = false;
+        setHold(r, false);
+        if (!root) return;
+        var gone = S.planGone ? ' Payment plans are for orders over ' + O.planMinS + ', so this one is paid in full.' : '';
+        S.codeOpen = true;
+        $('#co-codebox').hidden = false;
+        if ($('#co-code')) $('#co-code').value = c ? (O.code || {}).code || c : '';
+        codeSay(O.code ? O.code.code + ' takes ' + cents(O.discount) + ' off. Your total is now ' + O.totalS + '.' + gone : 'The code is off. Your total is ' + O.totalS + '.');
+      },
+      function () {
+        if (!S || !root) return;
+        S.codeBusy = false;
+        codeSay('We couldn’t check that code. Your order hasn’t changed. Try again.', true);
+      }
+    );
+  }
+  /* a code typed but not applied: put it on before any payment, and let the buyer see the new total first */
+  function codeWaiting() {
+    var c = codeTyped();
+    if (!c || !window.pkOrders.discount || c === ((O.code || {}).code || '').toUpperCase()) return false;
+    S.codeOpen = true;
+    $('#co-codebox').hidden = false;
+    useCode(c);
+    try {
+      $('#co-code').scrollIntoView({ block: 'center' });
+    } catch (e) {}
+    return true;
   }
   function holdFailed(soldOut) {
     if (!S || !root || S.stage !== 'pay') return;
@@ -937,6 +1050,7 @@ if (!window.pkOrders)
       expired();
       return;
     }
+    if (S.codeBusy || codeWaiting()) return;
     S.busy = true;
     S.checked = false;
     var p = $('#co-pay');
@@ -947,7 +1061,6 @@ if (!window.pkOrders)
       buyer: { email: String(S.v.email).trim(), first: '', last: '', address: null },
       paymentMethodId: null,
       plan: S.plan === '1' && !!O.hasPlan,
-      code: String(($('#co-code') || {}).value || '').trim(),
       subscribe: !!S.v.subscribe,
       termsAcceptedAt: S.ok.terms,
       paymentPlanTermsAcceptedAt: O.hasPlan && S.plan === '1' ? S.ok.plan : null,
@@ -1058,6 +1171,11 @@ if (!window.pkOrders)
     close(true, true);
   }
   function onKey(e) {
+    if (e.key === 'Enter' && e.target && e.target.id === 'co-code') {
+      e.preventDefault();
+      if (codeTyped()) useCode(codeTyped());
+      return;
+    }
     if (e.key === 'Tab' && root && !root.contains(document.activeElement) && !document.querySelector('.tk-scrim')) {
       e.preventDefault();
       var f = root.querySelector('button,input,a');
@@ -1114,10 +1232,12 @@ if (!window.pkOrders)
       return;
     }
     if (a === 'apply') {
-      var cv = String(($('#co-code') || {}).value || '').trim();
-      $('#co-codemsg').textContent = !cv
-        ? 'Enter a code first.'
-        : 'Preview: the ticket system checks codes when checkout goes live. Your total updates here if it applies.';
+      if (codeTyped()) useCode(codeTyped());
+      else codeSay('Enter a code first.', true);
+      return;
+    }
+    if (a === 'uncode') {
+      useCode('');
       return;
     }
     if (a === 'read-terms' || a === 'read-plan') {
@@ -1264,7 +1384,7 @@ if (!window.pkOrders)
   });
   window.__pkCheckout = {
     agreed: function () {
-      return agreed();
+      return !!S && !S.codeBusy && !codeWaiting() && agreed();
     }, // the wallet buttons ask before they open Apple Pay or Google Pay
     open: function (order) {
       open(order, false);
