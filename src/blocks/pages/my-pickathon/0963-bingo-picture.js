@@ -1,13 +1,13 @@
-/* bingo-picture: the lineup bingo card as a picture to post (Zale, Dec 26 2026). Each guess shows the band's own Pickathon photo when it has played here; the address to play is printed large, because a picture on Instagram can't carry a link. */
+/* bingo-picture: the lineup bingo card as a picture to post (Zale, Dec 26 2026). Every square is lettered the same way, no photos; the address to play is printed large, because a picture on Instagram can't carry a link. */
 (function () {
   var W = 1080,
-    INK = '#2B2628',
     CREAM = '#F2EDE3',
     GOLD = '#F2CF62',
     BACK = '#482538',
-    /* a name is lettered like a poster: [square, letters], no two neighbors alike; a photo joins in only when the band has played here */
-    INKS = [['#F2EDE3', '#6A2E4C'], ['#85516A', '#F2EDE3'], ['#241A20', '#F2CF62'], ['#C9A227', '#241A20']],
-    WHICH = [0, 1, 2, 3, 0, 0, 1, 2, 3],
+    /* one scheme for every square (Zale, Dec 26: no photos): cream with plum letters. Gold is only ever YOU and, on lineup day, a right guess; a wrong one sinks into the plum. */
+    TILE = ['#F2EDE3', '#5A2540'],
+    RIGHT = ['#F2CF62', '#5A2540'],
+    WRONG = ['#5E3A4D', '#D3C0CA'],
     MAP = null;
   function slug(n) {
     return String(n || '')
@@ -91,24 +91,13 @@
     c.width = W;
     c.height = H;
     return Promise.all([
-      Promise.all(
-        L.map(function (n) {
-          var p = n && photo(n);
-          return p
-            ? load(p.src).then(function (i) {
-                return i && { i: i, x: p.x, y: p.y };
-              })
-            : null;
-        })
-      ),
       load('logo27-gold.png'),
       load('logo27-bat-only.png'),
       F && F.load ? F.load('120px "Pickathon 2014"').catch(function () {}) : 0,
       F && F.load ? F.load('800 44px "Bricolage Grotesque"').catch(function () {}) : 0,
     ]).then(function (r) {
-      var pics = r[0],
-        logo = r[1],
-        bat = r[2],
+      var logo = r[0],
+        bat = r[1],
         S = post ? 264 : 300,
         G = 12,
         X = (W - S * 3 - G * 2) / 2,
@@ -130,7 +119,6 @@
       L.forEach(function (n, i) {
         var x = X + (i % 3) * (S + G),
           y = Y + Math.floor(i / 3) * (S + G),
-          p = pics[i],
           hit = won && won.indexOf(n) >= 0,
           miss = won && n !== null && !hit;
         g.save();
@@ -153,7 +141,7 @@
               })
             );
           if (bat) g.drawImage(bat, x + (S - bw) / 2, y + S * 0.07, bw, bh);
-          g.fillStyle = INK;
+          g.fillStyle = RIGHT[1];
           g.font = f2 ? big + 'px ' + f2 : '800 ' + big + 'px "Bricolage Grotesque", sans-serif';
           words.forEach(function (w, k) {
             g.fillText((k ? '+ ' : '') + w, x + S / 2, y + S * 0.92 - (words.length - 1 - k) * big * 1.1, S - 28);
@@ -161,39 +149,18 @@
           g.restore();
           return;
         }
-        if (p) {
-          var w = p.i.naturalWidth,
-            h = p.i.naturalHeight,
-            q = Math.min(w, h);
-          if (miss) g.filter = 'grayscale(1) brightness(.55)';
-          g.drawImage(p.i, ((w - q) * p.x) / 100, (h - q) * 0.2, q, q, x, y, S, S);
-          g.filter = 'none';
-          var sh = g.createLinearGradient(0, y + S * 0.35, 0, y + S);
-          sh.addColorStop(0, 'rgba(20,17,15,0)');
-          sh.addColorStop(1, 'rgba(20,17,15,.92)');
-          g.fillStyle = sh;
-          g.fillRect(x, y, S, S);
-        } else {
-          g.fillStyle = miss ? '#3A2B33' : INKS[WHICH[i]][0];
-          g.fillRect(x, y, S, S);
-        }
-        var face = !plain(n) ? '' : '"Pickathon 2014"';
-        g.fillStyle = miss ? '#A8979F' : p ? CREAM : INKS[WHICH[i]][1];
-        var name = face ? n.toUpperCase() : n,
-          t = fit(g, name, S - 40, p ? 40 : 72, p ? 2 : 4, 22, face);
+        var look = hit ? RIGHT : miss ? WRONG : TILE,
+          face = plain(n) ? '"Pickathon 2014"' : '',
+          t = fit(g, n.toUpperCase(), S - 36, 72, 4, 22, face),
+          lead = 1.12;
+        g.fillStyle = look[0];
+        g.fillRect(x, y, S, S);
+        g.fillStyle = look[1];
         g.font = face ? t.px + 'px ' + face : '800 ' + t.px + 'px "Bricolage Grotesque", sans-serif';
-        var lead = face ? 1.12 : 1.05,
-          base = p ? y + S - 24 - (t.L.length - 1) * t.px * lead : y + S / 2 + t.px * 0.35 - ((t.L.length - 1) / 2) * t.px * lead;
-        t.L.forEach(function (s, k) {
-          g.fillText(s, x + S / 2, base + k * t.px * lead, S - 24);
+        t.L.forEach(function (w, k) {
+          g.fillText(w, x + S / 2, y + S / 2 + t.px * 0.35 + (k - (t.L.length - 1) / 2) * t.px * lead, S - 24);
         });
         g.restore();
-        if (hit) {
-          g.lineWidth = 12;
-          g.strokeStyle = GOLD;
-          box(g, x + 6, y + 6, S - 12, S - 12, 16);
-          g.stroke();
-        }
       });
       /* under the board: whose guesses, what there is to win, and where to play */
       var b = Y + S * 3 + G * 2,
@@ -210,5 +177,5 @@
       return c;
     });
   }
-  window.__pkBingoPicture = { draw: draw, photo: photo, plain: plain, inks: INKS, which: WHICH };
+  window.__pkBingoPicture = { draw: draw, photo: photo, plain: plain };
 })();
