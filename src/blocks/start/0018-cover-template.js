@@ -89,7 +89,7 @@
     /* computer: the same block as the phone, larger. No count line, no stacked year, name and ring off the left edge */
     '@media (min-width:900px){.d1c.cv>.d1k:not(#z#z#z#z){display:none!important}' +
     '.d1c.cv .cvh .cvt.cvy:not(#z#z#z){font-size:58px!important;line-height:1.02!important;white-space:nowrap}.d1c.cv .cvh .cvt .cvpk:not(#z#z#z){display:inline!important;font-size:inherit!important;letter-spacing:.02em!important;margin:0!important}.d1c.cv .cvh .cvt .cvpk::after{content:" "}' +
-    '.d1c.cv .cvh:not(#z#z#z){gap:22px!important}.d1c.cv .cvx .cvxl{font-size:14px;margin:0 0 6px}.d1c.cv .cvx .cvxn{font-size:34px}.d1c.cv .cvx .cvxh:not(#z#z){font-size:20px;margin-top:10px;max-width:720px;min-height:26px}.d1c.cv .cvh .cvt>.cvx:not(#z#z#z){margin-top:12px;column-gap:16px}' +
+    '.d1c.cv .cvh:not(#z#z#z){gap:22px!important}.d1c.cv .cvx .cvxl{font-size:14px;margin:0 0 6px}.d1c.cv .cvx .cvxn{font-size:34px}.d1c.cv .cvx .cvxh:not(#z#z){font-size:20px;margin-top:10px;max-width:min(720px,calc(100vw - 480px));white-space:normal;min-height:26px}.d1c.cv .cvh .cvt>.cvx:not(#z#z#z){margin-top:12px;column-gap:16px}' +
     '.d1c.cv .cvx:not(.c27):not(.cser) .cvxl:empty:not(#z#z){height:14px}.d1c.cv .cvx.c27 .cvxn,.d1c.cv .cvx.cser.nol .cvxn{line-height:44px!important}.d1c.cv .cvx .cvxs{font-size:18px;margin-top:6px}' +
     '}' +
     /* Dec 24: the ring left the middle of the photo; the page's own play block stays in the page (the ring by the name presses it) but is not drawn */
@@ -133,7 +133,15 @@
     if (!x.querySelector('.cvr')) {
       x.innerHTML = '<button type="button" class="cvr" aria-label="Play">' + RING + '</button><span class="cvxl"></span><b class="cvxn"></b><span class="cvxs"></span><span class="cvxh"></span>'; x.removeAttribute('data-n');
       /* the ring presses the page's own play button (Lineup & Watch's), so what plays is the page's call */
-      x.querySelector('.cvr').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var b = op.querySelector('.gl-on .gl-p,.sx-glon .sx-glgo'); if (b) b.click(); });
+      var ring = x.querySelector('.cvr'), named = '';
+      ring.addEventListener('pointerdown', function () { named = x.querySelector('.cvxn').textContent; });
+      ring.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        /* the photo can turn just before this block's name does: play the act that was named when the finger came down (the page reads __was) */
+        var ph = named && [].filter.call(op.querySelectorAll('.ss-ph[data-n]'), function (f) { return nz(f.getAttribute('data-n')) === nz(named); })[0]; named = '';
+        if (ph) op.__was = { n: ph.getAttribute('data-n'), t: Date.now() };
+        var b = op.querySelector('.gl-on .gl-p,.sx-glon .sx-glgo'); if (b) b.click();
+      });
     }
     return x;
   }

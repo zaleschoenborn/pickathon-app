@@ -16,6 +16,7 @@ python3 big_pictures.py         #    positions for the pictures remade from full
 cd "$REPO"
 python3 "$HERE/port.py"          # 3. split that file into what the site loads: lx/s27.html, lx/y<year>.html, lx/a/<artist>.html, lx/lx.js
 git checkout -- lx/arc_tl.json   #    (the Archive's own timeline file belongs to the Archive page; port.py must not change it)
+python3 "$HERE/sharp27.py"         #    full-size photos on the 2027 Lineup (PK_LEAD27 = the folder of originals; without it, the files already made)
 python3 "$HERE/place27.py"       # 4. 2027 promo pages and the places file
 (cd "$HERE" && python3 tl_feed.py --all)   # 5. one timeline per artist (reads the artist pages made in step 3)
 python3 tools/site_src.py build  # 6. index.html and pages/*.js from src/ (Site Build's tool)
@@ -32,5 +33,6 @@ if [ -n "${PK_NOTES_ONLY:-}" ]; then
   git checkout -- lx/arc.html lx/arc_first.json lx/watch_eps.json lx/series_reels.json lx/series_eight.json lx/arc_series.json lx/discoveries_list.json lx/discoveries_series.json lx/index.json \
     tools/lineup_2027_r1/index.html tools/lineup_2027_r1/img/reels $B/stream/epic_playlists_picks.csv $B/stream/episodes_no_picture.csv $B/stream/fullset_photo_swaps.csv \
     $B/stream/session_one_per_artist_dec23.csv $B/stream/facecrop_cache.json $B/ledger/series_reels_swaps.csv $B/roster_log.json
+  node "$HERE/arc_first.js"   # the first photo each page asks for, from the pages as they now are
 fi
 echo "build_all: done"

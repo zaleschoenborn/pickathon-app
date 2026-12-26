@@ -24,6 +24,12 @@
     if (key === 'arc') { var i = window.__sxHero; if (i == null) { i = 0; try { var k = localStorage.getItem('pk-sx-hero'); i = k == null ? 0 : (+k + 1) % f.length; } catch (e) {} } f = f[i]; if (!f) return; }
     var im = new Image(); im.fetchPriority = 'high'; im.src = f[window.innerWidth < 700 ? 0 : f.length - 1]; ASKED[key] = im;
   }
+  /* a cover photo can carry its own tall file for a phone (data-p) and the face point in it (data-pf): put in place before the page is drawn (sharp27.py) */
+  function phoneCovers(html) {
+    return window.innerWidth >= 700 ? html : html.replace(/<img class="ss-ph[^>]* data-p="([^"]+)"[^>]*>/g, function (t, p) {
+      var f = / data-pf="([^"]+)"/.exec(t); t = t.replace(/((?: |data-)src=")[^"]*/, '$1' + p); return f ? t.replace(/( data-fc=")[^"]*/, '$1' + f[1]) : t;
+    });
+  }
   function holdTiles(html) { return html.indexOf('class="ss-ph on"') < 0 ? html : html.replace(/<img loading="lazy" src="/g, '<img loading="lazy" data-lzs="'); }
   function freeTiles(root) {
     var im = root.querySelector('.ss-op .ss-ph.on'), held = root.querySelectorAll('img[data-lzs]'), Q = [], ev = ['scroll', 'pointerdown', 'wheel', 'keydown'];
@@ -450,7 +456,7 @@
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' + css + '\n.phone{max-width:none;margin:0;padding-bottom:32px;min-height:0;background:transparent}.screen{display:block}'
       + '.lx-bk{display:flex;align-items:center;min-height:52px;padding:4px 8px;background:var(--ground);border-bottom:1px solid var(--line)}.lx-bk-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 4px;border-radius:4px;font:700 16px var(--text);color:var(--cream)}.lx-bk-b svg{width:22px;height:22px}.lx-bk-b:hover,.lx-bk-b:focus-visible{color:var(--gold);outline:none}@media (min-width:1000px){.lx-bk{display:none}}'
-      + FPCSS + '</style><div class="phone">' + holdTiles(html) + '</div>'; freeTiles(root); host.style.minHeight = '';
+      + FPCSS + '</style><div class="phone">' + holdTiles(phoneCovers(html)) + '</div>'; freeTiles(root); host.style.minHeight = '';
     if (STAND && (key === 's27' || key === 'y' + (window.__pkMode || {}).standin)) standIn(root, String(window.__pkMode.standin));
     host._k = key; wire(root); starBridge(root); try { fitWatch(root); } catch (e) {} try { widgets(root); } catch (e) { if (window.console) console.error('lx widgets', e); } runInline(root, html);
     if (LASTK !== key) { LASTK = key; toTop(); }

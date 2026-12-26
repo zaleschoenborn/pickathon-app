@@ -181,7 +181,9 @@
   }
   function place(f) {
     if (!f.op.offsetHeight) return;
-    f.sc = box(f); var st = f.sc ? Math.max(0, (hd || 89) - Math.round(f.sc.getBoundingClientRect().top)) + 'px' : ''; if (f.st !== st) { f.st = st; if (st) f.B.style.setProperty('top', st, 'important'); else f.B.style.removeProperty('top'); }
+    f.sc = box(f); var st = f.sc ? Math.max(0, (hd || 89) - Math.round(f.sc.getBoundingClientRect().top)) + 'px' : ''; if (f.st !== st) { f.st = st; [f.B, f.op].forEach(function (e) { if (st) e.style.setProperty('top', st, 'important'); else e.style.removeProperty('top'); }); }
+    /* the page scrolls inside its own box (an iPad on its side): the cover fills that box, less the sheet's 72px edge, so its words clear the app's tabs */
+    var ht = f.sc && f.op.classList.contains('cv') ? 'calc(' + (f.sc.clientHeight - parseInt(st, 10) - 72) + 'px - var(--d1b,0px))' : ''; if (f.ht !== ht) { f.ht = ht; if (ht) f.op.style.setProperty('height', ht, 'important'); else f.op.style.removeProperty('height'); }
     [].forEach.call(f.op.querySelectorAll('.ss-r .ssn'), function (n) { var v = n.getBoundingClientRect().bottom > f.op.getBoundingClientRect().bottom - 14 ? 'hidden' : ''; if (n.style.visibility !== v) n.style.visibility = v; });
     var o = f.op.getBoundingClientRect(), c = f.C.getBoundingClientRect();
     var cb = Math.round(o.bottom - c.top + 26) + 'px'; if (f.cb !== cb) { f.cb = cb; f.op.style.setProperty('--d1c', cb); }
@@ -193,7 +195,7 @@
     if (f.on !== on) { f.on = on; f.B.classList.toggle('d1on', on); f.B.classList.toggle('ds-stuck', on); }
     if (f.up !== up) { f.up = up; f.B.classList.toggle('d1up', up); }
     /* the cover: how far the sheet has travelled, 0 at rest to 1 over its first 170px; the bar fills in and the tiles take their color with it */
-    var rest = window.innerHeight - 72, cv = Math.max(0, Math.min(1, (rest - r.top) / 170)), cz = Math.round(cv * 100) / 100;
+    var rest = (f.sc ? Math.round(f.sc.getBoundingClientRect().bottom) : window.innerHeight) - 72, cv = Math.max(0, Math.min(1, (rest - r.top) / 170)), cz = Math.round(cv * 100) / 100;
     if (f.cv !== cz) { f.cv = cz; f.lu.style.setProperty('--cv', cz); f.B.classList.toggle('cv0', cz === 0); f.lu.classList.toggle('cv1', cz === 1); }
   }
   function pass() { L = L.filter(function (f) { return f.op.isConnected; }); L.forEach(move); }

@@ -27,6 +27,8 @@ for k, a in d['artists'].items():   # the site's own promo videos fill the rest
 
 VN = {'woods': ['Woods', 'Woods Stage'], 'galaxy': ['Galaxy Barn'], 'lucky': ['Lucky Barn', 'Workshop Barn'], 'paddock': ['Paddock', 'Paddock Stage'], 'grove': ['Grove'],
       'cherryhill': ['Cherry Hill'], 'windmill': ['Windmill']}
+# Dec 26 (video_catalog-245): rough cuts and fragments still in data.json; only acts with another good film that summer are listed
+BAD = {r['id'] for r in csv.DictReader(open(B + 'stream/not_usable_site_data_dec26.csv', encoding='utf-8'))}
 pb_files = sorted(f for f in os.listdir(os.path.join(ROOT, 'i')) if f.startswith('pk-pb-'))
 hoods = {}
 def owns(B, b, n):
@@ -90,7 +92,7 @@ for hid, h in d['hoods'].items():
             r['ph'] = ['i/' + f for f in pb_files if f.startswith('pk-pb-%s-%s-' % (hid, y))]
             if (h.get('hy') or {}).get(y): r['ph'].insert(0, h['hy'][y])
             r['ph'] += [p['i'] for p in ph if p['y'] == y and p['i'] not in r['ph']]
-        vids = [v for v in d.get('videos') or [] if v.get('vn') in (r.get('vn') or VN.get(hid, [])) and str(v.get('y')) == y]
+        vids = [v for v in d.get('videos') or [] if v.get('vn') in (r.get('vn') or VN.get(hid, [])) and str(v.get('y')) == y and v['id'] not in BAD]
         r['mu'] = [{'u': ('https://www.youtube.com/watch?v=' + v['id']) if not v.get('vm') else 'https://vimeo.com/' + v['vm'] + ('/' + v['vh'] if v.get('vh') else ''),
                     'a': v.get('a') or '', 's': v.get('s') or '', 'y': y, 'th': v.get('th') or ''} for v in vids if v.get('f') != 1][:40]
     hoods[hid] = {'n': h.get('n') or hid, 't': h.get('t') or '', 'hook': h.get('hook') or '', 'ic': h.get('icw') or '', 'ph': ph[:12],
