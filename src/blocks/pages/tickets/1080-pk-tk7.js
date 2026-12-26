@@ -1157,6 +1157,9 @@
                   return !(U.on && U.on[d]);
                 });
               if (!raw.length || !add.length) return '';
+              /* Dec 26 (Zale 10:35, site_qa-112): Thursday, Saturday and Sunday stays the 4-Day. A Thursday ticket plus a 2-Day would cost less,
+                 so this mix says what the 4-Day adds and never that it is the cheaper way. */
+              if (raw.join() === 'dthu,dsat,dsun') return '<p class="t8-pm">Your 4-Day also gets you Friday and tent camping.</p>';
               var sep = raw.reduce(function (t, d) {
                   return t + unit(d);
                 }, 0),
@@ -3143,7 +3146,7 @@
             'MAX routes change; check <a href="https://trimet.org" target="_blank" rel="noopener">trimet.org</a> for 2027 service.',
           ],
         ],
-        ['Hours', 'When it runs', ['Runs until about 2 am, Thursday to Sunday. Exact 2027 hours come with the guide.', 'The trains stop sooner: the last ones leave Lents about 12:30 am. Be on a shuttle by midnight, or plan on a rideshare.']],
+        ['Hours', 'When it runs', ['Be on our shuttle by midnight to make the last train. Staying later? Plan on a rideshare.', 'Exact 2027 hours come with the guide.']],
       ],
       map: 'i/tk7/map_farmhouse.webp',
       mapnote: 'The shuttle drops you at the Farmhouse, the front gate.',
@@ -3238,7 +3241,8 @@
           'Coming in each day',
           [
             'Drive: park at the Welcome Lot and ride the free shuttle in. The shuttle runs until 2 am, so you can stay for the late sets.',
-            'No car needed: stay near a MAX stop, ride to Lents Town Center and take the Pickathon Shuttle in. Or rideshare to the Farmhouse.',
+            'No car needed: rideshare to the Farmhouse, or stay near a MAX stop, ride to Lents Town Center and take the Pickathon Shuttle in. Be on our shuttle by midnight to make the last train.',
+            'No Pickathon shuttle goes to the hotels.',
             '<a href="#/plan/sleep/hotel" data-a="trip">Where to stay, in Plan your trip →</a>',
           ],
         ],
@@ -3478,7 +3482,7 @@
         tent: [['Where', 'Lush and Wild Camps'], ['Price', 'Included'], ['Bring', 'Your own tent']],
         south: [['Where', 'Across from the gate'], [VN[vt] + ' site', money(unit(VEH.south[vt]))], ['Power', vt ? 'Included' : 'Vans and RVs']],
         willow: [['Where', 'Half a mile out'], [VN[vt] + ' site', money(unit(VEH.willow[vt]))], ['Power', vt ? 'Add-on' : 'Vans and RVs, add-on']],
-        none: [['Where', 'Hotels nearby'], ['Parking', 'Welcome Lot'], ['Shuttle', 'Until about 2 am']],
+        none: [['Where', 'Hotels nearby'], ['Parking', 'Welcome Lot'], ['Lot shuttle', 'Until about 2 am']],
         park: [['Where', 'The Welcome Lot'], ['Weekend', money(unit('wpark')) + ' a car'], ['Shuttle', 'Free, until 2 am']],
         shuttle: [['From', 'Lents Town Center'], ['Pass', money(unit('shuttle')) + ' a rider'], ['Rides', 'Unlimited']],
         bike: [['Route', 'Springwater Corridor'], ['Pass', 'Free'], ['Bikes', 'A corral at the gate']],
