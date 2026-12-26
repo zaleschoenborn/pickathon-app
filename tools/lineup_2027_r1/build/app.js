@@ -591,7 +591,7 @@
     var cards = Array.prototype.slice.call(lu.querySelectorAll('.ss-c')), sel = lu.querySelector('.ss-sel'), b = lu.querySelector('.ss-pg b'), tot = lu.querySelector('.ss-pg i'), fl = lu.querySelector('.ss-tr i');
     var op = lu.parentNode && lu.parentNode.querySelector('.ss-op'), ring = op && op.querySelector('.ss-ring'), y = lu.dataset.y;
     function vis() { return cards.filter(function (x) { return !x.hidden; }); }
-    function prog() { if (!lu.isConnected) return; var v = vis().filter(function (x) { return lu.classList.contains('ss-lu27') || x.dataset.u; }), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
+    function prog() { if (!lu.isConnected) return; var v = vis().filter(function (x) { return lu.classList.contains('ss-lu27') || x.dataset.u; }), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); /* write only what changed: this runs on every frame of a scroll, and the bar repaints when these move (Dec 26) */ var kv = k + '/' + v.length; if (prog._k === kv) return; prog._k = kv; b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
     var chips = Array.prototype.slice.call(lu.querySelectorAll('.lu27')), dd = lu.querySelector('.ss-dd');
     function apply() {
       // Dec 11 (2027 prototype): one lineup at a time (chips, Music first); the style picker only filters Music
