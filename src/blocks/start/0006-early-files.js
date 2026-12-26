@@ -37,6 +37,11 @@
   else if (/^tickets$/.test(hash)) {
     early('pages/tickets-home.css' + v, 'style');
     early('pages/tickets.js' + v, 'script');
+  } else if (/^tickets\//.test(hash)) {
+    // a step of the order (days, travel...): the full styles, the code, and on the first step its photo (IMG.hero in 1080-pk-tk7.js)
+    early('pages/tickets.css' + v, 'style');
+    early('pages/tickets.js' + v, 'script');
+    if (/^tickets\/days$/.test(hash) && Math.min(screen.width, screen.height) < 600) early('pp/i/ppl/tk-j1-cherryhill.webp', 'image');
   } else if ((m = /^(plan|about-us|get-involved|partners|build)(\/|$)/.exec(hash))) {
     var group = { plan: 'plan', 'about-us': 'about' }[m[1]] || 'getinv'; // Plan, About, Join us: the shared cover page and the page's own code
     early('pages/cover.css' + v, 'style');
