@@ -2234,10 +2234,16 @@ window.pkClimbRank = function (C, dd) {
           '</div>' +
           '<button type="button"' +
           ti +
-          ' class="h2-cc-t" data-h2="barch" data-i="' +
+          /* the whole card plays, words and ring too (Zale Dec 25 20:41); only a card with nothing to play opens the archive */
+          ' class="h2-cc-t" data-h2="' +
+          (a.vu ? 'bph' : 'barch') +
+          '" data-i="' +
           i +
           '" aria-label="' +
-          esc(a.n + ', ' + a.kind + ', Pickathon ' + a.y + '. See ' + a.n + ' in the archive') +
+          esc(
+            a.n + ', ' + a.kind + ', Pickathon ' + a.y + '. ' +
+              (a.vu ? (/^Listen/.test(a.vt || '') ? 'Listen' : 'Watch') : 'See ' + a.n + ' in the archive')
+          ) +
           '">' +
           '<span class="h2-cc-k">' +
           (function (k) {
@@ -2259,7 +2265,7 @@ window.pkClimbRank = function (C, dd) {
           esc(a.y) +
           '</span>' +
           '</article>'
-        ); /* Zale Nov 21: the hidden Explore all Discoveries link on each card is gone; the card's photo plays and its words open the artist */ /* Zale Nov 15: the way to all of them sits on the card, lower right, like Explore <neighborhood> */
+        ); /* Zale Nov 21: the hidden Explore all Discoveries link on each card is gone; the card's photo plays (Dec 25: and so do its words) */ /* Zale Nov 15: the way to all of them sits on the card, lower right, like Explore <neighborhood> */
       })
       .join('');
     L.forEach(function (z) {
@@ -4396,8 +4402,25 @@ window.pkClimbRank = function (C, dd) {
   function sndPlace(c) {
     ccFit(c);
   }
+  /* Dec 25 (Zale's screenshot, 20:41): the ring floated halfway up the card. The cards change height without a window resize (the mini player
+     opening or closing), so each card is watched and refitted in the same frame its height changes. */
+  var ccRO;
   function ccFitAll() {
-    $$('.h2-s5 .h2-cc', root).forEach(ccFit);
+    if (!ccRO && window.ResizeObserver)
+      ccRO = new ResizeObserver(function (es) {
+        es.forEach(function (e) {
+          var h = Math.round(e.contentRect.height),
+            w = Math.round(e.contentRect.width);
+          if (!h || (e.target._fh === h && e.target._fw === w)) return;
+          e.target._fh = h;
+          e.target._fw = w;
+          ccFit(e.target);
+        });
+      });
+    $$('.h2-s5 .h2-cc', root).forEach(function (c) {
+      ccFit(c);
+      if (ccRO) ccRO.observe(c);
+    });
   }
   function hasSound(v) {
     try {
@@ -5575,14 +5598,6 @@ window.pkClimbRank = function (C, dd) {
       XPF || ''; /* the place opens inside the chosen experience (Back to Music at Pickathon), design_home-34 */
     go('hood', { h: k });
   }
-  function onRing(b, e) {
-    var card = b.closest('.h2-cc'),
-      ring = card && card.querySelector('.h2-ring'),
-      r = ring && ring.getBoundingClientRect();
-    if (!r || !r.width || !e.clientX) return false; /* a key press on the words has no point: it opens the archive, as its label says */
-    var pad = 6;
-    return e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad;
-  }
   function onClick(e) {
     var b = e.target.closest ? e.target.closest('button,[data-h2]') : null;
     if (!b) return;
@@ -5649,8 +5664,7 @@ window.pkClimbRank = function (C, dd) {
       var sl = $('.h2-s5', root),
         ba = sl && sl._L && sl._L[+b.getAttribute('data-i')];
       if (!ba) return;
-      /* the play ring sits over the card's words, which open the archive; a tap on the ring itself plays (Zale Dec 25 20:07) */
-      if ((a === 'barch' && !onRing(b, e)) || !ba.vu) {
+      if (a === 'barch' || !ba.vu) {
         toArchive(ba.n);
         return;
       }
