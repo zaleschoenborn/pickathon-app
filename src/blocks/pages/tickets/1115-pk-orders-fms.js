@@ -68,6 +68,7 @@
     discount: function (id, code) {
       return call('POST', '/orders/' + encodeURIComponent(id) + '/discount', { code: code }).then(function (r) {
         if (r._status === 409 && r.expired) return { expired: true };
+        if (r.paymentTaken) return { taken: true, error: r.error || '' };
         if (r.codeInvalid || r.codeNotForOrder || r.codeUsedUp) return { codeError: r.error || 'That code can’t be used on this order.' };
         return hold(r);
       });
@@ -104,6 +105,7 @@
           if (r.incomplete || r.address) return r;
           if (r.ok) return { ok: true, orderNumber: r.orderNumber };
           if (window.pkStripe.reset) window.pkStripe.reset(); // a wallet payment method that failed is not reused
+          if (r.paymentTaken) return { ok: false, taken: true, error: r.error || '' }; // Dec 26 (platform-54): the bank already paid this order for another amount
           if (r.auth) return r;
           if (r._status >= 500 || !r._status) throw new Error(r.error || 'server');
           if (r._status === 409 && r.expired) return { ok: false, expired: true };

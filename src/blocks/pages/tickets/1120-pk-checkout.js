@@ -679,7 +679,7 @@ if (!window.pkOrders)
       $('#co-live').textContent = 'Two minutes left on your hold.';
     }
     if (!late) saidLate = false;
-    if (s <= 0 && !S.expired && !S.busy) expired();
+    if (s <= 0 && !S.expired && !S.busy && !S.taken) expired();
   }
   /* the hold: started, read back after a reload, or made again after it ended. Always through window.pkOrders. */
   function request(from) {
@@ -814,6 +814,11 @@ if (!window.pkOrders)
         if (r.expired) {
           codeSay('');
           expired();
+          return;
+        }
+        if (r.taken) {
+          codeSay('');
+          declined(r);
           return;
         }
         if (r.codeError) {
@@ -972,15 +977,21 @@ if (!window.pkOrders)
     } else if (r.invalid) {
       h = 'Check your details. Nothing was charged.';
       b = (w || 'Something in the form needs a fix.') + ' Your passes are still held.';
+    } else if (r.taken) {
+      /* Dec 26 (platform-54): Stripe already took a payment for this order, so this never says "nothing was charged" and Pay stays off */
+      S.taken = true;
+      h = 'A payment for this order already went through.';
+      b = 'Please don\u2019t pay again. Check your email or My Pickathon for your passes. Not there? Write to <a href="mailto:info@pickathon.com">info@pickathon.com</a> and we\u2019ll sort it out.';
+      p.disabled = true;
     } else if (r.unsure) {
       h = 'We couldn\u2019t confirm your payment.';
       b =
         'The connection dropped before the ticket office answered. Don\u2019t pay again yet: check your email or My Pickathon in a few minutes. <button type="button" class="tk-pill tk-pill-sm" data-a="paycheck" style="margin-top:8px">Check again</button>';
       p.disabled = true;
     }
-    d.innerHTML = '<b>' + h + '</b>' + (r.unsure ? b : K.esc ? K.esc(b) : b);
+    d.innerHTML = '<b>' + h + '</b>' + (r.unsure || r.taken ? b : K.esc ? K.esc(b) : b);
     d.hidden = false;
-    title('Payment not taken · Checkout');
+    title(r.taken ? 'Already paid · Checkout' : 'Payment not taken · Checkout');
     try {
       d.scrollIntoView({ block: 'center' });
       d.focus();
