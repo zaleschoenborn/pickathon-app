@@ -360,6 +360,7 @@
         S.soon.rows.map(function (r) {
           return '<button type="button" class="gi-b gi-row" data-gi="go" data-v="' + esc(r[2]) + '"><span><b>' + esc(r[0]) + '</b>' + esc(r[1]) + '</span>' + ico('next', 18) + '</button>';
         }).join('') +
+        '<button type="button" class="ds-news-btn" data-news="join">Hear when it opens</button>' +   /* the one newsletter sign-up, start/0021 (Zale Dec 25) */
         '<div class="gi-links">' + S.soon.more.map(function (r) { return '<button type="button" class="gi-b gi-link" data-gi="go" data-v="' + esc(r[1]) + '">' + esc(r[0]) + '</button>'; }).join('') + '</div>'
     );
   }
