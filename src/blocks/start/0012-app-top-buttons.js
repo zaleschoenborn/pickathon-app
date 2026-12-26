@@ -206,7 +206,7 @@
     'html.pk-apptop .pkpl-fbb[aria-label="Tickets"]{display:none!important}' +
     'html.pk-apptop .pkpl-fbr{margin-right:104px!important}';
   /* Watch draws in a shadow root: its search field is the search, so it ends short of the shared tickets button */
-  var SH = '.sx-top .sx-sf{margin-right:52px!important}' +
+  var SH = '#arc:not([data-view=search]) .sx-top .sx-sf{margin-right:52px!important}#arc[data-view=search] .sx-top .sx-sf{flex:1 1 0;min-width:0}#arc[data-view=search] .sx-top .sx-cancel{margin-right:44px;flex:none}' +
     /* Zale Dec 21 09:09 (header rules, "build all four"): on a page inside Watch or the Lineup (a series, channel, artist or search
        view) the picture runs up under the header. The view's own grey search band and its "Home" back bar go: the one solid Back disc
        (top left) steps back inside the view, and search is the disc on the right. The full search bar stays only on Watch's front page. */

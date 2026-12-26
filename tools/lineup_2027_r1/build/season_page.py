@@ -94,6 +94,15 @@ def sty(n, y):
         if len(_a) == 1: v = _STY.get((next(iter(_a)), str(y)))
     if v is None: _STY_MISS.add((n, str(y))); return []
     return list(v)   # Dec 19 (ds-696): Lineup's own order, so the first style is the act's main one (Hudson Freeman: Folk first, not Rock)
+# Dec 26 (user_testing-99): 2007 and 2008 had no photo on the cover and three to seven tiles under a bill of 35. Photo Catalog holds pictures of those
+# summers (stream/early_photos_dec26.csv: act, pho_id, face, picture). On every summer an act with no picture gets a tile in type, in the summer's own
+# colors, so the wall and its count are the whole bill (design_studio-1352: '3 acts' under a list of 38).
+_noThe = lambda n: re.sub(r'^the', '', _canon(n))
+_EARLY = {(r['year'], _noThe(r['act'])): r for r in csv.DictReader(open(os.path.join(ROOT, 'stream/early_photos_dec26.csv'), encoding='utf-8'))}
+_EARLY_Y = {k[0] for k in _EARLY}
+def _type_ink(P):
+    """the summer's color that reads on its band: light, then warm, then paper (4.5 to 1 or better)"""
+    return next((P[k] for k in ('light', 'warm', 'paper') if P.get(k) and _gcr(P[k], P['band']) >= 4.5), '#F2EDE3')
 def season_page(y):
     P = d['yearBrand'][y]; yp = d['yearPhotos'].get(y, {})
     allb = d['yearBill'][y]; music = [x for x in allb if not x.get('c')]
@@ -102,17 +111,23 @@ def season_page(y):
     # cards: every music act of the summer with a photo of that summer
     acts = []
     for a in music:
-        p = ph(a) or ARCHF.get((_canon(a['n']), y), '')
-        if not p or 'poster' in p: continue
+        e = _EARLY.get((y, _noThe(a['n'])))
+        p = e['picture'] if e else ph(a) or ARCHF.get((_canon(a['n']), y), '')
+        if not p or 'poster' in p:
+            if any(_canon(b['n']) == _canon(a['n']) for b in acts): continue   # billed twice in the list
+            p = ''
         u = year_clip(a['n'], y)
         _s7 = sty(a['n'], y)
-        acts.append({'a': a, 'n': a['n'], 'm': a.get('m') or 0, 'g': (_s7[0] if _s7 else ''), 'ga': '|'.join(_s7), 'p': p, 'u': u, 's': _series(u),
+        acts.append({'a': a, 'n': a['n'], 'm': a.get('m') or 0, 'g': (_s7[0] if _s7 else ''), 'ga': '|'.join(_s7), 'p': p, 'u': u, 's': _series(u), 'tp': e and e['tile_pos'],
                      'l': _YRL.get((_k0(a['n']), str(y))) or _rline(a['n'], y, a['k']) or _bio(a['n'], y, a.get('k')) or ''})
-    order = _sudoku(acts)
+    order = _sudoku([x for x in acts if x['p']]) + [x for x in acts if not x['p']]   # the names in type follow the pictures, in bill order
     playable = [x for x in order if x['u']]
     q = ';;'.join('%s|%s · Pickathon %s' % (x['u'], x['n'], y) for x in playable)
     # the reel: the summer's top six by today's magnitude (the year reel's photos)
     sl = [s for s in YREEL.get(y, []) if s.get('i')][:6]
+    if y in _EARLY_Y:
+        _by = {_noThe(x['n']): x for x in acts}
+        sl = [{'i': r['picture'], 'raw': r['picture'], 'n': _by[k]['n'], 'clip': _by[k]['u']} for (yy, k), r in _EARLY.items() if yy == y and r['cover'] == '1' and k in _by]
     if not sl:
         sl = [{'i': img(x['p'], 1100, 80), 'raw': x['p'], 'n': x['n'], 'clip': x['u']} for x in sorted(acts, key=lambda x: -x['m'])[:6]]
     # Dec 11 17:10 (Zale): the year's normal brand art, not the circle icon
@@ -227,8 +242,9 @@ def season_page(y):
           '<select class="ss-sel"><option value="">All styles</option>%s</select></label><p class="ss-note">Playing all %d artists, one song each, filmed on the farm. Tap a name for their story.</p>'
           '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div></div><div class="ss-q">%s</div></section>') % (
           y, y, ''.join('<option>%s</option>' % E(g) for g in gs), len(acts), len(acts),   # Dec 21 (Zale via ds-917): every act on the year's lineup counts, video or not
-          ''.join('<a class="ss-c" href="#" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
-              E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', img(x['p'], 480, 72), fpos(x['p'], FOC), E(x['n']), E(x['l'])) for x in order))
+          ''.join('<a class="ss-c" href="#" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s>%s<span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
+              E(x['ga']), _aslug(x['n']), E(x['n']), y, ((' data-u="%s"' % E(x['u'])) if x['u'] else '') + ('' if x['p'] else ' data-p="tools/lineup_2027_r1/%s"' % img('i/y%s-poster.webp' % y[2:], 1000, 78)),   # no picture: the player's window shows that summer's poster
+              ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(x['p'], 700 if x['tp'] else 480, 72), x['tp'] or fpos(x['p'], FOC))) if x['p'] else '<span class="ss-ty" style="background:%s;color:%s">%s</span>' % (P['band'], _type_ink(P), E(x['n'])), E(x['n']), E(x['l'])) for x in order))
     h += _ser_json('lu%s' % y, y, len(acts)) + _bill_json(music)
     return h
 

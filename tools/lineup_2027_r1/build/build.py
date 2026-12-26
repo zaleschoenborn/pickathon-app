@@ -10,7 +10,11 @@ REPO = os.path.abspath(ROOT + '../../../') + '/'
 APP = os.environ.get('PK_APP', REPO)
 if not APP.endswith('/'): APP += '/'
 LOGOS = os.path.abspath(ROOT + '../art/logos_nov20') + '/'   # Artwork's final year logos (site_ready_nov20), used until Site Build puts them in i/
-d = json.load(open(APP + 'data.json'))
+# an act's current name (stream/renamed_acts.csv) is put on by rename_acts.py as the last step. Lineup's roster, the class table and the stories
+# still join on the earlier one, so the site data is read with it here.
+_rawd = open(APP + 'data.json', encoding='utf-8').read()
+for _r0 in __import__('csv').DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stream/renamed_acts.csv'), encoding='utf-8')): _rawd = _rawd.replace(_r0['now'], _r0['was'])
+d = json.loads(_rawd)
 # Dec 6 (video_catalog-57): drop site clips the live Video Ledger marks not usable (fragments, raw cuts), unless the same video id has a usable row
 def _vidkey(u):
     u = str(u or ''); m = re.search(r'(?:v=|youtu\.be/)([A-Za-z0-9_-]{11})', u) or re.search(r'vimeo\.com/(\d+)', u)

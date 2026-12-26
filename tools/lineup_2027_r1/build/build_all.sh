@@ -37,4 +37,5 @@ if [ -n "${PK_NOTES_ONLY:-}" ]; then
   node "$HERE/arc_first.js"   # the first photo each page asks for, from the pages as they now are
 fi
 python3 "$HERE/rename_acts.py"      # acts that go by a new name show it everywhere
+python3 tools/ds_colors.py > /dev/null    # colors read from the shared tokens (Site Build)
 echo "build_all: done"
