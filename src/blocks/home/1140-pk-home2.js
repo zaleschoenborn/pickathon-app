@@ -5589,6 +5589,10 @@ window.pkClimbRank = function (C, dd) {
   }
   function onClick(e) {
     var b = e.target.closest ? e.target.closest('button,[data-h2]') : null;
+    /* the whole band card plays: the ring, and any bare strip between the photo's button and the words, belong to no button of their own, and
+       closest() above finds the row behind the card instead (Zale Dec 25 20:13: every play symbol starts on the first tap; site_qa-83) */
+    var card = e.target.closest && e.target.closest('.h2-s5 .h2-cc');
+    if (card && (!b || !card.contains(b))) b = card.querySelector('.h2-cc-w') || b;
     if (!b) return;
     if (b.hasAttribute('data-h2tix')) {
       e.preventDefault();
