@@ -4,7 +4,7 @@
    These are only hints: the page still loads the files itself and gets the copy that is already on its way. An address here must match the
    one asked for there exactly, or the file comes down twice. Who asks for what:
      lx pages (Lineup, summers, Watch, series, artists)   lx/lx.js fetchText, src/blocks/lineup/0728-artist-bundles.js
-     Tickets (drawn as part of Home)                      src/blocks/app/1990-pk-pages-loader.js
+     Tickets (drawn as part of Home), Plan, About, Join us  src/blocks/app/1990-pk-pages-loader.js
    The Farm is left out on purpose: tried Dec 26, and it came up 0.3 s later. Its first screen already fills a slow phone's connection, and
    its early files held up index.html itself. Time any page you add here, three runs before and after. */
 (function () {
@@ -37,5 +37,10 @@
   else if (/^tickets$/.test(hash)) {
     early('pages/tickets-home.css' + v, 'style');
     early('pages/tickets.js' + v, 'script');
+  } else if ((m = /^(plan|about-us|get-involved|partners|build)(\/|$)/.exec(hash))) {
+    var group = { plan: 'plan', 'about-us': 'about' }[m[1]] || 'getinv'; // Plan, About, Join us: the shared cover page and the page's own code
+    early('pages/cover.css' + v, 'style');
+    early('pages/cover.js' + v, 'script');
+    early('pages/' + group + '.js' + v, 'script');
   }
 })();
