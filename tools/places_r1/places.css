@@ -3639,3 +3639,9 @@ html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz) svg.pkgl-prs{
 #pkgl .pkgl-ansr strong{margin:5px 0 4px;font:400 17px/1.12 'Pickathon 2014','Pickathon2014',var(--ds-font);letter-spacing:.03em;text-transform:uppercase;font-family:'Pickathon 2014'!important}
 #pkgl .pkgl-ansr small{font:400 15px/1.35 var(--ds-font);color:var(--ds-text-2)}
 #pkgl .pkgl-ansr small a{color:var(--ds-gold)}
+#pkgl .pkgl-frow .pkgl-rt em,#pkgl .pkgl-ftx em{display:block;font:700 15px/1.25 var(--ds-font);font-style:normal;color:var(--ds-gold)}
+#pkgl .pkgl-ftx em{margin-bottom:4px}
+#pkgl .pkgl-ftx strong{font-size:18px}
+#pkgl .pkgl-fone{margin:14px 20px 0;aspect-ratio:3/2;border-radius:12px;overflow:hidden}
+#pkgl .pkgl-fone img{display:block;width:100%;height:100%;object-fit:cover}
+#pkgl .pkgl-fone+.pkgl-ftx{border-top:0}
