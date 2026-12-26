@@ -78,7 +78,7 @@ window.__pkAboutStory = {
         ['i/about/press-folk-bitch-trio.jpg', 'Folk Bitch Trio, Cherry Hill', 'Graeme Harrison'],
         ['i/about/press-setting.jpg', 'Setting, Windmill', 'Justin Kent'],
         ['i/about/press-thee-sinseers.jpg', 'Thee Sinseers, Paddock', 'Norman Eder'],
-        ['i/about/press-paddock-night.jpg', 'Paddock at night', 'Norman Eder'],
+        ['i/about/press-grove.jpg', 'The Grove by day', 'Andy Meeks'],
         ['i/about/press-galaxy-barn.jpg', 'Galaxy Barn', 'Norman Eder'],
       ],
       y: '2026',
@@ -108,7 +108,7 @@ window.__pkAboutStory = {
     },
     home: {
       y: '2006–2019', t: 'Finding our home', s: 'Pickathon moves to Pendarvis Farm, and students start building stages.', badge: '06',
-      ph: 'i/farm27/pho-0004695.webp', alt: 'The Treeline Stage at night in 2017',
+      ph: 'i/about/era-home-2007.webp', alt: 'A string band playing to people on hay bales in the Woods, 2007',
       facts: [['2006', 'Pendarvis Farm'], ['2007', 'Three days'], ['2014', 'First Treeline Stage']],
       x: 'In 2006 Pickathon moved to Pendarvis Farm, and in 2007 it grew to three days. Portland State students designed and built the Treeline Stage starting in 2014, with a new design each year through 2019. The festival filmed its sets and shared them online.',
       go: [['The first summer here, 2006', 'route:past:y=2006'], ['Summer 2019', 'route:past:y=2019']],
