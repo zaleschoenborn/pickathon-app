@@ -28,7 +28,8 @@ window.__pkPlanCover = function (K) {
   function f(id, u) { return K.fee(id, 1, u || ''); }
 
   /* ---------- the page: photo, title, gold line, one sentence, gold button ---------- */
-  /* photos: i/plan/<topic>.webp for the cover, <name>-s.webp (360 wide) for a row; both cut from the site photo of the same place */
+  /* photos: i/plan/<topic>.webp for the cover, -p.webp upright for a phone, -s.webp (360 wide) for a row; all cut from the site photo of the same place */
+  function upright() { return innerWidth < 600 && innerHeight > innerWidth; }
   function T(t) {
     var g = K.trip(), m = mode();
     var X = {
@@ -67,7 +68,8 @@ window.__pkPlanCover = function (K) {
         t: 'The basics', g: 'One pass covers every stage', x: 'Almost every act plays twice, on two stages. Food is on the farm, and water is free.', b: 'See the basics'
       }
     };
-    return X[t];
+    var x = X[t]; if (upright()) { x.ph = x.ph.replace('.webp', '-p.webp'); x.pos = '50% 50%'; } /* a phone held upright gets the copy cut to what it shows */
+    return x;
   }
   var NAME = { days: 'Days', people: 'People', stay: 'Sleep', travel: 'Travel', extras: 'Extras', basics: 'Basics' };
   var ALL = [''].concat(ORDER);
@@ -245,7 +247,7 @@ window.__pkPlanCover = function (K) {
   /* ---------- the page: the shared Cover Page (0023) ---------- */
   var page = null;
   function answers(t) {
-    if (!t) return '<h2 class="cp-h pkp-head">What to plan</h2>' + rows(ORDER.map(function (k) { var x = T(k); return { ph: x.ph.replace('.webp', '-s.webp'), pos: x.pos, t: NAME[k], g: x.g, s: x.sub, to: '#' + k }; }));
+    if (!t) return '<h2 class="cp-h pkp-head">What to plan</h2>' + rows(ORDER.map(function (k) { var x = T(k); return { ph: x.ph.replace(/(-p)?\.webp$/, '-s.webp'), t: NAME[k], g: x.g, s: x.sub, to: '#' + k }; }));
     var L = LIST[t]();
     return '<h2 class="cp-h pkp-head">' + HEAD[t] + '</h2>' + (L.lead ? '<p class="cp-l">' + nd(L.lead) + '</p>' : '') + L.html + window.pkCoverPage.questions(L.questions);
   }
@@ -267,6 +269,9 @@ window.__pkPlanCover = function (K) {
   }
   /* off to another page: remember that the answers were open, so Back comes back to them and not to the photo */
   function leaveTo(to) { if (page && page.where() === 'list') K.at(topic, 'list'); K.go(to); }
+
+  /* the phone was turned: the other cut of the photo */
+  var was = upright(); addEventListener('resize', function () { if (upright() !== was) { was = !was; if (root && root.isConnected && window.__pkPlan2) window.__pkPlan2.refresh(); } });
 
   return {
     draw: function (el, t, c) {
