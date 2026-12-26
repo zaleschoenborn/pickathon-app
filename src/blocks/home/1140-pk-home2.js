@@ -903,12 +903,12 @@ window.pkClimbRank = function (C, dd) {
         );
       }).join('') +
       '</div><div class="h2-oh-g" aria-hidden="true"></div>' +
-      '<img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" decoding="async" aria-hidden="true">' +
+      '<img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" loading="lazy" decoding="async" aria-hidden="true">' +
       /* Zale, Nov 15: one button on the hero; Photo tour removed from Home */
       /* Dec 23 (Zale 16:07 and 16:20, design_studio-1166): Home's top row on phones: the logo, then the dates and the place on one line.
          It rides on the hero and scrolls away with it. Styles are in home-top-row (1146). The dates open Tickets; the place opens Plan
          your trip. */
-      '<div class="pg-home-toprow" data-h2="toprow"><img class="pg-home-toprow-logo" src="logo27-bat.png" alt="Pickathon 2027" width="700" height="260" decoding="async">' +
+      '<div class="pg-home-toprow" data-h2="toprow"><img class="pg-home-toprow-logo" src="logo27-bat-h.webp" alt="Pickathon 2027" width="504" height="187" decoding="async">' + /* the header's own logo file (504 wide, 3x here), so one download serves both; the bat above is hidden on phones and lazy, so phones never fetch it */
       '<p class="pg-home-toprow-ww"><button type="button" class="pg-home-toprow-when pkp-head" data-h2tix="1">Aug 5\u20138, 2027</button>' +
       '<button type="button" class="pg-home-toprow-where pkp-head" data-h2="toplan">Happy Valley, Oregon</button></p>' +
       '</div>' +
