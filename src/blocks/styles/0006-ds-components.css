@@ -184,56 +184,58 @@
 @container pkcard (max-width: 339px) { .ds-card-pad { padding: 16px; } }
 @container pkcard (min-width: 340px) { .ds-card-pad { padding: 22px; } }
 
-/* DRAWER (sheet): ONE look sitewide (Zale Dec 13). Every pull-up, bottom sheet, filter, picker, guide and ticket step uses this and nothing else.
-   Surface: bg-raised charcoal, one step lighter than the page. 1px line, no bottom edge, 24px top corners, soft shadow, handle on top. NO color band;
-   year brand lives only on year cards inside. Phone: full-width bottom sheet, up to 90% of the screen, scrolls inside, clears the home bar.
-   Tablet and desktop (768+): a centered panel 560px wide, 24px corners all round, same surface. Dimmer behind a modal drawer is .ds-sheet-dim.
-   Parts: .ds-sheet-grab (handle, first child on phone; hidden at 768+ unless the drawer is a pull-up), .ds-sheet-head (title row), .ds-sheet-title, .ds-sheet-x (44px close). */
-.ds-sheet-dim {
-  position: fixed; inset: 0; z-index: var(--ds-z-sheet);
-  display: flex; align-items: flex-end; justify-content: center;
-  background: rgba(18,14,16,.62);
+/* INFO SHEET: the one info pop-up for the whole site (Zale, Dec 25 2026: "Yes, Tickets' version everywhere"). Opened by pkInfoSheet.open() in
+   start/0019; no page writes its own. Phone: a bottom sheet, 85% of the screen at most. Computer (1024+): a side sheet, 480px, from the right.
+   X top left; one gold button at the foot. It explains something the visitor just tapped: never a page's main list (that is the Drawer on
+   Lineup, summers, Watch and the Farm), never music or video (the player). Replaces .ds-sheet (Dec 13), which no page used; do not bring it back. */
+.ds-info-dim { position: fixed; inset: 0; z-index: 2147483000; background: rgba(10,8,7,.62); opacity: 0; transition: opacity 220ms ease-out; }
+.ds-info-dim.in { opacity: 1; }
+.ds-info {
+  position: fixed; z-index: 2147483001; left: 0; right: 0; bottom: 0; box-sizing: border-box;
+  display: flex; flex-direction: column; max-height: min(85vh, 720px); max-height: min(85svh, 720px);
+  background: var(--ds-bg-deep); color: var(--ds-text); font-family: var(--ds-font);
+  border-radius: 18px 18px 0 0; box-shadow: 0 -18px 40px rgba(0,0,0,.55);
+  transform: translateY(100%); transition: transform 220ms ease-out;
 }
-.ds-sheet {
-  box-sizing: border-box; position: relative; width: 100%;
-  max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
-  padding: 0 var(--ds-gutter) calc(var(--ds-s5) + env(safe-area-inset-bottom, 0px));
-  background: var(--ds-bg-raised); color: var(--ds-text);
-  border: 1px solid var(--ds-line); border-bottom: 0;
-  border-radius: var(--ds-r-drawer) var(--ds-r-drawer) 0 0;
-  box-shadow: 0 -14px 36px rgba(0,0,0,.65);
+.ds-info.in { transform: none; }
+.ds-info-grab { flex: none; width: 100%; height: 19px; touch-action: none; }
+.ds-info-grab::before { content: ""; display: block; width: 40px; height: 5px; margin: 10px auto 0; border-radius: 3px; background: rgba(242,237,227,.3); }
+.ds-info-head { flex: none; display: flex; align-items: center; padding: 6px 16px 10px 20px; touch-action: none; }
+.ds-info .ds-info-x { position: relative; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(242,237,227,.3); border-radius: 50%; background: transparent; cursor: pointer; }
+.ds-info-x::before, .ds-info-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; border-radius: 1px; background: var(--ds-text); transform: translate(-50%,-50%) rotate(45deg); }
+.ds-info-x::after { transform: translate(-50%,-50%) rotate(-45deg); }
+.ds-info-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 4px 20px 20px; }
+.ds-info-body::-webkit-scrollbar { display: none; }
+.ds-info .ds-info-title { margin: 0; font: 400 30px/.95 var(--ds-font-display); letter-spacing: .02em; text-transform: uppercase; color: var(--ds-text); }
+.ds-info .ds-info-lead { margin: 8px 0 0; font: 400 15px/1.45 var(--ds-font); color: rgba(242,237,227,.88); }
+.ds-info-facts { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 14px; }
+.ds-info-facts > div { padding: 10px 10px 11px; border: 1px solid rgba(242,237,227,.14); border-radius: 10px; }
+.ds-info-facts span { display: block; font-size: 14px; font-weight: 700; color: rgba(242,237,227,.66); }
+.ds-info-facts b { display: block; margin-top: 4px; font-size: 15px; font-weight: 800; line-height: 1.2; }
+.ds-info-pics { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; height: 130px; margin-top: 14px; }
+.ds-info-pics.one { grid-template-columns: 1fr; }
+.ds-info .ds-info-photo, .ds-info .ds-info-map { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 10px; background: var(--ds-bg-media); }
+.ds-info-qs { margin-top: 16px; border-top: 1px solid rgba(242,237,227,.14); }
+.ds-info-q { border-bottom: 1px solid rgba(242,237,227,.14); }
+.ds-info .ds-info-qh { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 12px 2px; border: 0; background: none; color: var(--ds-text); font: 700 16px/1.3 var(--ds-font); text-align: left; cursor: pointer; }
+.ds-info-qh i { position: relative; flex: none; width: 14px; height: 14px; }
+.ds-info-qh i::before, .ds-info-qh i::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: rgba(242,237,227,.7); }
+.ds-info-qh i::after { transform: rotate(90deg); }
+.ds-info-q.open .ds-info-qh i::after { display: none; }
+.ds-info-qa { display: none; padding: 0 2px 14px; font-size: 15px; line-height: 1.5; color: rgba(242,237,227,.82); }
+.ds-info-q.open .ds-info-qa { display: block; }
+.ds-info-foot { flex: none; padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(242,237,227,.14); background: var(--ds-bg-media); }
+.ds-info .ds-info-go { display: block; width: 100%; height: 52px; border: 0; border-radius: 6px; background: var(--ds-gold); color: var(--ds-text-on-gold); font: 800 16px/1 var(--ds-font); cursor: pointer; }
+.ds-info button:focus-visible { outline: 2px solid var(--ds-text); outline-offset: 2px; }
+@media (min-width: 1024px) {
+  .ds-info { left: auto; top: 0; width: 480px; max-height: none; border-radius: 0; box-shadow: -20px 0 50px rgba(0,0,0,.55); transform: translateX(100%); }
+  .ds-info-grab { display: none; }
+  .ds-info-head { padding: 18px 20px 10px 24px; }
+  .ds-info-body { padding: 4px 24px 24px; }
+  .ds-info-pics { height: 150px; }
 }
-.ds-sheet::-webkit-scrollbar { display: none; }
-/* Handle: the bar is 56x5; the strip around it is the grab area (44px tall when it is a button). */
-.ds-sheet-grab {
-  display: block; position: relative; width: 100%; height: 28px; margin: 0; padding: 0; border: 0; background: none;
-}
-.ds-sheet-grab::before {
-  content: ""; position: absolute; left: 50%; top: 12px; width: 56px; height: 5px; margin-left: -28px;
-  border-radius: 3px; background: var(--ds-line-strong);
-}
-button.ds-sheet-grab { height: 44px; cursor: pointer; }
-button.ds-sheet-grab::before { top: 18px; }
-.ds-sheet-grab:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: -4px; border-radius: 12px; }
-/* Title row: title left, close right, one line each, never wraps under the X. */
-.ds-sheet-head { display: flex; align-items: center; gap: var(--ds-s3); min-height: 44px; margin: 0 0 var(--ds-s3); }
-.ds-sheet-title { flex: 1 1 auto; margin: 0; min-width: 0; font-size: var(--ds-fs-h3); line-height: var(--ds-lh-tight); font-weight: 800; color: var(--ds-text); }
-.ds-sheet-x {
-  flex: 0 0 auto; width: var(--ds-target, 44px); height: var(--ds-target, 44px); margin-right: -10px; padding: 0;
-  display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ds-text-2); cursor: pointer;
-}
-.ds-sheet-x:hover { background: var(--ds-hover); color: var(--ds-text); }
-.ds-sheet-x:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 0; }
-/* Motion: slides up 280ms; none for reduced motion. Add .ds-sheet-in once mounted. */
-.ds-sheet { transform: translateY(0); transition: transform 280ms cubic-bezier(.2,.7,.2,1); }
-@media (prefers-reduced-motion: reduce) { .ds-sheet { transition: none; } }
-@media (min-width: 768px) {
-  .ds-sheet-dim { align-items: center; }
-  .ds-sheet { width: min(560px, 92vw); max-height: 86vh; padding-top: var(--ds-s5); border: 1px solid var(--ds-line); border-radius: var(--ds-r-drawer); box-shadow: 0 24px 60px rgba(0,0,0,.65); }
-  .ds-sheet:not(.ds-sheet-pull) > .ds-sheet-grab { display: none; }
-}
-/* Old name from design_studio-197: the same drawer; kept so nothing breaks. */
-.ds-sheet.ds-sheet-float { }
+@media (max-height: 500px) and (max-width: 1023px) { .ds-info { max-height: calc(100vh - 16px); } }
+@media (prefers-reduced-motion: reduce) { .ds-info, .ds-info-dim { transition: none; } }
 
 /* Row: a line in a list (add-ons, settings, schedule). Whole row is the tap target. */
 .ds-row {
