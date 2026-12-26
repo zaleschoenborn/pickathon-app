@@ -7,7 +7,7 @@ window.__pkGetInvolved = {
     {
       k: 'work', name: 'Work', ph: 'ju-work-p', wide: 'i/getinvolved/worktrade.jpg', pos: '50% 14%', alt: 'A smiling crew member in a safety vest beside stacked lumber',
       gold: 'Earn your pass', text: 'Help build the festival or pack it up, and spend the weekend with us.', see: 'See how it works', ask: 'Tell me when it opens',
-      h: 'You give, you get',
+      h: 'The trade',
       rows: [
         ['You give', 'A few days of work', 'Before or after the festival.'],
         ['You get', 'A weekend pass', 'For the whole weekend.'],

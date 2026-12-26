@@ -43,8 +43,12 @@
     media: '<path d="M4 10h16v10H4z"/><path d="M7 10l10-6"/><circle cx="9" cy="15" r="2"/><path d="M14 14h3M14 17h3"/>',
     unsure: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
   };
-  /* a name is a picture in i/getinvolved. The examples (gi-) and the builds (bp-) have a small copy ending in -p, which phones load */
-  function src(k) { var f = k.indexOf('/') >= 0 ? k : 'i/getinvolved/' + k + '.webp'; return phone() && /\/(gi|bp)-[^/]+$/.test(f) ? f.replace('.webp', '-p.webp') : f; }
+  /* a name is a picture in i/getinvolved. Phones load a small copy: the examples (gi-) and builds (bp-) have one ending in -p; Home's artists and the Market crowd have theirs here */
+  function src(k) {
+    var f = k.indexOf('/') >= 0 ? k : 'i/getinvolved/' + k + '.webp';
+    if (!phone()) return f;
+    return f.replace(/(\/(?:gi|bp)-[^/]+)\.webp$/, '$1-p.webp').replace(/^i\/up-(\w+)\.jpg$/, 'i/getinvolved/gi-act-$1-p.webp').replace('i/bcard-market.jpg', 'i/getinvolved/gi-crowd-p.webp');
+  }
   function img(k, pos, alt) { return '<img src="' + esc(src(k)) + '" alt="' + esc(alt || '') + '" style="object-position:' + esc(pos || '50% 50%') + '" loading="lazy" decoding="async">'; }
   function phone() { return Math.min(screen.width, screen.height) < 600; }
 
@@ -251,6 +255,7 @@
     var el = document.getElementById('gi1') || document.getElementById('br1') || document.getElementById('bd1');
     if (!el) { root = page = null; return; }
     if (!data().hoods && !data().partners) return;
+    if (!window.pkCoverPage) { setTimeout(safe, 60); return; } /* the shared page may load after this file */
     var e = entry(), fit = e.r === 'partners' && by(S.worlds, e.fit) ? e.fit : '', want = OLD[e.want] || e.want, d = { partners: 'sponsor', build: 'build' }[e.r] || 'work';
     if (!by(S.topics, want)) want = d;
     var k = fit ? fit + '|' + (e.love || '') : 'join|' + (data().partners || []).length;
