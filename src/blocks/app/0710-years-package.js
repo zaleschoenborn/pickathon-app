@@ -981,11 +981,11 @@ class Component extends DCLogic {
         }
         return o;
       };
-      /* Pages that draw their first screen from data.rt.json alone: Home, the Farm's front, Tickets (part of Home) and (Dec 26) Lineup, past summers, Watch, series and
+      /* Pages that draw their first screen from data.rt.json alone: Home, the Farm's front, Tickets (part of Home), Plan, About and Join us, and (Dec 26) Lineup, past summers, Watch, series and
          artist pages. That last group is drawn by lx/lx.js, so they wait for that file: without it they flash "Couldn't load this page". */
       var hash = location.hash || '',
         drawnByLx = /^#\/(lineup|\d{4}|watch|series\/[a-z0-9_-]+|artist\/[a-z0-9_-]+)$/.test(hash),
-        firstFileIsEnough = !/^#\/?[^\/?#]/.test(hash) || /^#\/(neighborhoods|tickets)$/.test(hash) || drawnByLx,
+        firstFileIsEnough = !/^#\/?[^\/?#]/.test(hash) || /^#\/(neighborhoods|tickets)$/.test(hash) || /^#\/(plan|about-us|get-involved|partners|build)(\/|$)/.test(hash) || drawnByLx,
         lxReady = drawnByLx ? whenLxIsHere() : null;
       var core = getData('data.rt.json' /*PK_DATA*/),
         more = firstFileIsEnough ? null : getData('data.rt2.json');
