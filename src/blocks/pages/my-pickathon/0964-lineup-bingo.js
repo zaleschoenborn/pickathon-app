@@ -10,6 +10,7 @@
   var R4 = '#root#root#root#root :is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) ';
   var css =
     '#pk-bingo:empty{display:none}#pk-bingo{position:relative;margin:0 0 32px}#pk-friend,#pk-lead{position:relative}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-ph{position:absolute;z-index:0;left:-16px;right:-16px;top:-64px;height:420px;background:center 30%/cover no-repeat;pointer-events:none}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(43,38,40,.12),rgba(43,38,40,.38) 24%,rgba(43,38,40,.66) 45%,var(--ds-bg) 96%)}' +
+    '#pk-bingo .gone{min-height:340px;align-content:start}@media (min-width:1200px){#pk-bingo .gone{min-height:600px}}' + /* the photo is taller than two lines of words */
     ':is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-in{position:relative;z-index:1;display:grid;gap:14px;padding-top:52px}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-g,:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-a,:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-tk{width:100%;max-width:520px;box-sizing:border-box}' +
     R4 + '.bi-h{margin:0;color:var(--ds-text);text-transform:uppercase;font-family:var(--ds-font-display)!important;font-weight:400;font-size:38px;line-height:1.05;letter-spacing:.02em;text-shadow:0 2px 14px rgba(20,17,15,.8)}:is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-s{margin:6px 0 0;font-size:17px;line-height:1.35;color:var(--ds-text);text-shadow:0 1px 8px rgba(20,17,15,.9)}' +
     ':is(#pk-bingo,#pk-friend,#pk-lead,#pk-pal) .bi-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
@@ -278,7 +279,25 @@
   /* DRAFT, not legal wording until Pickathon's lawyer has read it; dates and the sponsor's address are still to come */
   var RULES =
     '<details class="bi-ru"><summary>The rules, draft 1</summary><p>No purchase necessary to enter or win. A ticket doesn’t improve your chances. One free entry a person. Open to US residents 18 and older; void where prohibited. Not open to Pickathon staff, anyone booked for or working on the 2027 lineup, or their households. You can change your card until entries close. After the lineup is out, one winner is drawn at random from every card with three in a row; if no card has a row, from the cards with the most right. The odds depend on how many cards qualify. The prize is two 2027 4-day passes. Instagram, Facebook and TikTok don’t sponsor or run this.</p></details>';
+  /* from the email's "Not you? Remove it": only the question, no game and nothing for sale */
+  function gone() {
+    var done = GONE === 'done';
+    return (
+      cover('crowd') +
+      '<div class="bi-in gone"><div class="bi-t"><div class="bi-h" role="heading" aria-level="2">' +
+      (done ? 'It’s removed' : 'Not your card?') +
+      '</div><p class="bi-s">' +
+      (done ? 'We won’t email you about it.' : 'Someone entered a bingo card with your email address.') +
+      '</p></div><div class="bi-a">' +
+      (ERR ? '<p class="bi-m er" role="alert">' + esc(ERR) + '</p>' : '') +
+      (done
+        ? '<button type="button" class="bi-l" data-bi="keep">Play lineup bingo →</button>'
+        : '<button type="button" class="bi-b" data-bi="gone">Remove it</button><button type="button" class="bi-l" data-bi="keep">Keep it</button>') +
+      '</div></div>'
+    );
+  }
   function html(me) {
+    if (GONE) return gone();
     var o = load(),
       n = o.c.filter(Boolean).length,
       LU = n === 8 ? lineup() : null, /* lineup day scores any full card */
@@ -308,7 +327,7 @@
           : '<p class="bi-m">' +
             (o.em ? 'We’ll email <b>' + esc(o.em) + '</b> your score when the lineup is out. ' : '') +
             /* once cards are really stored, only the emailed link can change one */
-            (stored() && !o.tk ? 'Check your email: your card’s link is there. Use it to change your card.' : '<button type="button" class="bi-l" data-bi="change">Change my card →</button>') +
+            (stored() && !o.tk ? 'Check your email for the link to your card. Use it to change your picks.' : '<button type="button" class="bi-l" data-bi="change">Change my card →</button>') +
             '</p>');
     else if (EDIT >= 0)
       h +=
@@ -353,6 +372,7 @@
   function stored() {
     return !!(window.__pkBingoSave && window.__pkBingoSave.on());
   }
+  var GONE = ''; /* the emailed "Not you? Remove it": the card's token while we ask, then 'done' */
   var BUSY = false;
   var MAIL = false,
     DRAFT = {},
@@ -444,6 +464,22 @@
         save(o);
       }
     }
+    if (k === 'keep') {
+      GONE = ERR = '';
+      return paint();
+    }
+    if (k === 'gone')
+      return window.__pkBingoSave.remove(GONE).then(
+        function () {
+          GONE = 'done';
+          ERR = '';
+          paint();
+        },
+        function (say) {
+          ERR = say;
+          paint();
+        }
+      );
     if (k === 'done') {
       if (o.c.filter(Boolean).length !== 8) return;
       if (!stored()) return lock(o.em, o.news);
@@ -533,6 +569,10 @@
     window.__pkBingoSave.fromLink().then(
       function (c) {
         if (!c) return;
+        if (c.remove) {
+          GONE = c.tk;
+          return paint();
+        }
         save({ c: c.c, wt: c.wt, tk: c.tk, lock: true });
         if (c.me)
           try {
