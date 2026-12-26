@@ -254,6 +254,7 @@
       moved = false,
       stopTap = false,
       tdn = 0,
+      pin = null /* Dec 26 (site_qa-90): what the finger landed on, when it is pinned to the screen */,
       lastScrollT = null;   /* Dec 22: this was read below but never declared, so a tap right after a scroll threw an error instead of being checked */
     var lastY = new WeakMap();
     window.addEventListener(
@@ -274,7 +275,7 @@
           return;
         lastScroll = Date.now();
         lastScrollT = t;
-        if (st) moved = true;
+        if (st && !pin) moved = true;
       },
       { capture: true, passive: true }
     );
@@ -290,6 +291,19 @@
            row that has been quiet for an eighth of a second when the finger lands has stopped, and the tap is meant. A tap that stops a
            flying page is dropped by the browser itself. */
         stopTap = Date.now() - lastScroll < 125 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target)));
+        /* Dec 26 (site_qa-90): on a cover, the drawer is still springing back 0.2 to 0.4 s after a small scroll, and that ate the tap on the
+           cover's own play ring, which never moved. Something pinned (sticky or fixed) inside the thing that scrolls doesn't move with it, so
+           its tap counts; the click below checks that it really stood still. */
+        pin = null;
+        if (Date.now() - lastScroll < 1200)
+          try {
+            for (var pe = e.composedPath(), k = 0; k < pe.length && pe[k] !== lastScrollT && pe[k].nodeType === 1; k++)
+              if (/^(sticky|fixed)$/.test(getComputedStyle(pe[k]).position)) {
+                pin = { el: pe[0], y: pe[0].getBoundingClientRect().top };
+                stopTap = false;
+                break;
+              }
+          } catch (x) {}
         tdn = Date.now();
       },
       { capture: true, passive: true }
@@ -309,7 +323,8 @@
           st = 0;
           return;
         }
-        var bad = moved || stopTap;
+        var bad = moved || stopTap || !!(pin && Math.abs(pin.el.getBoundingClientRect().top - pin.y) > 4);
+        pin = null;
         var pv =
           e.target && e.target.closest
             ? e.target.closest(
