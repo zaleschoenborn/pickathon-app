@@ -2509,6 +2509,8 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ap2f li.ap2-d{padding-bottom:20px!important}
 .ap2f li.ap2-d span{display:block;margin:-1px 0 0;font:700 14px/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#F2CF62}
 .ap2f li.ap2-d span:before{content:"Now playing "}
+/* a room step's year sits in the date column, like every other beat (page_rooms.py writes data-y) */
+.ap2f li.ap2-d[data-y]:after{content:attr(data-y);position:absolute;left:-100px;top:0;font:400 18px/1 var(--disp,'Pickathon 2014',sans-serif);color:var(--ds-gold)}
 .ap2f li.ap2-s{padding-bottom:26px!important}
 .ap2f li.ap2-s .ap2-c{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
 .ap2f li.ap2-s .ap2-cv{display:none!important}
