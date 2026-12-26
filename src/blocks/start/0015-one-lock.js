@@ -72,7 +72,6 @@
        itself (position: sticky) while the shelf slides over it. It used to scroll away and be pushed back by script on every scroll event, a frame late
        on a phone. The lock now reads how far the page has travelled from the cover's own place in the page (f.o0), not from where the cover is drawn. */
     '.s1op.cv.s1pin:not(#z#z#z#z){position:sticky!important;top:0!important}' +
-    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z)::before,.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z)::before{display:none}' +   /* one handle while it travels: the shelf's; the header shows its own once it has locked */
     '.s1c.cv:not(#z#z#z#z){left:20px!important;right:20px!important;bottom:16px!important;padding:0!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important}' +
     '.s1c.cv::before,.s1c.cv::after{content:none!important}' +
     '.s1c.cv>*:not(.cvk):not(.cvh):not(#z#z#z){display:none!important}' +
@@ -88,18 +87,27 @@
     /* Dec 24 (Zale 11:36 "Edge + words", 14:21 "way more clear"): at rest the peek is the shelf's lit top edge, its handle at one fixed brightness and ONE
        readable line (what the shelf holds, and how many; the words are set by the cover template, 0018). The strip takes the photo's hue (--s1tn, clamped
        dark, set by 0018) and nothing of the list shows through it; hue and line clear over the first fifth of the pull (--cv), as the list comes up. */
-    '.s1lu.cv>.s1cap:not(#z#z#z#z){border-radius:22px 22px 0 0;letter-spacing:.06em;color:rgba(242,237,227,calc(1 - var(--cv,0)))!important;background:var(--s1tn,#1b1718);background:color-mix(in srgb,var(--s1tn,#1b1718) calc((1 - var(--cv,0))*100%),transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.22*(1 - var(--cv,0))));white-space:nowrap;overflow:hidden}' +
-    '.s1lu.cv>.s1cap[data-n]::after{content:attr(data-n);margin-left:10px;font:600 15px/1 var(--text,"Bricolage Grotesque",sans-serif);letter-spacing:0;text-transform:none;color:rgba(185,179,166,calc(1 - var(--cv,0)))}' +
+    '.s1lu.cv>.s1cap:not(#z#z#z#z){border-radius:22px 22px 0 0;letter-spacing:.06em;color:rgba(242,237,227,calc(1 - 2*var(--cv,0)))!important;background:var(--s1tn,#1b1718);background:color-mix(in srgb,var(--s1tn,#1b1718) clamp(0%,calc((1 - var(--cv,0))*200%),100%),transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.22*(1 - var(--cv,0))));white-space:nowrap;overflow:hidden}' +
+    '.s1lu.cv>.s1cap[data-n]::after{content:attr(data-n);margin-left:10px;font:600 15px/1 var(--text,"Bricolage Grotesque",sans-serif);letter-spacing:0;text-transform:none;color:rgba(185,179,166,calc(1 - 2*var(--cv,0)))}' +
     '.s1lu.cv.cv1>.s1cap:not(#z#z#z#z#z){background:none}' +
     /* one drawer: with the player up the shelf's edge runs on down behind it, a thin line between the two rows. It clears with the pull like the edge itself */
     '.s1lu.cv>.s1cap:not(#z#z#z#z){height:calc(58px + var(--s1bn,0)*(var(--s1bar,0px) + 2px))!important}' +
     '.s1lu.cv>.s1cap:not(#z#z#z#z)>i{display:block;position:absolute;left:16px;right:16px;top:58px;height:1px;background:rgba(242,237,227,calc(.16*var(--s1bn,0)*(1 - var(--cv,0))))}' +
     '.s1lu.cv>.s1sp:not(#z#z){height:30px!important}' +
-    /* the locked header does not arrive all at once (Zale 10:44, 11:05 "the handle growing up sounds good"): over the last quarter of the pull the glass
-       and the title row come in above the handle (--s1g 0 to 1), so the two rows are there when it locks */
-    '.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::before,.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::after{opacity:var(--s1g,0)}' +
-    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z#z){visibility:visible;opacity:var(--s1g,0)}' +
-    '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z#z){visibility:visible!important;opacity:var(--s1g,0)}' +   /* the second row comes in with the glass (not usable until it locks), so the card is never an empty box */
+    /* THE DRAWER GROWS ITS OWN TOP (Zale Dec 26 02:50: "it should actually grow out of the handle as we pull up", not "materialize at the top"; replaces the
+       fade of Dec 23). One piece from the first touch: the drawer's top edge rises above the list as you pull (--s1g 0 at rest, 1 locked), its one handle
+       always on that edge, and the title row, then the choices, come up out of it, in the drawer's own color. Nothing fades and nothing floats over the
+       photo. As it locks the same shape draws in to the glass panel. --s1gh is the panel's height */
+    '.s1b.cv:not(#z#z#z#z){--s1gx:calc((1 - var(--s1g,0))*(var(--s1gh,128px) + ' + GAP + 'px))}' +
+    '.s1b.cv:not(.ds-stuck):not(#z#z#z#z){clip-path:inset(var(--s1gx) -8px calc(100% - var(--s1gh,128px) - ' + GAP + 'px) -8px round 22px 22px 0 0)}' +
+    '.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::before{opacity:0}' +
+    '.s1b.cv.ds-stuck:not(#z#z#z#z)::before{bottom:calc(var(--s1rl,0px) - ' + (GAP + 26) + 'px)}' +   /* the moment it locks no name on the photo shows between the panel and the list */
+    '.s1b.cv:not(#z#z#z#z)::after{transition:left .18s ease-out,right .18s ease-out,bottom .18s ease-out,border-radius .18s ease-out,background-color .18s ease-out}' +
+    '.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::after{opacity:1;top:var(--s1gx);left:-8px;right:-8px;bottom:calc(100% - var(--s1gh,128px) - 36px);border-radius:22px 22px 0 0;background:var(--s1bg,#2B2628);background:color-mix(in srgb,var(--s1tn,#1b1718) calc((1 - var(--cv,0))*100%),var(--s1bg,#2B2628));box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:none}' +
+    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z#z){visibility:visible;transform:translate3d(0,var(--s1gx),0)}' +
+    '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z#z){visibility:visible!important;transform:translate3d(0,var(--s1gx),0)}' +   /* seen as it rises, not usable until it locks */
+    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z#z)::before,.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z#z)::before{display:block;top:-5px}' +
+    '.s1lu.cv.s1gr>.s1cap:not(#z#z)::before{visibility:hidden}.s1lu.cv.s1gr:not(#z)::before{border-radius:0;box-shadow:none}' +   /* one handle: it has moved up with the edge */
     '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48));opacity:calc(var(--cv,0)*5)}'   /* at rest the peek is the handle on a clean strip: a third of one photo read as a broken picture (fresh eyes, Dec 23) */ +
     '.s1n0 .lub-n{display:none!important}' +
     '.s1b .lub-dd:not(#z#z){top:calc(100% - var(--s1rl,0px) + 6px)!important;left:0!important;right:0!important;width:auto!important;pointer-events:auto}' +
@@ -193,7 +201,7 @@
       var tb = f.T.getBoundingClientRect().bottom + 2;
       [].forEach.call(f.C.children, function (k) { if (k === f.T) return; var c = y > y1 ? Math.max(0, tb - k.getBoundingClientRect().top) : 0, v = c > 0 ? 'inset(' + Math.min(c, 400).toFixed(1) + 'px -20px -20px -20px)' : ''; if (k.style.clipPath !== v) { k.style.clipPath = v; k.style.webkitClipPath = v; } });
     }
-    if (f.h) { var g4 = on ? 1 : Math.round(Math.max(0, Math.min(1, (y - y2 * .75) / Math.max(1, y2 * .25))) * 100) / 100; if (f.g4 !== g4) { f.g4 = g4; f.B.style.setProperty('--s1g', g4); } }
+    if (f.h) { var g4 = on ? 1 : Math.round(Math.max(0, Math.min(1, y / Math.max(1, y2))) * 1000) / 1000; if (f.gh !== hl) { f.gh = hl; f.B.style.setProperty('--s1gh', hl + 'px'); } if (f.g4 !== g4) { f.g4 = g4; f.B.style.setProperty('--s1g', g4); f.lu.classList.toggle('s1gr', g4 > 0); } }
     if (f.on !== on) { f.on = on; f.B.classList.toggle('ds-stuck', on); f.C.classList.toggle('s1off', on); }
   }
   /* where a pinned cover would be if it scrolled with the page: its parent's place plus its own offset in the parent (measured once per width, with the pin off for that one read) */
