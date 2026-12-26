@@ -9,11 +9,11 @@
      photo: 'i/x.jpg', photoAlt: '', map: 'i/y.webp', mapAlt: '',
      questions: [['Where do tents go?', '<p>html</p>'], ...], openFirst: true,
      html: '...',                                        anything else, for example a form (after the photo)
-     button: 'Done', onButton: function () {}            the button closes it; onButton runs after
+     button: 'Done', onButton: function () {}            the button closes it; onButton runs first, and returning false keeps the sheet open (a form with a mistake)
    });  pkInfoSheet.close();
    X, the button, the dimmed page, Escape, Back and (on a phone) a pull down all close it, and focus returns to what was tapped. */
 (function () {
-  var sheet = null, dim = null, from = null, pushed = false, after = null, H = document.documentElement;
+  var sheet = null, dim = null, from = null, pushed = false, H = document.documentElement;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pic(src, alt, c) { return src ? '<img class="' + c + '" src="' + esc(src) + '" alt="' + esc(alt) + '" decoding="async">' : ''; }
   function body(o) {
@@ -25,11 +25,10 @@
   }
   function gone() {
     if (!sheet) return;
-    var s = sheet, d = dim, f = from, cb = after; sheet = dim = from = after = null; pushed = false;
+    var s = sheet, d = dim, f = from; sheet = dim = from = null; pushed = false;
     H.classList.remove('ds-info-on'); s.classList.remove('in'); s.style.transform = ''; d.classList.remove('in');
     setTimeout(function () { s.remove(); d.remove(); }, 240);
     if (f && f.isConnected && f.focus) try { f.focus({ preventScroll: true }); } catch (e) {}
-    if (cb) cb();
   }
   function close() { if (!sheet) return; if (pushed && history.state && history.state.dsInfo) history.back(); else gone(); }
   function open(o) {
@@ -44,7 +43,7 @@
     sheet.addEventListener('click', function (e) {
       var t = e.target.closest('.ds-info-x,.ds-info-go,.ds-info-qh'); if (!t) return;
       if (t.classList.contains('ds-info-qh')) { var on = t.parentNode.classList.toggle('open'); t.setAttribute('aria-expanded', on); return; }
-      if (t.classList.contains('ds-info-go')) after = sheet._go;
+      if (t.classList.contains('ds-info-go') && sheet._go && sheet._go(sheet) === false) return;
       close();
     });
     try { history.pushState(Object.assign({}, history.state, { dsInfo: 1 }), '', location.href); pushed = true; } catch (e) {}
