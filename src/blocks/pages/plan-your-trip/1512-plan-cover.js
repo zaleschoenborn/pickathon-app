@@ -155,7 +155,7 @@ window.__pkPlanCover = function (K) {
         ]) + '<h2 class="cp-h">While you’re here</h2>' + rows([{ b: 'pack', t: 'Stay a few more days', s: 'Mt. Hood, the coast and Portland', g: 'Trip ideas', to: 'more' }]),
         questions: [
           ['What happens to my gear?', p('The gear shuttle picks it up at the Welcome Lot or the Farmhouse entrance. It drops it at the nearest of four Gear Drops along the logging road.')],
-          ['I’m flying in', p('The farm is about 25 minutes from PDX. Take a rideshare to the Farmhouse entrance, or ride the MAX Red Line to Gateway, the Green Line to Lents Town Center, and our shuttle.')],
+          ['I’m flying in', p('The farm is about 25 minutes from PDX. Take a rideshare to the Farmhouse entrance. Or take the MAX Red Line to Gateway, the Green Line to Lents Town Center, and our shuttle from there.')],
           ['I need accessible parking', p('We set up ADA parking and drop-off ahead of time. Write <a href="mailto:info@pickathon.com">info@pickathon.com</a> two weeks before you come and show your placard at the gate.')],
           ['When do I have to leave?', p('Everyone is off the farm by noon Monday.')]
         ]
