@@ -22,6 +22,7 @@ LONE = re.compile(r'<div class="ap2-top"><div class="ap2-soc"><button class="ap2
 def tidy(k, h):
     if k in HERO:
         h = re.sub(r'(<img class="ap2-hp" src=")[^"]+("[^>]*object-position:)[^"]+', lambda m: m.group(1) + HERO[k]['picture'] + m.group(2) + HERO[k]['position'], h, count=1)
+    for a, b in (('Play all 1 videos', 'Play the video'), ('<span>Play all 1</span>', '<span>Play</span>'), ('Watch all 1 video</', 'Watch the video</')): h = h.replace(a, b)   # one film (user_testing-104)
     return LONE.sub('', h)
 
 
