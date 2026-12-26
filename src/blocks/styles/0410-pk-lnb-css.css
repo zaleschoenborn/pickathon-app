@@ -1,5 +1,0 @@
-/* Desktop header: the Lineup button's gold underline look. */
-
-html body header nav button.pk-lnb:hover{
-  background: rgba(242,237,227,.10) !important;
-}

@@ -1,6 +1,5 @@
-# Publishes the site to GitHub Pages (Site Build, Dec 9 2026; Dec 20: built by tools/publish/site_files.sh).
-# The gh-pages branch also holds build tools, source and review files (about 2.6 GB in all). GitHub stopped finishing
-# deploys of the whole branch (5677 and 5678 timed out while syncing files), so this publishes only what visitors load.
+# Publishes the finished site to GitHub Pages (Site Build). gh-pages holds only that, made from main by tools/publish/release.py
+# (Dec 25 2026), which also puts this file and tools/publish/site_files.sh there. This is a spare; visitors use Cloudflare.
 # Needs: Settings > Pages > Build and deployment > Source = "GitHub Actions".
 name: Publish site
 on:
@@ -22,7 +21,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Keep only what visitors load (tools/publish/site_manifest.json)
+      - name: Put the site files in _site
         run: bash tools/publish/site_files.sh
       - uses: actions/upload-pages-artifact@v3
         with:

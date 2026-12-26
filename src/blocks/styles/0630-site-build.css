@@ -1,5 +1,0 @@
-/* Site Build Nov 22 (Zale: pages flashed a stand-in first: test bar, Home tab, "Loading the 2026 festival"): while the data loads, show only the dark page */
-
-:where(html[data-has~="load"]) #root:not(.pkz) {
-  visibility: hidden;
-}

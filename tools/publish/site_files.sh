@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Builds _site/ with only what visitors load (Site Build, Dec 20 2026; replaces the Dec 9 exclude list).
-# Used by Cloudflare (build command: bash tools/publish/site_files.sh, output _site) and by the GitHub publish workflow.
-# Rules live in tools/publish/site_manifest.json. Fails on symlinks, node_modules or more files than the manifest limit.
+# This branch is the built site; nobody edits it by hand. Source: the main branch. Made by tools/publish/release.py there.
+# Cloudflare and GitHub run this file: it puts every site file in _site/ and leaves this folder and .github out.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-python3 tools/publish/build_site.py --out _site --report /tmp/site_build_report.json
-echo "site files: $(find _site -type f | wc -l), $(du -sh _site | cut -f1)"
+rm -rf _site; mkdir _site
+find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name _site ! -name BUILT_FROM.txt -exec cp -al {} _site/ \;
+rm -rf _site/tools/publish; touch _site/.nojekyll
+n=$(find _site -type f | wc -l); echo "site files: $n"
+[ "$n" -gt 10000 ] || { echo "too few files, stopping"; exit 1; }
