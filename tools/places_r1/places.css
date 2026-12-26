@@ -3645,3 +3645,6 @@ html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz) svg.pkgl-prs{
 #pkgl .pkgl-fone{margin:14px 20px 0;aspect-ratio:3/2;border-radius:12px;overflow:hidden}
 #pkgl .pkgl-fone img{display:block;width:100%;height:100%;object-fit:cover}
 #pkgl .pkgl-fone+.pkgl-ftx{border-top:0}
+#pkgl .pkgl-fti{display:grid;place-items:center;height:84px;background:var(--ds-bg-deep);color:var(--ds-gold)}
+#pkgl .pkgl-fti::after{display:none}
+#pkgl .pkgl-fti svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
