@@ -26,3 +26,12 @@
 # build caches (Site Build, Dec 23)
 /src/.lastbuild.json
 /src/.mincache.json
+
+# Made by `python3 tools/site_src.py build` from src/. Never committed to main; tools/publish/release.py puts them on gh-pages.
+/index.html
+/pages/*.js
+/pages/*.css
+/src/.built
+/src/.lastbuild.json
+/src/.mincache.json
+/_site/

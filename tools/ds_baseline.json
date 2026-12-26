@@ -13,35 +13,35 @@
 "rootstack": 257,
 "small": 6
 },
-"src/blocks/pages/about/1590-pk-about1-css.css": {
+"src/blocks/pages/our-story/1590-pk-about1-css.css": {
 "hex": 5,
 "important": 23,
 "inlinehack": 0,
 "rootstack": 35,
 "small": 2
 },
-"src/blocks/pages/build/1610-pk-build1-css.css": {
+"src/blocks/pages/build-with-us/1610-pk-build1-css.css": {
 "hex": 59,
 "important": 62,
 "inlinehack": 0,
 "rootstack": 53,
 "small": 1
 },
-"src/blocks/pages/getinv/1710-pk-gi1-css.css": {
+"src/blocks/pages/get-involved/1710-pk-gi1-css.css": {
 "hex": 32,
 "important": 56,
 "inlinehack": 0,
 "rootstack": 190,
 "small": 0
 },
-"src/blocks/pages/gifts/1090-pk-gx-css.css": {
+"src/blocks/pages/gift-tickets/1090-pk-gx-css.css": {
 "hex": 47,
 "important": 5,
 "inlinehack": 0,
 "rootstack": 0,
 "small": 0
 },
-"src/blocks/pages/plan-style/1500-pk-plan2-css.css": {
+"src/blocks/pages/plan-your-trip/1500-pk-plan2-css.css": {
 "hex": 27,
 "important": 1088,
 "inlinehack": 0,
@@ -97,14 +97,14 @@
 "rootstack": 0,
 "small": 1
 },
-"src/blocks/pages/years/0450-pk-yg-css.css": {
+"src/blocks/pages/past-summers/0450-pk-yg-css.css": {
 "hex": 2,
 "important": 65,
 "inlinehack": 2,
 "rootstack": 30,
 "small": 2
 },
-"src/blocks/pages/years/0460-pk-yart-css.css": {
+"src/blocks/pages/past-summers/0460-pk-yart-css.css": {
 "hex": 72,
 "important": 184,
 "inlinehack": 0,
