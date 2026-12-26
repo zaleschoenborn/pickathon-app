@@ -1382,26 +1382,20 @@ ART-000310,Destroyer,2000,9,album,2,"Released Thief on Cave Canem, Catsup Plate,
 ART-000310,Destroyer,2001,4,album,2,Released Streethawk: A Seduction on Misra Records,ALB-000037,no
 ART-000310,Destroyer,2002,10,album,2,Released This Night on Merge,ALB-000036,no
 ART-000310,Destroyer,2004,3,album,2,"Released Your Blues on Merge, Trifekta, Scratch, Talitres, Acuarela",ALB-000035,no
-ART-000310,Destroyer,2006,3,record,4,Destroyer's Rubies peaked at No. 30 on the Billboard Independent Albums chart (1 week on the chart).,RET:D24C-0007,yes
 ART-000310,Destroyer,2006,,list,6,"Destroyer's Rubies made year-end lists at A.V. Club, Cokemachineglow and Pitchfork",YE:2014:ART-000310:ALB-000034:2006,yes
-ART-000310,Destroyer,2008,4,record,4,Trouble In Dreams peaked at No. 31 on the Billboard Independent Albums chart (1 week on the chart).,RET:D24C-0008,yes
 ART-000310,Destroyer,2008,,list,6,"Trouble in Dreams made year-end lists at Beats Per Minute, Consequence of Sound and Treble",YE:2014:ART-000310:ALB-000083:2008,yes
 ART-000310,Destroyer,2011,2,tv,2,On Late Night with Jimmy Fallon,EV:RM0026752,no
-ART-000310,Destroyer,2011,2,record,4,Kaputt peaked at No. 62 on the Billboard 200 chart (1 week on the chart).,RET:D24C-0001,yes
-ART-000310,Destroyer,2011,2,record,4,Kaputt peaked at No. 7 on the Billboard Independent Albums chart (4 weeks on the chart).,RET:D24C-0003,yes
+ART-000310,Destroyer,2011,2,chart,7,Kaputt reached No. 62 on the Billboard 200,RET:D24C-0001,yes
 ART-000310,Destroyer,2011,,record,4,Kaputt was a breakthrough sax-and-soft-rock album that was among the best reviewed of its year.,RET:01400,yes
 ART-000310,Destroyer,2011,,list,6,"Kaputt made year-end lists at A.V. Club, Amazon and Cokemachineglow",YE:2014:ART-000310:ALB-000163:2011,yes
 ART-000310,Destroyer,2011,,origin,7,"Project of Vancouver songwriter Dan Bejar, who is also a member of The New Pornographers; the 2011 album Kaputt turned him into an unlikely star.",RET:01399,yes
 ART-000310,Destroyer,2012,,award,1,Nominated for the Juno Award for Alternative Album of the Year (Kaputt).,RET:JUN2-0031,yes
 ART-000310,Destroyer,2015,,list,6,"Poison Season made year-end lists at Diffuser, Exclaim! and Magnet",YE:2014:ART-000310:ALB-000875:2015,yes
 ART-000310,Destroyer,2015,8,after,3,"Poison Season, his first full album since Kaputt, came out on Merge and Dead Oceans on Aug. 28, 2015.",RET:02027,yes
-ART-000310,Destroyer,2015,9,record,4,Poison Season peaked at No. 118 on the Billboard 200 chart (1 week on the chart).,RET:D24C-0002,yes
-ART-000310,Destroyer,2015,9,record,4,Poison Season peaked at No. 9 on the Billboard Independent Albums chart (3 weeks on the chart).,RET:D24C-0004,yes
+ART-000310,Destroyer,2015,9,chart,7,Poison Season reached No. 9 on the Billboard Independent Albums chart,RET:D24C-0004,yes
 ART-000310,Destroyer,2016,,award,1,Nominated for the Juno Award for Alternative Album of the Year (Poison Season).,RET:JUN2-0030,yes
 ART-000310,Destroyer,2017,,list,6,"ken made year-end lists at Drowned in Sound, Pitchfork and SPIN",YE:2014:ART-000310:ALB-001588:2017,yes
-ART-000310,Destroyer,2017,11,record,4,Ken peaked at No. 17 on the Billboard Independent Albums chart (1 week on the chart).,RET:D24C-0005,yes
 ART-000310,Destroyer,2019,,award,1,Nominated for the Juno Award for Alternative Album of the Year (ken).,RET:JUN2-0029,yes
-ART-000310,Destroyer,2020,2,record,4,Have We Met peaked at No. 26 on the Billboard Independent Albums chart (1 week on the chart).,RET:D24C-0006,yes
 ART-000310,Destroyer,2020,,list,6,"Have We Met made year-end lists at BrooklynVegan, Exclaim! and Gothamist",YE:2014:ART-000310:ALB-002388:2020,yes
 ART-000310,Destroyer,2022,,award_nom,5,"Nominated for 2022 Polaris Music Prize, Polaris Prize",AWD:AWDM00987,yes
 ART-000310,Destroyer,2022,,list,6,"LABYRINTHITIS made year-end lists at Beats Per Minute, Exclaim! and MAGNET",YE:2014:ART-000310:ALB-003654:2022,yes
@@ -1469,12 +1463,11 @@ ART-000358,DJ RESCUE;DJ Rescue,2026,11,after,3,"Zia McCabe opened See Hear Now, 
 ART-000363,DJ Stonebunny,2026,11,after,3,"Rachel Good, as DJ Stonebunny, was still sharing the Get Lost show on Shady Pines Radio in late November 2026.",RET:D24U-0003,yes
 ART-000366,DJ Willy WOW;DJ Willy Wow,2024,,award,1,Received a Grammy nomination for Best Children's Music Album for Hip Hope For Kids! at the 66th Annual Grammy Awards.,RET:ON1a-0071,yes
 ART-000368,Dom Flemons,2011,,moment,1,Carolina Chocolate Drops' Genuine Negro Jig won the Best Traditional Folk Album Grammy,EV:RM0032401,no
-ART-000368,Dom Flemons,2014,8,record,4,Prospect Hill peaked at No. 13 on the Billboard Blues Albums chart (1 week on the chart).,RET:D24C-0010,yes
 ART-000368,Dom Flemons,2016,,record,4,"A Selection of Ever Popular Favourites, with guitarist Martin Simpson, came out in 2016 on Fledg'ling.",RET:01601,yes
 ART-000368,Dom Flemons,2018,,after,3,"Black Cowboys (Smithsonian Folkways, 2018), part of its African American Legacy Series, was nominated for the Best Folk Album Grammy.",RET:01602,yes
 ART-000368,Dom Flemons,2018,,list,6,Black Cowboys made year-end lists at PopMatters,YE:2015:ART-000368:ALB-002078:2018,yes
-ART-000368,Dom Flemons,2019,6,record,4,Black Cowboys peaked at No. 4 on the Billboard Bluegrass Albums chart (22 weeks on the chart).,RET:D24C-0009,yes
 ART-000368,Dom Flemons,2019,,award_nom,5,"Nominated for Best Folk Album, Grammy",AWD:AWDM01205,yes
+ART-000368,Dom Flemons,2019,6,chart,7,Black Cowboys reached No. 4 on the Billboard Bluegrass Albums chart,RET:D24C-0009,yes
 ART-000368,Dom Flemons,2023,3,album,2,Released Traveling Wildfire on Folkways,ALB-004328,no
 ART-000371,Dopey's Robe,2017,1,before,3,"The garage-psych band, formed in Vancouver and later based in Montreal, released a demo in summer 2016 and a self-titled album in January 2017, then played Desert Daze that October.",RET:02168,yes
 ART-000371,Dopey's Robe,2018,4,record,4,Self-titled album Fasting for the Ceiling came out April 2018;.,RET:00758,yes
@@ -2892,14 +2885,13 @@ ART-000659,Kassi Valazza,2023,,list,6,Kassi Valazza Knows Nothing made year-end 
 ART-000659,Kassi Valazza,2025,,list,6,From Newman Street made year-end lists at Uncut,YE:2022:ART-000659:ALB-006002:2025,yes
 ART-000662,Katie Nguyen,2021,2,after,3,Number 1 in Willamette Week's Funniest Five.,RET:D11-0056,yes
 ART-000667,Kelly Joe Phelps,1995,,origin,7,"Born in Sumner, Washington, a farming town, he learned country and folk songs from his father and started as a free-jazz bassist before turning to lap-style slide guitar; his debut, Lead Me On, came out in 1995.",RET:02577,yes
-ART-000667,Kelly Joe Phelps,1997,9,record,4,Roll Away The Stone peaked at No. 10 on the Billboard Blues Albums chart (1 week on the chart).,RET:D24C-0013,yes
+ART-000667,Kelly Joe Phelps,1997,9,chart,7,Roll Away The Stone reached No. 10 on the Billboard Blues Albums chart,RET:D24C-0013,yes
 ART-000667,Kelly Joe Phelps,1999,7,album,2,Released Shine Eyed Mister Zen,ALB-002405,no
 ART-000667,Kelly Joe Phelps,2000,8,festival,5,"NPR aired an interview with him on August 11, 2000, about moving from jazz guitar to country blues and lap slide.",RET:D24B-0005,yes
 ART-000667,Kelly Joe Phelps,2001,9,before,3,Sky Like a Broken Clock peaked at No. 8 on the Billboard Blues Albums chart and stayed on it seven weeks.,RET:D24B-0001,yes
-ART-000667,Kelly Joe Phelps,2003,3,record,4,Slingshot Professionals peaked at No. 6 on the Billboard Blues Albums chart (9 weeks on the chart).,RET:D24C-0012,yes
-ART-000667,Kelly Joe Phelps,2005,2,before,3,The live album Tap the Red Cane Whirlwind peaked at No. 11 on the Billboard Blues Albums chart.,RET:D24B-0002,yes
+ART-000667,Kelly Joe Phelps,2003,3,chart,7,Slingshot Professionals reached No. 6 on the Billboard Blues Albums chart,RET:D24C-0012,yes
 ART-000667,Kelly Joe Phelps,2006,,record,4,"Tunesmith Retrofit (Rykodisc, 2006), the year of his visit, added bluegrass-style banjo to his guitar work.",RET:02578,yes
-ART-000667,Kelly Joe Phelps,2006,8,record,4,Tunesmith Retrofit peaked at No. 5 on the Billboard Blues Albums chart (5 weeks on the chart).,RET:D24C-0011,yes
+ART-000667,Kelly Joe Phelps,2006,8,chart,7,Tunesmith Retrofit reached No. 5 on the Billboard Blues Albums chart,RET:D24C-0011,yes
 ART-000667,Kelly Joe Phelps,2012,8,album,2,Released Brother Sinner & The Whale,ALB-001582,no
 ART-000667,Kelly Joe Phelps,2022,5,after,3,"He died quietly at home in Iowa on May 31, 2022, at 62; his friend and producer Steve Dawson remembered him moving from lap-guitar bluesman to troubadour, improviser, flatpicker and banjo player.",RET:02579,yes
 ART-000667,Kelly Joe Phelps,2022,6,after,3,"When Kelly Joe Phelps died in 2022, Jason Isbell remembered him as a kind man who was generous with his time.",RET:D24S-0006,yes
@@ -3010,35 +3002,24 @@ ART-000688,Kung Pao Chickens,2025,7,after,3,"Kung Pao Chickens played the Little
 ART-000689,Kurt Vile,2008,3,album,2,"Released Constant Hitmaker on Woodsist, Gulcher",ALB-000127,no
 ART-000689,Kurt Vile,2009,3,album,2,Released God Is Saying This to You on Mexican Summer,ALB-000128,no
 ART-000689,Kurt Vile,2009,,list,6,Childish Prodigy made year-end lists at Tiny Mix Tapes and Uncut,YE:2013:ART-000689:ALB-000126:2009,yes
-ART-000689,Kurt Vile,2011,3,record,4,Smoke Ring For My Halo peaked at No. 154 on the Billboard 200 chart (1 week on the chart).,RET:D24C-0018,yes
-ART-000689,Kurt Vile,2011,3,record,4,Smoke Ring For My Halo peaked at No. 23 on the Billboard Independent Albums chart (3 weeks on the chart).,RET:D24C-0029,yes
 ART-000689,Kurt Vile,2011,,list,6,"Smoke Ring for My Halo made year-end lists at Amazon, American Songwriter and Cokemachineglow",YE:2013:ART-000689:ALB-000179:2011,yes
 ART-000689,Kurt Vile,2011,,list,6,So Outta Reach made year-end lists at One Thirty BPM,YE:2013:ART-000689:ALB-000233:2011,yes
-ART-000689,Kurt Vile,2013,4,record,4,Wakin On A Pretty Daze peaked at No. 47 on the Billboard 200 chart (3 weeks on the chart).,RET:D24C-0015,yes
-ART-000689,Kurt Vile,2013,4,record,4,Wakin On A Pretty Daze peaked at No. 8 on the Billboard Independent Albums chart (7 weeks on the chart).,RET:D24C-0028,yes
+ART-000689,Kurt Vile,2013,4,chart,7,Wakin On A Pretty Daze reached No. 47 on the Billboard 200,RET:D24C-0015,yes
 ART-000689,Kurt Vile,2013,,list,6,"Wakin on a Pretty Daze made year-end lists at Consequence of Sound, FasterLouder and MAGNET",YE:2013:ART-000689:ALB-000344:2013,yes
 ART-000689,Kurt Vile,2014,,fest,6,Played Newport Folk Festival,EV:RM0022426,no
 ART-000689,Kurt Vile,2015,,list,6,"b'lieve i'm goin down... made year-end lists at A.V. Club, American Songwriter and Clash",YE:2013:ART-000689:ALB-000949:2015,yes
 ART-000689,Kurt Vile,2015,,fest,6,Played Austin City Limits Festival,EV:RM0022451,no
 ART-000689,Kurt Vile,2015,9,tv,2,On Conan,EV:RM0022453,no
-ART-000689,Kurt Vile,2015,10,record,4,b'lieve i'm goin down... peaked at No. 40 on the Billboard 200 chart (3 weeks on the chart).,RET:D24C-0014,yes
-ART-000689,Kurt Vile,2015,10,record,4,b'lieve i'm goin down... peaked at No. 2 on the Billboard Americana/Folk Albums chart (21 weeks on the chart).,RET:D24C-0020,yes
-ART-000689,Kurt Vile,2015,10,record,4,b'lieve i'm goin down... peaked at No. 6 on the Billboard Independent Albums chart (9 weeks on the chart).,RET:D24C-0027,yes
+ART-000689,Kurt Vile,2015,10,chart,7,b'lieve i'm goin down... reached No. 40 on the Billboard 200,RET:D24C-0014,yes
 ART-000689,Kurt Vile,2015,12,tv,2,On The Late Show with Stephen Colbert,EV:RM0022452,no
 ART-000689,Kurt Vile,2016,3,chart,1,'Pretty Pimpin' No. 1 Adult Alternative Mar 2016,EV:RM0022589,no
 ART-000689,Kurt Vile,2017,,tv,2,Played an NPR Tiny Desk concert,EV:RM0022504,no
-ART-000689,Kurt Vile,2017,11,record,4,Lotta Sea Lice peaked at No. 51 on the Billboard 200 chart (1 week on the chart).,RET:D24C-0016,yes
-ART-000689,Kurt Vile,2017,11,record,4,Lotta Sea Lice peaked at No. 3 on the Billboard Americana/Folk Albums chart (3 weeks on the chart).,RET:D24C-0021,yes
-ART-000689,Kurt Vile,2017,11,record,4,Lotta Sea Lice peaked at No. 4 on the Billboard Independent Albums chart (12 weeks on the chart).,RET:D24C-0026,yes
+ART-000689,Kurt Vile,2017,11,chart,7,Lotta Sea Lice reached No. 51 on the Billboard 200,RET:D24C-0016,yes
 ART-000689,Kurt Vile,2018,,list,6,"Bottle It In made year-end lists at Digital Trends, Drift and Far Out Magazine",YE:2013:ART-000689:ALB-001944:2018,yes
-ART-000689,Kurt Vile,2018,10,record,4,Bottle It In peaked at No. 79 on the Billboard 200 chart (1 week on the chart).,RET:D24C-0017,yes
-ART-000689,Kurt Vile,2018,10,record,4,Bottle It In peaked at No. 3 on the Billboard Americana/Folk Albums chart (2 weeks on the chart).,RET:D24C-0022,yes
-ART-000689,Kurt Vile,2018,10,record,4,Bottle It In peaked at No. 2 on the Billboard Independent Albums chart (8 weeks on the chart).,RET:D24C-0025,yes
+ART-000689,Kurt Vile,2018,10,chart,7,Bottle It In reached No. 79 on the Billboard 200,RET:D24C-0017,yes
 ART-000689,Kurt Vile,2019,2,tv,2,On Late Night with Seth Meyers,EV:RM0022530,no
 ART-000689,Kurt Vile,2020,,list,6,"Speed, Sound, Lonely KV made year-end lists at Northern Transmissions Best Albums of",YE:2013:ART-000689:ALB-002824:2020,yes
-ART-000689,Kurt Vile,2021,1,record,4,"Speed, Sound, Lonely KV (EP) peaked at No. 15 on the Billboard Americana/Folk Albums chart (1 week on the chart).",RET:D24C-0024,yes
-ART-000689,Kurt Vile,2022,4,record,4,(Watch My Moves) peaked at No. 185 on the Billboard 200 chart (1 week on the chart).,RET:D24C-0019,yes
-ART-000689,Kurt Vile,2022,4,record,4,(Watch My Moves) peaked at No. 4 on the Billboard Americana/Folk Albums chart (1 week on the chart).,RET:D24C-0023,yes
+ART-000689,Kurt Vile,2022,4,chart,7,(Watch My Moves) reached No. 4 on the Billboard Americana/Folk Albums chart,RET:D24C-0023,yes
 ART-000689,Kurt Vile,2022,,list,6,"(watch my moves) made year-end lists at Les Inrocks, MOJO and Piccadilly Records",YE:2013:ART-000689:ALB-003731:2022,yes
 ART-000689,Kurt Vile,2026,5,after,3,"Kurt Vile recorded his 2026 album Philadelphia's Been Good to Me at OKV Central, his home studio in the Northern Liberties section of Philadelphia.",RET:D22J-0004,yes
 ART-000689,Kurt Vile,2026,,list,6,"Philadelphia's been good to me made year-end lists at Crack Magazine, Far Out Magazine and Glide",YE:2013:ART-000689:ALB-007034:2026,yes
@@ -3955,37 +3936,25 @@ ART-000878,Nathaniel Rateliff & The Night Sweats,2025,,award,1,Won the 2025 Amer
 ART-000880,Neko Case,1997,7,album,2,Released The Virginian on Mint,ALB-000421,no
 ART-000880,Neko Case,2000,2,album,2,"Released Furnace Room Lullaby on Mint, Bloodshot, Loose",ALB-000422,no
 ART-000880,Neko Case,2002,,list,6,Blacklisted made year-end lists at Pitchfork,YE:2012:ART-000880:ALB-000069:2002,yes
-ART-000880,Neko Case,2002,9,record,4,Blacklisted peaked at No. 31 on the Billboard Independent Albums chart (4 weeks on the chart).,RET:D24C-0044,yes
 ART-000880,Neko Case,2003,,tv,2,Taped Austin City Limits for PBS,EV:RM0018124,no
 ART-000880,Neko Case,2004,,fest,6,Played Austin City Limits Festival,EV:RM0018138,no
-ART-000880,Neko Case,2004,11,record,4,The Tigers Have Spoken peaked at No. 19 on the Billboard Independent Albums chart (2 weeks on the chart).,RET:D24C-0042,yes
-ART-000880,Neko Case,2006,3,record,4,Fox Confessor Brings The Flood peaked at No. 54 on the Billboard 200 chart (7 weeks on the chart).,RET:D24C-0033,yes
-ART-000880,Neko Case,2006,3,record,4,Fox Confessor Brings The Flood peaked at No. 4 on the Billboard Independent Albums chart (27 weeks on the chart).,RET:D24C-0040,yes
+ART-000880,Neko Case,2006,3,chart,7,Fox Confessor Brings The Flood reached No. 54 on the Billboard 200,RET:D24C-0033,yes
 ART-000880,Neko Case,2006,,tv,2,On Late Night with Conan O'Brien,EV:RM0018155,no
 ART-000880,Neko Case,2006,,list,6,"Fox Confessor Brings the Flood made year-end lists at A.V. Club, Cokemachineglow and Rolling Stone",YE:2012:ART-000880:ALB-000059:2006,yes
-ART-000880,Neko Case,2007,1,record,4,"Live From Austin, TX peaked at No. 22 on the Billboard Independent Albums chart (2 weeks on the chart).",RET:D24C-0043,yes
-ART-000880,Neko Case,2009,3,record,4,Middle Cyclone peaked at No. 3 on the Billboard 200 chart (13 weeks on the chart).,RET:D24C-0030,yes
-ART-000880,Neko Case,2009,3,record,4,Middle Cyclone peaked at No. 1 on the Billboard Independent Albums chart (22 weeks on the chart).,RET:D24C-0038,yes
+ART-000880,Neko Case,2009,3,chart,2,Middle Cyclone reached No. 3 on the Billboard 200,RET:D24C-0030,yes
 ART-000880,Neko Case,2009,,list,6,"Middle Cyclone made year-end lists at A.V. Club, Amazon Editors and Beats Per Minute",YE:2012:ART-000880:ALB-000001:2009,yes
 ART-000880,Neko Case,2009,,fest,6,Played Newport Folk Festival,EV:RM0018183,no
 ART-000880,Neko Case,2009,11,tv,2,On Late Night with Jimmy Fallon,EV:RM0018184,no
-ART-000880,Neko Case,2009,12,record,4,Middle Cyclone peaked at No. 4 on the Billboard Americana/Folk Albums chart (16 weeks on the chart).,RET:D24C-0036,yes
 ART-000880,Neko Case,2010,,award_nom,5,"Nominated for Best Contemporary Folk Album and Best Recording Package, Grammy",AWD:AWDM00655,yes
 ART-000880,Neko Case,2013,,tv,2,Played an NPR Tiny Desk concert,EV:RM0018223,no
 ART-000880,Neko Case,2013,,list,6,"The Worse Things Get, The Harder I Fight, The Harder I Fight, The More I Love You made year-end lists at A.V. Club, Cokemachineglow and Drowned in Sound",YE:2012:ART-000880:ALB-000384:2013,yes
 ART-000880,Neko Case,2013,9,record,4,"The Worse Things Get, the Harder I Fight, the Harder I Fight, the More I Love You, her sixth solo album, came out 3 Sept 2013 on Anti-, produced by Tucker Martine.",RET:01715,yes
-ART-000880,Neko Case,2013,9,record,4,"The Worse Things Get, The Harder I Fight... peaked at No. 12 on the Billboard 200 chart (7 weeks on the chart).",RET:D24C-0031,yes
-ART-000880,Neko Case,2013,9,record,4,"The Worse Things Get, The Harder I Fight... peaked at No. 1 on the Billboard Americana/Folk Albums chart (23 weeks on the chart).",RET:D24C-0034,yes
-ART-000880,Neko Case,2013,9,record,4,"The Worse Things Get, The Harder I Fight... peaked at No. 1 on the Billboard Independent Albums chart (11 weeks on the chart).",RET:D24C-0039,yes
+ART-000880,Neko Case,2013,9,chart,7,"The Worse Things Get, The Harder I Fight... reached No. 12 on the Billboard 200",RET:D24C-0031,yes
 ART-000880,Neko Case,2014,2,tv,2,On Conan,EV:RM0018238,no
 ART-000880,Neko Case,2014,,award_nom,5,"Nominated for Best Alternative Music Album, Grammy",AWD:AWDM00660,yes
-ART-000880,Neko Case,2018,6,record,4,Hell-On peaked at No. 31 on the Billboard 200 chart (2 weeks on the chart).,RET:D24C-0032,yes
-ART-000880,Neko Case,2018,6,record,4,Hell-On peaked at No. 2 on the Billboard Americana/Folk Albums chart (3 weeks on the chart).,RET:D24C-0035,yes
-ART-000880,Neko Case,2018,6,record,4,Hell-On peaked at No. 4 on the Billboard Independent Albums chart (7 weeks on the chart).,RET:D24C-0041,yes
 ART-000880,Neko Case,2018,,list,6,"Hell-On made year-end lists at ABC News, Albumism and Double J",YE:2012:ART-000880:ALB-001788:2018,yes
+ART-000880,Neko Case,2018,6,chart,7,Hell-On reached No. 31 on the Billboard 200,RET:D24C-0032,yes
 ART-000880,Neko Case,2025,,list,6,"Neon Grey Midnight Green made year-end lists at Albumism, Mondo Sonoro and Pitchfork",YE:2012:ART-000880:ALB-006270:2025,yes
-ART-000880,Neko Case,2025,10,record,4,Neon Grey Midnight Green peaked at No. 19 on the Billboard Americana/Folk Albums chart (1 week on the chart).,RET:D24C-0037,yes
-ART-000880,Neko Case,2025,10,record,4,Neon Grey Midnight Green peaked at No. 49 on the Billboard Independent Albums chart (1 week on the chart).,RET:D24C-0045,yes
 ART-000881,New Constellations,2026,5,record,4,It Comes in Waves (debut album) via Nettwerk.,RET:P15b-0027,yes
 ART-000881,New Constellations,2026,,fest,6,Played Austin City Limits Festival,EV:RM0073544,no
 ART-000882,Nicholas Ward,2020,,award,1,Won the 2020 Autumn House Press Nonfiction Prize (selected by Jaquira Diaz) for essay collection All Who Belong May Enter.,RET:ON11a-0137,yes
@@ -5446,30 +5415,22 @@ ART-001176,The Deslondes,2024,9,album,2,Released Roll It Out,ALB-005445,no
 ART-001176,The Deslondes,2026,,after,3,"The Deslondes recorded Don't Let It Die Vol. 1 on Deslonde Street in New Orleans, the street they are named for.",RET:D24P-0024,yes
 ART-001176,The Deslondes,2026,,list,6,Don't Let It Die: Vol. 1 made year-end lists at Stereogum,YE:2016:ART-001176:ALB-006980:2026,yes
 ART-001177,The Devil Makes Three,2002,11,album,2,Released The Devil Makes Three on Milan,ALB-001617,no
-ART-001177,The Devil Makes Three,2009,5,record,4,Do Wrong Right peaked at No. 1 on the Billboard Bluegrass Albums chart (33 weeks on the chart).,RET:D24C-0049,yes
-ART-001177,The Devil Makes Three,2009,5,record,4,The Devil Makes Three peaked at No. 7 on the Billboard Bluegrass Albums chart (16 weeks on the chart).,RET:D24C-0055,yes
+ART-001177,The Devil Makes Three,2009,5,chart,2,Do Wrong Right reached No. 1 on the Billboard Bluegrass Albums chart,RET:D24C-0049,yes
+ART-001177,The Devil Makes Three,2009,5,chart,7,The Devil Makes Three reached No. 7 on the Billboard Bluegrass Albums chart,RET:D24C-0055,yes
 ART-001177,The Devil Makes Three,2011,,fest,6,Played Newport Folk Festival,EV:RM0024808,no
-ART-001177,The Devil Makes Three,2011,11,record,4,Stomp And Smash: Live At The Mystic Theatre peaked at No. 4 on the Billboard Bluegrass Albums chart (21 weeks on the chart).,RET:D24C-0054,yes
+ART-001177,The Devil Makes Three,2011,11,chart,7,Stomp And Smash: Live At The Mystic Theatre reached No. 4 on the Billboard Bluegrass Albums chart,RET:D24C-0054,yes
 ART-001177,The Devil Makes Three,2012,,fest,6,Played Austin City Limits Festival,EV:RM0024813,no
 ART-001177,The Devil Makes Three,2013,,list,6,I'm a Stranger Here made year-end lists at PopMatters,YE:2013:ART-001177:ALB-000486:2013,yes
-ART-001177,The Devil Makes Three,2013,11,record,4,I'm A Stranger Here peaked at No. 124 on the Billboard 200 chart (1 week on the chart).,RET:D24C-0046,yes
-ART-001177,The Devil Makes Three,2013,11,record,4,I'm A Stranger Here peaked at No. 2 on the Billboard Bluegrass Albums chart (75 weeks on the chart).,RET:D24C-0052,yes
-ART-001177,The Devil Makes Three,2013,11,record,4,I'm A Stranger Here peaked at No. 9 on the Billboard Americana/Folk Albums chart (6 weeks on the chart).,RET:D24C-0057,yes
-ART-001177,The Devil Makes Three,2013,11,record,4,I'm A Stranger Here peaked at No. 22 on the Billboard Independent Albums chart (1 week on the chart).,RET:D24C-0061,yes
+ART-001177,The Devil Makes Three,2013,11,chart,7,I'm A Stranger Here reached No. 2 on the Billboard Bluegrass Albums chart,RET:D24C-0052,yes
 ART-001177,The Devil Makes Three,2014,,award_nom,5,"Nominated for Duo/Group of the Year, Americana Music Association",AWD:AWDM00894,yes
 ART-001177,The Devil Makes Three,2016,,list,6,Redemption & Ruin made year-end lists at PopMatters,YE:2013:ART-001177:ALB-001209:2016,yes
-ART-001177,The Devil Makes Three,2016,10,record,4,Redemption & Ruin peaked at No. 144 on the Billboard 200 chart (1 week on the chart).,RET:D24C-0047,yes
-ART-001177,The Devil Makes Three,2016,10,record,4,Redemption & Ruin peaked at No. 1 on the Billboard Bluegrass Albums chart (26 weeks on the chart).,RET:D24C-0050,yes
-ART-001177,The Devil Makes Three,2016,10,record,4,Redemption & Ruin peaked at No. 8 on the Billboard Americana/Folk Albums chart (1 week on the chart).,RET:D24C-0056,yes
-ART-001177,The Devil Makes Three,2016,10,record,4,Redemption & Ruin peaked at No. 11 on the Billboard Independent Albums chart (1 week on the chart).,RET:D24C-0059,yes
-ART-001177,The Devil Makes Three,2018,9,record,4,Chains Are Broken peaked at No. 1 on the Billboard Bluegrass Albums chart (50 weeks on the chart).,RET:D24C-0048,yes
-ART-001177,The Devil Makes Three,2018,9,record,4,Chains Are Broken peaked at No. 19 on the Billboard Americana/Folk Albums chart (1 week on the chart).,RET:D24C-0058,yes
-ART-001177,The Devil Makes Three,2018,9,record,4,Chains Are Broken peaked at No. 11 on the Billboard Independent Albums chart (1 week on the chart).,RET:D24C-0060,yes
+ART-001177,The Devil Makes Three,2016,10,chart,2,Redemption & Ruin reached No. 1 on the Billboard Bluegrass Albums chart,RET:D24C-0050,yes
+ART-001177,The Devil Makes Three,2018,9,chart,2,Chains Are Broken reached No. 1 on the Billboard Bluegrass Albums chart,RET:D24C-0048,yes
 ART-001177,The Devil Makes Three,2019,5,moment,3,Red Rocks May 24 2019 billed first over Lucero and Colter Wall (headline not confirmed),EV:RM0024842,no
-ART-001177,The Devil Makes Three,2019,5,record,4,Live At Red Rocks peaked at No. 3 on the Billboard Bluegrass Albums chart (2 weeks on the chart).,RET:D24C-0053,yes
+ART-001177,The Devil Makes Three,2019,5,chart,7,Live At Red Rocks reached No. 3 on the Billboard Bluegrass Albums chart,RET:D24C-0053,yes
 ART-001177,The Devil Makes Three,2019,,chart,1,Live at Red Rocks charted No. 3 (category not clear),EV:RM0024842,no
 ART-001177,The Devil Makes Three,2025,2,after,3,"The Devil Makes Three released Spirits, their first album in seven years. MorganEve Swain took over on bass from Lucia Turino.",RET:D22K-0007,yes
-ART-001177,The Devil Makes Three,2025,3,record,4,Spirits peaked at No. 1 on the Billboard Bluegrass Albums chart (3 weeks on the chart).,RET:D24C-0051,yes
+ART-001177,The Devil Makes Three,2025,3,chart,2,Spirits reached No. 1 on the Billboard Bluegrass Albums chart,RET:D24C-0051,yes
 ART-001177,The Devil Makes Three,2025,,list,6,Spirits made year-end lists at PopMatters,YE:2013:ART-001177:ALB-005769:2025,yes
 ART-001178,The Donkeys,2004,,origin,1,San Diego quartet formed in 2004 with no lineup change since; they won Best Rock Band at the San Diego Music Awards.,RET:00617,yes
 ART-001178,The Donkeys,2008,9,album,2,Released Living On The Other Side on Dead Oceans,ALB-000676,no
@@ -6584,21 +6545,16 @@ ART-001347,Wine Lips,2024,5,moment,3,"Headlined Bottom of the Hill, San Francisc
 ART-001347,Wine Lips,2026,8,album,2,"Released TV Dinner on Stomp Records, Stomp",ALB-007274,no
 ART-001348,Wolf Parade,2003,,origin,7,"Formed in 2003 by Spencer Krug and Dan Boeckner, originally based in Montreal and signed to Sub Pop.",RET:01824,yes
 ART-001348,Wolf Parade,2005,,list,6,"Apologies to the Queen Mary made year-end lists at No Ripcord, Pitchfork and SPIN",YE:2016:ART-001348:ALB-000066:2005,yes
-ART-001348,Wolf Parade,2005,10,record,4,Apologies To The Queen Mary peaked at No. 158 on the Billboard 200 chart (1 week on the chart).,RET:D24C-0064,yes
-ART-001348,Wolf Parade,2005,10,record,4,Apologies To The Queen Mary peaked at No. 12 on the Billboard Independent Albums chart (5 weeks on the chart).,RET:D24C-0067,yes
 ART-001348,Wolf Parade,2006,,fest,6,Played Austin City Limits Festival,EV:RM0044295,no
 ART-001348,Wolf Parade,2008,,list,6,"At Mount Zoomer made year-end lists at A.V. Club, Beats Per Minute and Cokemachineglow",YE:2016:ART-001348:ALB-000085:2008,yes
-ART-001348,Wolf Parade,2008,7,record,4,At Mount Zoomer peaked at No. 45 on the Billboard 200 chart (4 weeks on the chart).,RET:D24C-0062,yes
-ART-001348,Wolf Parade,2008,7,record,4,At Mount Zoomer peaked at No. 4 on the Billboard Independent Albums chart (5 weeks on the chart).,RET:D24C-0065,yes
+ART-001348,Wolf Parade,2008,7,chart,7,At Mount Zoomer reached No. 45 on the Billboard 200,RET:D24C-0062,yes
 ART-001348,Wolf Parade,2010,,list,6,"Expo 86 made year-end lists at Cokemachineglow, Consequence of Sound and One Thirty BPM",YE:2016:ART-001348:ALB-000123:2010,yes
-ART-001348,Wolf Parade,2010,7,record,4,Expo 86 peaked at No. 48 on the Billboard 200 chart (2 weeks on the chart).,RET:D24C-0063,yes
-ART-001348,Wolf Parade,2010,7,record,4,Expo 86 peaked at No. 6 on the Billboard Independent Albums chart (4 weeks on the chart).,RET:D24C-0066,yes
+ART-001348,Wolf Parade,2010,7,chart,7,Expo 86 reached No. 48 on the Billboard 200,RET:D24C-0063,yes
 ART-001348,Wolf Parade,2016,5,tv,2,On The Late Show with Stephen Colbert,EV:RM0044398,no
 ART-001348,Wolf Parade,2016,5,record,4,"After a hiatus from 2011, the band reunited and put out EP 4 on 17 May 2016, their first new music since 2010's Expo 86, and played five nights at Bowery Ballroom.",RET:01825,yes
 ART-001348,Wolf Parade,2016,8,tv,2,On Conan,EV:RM0044399,no
 ART-001348,Wolf Parade,2017,,list,6,"Cry Cry Cry made year-end lists at Louder Than War, State and Uproxx",YE:2016:ART-001348:ALB-001567:2017,yes
 ART-001348,Wolf Parade,2017,10,after,3,"Their next full album, Cry Cry Cry, came out in Oct 2017.",RET:01826,yes
-ART-001348,Wolf Parade,2017,10,record,4,Cry Cry Cry peaked at No. 12 on the Billboard Independent Albums chart (1 week on the chart).,RET:D24C-0068,yes
 ART-001348,Wolf Parade,2020,1,album,2,Released Thin Mind on Sub Pop,ALB-002418,no
 ART-001348,Wolf Parade,2022,12,after,3,Spencer Krug of Wolf Parade brought back Sunset Rubdown after 13 years.,RET:D21E-0095,yes
 ART-001349,Wolf People,2005,,origin,7,English psychedelic folk-rock band formed by Jack Sharp in Bedford in 2005; the first British band signed to the US label Jagjaguwar.,RET:00603,yes

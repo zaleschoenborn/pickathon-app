@@ -236,6 +236,21 @@ def main():
 
     if DB:
         add_store(by, names)
+    # Dec 26: Billboard rows come one per chart per record ("peaked at No. 154 on the Billboard 200 chart (1 week on the chart)"). One line a record,
+    # and only when the place is news: the Billboard 200 down to 100, else a top ten on one of its other charts. Ranked under the year-end lists
+    # unless it topped a chart or made the Billboard 200's top ten, so it no longer hides the lists or the album itself.
+    BB = re.compile(r'^(.+?) peaked at No\. (\d+) on the Billboard (.+?) chart(?: \(.*\))?\.?$')
+    for a, d in by.items():
+        g = defaultdict(list)
+        for t in list(d):
+            m = BB.match(t.replace('Billboard Billboard', 'Billboard'))
+            if m: g[m.group(1).lower()].append((int(m.group(2)), m.group(3), m.group(1), d.pop(t)))
+        for rec, L in g.items():
+            top = [x for x in L if x[1] == '200' and x[0] <= 100] or sorted((x for x in L if x[1] != '200' and x[0] <= 10), key=lambda x: x[0])
+            if not top: continue
+            n, ch, ttl, p = top[0]
+            t = '%s reached No. %d on the Billboard %s' % (ttl, n, ch if ch == '200' else ch + ' chart')
+            d[t] = dict(p, text=t, kind='chart', rank=2 if n == 1 or (ch == '200' and n <= 10) else 7)
     out = []
     for a, d in by.items():   # won and nominated for the same category in the same year: keep the win
         wins = {(p['year'], p['text'][4:]) for p in d.values() if p['kind'] == 'award_won'}

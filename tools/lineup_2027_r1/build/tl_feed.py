@@ -297,7 +297,11 @@ def build(art, name, slug, pts, rooms, copy):
         if first_rec and r['date'][:4] < first_rec: continue   # Dec 26 (design_studio-1299): no room step before the act's first record
         # Dec 22 (artist_classification-436, Sharon Van Etten): a first reach counts as a step only when the act's typical top room
         # (year_tier) reaches that tier in that year or later. A one-off peak, often a support slot or a shared bill, is not a step.
-        if not any(q['kind'] == 'year_tier' and q['tier'] in TIERS and TIERS.index(q['tier']) >= TIERS.index(r['tier']) and q['date'][:4] >= r['date'][:4]
+        # Dec 26: from room steps v7 on, Artist Classification has already taken out every theater or bigger step the act did not headline
+        # (artist_classification-609), so those stand as they come (Viagra Boys at the Avicii Arena, Nov 2025); clubs and halls keep the test.
+        # An amphitheater or arena also needs the act's typical room to have been a theater at some point: a small act in an arena was a guest there.
+        if TIERS.index(r['tier']) > TIERS.index('Theaters') and not any(q['kind'] == 'year_tier' and q['tier'] in TIERS and TIERS.index(q['tier']) >= TIERS.index('Theaters') for q in rooms.get(art, [])): continue
+        if TIERS.index(r['tier']) < TIERS.index('Theaters') and not any(q['kind'] == 'year_tier' and q['tier'] in TIERS and TIERS.index(q['tier']) >= TIERS.index(r['tier']) and q['date'][:4] >= r['date'][:4]
                    for q in rooms.get(art, [])): continue
         rm.append({'date': r['date'], 'tier': TIERS.index(r['tier']), 'word': r['tier'], 'label': 'Now playing ' + r['tier'].lower(),
                    'evidence_venue': r['venue'], 'first': True, 'kind': 'room_step', 'art_id': art})
