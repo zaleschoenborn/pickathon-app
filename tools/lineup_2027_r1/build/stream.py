@@ -337,7 +337,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             _im.save(PREPO + SDIR + f, quality=80, optimize=True, progressive=True)
         USED_ST.add(f); return SDIR + f
     USED_ST = set()
-    def poster(vid, session, w=640):
+    def poster(vid, session, w=1080):
         """(im, wide crop, tall crop, level) from the poster file for this vid or its same_as twins; level 0 = no row"""
         if vid in WOVR:
             o_ = WOVR[vid]; f_ = local(o_['file'], w)
@@ -782,7 +782,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 for e in sorted([e for e in E if e[3] == yrs[0]], key=lambda e: e[10]) + sorted([e for e in E if e[3] != yrs[0]], key=lambda e: (-int(e[3]), e[10])):
                     if avoid(e[11]): continue
                     pim, pw, ptl, lev = poster(e[11], True, 1200)
-                    if lev == want: o['hi'], o['ph'] = pim, pw; im, _w, po, _l = poster(e[11], True, 640); o['pe'] = e[11]; break
+                    if lev == want: o['hi'], o['ph'] = pim, pw; im, _w, po, _l = poster(e[11], True, 1080); o['pe'] = e[11]; break
                 if im: break
             tlev[('session tile', {1: 'set_photo', 3: 'video_still'}.get(want if im else 0, 'designed'))] += 1
         elif sn in TILE_SITE: im, po = TILE_SITE[sn]
