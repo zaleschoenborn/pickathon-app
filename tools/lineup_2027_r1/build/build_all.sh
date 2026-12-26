@@ -35,4 +35,5 @@ if [ -n "${PK_NOTES_ONLY:-}" ]; then
     $B/stream/session_one_per_artist_dec23.csv $B/stream/facecrop_cache.json $B/ledger/series_reels_swaps.csv $B/roster_log.json
   node "$HERE/arc_first.js"   # the first photo each page asks for, from the pages as they now are
 fi
+python3 "$HERE/rename_acts.py"      # acts that go by a new name show it everywhere
 echo "build_all: done"
