@@ -1934,7 +1934,7 @@ html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root
 html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kmh{margin:14px 16px 8px!important}
 html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3{width:132px!important;height:100px!important;border-radius:12px!important;box-shadow:none!important}
 html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3 span{flex-direction:column!important;align-items:flex-start!important;gap:1px!important;left:9px!important;bottom:8px!important}
-html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3 b{font:400 14px/1.05 "Pickathon 2014",system-ui,sans-serif!important;letter-spacing:.03em;text-transform:uppercase}
+html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3 b{font:400 14px/1.05 "Pickathon 2014",system-ui,sans-serif!important;letter-spacing:.03em;text-transform:uppercase;font-family:'Pickathon 2014'!important}
 html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3 small{font:600 11px/1.2 system-ui,sans-serif!important}
 html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3.on{box-shadow:inset 0 0 0 3px #E3B94F!important}
 html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kp{border:0!important;background:rgba(242,237,227,.06)!important;border-radius:12px!important;padding:12px 14px!important;margin:10px 16px 12px!important}
@@ -3636,6 +3636,6 @@ html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz) svg.pkgl-prs{
 #pkgl .pkgl-ansr svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #pkgl .pkgl-ansr>span{flex:1;min-width:0}#pkgl .pkgl-ansr>span>*{display:block}
 #pkgl .pkgl-ansr em,#pkgl .pkgl-ansr u{font:700 15px/1.25 var(--ds-font);font-style:normal;text-decoration:none;color:var(--ds-gold)}
-#pkgl .pkgl-ansr strong{margin:5px 0 4px;font:400 17px/1.12 var(--ds-font-display);letter-spacing:.03em;text-transform:uppercase}
+#pkgl .pkgl-ansr strong{margin:5px 0 4px;font:400 17px/1.12 'Pickathon 2014','Pickathon2014',var(--ds-font);letter-spacing:.03em;text-transform:uppercase;font-family:'Pickathon 2014'!important}
 #pkgl .pkgl-ansr small{font:400 15px/1.35 var(--ds-font);color:var(--ds-text-2)}
 #pkgl .pkgl-ansr small a{color:var(--ds-gold)}
