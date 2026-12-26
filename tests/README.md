@@ -29,6 +29,7 @@ node tests/farm_touch.js       # Farm cards answer a pull; guides open, with the
 node tests/player.js           # real films with sound: every action after every other one, then fast tapping (45 min; --quick 12 min; --src=vimeo|youtube, --mash=30)
 node tests/gestures.js         # pulls, swipes, turns on the player (--quick 5 min)
 node tests/tickets_return.js   # an unfinished order opens on the step left; Back walks the steps
+node tests/smooth.js            # frames while scrolling, dragging and tapping, 12 pages, slow phone; run alone (10 min)
 node tests/fasttap.js          # switching pages fast; run alone, freezes are timed
 node tests/resume.js           # leaving the app and coming back (fails until Zale picks the time limit)
 ```
