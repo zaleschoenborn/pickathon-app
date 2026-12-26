@@ -5295,6 +5295,10 @@
         if (x[1] > 45) x[0].previousElementSibling.style.setProperty('padding-bottom', x[1] + 4 + 'px', 'important');
       });
   }
+  function barFit(R) {
+    var b8 = R.querySelector('.t8-bar');
+    R.style.setProperty('--t8-barh', (b8 && b8.getClientRects().length ? Math.round(b8.getBoundingClientRect().height) : 0) + 'px');
+  }
   function stepFit() {
     var R = document.getElementById('tk7');
     if (!R || R.classList.contains('t7-hm') || R.classList.contains('t7-layer')) {
@@ -5305,8 +5309,7 @@
     stepTuck(R);
     if (R.querySelector('.t8-page')) {
       /* Dec 18 rebuild: the photo is a fixed 264px (300px on laptops); the page scrolls, and its foot clears the bar by 16px */
-      var b8 = R.querySelector('.t8-bar');
-      R.style.setProperty('--t8-barh', (b8 && b8.getClientRects().length ? Math.round(b8.getBoundingClientRect().height) : 0) + 'px');
+      barFit(R);
       askFit(R);
       photoFit();
       return;
@@ -5565,9 +5568,9 @@
         .replace(/<h3(\s|>)/g, '<div role="heading" aria-level="3"$1')
         .replace(/<\/h3>/g, '</div>');
       t8desk(root);
+      tkFrameSync(); /* first: the app's tabs leave, so the photo below is fitted once, to the whole screen (site_qa-99) */
       photoFit();
       if (sheetEl && U.cart) cartSheet();
-      tkFrameSync();
       return;
     }
     root.innerHTML =
@@ -6402,11 +6405,13 @@
         var o = over();
         if (o > 0) H.style.setProperty('height', Math.max(low(), Math.round(H.getBoundingClientRect().height - o)) + 'px', 'important');
       };
+    barFit(root); /* the page ends just above the bar, so the bar is measured before the photo */
     H.style.removeProperty('height');
     H.classList.remove('t8-tight');
     cut();
     if (over() > 0) {
       H.classList.add('t8-tight'); /* short phones: a smaller headline on one line buys the last of the room */
+      if (h1 && h1.scrollWidth > h1.clientWidth + 1) H.classList.remove('t8-tight'); /* very large text: one line would run off the edge, so it keeps two */
       cut();
     }
   }
