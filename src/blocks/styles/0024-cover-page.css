@@ -128,6 +128,14 @@ html .cp .cp-nx b { display: block; margin-top: 3px; font-family: var(--ds-font-
 }
 @media (hover: hover) { #root .cp .cp-b[aria-pressed="false"]:hover { background: var(--ds-hover); } html .cp .cp-see:hover, html .cp .cp-go:hover { filter: brightness(1.06); } }
 @media (prefers-reduced-motion: reduce) { .cp-ph, .cp-ph.drag.go, .cp-tx, .cp-ask, .cp.past .cp-hd::after { transition: none; } }
+/* a phone on its side: the words left, the topics and the gold button right, all on one screen */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  .cp { --cp-peek: 56px; }
+  .cp-cover { min-height: 0; }
+  .cp-t { min-height: 44px; } .cp-ic { width: 44px; height: 44px; border-radius: 11px; } .cp-ic svg { width: 34px; height: 34px; }
+  .cp-txs { padding-bottom: 0; }
+  .cp-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; align-items: end; max-width: none; }
+}
 /* About's own sections, inside the shared page */
 .cp .ab-in { max-width: none; padding: 0; }
 .cp .ab-in > .ab-sec:first-child { margin-top: 0; padding-top: 16px; }

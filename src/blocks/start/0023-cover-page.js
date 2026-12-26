@@ -63,7 +63,13 @@
       var pl = $('.cp-p[aria-pressed="true"]'); if (pl) pl.parentNode.scrollLeft = pl.offsetLeft - (pl.parentNode.clientWidth - pl.offsetWidth) / 2;
       spot();
     }
-    function to(v, sm) { busy = Date.now() + (sm ? 700 : 0); sc().scrollTo({ top: Math.max(0, v), behavior: sm && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); }
+    var again = 0;
+    function to(v, sm) {
+      var s = sc(), was = -1, n = 0; sm = sm && !matchMedia('(prefers-reduced-motion: reduce)').matches; v = Math.max(0, Math.min(v, s.scrollHeight - s.clientHeight));
+      busy = Date.now() + (sm ? 700 : 0); clearInterval(again); s.scrollTo({ top: v, behavior: sm ? 'smooth' : 'auto' });
+      /* Safari can drop a smooth scroll after its first step when the page's classes change under it: if it has stopped short, ask again, then jump */
+      if (sm) again = setInterval(function () { var at = s.scrollTop; if (tch || !C.isConnected || Math.abs(at - v) < 2 || ++n > 14) { clearInterval(again); return; } if (at === was) { busy = Date.now() + 500; s.scrollTo({ top: v, behavior: n < 6 ? 'smooth' : 'auto' }); } was = at; }, 80);
+    }
     function toTop(sm) { to(0, sm); }
     function toList(sm) { var s = sc(); if (big()) to(s.scrollTop + body.getBoundingClientRect().top - 88, sm); else { spot(); to(s.scrollTop - y + Math.ceil(y2) + 1, sm); } }
     function show(k, quiet) { if (k === topic) return; var was = on; paint(k); if (was) toList(); if (!quiet && o.onTopic) o.onTopic(topic); }
@@ -112,6 +118,12 @@
     })();
     paint(o.first == null ? T[0].k : o.first);
     if (o.at === 'list') { toList(); setTimeout(function () { if (C.isConnected && !on) toList(); }, 80); }
+    /* a direct link on a computer: the site holds every page at the top while it loads (0390), so go back to the answers until the visitor does something */
+    if (o.at === 'list' && big()) (function () {
+      var hold = true, off = function () { hold = false; removeEventListener('scroll', keep); }, keep = function () { if (!C.isConnected) return off(); if (hold && scrollY < 5) toList(); };
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (n) { addEventListener(n, off, { passive: true, once: true }); });
+      addEventListener('scroll', keep, { passive: true }); setTimeout(off, 5000);
+    })();
     return { show: function (k) { show(k, true); }, toList: toList, toTop: toTop, topic: function () { return topic; }, where: function () { return (big() ? body.getBoundingClientRect().top < innerHeight / 2 : on) ? 'list' : 'cover'; }, el: C };
   };
   /* the shared rows and questions, so no page draws its own */
