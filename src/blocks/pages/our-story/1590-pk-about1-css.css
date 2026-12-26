@@ -1,5 +1,13 @@
 /* About's own pieces: the badge wall, press quotes and photos, and a card's links. Everything else is the shared Cover Page (0024) and Info Sheet (0006). Tokens only. */
 .ab1 .pg-about-far { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; margin-top: 16px; padding: 12px 0; border: 0; border-top: 1px solid var(--ds-line-soft); background: none; color: var(--ds-text); font: 700 16px/1.3 var(--ds-font); text-align: left; cursor: pointer; }
+/* the shared row photo keeps its size: .pl2 img sets height auto (Plan's 1500) and made tall photos tall rows */
+.ab1 .cp-rs img.cp-rp { height: 84px; }
+/* the eras: each summer's badge at full size on one thread */
+.ab1 .pg-about-eras .cp-rp { width: 88px; height: 88px; background: none; overflow: visible; }
+.ab1 .pg-about-eras .cp-rp img { width: 88px; height: 88px; }
+.ab1 .pg-about-eras .cp-r { position: relative; min-height: 132px; }
+.ab1 .pg-about-eras .cp-r:not(:last-child)::after { content: ""; position: absolute; left: 43px; top: calc(50% + 50px); height: 32px; width: 2px; background: var(--ds-gold); opacity: .5; }
+.ab1 .pg-about-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ab1 .pg-about-wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 10px; }
 .ab1 .pg-about-wall button { padding: 0; border: 0; background: none; color: var(--ds-text-2); font: 600 14px/1 var(--ds-font); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ab1 .pg-about-wall img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 6px; }
@@ -18,13 +26,27 @@
 .ab1.pg-about-card > p { margin: 14px 0 0; font: 400 16px/1.45 var(--ds-font); color: var(--ds-text); }
 .ab1.pg-about-card .pg-about-far { margin-top: 0; }
 .ab1.pg-about-card > p + .pg-about-far { margin-top: 14px; }
-.ab1 .pg-about-far .cp-ra { flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid var(--ds-gold); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 .ab1 button:focus-visible, .ab1 a:focus-visible { outline: 2px solid var(--ds-text); outline-offset: 2px; }
+@media (max-width: 599px) { .ab1 .pg-about-wall { grid-template-columns: repeat(8, 1fr); column-gap: 5px; } .ab1 .pg-about-wall button { grid-column: span 2; } .ab1 .pg-about-wall button:nth-child(4n + 1):nth-last-child(2) { grid-column: 3 / span 2; } }
+@media (max-width: 359px) { .ab1 .pg-about-facts { grid-template-columns: 1fr; } }
 @media (min-width: 600px) {
   .ab1 .pg-about-wall { grid-template-columns: repeat(7, 1fr); }
   .ab1 .pg-about-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
-  .ab1 .pg-about-wall { grid-template-columns: repeat(9, 1fr); gap: 18px; }
+  /* two rows side by side, so the photos and words fill the column */
+  .ab1 .cp-rs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .ab1 .cp-rs img.cp-rp { height: 112px; }
+  /* three in a group: three across, the photo on top and large */
+  .ab1 .cp-rs:has(> .cp-r:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; }
+  .ab1 .cp-rs:has(> .cp-r:nth-child(3):last-child) .cp-r { flex-direction: column; align-items: stretch; gap: 14px; }
+  .ab1 .cp-rs:has(> .cp-r:nth-child(3):last-child) img.cp-rp { width: 100%; height: 210px; }
+  .ab1 .cp-rs:has(> .cp-r:nth-child(3):last-child) .cp-rm { flex: none; }
+  .ab1 .cp-rs:has(> .cp-r:nth-child(3):last-child) .cp-ra { display: none; }
+  .ab1 .cp-rs button.cp-r:hover b { color: var(--ds-gold); }
+  .ab1 .pg-about-eras .cp-rp, .ab1 .pg-about-eras .cp-rp img { width: 112px; height: 112px; }
+  .ab1 .pg-about-eras .cp-r { min-height: 0; }
+  .ab1 .pg-about-eras .cp-r:not(:last-child)::after { display: none; }
+  .ab1 .pg-about-wall { grid-template-columns: repeat(13, 1fr); gap: 18px 12px; }
   .ab1 .pg-about-quotes q { font-size: 22px; }
 }
