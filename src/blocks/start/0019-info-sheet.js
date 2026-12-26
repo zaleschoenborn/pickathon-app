@@ -52,11 +52,12 @@
     try { s.querySelector('.ds-info-x').focus({ preventScroll: true }); } catch (e) {}
   }
   function foot(o) { sheet.querySelector('.ds-info-go').textContent = o.button || 'Done'; sheet._go = o.onButton || null; }
-  window.addEventListener('popstate', function () { if (sheet) gone(); });
+  /* that Back was ours alone: a page's own pop-up underneath, or the router, must not act on it too */
+  window.addEventListener('popstate', function (e) { if (sheet) { e.stopImmediatePropagation(); gone(); } }, true);
   window.addEventListener('hashchange', function () { if (sheet) gone(); });
   document.addEventListener('keydown', function (e) {
     if (!sheet) return;
-    if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
+    if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); return; }
     if (e.key !== 'Tab') return;
     var F = [].filter.call(sheet.querySelectorAll('button,a[href],input,select,textarea'), function (x) { return x.getClientRects().length; }), a = document.activeElement, i = F.indexOf(a);
     if (e.shiftKey ? i <= 0 : i === F.length - 1) { e.preventDefault(); F[e.shiftKey ? F.length - 1 : 0].focus(); }

@@ -2513,6 +2513,8 @@
         );
       }).join('') +
       '</nav>' +
+      /* Dec 25 (Zale): the one newsletter sign-up, 0021 */
+      '<button type="button" class="ds-news-btn" data-news=""><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7l8.5 6.5L20.5 7"></path></svg>Get the newsletter</button>' +
       '<div class="pl-mfoot"><button type="button" class="pl-pill pl-pill-sm" data-go="' +
       (u ? 'route:account' : 'signin') +
       '">' +

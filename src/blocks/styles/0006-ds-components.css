@@ -237,6 +237,21 @@
 @media (max-height: 500px) and (max-width: 1023px) { .ds-info { max-height: calc(100vh - 16px); } }
 @media (prefers-reduced-motion: reduce) { .ds-info, .ds-info-dim { transition: none; } }
 
+/* Newsletter: its button (More, Stories, Get involved) and its form inside the Info Sheet. Block start/0021. */
+.ds-news-btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 48px; margin: 16px 0 0; padding: 0 20px; border: 1.5px solid var(--ds-gold); border-radius: 24px; background: transparent; color: var(--ds-text); font: 700 16px/1 var(--ds-font); cursor: pointer; }
+.ds-news-btn svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ds-news-btn:hover { background: var(--ds-hover); }
+.ds-news-btn:focus-visible { outline: 2px solid var(--ds-text); outline-offset: 2px; }
+.ds-news-end { max-width: 420px; margin: 0 auto 56px; }
+.ds-news { margin-top: 18px; }
+.ds-news label { display: block; margin: 0 0 8px; font: 700 15px/1.3 var(--ds-font); color: var(--ds-text); }
+.ds-news input { box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid rgba(242,237,227,.42); border-radius: 10px; background: var(--ds-bg-media); color: var(--ds-text); font: 400 16px/1 var(--ds-font); }
+.ds-news input:focus { outline: 2px solid var(--ds-text); outline-offset: 1px; }
+.ds-news input[aria-invalid] { border-color: var(--ds-error, currentColor); }
+.ds-news p { margin: 10px 0 0; font: 400 14px/1.45 var(--ds-font); color: rgba(242,237,227,.72); }
+.ds-news p.err { color: var(--ds-text); font-weight: 700; }
+.ds-news p a { color: var(--ds-text); text-decoration: underline; }
+
 /* Row: a line in a list (add-ons, settings, schedule). Whole row is the tap target. */
 .ds-row {
   display: flex; align-items: center; gap: var(--ds-s3);
