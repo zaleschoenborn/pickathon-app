@@ -255,11 +255,18 @@
     var r = T.prices[id];
     return r ? Math.ceil(r[T.col]) : 0;
   } // the site's one price rule: the live feed if it answered, else the settings block, whole dollars
-  function WF(n) {
+  /* the gift is worth exactly what it says (Zale, Dec 26: the 5% fee is on the purchase, never on a gift). The ticket system marks those items
+     noFee; with no feed, the built-in gift prices carry none either */
+  function noFee(id) {
+    var f = window.pkFeedItem && window.pkFeedItem(id);
+    return f ? f.noFee === true : GIVE.indexOf(id) > -1;
+  }
+  function WF(n, id) {
+    if (id && noFee(id)) return Math.round(n * 100) / 100;
     return window.pkWithFee ? window.pkWithFee(n) : Math.round(n * (1 + FEE) * 100) / 100;
   } // A12: every price shown includes the fee (the head block's one rule)
   function PS(id) {
-    return WF(P(id));
+    return WF(P(id), id);
   }
   function sold(id) {
     var f = window.pkFeedItem && window.pkFeedItem(id);
@@ -937,7 +944,7 @@
         Math.round(
           L.reduce(function (a, b) {
             var u = b.q ? b.amt / b.q : b.amt;
-            return a + (b.q || 1) * WF(u);
+            return a + (b.q || 1) * WF(u, b.id);
           }, 0) * 100
         ) / 100,
       fee = Math.round((total - sub) * 100) / 100;
@@ -1029,7 +1036,7 @@
             '<li><span>' +
             lineLabel(l) +
             '</span><span class="tk-num">' +
-            money(Math.round((l.q || 1) * WF(u) * 100) / 100) +
+            money(Math.round((l.q || 1) * WF(u, l.id) * 100) / 100) +
             '</span></li>'
           );
         })
@@ -1068,7 +1075,7 @@
       Math.round(
         lines(s).reduce(function (a, l) {
           var u = l.q ? l.amt / l.q : l.amt;
-          return a + (l.q || 1) * WF(u);
+          return a + (l.q || 1) * WF(u, l.id);
         }, 0) * 100
       ) / 100
     );
@@ -1163,7 +1170,7 @@
         Math.round(
           L.reduce(function (a, l) {
             var u = l.q ? l.amt / l.q : l.amt;
-            return a + (l.q || 1) * WF(u);
+            return a + (l.q || 1) * WF(u, l.id);
           }, 0) * 100
         ) / 100
       );
@@ -1179,7 +1186,7 @@
     XID.forEach(function (id) {
       var q = (S.x || {})[id] || 0;
       if (!q || !xok(id, S)) return;
-      var u = WF(P(id));
+      var u = WF(P(id), id);
       h +=
         '<li class="tk-cart-r tk-cart-x"><span class="tk-cart-n">' +
         esc(XN[id]) +
@@ -1252,7 +1259,7 @@
       /* Dec 10 (Zale walk): the same fee-in prices the steps show, so the pay page never shows a second set of numbers */
       linesIn: t.lines.map(function (l) {
         var u = l.q ? l.amt / l.q : l.amt;
-        return { label: (l.q ? l.q + ' × ' : '') + l.n, price: money(Math.round((l.q || 1) * WF(u) * 100) / 100) };
+        return { label: (l.q ? l.q + ' × ' : '') + l.n, price: money(Math.round((l.q || 1) * WF(u, l.id) * 100) / 100) };
       }),
       unadded: t.unadded,
       feeRate: FEE,
@@ -6676,7 +6683,7 @@
     gate: gate,
     lastBy: lastBy,
     unit: function (id) {
-      return WF(P(id));
+      return WF(P(id), id);
     },
     sold: function (id) {
       return sold(id);

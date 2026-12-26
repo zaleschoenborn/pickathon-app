@@ -101,8 +101,9 @@ window.PK_TICKETS = {
     cup: [15, 15, 15, 15, 15, 15, 15],
     plate: [17, 17, 17, 17, 17, 17, 17],
     coozie: [5, 5, 5, 5, 5, 5, 5],
-    tools: [45, 45, 45, 45, 45, 45, 45],
-    student: [230, 237.5, 242.5, 252.5, 262.5, 270, 275],
+    /* Gifts to Creative Neighborhoods: two amounts, the same in every round, no fee (Zale, Dec 26) */
+    tools: [35, 35, 35, 35, 35, 35, 35],
+    student: [50, 50, 50, 50, 50, 50, 50],
   },
 };
 /* The one fee rule (A12): a shown price = the base price (live feed, else this block) x (1 + feeRate), to the cent. */
