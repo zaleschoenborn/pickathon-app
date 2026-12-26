@@ -7716,7 +7716,7 @@ class Component extends DCLogic {
           ],
           [
             '2 AIA awards',
-            'for the Treeline Stage and the Cherry Hill neighborhood. Architecture awards, for a music festival.',
+            'for the Treeline Stage, in 2015 and 2017. Architecture awards, for a music festival.',
           ],
         ].map(function (f) {
           return { n: f[0], t: f[1] };
