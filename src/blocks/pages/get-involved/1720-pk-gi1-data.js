@@ -57,7 +57,7 @@ window.__pkGetInvolved = {
       ['Sell at the farm', 'Food, drinks or craft.', 'url:https://pickathon.com/subscribe/'],
     ],
     more: [
-      ['Read the build stories', 'hash:#/built/'],
+      ['See every build on the Farm', 'farm:art'],
       ['Live near the farm?', 'page:neighbors'],
       ['Questions? Write to us', 'page:contact-pickathon'],
     ],

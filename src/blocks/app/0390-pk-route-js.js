@@ -85,7 +85,6 @@
       return '#/hood/' + (H ? slug(H.n) : slug(e.h));
     } /* no year on neighborhoods (Zale Nov 23; design_neighborhoods-40) */
     if (r === 'mine') return (/^\d{4}$/.test(String(e.y || '')) ? '#/' + e.y : '#') + '/mine';
-    if (r === 'buildstory') return '#/built/' + encodeURIComponent(e.b || '');
     if (r === 'story') return '#/story/' + encodeURIComponent(e.s == null ? '' : e.s);
     if (r === 'info' && e.step)
       return '#/plan/' + encodeURIComponent(e.step) + (e.c ? '/' + encodeURIComponent(e.c) : '');
@@ -101,113 +100,6 @@
     return '#/' + (NAMED[r] || r);
   }
 
-  /* Build stories (Zale signed off Nov 13): one record per build, from data.json only. 2025 and 2026 neighborhood builds, then private builds. */
-  window.pkBuildStories = function (d) {
-    var H = d.hoods || {},
-      out = [],
-      seen = {};
-    var sent = function (t, n) {
-      var a = String(t || '')
-        .split(/(?<=[.!?])\s+/)
-        .slice(0, n)
-        .join(' ');
-      return /[.!?]$/.test(a) ? a : a + '.';
-    };
-    var none = function (t) {
-      return !t || /no physical build|stays on the farm|no downstream/i.test(t);
-    };
-    Object.keys(H).forEach(function (k) {
-      var h = H[k];
-      (h.pb || [])
-        .filter(function (p) {
-          return p.y === '2025' && p.b;
-        })
-        .forEach(function (p, j) {
-          out.push({
-            id: k + '-2025' + (j ? '-' + j : ''),
-            y: '2025',
-            hood: h.n,
-            kind: h.k,
-            name: p.b,
-            de: p.de || '',
-            bu: p.bu || '',
-            next: p.pt || '',
-            d: p.d || '',
-            img: h.i,
-          });
-        });
-    });
-    (d.privateBuilds || [])
-      .filter(function (p) {
-        return p.i;
-      })
-      .forEach(function (p, j) {
-        var st =
-            p.story &&
-            (d.stories || []).filter(function (x) {
-              return x.id === p.story;
-            })[0],
-          ps = [],
-          pr = [];
-        if (st) {
-          ps = (st.f || [])
-            .filter(function (x) {
-              return x[0] === 'p';
-            })
-            .map(function (x) {
-              return x[1];
-            });
-          pr = ((st.f || []).filter(function (x) {
-            return x[0] === 'l';
-          })[0] || [0, []])[1];
-        }
-        var sb = !!(st && ps.length > 3);
-        out.push({
-          id: 'pb-' + j,
-          y: p.y,
-          hood: sb ? 'The Bluff' : 'Backstage',
-          kind: 'gathering',
-          name: p.n.replace(/ \(on The Bluff\)/, ''),
-          de: sb ? 'FFA Architecture and Interiors' : '',
-          w: sb ? pr.slice(1).join(' and ') : '',
-          bu: '',
-          next: p.nx || '',
-          d: p.d || '',
-          /* Zale, Dec 2: nothing went to the Showdown; the materials are upcycled in the community (never the news post's Showdown paragraph) */
-          parts: sb
-            ? [
-                ['The build', sent(ps[0], 2) + ' ' + sent(ps[2], 2)],
-                ['At Pickathon', sent(ps[1].replace(/^For those who haven’t explored it before: /, ''), 3)],
-                ['Where it went', sent(p.nx || '', 1)],
-              ]
-            : null,
-          img: p.i,
-          title: sb ? 'A backstage pavilion on the bluff, its materials upcycled in the community' : '',
-        });
-      });
-    Object.keys(H).forEach(function (k) {
-      var h = H[k];
-      if ((h.de || h.bu) && h.i)
-        out.push({
-          id: k + '-2026',
-          y: '2026',
-          hood: h.n,
-          kind: h.k,
-          name: h.n,
-          de: h.de || '',
-          bu: h.bu || '',
-          next: none(h.nx) ? '' : h.nx,
-          d: '',
-          img: h.i,
-        });
-    });
-    return out.filter(function (b) {
-      var key = b.y + '|' + b.name;
-      if (seen[key]) return false;
-      seen[key] = 1;
-      return true;
-    });
-  };
   /* a hash -> { r, x } for go(r, x), or null when it is not a route */
   function fromHash(h, d) {
     h = String(h || '');
@@ -247,7 +139,15 @@
       return { r: 'lineup', x: { keepArch: true, arch: a } };
     }
     if (k === 'mine') return { r: 'mine', x: y && /^\d{4}$/.test(y) ? { y: y } : {} };
-    if (k === 'built') return { r: 'buildstory', x: { b: v || '' } };
+    if (k === 'built') {
+      /* The build story pages are retired (Zale, Dec 25): the Farm's guides tell them. One build opens its neighborhood, the list opens the Art guide. */
+      var bh0 = hoodId(d, String(v || '').replace(/-\d{4}(-\d+)?$/, ''));
+      if (bh0) return { r: 'hood', x: { h: bh0 } };
+      try {
+        sessionStorage.setItem('pkfarm.guide', 'art');
+      } catch (e) {}
+      return { r: 'hoods', x: {} };
+    }
     if (k === 'story' && v) return { r: 'story', x: { s: /^\d+$/.test(v) ? +v : v } };
     if (k === 'plan' && v) {
       var pv = v.split('/');
