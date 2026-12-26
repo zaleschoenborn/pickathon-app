@@ -1127,15 +1127,8 @@
       }
     }
     if (el && SEND) setTimeout(sendNow, 0);
-    if (el && el.parentNode) {
-      var sx = document.getElementById('pk-stars2');
-      if (!sx) {
-        sx = document.createElement('div');
-        sx.id = 'pk-stars2';
-        sx.setAttribute('data-pk-own', '1');
-      }
-      if (el.nextSibling !== sx) el.parentNode.insertBefore(sx, el.nextSibling); /* Dec 6: tickets first, always */
-      sx.className = '';
+    var sx = document.getElementById('pk-stars2'); /* in shell.html, so a redraw never drops it and the page never hops */
+    if (sx) {
       var h3 = starsHtml();
       if (sx.__pkHtml !== h3) {
         sx.__pkHtml = h3;
@@ -2134,6 +2127,14 @@
       }
     } /* test: move a sent ticket to 'opened' or 'accepted' */,
   };
+  /* a star or a year changes the app's state, not always its markup, so repaint after every app render too (the same hook 1990 uses) */
+  var r0 = window.__render;
+  if (typeof r0 === 'function')
+    window.__render = function () {
+      var o = r0.apply(this, arguments);
+      if (document.getElementById('pk-acct')) later();
+      return o;
+    };
   /* the app re-renders its own markup and can empty these mounts; repaint whenever anything changes (cheap: a string compare) */
   new MutationObserver(function () {
     if (document.getElementById('pk-acct') || document.getElementById('pk-past')) later();
