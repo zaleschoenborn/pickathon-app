@@ -52,7 +52,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #F2CF62;
+  color: var(--ds-gold);
   font: inherit;
   font-weight: 700;
   font-size: 14px;
@@ -66,7 +66,7 @@
 }
 
 .pkbs-crumb:focus-visible {
-  outline: 3px solid #F2CF62;
+  outline: 3px solid var(--ds-gold);
   outline-offset: 2px;
 }
 
@@ -157,7 +157,7 @@
   column-gap: 28px;
   row-gap: 6px;
   border-top: 2px solid var(--ds-gold);
-  border-bottom: 1px solid #4F4749;
+  border-bottom: 1px solid var(--ds-line-soft);
   padding: 12px 0;
   margin: 8px 0;
 }

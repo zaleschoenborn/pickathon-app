@@ -7,7 +7,7 @@
   overflow-y: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  border-bottom: 1px solid #4F4749;
+  border-bottom: 1px solid var(--ds-line-soft);
   margin: 2px 0 16px;
   scroll-snap-type: x proximity;
 }

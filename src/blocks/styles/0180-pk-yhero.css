@@ -244,7 +244,7 @@ body,
 }
 
 .pk27 [style*="background: #E86F51"] {
-  background-color: #86526B !important;
+  background-color: var(--ds-class-spare) !important;
 }
 
 .pk27 [style*="background: #ECEEDF"] {
@@ -267,7 +267,7 @@ body,
 }
 
 .pk27 [style*="solid #2A3125"] {
-  border-color: #4F4749 !important;
+  border-color: var(--ds-line-soft) !important;
 }
 
 .pk27 [style*="solid #1F261B"] {
@@ -279,7 +279,7 @@ body,
 }
 
 .pk27 [style*="solid #727D6B"] {
-  border-color: #8A8082 !important;
+  border-color: var(--ds-line-strong) !important;
 }
 
 .pk27 [style*="solid #8C947C"] {
@@ -289,7 +289,7 @@ body,
 .pk27 input:not([type=checkbox]),
 .pk27 select,
 .pk27 textarea {
-  border-color: #8A8082 !important;
+  border-color: var(--ds-line-strong) !important;
 }
 
 @media (hover:hover) {
@@ -661,7 +661,7 @@ main {
   gap: 18px;
   align-items: center;
   padding: 18px 0;
-  border-bottom: 1px solid #4F4749;
+  border-bottom: 1px solid var(--ds-line-soft);
 }
 
 .pp-date {
@@ -702,7 +702,7 @@ main {
   align-self: flex-start;
   padding: 3px 8px;
   border-radius: 999px;
-  background: #86526B;
+  background: var(--ds-class-spare);
   color: var(--ds-text);
   font-size: 11px;
   font-weight: 800;
@@ -1332,7 +1332,7 @@ html body .pk-bk.pk-one .pk-one-t .pk-kr>span:first-child {
   border: 0;
   border-radius: 16px;
   overflow: hidden;
-  background: #86526B;
+  background: var(--ds-class-spare);
   color: var(--ds-text);
   font: inherit;
   text-align: left;
@@ -1848,8 +1848,8 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
   }
   .pkp section[aria-label="Plan"] button:hover {
     filter: none;
-    background-color: #86526B !important;
-    border-color: #86526B !important;
+    background-color: var(--ds-class-spare) !important;
+    border-color: var(--ds-class-spare) !important;
   }
   .pkp section[aria-label="Plan"] button:hover * {
     color: var(--ds-text) !important;

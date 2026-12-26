@@ -7,20 +7,20 @@
    (200 ms color fades only, off under reduced motion), no sideways scroll at 320px. */
 
 .pl2 {
-  --ground: #2B2628;
+  --ground: var(--ds-bg);
   --deep: #221E20;
   --raise: #383133;
-  --line: #5A5254;
+  --line: var(--ds-line);
   --line-strong: #8E8386;
-  --cream: #F2EDE3;
+  --cream: var(--ds-text);
   --cream-dim: #CFC9BC;
   --mute: #A9A294;
-  --ink: #2B2628;
+  --ink: var(--ds-bg);
   --ink-dim: #5B5154;
-  --paper: #F2EDE3;
-  --gold: #F2CF62;
+  --paper: var(--ds-text);
+  --gold: var(--ds-gold);
   --gold-deep: #D6B54A;
-  --plum: #86526B;
+  --plum: var(--ds-class-spare);
   --plum-lt: #D7B3C6;
   --plum-deep: #5E3549;
   --err-ink: #9A2D16;
@@ -766,7 +766,7 @@
   margin-top: 32px;
   padding: 24px var(--gutter);
   background: var(--deep);
-  border-top: 1px solid #4F4749;
+  border-top: 1px solid var(--ds-line-soft);
   color: var(--cream);
 }
 
@@ -1780,7 +1780,7 @@ html.pl2-zoom {
 }
 
 .pl2 .pl-paper {
-  --ink: #F2EDE3;
+  --ink: var(--ds-text);
   --ink-dim: #CFC9BC;
   --paper: #383133;
   background: var(--raise);
@@ -2845,7 +2845,7 @@ html body #root .pl2 .pl-wk-c b {
   scrollbar-width: none !important;
   margin: 18px -16px 0 !important;
   padding: 10px 16px !important;
-  background: var(--bg,#2b2628) !important;
+  background: var(--bg,var(--ds-bg)) !important;
 }
 
 .pl2 .pl-rail::-webkit-scrollbar {
@@ -3193,7 +3193,7 @@ html body .pl2 .pl-mbuild {
   border: 0;
   border-radius: 6px;
   overflow: hidden;
-  background: #15110F;
+  background: var(--ds-bg-media);
   text-align: left;
   cursor: pointer;
   color: var(--cream);
@@ -3246,14 +3246,14 @@ html body .pl2 .pl-mb-x {
 html body .pl2 .pl-mbuild:focus-visible {
   outline: 2px solid var(--cream);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px #15110F;
+  box-shadow: 0 0 0 4px var(--ds-bg-media);
 }
 
 /* Dec 6 (design_studio-129, control states SETTLED): keyboard focus is a 2px cream outline with a 2px gap on every Plan control, never gold */
 
 html body #root#root#root#root#root#root#root#root .pl2 :focus-visible:not([tabindex="-1"]):not(h1):not(h2):not(h3),
 html body .pl2.pl-scrim.pl-scrim :focus-visible:not([tabindex="-1"]):not(h2) {
-  outline: 2px solid #F2EDE3 !important;
+  outline: 2px solid var(--ds-text) !important;
   outline-offset: 2px !important;
 }
 
@@ -3264,7 +3264,7 @@ html body #root#root#root#root#root#root#root#root .pl2 [tabindex="-1"]:focus {
 }
 
 html body .pl2.pl-scrim.pl-scrim .pl-mbuild:focus-visible {
-  box-shadow: 0 0 0 4px #15110F !important;
+  box-shadow: 0 0 0 4px var(--ds-bg-media) !important;
 }
 
 /* Dec 6 (design_studio-131, Ben's button voice, Zale 08:30): actions are round pills, sentence case, 700, no tracking; choices (the question chips) are square 4px */

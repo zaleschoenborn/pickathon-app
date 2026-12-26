@@ -1,7 +1,7 @@
 /* pk-climb v2: the vertical ladder (home_flow.md section 5, Nov 9) */
 
 #root .pk-cl-p:focus-visible {
-  outline: 3px solid #F2CF62;
+  outline: 3px solid var(--ds-gold);
   outline-offset: 3px;
 }
 
