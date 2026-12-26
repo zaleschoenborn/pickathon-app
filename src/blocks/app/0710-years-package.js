@@ -967,11 +967,13 @@ class Component extends DCLogic {
         }
         return o;
       };
-      var onHome =
+      /* Pages that draw their first screen from data.rt.json alone. Home; the Farm's front (Dec 25); and Lineup, past summers, Watch, series and
+         artist pages, which bring their own files from lx/ (Dec 26): none of them shows the stories or video list in data.rt2.json first. */
+      var firstFileIsEnough =
         !/^#\/?[^\/?#]/.test(location.hash || '') ||
-        /^#\/neighborhoods$/.test(location.hash); /* Dec 25: the Farm's front draws from the first file too, so it no longer waits 2 seconds for stories and videos it doesn't show */
+        /^#\/(neighborhoods|lineup|\d{4}|watch|series\/[a-z0-9_-]+|artist\/[a-z0-9_-]+)$/.test(location.hash);
       var core = getData('data.rt.json' /*PK_DATA*/),
-        more = onHome ? null : getData('data.rt2.json');
+        more = firstFileIsEnough ? null : getData('data.rt2.json');
       Promise.all([core, more])
         .then(function (r) {
           var d = r[0];
