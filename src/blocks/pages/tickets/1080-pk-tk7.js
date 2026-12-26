@@ -4122,7 +4122,9 @@
     );
   }
   function cartSheet() {
-    if (t8on()) return panel8('_cart');
+    /* Home's step one too (Dec 26): the same sheet as every step, with its own history entry, so the phone's Back closes it and stays on
+       Days (user_testing-91). Its styles are in the full ticket file, which html.t7-sh brings in (src/pages.json, full_when) */
+    if (t8on() || root.classList.contains('t7-hm')) return panel8('_cart');
     U.pkey = null;
     var o = ord(),
       w = K().when ? K().when() : 'sale';
@@ -4367,7 +4369,10 @@
     }
     var hdr = document.querySelector('header'),
       hh = hdr && getComputedStyle(hdr).position !== 'static' ? hdr.getBoundingClientRect().height : 0,
-      room = window.innerHeight - hh;
+      room = window.innerHeight - hh,
+      box = sec.closest('#pk-scroll-phone');
+    /* an iPad on its side in the installed app: the page scrolls in its own box between the header and the tabs, so that box is the room */
+    if (box && box.clientHeight > 300 && box.getBoundingClientRect().top > 1) room = box.clientHeight;
     he.style.removeProperty('height');
     if (R.querySelector('.t8-2p')) {
       sec.style.setProperty('padding', '0', 'important');
@@ -4419,7 +4424,8 @@
         /* Dec 21 (Zale 09:15, iPhone: "flickering between two pages"): hysteresis. The frame comes on at 85% visible and only goes
            off below 50%, and never flips again within 700ms. Hiding the tab bar resizes the frame, which used to push the ratio back
            under 85% and bring the bar back, over and over. */
-        var now = Date.now();
+        var now = Date.now(),
+          held = 700 - (now - (TKF.at || 0));
         es.forEach(function (e) {
           var r = e.intersectionRatio;
           if (TKF.home) {
@@ -4433,6 +4439,18 @@
           }
         });
         tkFrameSync();
+        /* a change ignored inside those 700ms is looked at again after them; without this a computer opening #/tickets directly could
+           stay without its step names and X, because nothing moved again */
+        if (held > 0 && TKIO)
+          setTimeout(
+            function (io) {
+              if (io !== TKIO || !sec.isConnected) return;
+              io.unobserve(sec);
+              io.observe(sec);
+            },
+            held + 40,
+            TKIO
+          );
       },
       { threshold: [0, 0.5, 0.85, 1] }
     );
