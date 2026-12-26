@@ -133,7 +133,15 @@
     if (!x.querySelector('.cvr')) {
       x.innerHTML = '<button type="button" class="cvr" aria-label="Play">' + RING + '</button><span class="cvxl"></span><b class="cvxn"></b><span class="cvxs"></span><span class="cvxh"></span>'; x.removeAttribute('data-n');
       /* the ring presses the page's own play button (Lineup & Watch's), so what plays is the page's call */
-      x.querySelector('.cvr').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var b = op.querySelector('.gl-on .gl-p,.sx-glon .sx-glgo'); if (b) b.click(); });
+      var ring = x.querySelector('.cvr'), named = '';
+      ring.addEventListener('pointerdown', function () { named = x.querySelector('.cvxn').textContent; });
+      ring.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        /* the photo can turn just before this block's name does: play the act that was named when the finger came down (the page reads __was) */
+        var ph = named && [].filter.call(op.querySelectorAll('.ss-ph[data-n]'), function (f) { return nz(f.getAttribute('data-n')) === nz(named); })[0]; named = '';
+        if (ph) op.__was = { n: ph.getAttribute('data-n'), t: Date.now() };
+        var b = op.querySelector('.gl-on .gl-p,.sx-glon .sx-glgo'); if (b) b.click();
+      });
     }
     return x;
   }
