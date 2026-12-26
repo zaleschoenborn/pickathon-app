@@ -1,5 +1,6 @@
 /* bingo-save: sends an entered bingo card (0964) to the ticket system and opens it again from the link in the player's email.
-   Off while __pkMode.bingoApi (0002) is empty: nothing is sent. The service: platform-31, POST {api}, GET and PUT {api}/{token}. The emailed link is #/mine?bingo=<token>. */
+   Off while __pkMode.bingoApi (0002) is empty: nothing is sent. The service: platform-31, POST {api}, GET, PUT and DELETE {api}/{token}.
+   The emailed links are #/mine?bingo=<token>, and with &remove=1 for "Not you? Remove it." That one only shows a question: mail scanners open links, so opening never deletes (platform-35). */
 (function () {
   var SAY = {
     email: 'That doesn’t look like a full email address.',
@@ -57,11 +58,15 @@
     change: function (token, o) {
       return call('PUT', '/' + encodeURIComponent(token), { friendFirstName: o.wt, squares: squares(o.c) });
     },
-    /* the emailed link: resolves with {c, wt, me, tk}, or null when this page wasn't opened from one */
+    remove: function (token) {
+      return call('DELETE', '/' + encodeURIComponent(token));
+    },
+    /* the emailed link: resolves with {c, wt, me, tk}, or {tk, remove: true}, or null when this page wasn't opened from one */
     fromLink: function () {
       var m = /[?&]bingo=([\w-]{8,})/.exec(window.__pkHQ0 || ''); /* 0135 keeps it: the router drops the ?query */
       if (!m || !api() || m[1] === seen) return Promise.resolve(null);
       seen = m[1];
+      if (/[?&]remove=1/.test(window.__pkHQ0)) return Promise.resolve({ tk: m[1], remove: true });
       return call('GET', '/' + m[1]).then(function (j) {
         var n = (j.squares || []).map(function (s) {
           return s.name || '';
