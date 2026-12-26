@@ -2386,7 +2386,7 @@
          the students, then both gifts with their price, what each pays for, and + */
       '<div class="t8-giveh"><img src="i/ppl/tk8-students.webp" alt="Students at a workshop table with a cut piece of wood" width="579" height="600" decoding="async"><div><b>Help build next year’s neighborhoods</b><small>Creative Neighborhoods, our nonprofit, builds them with students and makers.</small></div></div>' +
       x8('tools', 'Fund the Tools', '<em>' + money(unit('tools')) + '</em>Equipment for the student build program') +
-      x8('student', 'Sponsor a Student', '<em>' + money(unit('student')) + '</em>Sends one student through the program');
+      x8('student', 'Sponsor a Student', '<em>' + money(unit('student')) + '</em>Helps send a student through the program');
     return (
       hero(false, IMG.extras, 'All optional', 'Add to your weekend') +
       '<div class="t7-q t7-multi">' +
