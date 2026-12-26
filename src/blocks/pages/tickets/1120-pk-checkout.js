@@ -571,7 +571,7 @@ if (!window.pkOrders)
   function planSched() {
     var P = (window.PK_TICKETS || {}).plans || {},
       lp = String(P.lastPayment || '').split('-').map(Number);
-    var td = String((window.__pkMode || {}).today || '') || new Date().toISOString().slice(0, 10),
+    var td = String((window.__pkMode || {}).today || '') || window.pkDay(),
       a = td.slice(0, 10).split('-').map(Number);
     if (lp.length < 3 || a.length < 3) return null;
     var n = P.payments || Math.max(1, (lp[0] - a[0]) * 12 + (lp[1] - a[1]) - (a[2] > lp[2] ? 1 : 0) + 1),

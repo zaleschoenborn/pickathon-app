@@ -1414,7 +1414,7 @@
     } catch (e) {}
     if (b === null) {
       var s = site(),
-        d = s.today || new Date(Date.now() - 8 * 3600e3).toISOString().slice(0, 10);
+        d = s.today || window.pkDay();
       b = (s.season || 'off') !== 'off' || d >= '2027-01-13' ? '1' : '';
     }
     return b

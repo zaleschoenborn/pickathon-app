@@ -169,6 +169,14 @@ window.pkSaleOn = window.pkSaleState === 'on';
     if (nx && nx - now < 864e5) setTimeout(fire, nx - now + 1500);
   } catch (e) {}
 })();
+/* the festival's date (Portland), as 2027-01-21: payment plan dates count from it, on every screen anywhere. The ticket system does the same */
+window.pkDay = function (ms) {
+  try {
+    return new Date(ms == null ? Date.now() : ms).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  } catch (e) {
+    return new Date((ms == null ? Date.now() : ms) - 8 * 3600e3).toISOString().slice(0, 10);
+  }
+};
 window.pkFeeRate = function () {
   var r = (window.PK_TICKETS || {}).feeRate;
   return typeof r === 'number' ? r : 0.05;
@@ -185,13 +193,7 @@ window.pkTix = function (testDay, season) {
   var C = window.PK_TICKETS,
     TZ = 'America/Los_Angeles',
     now = Date.now();
-  var pd = function (ms) {
-    try {
-      return new Date(ms).toLocaleDateString('en-CA', { timeZone: TZ });
-    } catch (e) {
-      return new Date(ms - 8 * 3600e3).toISOString().slice(0, 10);
-    }
-  };
+  var pd = window.pkDay;
   var fm = function (ms, o) {
     try {
       o.timeZone = TZ;
