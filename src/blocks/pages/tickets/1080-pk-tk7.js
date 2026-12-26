@@ -1,5 +1,5 @@
-/* pk-tk7: the ticket flow as six steps (Design Home, Dec 4 2026, Zale's mocks f13). Source: tools/tickets_r3/tk7.js,
-   spliced into index.html as <script id="pk-tk7"> by tools/tickets_r3/splice.py. Runs after pk-tk2.
+/* pk-tk7: the ticket flow as six steps (Design Home, Dec 4 2026, Zale's mocks f13). Written here; the old
+   tools/tickets_r3 copy is retired. Runs after pk-tk2.
    ONE ORDER: every pick is written to the same record as before (pk27order) through window.__pkTk2.set(); prices, sold-out
    flags, the cheapest pass for the days tapped (guidePlan) and checkout (proceed) all come from pk-tk2. Nothing is priced here.
    STEPS: days, who, stay (weekend and Patron only), go, extras, plan. Day tickets skip stay. Steps push history, so browser Back steps back.
