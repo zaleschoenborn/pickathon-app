@@ -63,7 +63,6 @@ Moved to Dropbox `_catalogs/archive/site_code/dec25/` on Dec 25 2026: the old sp
 | `places_r1/`, `map-pipeline/` | build | Builds the Farm (`pages/places.*`) and the map (`farmmap/`) | Neighborhoods and Map |
 | `tickets_r2/`, `tickets_r3/` | build | Tickets and checkout sources (mirrored into `src/blocks`) | Home (tickets) |
 | `plan_r2/`, `about_r1/` | build | Plan your trip and About sources | Info and Plan your trip |
-| `build_r1/`, `getinvolved_r1/` | build | Build with Pickathon and Get involved sources | Get involved and Partners |
 | `presents/` | mixed | `build_showdown.py` (data) is live; `apply_r1.py` is a legacy splicer | Shows and News |
 | `years1/` | mixed | `dedupe_bill.py`, `camp_photos.py` feed data; `splice.py` is a legacy splicer | Site Build |
 | `home_css_subset.py`, `home_css_subset.js` | check | Finds which Tickets and Plan style rules Home uses and writes `src/home_css_keep.json` (see ARCHITECTURE) | Site Build |
