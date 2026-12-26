@@ -14,7 +14,7 @@
     'html.s1.pkgl-half:not(.pkgl-front) #pkgl#pkgl .s1c' + X + '{bottom:6px!important;padding-bottom:calc(12px + var(--s1bn,0)*72px)!important}' +
     /* title row: icon and title, centered, one line */
     P + '.s1c .pkgl-r1' + X + '{order:0;position:sticky!important;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:3;display:flex!important;flex:0 0 44px;height:44px;align-items:center!important;justify-content:center!important;gap:10px!important;margin:0!important;padding:0 38px!important;box-sizing:border-box;min-width:0}' +
-    P + '.s1c .pkgl-r1' + X + '::before{content:"";position:absolute;left:50%;top:-8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(242,237,227,.42)}' +
+    P + '.s1c .pkgl-r1' + X + '::before{content:"";position:absolute;left:50%;top:-8px;width:var(--ds-grip-w,44px);height:var(--ds-grip-h,5px);margin-left:calc(var(--ds-grip-w,44px)/-2);border-radius:3px;background:var(--ds-grip,rgba(242,237,227,.72))}' +
     /* Dec 24 (Zale 14:21, opening pages one family): with a guide open the shelf below carries the one handle, so the title card shows none (it read as two stacked grabbers); the front card, which is itself the sheet, keeps its own */
     'html.s1.pkgl-on.pkgl-full:not(.pkgl-front) #pkgl#pkgl .s1c .pkgl-r1' + X + '::before{display:none!important;content:none!important}' +
     P + '.s1c .pkgl-tt' + X + '{flex:0 1 auto!important;display:block!important;min-width:0;width:auto!important;text-align:left}' +
@@ -50,6 +50,11 @@
     'html.s1.pkgl-half:not(.pkgl-front) #pkgl#pkgl .s1c' + X + '::after{display:block!important;content:""!important;position:absolute!important;left:14px!important;right:14px!important;top:auto!important;bottom:calc(var(--s1bn,0)*72px)!important;width:auto!important;height:1px!important;margin:0!important;border-radius:0!important;background:rgba(242,237,227,.16)!important;opacity:var(--s1bn,0)!important}' +
     'html.s1.pkgl-half:not(.pkgl-front) #pkgl#pkgl .s1c .pkgl-r1' + X + '{position:relative!important;top:0!important}' +   /* the title keeps its exact place in the panel at every height */
     'html.s1small #pkgl#pkgl .s1c' + X + '{height:calc(70px + var(--s1bn,0)*72px)!important}' + 'html.s1small #pkgl#pkgl .s1c>*' + X + ':not(.pkgl-r1){visibility:hidden!important}' +
+    /* A PLACE PULLS LIKE EVERY OTHER PAGE (Zale Dec 26 03:09): over its photos the panel stays where it is and the drawer grows its own top out of its one
+       handle (0015): title first, then the days. .cv is on only then; the map keeps its low bar and its button */
+    P + '.s1op.s1pin' + X + '{position:sticky!important;top:0!important}' +
+    P + '.s1b:not(.s1nr) .s1fd' + X + '{margin-top:0!important}' + P + '.s1b.cv:not(.ds-stuck) .s1fd' + X + '{visibility:visible;pointer-events:none;transform:translate3d(0,var(--s1gx),0)}' +
+    P + '.s1lu.cv>.s1cap' + X + '[data-n]::after{color:rgba(201,194,181,calc(1 - 2*var(--cv,0)))}' +
   '}';
   /* the computer (Zale Dec 22 18:38, computer_3_dec22_draft1.png): the same panel in the column at the left, the map beside it. One height,
      no handle; the title locks at the top of the column. Nothing here is a second copy: it is the phone's rules, sized to the column */
@@ -123,7 +128,7 @@
     return (W.top = Math.max(500 - bn * 76, innerHeight - v('--s1tab') - v('--s1bar') - (H.classList.contains('pkgl-front') ? 0 : 58 - bn * 36)) - 10 - (W.C.offsetHeight - (half ? bn * 72 : 0))); };
   function rowBtn(k) { var b = document.createElement('button'); b.type = 'button'; b.className = 's1rb ' + k; b.setAttribute('aria-label', k === 'sh' ? 'Share' : 'Choose a neighborhood and a guide'); b.innerHTML = k === 'sh' ? SH : FL; b.onclick = function (e) { e.stopPropagation(); if (k === 'fl') { if (window.__s1Pick) window.__s1Pick(); return; } var q = W && W.C.querySelector('.s1k .sh'); if (q) q.click(); }; return b; }
   function dress() {   /* our small line and our copy of the title; run again whenever the Farm redraws its card */
-    if (!W) return; var C = W.C, s = S(), gt = C.querySelector('.ds-gt'), r1 = row(C); if (!gt || !r1) return;
+    if (!W) return; var C = W.C, s = S(); W.md = s.mode; var gt = C.querySelector('.ds-gt'), r1 = row(C); if (!gt || !r1) return;
     var esc9 = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };   /* Dec 24: the gold line says what the page's own kicker says (the opening card: "Summer camp for your soul") */
     var k = C.querySelector('.s1k');
     if (!k) { k = document.createElement('div'); k.className = 's1k'; k.innerHTML = '<button type="button" class="sh" aria-label="Share">' + SH + '</button><p>' + esc9((C.querySelector('.ds-gk') || {}).textContent || 'The Farm \u00b7 2027') + '<span></span></p><button type="button" class="fl" aria-label="Choose a neighborhood and a guide">' + FL + '</button>';
@@ -154,14 +159,14 @@
   function day(id) { var sec = G().day && G().day(id); if (!sec || !W) return; var top = W.sc.scrollTop + sec.getBoundingClientRect().top - (phone() ? W.B.getBoundingClientRect().bottom + 8 : W.g.getBoundingClientRect().top + W.B.offsetHeight + W.dr.offsetHeight + 10); W.sc.scrollTo({ top: top, behavior: 'smooth' }); }
   /* the list's heading word and what its rows are called (Zale Dec 21 23:59: vendors, makers, practices, causes; Dec 23: Schedule, Lineup or Builds) */
   function words(s) {
-    var e = s.e || '';
+    var e = s.e || '', w9 = G().words && G().words(); if (w9) return w9;   /* the Farm's own lists name themselves: At the bar, Arriving here */
     return /Art|Archit/.test(e) ? ['Builds', 'build', 'builds'] : /Mission/.test(e) ? ['Causes', 'cause', 'causes'] : /Sustain/.test(e) ? ['Practices', 'practice', 'practices']
       : s.timed ? ['Schedule'].concat(/Well|Family/.test(e) ? ['event', 'events'] : ['set', 'sets']) : /Food/.test(e) ? ['Lineup', 'vendor', 'vendors'] : /Craft/.test(e) ? ['Lineup', 'maker', 'makers'] : ['Lineup', '', ''];
   }
   function cap() {
     if (S().mode === 'place') return words(S())[0];
     var s = S(); if (s.mode === 'front') return ''; var ls = W.lu.getAttribute('data-dsh') || '';
-    if (s.mode === 'xp') { var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJs' : /Archit/.test(s.e || '') ? 'art' : (s.e || '').toLowerCase(); return /Sustain/.test(s.e || '') ? 'Practices' : nm ? nm + ' ' + g : ls; }   /* Sustainability belongs to the whole festival (Zale Dec 20 20:44): no neighborhood named until one is picked */   /* the shelf names the neighborhood in the photo, in the title's own words: "Woods music", never schedule */
+    if (s.mode === 'xp') { var c9 = G().cap && G().cap(); if (c9) return c9; var nm = G().shown && G().shown() || '', nm = (nm && window.__dsPlace ? window.__dsPlace(nm) : nm).replace(/^The /, ''), g = s.e === 'DJs' ? 'DJs' : /Archit/.test(s.e || '') ? 'art' : (s.e || '').toLowerCase(); return /Sustain/.test(s.e || '') ? 'Practices' : nm ? nm + ' ' + g : ls; }   /* Sustainability belongs to the whole festival (Zale Dec 20 20:44): no neighborhood named until one is picked */   /* the shelf names the neighborhood in the photo, in the title's own words: "Woods music", never schedule */
     return s.timed ? ls : ls.replace(/ schedule$/i, ' lineup');
   }
   window.__s1Farm = function (g, C, sc, hero, front) {
@@ -178,7 +183,7 @@
       new MutationObserver(function () { if (!W || W.lu !== lu) return; keep(); }).observe(lu, { childList: true });
       new MutationObserver(function () { if (window.__dsFarm) window.__dsFarm(); dress(); }).observe(C, { childList: true });   /* a redraw is dressed before it is ever painted */
       keep(); dress();
-      W.f = window.__s1Lock(hero, C, B, lu, { any: 1, T: row(C), sc: sc, nr: true, cap: cap, sp: function () { return phone() && B.querySelector('.s1fd button') ? '16px' : ''; }, still: function () { return !H.classList.contains('pkgl-full') || S().mode !== 'place'; } });
+      W.f = window.__s1Lock(hero, C, B, lu, { any: 1, T: row(C), sc: sc, nr: true, cap: cap, grow: function () { return W.md === 'place' && phone() && H.classList.contains('pkgl-full') && !H.classList.contains('pkgl-front'); }, row: function () { return !!B.querySelector('.s1fd button'); }, sp: function () { return phone() && B.querySelector('.s1fd button') ? '16px' : ''; }, still: function () { return !H.classList.contains('pkgl-full') || S().mode !== 'place'; } });
       keep();
     }
     dress(); if (W.f) { W.f = window.__s1Lock(hero, C, W.B, W.lu, { T: row(C) }) || W.f; }
@@ -221,10 +226,16 @@
   }
   document.addEventListener('touchstart', function (e) {
     if (!W || !W.C.isConnected || !H.classList.contains('pkgl-on') || !phone() || e.touches.length > 1 || Date.now() < (W.busy || 0)) return;
-    var t = e.target; if (!t.closest || !(t.closest('#pkgl .s1c') || t.closest('#pkgl .pkgl-hero') || t.closest('#pkgl .pkgl-ph'))) return;
+    var t = e.target; if (!t.closest || !(t === W.sc || t.closest('#pkgl .s1c') || t.closest('#pkgl .pkgl-hero') || t.closest('#pkgl .pkgl-ph'))) return;   /* W.sc itself: the drawer's peeking edge, its title and handle */
     var p = e.touches[0]; D = { t: t, x: p.clientX, y: p.clientY };
     t.addEventListener('touchmove', mv, { passive: false }); t.addEventListener('touchend', up); t.addEventListener('touchcancel', up);   /* on the thing touched, so a redraw can't lose the pull */
   }, { capture: true, passive: true });
+  /* a tap on the drawer's peeking edge opens it, like the closed drawer on every page (User Testing Dec 26: the title did nothing). On a guide it first opens the neighborhood it names */
+  document.addEventListener('click', function (e) {
+    if (!W || !W.f || !phone() || e.target !== W.sc || !H.classList.contains('pkgl-full') || W.sc.scrollTop > 1 || e.clientY < W.f.cap.getBoundingClientRect().top) return;
+    var m = S().mode; if (m === 'xp' && G().pick) G().pick(); else if (m !== 'place') return;
+    setTimeout(function () { if (!W || !W.f) return; dress(); window.__s1LockMove(W.f); W.sc.scrollTo({ top: Math.ceil(W.f.y2) + 1, behavior: RM.matches ? 'auto' : 'smooth' }); }, 60);   /* once its days are drawn, so it stops on the first one */
+  });
   /* leaving the map, or a new guide or place: never left at the smallest height by accident */
   setInterval(function () { if (W && !H.classList.contains('pkgl-on')) W.seen = false; if (H.classList.contains('s1small') && !H.classList.contains('pkgl-half')) H.classList.remove('s1small'); if (W && phone() && H.classList.contains('pkgl-on') && H.classList.contains('pkgl-half') && !H.classList.contains('s1small') && S().mode !== 'front') { small(true); dress(); } }, 300);
 })();

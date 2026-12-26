@@ -20,7 +20,7 @@
     '.s1c.s1off:not(#z#z#z){visibility:hidden!important;pointer-events:none!important}' +
     '.s1c>*:not(#z#z){order:2}' +
     '.s1c>.ds-grow:not(#z#z){order:0;position:sticky!important;top:calc(' + SAFE + ' + 12px);z-index:3;display:flex!important;flex:0 0 ' + TT + 'px;height:' + TT + 'px;align-items:center;justify-content:center!important;gap:10px!important;margin:0!important;padding:0 38px!important;box-sizing:border-box;min-width:0}' +
-    '.s1c>.ds-grow:not(#z#z)::before,.s1b .lub2:not(#z#z)::before,.s1b .ds-wr1:not(#z#z)::before,.s1cap::before{content:"";position:absolute;left:50%;top:-8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(242,237,227,.42)}' +
+    '.s1c>.ds-grow:not(#z#z)::before,.s1b .lub2:not(#z#z)::before,.s1b .ds-wr1:not(#z#z)::before,.s1cap::before{content:"";position:absolute;left:50%;top:-8px;width:var(--ds-grip-w,44px);height:var(--ds-grip-h,5px);margin-left:calc(var(--ds-grip-w,44px)/-2);border-radius:3px;background:var(--ds-grip,rgba(242,237,227,.72))}' +
     '.s1c .ds-gttl:not(#z#z){flex:0 1 auto!important;width:auto!important;min-width:0;margin:0!important}' +
     '.s1c .ds-gt:not(#z#z),.s1b .lub-ser:not(#z#z),.s1b .ds-wser:not(#z#z){margin:0!important;font:400 var(--s1tf,21px)/1.1 var(--display,"Pickathon 2014",sans-serif)!important;letter-spacing:.02em!important;text-transform:uppercase;color:#F2EDE3;white-space:nowrap!important;overflow:visible!important;text-indent:0!important;animation:none!important;-webkit-mask:none!important;mask:none!important}' +
     '.s1c .ds-glogo:not(#z#z),.s1c .sx-gllogo:not(#z#z),.s1b .ds-glogo:not(#z#z),.s1b .sx-gllogo:not(#z#z){flex:0 0 36px!important;width:36px!important;height:36px!important;border-radius:9px!important;margin:0!important}' +
@@ -72,7 +72,6 @@
        itself (position: sticky) while the shelf slides over it. It used to scroll away and be pushed back by script on every scroll event, a frame late
        on a phone. The lock now reads how far the page has travelled from the cover's own place in the page (f.o0), not from where the cover is drawn. */
     '.s1op.cv.s1pin:not(#z#z#z#z){position:sticky!important;top:0!important}' +
-    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z)::before,.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z)::before{display:none}' +   /* one handle while it travels: the shelf's; the header shows its own once it has locked */
     '.s1c.cv:not(#z#z#z#z){left:20px!important;right:20px!important;bottom:16px!important;padding:0!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important}' +
     '.s1c.cv::before,.s1c.cv::after{content:none!important}' +
     '.s1c.cv>*:not(.cvk):not(.cvh):not(#z#z#z){display:none!important}' +
@@ -88,25 +87,42 @@
     /* Dec 24 (Zale 11:36 "Edge + words", 14:21 "way more clear"): at rest the peek is the shelf's lit top edge, its handle at one fixed brightness and ONE
        readable line (what the shelf holds, and how many; the words are set by the cover template, 0018). The strip takes the photo's hue (--s1tn, clamped
        dark, set by 0018) and nothing of the list shows through it; hue and line clear over the first fifth of the pull (--cv), as the list comes up. */
-    '.s1lu.cv>.s1cap:not(#z#z#z#z){border-radius:22px 22px 0 0;letter-spacing:.06em;color:rgba(242,237,227,calc(1 - var(--cv,0)))!important;background:var(--s1tn,#1b1718);background:color-mix(in srgb,var(--s1tn,#1b1718) calc((1 - var(--cv,0))*100%),transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.22*(1 - var(--cv,0))));white-space:nowrap;overflow:hidden}' +
-    '.s1lu.cv>.s1cap[data-n]::after{content:attr(data-n);margin-left:10px;font:600 15px/1 var(--text,"Bricolage Grotesque",sans-serif);letter-spacing:0;text-transform:none;color:rgba(185,179,166,calc(1 - var(--cv,0)))}' +
+    '.s1lu.cv>.s1cap:not(#z#z#z#z){border-radius:22px 22px 0 0;letter-spacing:.06em;color:rgba(242,237,227,calc(1 - 2*var(--cv,0)))!important;background:var(--s1tn,#1b1718);background:color-mix(in srgb,var(--s1tn,#1b1718) clamp(0%,calc((1 - var(--cv,0))*200%),100%),transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.22*(1 - var(--cv,0))));white-space:nowrap;overflow:hidden}' +
+    '.s1lu.cv>.s1cap[data-n]::after{content:attr(data-n);margin-left:10px;font:600 15px/1 var(--text,"Bricolage Grotesque",sans-serif);letter-spacing:0;text-transform:none;color:rgba(185,179,166,calc(1 - 2*var(--cv,0)))}' +
     '.s1lu.cv.cv1>.s1cap:not(#z#z#z#z#z){background:none}' +
     /* one drawer: with the player up the shelf's edge runs on down behind it, a thin line between the two rows. It clears with the pull like the edge itself */
     '.s1lu.cv>.s1cap:not(#z#z#z#z){height:calc(58px + var(--s1bn,0)*(var(--s1bar,0px) + 2px))!important}' +
     '.s1lu.cv>.s1cap:not(#z#z#z#z)>i{display:block;position:absolute;left:16px;right:16px;top:58px;height:1px;background:rgba(242,237,227,calc(.16*var(--s1bn,0)*(1 - var(--cv,0))))}' +
     '.s1lu.cv>.s1sp:not(#z#z){height:30px!important}' +
-    /* the locked header does not arrive all at once (Zale 10:44, 11:05 "the handle growing up sounds good"): over the last quarter of the pull the glass
-       and the title row come in above the handle (--s1g 0 to 1), so the two rows are there when it locks */
-    '.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::before,.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::after{opacity:var(--s1g,0)}' +
-    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z#z){visibility:visible;opacity:var(--s1g,0)}' +
-    '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z#z){visibility:visible!important;opacity:var(--s1g,0)}' +   /* the second row comes in with the glass (not usable until it locks), so the card is never an empty box */
-    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48));opacity:calc(var(--cv,0)*5)}'   /* at rest the peek is the handle on a clean strip: a third of one photo read as a broken picture (fresh eyes, Dec 23) */ +
+    /* THE DRAWER GROWS ITS OWN TOP (Zale Dec 26 02:50: "it should actually grow out of the handle as we pull up", not "materialize at the top"; replaces the
+       fade of Dec 23). One piece from the first touch: the drawer's top edge rises above the list as you pull (--s1g 0 at rest, 1 locked), its one handle
+       always on that edge, and the title row, then the choices, come up out of it, in the drawer's own color. Nothing fades and nothing floats over the
+       photo. As it locks the same shape draws in to the glass panel. --s1gh is the panel's height */
+    '.s1b.cv:not(#z#z#z#z){--s1gx:calc((1 - var(--s1g,0))*(var(--s1gh,128px) + ' + GAP + 'px))}' +
+    '.s1b.cv:not(.ds-stuck):not(#z#z#z#z){clip-path:inset(var(--s1gx) -8px calc(100% - var(--s1gh,128px) - ' + GAP + 'px) -8px round 22px 22px 0 0)}' +
+    '.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::before{opacity:0}' +
+    '.s1b.cv.ds-stuck:not(#z#z#z#z)::before{bottom:calc(var(--s1rl,0px) - ' + (GAP + 26) + 'px)}' +   /* the moment it locks no name on the photo shows between the panel and the list */
+    '.s1b.cv:not(#z#z#z#z)::after{transition:left .18s ease-out,right .18s ease-out,bottom .18s ease-out,border-radius .18s ease-out,background-color .18s ease-out}' +
+    '.s1b.cv:not(.ds-stuck):not(#z#z#z#z)::after{opacity:1;top:var(--s1gx);left:-8px;right:-8px;bottom:calc(100% - var(--s1gh,128px) - 36px);border-radius:22px 22px 0 0;background:var(--s1bg,#2B2628);background:color-mix(in srgb,var(--s1tn,#1b1718) calc((1 - var(--cv,0))*100%),var(--s1bg,#2B2628));box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:none}' +
+    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z#z){visibility:visible;transform:translate3d(0,var(--s1gx),0)}' +
+    '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z#z){visibility:visible!important;transform:translate3d(0,var(--s1gx),0)}' +   /* seen as it rises, not usable until it locks */
+    '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z#z)::before,.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z#z)::before{display:block;top:-5px}' +
+    '.s1lu.cv.s1gr>.s1cap:not(#z#z)::before{visibility:hidden}.s1lu.cv.s1gr:not(#z)::before{border-radius:0;box-shadow:none}.s1lu.cv.s1gr>.s1cap:not(#z#z#z#z#z){box-shadow:none}' +   /* one handle: it has moved up with the edge */
+    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cvk,0))*.92)) brightness(calc(.52 + var(--cvk,0)*.48));opacity:calc(var(--cvk,0)*5)}'   /* at rest the peek is the handle on a clean strip: a third of one photo read as a broken picture (fresh eyes, Dec 23) */ +
     '.s1n0 .lub-n{display:none!important}' +
     '.s1b .lub-dd:not(#z#z){top:calc(100% - var(--s1rl,0px) + 6px)!important;left:0!important;right:0!important;width:auto!important;pointer-events:auto}' +
     '}';
   var L = [];
+  try { window.CSS.registerProperty({ name: '--cvk', syntax: '<number>', inherits: false, initialValue: '0' }); } catch (x) {}   /* stays on the row it is set on */
   function scr() { return document.getElementById('pk-scroll-phone'); }
   function col(e) { while (e) { var c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; e = e.parentElement || (e.getRootNode && e.getRootNode().host); } return '#2B2628'; }
+  /* a place on the Farm has the growing drawer too, but only over its photos (X.grow says when). Its panel then stays on the photo and the drawer covers it */
+  function grow(f) {
+    if (!f.X.grow) return; var on = !!f.X.grow(); if (f.gw === on) return;
+    f.gw = on; f.pin = on ? 1 : 0; f.o0 = f.nr = f.oy = f.cz = f.g4 = null; f.op.classList.toggle('s1pin', on);
+    [f.B, f.lu].forEach(function (e) { e.classList.toggle('cv', on); e.style.setProperty('--s1tn', 'var(--s1bg)'); }); f.B.style.setProperty('--s1bg', f.lu.style.getPropertyValue('--s1bg')); f.lu.classList.remove('s1gr', 'cv1');
+    if (on) { f.C.style.translate = ''; [].forEach.call(f.op.children, function (k) { if (k !== f.C) k.style.transform = ''; }); }
+  }
   function add(op, C, B, lu, X) {
     var f = op._s1l; X = X || {};
     if (!f) {
@@ -134,6 +150,7 @@
   }
   /* the title says what is picked; one size, whatever the page, that fits between Back and the ticket */
   function words(f) {
+    grow(f);
     var B = f.B, C = f.C, nm = B.querySelector('.lub-nm'), t = C.querySelector('.ds-gt'), s = B.querySelector('.lub-ser,.ds-wser'), x = nm ? (nm.textContent || '').trim() : t ? t.textContent : '';
     if (nm) { x = x.replace(/^(\d{4}) (lineup|schedule)$/i, '$1 music $2'); if (f.h) x = x.replace(/^(\d{4}) (?:music )?(?:lineup|schedule)$/i, 'Pickathon $1'); }
     if (f.h && x && f.hx !== x) {
@@ -153,8 +170,8 @@
       if (document.fonts && document.fonts.status !== 'loaded') f.tx = '';
     }
     /* one season and nothing to choose: the panel is its title (Zale 16:26, series with and without seasons) */
-    var ch = B.querySelector('.ds-wch'), nr = f.X.nr || (!!ch && ch.querySelectorAll('.sx-chip').length < 2);
-    if (f.nr !== nr) { f.nr = nr; B.classList.toggle('s1nr', nr); [C, f.lu].forEach(function (e) { e.style.setProperty('--s1rw', nr ? '0px' : (GAP + ROW) + 'px'); }); }
+    var ch = B.querySelector('.ds-wch'), nr = f.X.nr ? !(f.gw && f.X.row && f.X.row()) : (!!ch && ch.querySelectorAll('.sx-chip').length < 2);
+    if (f.nr !== nr) { f.nr = nr; B.classList.toggle('s1nr', nr); [C, f.lu].forEach(function (e) { e.style.setProperty('--s1rw', nr || (f.gw && e === C) ? '0px' : (GAP + ROW) + 'px'); }); }
     /* nothing filtered: no number on the filter button (it counted 'Music' itself as a pick) */
     var fb = B.querySelector('.lub-f'), ft = B.querySelector('.lub-t'); if (fb && ft) fb.classList.toggle('s1n0', /^(all music|music|everything)$/i.test((ft.textContent || '').trim()));
     var sc = f.lu.classList.contains('sch'), n = (C.textContent || '').match(/(\d+)\s+(acts?|sets?|episodes?|films?|videos?|classes|dinners?|vendors?)\b/i), c2 = B.querySelector('.lub-c'), m = c2 && /of (\d+)/.exec(c2.textContent || '');
@@ -177,41 +194,43 @@
   setInterval(function () { if (document.hidden) return; L.forEach(function (f) { if (f.h && f.op.isConnected && f.op.offsetHeight) lit(f); }); mark(resting()); }, 500);
   var S = window.__s1LkS = { any: false, ns: false, pm: 0 };
   function move(f) {
-    if (!f.op.isConnected || !f.op.offsetHeight || !f.T) return;
+    if (!f.op.isConnected || !f.op.offsetHeight || !f.T) return; if (f.X.grow && f.gw !== !!f.X.grow()) words(f);
     var O = f.X.any && f.sc && innerWidth >= 900 ? f.sc.getBoundingClientRect().top : 0, or = f.op.getBoundingClientRect(), br = f.B.getBoundingClientRect(), vt = f.pin ? place(f) : or.top, y = Math.max(0, Math.round(O - vt));   /* O: on a computer the Farm's column starts lower than the window */
     /* the panel's bottom edge is where the bar's own row ends: locked when the bar has reached its place */
     var P = parseFloat(getComputedStyle(f.B).top) || 0, hl = HL - (f.nr ? GAP + ROW : 0), b0 = vt + or.height - O - (hl + GAP), on = y > 0 && b0 <= P + 0.5, h0 = f.C.offsetHeight, y1 = or.height - GAP - h0 - P, y2 = or.height - hl - GAP - P;
-    f.y = y; f.y1 = y1; f.y2 = y2;
+    f.y = y; f.y1 = y1; f.y2 = y2; f.see = or.right > 1 && or.left < innerWidth - 1;
+    var tb = !f.pin && f.oy !== y ? f.T.getBoundingClientRect().bottom + 2 : 0;   /* every place is read before anything is written: a read after a write makes the phone lay the page out again */
     if (f.oy !== y) {
       f.oy = y;
       if (!f.pin) [].forEach.call(f.op.children, function (k) { if (k !== f.C) k.style.transform = y ? 'translate3d(0,' + Math.min(y, y2 + 400) + 'px,0)' : ''; });
-      if (f.h) { if (!f.pin) f.C.style.translate = y ? '0 ' + Math.min(y, y2 + 400) + 'px' : ''; var cz = Math.round(Math.max(0, Math.min(1, y / Math.max(60, y2 * .2))) * 100) / 100; if (f.cz !== cz) { f.cz = cz; f.lu.style.setProperty('--cv', cz); f.lu.classList.toggle('cv1', cz === 1); } }
+      if (f.h || f.gw) { if (!f.pin) f.C.style.translate = y ? '0 ' + Math.min(y, y2 + 400) + 'px' : ''; var cz = Math.round(Math.max(0, Math.min(1, y / Math.max(60, y2 * .2))) * 100) / 100, kn9 = f.lu.children.length; if (f.cz !== cz || (f.kn !== kn9 && cz < 1)) { f.cz = cz; f.kn = kn9;
+        /* the fade goes to the pieces that use it. On the list itself every act in it (1,100 elements) was restyled on every frame of the pull (Dec 26) */
+        [].forEach.call(f.lu.children, function (k) { k.style.setProperty(k === f.B || k === f.cap ? '--cv' : '--cvk', cz); }); f.lu.classList.toggle('cv1', cz === 1); } }
       var a = Math.max(0, Math.min(1, y / Math.max(1, y1 * .7)));
       [].forEach.call(f.op.children, function (k) { if (k !== f.C && k !== f.dim && !/ss-ph|sx-glp|ss-fd/.test(k.className) && k.tagName !== 'IMG' && k.tagName !== 'VIDEO') k.style.opacity = y ? String(Math.max(0, 1 - a * 1.4)) : ''; });
       f.dim.style.opacity = String(y <= y1 ? (.3 * Math.max(0, y / Math.max(1, y1))).toFixed(3) : Math.min(1, .3 + .7 * (y - y1) / Math.max(1, y2 - y1)).toFixed(3));
-      /* words tuck behind the title: each is cut exactly at the title row's lower edge */
-      var tb = f.T.getBoundingClientRect().bottom + 2;
-      [].forEach.call(f.C.children, function (k) { if (k === f.T) return; var c = y > y1 ? Math.max(0, tb - k.getBoundingClientRect().top) : 0, v = c > 0 ? 'inset(' + Math.min(c, 400).toFixed(1) + 'px -20px -20px -20px)' : ''; if (k.style.clipPath !== v) { k.style.clipPath = v; k.style.webkitClipPath = v; } });
+      /* words tuck behind the title: each is cut exactly at the title row's lower edge. A pinned panel does not move, so nothing tucks */
+      if (!f.pin) [].map.call(f.C.children, function (k) { return k === f.T || y <= y1 ? 0 : Math.max(0, tb - k.getBoundingClientRect().top); }).forEach(function (c, i) { var k = f.C.children[i], v = c > 0 ? 'inset(' + Math.min(c, 400).toFixed(1) + 'px -20px -20px -20px)' : ''; if (k !== f.T && k.style.clipPath !== v) { k.style.clipPath = v; k.style.webkitClipPath = v; } });
     }
-    if (f.h) { var g4 = on ? 1 : Math.round(Math.max(0, Math.min(1, (y - y2 * .75) / Math.max(1, y2 * .25))) * 100) / 100; if (f.g4 !== g4) { f.g4 = g4; f.B.style.setProperty('--s1g', g4); } }
+    if (f.h || f.gw) { var g4 = on ? 1 : Math.round(Math.max(0, Math.min(1, y / Math.max(1, y2))) * 1000) / 1000; if (f.gh !== hl) { f.gh = hl; f.B.style.setProperty('--s1gh', hl + 'px'); } if (f.g4 !== g4) { f.g4 = g4; f.B.style.setProperty('--s1g', g4); f.lu.classList.toggle('s1gr', g4 > 0); } }
     if (f.on !== on) { f.on = on; f.B.classList.toggle('ds-stuck', on); f.C.classList.toggle('s1off', on); }
   }
   /* where a pinned cover would be if it scrolled with the page: its parent's place plus its own offset in the parent (measured once per width, with the pin off for that one read) */
   function place(f) {
-    var pr = f.op.parentNode && f.op.parentNode.getBoundingClientRect ? f.op.parentNode : f.op.getRootNode().host, w = f.op.clientWidth;
-    if (f.o0 == null || f.ow !== w) { f.ow = w; f.op.classList.remove('s1pin'); f.o0 = f.op.getBoundingClientRect().top - pr.getBoundingClientRect().top; f.op.classList.add('s1pin'); }
-    return pr.getBoundingClientRect().top + f.o0;
+    var pr = f.op.parentNode && f.op.parentNode.getBoundingClientRect ? f.op.parentNode : f.op.getRootNode().host, w = f.op.clientWidth, st = pr === f.sc ? pr.scrollTop : 0;   /* the Farm's page is its own scroller */
+    if (f.o0 == null || f.ow !== w) { f.ow = w; f.op.classList.remove('s1pin'); f.o0 = f.op.getBoundingClientRect().top - pr.getBoundingClientRect().top + st; f.op.classList.add('s1pin'); }
+    return pr.getBoundingClientRect().top + f.o0 - st;
   }
   function mark(od) { if (S.od !== od) { S.od = od; document.documentElement.classList.toggle('s1od', od); } }
   /* a page without a shelf must never keep the bar's see-through dress: off as the address changes, back on by the page that has a cover */
-  function resting() { return innerWidth < 900 && L.some(function (f) { if (!f.h || f.y > 1 || !f.op.isConnected || !f.op.offsetHeight) return false; var b = f.op.getBoundingClientRect(); return b.right > 1 && b.left < innerWidth - 1; }); }
+  function resting() { return innerWidth < 900 && L.some(function (f) { return f.h && f.y <= 1 && f.see && f.op.isConnected && f.op.offsetHeight; }); }
   window.addEventListener('hashchange', function () { mark(false); [60, 200, 450].forEach(function (t) { setTimeout(function () { mark(resting()); }, t); }); });
   function pass() {
-    var any = false, ns = false, pm = 0;
+    var any = false, ns = false, pm = 0, any0 = false;
     L = L.filter(function (f) { return f.op.isConnected; });
-    L.forEach(function (f) { if (!f.op.offsetHeight) return; move(f); if (f.on) any = true;  if (f.y > f.y1 - 70) ns = true; pm = Math.max(pm, f.on ? 1 : Math.min(1, f.y / Math.max(1, f.y1))); });
+    L.filter(function (f) { return f.op.offsetHeight; }).forEach(function (f) { move(f); if (f.h && f.y <= 1 && f.see) any0 = true; if (f.on) any = true;  if (f.y > f.y1 - 70) ns = true; pm = Math.max(pm, f.on ? 1 : Math.min(1, f.y / Math.max(1, f.y1))); });
     S.any = any; S.ns = ns; S.pm = pm;
-    mark(resting());   /* the shelf rests at its edge: the player bar is its bottom row (0016 dresses it) */
+    mark(innerWidth < 900 && any0);   /* the shelf rests at its edge: the player bar is its bottom row (0016 dresses it) */
   }
   window.__s1LockPass = pass;
   window.__s1Lock = add;

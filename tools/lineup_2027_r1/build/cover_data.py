@@ -85,7 +85,7 @@ def load():
     extracts = sorted(glob.glob(os.path.join(HERE, 'stream', 'then_now_all_years_v*.csv')), key=lambda f: int(re.search(r'_v(\d+)\.csv$', f).group(1)))
     if extracts:
         for r in csv.DictReader(open(extracts[-1], encoding='utf-8-sig')):
-            d = rows.get((r['year'], r['art_id']))
+            d = rows.get((r['year'], r['art_id'])) or rows.get((r['year'], MOVED.get((r['year'], r['art_id']))))
             if not d: continue
             if d['then'] is None and num(r['then_dec']) is not None:
                 d['then'], d['then_basis'] = num(r['then_dec']), 'then-and-now extract: ' + r['then_basis']
@@ -100,6 +100,10 @@ def load():
     return rows, art_of, source
 
 
+# act-years Lineup moved to an ART of their own (lineup-397): the value lives on under the new id
+MOVED = {('2014', 'ART-000156'): 'ART-002055', ('2018', 'ART-000257'): 'ART-002054'}
+
+
 def check(rows):
     """Stops the build on a wrong check act or a value that went blank since the last build."""
     for key, (then, now, word) in CHECK_ACTS.items():
@@ -109,7 +113,7 @@ def check(rows):
     last = os.path.join(HERE, 'ledger', 'cover_data_last.csv')
     if os.path.exists(last):
         for r in csv.DictReader(open(last, encoding='utf-8')):
-            d = rows.get((r['year'], r['art_id']))
+            d = rows.get((r['year'], MOVED.get((r['year'], r['art_id']), r['art_id'])))
             if r['now'] and (not d or d['now'] is None):
                 raise SystemExit('cover_data CHECK FAILED: %s %s (%s) had now %s last build and is blank now' % (r['year'], r['art_id'], r['act'], r['now']))
             if r['then'] and r['floor'] != 'yes' and (not d or d['floor']):

@@ -31,6 +31,8 @@
   --ds-gold: #F2CF62;
   /* the one gold (Ben's Figma, Zale Dec 10): Get tickets fill, picked fill, where-you-are underline, gold text, Legend tag. Solid fill is still only for Get tickets */
   --ds-gold-tint: rgba(242,207,98,.18);
+  /* the drawer handle: one size and one color on every page (Zale Dec 26 03:05) */
+  --ds-grip-w: 44px; --ds-grip-h: 5px; --ds-grip: rgba(242,237,227,.72);
   /* class colors (Ben's set, Zale Dec 10; he may overrule after seeing them on a phone) */
   --ds-class-discovery: #A9D38C;
   --ds-class-deepcut: #7FD3EA;

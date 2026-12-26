@@ -25,6 +25,8 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
       on = window.innerWidth < 900 && (tab || r === 'past' || r === 'act');
     __dsT(H, 'pk-fullpg', on);
     __dsT(H, 'pk-fullpg-noar', on && tab && !isApp());
+    /* the pages on the shared Cover Page wear the phone's round buttons from the first paint. 0012 put the class on half a second later and the page jumped 79px (site_build-578) */
+    if (window.innerWidth < 900 && ['plan', 'about-us', 'get-involved', 'partners', 'build'].indexOf(r) >= 0) __dsT(H, 'pk-apptop', true);
   }
   try {
     var st = document.createElement('style');
@@ -232,7 +234,7 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
       if (r === 'hoods' || r === 'hood' || r === 'places') return 'The Farm';
       if (r === 'act' && e.n) return String(e.n);
       if (r === 'past' && e.y) return 'Pickathon ' + e.y;
-      var M = { watch: 'Watch', build: 'Build with us', getinv: 'Build with us', partners: 'Build with us', tickets: 'Tickets', mine: 'My Pickathon',
+      var M = { watch: 'Watch', build: 'Join us', getinv: 'Join us', partners: 'Join us', tickets: 'Tickets', mine: 'My Pickathon',
         schedule: 'Schedule', info: 'Plan your trip', plan: 'Plan your trip', stories: 'Stories', search: 'Search', press: 'Press', about: 'About', aboutus: 'About' };
       return M[r] || 'previous page';
     }

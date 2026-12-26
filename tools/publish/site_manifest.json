@@ -3,6 +3,7 @@
  "limit": 19800,
  "roots": [
   "index.html",
+  "bingo/index.html",
   "sw.js",
   "manifest.json",
   "version.json",
@@ -96,7 +97,7 @@
   "pf/hero",
   "pf/farm27",
   "tools/lineup_2027_r1/previews",
-  "tools/lineup_2027_r1/img/series_svg",
+  "tools/lineup_2027_r1/img/series_svg", "tools/lineup_2027_r1/img/w", "i/plan", "i/getinvolved",
   "i/ymark"
  ],
  "stem_dirs": {

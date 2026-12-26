@@ -2385,6 +2385,8 @@ _Y2F = ROOT + 'stream/yt_to_vimeo_dec23.csv'
 _Y2V = {_q['yt_vid']: _q for _q in csv.DictReader(open(_Y2F, encoding='utf-8-sig'))} if os.path.exists(_Y2F) else {}
 _NPF = ROOT + 'stream/not_pickathon_videos_dec23.csv'
 _NOTPK = {_q['vid'] for _q in csv.DictReader(open(_NPF, encoding='utf-8-sig'))} if os.path.exists(_NPF) else set()   # Dec 23 (ds-1106): not filmed at Pickathon
+_NRF = ROOT + 'stream/not_ready_videos.csv'
+if os.path.exists(_NRF): _NOTPK |= {_q['vid'] for _q in csv.DictReader(open(_NRF, encoding='utf-8-sig'))}   # Dec 26 (video_catalog-244): takes nobody has approved, and partial sets
 for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='utf-8-sig')):
     if _r['vid'] in _NOTPK: continue
     if _r.get('video_url') and _vfx(_r['video_url']) != _r['video_url']: _r['video_url'] = _vfx(_r['video_url']); _r['platform_privacy'] = 'unlisted'

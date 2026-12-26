@@ -42,10 +42,10 @@
         (window.__pkYB || {})[y] ||
         (y === '1999' ? { paper: '#F2EDE3', ink: '#2B2628', ink2: '#2B2628', band: '#2B2628' } : null),
       root = document.documentElement; /* 1999 has no art or colors: plain paper, one ink (Round 3 B2) */
-    root.classList.toggle(
-      'pk-ypp',
-      !!B && !(act && act.offsetParent !== null)
-    ); /* Round 3 B2: the year page itself sits on the year's paper */
+    var onPaper = !!B && !(act && act.offsetParent !== null),
+      ink = document.getElementById('pk-ypp-ink'); /* 0481: this page's ink, off on every other page */
+    root.classList.toggle('pk-ypp', onPaper);
+    if (ink && ink.media !== (onPaper ? 'all' : 'not all')) ink.media = onPaper ? 'all' : 'not all'; /* Round 3 B2: the year page itself sits on the year's paper */
     if (!B) {
       if (last) {
         root.classList.remove('pk-yg');

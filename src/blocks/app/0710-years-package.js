@@ -942,6 +942,20 @@ class Component extends DCLogic {
         });
       });
     }
+    /* resolves when lx/lx.js has run; also when it fails or takes over 5 seconds, so the page can say what went wrong instead of hanging */
+    function whenLxIsHere() {
+      return new Promise(function (done) {
+        function look() {
+          var tag = document.querySelector('script[src*="lx/lx.js"]');
+          if (window.__lxKey || !tag) return done();
+          tag.addEventListener('load', done);
+          tag.addEventListener('error', done);
+          setTimeout(done, 5000);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', look); // the tag comes after this code in the page
+        else look();
+      });
+    }
     function load(n, now) {
       clearTimeout(retryT);
       if (!n) boot.slow();
@@ -967,12 +981,15 @@ class Component extends DCLogic {
         }
         return o;
       };
-      var onHome =
-        !/^#\/?[^\/?#]/.test(location.hash || '') ||
-        /^#\/neighborhoods$/.test(location.hash); /* Dec 25: the Farm's front draws from the first file too, so it no longer waits 2 seconds for stories and videos it doesn't show */
+      /* Pages that draw their first screen from data.rt.json alone: Home, the Farm's front, Tickets (part of Home), Plan, About and Join us, and (Dec 26) Lineup, past summers, Watch, series and
+         artist pages. That last group is drawn by lx/lx.js, so they wait for that file: without it they flash "Couldn't load this page". */
+      var hash = location.hash || '',
+        drawnByLx = /^#\/(lineup|\d{4}|watch|series\/[a-z0-9_-]+|artist\/[a-z0-9_-]+)$/.test(hash),
+        firstFileIsEnough = !/^#\/?[^\/?#]/.test(hash) || /^#\/(neighborhoods|tickets)$/.test(hash) || /^#\/(plan|about-us|get-involved|partners|build)(\/|$)/.test(hash) || drawnByLx,
+        lxReady = drawnByLx ? whenLxIsHere() : null;
       var core = getData('data.rt.json' /*PK_DATA*/),
-        more = onHome ? null : getData('data.rt2.json');
-      Promise.all([core, more])
+        more = firstFileIsEnough ? null : getData('data.rt2.json');
+      Promise.all([core, more, lxReady])
         .then(function (r) {
           var d = r[0];
           if (!d || typeof d !== 'object') throw new Error('data empty');
@@ -1129,6 +1146,11 @@ class Component extends DCLogic {
         extra = rdP[0] ? (rdP[1] ? { step: rdP[0], c: rdP[1] } : { step: rdP[0] }) : undefined;
       }
     } // Plan your trip in time order: old info pages open their step
+    var abR = window.pkAboutRoom && window.pkAboutRoom(r, extra);
+    if (abR) {
+      r = 'aboutus';
+      extra = abR;
+    } // About is one page (Zale, Dec 26): Our story, Press, Contact and Neighbors open their topic there
     if (r === 'lineup' && extra && extra.arch) {
       this.state.luArch = true;
       this.state.luYear = extra.arch;
@@ -1359,6 +1381,7 @@ class Component extends DCLogic {
           else if (e && e.r === 'past' && e.y) n = 'Pickathon ' + e.y;
           else if (e && e.r === 'lineup') n = (e.arch ? 'Archive' : 'The 2027 lineup') + ' · Pickathon';
           else if (e && e.r === 'watch') n = 'Watch · Pickathon';
+          else if (e && (e.r === 'getinv' || e.r === 'build' || e.r === 'partners')) n = 'Join us · Pickathon';   /* one page, five topics */
           if (e && (e.r === 'act' || e.r === 'past') && window.__lxKey && window.__lxReady) {
             var rd = window.__lxReady();
             if (!window.__lxKey(e.r, e, S) && (e.r === 'past' ? rd !== -1 : rd === 1)) n = 'Not found · Pickathon';
@@ -2828,6 +2851,7 @@ class Component extends DCLogic {
         } catch (e) {}
         window.addEventListener('popstate', function (ev) {
           try {
+            if (window.pkInfoSheet && window.pkInfoSheet.pop(ev)) { ev.stopImmediatePropagation(); return; } /* an open card closes; nothing under it moves */
             var __hm = window.__pkApp || window.comp;
             if (!__hm) return;
             if (__hm._skipPop) {
@@ -4368,8 +4392,8 @@ class Component extends DCLogic {
           return n[0];
         })
         .indexOf('archive');
-      if (aIx >= 0) deskItems.splice(aIx + 1, 0, ['build', 'Build with us']);
-    } /* Zale Dec 3 22:00 and Dec 6 09:29: "Build with us" in the desktop menu right after Archive (design_studio-127, design_other_pages-19) */
+      if (aIx >= 0) deskItems.splice(aIx + 1, 0, ['getinv', 'Join us']);
+    } /* Zale Dec 26 00:09 "Yes. 100%": Join us replaces Build with us in the desktop menu, right after Watch; Build is a topic inside it */
     var inDesk = {};
     deskItems.forEach(function (n) {
       inDesk[n[0]] = 1;
@@ -4542,7 +4566,7 @@ class Component extends DCLogic {
         (n[0] === 'hoods' && R === 'hood') ||
         (n[0] === 'archive' && inArchD) ||
         (n[0] === 'stories' && R === 'story') ||
-        (n[0] === 'build' && R === 'build') ||
+        (n[0] === 'getinv' && (R === 'build' || R === 'partners')) ||
         (n[0] === 'info' && R === 'page') ||
         (n[0] === 'home' && R === 'home');
       return {
@@ -5445,7 +5469,7 @@ class Component extends DCLogic {
         press: 'Press',
         about: 'Our story',
         aboutus: 'About Pickathon',
-        getinv: 'Get involved',
+        getinv: 'Join us',
         why: 'Why Pickathon',
         act: 'Artist',
         presents: 'Pickathon Presents',
