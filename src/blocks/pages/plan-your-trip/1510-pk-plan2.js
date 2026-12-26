@@ -598,7 +598,7 @@
             'Gear trucks out',
             'Sun 8 am to 7 pm, Mon 8 am to noon. Drop gear 30 minutes before the end, in the pile marked TO WELCOME LOT. Bikes and ADA guests have their own pile.',
           ],
-          ['MAX shuttle', 'Thu–Sun from 8 am, Mon 8 am to 1 pm, about every 45 to 60 minutes. Be on one by midnight to make the last train.'],
+          ['MAX shuttle', 'Thu–Sun 8 am to midnight, Mon 8 am to 1 pm, about every 45 to 60 minutes. If you need a train, take one by 11:30 pm.'],
           [
             'ADA',
             'ADA parking and drop-off are set up ahead: write info@pickathon.com two weeks out and show your placard.',
@@ -844,7 +844,7 @@
         return [
           S(
             'Catch the shuttle back',
-            'The Pickathon Shuttle to the Lents Town Center MAX starts at 8 am Thursday to Sunday, and runs Monday 8 am to 1 pm. Be on one by midnight to make the last train.'
+            'The Pickathon Shuttle to the Lents Town Center MAX runs Thursday to Sunday 8 am to midnight, and Monday 8 am to 1 pm. If you need a train, take one by 11:30 pm.'
           ),
           S(
             'Driving?',
