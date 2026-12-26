@@ -132,7 +132,9 @@
 #arc .sx-rw-t{display:block;min-width:0}
 #arc .sx-rw-a{display:block;font-size:17px;font-weight:700;line-height:1.25}
 #arc .sx-rw-m{display:block;font-size:14px;margin-top:2px;color:var(--mu)}
-#arc .sx-res{padding-top:6px;min-height:60vh}
+/* search (user_testing-104): the results start below the search field, which floats over the page under 900px; one column of rows at every width */
+#arc .sx-body.sx-res{display:block;padding-top:6px;min-height:100vh;max-width:760px}
+@media (max-width:899px){#arc .sx-body.sx-res{padding-top:calc(76px + env(safe-area-inset-top,0px))}#arc .sx-res>:first-child{margin-top:0}}
 #arc .sx-hint{margin-top:18px;font-size:15px}
 #arc .sx-lab{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:20px 0 8px}
 #arc .sx-ar{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:8px 0}

@@ -5,13 +5,25 @@ build.py drew them from the class path's size windows, with no date: Viagra Boys
 2021 and an arena in 2025. This takes those marks out and puts in the timeline's own steps (tl_feed.py: first reach, headlined, after the first record),
 each at its place on the line, its year in data-y (design_studio-1299: style.css
 prints it in the date column; the player reads the word alone, so the year stays out of the text). The first step is where the line starts and is not drawn.
+Also here: a header photo whose crop missed the band (stream/artist_hero_fix.csv), and no lone share mark over an empty line on a page that has no
+story, links or styles yet (design_studio-1347; the header keeps its own share button).
 Reads and writes lx/artists/*.json; reads lx/timelines/*.json. Run from the repository root; running it twice changes nothing."""
-import glob, json, re
+import csv, glob, json, os, re
 MON = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
 STEP = re.compile(r'<li class="ap2-d rs"[^>]*>.*?</li>', re.S)
 ITEM = re.compile(r'<li class="ap2-(?:s|m|b)\b')
 TL = {}
 for p in glob.glob('lx/timelines/*.json'): TL.update(json.load(open(p, encoding='utf-8')))
+
+HERO = {r['page']: r for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stream/artist_hero_fix.csv'), encoding='utf-8'))}
+LONE = re.compile(r'<div class="ap2-top"><div class="ap2-soc"><button class="ap2-sc ap2-shr"[^>]*>(?:(?!</button>).)*</button></div></div>', re.S)
+
+
+def tidy(k, h):
+    if k in HERO:
+        h = re.sub(r'(<img class="ap2-hp" src=")[^"]+("[^>]*object-position:)[^"]+', lambda m: m.group(1) + HERO[k]['picture'] + m.group(2) + HERO[k]['position'], h, count=1)
+    for a, b in (('Play all 1 videos', 'Play the video'), ('<span>Play all 1</span>', '<span>Play</span>'), ('Watch all 1 video</', 'Watch the video</')): h = h.replace(a, b)   # one film (user_testing-104)
+    return LONE.sub('', h)
 
 
 def when(h):
@@ -48,6 +60,8 @@ n = steps = 0
 for p in sorted(glob.glob('lx/artists/*.json')):
     d = json.load(open(p, encoding='utf-8'))
     for k, h in d.items():
+        g = tidy(k, h)
+        if g != h: d[k] = h = g; n += 1
         if 'ap2-line-l' not in h: continue
         t = TL.get(re.sub(r'-y\d{4}$', '', k)); t = TL.get(t) if isinstance(t, str) else t
         g = page(h, (t or {}).get('rooms') or [])

@@ -1899,6 +1899,9 @@ main[id^="a-"]{overflow-x:clip}
 .lu27 i{font-style:normal;color:#A89F8A;margin-left:4px;font-weight:600}.lu27.on{background:#D7BE4E;border-color:#D7BE4E;color:#1E1B1C}.lu27.on i{color:#3B3420}
 .ss-dd[hidden]{display:none}
 .ss-ty{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font:400 22px/1.05 var(--disp,'Pickathon 2014');color:#D7BE4E;background:#2A2526}
+/* an act with no picture that summer: its name in the summer's own colors (season_page.py) */
+.ss-lu .ss-ty~.ss-cx{display:none}
+.ss-lu .ss-c:has(.ss-ty):after{display:none}
 .lu27n{font:14px var(--text,'Bricolage Grotesque');color:#8F877C;margin:22px 0 0}
 @media(max-width:900px){.ss-27 .lk27{width:280px;margin-bottom:14px}}
 /* Dec 12: 2027 Lineup Schedule view = the Farm's music grid (design_farm -96, places.css pkpl-sg* at c99aeb14c), same class names and sizes,
