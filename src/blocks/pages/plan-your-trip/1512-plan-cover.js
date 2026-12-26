@@ -152,10 +152,10 @@ window.__pkPlanCover = function (K) {
           { b: 'travel', t: 'MAX and the shuttle', s: 'From Lents Town Center', p: f('shuttle'), u: 'a rider', to: 'shuttle' },
           { b: 'bike', t: 'Bike in', s: 'Reserve a spot in the corral', p: 'Free', to: 'bike' },
           { ph: 'i/plan/drop-s.webp', t: 'Get dropped off', s: 'At the Farmhouse entrance', p: 'Free', to: 'drop' }
-        ]),
+        ]) + '<div class="pl2 pl-gs"><h3>While you’re in Oregon</h3></div>' + rows([{ b: 'pack', t: 'Stay a few more days', s: 'Mt. Hood, the coast and Portland', g: 'Trip ideas', to: 'more' }]),
         questions: [
           ['What happens to my gear?', p('The gear shuttle picks it up at the Welcome Lot or the Farmhouse entrance. It drops it at the nearest of four Gear Drops along the logging road.')],
-          ['I’m flying in', p('The farm is about 25 minutes from PDX. Take a rideshare to the Farmhouse entrance, or ride MAX to Lents Town Center and catch the shuttle.')],
+          ['I’m flying in', p('The farm is about 25 minutes from PDX. Take a rideshare to the Farmhouse entrance, or ride the MAX Red Line to Gateway, the Green Line to Lents Town Center, and our shuttle.')],
           ['I need accessible parking', p('We set up ADA parking and drop-off ahead of time. Write <a href="mailto:info@pickathon.com">info@pickathon.com</a> two weeks before you come and show your placard at the gate.')],
           ['When do I have to leave?', p('Everyone is off the farm by noon Monday.')]
         ]
@@ -202,19 +202,35 @@ window.__pkPlanCover = function (K) {
       south: function () { var c = camp('southcamp'); return { title: 'South Camp', lead: 'Right across from the main entrance. Sleep beside your car, van or RV.', facts: [[c.u ? 'A car' : 'Price', c.p], ['To the gate', 'Steps away'], ['Car site', '16′ × 18′']], photo: 'i/r3b-hood-southcamp-1.jpg', photoAlt: 'Camping at South Camp', map: 'i/tk7/map_south.webp', mapAlt: 'Map: South Camp is across the road from the front gate',
         questions: [['Can I leave and come back?', p('On foot, yes. Your vehicle stays in camp until Monday.')], ['Vans and RVs?', p('Both have sites here, and those sites include power.')]], more: ['southcamp', 'South Camp'], camp: 'south', name: 'South', sold: c.p === 'Sold out' }; },
       hotels: function () {
-        var H = [['Monarch Hotel', 'Clackamas', '800-492-8700'], ['Courtyard by Marriott', 'Portland Southeast, Clackamas', '503-652-2900'], ['Sunnyside Inn and Suites', 'Clackamas', '503-652-1500']];
+        /* checked Dec 26 2026, facts and sources in Dropbox work/design_trip_info/travel_facts/ (ART-002077 was the Monarch Hotel until it became the Hilton Garden Inn); check again before each summer */
+        var H = [['Hilton Garden Inn', 'Clackamas (it was the Monarch Hotel)', '503-652-1515', 'https://www.hilton.com/en/hotels/pdxcmgi-hilton-garden-inn-clackamas-portland/', 'Hilton Garden Inn'], ['Courtyard by Marriott', 'Portland Southeast, Clackamas', '503-652-2900', 'https://www.marriott.com/PDXCK', 'Courtyard by Marriott Portland Southeast'], ['Sunnyside Inn and Suites', 'Clackamas', '503-652-1500', 'https://www.sunnysideinnandsuites.com/', 'Sunnyside Inn and Suites']];
+        var X = '" target="_blank" rel="noopener">';
         return { title: 'Hotels nearby', lead: 'Sleep in a bed and come in each day.', html: '<div class="pl2 pl-hs">' + H.map(function (h) {
-          return '<div class="pl-h"><b>' + h[0] + '</b><span>' + h[1] + '</span><div><a href="tel:+1' + h[2].replace(/-/g, '') + '">Call ' + h[2] + '</a><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h[0] + ' Clackamas OR') + '" target="_blank" rel="noopener">Directions</a></div></div>'; }).join('') + '</div>',
+          return '<div class="pl-h"><b>' + h[0] + '</b><span>' + h[1] + '</span><div><a href="tel:+1' + h[2].replace(/-/g, '') + '">Call ' + h[2] + '</a><a href="' + h[3] + X + 'Website</a><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h[4] + ' Clackamas OR') + X + 'Directions</a></div></div>'; }).join('') + '</div>' +
+          /* home first: the farm is in Happy Valley, in Mt. Hood Territory; then Portland (Zale, Dec 26) */
+          guides('More in Mt. Hood Territory', 'https://www.mthoodterritory.com/', [['community/happy-valley', 'Happy Valley and Clackamas', 'The towns around the farm'], ['places-to-stay', 'Every place to stay', 'Hotels, cabins and campgrounds']]) +
+          guides('In Portland, from Travel Portland', TP, [['plan/airport-hotels/', 'Airport hotels', 'About 25 minutes from the farm'], ['plan/convention-center-hotels/', 'Convention Center hotels', 'Near MAX. Change at Gateway for Lents'], ['plan/downtown-hotels/', 'Downtown hotels', 'Near MAX. Change at Gateway for Lents'], ['plan/rv-parks-portland/', 'RV parks', ''], ['plan/where-to-stay-in-portland/', 'Every place to stay', 'Hostels, guesthouses and vacation rentals']]),
           questions: [['How do I get in each day?', p('Park at the Welcome Lot and ride the free shuttle, or take MAX and the Pickathon Shuttle. The lot shuttle runs until about 2 am.')]] };
       }
     },
     travel: {
-      drive: function () { return { title: 'Drive and park', lead: 'The Welcome Lot has weekend and day parking. We’ll post the address before you come.', facts: [['Weekend', f('wpark')], ['One day', f('pthu') ? 'from ' + f('pthu') : ''], ['To the gate', 'A mile']], photo: 'i/pk-welcomelot-10.jpg', photoAlt: 'People boarding the yellow shuttle bus at the Welcome Lot', html: steps('arrive', 'drive') }; },
-      shuttle: function () { return { title: 'MAX and the shuttle', lead: 'Ride the MAX Green Line to Lents Town Center, then our shuttle to the Farmhouse entrance.', facts: [['Per rider', f('shuttle')], ['12 and under', 'Free'], ['Your gear', 'Rides with you']], html: steps('arrive', 'shuttle') }; },
+      drive: function () { return { title: 'Drive and park', lead: 'The Welcome Lot has weekend and day parking. We’ll post the address before you come.', facts: [['Weekend', f('wpark')], ['One day', f('pthu') ? 'from ' + f('pthu') : ''], ['To the gate', 'A mile']], photo: 'i/pk-welcomelot-10.jpg', photoAlt: 'People boarding the yellow shuttle bus at the Welcome Lot', html: steps('arrive', 'drive'), after: mode() === 'none' ? '<div class="pl2"><button type="button" class="pl-far" data-have="1">Already have a pass? Add parking<i class="pl-r-go" aria-hidden="true"></i></button></div>' : '' }; },
+      shuttle: function () { return { title: 'MAX and the shuttle', lead: 'Ride the MAX Green Line to Lents Town Center, then our shuttle to the Farmhouse entrance. From downtown, change at Gateway.', facts: [['Per rider', f('shuttle')], ['12 and under', 'Free'], ['Your gear', 'Rides with you']], html: steps('arrive', 'shuttle') }; },
       bike: function () { return { title: 'Bike in', lead: 'About 11 miles from Reed College, mostly on flat paths.', facts: [['Bicycle Pass', 'Free'], ['Parking', 'Watched corral'], ['Your gear', 'Rides a truck']], html: steps('arrive', 'bike') }; },
+      more: function () { return { title: 'Stay a few more days', lead: 'Happy Valley sits in Mt. Hood Territory. The mountain, the Gorge, the coast and Portland are all a day trip away.',
+        html: guides('Around the farm, from Mt. Hood Territory', 'https://www.mthoodterritory.com/', [['itineraries', 'Maps and day trips', 'Farm loops, trails and the mountain']]) +
+          guides('Across the state, from Travel Oregon', 'https://traveloregon.com/', [['places-to-go/regions/mt-hood-columbia-river-gorge/', 'Mt. Hood and the Columbia River Gorge', ''], ['places-to-go/regions/oregon-coast/', 'The Oregon Coast', ''], ['places-to-go/regions/willamette-valley/', 'The Willamette Valley', ''], ['things-to-do/trip-ideas/scenic-drives/', 'Scenic drives', ''], ['things-to-do/trip-ideas/', 'Every trip idea', '']]) +
+          guides('In the city, from Travel Portland', TP, [['attractions/', 'Things to do in Portland', '']]) }; },
       drop: function () { return { title: 'Get dropped off', lead: 'At the Farmhouse entrance, 16581 SE Hagen Rd.', facts: [['Price', 'Free'], ['To the gate', 'You’re there']], map: 'i/plan/map-drop.webp', mapAlt: 'Map of the Farmhouse entrance', html: steps('arrive', 'drop') }; }
     }
   };
+
+  /* a named visitor guide and the pages of it worth opening: links only, their lists are never copied here. Addresses checked Dec 26 2026 (work/design_trip_info/travel_facts/) */
+  var TP = 'https://www.travelportland.com/';
+  function guides(head, base, list) {
+    return '<div class="pl2 pl-gs"><h3>' + head + '</h3>' + list.map(function (x) {
+      return '<a class="pl-far" href="' + base + x[0] + '" target="_blank" rel="noopener"><span>' + x[1] + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</span><i class="pl-r-go" aria-hidden="true"></i></a>'; }).join('') + '</div>';
+  }
 
   /* ---------- where the gold button in a sheet goes ---------- */
   function gold(t, pl) {
@@ -241,7 +257,7 @@ window.__pkPlanCover = function (K) {
   function wire(t) {
     var el = document.querySelector('.ds-info'); if (!el) return;
     el._plT = t; if (el._pl) return; el._pl = 1;
-    el.addEventListener('click', function (e) { var b = e.target.closest('[data-to]'); if (!b) return; var to = b.getAttribute('data-to'); if (to.charAt(0) === '@') out(to.slice(1)); else place(el._plT, to); });
+    el.addEventListener('click', function (e) { if (e.target.closest('[data-have]')) { K.have(); out(K.tix('travel')); return; } var b = e.target.closest('[data-to]'); if (!b) return; var to = b.getAttribute('data-to'); if (to.charAt(0) === '@') out(to.slice(1)); else place(el._plT, to); });
   }
 
   /* ---------- the page: the shared Cover Page (0023) ---------- */

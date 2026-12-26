@@ -519,7 +519,7 @@
           return [
             S(
               'Ride MAX to Lents Town Center',
-              'The Green Line. From Union Station, ride toward Clackamas Town Center.'
+              'The Green Line, toward Clackamas Town Center. From downtown or Union Station, ride MAX to Gateway and change there.'
             ),
             S(
               'Walk to the shuttle sign',
@@ -694,7 +694,7 @@
         return [
           S(
             'Book a room nearby',
-            'The Monarch Hotel, Clackamas (800-492-8700). Courtyard by Marriott Portland Southeast (503-652-2900). Sunnyside Inn & Suites (503-652-1500). Mt. Hood Territory and Travel Portland list more.'
+            'Hilton Garden Inn, Clackamas, once the Monarch Hotel (503-652-1515). Courtyard by Marriott Portland Southeast (503-652-2900). Sunnyside Inn & Suites (503-652-1500). Mt. Hood Territory and Travel Portland list more.'
           ),
           S(
             'Drive in each day',
@@ -876,6 +876,15 @@
     },
     tix: function (step) {
       return 'hash:#/tickets/' + step;
+    },
+    /* "Already have a pass?": the same choice as Tickets' own link, so add-ons can be bought without a second pass. An order with a pass in it is never touched. */
+    have: function () {
+      var o = orderNow().raw || {};
+      if (o.pass) return;
+      lsSet(LS, Object.assign({}, o, { pass: 'none', more: [], day: null, adult: 1, teen: 0, kid: 0, wed: false }));
+      try {
+        window.dispatchEvent(new StorageEvent('storage', { key: LS }));
+      } catch (x) {}
     },
     trip: function () {
       var g = gctx();
