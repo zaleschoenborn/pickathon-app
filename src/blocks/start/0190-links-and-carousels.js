@@ -254,6 +254,7 @@
       moved = false,
       stopTap = false,
       tdn = 0,
+      GLIDE = 100,   /* Dec 25 (site_qa-86): a gliding page sends a scroll on every frame, so a tap counts as stopping the glide only within 100 ms of the last one; it was 260 ms, and 450 for play buttons, which threw away real taps made just after a scroll */
       lastScrollT = null;   /* Dec 22: this was read below but never declared, so a tap right after a scroll threw an error instead of being checked */
     var lastY = new WeakMap();
     window.addEventListener(
@@ -286,7 +287,7 @@
         sy = t.clientY;
         st = Date.now();
         moved = false;
-        stopTap = Date.now() - lastScroll < 260 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target)));
+        stopTap = Date.now() - lastScroll < GLIDE && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target)));
         tdn = Date.now();
       },
       { capture: true, passive: true }
@@ -316,7 +317,7 @@
         /* R3.5: only real play controls; the year page's 'Who played 2013' section matched "Play" and swallowed every tap in the lineup */ if (
           pv &&
           !bad &&
-          (Date.now() - lastScroll < 450 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target))) || Date.now() - tdn < 20)   /* Dec 21 15:13 (Zale: "I clicked play, but it didn't go"): only a scroll of the surface under the finger doubts a play tap; a strip scrolling by itself elsewhere no longer swallows it */
+          (tdn - lastScroll < GLIDE && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target))) || Date.now() - tdn < 20)   /* Dec 21 15:13 (Zale: "I clicked play, but it didn't go"): only a scroll of the surface under the finger doubts a play tap; a strip scrolling by itself elsewhere no longer swallows it */
         )
           bad = true;
         st = 0;
