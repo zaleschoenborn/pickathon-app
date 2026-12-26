@@ -183,6 +183,12 @@ def load_titles():
         lt = (txt or '').split(' | ')[0].strip().lower()
         if lt: YE_TITLE[(a, lt)] = ctx.strip().replace('\u2019', "'")
 
+# Dec 26 (artist_classification-596, -599): two batches of radio and year-end chart rows wait for a grouped layout; one line per chart row
+# buried an act's own story, and pushed its own album lines out ("already told that year").
+HOLD = ('RET:D24G', 'RET:D24H')
+CHART = re.compile(r'year-end Top 100|radio airplay|World Music Charts Europe|Roots Music Report|Living Blues (?:radio|airplay|monthly)', re.I)   # the same kind of row, wherever it sits
+# scores never print (site rule): a row that is about a critic or user score is left out whole
+SCORE = re.compile(r'\bcritics?.{0,12} score|\buser score|\bscor(?:e|ed|es|ing) (?:of )?\d|\bholds an? .{0,30}score|\baggregate score|\bmetascore|\b(?:scored|gave|rated) it (?:an? )?\d', re.I)
 BAD_ALB = set()   # Dec 23 (artist_classification-452): albums the store marks as another act's (denied, suspect); nothing tied to them prints
 
 def main():
@@ -198,6 +204,9 @@ def main():
     for r in rows:
         if r.get('printable') != 'yes' or not r.get('art_id'): continue
         if (r.get('alb_id') or '') in BAD_ALB: continue
+        if (r.get('fact_id') or '').startswith(HOLD): continue
+        if CHART.search((r.get('print_text') or '') + ' ' + (r.get('text') or '')): continue
+        if SCORE.search((r.get('print_text') or '') + ' ' + (r.get('text') or '')): continue
         k = KEEP.get(r.get('kind', ''))
         if not k: continue
         y, mo = yr_mon(r)
@@ -254,6 +263,9 @@ def main():
     for p in out:   # a written line about a win ranks with the awards; a year in brackets that repeats the date goes
         if p['rank'] > 1 and re.match(r'^(won|wins)\b|.* won (the )?(best|album of the year|song of the year|artist of the year|emerging|a grammy)', p['text'], re.I): p['rank'] = 1
         p['text'] = re.sub(r'\s*\(' + p['year'] + r'\)', '', p['text'])
+    for p in out:   # a paper's mark out of ten goes, the sentence stays; Billboard is named once
+        p['text'] = re.sub(r"\s*\((?:[A-Z][\w&'. ]{2,30} )\d(?:\.\d)?/10\)", '', p['text'])
+        p['text'] = re.sub(r"[;,] (?:[A-Z][\w&'. ]{2,30} )(?:gave (?:it )?)?\d(?:\.\d)?/10(?=[.;,]|$)", '', p['text']).replace('Billboard Billboard', 'Billboard')
     for p in out:   # a clause about Pickathon goes (the visit card already says it); a line that is only about Pickathon goes too
         p['text'] = re.sub(r',?\s*[^,.;]*\bPickathon\b[^,.;]*(?=[.;]|$)', '', p['text']).strip(' ,;')
         if p['text'] and not p['text'].endswith(('.', '!', '?')) and p['kind'] in ('after', 'before', 'record', 'turn', 'origin', 'award', 'press'): p['text'] += '.'
