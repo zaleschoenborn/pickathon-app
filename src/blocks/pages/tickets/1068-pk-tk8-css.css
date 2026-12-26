@@ -338,6 +338,67 @@
 #tk7 .t8-sub .t8-ic {
   display: none;
 }
+/* Extras: giving, one open card (Dec 26) */
+#tk7 .t8-give {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--t8-hair);
+  background: var(--t8-row);
+}
+#tk7 .t8-giveh {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 14px;
+}
+#tk7 .t8-giveh img {
+  flex: none;
+  align-self: stretch;
+  width: 116px;
+  height: auto;
+  min-height: 120px;
+  object-fit: cover;
+}
+#tk7 .t8-giveh div {
+  min-width: 0;
+  padding: 10px 0;
+}
+#tk7 .t8-giveh b {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+#tk7 .t8-giveh small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--t8-mut);
+}
+#tk7 .t8-give .t8-row {
+  border-width: 1px 0 0;
+  border-radius: 0;
+  background: none;
+  padding-left: 14px;
+}
+#tk7 .t8-give .t8-row.cnt.has {
+  border-width: 1px 0 0;
+  border-color: var(--t8-hair);
+  padding: 12px 14px;
+  box-shadow: inset 0 0 0 2px var(--ds-gold);
+}
+#tk7 .t8-give .t8-row:last-child {
+  border-radius: 0 0 11px 11px;
+}
+#tk7 .t8-give .t8-ic {
+  display: none;
+}
+#tk7 .t8-give .t8-tx em {
+  display: block;
+  font-weight: 700;
+  color: var(--ds-text);
+}
 #tk7 .t8-seg {
   display: grid;
   grid-auto-flow: column;

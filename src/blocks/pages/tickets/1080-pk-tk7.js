@@ -2382,9 +2382,11 @@
       x8('plate', 'Souvenir plate', money(unit('plate'))) +
       x8('coozie', 'Cup coozie', money(unit('coozie')));
     NEST.give =
-      '<p class="t8-note">Chip in for the tools, and for the students who help build the neighborhoods each summer.</p>' +
-      x8('tools', 'Fund the Tools', money(unit('tools'))) +
-      x8('student', 'Sponsor a Student', money(unit('student')));
+      /* Dec 26 (Zale, get_involved-98: few people tap the giving add-on): one open card, second after Curation. What it is with a photo of
+         the students, then both gifts with their price, what each pays for, and + */
+      '<div class="t8-giveh"><img src="i/ppl/tk8-students.webp" alt="Students at a workshop table with a cut piece of wood" width="579" height="600" decoding="async"><div><b>Help build next year’s neighborhoods</b><small>Creative Neighborhoods, our nonprofit, builds them with students and makers.</small></div></div>' +
+      x8('tools', 'Fund the Tools', '<em>' + money(unit('tools')) + '</em>Equipment for the student build program') +
+      x8('student', 'Sponsor a Student', '<em>' + money(unit('student')) + '</em>Sends one student through the program');
     return (
       hero(false, IMG.extras, 'All optional', 'Add to your weekend') +
       '<div class="t7-q t7-multi">' +
@@ -2408,20 +2410,20 @@
         cur
       ) +
       acc(
-        'dish',
-        has(['cup', 'plate', 'coozie']),
-        'Your own cup and plate',
-        'The farm runs on reusable dishes',
-        got(['cup', 'plate', 'coozie'], 'item', 'items', 'from ' + money(unit('coozie'))),
-        dish
-      ) +
-      acc(
         'give',
         has(['tools', 'student']),
         'Give back',
         'Help build next year’s neighborhoods',
         got(['tools', 'student'], '', '', 'from ' + money(unit('tools'))),
         give
+      ) +
+      acc(
+        'dish',
+        has(['cup', 'plate', 'coozie']),
+        'Your own cup and plate',
+        'The farm runs on reusable dishes',
+        got(['cup', 'plate', 'coozie'], 'item', 'items', 'from ' + money(unit('coozie'))),
+        dish
       ) +
       '</div>' +
       bar(U.door === 'trip' ? 'Continue' : 'Review your order', true) /* Dec 15: Continue on every step; the last one names checkout */
@@ -4576,7 +4578,7 @@
     /* the row the photo speaks for: the one picked, else the first */
     var cur =
       c.filter(function (t) {
-        return t.id === look && (t.on || U.step === 'stay' || /^(cur|dish|give)$/.test(t.id));
+        return t.id === look && (t.on || U.step === 'stay' || /^(cur|dish)$/.test(t.id));
       })[0] ||
       c.filter(function (t) {
         return t.on;
@@ -4610,7 +4612,9 @@
           o.a = 'tv:' + t.id;
           o.d = t.on ? -1 : 1;
           o.on = t.on;
-        } else if (/^(cur|dish|give)$/.test(t.id)) {
+        } else if (t.id === 'give' && !t.so) {
+          return '<div class="t8-give" role="group" aria-label="Help build next year’s neighborhoods">' + NEST.give + '</div>';
+        } else if (/^(cur|dish)$/.test(t.id)) {
           var opn = look === t.id;
           o.k = 'opn';
           o.a = 'xo';
