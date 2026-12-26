@@ -10242,6 +10242,8 @@
       D + ' .sk s u{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#F2CF62;text-decoration:none}' +
       D + ' .sk s u::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:#F2CF62}' +
       D + ' .b button{width:36px;height:36px;flex:none}' +
+      /* the finger always holds the button, never its icon, so an icon that does change (pause to play, muted) can't end a pull */
+      '.pk-vo button svg,.pk-vo button svg *{pointer-events:none}' +
       D + '.ds-vc-nod .sk,' + D + '.ds-vc-nod .b span{visibility:hidden}' + D + '.ds-vc-nofs .fs{display:none}';
     document.head.appendChild(st);
   }
@@ -10268,8 +10270,10 @@
         V.querySelector('.c').textContent = vcFmt(c); V.querySelector('.d').textContent = d > 0 ? vcFmt(d) : '';
         V.querySelector('.sk u').style.width = d > 0 ? Math.min(100, c / d * 100).toFixed(2) + '%' : '0%';
         var gc = o.querySelector('.pk-gbc'), isP = gc ? gc.classList.contains('is-play') : !PH.paused;
-        V.querySelector('.pp').innerHTML = isP ? VCI.pa : VCI.pl; V.querySelector('.pp').setAttribute('aria-label', isP ? 'Pause' : 'Play');
-        V.querySelector('.mu').innerHTML = muted ? VCI.off : VCI.on;
+        /* Dec 25 (Site QA -65): an icon is redrawn only when it changes. Redrawn every half second, it took the icon out from under a finger resting on it, and the pull died */
+        var pB = V.querySelector('.pp'), mB = V.querySelector('.mu'), mN = !!muted;
+        if (pB._on !== isP) { pB._on = isP; pB.innerHTML = isP ? VCI.pa : VCI.pl; pB.setAttribute('aria-label', isP ? 'Pause' : 'Play'); }
+        if (mB._on !== mN) { mB._on = mN; mB.innerHTML = mN ? VCI.off : VCI.on; }
         var canFs = !!(vb.requestFullscreen || vb.webkitRequestFullscreen) && !/iPhone/.test(navigator.userAgent);
         V.classList.toggle('ds-vc-nofs', !canFs);
         V.querySelector('.bk').style.visibility = Q.length > 1 ? '' : 'hidden'; V.querySelector('.nx').style.visibility = Q.length > 1 ? '' : 'hidden';
