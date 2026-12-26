@@ -48,7 +48,7 @@ const SETTLE = async () => {
 
 (async () => {
   let server, base = arg('base'); if (!base) [server, base] = await serve(ROOT); if (!base.endsWith('/')) base += '/';
-  const t0 = Date.now(); const browser = await pw.chromium.launch();
+  const t0 = Date.now(); const browser = await pw.chromium.launch().catch(() => pw.chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }));
   const all = await discover(browser, base, log); const pages = pickPages(all, QUICK);
   const sink = { issues: [], skips: [], zoom: {}, checked: 0 };
   const add = (t, size, mode, c, m, s, shot) => sink.issues.push({ id: t.id, kind: t.kind, size, mode, c, m, s: s || '', shot: shot || '' });

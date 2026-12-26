@@ -4,6 +4,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), zlib =
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.mp4': 'video/mp4', '.webmanifest': 'application/manifest+json', '.ico': 'image/x-icon' };
 const GZ = /^(text\/|application\/(json|javascript|manifest\+json)|image\/svg|font\/ttf)/;
 module.exports = (ROOT) => new Promise((res) => {
+  if (!fs.existsSync(path.join(ROOT, 'index.html'))) { console.error('No index.html in ' + ROOT + '. Build the site first: python3 tools/places_r1/build.py && python3 tools/site_src.py build (see tests/README.md)'); process.exit(2); } // main holds the source only (Dec 25)
   const gzc = new Map();
   const s = http.createServer((q, r) => {
     let f = decodeURIComponent(q.url.split('?')[0]); if (f.endsWith('/')) f += 'index.html';
