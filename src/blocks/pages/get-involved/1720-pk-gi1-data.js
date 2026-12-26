@@ -106,7 +106,7 @@ window.__pkGetInvolved = {
       rows: [
         ['First', 'We design it with you', 'Architects and builders start with your site and the people who’ll use it.'],
         ['August 5–8', 'It opens at Pickathon', 'Thousands of people use it for four days, and you see how it works.'],
-        ['Then', 'It moves to your place', 'We install it for good, as it stood or reworked to fit. We aim to come in at least 10% under the open-market price.'],
+        ['Then', 'It moves to your place', 'We install it for good, as it stood or reworked to fit. Our price is competitive with market rates, and you get far more for it, because your project and its purpose are part of the festival first.'],
       ],
     },
     pairs: {
