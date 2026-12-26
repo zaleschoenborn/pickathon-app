@@ -942,6 +942,20 @@ class Component extends DCLogic {
         });
       });
     }
+    /* resolves when lx/lx.js has run; also when it fails or takes over 5 seconds, so the page can say what went wrong instead of hanging */
+    function whenLxIsHere() {
+      return new Promise(function (done) {
+        function look() {
+          var tag = document.querySelector('script[src*="lx/lx.js"]');
+          if (window.__lxKey || !tag) return done();
+          tag.addEventListener('load', done);
+          tag.addEventListener('error', done);
+          setTimeout(done, 5000);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', look); // the tag comes after this code in the page
+        else look();
+      });
+    }
     function load(n, now) {
       clearTimeout(retryT);
       if (!n) boot.slow();
@@ -967,14 +981,15 @@ class Component extends DCLogic {
         }
         return o;
       };
-      /* Pages that draw their first screen from data.rt.json alone. Home; the Farm's front (Dec 25); and Lineup, past summers, Watch, series and
-         artist pages, which bring their own files from lx/ (Dec 26): none of them shows the stories or video list in data.rt2.json first. */
-      var firstFileIsEnough =
-        !/^#\/?[^\/?#]/.test(location.hash || '') ||
-        /^#\/(neighborhoods|lineup|\d{4}|watch|series\/[a-z0-9_-]+|artist\/[a-z0-9_-]+)$/.test(location.hash);
+      /* Pages that draw their first screen from data.rt.json alone: Home, the Farm's front, and (Dec 26) Lineup, past summers, Watch, series and
+         artist pages. That last group is drawn by lx/lx.js, so they wait for that file: without it they flash "Couldn't load this page". */
+      var hash = location.hash || '',
+        drawnByLx = /^#\/(lineup|\d{4}|watch|series\/[a-z0-9_-]+|artist\/[a-z0-9_-]+)$/.test(hash),
+        firstFileIsEnough = !/^#\/?[^\/?#]/.test(hash) || /^#\/neighborhoods$/.test(hash) || drawnByLx,
+        lxReady = drawnByLx ? whenLxIsHere() : null;
       var core = getData('data.rt.json' /*PK_DATA*/),
         more = firstFileIsEnough ? null : getData('data.rt2.json');
-      Promise.all([core, more])
+      Promise.all([core, more, lxReady])
         .then(function (r) {
           var d = r[0];
           if (!d || typeof d !== 'object') throw new Error('data empty');
