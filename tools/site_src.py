@@ -430,6 +430,12 @@ def build(minified=True):
         if html.count(tag) != 1: sys.exit('pages.json has groups but the loader tag <script id="pk-pages-loader"> is missing from src/shell.html')
         nxt = {r: [g for g in L if g in bundles or g == 'places'] for r, L in (pages.get('_next') or {}).items() if not r.startswith('_')}   # route -> groups to warm first (pages.json _next)
         html = html.replace(tag, '<script>window.__pkPagesG=%s;window.__pkPagesNext=%s</script>' % (json.dumps(meta, separators=(',', ':')), json.dumps(nxt, separators=(',', ':'))) + tag)
+    # a page group that was retired leaves its last built files behind, and the release would publish them (Dec 26: the old Build page's code was
+    # still public a day after it went). Anything in pages/ that no group and no other build makes is removed; it is all generated.
+    for f in sorted(os.listdir(os.path.join(ROOT, 'pages'))) if bundles else []:
+        g, ext = os.path.splitext(f)
+        if ext in ('.js', '.css') and g != 'places' and (g[:-5] if g.endswith('-home') else g) not in bundles:
+            os.remove(os.path.join(ROOT, 'pages', f)); print('  removed pages/%s: its group is gone from pages.json' % f)
     # pages made by other builds (tools/places_r1/build.py writes pages/places.*): minify them in place, once (marked /*pk-min*/)
     if minified:
         for f in ('places.js', 'places.css'):
