@@ -531,8 +531,8 @@ window.pkClimbRank = function (C, dd) {
                 var t2p = document.querySelector('#tk7.t7-hm .t8-2p'),
                   s2p = t2p && t2p.closest('section');
                 return s2p
-                  ? p.scrollTop + s2p.getBoundingClientRect().top - pt - hb
-                  : p.scrollTop + sec.getBoundingClientRect().top - pt - (hb > 0 ? hb + 16 : 0);
+                  ? p.scrollTop + s2p.getBoundingClientRect().top - Math.max(pt, hb) /* the page's own scroll box can already start under the header (an iPad in the app): never count it twice (design_studio-1342) */
+                  : p.scrollTop + sec.getBoundingClientRect().top - Math.max(pt, hb > 0 ? hb + 16 : 0);
               })();
       }
       return { p: p, y: Math.max(0, Math.round(y)) };
