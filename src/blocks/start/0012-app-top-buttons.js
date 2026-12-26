@@ -367,7 +367,10 @@
      little high; wide cards (stages, sessions) and big frames keep the ring beside the words */
   /* Zale 17:25: a ring above the words looks odd off center; small tiles take it dead center (the whole tile plays anyway) */
   var C36 = 'position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;margin:-18px 0 0 -18px!important;width:36px!important;height:36px!important;transform:none!important;' + RING;
-  var LX = '.sx-ph > .sx-ring:not(#pkz#pkz){' + C36 + '}.sx-ph > .sx-ring:not(#pkz#pkz) svg{width:16px!important;height:16px!important;margin-left:1px!important}' +
+  /* Dec 26 (design_studio-1292): on the Watch tiles with words on the picture (.sx-lab2, .sx-ac) the ring keeps this size but sits in the middle of the
+     picture above the words; stream.css lays those tiles out in two rows */
+  var LX = '.sx-lab2 > .sx-ring:not(#pkz#pkz#pkz),.sx-ac .sx-ph > .sx-ring:not(#pkz#pkz#pkz){position:relative!important;inset:auto!important;margin:0!important;grid-area:1/1;place-self:center}' +
+    '.sx-ph > .sx-ring:not(#pkz#pkz){' + C36 + '}.sx-ph > .sx-ring:not(#pkz#pkz) svg{width:16px!important;height:16px!important;margin-left:1px!important}' +
     '.sx-tb .sx-ph > .sx-ring:not(#pkz#pkz#pkz){' + T36 + '}' +
     '.sx-ph.sx-now > .sx-ring:not(#pkz#pkz),.sx-ph[aria-current] > .sx-ring:not(#pkz#pkz){display:none!important}' +
     '.sx-hero-b > .sx-ring:not(#pkz#pkz){position:absolute!important;left:auto!important;right:16px!important;bottom:auto!important;top:var(--ds-hry,auto)!important;margin:0!important;width:52px!important;height:52px!important;transform:none!important;' + RING + '}' +
