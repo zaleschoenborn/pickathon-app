@@ -844,7 +844,7 @@
         return [
           S(
             'Catch the shuttle back',
-            'The Pickathon Shuttle to the Lents Town Center MAX runs Thursday to Sunday 8 am to 2 am, and Monday 8 am to 1 pm.'
+            'The Pickathon Shuttle to the Lents Town Center MAX runs Thursday to Sunday 8 am to 2 am, and Monday 8 am to 1 pm. Trains stop sooner: be on a shuttle by midnight to make the last one.'
           ),
           S(
             'Driving?',
