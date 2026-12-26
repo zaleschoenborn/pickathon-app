@@ -35,10 +35,10 @@
   var KIND = { stage: 'Stage neighborhood', around: 'Gathering neighborhood', camp: 'Camping neighborhood' };
   var ORDER = ['woods', 'paddock', 'cherryhill', 'grove', 'windmill', 'galaxy', 'lucky', 'farmhouse', 'curation', 'refuge', 'coyote', 'courtyard', 'market', 'orchard', 'welcomelot', 'lushcamp', 'quailtrail', 'southcamp', 'wildcamp', 'willowcamp'];
   var CORE = ['woods', 'refuge', 'coyote', 'cherryhill', 'market', 'grove', 'windmill', 'paddock', 'galaxy', 'courtyard'];   /* desktop start: Woods down to the Courtyard (addendum 3) */
-  var AMN = { stage: 'Stages', restroom: 'Restrooms', water: 'Water', food: 'Food', bar: 'Bars', coffee: 'Coffee', craft: 'Craft and makers', atm: 'ATMs', dishes: 'Dish return', dishwash: 'Dish wash', wash: 'Hand wash', massage: 'Massage', medical: 'First aid', shower: 'Showers', charge: 'Charging', info: 'Info', ice: 'Ice', dj: 'DJ booths', smoke: 'Smoking', shuttle: 'Shuttle', rideshare: 'Rideshare', bike: 'Bike parking', moto: 'Motorcycle parking', parking: 'Parking', rv: 'RV camping', carcamp: 'Car camping', access: 'Accessible camping', gear: 'Gear drops', tent: 'Camp sites', ticket: 'Tickets', merch: 'Merch' };
+  var AMN = { stage: 'Stages', restroom: 'Restrooms', water: 'Water', food: 'Food', bar: 'Bars', coffee: 'Coffee', craft: 'Craft and makers', atm: 'ATMs', dishes: 'Dish return', dishwash: 'Dish wash', wash: 'Hand wash', massage: 'Massage', medical: 'First aid', shower: 'Showers', charge: 'Charging', info: 'Info', ice: 'Ice', dj: 'DJ booths', smoke: 'Smoking', shuttle: 'Shuttle', rideshare: 'Rideshare', bike: 'Bike parking', moto: 'Motorcycle parking', parking: 'Parking', apark: 'Accessible parking', rv: 'RV camping', carcamp: 'Car camping', access: 'Accessible camping', gear: 'Gear drops', tent: 'Camp sites', ticket: 'Tickets', merch: 'Merch' };
   var ISZ = { gear: 40 }, IS0 = 30;   /* plate size in map pixels (the art's plates were about 41) */
   function amGlyph(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ((AMI || {})[k] || '') + '</svg>'; }
-  function amOf(k) { var ks = String(k || '').split(','); return (MI || []).filter(function (z) { return ks.indexOf(z[0]) >= 0; }); }   /* Dec 20 (Zale 22:59): Find can turn on several amenities at once, kept as "water,restroom" */
+  function amOf(k) { var ks = String(k || '').split(','); if (ks.indexOf('access') >= 0) ks.push('apark');   /* Dec 26 (Zale): the South Camp parking pin is accessible parking; Find's Accessible shows it too */ return (MI || []).filter(function (z) { return ks.indexOf(z[0]) >= 0; }); }   /* Dec 20 (Zale 22:59): Find can turn on several amenities at once, kept as "water,restroom" */
   /* Dec 20 (Zale 22:59, picked "Stages only"): the map is plain when you arrive. Zoomed in, only the stages show (they are drawn in the map art);
      no amenity icons until you pick an experience (its own icons light up) or turn kinds on in Find */
   var XPAM = { Food: ['food'], Drinks: ['bar', 'coffee'], Craft: ['craft', 'merch'], Wellness: ['massage', 'shower'], DJs: ['dj'], Camping: ['tent', 'gear', 'rv', 'carcamp', 'access', 'shower'], Family: [], Music: [], Mission: [], Sustainability: ['water', 'dishes', 'dishwash'] };
@@ -2110,7 +2110,12 @@
   function glHere(k) { return GLX.filter(function (q) { return q[0] !== 'Sustainability' && glGal(q[0], k).length && glHas(q[0], k); }).map(function (q) { return q[0]; }); }
   function glLk(e) { for (var j = 0; j < GLX.length; j++) if (GLX[j][0] === e) return GLX[j][1]; return String(e || '').toLowerCase(); }
   function glNm(k) { return (((data() || {}).hoods || {})[k] || {}).n || ''; }
-  function glGal(e, k) { var g = ((window.pkplPlaceGal17 || {})[k] || {})[glLk(e)] || []; if (g.length) return g; return xpPhotos(e, k).map(function (z) { return { i: z.i, p: z.p, y: '', who: '' }; }); }
+  /* Dec 26: the Mission guide shows the builds and where they went, never a band. A photo of a build in its new home leads; its caption names who has it. Places with one come first, people before empty rooms */
+  var MSWHO = { 'PHO-0055754': 'Sabin CDC', 'PHO-0055755': 'Parrott Creek' };
+  function glMsGal(k) { var out = [], L = ((GMS15.Mission || {}).rows || []).filter(function (r) { return r.h === k; }).sort(function (a, b) { return (+b.y || 0) - (+a.y || 0); });
+    [1, 0].forEach(function (d) { L.forEach(function (r) { (r.slides || []).forEach(function (z) { if (!z.i || z.kind === 'festival' || !!MSWHO[z.pho] !== !!d) return; out.push({ i: z.i, p: z.pt || z.p, y: z.y, who: MSWHO[z.pho] || '' }); }); }); }); return out; }
+  function glMsRank(k) { var g = glMsGal(k); return !g.length ? 9999 : g[0].who ? (k === 'windmill' ? 0 : 1) : 3000 - (+g[0].y || 0); }
+  function glGal(e, k) { if (e === 'Mission') { var m = glMsGal(k); if (m.length) return m; } var g = ((window.pkplPlaceGal17 || {})[k] || {})[glLk(e)] || []; if (g.length) return g; return xpPhotos(e, k).map(function (z) { return { i: z.i, p: z.p, y: '', who: '' }; }); }
   /* Dec 20 (Studio -904): a schedule guide lists only places that have listings in it (no Music at Curation; no DJs at Market, Courtyard or Curation; no Wellness at the Courtyard) */
   var GLSCH = { music: 1, djs: 1, wellness: 1, family: 1, literary: 1, comedy: 1 }, GLHAS = null;
   function glHas(e, k) {
@@ -2119,7 +2124,7 @@
     if (!GLHAS) { GLHAS = {}; var SH = {}; d.stages.forEach(function (x) { SH[x.id] = x.h; }); d.sets.forEach(function (z) { var h = setHood9(z.id) || SH[z.st]; if (h) GLHAS[h + '|' + z.l] = 1; }); (K26 || []).forEach(function (r) { (r.sl || []).forEach(function (x) { var h = hk26(x.w)[0]; if (h) GLHAS[h + '|' + glLk(r.l)] = 1; }); }); }
     return !!GLHAS[k + '|' + lk];
   }
-  function glPlaces(e) { var H = (data() || {}).hoods || {}; var L = []; try { L = xpPlaces(e); } catch (x) { } return L.filter(function (k) { return H[k] && glGal(e, k).length && glHas(e, k); }); }
+  function glPlaces(e) { var H = (data() || {}).hoods || {}; var L = []; try { L = xpPlaces(e); } catch (x) { } L = L.filter(function (k) { return H[k] && glGal(e, k).length && glHas(e, k); }); return e === 'Mission' ? L.map(function (k, i) { return [glMsRank(k), i, k]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (q) { return q[2]; }) : L; }
   function glHook(e) { return ((LAD.hero || {})[e]) || ''; }
   function glLine(e, k) { try { return (window.__pkGuideLine && window.__pkGuideLine(glLk(e), k)) || xpLine(e, k) || ''; } catch (x) { return ''; } }
   function glEmb(k, on) { return '<span class="pkgl-em' + (on ? ' on' : '') + '" style="-webkit-mask-image:url(i/' + (on ? 'embf/' + k + '.svg' : 'embl/' + k + '-line.svg') + ');mask-image:url(i/' + (on ? 'embf/' + k + '.svg' : 'embl/' + k + '-line.svg') + ')" aria-hidden="true"></span>'; }
