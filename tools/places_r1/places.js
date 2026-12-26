@@ -2455,7 +2455,7 @@
   });
   function glXp(e) { GL.none = 0; GL.mode = 'xp'; GL.e = e; GL.i = 0; GL.k = ''; GL.half = 0; GL.from = ''; glPaint(); }
   /* Dec 21 (Zale R046): the lens follows you. A place without it opens dimmed but never dead-ends: "No music at the Market. Here's what's on:" and its own tiles */
-  function glPlace(k, e) { var x = e || GL.e, none = 0; if (!x) x = glMain(k); else if (glGal(x, k).length === 0 || !glHas(x, k)) none = 1; if (none && glSpot(MAINXP[k])) { x = MAINXP[k]; none = 0; }   /* Dec 26: the lots and camps have their own page; whatever guide you came from, they open on arriving or staying, never on 'No wellness here' */ if (!x || (none && !glHere(k).length)) return false;
+  function glPlace(k, e) { var x = e || GL.e, none = 0; if (glSpot(x) && MAINXP[k] !== x) x = ''; /* arriving and staying don't follow you to a stage */ if (!x) x = glMain(k); else if (glGal(x, k).length === 0 || !glHas(x, k)) none = 1; if (none && glSpot(MAINXP[k])) { x = MAINXP[k]; none = 0; }   /* Dec 26: the lots and camps have their own page; whatever guide you came from, they open on arriving or staying, never on 'No wellness here' */ if (!x || (none && !glHere(k).length)) return false;
     GL.from = GL.mode === 'xp' ? 'xp' : GL.mode === 'front' ? 'front' : GL.from || 'front'; GL.mode = 'place'; GL.e = x; GL.k = k; GL.i = 0; GL.none = none; glPaint(); return true; }
   /* Dec 22 12:57 (Zale picked it): an experience with no neighborhood is never a dead end. Pulling up picks the neighborhood in the photo and rolls to its schedule.
      z = the slide under the finger when the pull began, so a photo change mid-swipe can't switch the pick */
