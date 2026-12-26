@@ -5295,10 +5295,6 @@
         if (x[1] > 45) x[0].previousElementSibling.style.setProperty('padding-bottom', x[1] + 4 + 'px', 'important');
       });
   }
-  function barFit(R) {
-    var b8 = R.querySelector('.t8-bar');
-    R.style.setProperty('--t8-barh', (b8 && b8.getClientRects().length ? Math.round(b8.getBoundingClientRect().height) : 0) + 'px');
-  }
   function stepFit() {
     var R = document.getElementById('tk7');
     if (!R || R.classList.contains('t7-hm') || R.classList.contains('t7-layer')) {
@@ -5309,7 +5305,6 @@
     stepTuck(R);
     if (R.querySelector('.t8-page')) {
       /* Dec 18 rebuild: the photo is a fixed 264px (300px on laptops); the page scrolls, and its foot clears the bar by 16px */
-      barFit(R);
       askFit(R);
       photoFit();
       return;
@@ -5568,7 +5563,7 @@
         .replace(/<h3(\s|>)/g, '<div role="heading" aria-level="3"$1')
         .replace(/<\/h3>/g, '</div>');
       t8desk(root);
-      tkFrameSync(); /* first: the app's tabs leave, so the photo below is fitted once, to the whole screen (site_qa-99) */
+      tkFrameSync(); /* first: it hides the bottom tabs, and the photo is fitted to the room that leaves (Dec 26: it used to be cut, then grow back 67px) */
       photoFit();
       if (sheetEl && U.cart) cartSheet();
       return;
@@ -6386,7 +6381,13 @@
      fades its foot), so nobody misses that there is more */
   /* Dec 25 (Zale 08:47: "I can still scroll on Review, it doesn't lock"): on upright phones the photo gives up height until the whole step
      fits the screen (never under 120px). Only an order too long even for that scrolls, inside its own box. */
+  /* the page's foot clears the order bar, so the bar is measured before anything is fitted above it */
+  function barRoom(R) {
+    var b = R.querySelector('.t8-page .t8-bar');
+    R.style.setProperty('--t8-barh', (b && b.getClientRects().length ? Math.round(b.getBoundingClientRect().height) : 0) + 'px');
+  }
   function photoFit() {
+    if (root && root.querySelector('.t8-page')) barRoom(root);
     if (!root || root.classList.contains('t7-hm') || window.innerWidth >= 768 || window.innerHeight < window.innerWidth) return;
     var H = root.querySelector('.t8-page .t8-hero'),
       B = root.querySelector('.t8-page .t8-body');
@@ -6405,7 +6406,6 @@
         var o = over();
         if (o > 0) H.style.setProperty('height', Math.max(low(), Math.round(H.getBoundingClientRect().height - o)) + 'px', 'important');
       };
-    barFit(root); /* the page ends just above the bar, so the bar is measured before the photo */
     H.style.removeProperty('height');
     H.classList.remove('t8-tight');
     cut();
