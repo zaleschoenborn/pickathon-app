@@ -575,7 +575,7 @@
             S('Never get out on the road itself', 'Ride all the way in to the entrance. The road isn’t safe for drop-offs.'),
           ];
         return [
-          S('Land at PDX', 'The farm is about 20 minutes from the airport.'),
+          S('Land at PDX', 'The farm is about 16 miles from the airport.'),
           S(
             'Rideshare to the Farmhouse entrance',
             'About 25 minutes to 16581 SE Hagen Rd. Pick Take a ride on the last page for the rest.'
@@ -1288,6 +1288,27 @@
     } catch (err) {
       return null;
     }
+  };
+  /* Dec 26: "Your weekend" for someone with an order (Zale, Dec 25: it lives in My Pickathon). Plan's own directions and packing list,
+     cut to the order, so nothing is written twice. o = the order record (pass, sleep, go or modes, adult, teen, kid).
+     Returns [{ beat, title, lines: [{ text, go }] }] in the order it happens; go = an address here, or ''. No order: [] */
+  window.__pkInfoWeekend = function (o) {
+    try {
+      if (!o || !(o.pass || o.adult || o.teen)) return [];
+      var vehOn = /^[ws](car|van|rv)$/.test(o.sleep || ''), campOn = vehOn || (o.sleep === 'tent' && !/^d/.test(o.pass || '')),
+        south = /^s/.test(o.sleep || ''), M = { drive: 'drive', shuttle: 'shuttle', bike: 'bike', drop: 'drop' },
+        modes = (o.modes && o.modes.length ? o.modes : o.go ? [o.go] : []).filter(function (m) { return M[m]; }), out = [];
+      var L = function (a) { return a.map(function (s) { return { text: /[.?!]$/.test(s[0]) ? s[0] + ' ' + s[1] : s[0] + (s[1] ? '. ' + s[1] : ''), go: '' }; }); };
+      var add = function (beat, title, lines, go, word) { if (!lines.length) return; if (go) lines.push({ text: word, go: go }); out.push({ beat: beat, title: title, lines: lines }); };
+      var P = packData(campOn, vehOn, ''), pk = P.every.concat(campOn && !vehOn ? P.camp : [], vehOn ? P.vehL : []);
+      modes.forEach(function (m) { packData(campOn, vehOn, m).goL.forEach(function (x) { if (pk.indexOf(x) < 0) pk.push(x); }); });
+      add('pack', 'What to pack', pk.map(function (x) { return { text: x, go: '' }; }), '#/plan/pack', 'See the whole list');
+      if (vehOn) add('there', 'Getting there', [{ text: 'Drive straight to ' + (south ? 'South' : 'Willow') + ' Camp. Your vehicle stays at your site until Monday.', go: '' }], '#/plan/stay/' + (south ? 'south' : 'willow'), 'See ' + (south ? 'South' : 'Willow') + ' Camp');
+      else modes.forEach(function (m) { add('there', 'Getting there', L(PAGES.arrive.steps(m, campOn, function () {})), '#/plan/travel/' + M[m], 'See this way in'); });
+      if (campOn && !vehOn) add('settle', 'Settling in', L(PAGES.sleep.steps('woods', true, modes[0] || '')), '#/plan/stay/tent', 'See the tent camps');
+      add('home', 'Going home', L(PAGES.home.steps(vehOn ? 'vehicle' : campOn ? 'camp' : 'day')), '#/plan/home', 'See going home');
+      return out;
+    } catch (err) { return []; }
   };
   function packHTML() {
     var e = effective();

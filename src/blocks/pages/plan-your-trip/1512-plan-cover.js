@@ -39,7 +39,7 @@ window.__pkPlanCover = function (K) {
         b: 'See what to plan'
       },
       days: {
-        ph: 'i/plan-days.jpg', pos: '63% 40%', alt: 'A singer in the middle of a packed crowd at night at Cherry Hill',
+        ph: 'i/plan-days.jpg', pos: '63% 40%', alt: 'A singer in the middle of a big crowd at night at Cherry Hill',
         t: 'Which days', g: f('p4') ? '4-Day Pass, ' + f('p4') : 'Aug 5 to 8, 2027',
         x: 'Thursday to Sunday. The 3-Day Pass is ' + (f('p3') || 'Friday to Sunday') + '. Camping comes with both.', b: 'See passes'
       },
@@ -79,19 +79,26 @@ window.__pkPlanCover = function (K) {
     return window.pkCoverPage.rows(a.filter(Boolean).map(function (o) { return { ph: o.ph, pos: o.pos, icon: o.b && !o.ph ? badge(o.b) : '', g: nd(o.p ? o.p + (o.u ? ' ' + o.u : '') : o.g || ''), t: nd(o.t), s: nd(o.s), to: o.to }; }));
   }
   function p(s) { return '<p>' + s.replace(/(\d)-Day/g, '$1\u2011Day') + '</p>'; }
+  /* the cheapest single day, from the feed: the row never says a day is cheapest unless today's prices do */
+  function cheapDay() {
+    var a = [['dthu', 'Thursday'], ['dfri', 'Friday'], ['dsat', 'Saturday'], ['dsun', 'Sunday']].map(function (x) { var q = f(x[0]); return { d: x[1], p: q, n: parseFloat(String(q).replace(/[^\d.]/g, '')) }; }).filter(function (x) { return x.n > 0; });
+    a.sort(function (x, y) { return x.n - y.n; });
+    return !a.length ? { d: '', p: '' } : a[1] && a[1].n === a[0].n ? { d: '', p: a[0].p } : a[0];
+  }
   function camp(id) { var v = K.veh(id); return v && v.sold ? { p: 'Sold out' } : { p: v && v.label ? v.label : f(id === 'southcamp' ? 'scar' : 'wcar'), u: 'a car' }; }
   function steps(page, c) {
     var g = K.trip(); return '<ol class="pl2 pl-do">' + K.pages[page].steps(c, true, g.go).map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ol>';
   }
   var LIST = {
     days: function () {
+      var low = cheapDay();
       return {
         lead: 'Aug 5 to 8, 2027. Tent camping comes with a 3-Day or 4-Day Pass.',
         html: rows([
           { t: '4-Day Pass', s: 'Thursday to Sunday, with camping', p: f('p4') },
           { t: '3-Day Pass', s: 'Friday to Sunday, with camping', p: f('p3') },
           { t: '2-Day Ticket', s: 'Saturday and Sunday, no camping', p: f('d2') },
-          { t: 'One day', s: 'Any day, no camping. Thursday costs least', p: f('dthu') ? 'from ' + f('dthu') : '' },
+          { t: 'One day', s: 'Any day, no camping.' + (low.d === 'Thursday' ? ' Thursday costs least' : ''), p: low.p ? 'from ' + low.p : '' },
           { t: 'Come Wednesday', s: 'First pick of camp, with a 4-Day Pass', p: f('early') ? '+ ' + f('early') : '', u: 'a person' }
         ]),
         questions: [
@@ -113,7 +120,7 @@ window.__pkPlanCover = function (K) {
         questions: [
           ['What is there for kids?', p('Coyote is their neighborhood: a festival within the festival for kids and their grownups.')],
           ['Can I send a pass to someone?', p('Yes. Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.')],
-          ['Can teens buy a day ticket?', p('Yes, at the regular price. The Teen Pass is half the 4-Day price and good all four days, so it often costs less.')]
+          ['Can teens buy a day ticket?', p('Yes, at the regular price. The Teen Pass is half the 4-Day price and good all four days, so for two days or more it is usually the better price.')]
         ]
       };
     },
@@ -145,7 +152,7 @@ window.__pkPlanCover = function (K) {
         ]),
         questions: [
           ['What happens to my gear?', p('The gear shuttle picks it up at the Welcome Lot or the Farmhouse entrance. It drops it at the nearest of four Gear Drops along the logging road.')],
-          ['I’m flying in', p('The farm is about 20 minutes from PDX. Take a rideshare to the Farmhouse entrance, or ride MAX to Lents Town Center and catch the shuttle.')],
+          ['I’m flying in', p('The farm is about 25 minutes from PDX. Take a rideshare to the Farmhouse entrance, or ride MAX to Lents Town Center and catch the shuttle.')],
           ['I need accessible parking', p('We set up ADA parking and drop-off ahead of time. Write <a href="mailto:info@pickathon.com">info@pickathon.com</a> two weeks before you come and show your placard at the gate.')],
           ['When do I have to leave?', p('Everyone is off the farm by noon Monday.')]
         ]
@@ -157,9 +164,9 @@ window.__pkPlanCover = function (K) {
         html: rows([
           { ph: 'i/hr27-curation-madison-mcferrin-2023.jpg', pos: '78% 50%', t: 'Curation', s: 'A chef’s meal, then an artist plays', p: f('cfri'), u: 'a seat' },
           { t: 'Souvenir plate', s: 'Use it all weekend, then keep it', p: f('plate') },
-          { t: 'Souvenir cup', s: 'Use it all weekend, then keep it', p: f('cup') },
-          { t: 'Fund the Tools', s: 'Tools for the student build program', p: f('tools') },
-          { t: 'Sponsor a Student', s: 'Sends a student through the build program', p: f('student') }
+          { t: 'Souvenir cup', s: 'Use it all weekend, then keep it', p: f('cup') }
+          /* one cause now (Zale, Dec 26 02:36): "Support Creative Neighborhoods" / "Our nonprofit turns festival builds into places people use all year"
+             comes in here when the ticket feed carries its two amounts (copy_review-802) */
         ]),
         questions: [
           ['Do I need a pass for Curation?', p('Yes. A Curation seat is added to a pass or a ticket for that day.')],
