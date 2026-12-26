@@ -26,16 +26,16 @@
   function years() { var o = []; for (var y = 2026; y >= 1999; y--) if (y !== 2020 && y !== 2021) o.push(y); return o; }
   var BODY = {
     story: function (S) {
-      return head(S.eras.h) + '<ol class="pg-about-eras">' + S.eras.r.map(function (k) { var e = D.eras[k];
-        return '<li><button type="button" class="pg-about-era" data-to="era:' + k + '">' + img('i/yb/y' + e.badge + '.webp', '') + '<span><small>' + esc(e.y) + '</small><b class="pkp-head">' + esc(e.t) + '</b><span>' + esc(e.s) + '</span></span><i class="cp-ra" aria-hidden="true"></i></button></li>'; }).join('') + '</ol>' +
-        head(S.began.h, S.began.x) + '<div class="pg-about-strip" role="group" aria-label="The Treeline Stage, 2015 to 2019" tabindex="0">' + S.began.r.map(function (b) { return '<figure>' + img(b[2], b[4], b[3]) + '<figcaption><small>' + esc(b[0]) + '</small>' + esc(b[1]) + '</figcaption></figure>'; }).join('') + '</div>' + far(S.began.go) +
+      return head(S.eras.h) + rows(S.eras.r.map(function (k) { var e = D.eras[k]; return { icon: '<img src="i/yb/y' + e.badge + '.webp" alt="">', g: e.y, t: e.t, s: e.s, to: 'era:' + k }; })) +
+        head(S.began.h, S.began.x) + rows(S.began.r) + far(S.began.go) +
         head(S.art.h, S.art.x) + '<div class="pg-about-wall">' + years().map(function (y) { return '<button type="button" data-to="route:past:y=' + y + '" aria-label="Pickathon ' + y + '">' + img('i/yb/y' + String(y).slice(2) + '.webp', '') + '<span aria-hidden="true">' + y + '</span></button>'; }).join('') + '</div>' +
         head(S.stands.h) + rows(S.stands.r);
     },
     contact: function (S) { return head(S.h) + rows(S.r); },
     press: function (S) {
       return head(S.facts.h, S.facts.x) + facts(S.facts.r) +
-        head(S.quotes.h) + '<div class="pg-about-quotes">' + S.quotes.r.map(function (q) { return '<figure><blockquote>' + esc(q[0]) + '</blockquote><figcaption>' + esc(q[1]) + '</figcaption></figure>'; }).join('') + '</div>' +
+        head(S.quotes.h) + '<div class="pg-about-quotes">' + S.quotes.r.map(function (q) { return '<a href="' + esc(q[2]) + '" target="_blank" rel="noopener"><span><q>' + esc(q[0]) + '</q><small>' + esc(q[1]) + '</small></span><i class="cp-ra" aria-hidden="true"></i></a>'; }).join('') + '</div>' +
+        head(S.awards.h) + rows(S.awards.r) +
         head(S.ideas.h) + rows(S.ideas.r) +
         head(S.photos.h, S.photos.x) + '<div class="pg-about-photos">' + S.photos.r.map(function (p) { return '<figure>' + img(p[0], p[1] + ', Pickathon ' + S.photos.y) + '<figcaption>' + esc(p[1]) + ', ' + S.photos.y + '<small>Photo: ' + esc(p[2]) + '</small></figcaption></figure>'; }).join('') + '</div>';
     },

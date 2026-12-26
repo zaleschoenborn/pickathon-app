@@ -11,11 +11,9 @@ window.__pkAboutStory = {
       h: 'How the neighborhoods began',
       x: 'Portland State students built a new Treeline Stage every summer from 2014 to 2019. In 2022 the whole farm came back as neighborhoods, each built by its own team.',
       r: [
-        ['2015', 'Cardboard tubes', 'i/farm27/pho-0001932.webp', '50% 60%', 'The 2015 Treeline Stage, a wall of cardboard tubes lit at dusk'],
-        ['2016', 'Leaning studs', 'i/farm27/pho-0002974.webp', '62% 30%', 'The 2016 Treeline Stage, tall leaning wood studs above wide steps'],
-        ['2017', 'Roof trusses', 'i/farm27/pho-0004695.webp', '50% 30%', 'The 2017 Treeline Stage at night, built from roof trusses'],
-        ['2018', 'A wooden grove', 'i/farm27/pho-0005689.webp', '50% 50%', 'Looking up through the wooden columns of the 2018 Treeline Stage'],
-        ['2019', 'Apple bins', 'i/farm27/pho-0009109.webp', '60% 30%', 'A band on the 2019 Treeline Stage, built from apple bins'],
+        { g: '2015', t: 'Cardboard tubes', s: 'Students stacked them into a stage at the edge of the trees.', ph: 'i/farm27/pho-0001932.webp', pos: '50% 60%', to: 'route:past:y=2015' },
+        { g: '2017', t: 'Roof trusses', s: 'After the festival they became sleeping pods for a veterans village.', ph: 'i/farm27/pho-0004695.webp', pos: '50% 26%', to: 'route:past:y=2017' },
+        { g: '2022', t: 'A whole neighborhood', s: 'Portland State students build Cherry Hill, and still do.', ph: 'i/pk-yr2022-4.jpg', pos: '50% 50%', to: 'hood:cherryhill' },
       ],
       go: ['See the neighborhoods today', 'route:hoods'],
     },
@@ -24,7 +22,7 @@ window.__pkAboutStory = {
       h: 'Made by its community',
       r: [
         { t: 'People build it', s: 'Volunteers ran the first one. Makers and students build it now.', ph: 'i/300.jpg', pos: '50% 40%', to: 'route:getinv' },
-        { t: 'Leave the farm better', s: 'No single-use plastic since 2010. Many builds get a second life.', ph: 'i/about/world-zero.jpg', pos: '38% 30%', to: 'page:commitment-to-sustainability' },
+        { t: 'Leave the farm better', s: 'Reusable cups since 2010, real dishes since 2011.', ph: 'i/about/world-zero.jpg', pos: '38% 30%', to: 'page:commitment-to-sustainability' },
         { t: 'Good for artists', s: 'Most play more than once, on different stages.', ph: 'i/y24-roge.jpg', pos: '70% 40%', to: 'route:lineup' },
         { t: 'The podcast', s: 'The story, the artists and the farm.', ph: 'i/33.jpg', pos: '50% 80%', to: 'page:pickathon-podcast-guide' },
       ],
@@ -51,9 +49,17 @@ window.__pkAboutStory = {
     quotes: {
       h: 'What they’ve said',
       r: [
-        ['“might be the most interesting venue in the country”', 'NPR on the Woods Stage, 2016'],
-        ['“the Best Indie Festival in the Country”', 'From a Paste headline, 2023'],
-        ['“Imagine a music festival without any of the worst parts of a music festival.”', 'SPIN, 2025'],
+        ['“might be the most interesting venue in the country”', 'NPR on the Woods Stage, 2016', 'https://www.npr.org/2016/08/02/488364787/watch-ty-segall-perform-feel-live-at-pickathon'],
+        ['“Pickathon Showed Why It’s the Best Indie Festival in the Country”', 'Paste headline, 2023', 'https://www.pastemagazine.com/music/pickathon/pickathon-2023'],
+        ['“the best festival I’ve ever been to, by a fairly wide margin”', 'Grist, 2012', 'https://grist.org/article/friday-music-blogging-pickathon-2012/'],
+      ],
+    },
+    awards: {
+      h: 'Awards',
+      r: [
+        { g: '2016, 2024, 2025 and 2026', t: 'Best music festival', s: 'Willamette Week’s Best of Portland readers’ poll.' },
+        { g: '2020', t: 'Clearwater Award', s: 'Folk Alliance International, for ending single-use cups, bottles, dishes and utensils.' },
+        { g: '2013', t: 'Recyclers’ special award', s: 'Association of Oregon Recyclers.' },
       ],
     },
     ideas: {

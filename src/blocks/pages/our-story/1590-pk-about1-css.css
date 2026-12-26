@@ -1,29 +1,14 @@
-/* About's own pieces: the four eras, the photo strip, the badge wall, quotes and press photos. Everything else is the shared Cover Page (0024) and Info Sheet (0006). Tokens only. */
-.ab1 .pg-about-eras { list-style: none; margin: 0; padding: 0; }
-.ab1 .pg-about-eras li { position: relative; }
-.ab1 .pg-about-eras li:not(:last-child)::after { content: ""; position: absolute; left: 39px; top: calc(50% + 47px); height: calc(100% - 94px); min-height: 10px; width: 2px; background: var(--ds-gold); opacity: .5; }
-.ab1 .pg-about-era { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 116px; padding: 10px 0; border: 0; background: none; color: var(--ds-text); font: 400 16px/1.34 var(--ds-font); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ab1 .pg-about-era img { flex: none; width: 80px; height: 80px; }
-.ab1 .pg-about-era > span { flex: 1; min-width: 0; }
-.ab1 .pg-about-era > span > * { display: block; }
-.ab1 .pg-about-era small, .ab1 .pg-about-strip small { font-size: 15px; font-weight: 700; color: var(--ds-gold); }
-.ab1 .pg-about-era b { margin: 5px 0 4px; font-family: var(--ds-font-display); font-weight: 400; font-size: 18px; line-height: 1.12; letter-spacing: .03em; text-transform: uppercase; }
-.ab1 .pg-about-era > span > span { color: var(--ds-text-2); }
-.ab1 .pg-about-strip { display: flex; gap: 12px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 20px; scrollbar-width: none; }
-.ab1 .pg-about-strip::-webkit-scrollbar { display: none; }
-.ab1 .pg-about-strip figure { flex: none; width: min(62vw, 280px); margin: 0; scroll-snap-align: start; }
-.ab1 .pg-about-strip img { display: block; width: 100%; aspect-ratio: 7 / 8; object-fit: cover; border-radius: var(--ds-r-media); background: var(--ds-bg-deep); }
-.ab1 .pg-about-strip figcaption { margin-top: 9px; font-size: 17px; font-weight: 700; line-height: 1.3; }
-.ab1 .pg-about-strip small { display: block; }
+/* About's own pieces: the badge wall, press quotes and photos, and a card's links. Everything else is the shared Cover Page (0024) and Info Sheet (0006). Tokens only. */
 .ab1 .pg-about-far { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; margin-top: 16px; padding: 12px 0; border: 0; border-top: 1px solid var(--ds-line-soft); background: none; color: var(--ds-text); font: 700 16px/1.3 var(--ds-font); text-align: left; cursor: pointer; }
 .ab1 .pg-about-wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 10px; }
 .ab1 .pg-about-wall button { padding: 0; border: 0; background: none; color: var(--ds-text-2); font: 600 14px/1 var(--ds-font); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ab1 .pg-about-wall img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 6px; }
 .ab1 .pg-about-facts span { margin-top: 4px; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--ds-text); }
 .ab1 .pg-about-facts b { margin: 0; font-size: 17px; color: var(--ds-gold); }
-.ab1 .pg-about-quotes figure { margin: 0; padding: 14px 0; border-top: 1px solid var(--ds-line-soft); }
-.ab1 .pg-about-quotes blockquote { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.32; }
-.ab1 .pg-about-quotes figcaption { margin-top: 4px; font-size: 15px; color: var(--ds-text-2); }
+.ab1 .pg-about-quotes a { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--ds-line-soft); color: var(--ds-text); text-decoration: none; }
+.ab1 .pg-about-quotes a > span { flex: 1; }
+.ab1 .pg-about-quotes q { display: block; quotes: none; font-size: 18px; font-weight: 700; line-height: 1.32; }
+.ab1 .pg-about-quotes small { display: block; margin-top: 4px; font-size: 15px; color: var(--ds-text-2); }
 .ab1 .pg-about-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
 .ab1 .pg-about-photos figure { margin: 0; }
 .ab1 .pg-about-photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--ds-r-media); background: var(--ds-bg-deep); }
@@ -34,19 +19,12 @@
 .ab1.pg-about-card .pg-about-far { margin-top: 0; }
 .ab1.pg-about-card > p + .pg-about-far { margin-top: 14px; }
 .ab1 .pg-about-far .cp-ra { flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid var(--ds-gold); border-width: 2px 2px 0 0; transform: rotate(45deg); }
-.ab1 button:focus-visible, .ab1 .pg-about-strip:focus-visible { outline: 2px solid var(--ds-text); outline-offset: 2px; }
+.ab1 button:focus-visible, .ab1 a:focus-visible { outline: 2px solid var(--ds-text); outline-offset: 2px; }
 @media (min-width: 600px) {
   .ab1 .pg-about-wall { grid-template-columns: repeat(7, 1fr); }
   .ab1 .pg-about-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
-  .ab1 .pg-about-eras { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 40px; }
-  .ab1 .pg-about-eras li::after { display: none; }
-  .ab1 .pg-about-era { font-size: 17px; }
-  .ab1 .pg-about-era img { width: 104px; height: 104px; }
-  .ab1 .pg-about-era b { font-size: 22px; }
-  .ab1 .pg-about-strip { margin: 0; padding: 0; gap: 16px; }
-  .ab1 .pg-about-strip figure { flex: 1 1 0; width: auto; min-width: 0; }
   .ab1 .pg-about-wall { grid-template-columns: repeat(9, 1fr); gap: 18px; }
-  .ab1 .pg-about-quotes blockquote { font-size: 22px; }
+  .ab1 .pg-about-quotes q { font-size: 22px; }
 }
