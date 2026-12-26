@@ -906,6 +906,44 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+/* the round-up line (Dec 26) */
+#tk7 .t8-ru {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--t8-hair);
+  color: var(--ds-text);
+  cursor: pointer;
+}
+#tk7 .t8-ru input {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--ds-gold);
+}
+#tk7 .t8-ru input:focus-visible {
+  outline: 2px solid var(--ds-text);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+#tk7 .t8-ru span {
+  flex: 1;
+  min-width: 0;
+}
+#tk7 .t8-ru b {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+#tk7 .t8-ru small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--t8-mut);
+}
 #tk7 .t8-tt {
   display: flex;
   justify-content: space-between;

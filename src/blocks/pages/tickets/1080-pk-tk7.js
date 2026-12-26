@@ -639,6 +639,7 @@
     var o = ord();
     return (o.items || []).map(function (it) {
       var u = it.unit ? unit(it.id) || it.unit : 0;
+      if (it.id === 'cnround') u = it.unit; /* a gift of its own size, no fee */
       return { id: it.id, q: it.qty, n: it.name, amt: Math.round(u * it.qty * 100) / 100 };
     });
   }
@@ -650,6 +651,10 @@
   function removeLine(id) {
     var r = rec(),
       o = {};
+    if (id === 'cnround') {
+      set({ ru: false });
+      return;
+    }
     if (PASSID.test(id) || id === 'patron') {
       var hit = function (g) {
         return id === 'patron' ? g.pass === 'pat' : g.pass === id || (g.pass === 'd1' && g.day === id);
@@ -2645,7 +2650,8 @@
         '<div class="t8-ord"><div class="t8-hd2"><p class="t8-k">' +
         (buy ? 'Your order' : 'Your estimate') +
         '</p><button type="button" class="t8-link" data-a="cart">Edit</button></div><div class="t8-obox">' +
-        t8lines() +
+        t8lines(true) +
+        round8(o) +
         '<div class="t8-tt"><span>Total, fee included</span><b class="num">' +
         o.totalS +
         '</b></div><button type="button" class="t8-go full" data-a="checkout"' +
@@ -4742,16 +4748,43 @@
       (buy ? 'Your order' : 'Your estimate') +
       '</p>' +
       (n
-        ? '<div class="t8-lines">' + t8lines() + '</div><button type="button" class="t8-tt" data-a="cart" aria-label="Your order: see every line"><span>' + esc(ord().summary || 'Total, fee included') + '</span><b class="num">' + o.totalS + '</b></button>'
+        ? '<div class="t8-lines">' + t8lines(plan) + (plan ? round8(o) : '') + '</div><button type="button" class="t8-tt" data-a="cart" aria-label="Your order: see every line"><span>' + esc(ord().summary || 'Total, fee included') + '</span><b class="num">' + o.totalS + '</b></button>'
         : '<p class="t8-empty">Pick your days to see your passes and the total here.</p>') +
       btn +
       (plan ? payNote() + t8fine(o, w) : n ? '<p class="t8-sm">Nothing is charged until you pay.</p>' : '') +
       '</aside>'
     );
   }
-  function t8lines(withRm) {
+  /* the round-up, on Review only: a line in the order the buyer can tick (numbers from order().round8) */
+  function round8(o) {
+    var u = o.round8;
+    if (!u || U.door === 'trip') return '';
+    return (
+      '<label class="t8-ru"><input type="checkbox" data-ru="1"' +
+      (u.on ? ' checked' : '') +
+      '><span><b>' +
+      (u.on ? 'Rounded up ' + money(u.gift) + '. Thank you.' : 'Round up to ' + money(u.to)) +
+      '</b><small>' +
+      (u.on ? 'For' : 'Adds ' + money(u.gift) + ' for') +
+      ' Creative Neighborhoods, our nonprofit. It turns festival builds into places people use all year.</small></span></label>'
+    );
+  }
+  document.addEventListener('change', function (e) {
+    if (!e.target || !e.target.getAttribute || !e.target.getAttribute('data-ru') || !root || !root.contains(e.target)) return;
+    set({ ru: !!e.target.checked });
+    var i = [].filter.call(root.querySelectorAll('[data-ru]'), function (x) {
+      return x.offsetParent;
+    })[0];
+    if (i)
+      try {
+        i.focus({ preventScroll: true });
+      } catch (x) {}
+  });
+  function t8lines(own) {
     var r = rec(),
-      lines = lineObjs();
+      lines = lineObjs().filter(function (l) {
+        return !(own && l.id === 'cnround');
+      });
     if (
       camps(r) &&
       r.sleep === 'tent' &&

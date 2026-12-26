@@ -712,6 +712,7 @@
     o.pday = o.pass === 'none' && OK.day.indexOf(s.pday) >= 0 ? s.pday : '';
     o.dp = !!s.dp && (pbase(o) || {}).pass === 'd2' && o.pass !== 'none';
     o.gifts = cleanGifts(s.gifts);
+    if (s.ru) o.ru = true; /* the buyer ticked the round-up for Creative Neighborhoods (roundUp below) */
     return o;
   }
   function groups(s) {
@@ -1225,10 +1226,40 @@
   function hasPlan(t) {
     return !!(T.plans && t.sub > T.planMin && window.PK_PAY_LATER !== false);
   }
+  /* Round up for Creative Neighborhoods (Zale, Dec 26: "whichever is best and most statistically optimized"). One line on Review, never
+     ticked for the buyer. Under $500 the order rounds to the next $25; from $500 half the visitors see the next $25 and half the next $50,
+     so real orders decide which raises more (item.step says which one it was). No 5% fee on it (Zale, 01:14).
+     OFF until the ticket system can take the amount: PK_TICKETS.roundUp = true turns it on; test mode shows it, the test FMS does not. */
+  function ruOn() {
+    return !!((window.PK_TICKETS || {}).roundUp || (window.pkTestMode && !window.pkFms));
+  }
+  function ruStep(total) {
+    if (total < 500) return 25;
+    var a = 0;
+    try {
+      a = +window.localStorage.getItem('pk27ru');
+      if (a !== 25 && a !== 50) window.localStorage.setItem('pk27ru', String((a = Math.random() < 0.5 ? 25 : 50)));
+    } catch (e) {
+      a = 50;
+    }
+    return a;
+  }
+  function roundUp(total) {
+    if (!ruOn() || !(total > 0)) return null;
+    var st = ruStep(total),
+      c = Math.round(total * 100),
+      to = Math.ceil(c / (st * 100)) * st;
+    if (to * 100 - c < 100) return null; /* already round, or under a dollar away */
+    return { step: st, to: to, gift: (to * 100 - c) / 100, on: !!S.ru };
+  }
   /* what Checkout, and later the ticket system, receives */
   function order() {
     readTix();
-    var t = totals(S);
+    var t = totals(S),
+      ru = t.ready ? roundUp(t.total) : null,
+      add = ru && ru.on ? ru.gift : 0,
+      total = add ? ru.to : t.total,
+      RN = 'Round-up for Creative Neighborhoods';
     return {
       ready: t.ready && when() === 'sale',
       round: T.show.id,
@@ -1245,23 +1276,29 @@
             unit: l.q ? Math.round((l.amt / l.q) * 100) / 100 : l.amt,
             name: l.n,
           };
-        }),
-      lines: t.lines.map(function (l) {
-        return { label: (l.q ? l.q + ' × ' : '') + l.n, price: money(l.amt) };
-      }),
+        })
+        .concat(add ? [{ id: 'cnround', code: window.pkFeedCode ? window.pkFeedCode('cnround') : '', qty: 1, unit: add, name: RN, step: ru.step }] : []),
+      lines: t.lines
+        .map(function (l) {
+          return { label: (l.q ? l.q + ' × ' : '') + l.n, price: money(l.amt) };
+        })
+        .concat(add ? [{ label: RN, price: money(add) }] : []),
       /* Dec 10 (Zale walk): the same fee-in prices the steps show, so the pay page never shows a second set of numbers */
-      linesIn: t.lines.map(function (l) {
-        var u = l.q ? l.amt / l.q : l.amt;
-        return { label: (l.q ? l.q + ' × ' : '') + l.n, price: money(Math.round((l.q || 1) * WF(u) * 100) / 100) };
-      }),
+      linesIn: t.lines
+        .map(function (l) {
+          var u = l.q ? l.amt / l.q : l.amt;
+          return { label: (l.q ? l.q + ' × ' : '') + l.n, price: money(Math.round((l.q || 1) * WF(u) * 100) / 100) };
+        })
+        .concat(add ? [{ label: RN, price: money(add) }] : []),
+      round8: ru,
       unadded: t.unadded,
       feeRate: FEE,
       feeS: money(t.fee),
-      totalS: money(t.total),
-      totalNum: t.total,
+      totalS: money(total),
+      totalNum: total,
       sub: t.sub,
       hasPlan: hasPlan(t),
-      plan: hasPlan(t) ? planLine(t.total) : '',
+      plan: hasPlan(t) ? planLine(total) : '',
       /* the payment plan is offered in this round (before anything is picked): step one says so beside the prices */
       planOffer: !!(T.plans && window.PK_PAY_LATER !== false),
       planMinS: money(T.planMin),
