@@ -3227,10 +3227,10 @@
           'Where to stay',
           'Our hotel partners',
           [
-            'The Monarch Hotel, Clackamas: <span class="nw">800-492-8700</span>',
+            'Hilton Garden Inn, Clackamas: <span class="nw">503-652-1515</span>',
             'Courtyard by Marriott Portland Southeast: <span class="nw">503-652-2900</span>',
             'Sunnyside Inn & Suites: <span class="nw">503-652-1500</span>',
-            'More places: <a href="https://www.mthoodterritory.com/lodging" target="_blank" rel="noopener">Mt. Hood Territory lodging</a> and <a href="https://www.travelportland.com/places-to-stay/" target="_blank" rel="noopener">Travel Portland: places to stay</a>',
+            'More places: <a href="https://www.mthoodterritory.com/places-to-stay" target="_blank" rel="noopener">Mt. Hood Territory lodging</a> and <a href="https://www.travelportland.com/plan/where-to-stay-in-portland/" target="_blank" rel="noopener">Travel Portland: places to stay</a>',
           ],
         ],
         [
@@ -5764,6 +5764,7 @@
       }
       oo.modes = MS;
       oo.go = MS[0] || 'later';
+      U.open.go = ''; /* picking a way ends "Decide later" */
       keep();
       set(oo);
       return;
@@ -5800,8 +5801,11 @@
         return;
       }
       if (U.step === 'go') {
+        /* "Not sure yet? Decide later" (user_testing-103): a fresh order already says 'later', so the buyer's own tap is kept in U.open.go, which
+           the tick and Continue read. It takes off any way picked before it; a second tap takes the answer back */
+        U.open.go = upd ? tid : '';
         keep();
-        set({ go: upd ? tid : 'later' });
+        set(upd && tid === 'later' ? { go: 'later', modes: [] } : { go: upd ? tid : 'later' });
         return;
       }
       return;
