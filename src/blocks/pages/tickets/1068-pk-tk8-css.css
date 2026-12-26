@@ -348,56 +348,67 @@
 #tk7 .t8-giveh {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding-right: 14px;
+  gap: 12px;
+  padding-right: 12px;
 }
 #tk7 .t8-giveh img {
   flex: none;
   align-self: stretch;
-  width: 116px;
+  width: 92px;
   height: auto;
-  min-height: 120px;
+  min-height: 92px;
   object-fit: cover;
 }
 #tk7 .t8-giveh div {
   min-width: 0;
-  padding: 10px 0;
+  padding: 6px 0;
 }
 #tk7 .t8-giveh b {
   display: block;
   font-size: 17px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 #tk7 .t8-giveh small {
   display: block;
   margin-top: 4px;
   font-size: 14px;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--t8-mut);
 }
-#tk7 .t8-give .t8-row {
-  border-width: 1px 0 0;
-  border-radius: 0;
+#tk7 .t8-amts {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--t8-hair);
+}
+#tk7 .t8-amt {
+  flex: 1;
+  min-height: 48px;
+  border: 1px solid rgba(242, 237, 227, 0.4);
+  border-radius: 999px;
   background: none;
-  padding-left: 14px;
-}
-#tk7 .t8-give .t8-row.cnt.has {
-  border-width: 1px 0 0;
-  border-color: var(--t8-hair);
-  padding: 12px 14px;
-  box-shadow: inset 0 0 0 2px var(--ds-gold);
-}
-#tk7 .t8-give .t8-row:last-child {
-  border-radius: 0 0 11px 11px;
-}
-#tk7 .t8-give .t8-ic {
-  display: none;
-}
-#tk7 .t8-give .t8-tx em {
-  display: block;
-  font-weight: 700;
   color: var(--ds-text);
+  font: inherit;
+  text-align: center;
+  padding: 0 12px;
+  cursor: pointer;
+}
+#tk7 .t8-amt b {
+  font-size: 18px;
+  font-weight: 700;
+}
+#tk7 .t8-amt.on {
+  border-color: var(--ds-gold);
+  box-shadow: inset 0 0 0 1px var(--ds-gold);
+  color: var(--ds-gold);
+}
+#tk7 .t8-amt.on b::after {
+  content: ' ✓';
+}
+#tk7 .t8-amt:focus-visible {
+  outline: 2px solid var(--ds-text);
+  outline-offset: 2px;
 }
 #tk7 .t8-seg {
   display: grid;

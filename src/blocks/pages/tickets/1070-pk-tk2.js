@@ -113,8 +113,8 @@
     plate: 'Souvenir plate',
     cup: 'Souvenir cup',
     coozie: 'Cup coozie',
-    tools: 'Fund the Tools',
-    student: 'Sponsor a Student',
+    tools: 'Gift to Creative Neighborhoods',
+    student: 'Gift to Creative Neighborhoods',
   };
   var MEAL = { cfri: 2, csatb: 3, csath: 3, csatd: 3, csunb: 4 }; // the festival day (index into DAYS) a seat needs a ticket for
   /* Ticket kinds (Zale, Nov 11 22:50). Weekend passes: camping, teens 13-17 pay the Teen 4-Day (half the 4-Day). Day tickets: one price for everyone 13 and up,
@@ -3948,7 +3948,7 @@
         return xrow(
           id,
           XN[id],
-          id === 'tools' ? 'Stage and build equipment' : 'A pre-apprenticeship student, through the program'
+          'Turns festival builds into places people use all year'
         );
       }).join('') +
       '</details>' +

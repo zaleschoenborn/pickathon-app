@@ -2357,8 +2357,8 @@
     var give =
       '<p class="t7-why">Chip in for the tools, and for the students who help build the neighborhoods each summer.</p>' +
       '<div class="t7-cgrid">' +
-      xrow('tools', 'Fund the Tools', money(unit('tools'))) +
-      xrow('student', 'Sponsor a Student', money(unit('student'))) +
+      xrow('tools', 'Gift to Creative Neighborhoods', money(unit('tools'))) +
+      xrow('student', 'Gift to Creative Neighborhoods', money(unit('student'))) +
       '</div>';
     /* Dec 18 rebuild (Zale 23:30): each extra opens in place: one line on what it is, then its rows with + and − */
     var x8 = function (id, t, sub) {
@@ -2382,11 +2382,33 @@
       x8('plate', 'Souvenir plate', money(unit('plate'))) +
       x8('coozie', 'Cup coozie', money(unit('coozie')));
     NEST.give =
-      /* Dec 26 (Zale, get_involved-98: few people tap the giving add-on): one open card, second after Curation. What it is with a photo of
-         the students, then both gifts with their price, what each pays for, and + */
-      '<div class="t8-giveh"><img src="i/ppl/tk8-students.webp" alt="Students at a workshop table with a cut piece of wood" width="579" height="600" decoding="async"><div><b>Help build next year’s neighborhoods</b><small>Creative Neighborhoods, our nonprofit, builds them with students and makers.</small></div></div>' +
-      x8('tools', 'Fund the Tools', '<em>' + money(unit('tools')) + '</em>Equipment for the student build program') +
-      x8('student', 'Sponsor a Student', '<em>' + money(unit('student')) + '</em>Helps send a student through the program');
+      /* Dec 26 (Zale 02:36, "make it simpler, 35 or 50"): one cause, two amounts. Tap one to add it, tap it again to take it off;
+         picking one clears the other. The amounts are the ticket system's prices for the two gift items (tools, student). */
+      '<div class="t8-giveh"><img src="i/ppl/tk8-students.webp" alt="Students at a workshop table with a cut piece of wood" width="579" height="600" decoding="async"><div><b>Support Creative Neighborhoods</b><small>Our nonprofit turns festival builds into places people use all year.</small></div></div><div class="t8-amts">' +
+      ['tools', 'student']
+        .filter(function (id) {
+          return !sold(id);
+        })
+        .map(function (id) {
+          var q = x[id] || 0;
+          return (
+            '<button type="button" class="t8-amt' +
+            (q ? ' on' : '') +
+            '" data-a="gv" data-id="' +
+            id +
+            '" aria-pressed="' +
+            (q ? 'true' : 'false') +
+            '" aria-label="Give ' +
+            money(unit(id)) +
+            (q > 1 ? ', ' + q + ' times' : '') +
+            '"><b class="num">' +
+            money(unit(id)) +
+            (q > 1 ? ' × ' + q : '') +
+            '</b></button>'
+          );
+        })
+        .join('') +
+      '</div>';
     return (
       hero(false, IMG.extras, 'All optional', 'Add to your weekend') +
       '<div class="t7-q t7-multi">' +
@@ -4613,7 +4635,7 @@
           o.d = t.on ? -1 : 1;
           o.on = t.on;
         } else if (t.id === 'give' && !t.so) {
-          return '<div class="t8-give" role="group" aria-label="Help build next year’s neighborhoods">' + NEST.give + '</div>';
+          return '<div class="t8-give" role="group" aria-label="Support Creative Neighborhoods">' + NEST.give + '</div>';
         } else if (/^(cur|dish)$/.test(t.id)) {
           var opn = look === t.id;
           o.k = 'opn';
@@ -4999,7 +5021,7 @@
           (tent ? ' Leave your gear at the gear shuttle there.' : ''),
         cur: 'A chef’s meal on the farm, then an artist plays. One seat each.',
         dish: 'The farm runs on reusable dishes. Pre-order yours and it’s waiting when you arrive.',
-        give: 'Chip in for the tools, and for the students who help build the neighborhoods each summer.',
+        give: 'For Creative Neighborhoods, our nonprofit. It turns festival builds into places people use all year.',
       },
       t = H[id];
     if (!t) return '';
@@ -5473,6 +5495,21 @@
       return;
     }
     /* Extras rows open in place (one at a time); a second tap closes */
+    if (a === 'gv') {
+      var gx = Object.assign({}, r.x || {}),
+        had = gx[id];
+      gx.tools = gx.student = 0;
+      if (!had) gx[id] = 1;
+      set({ x: gx });
+      var gb = root && [].filter.call(root.querySelectorAll('[data-a=gv][data-id=' + id + ']'), function (n) {
+        return n.offsetParent;
+      })[0];
+      if (gb)
+        try {
+          gb.focus({ preventScroll: true });
+        } catch (z) {}
+      return;
+    }
     if (a === 'xo') {
       U.lk = U.lk || {};
       U.lk.extras = U.lk.extras === id ? '' : id;
