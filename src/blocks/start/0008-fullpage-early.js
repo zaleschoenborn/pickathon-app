@@ -87,12 +87,23 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
   function isTk(h) {
     return TK.test(h || '');
   }
-  var depth = 0;
+  /* Dec 25 (Zale 23:36: "Back should return it from wherever you came"): the addresses walked in this visit, the page before Tickets
+     first. As long as there is one below, the round Back is the phone's own Back, so the two never disagree. */
+  var trail = [];
   function note(oldH, newH) {
-    if (isTk(newH) && !isTk(oldH)) {
+    if (!isTk(newH)) {
+      trail = [];
+      return;
+    }
+    if (!isTk(oldH)) {
       if (!/^#\/tickets\/?$/.test(oldH || '')) entry = (oldH || '#/').replace(/^#?/, '#') || '#/';
-      depth = 0;
-    } else if (isTk(newH) && isTk(oldH)) depth = Math.max(0, depth + (stepIx(newH) > stepIx(oldH) ? 1 : -1));
+      trail = [oldH || '#/', newH];
+    } else {
+      if (!trail.length) trail = [oldH];
+      if (window.__pkTkRep === newH) trail[trail.length - 1] = newH; /* the ticket steps swapped this address in place: nothing new is behind it */
+      else if (trail.length > 1 && trail[trail.length - 2] === newH) trail.pop();
+      else trail.push(newH);
+    }
   }
   function stepIx(h) {
     var s = (String(h || '').match(/^#\/tickets\/([a-z]+)/) || [])[1] || '';
@@ -124,23 +135,21 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
         btn.innerHTML =
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
         btn.addEventListener('click', function () {
-          /* Dec 15 (Zale 17:48, design_studio-300): one step back, like browser back. From Days, the first step, it leaves
-             tickets to the page you came from (Home on a cold load), picks kept. */
-          /* Dec 24 (Zale 02:50, design_home): Back in the ticket steps is always the step before, in the steps' own order (the
-             ticket steps answer through __pkTkPrev), however the visitor got here: walking the steps, Finish your order, the app
-             reopened on a later step. It never throws them out of tickets from the middle. */
+          /* Dec 25 (Zale 23:36): Back goes where you came from: the page before Tickets, or the step you were just on. It replaces
+             "always the step before" (Dec 24 02:50); the step list on the step's name is the way to an earlier step.
+             Opened straight on a later step (a link, a reload, the app reopened), nothing is behind it: then it is the step before. */
+          if (trail.length > 1) {
+            history.back();
+            return;
+          }
           if (!/^#\/tickets\/days/.test(location.hash)) {
             try {
               if (window.__pkTkPrev && window.__pkTkPrev()) return;
             } catch (x) {}
-            if (depth > 0) {
-              history.back();
-              return;
-            }
           }
           var to = entry || '#/';
           entry = '';
-          depth = 0;
+          trail = [];
           try {
             if (window.__pkGo && /^#\/?$/.test(to)) window.__pkGo('home', {});
             else location.hash = to;
@@ -158,6 +167,7 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
     var h = location.hash;
     if (h !== last) {
       note(last, h);
+      window.__pkTkRep = '';
       last = h;
     }
     show();

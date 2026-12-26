@@ -3592,7 +3592,79 @@
           '</button>');
     return { head: '<div class="t8-tabs"></div>', body: body, foot: foot, label: 'Your order' };
   }
+  /* Dec 25 (Zale 23:36, design_trip_info-68): the steps, what was picked in each, one tap to change it. Prices and Remove stay in Your order. */
+  function stepNm(s) {
+    return s === 'plan' ? (U.door === 'trip' ? 'Plan' : 'Review') : NAMES[s];
+  }
+  function steps8() {
+    var r = rec(),
+      far = Math.max(U.far || 0, STEPS.indexOf(U.step));
+    var body =
+      '<h2 class="t8-sh">Your steps</h2><ol class="t8-stl">' +
+      STEPS.filter(function (s) {
+        return !(s === 'stay' && !camps(r));
+      })
+        .map(function (s) {
+          var cur = s === U.step,
+            ok = !cur && STEPS.indexOf(s) <= far,
+            picked = s === 'days' && !r.pass && !count() ? 'Not picked yet' : s === 'go' ? ans('go', r).split(' · ')[0] : ans(s, r),
+            sub = cur ? 'You’re here' : s === 'plan' ? 'Your order, then pay' : ok ? picked : 'Not picked yet',
+            tx = '<span><b>' + stepNm(s) + '</b><small>' + esc(sub) + '</small></span>';
+          return (
+            '<li' + (cur ? ' class="now" aria-current="step"' : ok ? '' : ' class="off"') + '>' +
+            (ok ? '<button type="button" data-a="jump" data-id="' + s + '">' + tx + '<i class="t8-chev" aria-hidden="true"></i></button>' : '<div>' + tx + '</div>') +
+            '</li>'
+          );
+        })
+        .join('') +
+      '</ol>';
+    return {
+      head: '<div class="t8-tabs"></div>',
+      body: body,
+      foot: '<button type="button" class="t8-sgo" data-a="close">Back to ' + stepNm(U.step) + '</button>',
+      label: 'Your steps',
+    };
+  }
+  /* go to a step from the list, and remember where to return. The list's own history entry becomes that step, so Back returns to the
+     step they were on */
+  function jump(s) {
+    var from = U.ret || U.step;
+    if (STEPS.indexOf(s) < STEPS.indexOf(from)) {
+      U.retN = U.ret ? 2 : 1;
+      if (!U.ret) U.retC = camps(rec()) ? 1 : 0;
+      U.ret = from;
+    } else U.ret = '';
+    U.far = Math.max(U.far || 0, STEPS.indexOf(U.step));
+    if (history.state && history.state.tk7sh) location.replace(addr(s));
+    go(s, true);
+  }
+  /* the gold button after a change: back to the step they were on, or to the step the change opened up or took away, saying why */
+  function jumpBack() {
+    if (U.step === 'days' && !applyDays()) return;
+    var r = rec(),
+      to = U.ret,
+      now = camps(r),
+      ix = STEPS.indexOf(to),
+      why = '';
+    if (now && !U.retC && ix > STEPS.indexOf('stay')) {
+      to = 'stay';
+      why = 'Your pass includes camping now. Pick where you’ll sleep.';
+    } else if (!now && U.retC && ix >= STEPS.indexOf('stay')) {
+      why = 'Day tickets don’t include camping, so Sleep is off your order.';
+      if (to === 'stay' || !(r.modes || []).length) to = 'go';
+    }
+    var same = to === U.ret && U.retN === 1;
+    U.ret = '';
+    U.say = why ? { s: to, t: why } : null;
+    if (same) history.back();
+    else go(to);
+  }
   function panel8(key) {
+    if (key === '_steps') {
+      var s8 = steps8();
+      U.cart = false;
+      return t8open('_steps', s8.head, s8.body, s8.foot, s8.label);
+    }
     if (key === '_cart') {
       var c8 = cart8();
       U.cart = true;
@@ -4006,14 +4078,20 @@
     }
     if (k < 1 || !root || !document.contains(root) || root.classList.contains('t7-layer')) return false;
     go(list[k - 1], true);
-    try {
-      history.replaceState(history.state, '', addr(list[k - 1]));
-    } catch (e) {}
+    swap(addr(list[k - 1]));
     return true;
   };
-  /* Dec 25 (Zale, get_involved-63): "an unfinished order opens where they left off; Back goes one step at a time". The steps before it
-     go into the browser history too, so the round Back, the phone's Back and the edge swipe all walk back through them, and Back on
-     Days leaves to the page they came from. tkb marks a history entry whose neighbor below is the step before. */
+  /* change the address in place, as a real move the router follows (a bare replaceState left the router on the old step, and its next
+     redraw wrote the old address back) */
+  function swap(h) {
+    try {
+      window.__pkTkRep = h;
+      location.replace(h);
+    } catch (e) {}
+  }
+  /* Dec 25 (Zale, get_involved-63): an unfinished order opens where they left off. Zale 23:36: Back from there returns to the page they
+     came from, so the steps before it no longer go into the browser history; the step list (steps8) is the way to them.
+     tkb marks a history entry whose neighbor below is the step before (Continue writes it). */
   function openLeft(force) {
     var s = '';
     try {
@@ -4032,9 +4110,7 @@
       if (!/^#\/tickets(\/days)?\/?$/.test(location.hash || '')) return;
       try {
         if (!/days/.test(location.hash)) history.replaceState(history.state, '', addr('days')); /* a bare Tickets link */
-        for (var i = 1; i < k; i++) history.pushState({ tkb: 1 }, '', addr(list[i]));
-        location.hash = addr(s);
-        history.replaceState(Object.assign({}, history.state || {}, { tkb: 1 }), '', location.href);
+        swap(addr(s));
       } catch (x) {}
     }, 120);
     return s;
@@ -4550,13 +4626,16 @@
     return (
       '<nav class="t8-strip" aria-label="Ticket steps">' +
       (HM8 ? '<button type="button" class="t8-leave ds-round" data-a="hmexit" aria-label="Leave tickets. Your order is kept."><span aria-hidden="true">✕</span></button>' : '<button type="button" class="t8-leave ds-round" data-a="exit" aria-label="Leave tickets. Your order is kept."><span aria-hidden="true">✕</span></button>') +
-      '<p class="t8-where"><b>' +
+      /* Dec 25 (Zale 23:36, design_trip_info-68): on a phone the step's name opens the list of steps. Not on Home: only Days is there */
+      (HM8 ? '<p class="t8-where">' : '<button type="button" class="t8-where t8-wbtn" data-a="steps" aria-haspopup="dialog" aria-label="' + nm(U.step) + ', step ' + (i + 1) + ' of ' + list.length + '. See or change your steps">') +
+      '<b>' +
       nm(U.step) +
       '</b> · ' +
       (i + 1) +
       ' of ' +
       list.length +
-      '</p><ol class="t8-names">' +
+      (HM8 ? '</p>' : '<i class="t8-chev" aria-hidden="true"></i></button>') +
+      '<ol class="t8-names">' +
       names +
       '</ol></nav>'
     );
@@ -4678,6 +4757,11 @@
       nod = !rec().pass && !n && U.step !== 'days';
     if (nod) ok = false;
     if (nextTo === 'none') return '';
+    if (U.ret && STEPS.indexOf(U.step) >= STEPS.indexOf(U.ret)) U.ret = '';
+    if (U.ret && !HM8) {
+      nextTo = 'ret';
+      nextLabel = 'Back to ' + stepNm(U.ret);
+    }
     return (
       '<div class="t8-bar"><button type="button" class="t8-tot" data-a="cart" aria-label="Your order"><b class="num">' +
       (n ? o.totalS : U.step === 'days' ? 'Pick your days' : '—') +
@@ -4694,7 +4778,7 @@
       '</small></button><button type="button" class="t8-go' +
       (ok ? '' : ' wait') +
       '" data-a="' +
-      (nextTo === 'checkout' ? 'checkout' : nextTo === 'resume' ? 'resume' : 'next') +
+      (nextTo === 'checkout' ? 'checkout' : nextTo === 'resume' ? 'resume' : nextTo === 'ret' ? 'ret' : 'next') +
       '"' +
       waitAttr(ok, nod) +
       '>' +
@@ -5316,6 +5400,8 @@
       }, 60); /* Dec 9 (Zale): coming back from Coyote or the Farm lands on the panel they left, not just the step */
     if (t8on()) {
       var body8 = t8askLine(stepHTML());
+      if (U.say && U.say.s !== U.step) U.say = null;
+      if (U.say) body8 = body8.replace(/<div class="t8-body[^>]*>/, function (m) { return m + '<div class="t8-wbx" role="status">' + esc(U.say.t) + '</div>'; });
       /* the sitewide main p layers force body size on every paragraph, so a step page writes its lines as divs */
       root.innerHTML = (
         top +
@@ -5583,6 +5669,18 @@
     }
     if (a === 'goto') {
       go(id);
+      return;
+    }
+    if (a === 'steps') {
+      panel8('_steps');
+      return;
+    }
+    if (a === 'jump') {
+      jump(id);
+      return;
+    }
+    if (a === 'ret') {
+      jumpBack();
       return;
     }
     if (a === 'exit') {

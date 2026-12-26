@@ -210,7 +210,8 @@ window.pkClimbRank = function (C, dd) {
         verb: 'Get tickets',
         btn: 'Get tickets',
         go: 'tickets',
-        cta: 'Get tickets',
+        /* Dec 25 (Zale 23:38): the button says what the tap does; an order in progress is finished, not started */
+        cta: window.__pkTix && window.__pkTix().state === 'cart' ? 'Finish tickets' : 'Get tickets',
         side: [r.name + ' prices', 'Tickets are running out'],
         from: from,
       };
@@ -736,6 +737,7 @@ window.pkClimbRank = function (C, dd) {
   window.addEventListener('pk-tkst', function () {
     try {
       drawButtons();
+      drawCTA();
     } catch (x) {}
   });
   /* Dec 18 (Zale 17:05; design_studio-587/-597, site_build-221): the desktop pill reads window.__pkTix() (0009):
@@ -1149,7 +1151,6 @@ window.pkClimbRank = function (C, dd) {
       /* Dec 23 (Zale 14:26): this build's message is one outside voice, so a first-time visitor sees it before scrolling. Paste's own
          headline, Aug 2023 (press-18, opened and checked); the buy-now line lives on Tickets step one */
       line = '\u201cThe Best Indie Festival in the Country\u201d \u00b7 Paste';
-      btn = 'Get tickets';
     } else line = t.side[0] || '';
     return (
       (line ? '<p class="h2-oh-sea pk-krtk' + (sale ? ' h2-oh-pq' : '') + '">' + esc(line) + '</p>' : '') +

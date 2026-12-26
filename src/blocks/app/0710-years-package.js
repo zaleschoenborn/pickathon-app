@@ -5358,7 +5358,8 @@ class Component extends DCLogic {
         iHoods: k === 'hoods',
         iInfo: k === 'info',
         iMore: k === 'more',
-        label: t[1],
+        /* Dec 25 (Zale 23:38): with an order in progress the Tickets tab says so ("Finish tickets" is wider than a tab) */
+        label: k === 'home' && SEA !== 'fest' && window.__pkTix && window.__pkTix().state === 'cart' ? 'Finish' : t[1],
         cur: on ? 'page' : 'false',
         go: function () {
           if (k === 'more') {
