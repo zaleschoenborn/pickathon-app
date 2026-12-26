@@ -3492,11 +3492,18 @@ var SHPV = { 'Woods Stage': { v: 'VID-001604', u: 'Y5TuoDz3fLPo', c: 'Goth Babe 
   'Mt Hood Stage': { v: 'VID-001245', u: 'YkD1gH_fnQzk', c: 'Dinosaur Jr. · Goin Down · Pickathon 2017' },
   /* Dec 25 (design_studio-1266): these two had no clip on the tile, and On The Farm's tile was a Woods Stage photo */
   'On The Farm Sessions': { v: 'VID-001620', u: 'V750090823/b506cb2993', c: 'Hurray For The Riff Raff · Pickathon 2022' },
-  'Curation Series': { v: 'VID-005000', u: 'V259271670/57457f15e3', c: 'Chef Sam Smith · Pickathon 2017' } };
+  'Curation Series': { v: 'VID-005025', u: 'V252658534/c52d6d8c0a', c: 'Chef Maya Lovelace · Pickathon 2017' } };
 /* The four series with no clip open on a still of the tile's act. The tile's own picture is 480 to 640 px, too soft for a full screen, so this is the sharp one, keyed by the episode: a new tile act falls back to its own picture. */
-var OPENPIC = { 'Ypvd8D3AHwJY': ['y:pvd8D3AHwJY/maxres2', '60% 50%'], 'V1257610062/0b9ae82abb': ['tools/lineup_2027_r1/img/reels/VID-008056.jpg', '50% 40%'],
+/* Dec 25 (Zale 15:17: "everything on the Watch page should have that kind of preview"): the films with a page clip, by video. build/reel_clips.py writes this
+   line from the files in previews/; reel_<VID>.mp4 is wide, reel_<VID>-tall.mp4 upright, each with its own first frame as .webp */
+var RC = {"0w5Y-ivIp8c":"VID-000965","1257585512":"VID-007904","1257596946":"VID-007955","1257603975":"VID-007996","1257608397":"VID-008029","1257610062":"VID-008056","238163851":"VID-005088","252658534":"VID-005025","266935637":"VID-004954","365095784":"VID-003905","845154760":"VID-001730"};
+var RCV = {}; for (var rk in RC) RCV[RC[rk]] = 1;
+function rcOf(u) { return RC[String(u || '').split('/')[0].slice(1)] || ''; }
+function rcTall() { return innerWidth / innerHeight < .72; }
+var OPENPIC = { 'Ypvd8D3AHwJY': ['y:pvd8D3AHwJY/maxres2', '42% 40%'], 'V1257610062/0b9ae82abb': ['tools/lineup_2027_r1/img/reels/VID-008056.jpg', '50% 40%'],
   'V1257608397/475d4ed3b7': ['y:J7d0WdJx9nw/maxres2', '47% 26%'], 'V266935637/91aa96d886': ['tools/lineup_2027_r1/img/reels/VID-004954.jpg', '50% 40%'] };
 SH.forEach(function (s) { if (!s.pv && SHPV[s.t]) s.pv = SHPV[s.t]; if (s.pv && s.pv.v) { s.im = 'tools/lineup_2027_r1/previews/preview_' + s.pv.v + '.jpg'; s.po = '50% 40%'; } });   /* Dec 18 23:41 (Zale: the cover photos don't match the video underneath): a tile with a preview clip shows that clip's own frame, so the picture and the clip are the same set */
+E.forEach(function (e) { if (/^(full performance|song\?)$/i.test(e[2] || '')) e[2] = ''; });   /* Dec 25 (design_studio-1277, video_catalog-239): placeholders, not songs */
 (D.h || []).forEach(function (h) { if (!h.pv && h.n === 'Viagra Boys') h.pv = 'hero_VID-002307'; });
 var NONMUSIC = function (sh) { return SH[sh].k === 'orig' || SH[sh].k === 'more'; };
 function vurl(u) { return u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v=' + u.slice(1) : u.charAt(0) === 'V' ? 'https://vimeo.com/' + u.slice(1) : u; }
@@ -3567,7 +3574,7 @@ function seasonYr() {
     var ix, lab;
     if (chan) { CHC.y = y; ix = chanEps(CHC.id, y); lab = CHC.t + ' · ' + yl(y); drawChan(); }
     else { if (!CUR || CUR.sh !== pkS) CUR = { sh: pkS, y: y };   /* Dec 12: a season opened from the artist player has no Watch show open */
-      CUR.y = y; ix = showEps(CUR.sh, y); lab = SH[CUR.sh].t + ' · ' + yl(y); try { drawSeason(); } catch (e) {} }
+      CUR.y = y; var gp = $('.sx-gl'); if (gp) gp._pick = 1; ix = showEps(CUR.sh, y); lab = SH[CUR.sh].t + ' · ' + yl(y); try { drawSeason(); } catch (e) {} }
     window.__sxQ = { sh: lab, y: y, ix: ix };
     return { list: toL(ix), label: lab, yr: seasonYr(), ctx: seaCtx() };
   } };
@@ -3947,7 +3954,7 @@ function chChips() {
 function chHero(id) {
   glCss(); var c = chanOf(id);
   var UP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>', PL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
-  return '<section class="sx-gl sx-glch" data-chn="' + id + '"><button type="button" class="sx-glx" aria-label="Back to ' + esc(backLab()) + '"></button><img class="sx-glp" alt=""><i class="sx-glfd"></i><i class="sx-glsc"></i>' +
+  return '<section class="sx-gl sx-glch" data-chn="' + id + '"><button type="button" class="sx-glx" aria-label="Back to ' + esc(backLab()) + '"></button><img class="sx-glp" alt=""><video class="sx-glv" muted playsinline hidden></video><i class="sx-glfd"></i><i class="sx-glsc"></i>' +
     '<div class="sx-glon"><p class="sx-glpf"><b></b><small></small></p><button type="button" class="ds-gplay sx-glgo" aria-label="Play ' + esc(c.t) + '">' + PL + '</button></div>' +
     '<div class="ds-glass ds-gcard"><div class="ds-grow"><span class="sx-gllogo"><img src="i/y27-player-tile.png" alt="" style="width:82%;height:82%;object-fit:contain"></span><span class="ds-gttl"><p class="ds-gt">' + esc(c.t) + '</p></span></div>' +
     '<p class="sx-glpl">' + esc(c.sub) + '</p>' +
@@ -3959,8 +3966,11 @@ function chPlay(at) { var c = chanOf(CHC.id); play(chList(), c.t, true, at || 0)
 /* the photos turn on every series page (Zale 12:58): the first six with a picture, each with its own name and its own play */
 function glTurn(g, ix, text) {
   var L = ix.map(function (i, k) { return [i, k]; }).filter(function (p) { return E[p[0]][5]; }).slice(0, 6); g._at = L.length ? L[0][1] : 0;
-  glSpin(g, L.map(function (p) { var e = E[p[0]]; return { src: iurl(e[5]), po: pofix(e[5], e[6] || '') || '50% 40%', w: function () { g._at = p[1]; glWords(g, band(e), text(e, p[1])); } }; }));
+  glSpin(g, L.map(function (p) { var e = E[p[0]], rv = NOPV || SLOW ? '' : rcOf(e[0]); if (rv) rv = 'tools/lineup_2027_r1/previews/reel_' + rv + (rcTall() ? '-tall' : ''); return { src: rv ? rv + '.webp' : iurl(e[5]), po: rv ? '50% 50%' : pofix(e[5], e[6] || '') || '50% 40%', clip: rv ? rv + '.mp4' : '', w: function () { g._at = p[1]; glWords(g, band(e), text(e, p[1])); } }; }));
 }
+/* Dec 25 (design_studio-1277): the strip under the picture names the season of the act on screen, and leaving the picture opens that season, unless the visitor has picked one */
+function glSea(g, y) { if (g._pick || VIEW !== 'show' || !CUR) return; g._sy = String(y); var n = showEps(CUR.sh, g._sy).length, l = g.querySelector('.sx-gllc'), t = 'Season ' + y + ' \u00b7 ' + n + (n === 1 ? ' episode' : ' episodes'); if (l && n && l.textContent !== t) l.textContent = t; }
+function glLeave(g) { if (g._pick || !g._sy || VIEW !== 'show' || !CUR || CUR.y === g._sy || years(CUR.sh).indexOf(g._sy) < 0) return; CUR.y = g._sy; drawSeason(); }
 function glWords(g, b, t) { var pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = b; pf.querySelector('small').textContent = t; try { if (window.__cvPass) window.__cvPass(); } catch (x) {} }
 /* One engine for every series page (Dec 25, Zale 10:32: "multiple episodes that you could swipe"): the set turns by itself every 6.5 s and turns under a
    finger, left or right, with the same feel as the Lineup's hero (0014 heroSwipe); the dots say how many there are. Until today only the Lineup and past
@@ -4045,9 +4055,10 @@ function epTxt(e, n) { return 'S' + e[3] + (n ? ' \u00b7 E' + n : '') + (e[2] &&
 function openSlide(sh) {
   var i = coverEp(sh), s = SH[sh]; if (i == null) return null; var e = E[i], n = showEps(sh, e[3]).indexOf(i) + 1, c = s.pv && s.pv.v, D0 = 'tools/lineup_2027_r1/previews/open_' + c + (innerWidth / innerHeight < .72 ? '-tall' : ''),   /* the tall cut follows the performer; both are made by build/open_clips.py */
      P = OPENPIC[e[0]] || [s.im, pofix(s.im, s.po || '') || '50% 40%'];
+  var rv = rcOf(e[0]) || (c && RCV[c] ? c : ''), R0 = rv && 'tools/lineup_2027_r1/previews/reel_' + rv + (rcTall() ? '-tall' : ''); if (R0) return { i: i, n: n, src: R0 + '.webp', po: '50% 50%', clip: R0 + '.mp4' };
   return { i: i, n: n, src: c ? D0 + '.jpg' : iurl(P[0]), po: c ? '50% 50%' : P[1], clip: c ? D0 + '.mp4' : '' };
 }
-function glSlide(g, i, n, src, po, clip) { var e = E[i]; return { src: src, po: po || '50% 40%', clip: clip || '', w: function () { g._ep = i;
+function glSlide(g, i, n, src, po, clip) { var e = E[i], rv = clip || NOPV || SLOW ? '' : rcOf(e[0]); if (rv) { rv = 'tools/lineup_2027_r1/previews/reel_' + rv + (rcTall() ? '-tall' : ''); src = rv + '.webp'; po = '50% 50%'; clip = rv + '.mp4'; } return { src: src, po: po || '50% 40%', clip: clip || '', w: function () { g._ep = i; glSea(g, e[3]);
   var go = g.querySelector('.sx-glgo'); if (go) go.setAttribute('aria-label', 'Play ' + band(e) + ', ' + e[3]);   /* Dec 24 (Site QA -8): the play button names the act it will start, not the season on screen */
   glWords(g, band(e), epTxt(e, n)); } }; }
 function glReel(g, L, o) {
@@ -4058,7 +4069,7 @@ function glReel(g, L, o) {
 }
 function chSync() {
   var g = $('.sx-gl'); if (!g) return; var ix = chList(), e0 = ix.length ? E[ix[0]] : null, im = g.querySelector('.sx-glp');
-  if (e0 && im) { im.src = iurl(e0[5]); im.style.objectPosition = pofix(e0[5], e0[6] || '') || '50% 40%'; }
+  var r0 = e0 && !NOPV && !SLOW ? rcOf(e0[0]) : ''; if (e0 && im) { im.src = r0 ? 'tools/lineup_2027_r1/previews/reel_' + r0 + (rcTall() ? '-tall' : '') + '.webp' : iurl(e0[5]); im.style.objectPosition = r0 ? '50% 50%' : pofix(e0[5], e0[6] || '') || '50% 40%'; }
   g.querySelector('.sx-gllc').textContent = ix.length + (ix.length === 1 ? ' act' : ' acts');
   var C = g.querySelector('.ds-gcard'); if (C && C.offsetHeight) g.style.setProperty('--sx-ch', C.offsetHeight + 'px');
   glTurn(g, ix, function (e) { return [e[2] && !/^(pt \d|full set|title tbd)/i.test(e[2]) ? '\u201c' + e[2] + '\u201d' : '', e[3]].filter(Boolean).join(' \u00b7 '); });
@@ -4436,7 +4447,7 @@ el.addEventListener('click', function (e) {
   /* Dec 24 (Zale 02:36 and 02:50, design_studio-1188): a series tile on Watch opens the series page (big hero, the top eight turning) at
      every size. It never jumps into the player; an episode on that page does. Back from the page returns to Watch (STACK). */
   if ((b = t.closest('[data-show]'))) { e.preventDefault(); STACK.push(snap()); open('show', vShow(+b.getAttribute('data-show')), drawSeason); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} return; }
-  if ((b = t.closest('.sx-chip'))) { e.preventDefault(); if (NOW && NOW.classList.contains('sx-erw')) stopPv(NOW); if (VIEW === 'chan') { if ($('.sx-glch')) CHC.st = b.getAttribute('data-y'); else CHC.y = b.getAttribute('data-y'); drawChan(); } else { CUR.y = b.getAttribute('data-y'); drawSeason(); } return; }
+  if ((b = t.closest('.sx-chip'))) { e.preventDefault(); if (NOW && NOW.classList.contains('sx-erw')) stopPv(NOW); if (VIEW === 'chan') { if ($('.sx-glch')) CHC.st = b.getAttribute('data-y'); else CHC.y = b.getAttribute('data-y'); drawChan(); } else { CUR.y = b.getAttribute('data-y'); var gp = $('.sx-gl'); if (gp) gp._pick = 1; drawSeason(); } return; }
   if ((b = t.closest('.sx-play'))) { e.preventDefault(); if (VIEW === 'chan') play(chanEps(CHC.id, CHC.y), CHC.t + ' · ' + yl(CHC.y), true); else play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); return; }
   if ((b = t.closest('.sx-shuf'))) { e.preventDefault(); if (VIEW === 'chan') play(shuffle(chanEps(CHC.id, CHC.y)), CHC.t + ' · ' + yl(CHC.y)); else play(shuffle(showEps(CUR.sh)), SH[CUR.sh].t); return; }
   if ((b = t.closest('.sx-more'))) { e.preventDefault(); var r = $('.sx-hk'); if (r) { var op = r.classList.toggle('is-open'); b.setAttribute('aria-expanded', op); b.textContent = op ? 'Less' : 'More'; } return; }
@@ -4581,7 +4592,7 @@ function glSync() {
   if (!REEL) reelLoad(function () { if (g.isConnected && CUR && CUR.sh === sh) glSync(); });
   var RL = reelFor(s.t);
   var OP = RL || !REEL ? openSlide(sh) : null;
-  if (RL || OP) { var rk = s.t + (RL ? '' : '?'); if (g._rl !== rk) { g._rl = rk; glReel(g, RL || [], OP); } var lcR = g.querySelector('.sx-gllc'); if (lcR) lcR.textContent = 'Season ' + y + ' \u00b7 ' + ix.length + (ix.length === 1 ? ' episode' : ' episodes'); }
+  if (RL || OP) { var rk = s.t + (RL ? '' : '?'); if (g._rl !== rk) { g._rl = rk; glReel(g, RL || [], OP); } var lcR = g.querySelector('.sx-gllc'); if (lcR && (g._pick || !g._sy)) lcR.textContent = 'Season ' + y + ' \u00b7 ' + ix.length + (ix.length === 1 ? ' episode' : ' episodes'); }
   else { g._ep = null;
   var pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = e0 ? band(e0) : ''; pf.querySelector('small').textContent = e0 ? 'Episode 1 \u00b7 ' + y + (e0[2] && !/^(pt \d|full set|title tbd)/i.test(e0[2]) ? ' \u00b7 \u201c' + e0[2] + '\u201d' : '') : '';
   glTurn(g, ix, function (e, k) { return 'Episode ' + (k + 1) + ' \u00b7 ' + y + (e[2] && !/^(pt \d|full set|title tbd)/i.test(e[2]) ? ' \u00b7 \u201c' + e[2] + '\u201d' : ''); });
@@ -4607,6 +4618,7 @@ function glSync() {
       if (b.classList.contains('sx-glgo') && g._ep != null) { try { v.pause(); } catch (x) {} goEp(g._ep); return; }   /* the reel's play starts the act in the picture, in its own season */
       if (b.classList.contains('sx-glgo')) { try { v.pause(); } catch (x) {} play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' \u00b7 ' + yl(CUR.y), true, g._at || 0); return; }
       if (b.classList.contains('sx-glln')) { var nm9 = SH[CUR.sh].t, go9 = function (k) { if (window.__pkSeriesNotes) window.__pkSeriesNotes(true, nm9); else if (k < 40) setTimeout(function () { go9(k + 1); }, 150); }; if (!window.__pkSeriesNotes && window.__pkPagesLoad) window.__pkPagesLoad('player'); go9(0); } });
+    try { var ch = $('.sx-season'); if (ch) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting && g.isConnected) glLeave(g); }, { rootMargin: '0px 0px -140px 0px' }).observe(ch); } catch (x) {}   /* the episodes come up from under the picture (the chips are lifted into the bar, so they can't be watched) */
     try { var C = g.querySelector('.ds-gcard'), O = g.querySelector('.sx-glon'); new IntersectionObserver(function (es) { es.forEach(function (x) { var o = x.intersectionRatio < .72; C.classList.toggle('gl-gone', o); O.classList.toggle('gl-gone', o); if (o) { try { v.pause(); } catch (y2) {} } else if (!v.hidden) { try { v.play(); } catch (y2) {} } }); }, { threshold: [0, .5, .72, 1] }).observe(g); } catch (x) {} }
 }
 watchHero();
