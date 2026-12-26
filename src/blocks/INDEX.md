@@ -237,7 +237,7 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/tickets/1115-pk-orders-fms.js` | with tickets | CHECKOUT ON THE TEST TICKET SYSTEM (Site Build, Dec 10 2026). |
 | `pages/tickets/1120-pk-checkout.js` | with tickets | Checkout, round 2 design (Nov 11 2026). |
 | `pages/plan-your-trip/1500-pk-plan2-css.css` | with plan-style | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
-| `pages/plan-your-trip/1502-plan-cover.css` | with plan-style | PLAN YOUR TRIP, THE PAGE (design_trip_info, Dec 25 2026). |
+| `pages/plan-your-trip/1502-plan-cover.css` | with plan-style | PLAN YOUR TRIP, inside the shared Info Sheet (design_trip_info). |
 | `pages/plan-your-trip/1512-plan-cover.js` | with plan | PLAN YOUR TRIP, THE PAGE (Zale, Dec 25 2026: "Photo answers", then "Build everything"). |
 | `pages/plan-your-trip/1510-pk-plan2.js` | with plan | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
 | `pages/share-and-links/1540-pk-way.js` | with explore | the way-finder (Nov 19 design plan, question 6; plan: flow/wayfinder/plan.md). |
