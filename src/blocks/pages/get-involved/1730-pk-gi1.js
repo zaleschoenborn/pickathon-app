@@ -224,6 +224,22 @@
     );
   }
 
+  /* ---------- Build with us: for someone deciding to hire us (Zale, Dec 25) ---------- */
+  function half(h) {
+    return '<span>' + img(h[0], h[1], h[2]) + '<i>' + esc(h[3]) + '</i></span>';
+  }
+  function buildPage() {
+    var B = S.build;
+    return (
+      '<section class="gi-hero gi-hero2 gi-tall">' + img(B.im, B.pos, B.alt, true) + '<div class="gi-shade"></div><div class="gi-htext"><div class="gi-kick">' + esc(B.kick) + '</div><h1 class="gi-title">' + B.h.map(esc).join('<br>') + '</h1><p class="gi-hook">' + esc(B.hook) + '</p><button type="button" class="gi-b gi-pill" data-gi="hire">' + esc(B.go) + '</button></div></section><div class="gi-body gi-body2">' +
+      part(1, B.steps.h, '<ol class="gi-when">' + B.steps.rows.map(function (w) { return '<li><div class="gi-kick">' + esc(w[0]) + '</div><div><h3 class="pkp-head">' + esc(w[1]) + '</h3><p>' + esc(w[2]) + '</p></div></li>'; }).join('') + '</ol>', 'gi-first') +
+      part(2, B.pairs.h, '<div class="gi-pairs">' + B.pairs.rows.map(function (q) { return '<figure class="gi-pair2"><div class="gi-two2">' + half(q.a) + half(q.b) + '</div><figcaption><h3 class="pkp-head">' + esc(q.t) + '</h3><p>' + esc(q.x) + '</p></figcaption></figure>'; }).join('') + '</div><button type="button" class="gi-tlink" data-gi="go" data-v="farm:art">' + esc(B.pairs.more) + '</button>') +
+      part(3, B.crew.h, '<dl class="gi-crew">' + B.crew.rows.map(function (q) { return '<div><dt class="gi-kick">' + esc(q[0]) + '</dt><dd>' + q[1].map(esc).join('<br>') + '</dd></div>'; }).join('') + '</dl><p class="gi-lead">' + esc(B.crew.x) + '</p>') +
+      part(4, B.who.h, '<div class="gi-opts">' + B.who.rows.map(function (o) { return '<button type="button" class="gi-opt" data-gi="hire" data-v="' + esc(o[2]) + '"><b class="pkp-head">' + esc(o[0]) + '</b><span>' + esc(o[1]) + '</span></button>'; }).join('') + '</div><button type="button" class="gi-b gi-pill" data-gi="hire">' + esc(B.go) + '</button><button type="button" class="gi-tlink" data-gi="go" data-v="route:getinv">' + esc(B.who.foot) + '</button>') +
+      '</div>'
+    );
+  }
+
   /* ---------- the page built from a brand's picks ---------- */
   var ORDER = ['bar', 'neighborhood', 'product', 'experience', 'practice', 'open'];
   function lead1() {
@@ -510,6 +526,7 @@
       goWay(lastDoor, way, true);
     }
     if (lastBrand) fit(lastBrand);
+    if (lastHire) fit(lastHire);
   }
   function watchFrame(el) {
     var m = el.closest('main');
@@ -524,13 +541,16 @@
   }
   var lastDoor = null,
     lastBrand = null,
+    lastHire = null,
     brandKey = '';
   function sync() {
     var g = document.getElementById('gi1'),
-      b = document.getElementById('br1');
+      b = document.getElementById('br1'),
+      h = document.getElementById('bd1');
     if (!g) lastDoor = null;
+    if (!h) lastHire = null;
     if (!b) lastBrand = null;
-    if (!g && !b) {
+    if (!g && !b && !h) {
       if (open) {
         step = false; /* the page itself is gone */
         closeSheet(true);
@@ -539,7 +559,7 @@
       ro = null;
       return;
     }
-    watchFrame(g || b);
+    watchFrame(g || b || h);
     if (!data().hoods && !data().partners) return;
     var st = (app() && app().state && app().state.stack) || [],
       e = st[st.length - 1] || {};
@@ -555,6 +575,17 @@
       paintWay(g);
       goWay(g, way, true);
       if (want === 'work' || want === 'sell') wentSheet();
+    }
+    if (h && e.r === 'build') {
+      if (h !== lastHire || !h.firstChild) {
+        lastHire = h;
+        h.innerHTML = '<div class="gi1">' + buildPage() + '</div>';
+        fit(h);
+      }
+      if (e.door && !e.met) {
+        e.met = 1; /* a link that asks for the form opens it once, not again on Back */
+        DO.hire(S.build.picks[e.pick] || '');
+      }
     }
     if (b) {
       var fw = e.r === 'partners' && by(S.worlds, e.fit) ? e.fit : '',
@@ -607,7 +638,10 @@
       v = to.slice(c + 1);
     if (k === 'url') window.open(v, '_blank', 'noopener');
     closeSheet(true, function () {
-      if (k === 'hash') window.location.hash = v;
+      if (k === 'farm') {
+        if (window.__pkFarmGuide) window.__pkFarmGuide(v);
+        a.go('hoods');
+      } else if (k === 'hash') window.location.hash = v;
       else if (a && k === 'page') a.go('page', { p: v });
       else if (a && k === 'route') a.go(v);
     });
@@ -659,6 +693,10 @@
       var f = document.getElementById('gi-first');
       if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
+    hire: function (v) {
+      lead = { who: 'co', way: 'built', picks: [by(S.ways, 'built').t].concat(v ? [v] : []) };
+      leadSheet();
+    },
     tell: function () {
       lead = { who: 'co', way: 'brand', picks: pickNames() };
       leadSheet();
@@ -678,7 +716,7 @@
     },
   };
   function mine(n) {
-    return n && ((lastDoor && lastDoor.contains(n)) || (lastBrand && lastBrand.contains(n)) || (host && host.contains(n)));
+    return n && ((lastDoor && lastDoor.contains(n)) || (lastBrand && lastBrand.contains(n)) || (lastHire && lastHire.contains(n)) || (host && host.contains(n)));
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-gi]');

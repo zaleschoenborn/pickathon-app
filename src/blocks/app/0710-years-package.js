@@ -967,7 +967,9 @@ class Component extends DCLogic {
         }
         return o;
       };
-      var onHome = !/^#\/?[^\/?#]/.test(location.hash || '');
+      var onHome =
+        !/^#\/?[^\/?#]/.test(location.hash || '') ||
+        /^#\/neighborhoods$/.test(location.hash); /* Dec 25: the Farm's front draws from the first file too, so it no longer waits 2 seconds for stories and videos it doesn't show */
       var core = getData('data.rt.json' /*PK_DATA*/),
         more = onHome ? null : getData('data.rt2.json');
       Promise.all([core, more])
@@ -4104,7 +4106,6 @@ class Component extends DCLogic {
         partners: R === 'partners',
         account: R === 'account',
         build: R === 'build',
-        buildstory: R === 'buildstory',
         press: R === 'press',
         about: R === 'about',
         aboutus: R === 'aboutus',
@@ -4349,7 +4350,6 @@ class Component extends DCLogic {
         (R === n[0] ||
           (n[0] === 'hoods' && R === 'hood') ||
           (n[0] === 'stories' && R === 'story') ||
-          (n[0] === 'build' && R === 'buildstory') ||
           (n[0] === 'info' && R === 'page') ||
           (n[0] === 'lineup' && (R === 'artist' || R === 'past')))
       );
@@ -4424,7 +4424,6 @@ class Component extends DCLogic {
             R === k ||
             (k === 'hoods' && R === 'hood') ||
             (k === 'stories' && R === 'story') ||
-            (k === 'build' && R === 'buildstory') ||
             (k === 'info' && R === 'page') ||
             (k === 'lineup' && (R === 'artist' || R === 'past'))
               ? 'page'
@@ -4464,7 +4463,6 @@ class Component extends DCLogic {
         R === k ||
         (k === 'hoods' && R === 'hood') ||
         (k === 'stories' && R === 'story') ||
-        (k === 'build' && R === 'buildstory') ||
         (k === 'info' && R === 'page') ||
         (k === 'lineup' && (R === 'artist' || R === 'past'))
       );
@@ -4544,7 +4542,7 @@ class Component extends DCLogic {
         (n[0] === 'hoods' && R === 'hood') ||
         (n[0] === 'archive' && inArchD) ||
         (n[0] === 'stories' && R === 'story') ||
-        (n[0] === 'build' && (R === 'build' || R === 'buildstory')) ||
+        (n[0] === 'build' && R === 'build') ||
         (n[0] === 'info' && R === 'page') ||
         (n[0] === 'home' && R === 'home');
       return {
@@ -5343,7 +5341,6 @@ class Component extends DCLogic {
               (k === 'home' && (R === 'hood' || R === 'hoods') && SEA === 'fest') ||
               (k === 'hoods' && R === 'hood') ||
               (k === 'stories' && R === 'story') ||
-              (k === 'build' && R === 'buildstory') ||
               (k === 'info' && R === 'page'));
       if (on) self._curTab = k;
       return {
@@ -8632,11 +8629,9 @@ class Component extends DCLogic {
 
     if (R === 'presents') RVX('presents', { TODAY: TODAY, d: d, out: out, self: self, st: st });
     if (R === 'press') RVX('press', { nav: nav, out: out, phone: phone, secNav: secNav });
-    if (R === 'build') RVX('build', { d: d, openH: openH, openP: openP, out: out, phone: phone, self: self, st: st });
     if (R === 'account') RVX('account', { SEA: SEA, out: out, self: self, st: st, stars: stars });
     if (R === 'stories')
       RVX('stories', { chip: chip, d: d, out: out, sCard: sCard, self: self, st: st, stories: stories });
-    if (R === 'buildstory' || R === 'build') RVX('buildstory', { R: R, cur: cur, d: d, out: out, self: self });
     if (R === 'story')
       RVX('story', {
         blockRows: blockRows,

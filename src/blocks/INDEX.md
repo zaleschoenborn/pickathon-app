@@ -25,6 +25,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0016-one-lock-farm.js` | first screen | ONE LOCK, the Farm (Zale Dec 22 12:58 to 16:34; standard section 5). |
 | `start/0017-one-lock-computer.js` | first screen | ONE LOCK, COMPUTER (Zale Dec 22 18:38 "Yes" to the four computer pictures; changed Dec 22 21:50: "have it in the bar below already. |
 | `start/0018-cover-template.js` | first screen | COVER TEMPLATE, stage 1 (Zale Dec 23 12:15 to 13:42; checklist work/design_studio/cover_build_checklist_dec23_draft1.md; owned by Design: Sitewide Rules). |
+| `start/0022-video-card.js` | first screen | VIDEO CARD: the one card for a video or an act inside the player (Studio's component list, Dec 25). |
 | `start/0015-home-doors.js` | first screen | Home doors (Zale, Dec 20 18:12-18:20, design_studio; R022): every card on Home looks like the page it opens. |
 | `start/0020-yt-no-hq720-list.js` | first screen | YouTube videos that have no large (hq720) thumbnail: the site asks for the smaller one instead (list made by tools/check_video_thumbs.py). |
 | `start/0029-fms-test-switch.js` | first screen | TEST TICKET SYSTEM SWITCH (Zale, Dec 10 2026: "build it, behind a test switch"). |
@@ -238,8 +239,6 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/share-and-links/1540-pk-way.js` | with explore | the way-finder (Nov 19 design plan, question 6; plan: flow/wayfinder/plan.md). |
 | `pages/our-story/1590-pk-about1-css.css` | with about | the About story page, draft 4 (Nov 24 2026). |
 | `pages/our-story/1600-pk-about1.js` | with about | the About story page, draft 4 (Nov 24 2026; shape approved by Zale Nov 24). |
-| `pages/build-with-us/1610-pk-build1-css.css` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
-| `pages/build-with-us/1620-pk-build1.js` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
 | `pages/our-story/1700-pk-about1-data.js` | with about | About us story page: its words and photos (data; the page is 1600-pk-about1.js). |
 | `pages/get-involved/1710-pk-gi1-css.css` | with getinv | Get involved, Brands at the farm and their sheets, build 3 (Dec 25 2026). |
 | `pages/get-involved/1720-pk-gi1-data.js` | with getinv | Get involved and Brands at the farm: the words, choices and examples (data; the pages are 1730-pk-gi1.js). |
@@ -252,8 +251,6 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/my-pickathon/1985-rv-schedule.js` | with acct | rv-schedule: the values the Schedule template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/my-pickathon/1986-rv-mine.js` | with acct | rv-mine: the values the My Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/neighborhoods/1988-rv-hood.js` | with hood | rv-hood: the values the Neighborhood page template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
-| `pages/build-with-us/1989-rv-build.js` | with build | rv-build: the values the Build with Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/build-with-us/1989-rv-buildstory.js` | with build | rv-buildstory: the values the Build stories template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/my-pickathon/1986-rv-mine-sched.js` | with acct | rv-mineSched: the values the My Pickathon in schedule season template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/my-pickathon/1986-rv-account.js` | with acct | rv-account: the values the Account template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/neighborhoods/1992-rv-hoods.js` | with hood | rv-hoods: the values the The Farm (hoods) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
