@@ -30,4 +30,8 @@ for f, c in cur.items():
         if c[k] > b.get(k,0): bad.append(f'{f}: {k} {b.get(k,0)} -> {c[k]}')
 if bad:
     print('ds_lint FAILED (new hard-coded color, small text or !important):'); print('\n'.join(bad)); sys.exit(1)
+# every shared icon must match the one approved list (tools/icons_r1/icons.json)
+import subprocess
+r = subprocess.run([sys.executable, 'tools/icons_r1/apply.py', '--check'], capture_output=True, text=True)
+if r.returncode: print('ds_lint FAILED (an icon differs from the approved set):'); print((r.stdout + r.stderr).strip()[-800:]); sys.exit(1)
 print('ds_lint ok:', sum(c['hex'] for c in cur.values()), 'hex,', sum(c['small'] for c in cur.values()), 'small,', sum(c['important'] for c in cur.values()), '!important (baseline or lower)')
