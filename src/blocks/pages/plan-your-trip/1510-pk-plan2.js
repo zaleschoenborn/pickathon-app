@@ -1669,7 +1669,7 @@
      Search stays on phones only (the desktop header has its own magnifier). On desktop the panel hangs under the More button instead of covering the page. */
   var ROWS = [
     // Dec 3 21:49 (Zale): five rows; Schedule left the menu because it lives inside the Lineup
-    ['Get involved', 'Crews, work trade, vendors, builds and partners.', 'route:getinv'],
+    ['Join us', 'Work, sell, sponsor, build or give.', 'route:getinv'],
     ['Plan your trip', 'Getting here, where to sleep and what to bring.', 'route:info'],
     ['Stories', 'News from the farm.', 'route:stories'],
     ['Shows', 'Pickathon Presents, all year.', 'route:presents'],

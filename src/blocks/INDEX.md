@@ -244,9 +244,9 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/our-story/1590-pk-about1-css.css` | with about | the About story page, draft 4 (Nov 24 2026). |
 | `pages/our-story/1600-pk-about1.js` | with about | the About story page, draft 4 (Nov 24 2026; shape approved by Zale Nov 24). |
 | `pages/our-story/1700-pk-about1-data.js` | with about | About us story page: its words and photos (data; the page is 1600-pk-about1.js). |
-| `pages/get-involved/1710-pk-gi1-css.css` | with getinv | Get involved, Brands at the farm and their sheets, build 3 (Dec 25 2026). |
-| `pages/get-involved/1720-pk-gi1-data.js` | with getinv | Get involved and Brands at the farm: the words, choices and examples (data; the pages are 1730-pk-gi1.js). |
-| `pages/get-involved/1730-pk-gi1.js` | with getinv | Get involved and Brands at the farm, build 3 (Dec 25 2026). |
+| `pages/get-involved/1710-pk-gi1-css.css` | with getinv | JOIN US: only what the shared Cover Page (0024) and Info Sheet (0006) do not have. |
+| `pages/get-involved/1720-pk-gi1-data.js` | with getinv | JOIN US (Work, Sell, Sponsor, Build, Give): the words, choices and examples (data; the page is 1730-pk-gi1.js). |
+| `pages/get-involved/1730-pk-gi1.js` | with getinv | JOIN US: one page, five topics (Work, Sell, Sponsor, Build, Give). |
 | `pages/plan-your-trip/1980-rv-info.js` | with plan | rv-info: the values the Plan your trip (info) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/lineup-artists-watch/1982-rv-act.js` | with music | rv-act: the values the Past artist (act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
 | `pages/lineup-artists-watch/1982-rv-artist.js` | with music | rv-artist: the values the Artist (2027 lineup act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
