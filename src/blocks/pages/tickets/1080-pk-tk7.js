@@ -5284,6 +5284,17 @@
       R.addEventListener('touchend', function (e) { pull(e, e.changedTouches); }, { passive: true });
     }
   }
+  /* Sleep's gold question sits in its row's foot. With the phone's text set very large it takes two lines, so the row makes room (site_qa-97) */
+  function askFit(R) {
+    [].slice
+      .call(R.querySelectorAll('.t8-askw > .t8-how'))
+      .map(function (q) {
+        return [q, q.offsetHeight];
+      })
+      .forEach(function (x) {
+        if (x[1] > 45) x[0].previousElementSibling.style.setProperty('padding-bottom', x[1] + 4 + 'px', 'important');
+      });
+  }
   function stepFit() {
     var R = document.getElementById('tk7');
     if (!R || R.classList.contains('t7-hm') || R.classList.contains('t7-layer')) {
@@ -5296,6 +5307,7 @@
       /* Dec 18 rebuild: the photo is a fixed 264px (300px on laptops); the page scrolls, and its foot clears the bar by 16px */
       var b8 = R.querySelector('.t8-bar');
       R.style.setProperty('--t8-barh', (b8 && b8.getClientRects().length ? Math.round(b8.getBoundingClientRect().height) : 0) + 'px');
+      askFit(R);
       photoFit();
       return;
     }

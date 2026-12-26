@@ -603,13 +603,15 @@ html .t8-sheet .t8-stl button {
 }
 
 /* ---------- Days ---------- */
+/* four equal tiles; with the phone's text set very large they grow taller and wrap, so no day or price is ever cut (site_qa-97) */
 #tk7 .t8-days {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 #tk7 .t8-day {
-  height: 78px;
+  flex: 1 1 0;
+  min-width: min-content;
   border-radius: 12px;
   background: var(--t8-row);
   border: 1px solid var(--t8-hair);
@@ -828,9 +830,9 @@ html .t8-sheet .t8-stl button {
 #tk7 .t8-go {
   margin-left: auto;
   min-width: 170px;
-  height: 52px;
-  padding: 0 24px;
-  border-radius: 999px; /* Dec 19 (design_studio-660): actions are round pills (Dec 6 button voice; Dec 5 ticket exception: solid gold) */
+  min-height: 52px;
+  padding: 4px 24px;
+  border-radius: 28px; /* a full pill at every height it has; only wrapped, very large text shows a corner. Dec 19 (design_studio-660): actions are round pills (Dec 6 button voice; Dec 5 ticket exception: solid gold) */
   background: var(--ds-gold);
   color: var(--ds-text-on-gold);
   font-size: 16px;
@@ -1126,7 +1128,7 @@ html .t8-sheet .t8-stl button {
     font-size: 14px;
   }
   #tk7 .t8-oc .t8-go {
-    height: 56px;
+    min-height: 56px;
   }
   #tk7 .t8-ord {
     display: none;
@@ -1565,7 +1567,7 @@ html .t8-sheet .t8-sgo {
     padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   }
   #tk7 .t8-go {
-    height: 46px;
+    min-height: 46px;
   }
   .t8-sheet {
     max-height: calc(100vh - 16px);
@@ -2154,7 +2156,8 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
 
 /* Dec 23 (Zale 14:26, design_studio-1140): each day button shows its price; the line under the days opens with the reason to buy now */
 #tk7 .t8-day {
-  height: 92px;
+  min-height: 92px;
+  padding: 6px 4px;
 }
 #tk7 .t8-day .t8-dp {
   margin-top: 4px;
@@ -2513,7 +2516,7 @@ html .t8-sheet .t8-sgo[disabled] {
   cursor: default;
 }
 
-#tk7 .t7-quiet[data-id='ada'] {
+#tk7 .t8x-quiet[data-id='ada'] {
   gap: 6px;
 }
 
