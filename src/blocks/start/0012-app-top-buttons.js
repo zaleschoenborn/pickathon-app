@@ -57,6 +57,17 @@
         'html.pk-apptop-off body::after,html.ds-pinbar body::after,html[data-has~="vo"]:not(.pkz.pkz) body::after{display:none}}';
     (document.head || document.documentElement).appendChild(s);
   })();
+  /* The five tab words with the phone's text set very large (site_qa-96): at twice the size they ran into each other and off the screen. When the longest
+     word outgrows its fifth of the bar, all five shrink together to the biggest size that fits. At normal text nothing changes. */
+  function tabWords() {
+    var W = document.querySelectorAll('#root nav[aria-label="App"] .ds-navtab>span:last-child'), z = 1;
+    if (!W.length || !W[0].getClientRects().length) return;
+    var was = parseFloat(getComputedStyle(H).getPropertyValue('--ds-navz')) || 1;
+    [].forEach.call(W, function (e) { var room = e.parentNode.clientWidth - 4, need = e.getBoundingClientRect().width / was; if (need > room) z = Math.min(z, room / need); });
+    z = Math.floor(z * 100) / 100; if (z !== was) { if (z < 1) H.style.setProperty('--ds-navz', z); else H.style.removeProperty('--ds-navz'); }
+  }
+  addEventListener('resize', tabWords); addEventListener('load', tabWords); setTimeout(tabWords, 1500);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tabWords);
   /* the rise: keep the tabs over the page until they are back in place, then hand their room back to the layout */
   (function () {
     var H = document.documentElement, was = H.classList.contains('pk-tkframe'), t = 0;
