@@ -26,7 +26,7 @@ window.__dsT = function (e, c, o) { o = !!o; if (e && e.classList.contains(c) !=
     __dsT(H, 'pk-fullpg', on);
     __dsT(H, 'pk-fullpg-noar', on && tab && !isApp());
     /* the pages on the shared Cover Page wear the phone's round buttons from the first paint. 0012 put the class on half a second later and the page jumped 79px (site_build-578) */
-    if (window.innerWidth < 900 && ['plan', 'about-us', 'get-involved', 'partners', 'build', 'presents'].indexOf(r) >= 0) __dsT(H, 'pk-apptop', true);
+    if (window.innerWidth < 900 && ['plan', 'about-us', 'get-involved', 'partners', 'build'].indexOf(r) >= 0) __dsT(H, 'pk-apptop', true);
   }
   try {
     var st = document.createElement('style');

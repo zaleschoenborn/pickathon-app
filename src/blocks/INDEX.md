@@ -120,6 +120,7 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 | `styles/0070-pk-rsp-css.css` | first screen | Zale Nov 21: Summer camp opens on Music; a small gold label names the places above the strip |
 | `styles/0090-pk-tf-css.css` | first screen | Year-tour photos: the act name over the photo is kept for screen readers only. |
 | `styles/0100-pk-as-intro-css.css` | first screen | Artist story: an empty heading is hidden and the first paragraph reads a little larger. |
+| `styles/0110-pp-r1.css` | first screen | Presents page, round 1 (Nov 15 2026): picks as photo cards, compact weekly list, dark card family, shared buttons |
 | `styles/0120-pk-ah-stg-fix.css` | first screen | Nov 15: the stage chip on the artist hero sat on top of the "Pickathon YYYY · Stage" line (which already names the stage) and showed a broken icon for older stages |
 | `styles/0140-pk-bs.css` | first screen | Build stories page (pkbs): hero, sections and cards. |
 | `styles/0150-pk-bk3.css` | first screen | pk-bk3 |
@@ -247,7 +248,6 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/share-and-links/1540-pk-way.js` | with explore | the way-finder (Nov 19 design plan, question 6; plan: flow/wayfinder/plan.md). |
 | `pages/our-story/1590-pk-about1-css.css` | with about | About's own pieces: the badge wall, press quotes and photos, and a card's links. |
 | `pages/our-story/1600-pk-about1.js` | with about | About: one page, four topics (Our story, Contact, Press, Neighbors) on the shared Cover Page (start/0023) and Info Sheet (start/0019). |
-| `pages/search-press-stories/1998-shows-cover.js` | with more | SHOWS (Pickathon Presents), route 'presents', address #/presents. |
 | `pages/our-story/1700-pk-about1-data.js` | with about | About: its words and photos (the page itself is 1600-pk-about1.js). |
 | `pages/get-involved/1710-pk-gi1-css.css` | with getinv | JOIN US: only what the shared Cover Page (0024) and Info Sheet (0006) do not have. |
 | `pages/get-involved/1720-pk-gi1-data.js` | with getinv | JOIN US (Work, Sell, Sponsor, Build, Give): the words, choices and examples (data; the page is 1730-pk-gi1.js). |
