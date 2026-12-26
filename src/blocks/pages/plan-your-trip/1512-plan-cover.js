@@ -254,7 +254,7 @@ window.__pkPlanCover = function (K) {
   }
   function build(el, t, c) {
     page = window.pkCoverPage(el, {
-      topics: ALL.map(function (k) { var x = T(k), a = askOf(k); return { k: k, name: k ? NAME[k] : x.t, icon: svg(IC[k || 'basics']), ph: x.ph, pos: x.pos, alt: x.alt, gold: nd(x.g), text: nd(x.x), see: x.b, ask: [nd(a[0]), function () { leaveTo(a[1]); }], body: answers(k) }; }),
+      topics: ALL.map(function (k) { var x = T(k), a = askOf(k); return { k: k, name: k ? NAME[k] : x.t, icon: svg(IC[k || 'pack']), ph: x.ph, pos: x.pos, alt: x.alt, gold: nd(x.g), text: nd(x.x), see: x.b, ask: [nd(a[0]), function () { leaveTo(a[1]); }], body: answers(k) }; }),
       hide: [''], first: t, at: c === 'list' ? 'list' : 'cover',
       onTopic: function (k) { topic = k; K.at(k, ''); }
     });
