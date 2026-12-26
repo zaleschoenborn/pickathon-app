@@ -379,7 +379,7 @@
     clearTimeout(covT);
     covEl._lift = 0;
     /* our own player never showed the photo on the way in, so the paused photo is set here (it was a ring on black) */
-    try { if (fr.tagName === 'VIDEO') { var th9 = (Q[i] || {}).th || fr.poster || ''; covEl.style.backgroundImage = th9 ? 'url("' + String(th9).replace(/"/g, '%22') + '")' : ''; covEl.style.backgroundPosition = (Q[i] || {}).po || ''; covEl.classList.toggle('none', !th9); } } catch (x) {}
+    try { if (fr.tagName === 'VIDEO') { var th9 = (Q[i] || {}).big || (Q[i] || {}).th || fr.poster || ''; covEl.style.backgroundImage = th9 ? 'url("' + String(th9).replace(/"/g, '%22') + '")' : ''; covEl.style.backgroundPosition = (Q[i] || {}).po || ''; covEl.classList.toggle('none', !th9); } } catch (x) {}
     covEl.classList.add('on', 'pz');
     /* Dec 16 (Zale 17:59): every pause brings the episode intro back (Episode N, band, song) */
     try {
@@ -732,7 +732,7 @@
     guard = Date.now() + 2500;
     rmu = null;
     mg = Date.now() + 2200;
-    covShow(t.th || (S.y && S.id ? 'https://i.ytimg.com/vi/' + S.id + '/hqdefault.jpg' : ''));   /* the next band's photo, until its video moves (Zale 15:27) */
+    covShow(t.big || t.th || (S.y && S.id ? 'https://i.ytimg.com/vi/' + S.id + '/hqdefault.jpg' : ''));   /* the next band's photo, until its video moves (Zale 15:27) */
     muted = !!mu;
     if (sndEl) sndEl.hidden = !mu;
     /* the sound comes up over half a second, so the change is soft and never a click */
@@ -836,7 +836,7 @@
     if (box) box.classList.add('pk-vo-still');
     if (covEl) {
       var ci0 = covEl.querySelector('.cvi'); if (ci0) ci0.remove();
-      covEl.style.backgroundImage = t.th ? 'url("' + String(t.th).replace(/"/g, '%22') + '")' : '';
+      covEl.style.backgroundImage = t.th ? 'url("' + String(t.big || t.th).replace(/"/g, '%22') + '")' : '';
       covEl.style.backgroundPosition = t.po || '';
       covEl.classList.toggle('none', !t.th);
       covEl.classList.remove('pz', 'off');
@@ -909,7 +909,7 @@
       nvEl.src = S.s;
       if (S.st) nvEl.addEventListener('loadedmetadata', function f0() { nvEl.removeEventListener('loadedmetadata', f0); try { nvEl.currentTime = S.st; } catch (x) {} });
     }
-    try { nvEl.poster = t.th || ''; } catch (x) {}
+    try { nvEl.poster = t.big || t.th || ''; } catch (x) {}
     var wantSnd = !mu && (soundOn || sndK.nv || !IOS);
     nvEl.muted = !wantSnd;
     muted = !wantSnd;
@@ -1022,7 +1022,7 @@
     if (nvEl) park(nvEl);
     if (wmSwap(S, t, !!mu)) return;
     /* Spotify has no playing signal to wait for, so it never gets the cover */
-    if (S.sp) { if (covEl) covEl.classList.remove('on', 'pz'); } else covShow(t.th || (S.y && S.id ? 'https://i.ytimg.com/vi/' + S.id + '/hqdefault.jpg' : ''));
+    if (S.sp) { if (covEl) covEl.classList.remove('on', 'pz'); } else covShow(t.big || t.th || (S.y && S.id ? 'https://i.ytimg.com/vi/' + S.id + '/hqdefault.jpg' : ''));
     /* one player for the whole run (Zale, Nov 15): the next song loads into the player that is already playing, so it keeps its sound and starts by itself */ var kk =
         S.sp ? '' : S.y ? 'y' : 'v',
       eg = kk ? engs[kk] : null;
@@ -3305,7 +3305,7 @@
     if (E.th) {
       var im = document.createElement('img');
       im.alt = '';
-      im.src = E.th;
+      im.src = (Q[i] || {}).big || E.th;
       if (po) im.style.objectPosition = po;
       cv.appendChild(im);
     }
@@ -8532,9 +8532,10 @@
     if (shm && shm.key === 'lu27') return 'i/y27-player-tile.png';   /* Artwork's official 2027 player mark (artwork-60, Dec 19) */
     return u || 'i/y27-player-tile.png';
   }
+  /* an item may carry a second, larger picture for the player's own window (big, from sharp27.py); lists and small cards keep th */
   function gbPhotos(t) {
     var L = [];
-    if (t && t.th) L.push(t.th);
+    if (t && t.th) L.push(t.big || t.th);
     try { (t && t.ph || []).forEach(function (u) { if (u && L.indexOf(u) < 0) L.push(u); }); } catch (x) {}
     return L;
   }
@@ -9608,7 +9609,7 @@
       G = phEl('div', 'pk-gb-peek');
       G.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;background:#141112;will-change:transform;overflow:hidden';
       var ph = phEl('div', '');
-      ph.style.cssText = 'height:' + fh + 'px;background:#2a2527 center/cover no-repeat;' + (t.th ? 'background-image:url("' + String(t.th).replace(/"/g, '%22') + '");' : '') + (t.po ? 'background-position:' + t.po + ';' : '');
+      ph.style.cssText = 'height:' + fh + 'px;background:#2a2527 center/cover no-repeat;' + (t.th ? 'background-image:url("' + String(t.big || t.th).replace(/"/g, '%22') + '");' : '') + (t.po ? 'background-position:' + t.po + ';' : '');
       var bx = phEl('div', ''); bx.style.cssText = 'padding:21px 18px 0';
 /* Dec 25 (design_studio-1234): the line on top, the name's size and the band's color are the ones the page lands on */
       var kk = o.querySelector('.pk-gbc .kk'), kb = kk && kk.querySelector('b'), ke = kk && kk.querySelector('em'), ki = kk && kk.querySelector('img'), F0 = '"Bricolage Grotesque",system-ui,sans-serif';
