@@ -4,7 +4,8 @@
    prefetch a few seconds after the first screen, or at once when the address is already a Places or neighborhood page. */
 (function () {
   'use strict';
-  var B = String(window.__pkBuild || '').replace(/^.*-/, ''), V = B ? '?v=' + B : '', J = 'pages/places.js' + V, C = 'pages/places.css' + V, st = 0, warm = 0;
+  /* the build number comes from the page's own tag: window.__pkBuild is not set yet when this runs, so until Dec 26 the Farm's files were asked for without it */
+  var B = document.querySelector('meta[name="pk-build"]'), V = B ? '?v=' + B.content : '', J = 'pages/places.js' + V, C = 'pages/places.css' + V, st = 0, warm = 0;
   /* the page never pinch-zooms (Zale, Nov 20); this stays on from the first screen, as before */
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
   function hint(rel, href, as, hi) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (as) l.as = as; if (hi) l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); }
