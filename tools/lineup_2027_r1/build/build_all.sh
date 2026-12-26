@@ -22,6 +22,7 @@ python3 tools/site_src.py build  # 6. index.html and pages/*.js from src/ (Site 
 python3 "$HERE/vhash_fix.py"     # 7. unlisted Vimeo links get their private hash
 node "$HERE/arc_first.js"            #    Watch's first screen as its own small file, drawn by the same code (needs node)
 python3 "$HERE/pack_artists.py"  # 8. artist pages and timelines into letter bundles; lx/a and lx/tl leave the published folder
+python3 "$HERE/page_rooms.py"         #    room steps on the pages from the timelines, each with its year
 python3 "$HERE/clean_titles.py"      # 9. no file-name tails ("_001.mp4") in the words
 # PK_NOTES_ONLY=1: a new research store or story table changes the artist pages, summers and timelines only. The Watch data depends on photo folders
 # this machine may not hold (series_reels.py, stream.py), so its last committed files are put back instead of being rebuilt thinner.
