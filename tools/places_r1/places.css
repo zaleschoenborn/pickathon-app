@@ -3593,25 +3593,49 @@ html.pkgl-on #pkgl#pkgl#pkgl .pkgl-card .pkgl-emb>button.pkgl-at .pkgl-em{backgr
 html:not(.pkgl-front) #pkgl#pkgl .pkgl-cap{top:auto!important;right:auto!important;width:auto!important;max-width:256px;text-align:left;font-size:15px!important;white-space:normal!important;pointer-events:none}
 
 /* Dec 26: the last guides' own rows (bar, mission, practices, arriving, staying). Same edges, sizes and lines as the schedule rows */
-#pkgl .pkgl-ln{display:block;padding:14px 20px;border-top:1px solid rgba(242,237,227,.1);color:#F2EDE3}
-#pkgl .pkgl-ln strong{display:block;font:700 17px/1.25 var(--text,"Bricolage Grotesque"),sans-serif;color:#F2EDE3}
-#pkgl .pkgl-ln small{display:block;margin-top:4px;font:400 15px/1.42 var(--text,"Bricolage Grotesque"),sans-serif;color:#D5CEC2}
+#pkgl .pkgl-ln{display:block;padding:14px 20px;border-top:1px solid rgba(242,237,227,.1);color:var(--ds-text)}
+#pkgl .pkgl-ln strong{display:block;font:700 17px/1.25 var(--ds-font);color:var(--ds-text)}
+#pkgl .pkgl-ln small{display:block;margin-top:4px;font:400 15px/1.42 var(--ds-font);color:var(--ds-text-2)}
 #pkgl .pkgl-lni,#pkgl .pkgl-lnp{display:flex;gap:14px;align-items:flex-start}
 #pkgl .pkgl-ln>span{flex:1;min-width:0}
 #pkgl .pkgl-lni>i{flex:none;width:40px;height:40px;border-radius:10px;background:rgba(242,237,227,.1);display:grid;place-items:center}
 #pkgl .pkgl-lni svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#pkgl .pkgl-ln em{flex:none;font:700 15px/1.4 var(--text,"Bricolage Grotesque"),sans-serif;font-style:normal;color:#F0CD5F}
+#pkgl .pkgl-ln em{flex:none;font:700 15px/1.4 var(--ds-font);font-style:normal;color:var(--ds-gold)}
 #pkgl .pkgl-lnp img{flex:none;width:118px;height:100px;object-fit:cover;border-radius:10px}
-#pkgl .pkgl-lnp u{display:block;margin-bottom:3px;text-decoration:none;font:700 13px/1.25 var(--text,"Bricolage Grotesque"),sans-serif;color:#F0CD5F}
-#pkgl .pkgl-lnn{margin:0;padding:16px 20px 4px;border-top:1px solid rgba(242,237,227,.1);font:400 15px/1.45 var(--text,"Bricolage Grotesque"),sans-serif;color:#D5CEC2}
+#pkgl .pkgl-lnp u{display:block;margin-bottom:3px;text-decoration:none;font:700 14px/1.25 var(--ds-font);color:var(--ds-gold)}
+#pkgl .pkgl-lnn{margin:0;padding:16px 20px 4px;border-top:1px solid rgba(242,237,227,.1);font:400 15px/1.45 var(--ds-font);color:var(--ds-text-2)}
 #pkgl .pkgl-btns{display:flex;gap:10px;padding:14px 20px 28px}
-#pkgl .pkgl-btns button{flex:1;min-height:50px;border-radius:6px;border:1.5px solid rgba(242,237,227,.5);background:none;color:#F2EDE3;font:700 15px/1.1 var(--text,"Bricolage Grotesque"),sans-serif;cursor:pointer}
-#pkgl .pkgl-btns .g{background:#F0CD5F;border-color:#F0CD5F;color:#1D1815}
-#pkgl .pkgl-ln a{color:#F0CD5F;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
+#pkgl .pkgl-btns button{flex:1;min-height:50px;border-radius:6px;border:1.5px solid rgba(242,237,227,.5);background:none;color:var(--ds-text);font:700 15px/1.1 var(--ds-font);cursor:pointer}
+#pkgl .pkgl-btns .g{background:var(--ds-gold);border-color:var(--ds-gold);color:var(--ds-text-on-gold)}
+#pkgl .pkgl-ln a{color:var(--ds-gold);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
 #pkgl .pkgl-lni0{flex:none;position:relative;width:118px;height:100px}
-#pkgl .pkgl-lni0 i{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;border-radius:0 0 10px 10px;background:linear-gradient(transparent,rgba(16,13,12,.88));font:600 13px/1 var(--text,"Bricolage Grotesque"),sans-serif;font-style:normal;color:#F2EDE3}
-#pkgl .pkgl-lk{display:block;min-height:44px;margin:-14px 20px 24px;padding:0;border:0;background:none;font:700 16px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;color:#F0CD5F;cursor:pointer}
+#pkgl .pkgl-lni0 i{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;border-radius:0 0 10px 10px;background:linear-gradient(transparent,rgba(16,13,12,.88));font:600 14px/1 var(--ds-font);font-style:normal;color:var(--ds-text)}
+#pkgl .pkgl-lk{display:block;min-height:44px;margin:-14px 20px 24px;padding:0;border:0;background:none;font:700 16px/1.2 var(--ds-font);color:var(--ds-gold);cursor:pointer}
 html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz) svg.pkgl-prs{width:21px!important;height:21px!important;flex:none}
 @media (min-width:900px){html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz){width:112px!important;flex:0 0 112px!important}html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz) svg.pkgl-prs{width:30px!important;height:30px!important}html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz)::after{white-space:normal!important;text-align:center;line-height:1.15!important}}
-html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz) svg.pkgl-prs{color:#F2EDE3!important;stroke:currentColor!important;opacity:1!important;visibility:visible!important}html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"][aria-pressed="true"]:not(#pkz#pkz) svg.pkgl-prs{color:#F0CD5F!important}
+html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz#pkz) svg.pkgl-prs{color:var(--ds-text)!important;stroke:currentColor!important;opacity:1!important;visibility:visible!important}html.pkgl-on #pkgl .pkgl-emb button[data-glk^="pr-"][aria-pressed="true"]:not(#pkz#pkz) svg.pkgl-prs{color:var(--ds-gold)!important}
 #pkgl .pkgl-l0{border-top:0;padding-top:0;margin-top:-10px}
+
+/* Dec 26 (Zale 03:17): fact rows are the schedule row. Only what a price, an icon or a partner's name needs is new */
+#pkgl .pkgl-frow{box-sizing:border-box;cursor:default}
+#pkgl .pkgl-frow .pkgl-th em{position:absolute;left:9px;bottom:8px;z-index:1;font:700 16px/1 var(--ds-font);font-style:normal;color:var(--ds-text)}
+#pkgl .pkgl-frow .pkgl-rt u{text-decoration:none;font:600 14px/1.2 var(--ds-font);color:var(--ds-gold)}
+#pkgl .pkgl-frow .pkgl-rt a{color:var(--ds-gold);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
+#pkgl .pkgl-frow .pkgl-fic svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--ds-text)}
+#pkgl .pkgl-frow .pkgl-fat{position:absolute;left:9px;bottom:8px;z-index:1;font:600 14px/1 var(--ds-font);font-style:normal;color:var(--ds-text)}
+#pkgl .pkgl-fcard{position:relative;margin:0 20px 12px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--ds-bg);color:var(--ds-text)}
+#pkgl .pkgl-fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pkgl .pkgl-fcard>span{position:absolute;left:0;right:0;bottom:0;padding:70px 16px 14px;background:linear-gradient(180deg,rgba(16,13,12,0),rgba(16,13,12,.82) 45%,rgba(16,13,12,.94))}
+#pkgl .pkgl-fcard u,#pkgl .pkgl-fcard em{display:block;margin-bottom:4px;text-decoration:none;font:600 15px/1.2 var(--ds-font);font-style:normal;color:var(--ds-gold)}
+#pkgl .pkgl-fcard strong{display:block;font:700 20px/1.15 var(--ds-font)}
+#pkgl .pkgl-fcard small{display:block;margin-top:4px;font:500 15px/1.35 var(--ds-font);color:var(--ds-text)}
+#pkgl .pkgl-fcard>i{position:absolute;left:14px;top:12px;font:600 14px/1 var(--ds-font);font-style:normal;text-shadow:0 1px 4px #000}
+/* the shared answer row (0024 .cp-r, Plan, Join us, About), drawn here only for the style options */
+#pkgl .pkgl-ansr{display:flex;align-items:center;gap:14px;min-height:72px;margin:0 20px;padding:14px 0;border-top:1px solid rgba(242,237,227,.14);color:var(--ds-text)}
+#pkgl .pkgl-ansr>img,#pkgl .pkgl-ansr>i{flex:none;display:grid;place-items:center;width:104px;height:84px;border-radius:12px;object-fit:cover;background:var(--ds-bg-deep);color:var(--ds-gold)}
+#pkgl .pkgl-ansr svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#pkgl .pkgl-ansr>span{flex:1;min-width:0}#pkgl .pkgl-ansr>span>*{display:block}
+#pkgl .pkgl-ansr em,#pkgl .pkgl-ansr u{font:700 15px/1.25 var(--ds-font);font-style:normal;text-decoration:none;color:var(--ds-gold)}
+#pkgl .pkgl-ansr strong{margin:5px 0 4px;font:400 17px/1.12 var(--ds-font-display);letter-spacing:.03em;text-transform:uppercase}
+#pkgl .pkgl-ansr small{font:400 15px/1.35 var(--ds-font);color:var(--ds-text-2)}
+#pkgl .pkgl-ansr small a{color:var(--ds-gold)}
