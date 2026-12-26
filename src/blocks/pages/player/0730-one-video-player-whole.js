@@ -833,6 +833,7 @@
     if (covEl) covEl._lift = 0;
     started = false;
     ended = true;
+    ldOff();   /* nothing is loading: an act with no film showed the circling ring for 15 seconds */
     if (box) box.classList.add('pk-vo-still');
     if (covEl) {
       var ci0 = covEl.querySelector('.cvi'); if (ci0) ci0.remove();

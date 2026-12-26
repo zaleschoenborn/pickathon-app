@@ -18,6 +18,7 @@ ART = {}
 for f in sorted(f for f in os.listdir(B) if re.fullmatch(r'promo27_media_dec\d\d\.csv', f)):
     for r in csv.DictReader(open(B + f, encoding='utf-8-sig')): ART[canon(r['subject'])] = r['art_id']
 SWAP = {(r['year'], canon(r['act'])): r for r in csv.DictReader(open(B + 'cover_swaps.csv', encoding='utf-8'))}   # covers that showed another year
+SWAP.update({(r['year'], canon(r['act'])): r for r in csv.DictReader(open(B + 'early_photos_dec26.csv', encoding='utf-8')) if r['cover'] == '1'})   # 2007 and 2008
 memo = json.load(open(MEMO)) if os.path.exists(MEMO) else {}
 
 
@@ -69,7 +70,7 @@ def swapped_tiles(s, year):
     """the same act's tile lower on that summer's page takes the same right-year photo"""
     from PIL import Image
     for (y, k), w in SWAP.items():
-        if y != year: continue
+        if y != year or w.get('picture'): continue       # 2007 and 2008 tiles are drawn by season_page.py
         key, p = 'tile:%s:%s' % (y, w['pho_id']), '%s/%s.webp' % (COV, w['pho_id'])
         if os.path.exists(p):
             im = Image.open(p).convert('RGB'); im.thumbnail((990, 660), Image.LANCZOS); memo[key] = {'src': save(im, 74)}
@@ -90,12 +91,12 @@ def cover(y):
         k = canon(re.search(r'data-n="([^"]+)"', t).group(1)); old = re.search(r'src="([^"]+)"', t).group(1); fc = re.search(r' data-fc="([^"]+)"', t)
         p = '%s/%s.webp' % ((LEAD, ART.get(k)) if y == 's27' else (COV, os.path.basename(old)[:-4])); key = ('cover:' + k) if y == 's27' else 'cover:%s:%s' % (y, os.path.basename(old))
         w = SWAP.get((y[1:], k)); face = w['face'] if w else fc.group(1) if fc else ''
-        if w: p = '%s/%s.webp' % (COV, w['pho_id']); key += ':' + w['pho_id']
+        if w: p = w.get('picture') or '%s/%s.webp' % (COV, w['pho_id']); key += ':' + w['pho_id']
         r = make(p, old, [float(v) for v in face.split(',')] if face else [], float((re.search(r'object-position:([\d.]+)%', t) or [0, 50])[1]), bool(w)) or memo.get(key)
         if not r: return t
         memo[key] = r; n['cover'] += 1
         if r.get('src'): t = t.replace(old, r['src'])
-        if w and fc: t = t.replace(fc.group(0), ' data-fc="%s"' % face)
+        if w: t = re.sub(r' data-fc="[^"]*"', '', t)[:-1] + ' data-fc="%s">' % face
         return t[:-1] + (' data-p="%s"' % r['p'] if r.get('p') else '') + (' data-pf="%s"' % r['pf'] if r.get('pf') else '') + '>'
     return one
 

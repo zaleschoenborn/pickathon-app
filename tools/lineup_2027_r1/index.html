@@ -3006,7 +3006,9 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 #arc .sx-rw-t{display:block;min-width:0}
 #arc .sx-rw-a{display:block;font-size:17px;font-weight:700;line-height:1.25}
 #arc .sx-rw-m{display:block;font-size:14px;margin-top:2px;color:var(--mu)}
-#arc .sx-res{padding-top:6px;min-height:60vh}
+/* search (user_testing-104): the results start below the search field, which floats over the page under 900px; one column of rows at every width */
+#arc .sx-body.sx-res{display:block;padding-top:6px;min-height:100vh;max-width:760px}
+@media (max-width:899px){#arc .sx-body.sx-res{padding-top:calc(76px + env(safe-area-inset-top,0px))}#arc .sx-res>:first-child{margin-top:0}}
 #arc .sx-hint{margin-top:18px;font-size:15px}
 #arc .sx-lab{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:20px 0 8px}
 #arc .sx-ar{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:8px 0}
@@ -3488,7 +3490,7 @@ function fold(s) { try { return String(s || '').normalize('NFD').replace(/[̀-ͯ
 var CW = { D: 'Discovery', L: 'Legend', C: 'Deep cut' }, E = D.e, SH = D.sh, AR = D.ar;
 /* Dec 25 (Zale 15:17: "everything on the Watch page should have that kind of preview"): the films with a page clip, by video. build/reel_clips.py writes this
    line from the files in previews/; reel_<VID>.mp4 is wide, reel_<VID>-tall.mp4 upright, each with its own first frame as .webp */
-var RC = {"0w5Y-ivIp8c":"VID-000965","1257583035":"VID-007893","1257585512":"VID-007904","1257596946":"VID-007955","1257603975":"VID-007996","1257608397":"VID-008029","1257610062":"VID-008056","238163851":"VID-005088","259738590":"VID-004991","265086639":"VID-004965","266935637":"VID-004954","318089516":"VID-004384","320851482":"VID-004380","365095784":"VID-003905","762797311":"VID-001539","845154760":"VID-001730"};
+var RC = {"0w5Y-ivIp8c":"VID-000965","1257565418":"VID-007776","1257567318":"VID-007796","1257573477":"VID-007842","1257581996":"VID-007889","1257583035":"VID-007893","1257583827":"VID-007896","1257585512":"VID-007904","1257593177":"VID-007931","1257593979":"VID-007934","1257596946":"VID-007955","1257598068":"VID-007960","1257598470":"VID-007963","1257603975":"VID-007996","1257608397":"VID-008029","1257610062":"VID-008056","1257614268":"VID-008114","1257614693":"VID-008115","1257617099":"VID-008144","146729307":"VID-005978","162892294":"VID-005907","168410911":"VID-005892","174066296":"VID-005872","195068501":"VID-005560","238163851":"VID-005088","242153877":"VID-005069","259738590":"VID-004991","262475561":"VID-004977","265086639":"VID-004965","266935637":"VID-004954","273380257":"VID-004932","295473954":"VID-004476","318089516":"VID-004384","320851482":"VID-004380","338328238":"VID-004305","365095784":"VID-003905","381219573":"VID-003859","762797311":"VID-001539","845154760":"VID-001730","87837426":"VID-000481"};
 var RCV = {}; for (var rk in RC) RCV[RC[rk]] = 1;
 function rcOf(u) { return RC[String(u || '').split('/')[0].slice(1)] || ''; }
 function rcTall() { return innerWidth / innerHeight < .72; }
