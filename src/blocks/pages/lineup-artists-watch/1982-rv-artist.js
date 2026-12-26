@@ -51,7 +51,7 @@
       return hYears.indexOf(y) === i;
     })
     .sort();
-  var pool = (self._ssPool || [])
+  var pool = []
     .concat(
       (d.screensaver || []).map(function (x) {
         return { u: (self._ssd || {})[x.k] || x.u || '', band: x.band || '', y: x.y || '2026', h: x.h, by: x.by };
@@ -60,10 +60,6 @@
     .filter(function (x) {
       return x.u && x.band && nmK(x.band) === myK;
     });
-  if (!self._ssPool)
-    setTimeout(function () {
-      self.loadPool();
-    }, 0);
   var farm = pool.slice(0, 12).map(function (x) {
     var hn0 = x.h && d.hoods[x.h] ? d.hoods[x.h].n : 'Pendarvis Farm';
     return { u: x.u, alt: A_h.n + ' at ' + hn0 + ', ' + x.y, cap: hn0 + ', ' + x.y + (x.by ? ' · ' + x.by : '') };

@@ -65,8 +65,9 @@
     /* THE COVER on the phone (Zale Dec 23 02:30 "Yes"; design_specs/cover_standard_dec23_draft1.md): the panel is not glass any more. The gold line and the
        headline stand on the poster and stay with it; the sheet slides up over them. The sheet's edge shows its handle and the first row, frosted gray;
        the choices wait in the bar until it locks. --cv runs 0 (open) to 1 (the sheet has reached the headline's top). */
-    /* Dec 25 (Zale 08:48, "I've seen old pages"): with the player bar up the cover lost its whole height and three names of the bill. It now gives up half, so it ends just above the bar */
-    '.s1op.cv:not(#z#z#z#z){height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px)*.5 - 58px)!important}' +
+    /* Dec 25 (Zale 08:48, "I've seen old pages"): with the player bar up the cover lost its whole height and three names of the bill. It gave up half, so the shelf's edge sat under the bar with its words
+       hidden: two drawers, two handles (Zale Dec 25 20:32). ONE DRAWER (20:39 "Go with 1"): the bar is the bottom row of the shelf's own edge, so the cover ends above both */
+    '.s1op.cv:not(#z#z#z#z){height:calc(100svh - var(--s1tab,0px) - var(--s1bar,0px) - 58px)!important}' +
     /* Dec 24 (Zale 11:22 "the image jerks up and down in the background", 11:28 rule: the photo is pinned): the cover is held in place by the browser
        itself (position: sticky) while the shelf slides over it. It used to scroll away and be pushed back by script on every scroll event, a frame late
        on a phone. The lock now reads how far the page has travelled from the cover's own place in the page (f.o0), not from where the cover is drawn. */
@@ -90,6 +91,9 @@
     '.s1lu.cv>.s1cap:not(#z#z#z#z){border-radius:22px 22px 0 0;letter-spacing:.06em;color:rgba(242,237,227,calc(1 - var(--cv,0)))!important;background:var(--s1tn,#1b1718);background:color-mix(in srgb,var(--s1tn,#1b1718) calc((1 - var(--cv,0))*100%),transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.22*(1 - var(--cv,0))));white-space:nowrap;overflow:hidden}' +
     '.s1lu.cv>.s1cap[data-n]::after{content:attr(data-n);margin-left:10px;font:600 15px/1 var(--text,"Bricolage Grotesque",sans-serif);letter-spacing:0;text-transform:none;color:rgba(185,179,166,calc(1 - var(--cv,0)))}' +
     '.s1lu.cv.cv1>.s1cap:not(#z#z#z#z#z){background:none}' +
+    /* one drawer: with the player up the shelf's edge runs on down behind it, a thin line between the two rows. It clears with the pull like the edge itself */
+    '.s1lu.cv>.s1cap:not(#z#z#z#z){height:calc(58px + var(--s1bn,0)*(var(--s1bar,0px) + 2px))!important}' +
+    '.s1lu.cv>.s1cap:not(#z#z#z#z)>i{display:block;position:absolute;left:16px;right:16px;top:58px;height:1px;background:rgba(242,237,227,calc(.16*var(--s1bn,0)*(1 - var(--cv,0))))}' +
     '.s1lu.cv>.s1sp:not(#z#z){height:30px!important}' +
     /* the locked header does not arrive all at once (Zale 10:44, 11:05 "the handle growing up sounds good"): over the last quarter of the pull the glass
        and the title row come in above the handle (--s1g 0 to 1), so the two rows are there when it locks */
@@ -158,7 +162,7 @@
     var tl = f.lu.querySelectorAll('.ss-c[data-an]:not([hidden])').length; if (tl) m = [0, tl];
     var day = sc && B.querySelector('.pkpl-gsbj.on'), cp = day ? (day.getAttribute('aria-label') || '').split(' ')[0] : m ? 'All ' + m[1] + ' acts' : n ? n[0] : '';
     if (f.X.cap) cp = f.X.cap(); if (cp && (!f.h || sc) && f.cap.textContent !== cp) { f.cap.textContent = cp; f.cap.removeAttribute('data-n'); }   /* on a cover the peek's words are the cover template's (0018) */
-    if (f.h) lit(f);
+    if (f.h) { if (!f.ln) f.ln = document.createElement('i'); if (f.ln.parentNode !== f.cap) f.cap.appendChild(f.ln); lit(f); }
     if (f.k) { var kn = tl ? tl + ' acts' : n ? n[0] : '', kt = (f.op.classList.contains('ss-27') ? 'Aug 5\u20138, 2027|' : '|') + kn; if (f.kt !== kt) { f.kt = kt; f.k.textContent = ''; var kb = document.createElement('b'); kb.textContent = f.op.classList.contains('ss-27') ? 'Aug 5\u20138, 2027' : kn; f.k.appendChild(kb); if (f.op.classList.contains('ss-27') && kn) f.k.appendChild(document.createTextNode(' \u00b7 ' + kn)); } }
     B.classList.toggle('s1sc', sc);
     if (sc) { var cl = f.lu.querySelector('.pkpl-sgg .pkpl-sgs'), cw = cl ? Math.round(cl.getBoundingClientRect().width) : 0; if (cw && f.cw !== cw) { f.cw = cw; B.style.setProperty('--sgcol', cw + 'px'); } }
@@ -170,7 +174,7 @@
   /* the cover: the band on screen is the lit name in the bill; the photo changes by itself, so this looks again twice a second */
   function lit(f) { var who = ((f.op.querySelector('.gl-pf b,.sx-glpf b') || {}).textContent || '').trim().toLowerCase(); if (f.who === who) return; f.who = who; [].forEach.call(f.op.querySelectorAll('.ss-r .ssn,.gl-nm>b'), function (q) { q.classList.toggle('cvon', !!who && (q.getAttribute('data-an') || q.textContent || '').trim().toLowerCase() === who); }); if (window.__cvPass) window.__cvPass(); }
   window.__cvLit = function () { L.forEach(function (f) { if (f.h && f.op.isConnected && f.op.offsetHeight) lit(f); }); };   /* called by the page in the frame the photo changes */
-  setInterval(function () { if (document.hidden) return; L.forEach(function (f) { if (f.h && f.op.isConnected && f.op.offsetHeight) lit(f); }); }, 500);
+  setInterval(function () { if (document.hidden) return; L.forEach(function (f) { if (f.h && f.op.isConnected && f.op.offsetHeight) lit(f); }); mark(resting()); }, 500);
   var S = window.__s1LkS = { any: false, ns: false, pm: 0 };
   function move(f) {
     if (!f.op.isConnected || !f.op.offsetHeight || !f.T) return;
@@ -198,11 +202,16 @@
     if (f.o0 == null || f.ow !== w) { f.ow = w; f.op.classList.remove('s1pin'); f.o0 = f.op.getBoundingClientRect().top - pr.getBoundingClientRect().top; f.op.classList.add('s1pin'); }
     return pr.getBoundingClientRect().top + f.o0;
   }
+  function mark(od) { if (S.od !== od) { S.od = od; document.documentElement.classList.toggle('s1od', od); } }
+  /* a page without a shelf must never keep the bar's see-through dress: off as the address changes, back on by the page that has a cover */
+  function resting() { return innerWidth < 900 && L.some(function (f) { if (!f.h || f.y > 1 || !f.op.isConnected || !f.op.offsetHeight) return false; var b = f.op.getBoundingClientRect(); return b.right > 1 && b.left < innerWidth - 1; }); }
+  window.addEventListener('hashchange', function () { mark(false); [60, 200, 450].forEach(function (t) { setTimeout(function () { mark(resting()); }, t); }); });
   function pass() {
     var any = false, ns = false, pm = 0;
     L = L.filter(function (f) { return f.op.isConnected; });
-    L.forEach(function (f) { if (!f.op.offsetHeight) return; move(f); if (f.on) any = true; if (f.y > f.y1 - 70) ns = true; pm = Math.max(pm, f.on ? 1 : Math.min(1, f.y / Math.max(1, f.y1))); });
+    L.forEach(function (f) { if (!f.op.offsetHeight) return; move(f); if (f.on) any = true;  if (f.y > f.y1 - 70) ns = true; pm = Math.max(pm, f.on ? 1 : Math.min(1, f.y / Math.max(1, f.y1))); });
     S.any = any; S.ns = ns; S.pm = pm;
+    mark(resting());   /* the shelf rests at its edge: the player bar is its bottom row (0016 dresses it) */
   }
   window.__s1LockPass = pass;
   window.__s1Lock = add;
