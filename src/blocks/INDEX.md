@@ -241,11 +241,11 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/plan-your-trip/1512-plan-cover.js` | with plan | PLAN YOUR TRIP, THE PAGE (Zale, Dec 25 2026: "Photo answers", then "Build everything"). |
 | `pages/plan-your-trip/1510-pk-plan2.js` | with plan | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
 | `pages/share-and-links/1540-pk-way.js` | with explore | the way-finder (Nov 19 design plan, question 6; plan: flow/wayfinder/plan.md). |
-| `pages/our-story/1590-pk-about1-css.css` | with about | the About story page, draft 4 (Nov 24 2026). |
-| `pages/our-story/1600-pk-about1.js` | with about | the About story page, draft 4 (Nov 24 2026; shape approved by Zale Nov 24). |
+| `pages/our-story/1590-pk-about1-css.css` | with about | About's own pieces: the four eras, the photo strip, the badge wall, quotes and press photos. |
+| `pages/our-story/1600-pk-about1.js` | with about | About: one page, four topics (Our story, Contact, Press, Neighbors) on the shared Cover Page (start/0023) and Info Sheet (start/0019). |
 | `pages/build-with-us/1610-pk-build1-css.css` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
 | `pages/build-with-us/1620-pk-build1.js` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
-| `pages/our-story/1700-pk-about1-data.js` | with about | About us story page: its words and photos (data; the page is 1600-pk-about1.js). |
+| `pages/our-story/1700-pk-about1-data.js` | with about | About: its words and photos (the page itself is 1600-pk-about1.js). |
 | `pages/get-involved/1710-pk-gi1-css.css` | with getinv | Get involved, Brands at the farm and their sheets, build 3 (Dec 25 2026). |
 | `pages/get-involved/1720-pk-gi1-data.js` | with getinv | Get involved and Brands at the farm: the words, choices and examples (data; the pages are 1730-pk-gi1.js). |
 | `pages/get-involved/1730-pk-gi1.js` | with getinv | Get involved and Brands at the farm, build 3 (Dec 25 2026). |

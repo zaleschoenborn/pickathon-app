@@ -379,6 +379,12 @@ window.pkXc = window.pkXc || {
     'pickathon-2026-tickets-passes': 'tickets',
   };
 
+  /* About (owner design_about, Dec 26): Our story, Press, Contact and Neighbors are topics of one page; old links to them land on their topic */
+  window.pkAboutRoom = function (r, x) {
+    var t = r === 'page' ? { 'contact-pickathon': 'contact', neighbors: 'neighbors' }[x && x.p] : { about: 'story', press: 'press' }[r];
+    return t ? (t === 'story' ? { c: 'list' } : { t: t }) : null;
+  };
+
   /* from 0970-pk-acct.js (owner design_my_pickathon): stars on things to do, saved on this device; Home and the stars use them */
   var XSK = 'pk-xstars-2027';
   function xsAll() {

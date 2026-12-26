@@ -1127,6 +1127,11 @@ class Component extends DCLogic {
         extra = rdP[0] ? (rdP[1] ? { step: rdP[0], c: rdP[1] } : { step: rdP[0] }) : undefined;
       }
     } // Plan your trip in time order: old info pages open their step
+    var abR = window.pkAboutRoom && window.pkAboutRoom(r, extra);
+    if (abR) {
+      r = 'aboutus';
+      extra = abR;
+    } // About is one page (Zale, Dec 26): Our story, Press, Contact and Neighbors open their topic there
     if (r === 'lineup' && extra && extra.arch) {
       this.state.luArch = true;
       this.state.luYear = extra.arch;
