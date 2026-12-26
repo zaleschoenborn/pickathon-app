@@ -74,7 +74,7 @@ window.__pkGetInvolved = {
       {
         /* why Pickathon matters comes first: a brand that doesn't know this doesn't see the point (Zale, Dec 25). Lines and years are Home's own. */
         h: 'Before they were big',
-        x: 'Most years, somebody on our small stages is about to be known everywhere. The people here hear them first.',
+        x: 'Most years, somebody on our small stages is about to get a lot bigger. This crowd hears them first.',
         acts: [
           ['i/up-tylerchilders.jpg', '50% 30%', '2019', 'Tyler Childers', 'Small rooms in 2019. Now multi-night runs at Bridgestone Arena.'],
           ['i/up-billystrings.jpg', '50% 30%', '2015', 'Billy Strings', 'Half a duo with no label. Ten years later, three nights in an arena.'],
@@ -133,15 +133,15 @@ window.__pkGetInvolved = {
         },
         {
           a: ['i/build/bp-before-treeline.webp', '50% 40%', 'The Treeline Stage, a tower of timber trusses, above a crowd at dusk', 'Pickathon · 2017'],
-          b: ['i/build/bp-after-treeline2.webp', '12% 60%', 'Small timber sleeping pods in a row', 'Clackamas County · 2017'],
+          b: ['i/build/bp-after-treeline2.webp', '12% 60%', 'Small timber sleeping pods in a row', 'Clackamas County'],
           t: 'From a stage to a village',
-          x: 'The Treeline Stage’s trusses became sleeping pods at the Clackamas County Veterans Village.',
+          x: 'The Treeline Stage’s trusses became sleeping pods at the Clackamas County Veterans Village, which opened in 2018.',
         },
       ],
       more: 'See every build on the Farm',
     },
     crew: {
-      h: 'Who you’d work with',
+      h: 'Who builds with us',
       rows: [
         ['Architects', ['Scott Edwards Architecture', 'Holst Architecture', 'WORKS Architecture', 'Waechter Architecture']],
         ['Builders', ['Andersen Construction', 'Bremik Construction', 'Tomcat Design and Build']],
