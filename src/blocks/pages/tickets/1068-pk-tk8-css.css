@@ -1031,6 +1031,9 @@ html .t8-sheet .t8-stl button {
   #tk7 .t8-where {
     display: none;
   }
+  #tk7 button.t8-wbtn {
+    display: none;
+  }
   #tk7 .t8-names {
     display: flex;
     gap: 34px;
@@ -2175,6 +2178,11 @@ html body .t8-hm .t8-strip:not(#pkz) { transition: opacity .2s ease; }
 @media (min-width: 1024px) and (max-width: 1279px) {
   #tk7 .t8-2p .t8-names {
     gap: 12px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1099px) {
+  #tk7 .t8-2p .t8-names {
+    gap: 4px;
   }
 }
 
