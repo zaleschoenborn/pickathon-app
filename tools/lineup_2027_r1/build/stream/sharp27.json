@@ -37,6 +37,11 @@
 "pf": "0.153,0.130",
 "src": "tools/lineup_2027_r1/img/d0587aed1d22.webp"
 },
+"cover:y2012:a0a689b758f4.jpg:PHO-0000267": {
+"p": "tools/lineup_2027_r1/img/ab66288e7c25.webp",
+"pf": "0.357,0.440",
+"src": "tools/lineup_2027_r1/img/b4c7e7557364.webp"
+},
 "cover:y2012:ce0db01fcdf7.jpg": {
 "p": "tools/lineup_2027_r1/img/707edd2f55c9.webp",
 "pf": "0.357,0.256",
@@ -365,6 +370,9 @@
 "p": "tools/lineup_2027_r1/img/a9d3e6d6faf7.webp",
 "pf": "0.357,0.400",
 "src": "tools/lineup_2027_r1/img/7682001d240f.webp"
+},
+"tile:2012:PHO-0000267": {
+"src": "tools/lineup_2027_r1/img/330f1b486816.webp"
 },
 "tile:acidking": {
 "big": "tools/lineup_2027_r1/img/efa9dd762135.webp",

@@ -17,6 +17,7 @@ canon = lambda s: re.sub(r'[^a-z0-9]', '', html.unescape(s).lower())
 ART = {}
 for f in sorted(f for f in os.listdir(B) if re.fullmatch(r'promo27_media_dec\d\d\.csv', f)):
     for r in csv.DictReader(open(B + f, encoding='utf-8-sig')): ART[canon(r['subject'])] = r['art_id']
+SWAP = {(r['year'], canon(r['act'])): r for r in csv.DictReader(open(B + 'cover_swaps.csv', encoding='utf-8'))}   # covers that showed another year
 memo = json.load(open(MEMO)) if os.path.exists(MEMO) else {}
 
 
@@ -36,13 +37,13 @@ def cut(im, box, h):
     return im
 
 
-def make(p, old, fc, pos=50):
+def make(p, old, fc, pos=50, other=False):
     """p the original, old the picture on the page, fc the face point (None = a tile, [] = a cover without one), pos the page's own position across"""
     from PIL import Image
     if not os.path.exists(p): return None
     im = Image.open(p).convert('RGB'); W, H = im.size
     was = Image.open(old).size
-    if abs(W / H - was[0] / was[1]) > .02 * W / H: print('  other shape, left alone:', p[-24:], was, (W, H)); return None
+    if not other and abs(W / H - was[0] / was[1]) > .02 * W / H: print('  other shape, left alone:', p[-24:], was, (W, H)); return None
     if fc is None:                                   # a tile: 3:4 with a little to spare, at the page's 50% 35%
         w, h = min(W, H * .8), min(H, W / .7)
         if W * H <= was[0] * was[1] * 1.2: return None
@@ -51,7 +52,7 @@ def make(p, old, fc, pos=50):
         return {'src': save(cut(im, (x, y, x + w, y + h), 660), 74), 'big': save(big, 68)}
     out = {}
     wide = im.copy(); wide.thumbnail((1920, 2400), Image.LANCZOS)
-    if wide.width > was[0]: out['src'] = save(wide, 72, 260)
+    if other or wide.width > was[0]: out['src'] = save(wide, 72, 260)
     see = H * .543                                   # what a phone shows of the full height; the face sits at 30% of it, as in lx_runtime.js heroFace()
     if see < W:
         f = fc[0] if fc else None
@@ -64,18 +65,37 @@ def make(p, old, fc, pos=50):
     return out
 
 
+def swapped_tiles(s, year):
+    """the same act's tile lower on that summer's page takes the same right-year photo"""
+    from PIL import Image
+    for (y, k), w in SWAP.items():
+        if y != year: continue
+        key, p = 'tile:%s:%s' % (y, w['pho_id']), '%s/%s.webp' % (COV, w['pho_id'])
+        if os.path.exists(p):
+            im = Image.open(p).convert('RGB'); im.thumbnail((990, 660), Image.LANCZOS); memo[key] = {'src': save(im, 74)}
+        if key not in memo: continue
+        fx, fy = [float(v) for v in w['face'].split(',')]
+        s = re.sub(r'(data-an="%s"[^>]*>\s*<img[^>]*?src=")[^"]+("[^>]*object-position:)[^"]+' % re.escape(html.escape(w['act'])), lambda m: m.group(1) + memo[key]['src'] + m.group(2) + '%d%% %d%%' % (max(0, min(100, round((fx * 1.5 - .4) / .7 * 100))), 50), s)
+    return s
+
+
 n = {'cover': 0, 'tile': 0}
 
 
 def cover(y):
     """the photos of one page's cover; y = 's27' or a summer"""
     def one(m):
-        t = m.group(0); k = canon(re.search(r'data-n="([^"]+)"', t).group(1)); old = re.search(r'src="([^"]+)"', t).group(1); fc = re.search(r' data-fc="([^"]+)"', t)
+        t = m.group(0)
+        if ' data-p="' in t: return t                     # done on an earlier run
+        k = canon(re.search(r'data-n="([^"]+)"', t).group(1)); old = re.search(r'src="([^"]+)"', t).group(1); fc = re.search(r' data-fc="([^"]+)"', t)
         p = '%s/%s.webp' % ((LEAD, ART.get(k)) if y == 's27' else (COV, os.path.basename(old)[:-4])); key = ('cover:' + k) if y == 's27' else 'cover:%s:%s' % (y, os.path.basename(old))
-        r = make(p, old, [float(v) for v in fc.group(1).split(',')] if fc else [], float((re.search(r'object-position:([\d.]+)%', t) or [0, 50])[1])) or memo.get(key)
+        w = SWAP.get((y[1:], k)); face = w['face'] if w else fc.group(1) if fc else ''
+        if w: p = '%s/%s.webp' % (COV, w['pho_id']); key += ':' + w['pho_id']
+        r = make(p, old, [float(v) for v in face.split(',')] if face else [], float((re.search(r'object-position:([\d.]+)%', t) or [0, 50])[1]), bool(w)) or memo.get(key)
         if not r: return t
         memo[key] = r; n['cover'] += 1
         if r.get('src'): t = t.replace(old, r['src'])
+        if w and fc: t = t.replace(fc.group(0), ' data-fc="%s"' % face)
         return t[:-1] + (' data-p="%s"' % r['p'] if r.get('p') else '') + (' data-pf="%s"' % r['pf'] if r.get('pf') else '') + '>'
     return one
 
@@ -90,9 +110,10 @@ def tile(m):
 
 for f in ['s27'] + sorted(f[:-5] for f in os.listdir('lx') if re.fullmatch(r'y\d{4}\.html', f)):
     s = open('lx/%s.html' % f, encoding='utf-8').read()
-    if ' data-p="' in s: print('sharp27: %s is already done' % f); continue
+    done = ' data-p="' in s
     s = re.sub(r'<img class="ss-ph[^>]*>', cover(f), s)
-    if f == 's27': s = re.sub(r'(<a class="ss-c" href="#" data-lu="music"[^>]*>)<img loading="lazy" src="([^"]+)"', tile, s)
+    if f == 's27' and not done: s = re.sub(r'(<a class="ss-c" href="#" data-lu="music"[^>]*>)<img loading="lazy" src="([^"]+)"', tile, s)
+    s = swapped_tiles(s, f[1:])
     open('lx/%s.html' % f, 'w', encoding='utf-8').write(s)
 json.dump(memo, open(MEMO, 'w'), indent=0, sort_keys=True)
 print('sharp27: %(cover)d covers, %(tile)d tiles' % n)
