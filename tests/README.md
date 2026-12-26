@@ -22,6 +22,17 @@ Results land in `tests/out/<run>/` (not committed):
 
 Options: `--sizes=390x844,1440x900`, `--modes=tab|app|tab,app`, `--only=<regex on page ids>` (e.g. `--only='^act:'`), `--workers=4`, `--shots=ref|fail|none`, `--base=http://…` (test a served copy), `--prev=<old keys.json>` (mark NEW problems), `--merge=dirA,dirB` (join parts run separately, e.g. sizes split across sessions).
 
+## Touch, player and tickets checks (Dec 25)
+
+```
+node tests/farm_touch.js       # Farm cards answer a pull; guides open, with the player small too (6 min; also part of run.js)
+node tests/player.js           # real films with sound: every action after every other one, then fast tapping (45 min; --quick 12 min; --src=vimeo|youtube, --mash=30)
+node tests/gestures.js         # pulls, swipes, turns on the player (--quick 5 min)
+node tests/tickets_return.js   # an unfinished order opens on the step left; Back walks the steps
+node tests/fasttap.js          # switching pages fast; run alone, freezes are timed
+node tests/resume.js           # leaving the app and coming back (fails until Zale picks the time limit)
+```
+
 ## Screenshots for Design Studio
 
 Each full sweep is published to the **`qa-shots` branch**, folder `tests/shots/latest/` (replaced every sweep, so the branch stays small):

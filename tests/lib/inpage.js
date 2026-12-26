@@ -226,6 +226,7 @@ exports.checks = async (o) => {
     if (!/^(BUTTON|A)$/.test(b.tagName) && b.getAttribute('role') !== 'button') continue;
     const r = b.getBoundingClientRect(); const t = (b.textContent || '').trim();
     const cs = getComputedStyle(b); const cls = String(b.className);
+    if (/\bgi-peek\b/.test(cls)) continue; // the closed top edge of a shelf, not a button (get_involved-58)
     if (/\bpk-sqb\b/.test(cls)) continue; // small square buttons: the approved secondary family
     if (/\b(pk-cta|pk-bkb)\b/.test(cls) && /\b(pri|sec)\b/.test(cls)) {
       // rulebook: 50px phone and tablet, 56px desktop
