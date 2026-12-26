@@ -201,8 +201,8 @@
 .ds-info.in { opacity: 1; transform: none; }
 /* the second level without a photo keeps the first one's size */
 .ds-info.two:not(.hero) { min-height: min(var(--ih, 0px), 84vh, 720px); min-height: min(var(--ih, 0px), 84svh, 720px); }
-html .ds-info.two .ds-info-pics.one { height: auto; }
-html .ds-info.two .ds-info-map { height: auto; }
+/* a map on its own is always shown whole: cut to a strip, it loses the names on it */
+html .ds-info .ds-info-pics.one, html .ds-info .ds-info-pics.one .ds-info-map { height: auto; }
 /* one place with a photo: nearly the whole screen, the photo edge to edge at the top with the name on it (Zale, Dec 26 01:05) */
 .ds-info.hero, .ds-info.hero.tall { --full: calc(100dvh - 2 * var(--ig) - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px)); height: var(--full); max-height: var(--full); animation: dsInfoGrow 260ms ease-out; }
 @keyframes dsInfoGrow { from { height: var(--ih, var(--full)); } }

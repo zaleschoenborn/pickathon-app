@@ -28,45 +28,48 @@ window.__pkPlanCover = function (K) {
   function f(id, u) { return K.fee(id, 1, u || ''); }
 
   /* ---------- the page: photo, title, gold line, one sentence, gold button ---------- */
+  /* photos: i/plan/<topic>.webp for the cover, -p.webp upright for a phone, -s.webp (360 wide) for a row; all cut from the site photo of the same place */
+  function upright() { return innerWidth < 600 && innerHeight > innerWidth; }
   function T(t) {
     var g = K.trip(), m = mode();
     var X = {
       '': {
-        ph: 'i/pk-welcomelot-13.jpg', pos: '36% 40%', alt: 'Kids in sun hats and flower garlands arriving at the front gate',
+        ph: 'i/plan/your-trip.webp', pos: '36% 40%', alt: 'Kids in sun hats and flower garlands arriving at the front gate',
         t: 'Your trip',
         g: m === 'has' ? 'You’re in' : m === 'order' ? 'You’ve started an order' : f('p3') ? 'From ' + f('p3') + ' with camping' : 'Aug 5 to 8, 2027',
         x: m === 'none' ? 'Four days on a forest farm, Aug 5 to 8, 2027. Kids 12 and under come free.' : g.line + '.',
         b: 'See what to plan'
       },
       days: {
-        ph: 'i/plan-days.jpg', pos: '63% 40%', alt: 'A singer in the middle of a big crowd at night at Cherry Hill',
+        ph: 'i/plan/days.webp', pos: '63% 40%', alt: 'A singer in the middle of a big crowd at night at Cherry Hill',
         t: 'Which days', g: f('p4') ? '4-Day Pass, ' + f('p4') : 'Aug 5 to 8, 2027',
         x: 'Thursday to Sunday. The 3-Day Pass is ' + (f('p3') || 'Friday to Sunday') + '. Camping comes with both.', b: 'See passes'
       },
       people: {
-        ph: 'i/plan-people.jpg', pos: '46% 40%', alt: 'Friends dancing with their hands in the air at the Paddock',
+        ph: 'i/plan/people.webp', pos: '46% 40%', alt: 'Friends dancing with their hands in the air at the Paddock',
         t: 'Who’s coming', g: 'Kids 12 and under are free', x: 'Teens 13 to 17 pay half for the 4-Day Pass. Every order needs one adult.', b: 'See who needs a pass'
       },
       stay: {
-        ph: 'i/r3-home-lushcamp.jpg', pos: '24% 50%', alt: 'A man smiling in an orange hammock beside his tent in the woods',
+        ph: 'i/plan/sleep.webp', pos: '24% 50%', alt: 'A man smiling in an orange hammock beside his tent in the woods',
         t: 'Where you sleep', g: 'Tent camping is included', x: 'With a 3-Day or 4-Day Pass. Car, van and RV sites cost extra.', b: 'See places to sleep'
       },
       travel: {
-        ph: 'i/r3b-hood-welcomelot-1.jpg', pos: '62% 50%', alt: 'People stepping off the yellow Welcome Lot shuttle bus',
+        ph: 'i/plan/travel.webp', pos: '62% 50%', alt: 'People stepping off the yellow Welcome Lot shuttle bus',
         t: 'Getting there', g: f('wpark') ? 'Weekend parking, ' + f('wpark') : 'Park, ride or bike in',
         x: 'At the Welcome Lot, with a free shuttle to the gate. We’ll post the address before you come.', b: 'See ways to get here'
       },
       extras: {
-        ph: 'i/hr27-curation-madison-mcferrin-2023.jpg', pos: '78% 50%', alt: 'Long tables of people at a Curation meal in the woods while an artist sings',
+        ph: 'i/plan/extras.webp', pos: '78% 50%', alt: 'Long tables of people at a Curation meal in the woods while an artist sings',
         t: 'Extras', g: f('cfri') ? 'Curation, ' + f('cfri') + ' a seat' : 'Curation meals',
         x: 'A chef’s meal, then an artist plays. Most dinners sell out before the festival.', b: 'See the extras'
       },
       basics: {
-        ph: 'i/pk-market-05.jpg', pos: '62% 50%', alt: 'People talking outside the food stalls at the Market under a blue sky',
+        ph: 'i/plan/basics.webp', pos: '62% 50%', alt: 'People talking outside the food stalls at the Market under a blue sky',
         t: 'The basics', g: 'One pass covers every stage', x: 'Almost every act plays twice, on two stages. Food is on the farm, and water is free.', b: 'See the basics'
       }
     };
-    return X[t];
+    var x = X[t]; if (upright()) { x.ph = x.ph.replace('.webp', '-p.webp'); x.pos = '50% 50%'; } /* a phone held upright gets the copy cut to what it shows */
+    return x;
   }
   var NAME = { days: 'Days', people: 'People', stay: 'Sleep', travel: 'Travel', extras: 'Extras', basics: 'Basics' };
   var ALL = [''].concat(ORDER);
@@ -129,9 +132,9 @@ window.__pkPlanCover = function (K) {
       return {
         lead: 'Tent camping is included with a 3-Day or 4-Day Pass.',
         html: rows([
-          { ph: 'i/pk-lushcamp-05.jpg', t: 'Tent in the woods', s: 'Lush Camp and Wild Camp', p: 'Included', to: 'tent' },
-          { ph: 'i/r3b-hood-willowcamp-1.jpg', t: 'Willow Camp', s: 'Car, van or RV, with room to spread out', p: w.p, u: w.u, to: 'willow' },
-          { ph: 'i/r3b-hood-southcamp-1.jpg', t: 'South Camp', s: 'Car, van or RV, steps from the gate', p: s.p, u: s.u, to: 'south' },
+          { ph: 'i/plan/tent-s.webp', t: 'Tent in the woods', s: 'Lush Camp and Wild Camp', p: 'Included', to: 'tent' },
+          { ph: 'i/plan/willow-s.webp', t: 'Willow Camp', s: 'Car, van or RV, with room to spread out', p: w.p, u: w.u, to: 'willow' },
+          { ph: 'i/plan/south-s.webp', t: 'South Camp', s: 'Car, van or RV, steps from the gate', p: s.p, u: s.u, to: 'south' },
           { b: 'bed', t: 'Hotels nearby', s: 'Sleep in a bed and come in each day', g: 'Book your own', to: 'hotels' }
         ]),
         questions: [
@@ -145,10 +148,10 @@ window.__pkPlanCover = function (K) {
       return {
         lead: 'We’ll post the 2027 parking address before you come.',
         html: rows([
-          { ph: 'i/pk-welcomelot-10.jpg', t: 'Drive and park', s: 'Welcome Lot, free shuttle to the gate', p: f('wpark'), u: 'a car', to: 'drive' },
+          { ph: 'i/plan/drive-s.webp', t: 'Drive and park', s: 'Welcome Lot, free shuttle to the gate', p: f('wpark'), u: 'a car', to: 'drive' },
           { b: 'travel', t: 'MAX and the shuttle', s: 'From Lents Town Center', p: f('shuttle'), u: 'a rider', to: 'shuttle' },
           { b: 'bike', t: 'Bike in', s: 'Reserve a spot in the corral', p: 'Free', to: 'bike' },
-          { ph: 'i/hb-farmhouse-1.jpg', t: 'Get dropped off', s: 'At the Farmhouse entrance', p: 'Free', to: 'drop' }
+          { ph: 'i/plan/drop-s.webp', t: 'Get dropped off', s: 'At the Farmhouse entrance', p: 'Free', to: 'drop' }
         ]),
         questions: [
           ['What happens to my gear?', p('The gear shuttle picks it up at the Welcome Lot or the Farmhouse entrance. It drops it at the nearest of four Gear Drops along the logging road.')],
@@ -162,7 +165,7 @@ window.__pkPlanCover = function (K) {
       return {
         lead: 'Add them with your pass, or later. Curation dinners sell out first.',
         html: rows([
-          { ph: 'i/hr27-curation-madison-mcferrin-2023.jpg', pos: '78% 50%', t: 'Curation', s: 'A chef’s meal, then an artist plays', p: f('cfri'), u: 'a seat' },
+          { ph: 'i/plan/extras-s.webp', pos: '78% 50%', t: 'Curation', s: 'A chef’s meal, then an artist plays', p: f('cfri'), u: 'a seat' },
           { t: 'Souvenir plate', s: 'Use it all weekend, then keep it', p: f('plate') },
           { t: 'Souvenir cup', s: 'Use it all weekend, then keep it', p: f('cup') }
           /* one cause now (Zale, Dec 26 02:36): "Support Creative Neighborhoods" / "Our nonprofit turns festival builds into places people use all year"
@@ -180,7 +183,7 @@ window.__pkPlanCover = function (K) {
         html: rows([
           { b: 'woods', t: 'What’s a day like?', s: 'Stages, food and woods, on one map', to: '@route:hoods' },
           { b: 'pack', t: 'What to pack', s: 'A bottle, layers and a low chair', to: '@step:pack' },
-          { b: 'people', t: 'Can I work for my pass?', s: 'Volunteer, trade work or sell at the Market', to: '@page:volunteer' }
+          { b: 'people', t: 'Can I work for my pass?', s: 'Volunteer, trade work or sell at the Market', to: '@hash:#/get-involved?want=work' }
         ]),
         questions: [
           ['Is there food?', p('All weekend, from restaurants and kitchens. Some cook only for Pickathon. Water is free.')],
@@ -209,7 +212,7 @@ window.__pkPlanCover = function (K) {
       drive: function () { return { title: 'Drive and park', lead: 'The Welcome Lot has weekend and day parking. We’ll post the address before you come.', facts: [['Weekend', f('wpark')], ['One day', f('pthu') ? 'from ' + f('pthu') : ''], ['To the gate', 'A mile']], photo: 'i/pk-welcomelot-10.jpg', photoAlt: 'People boarding the yellow shuttle bus at the Welcome Lot', html: steps('arrive', 'drive') }; },
       shuttle: function () { return { title: 'MAX and the shuttle', lead: 'Ride the MAX Green Line to Lents Town Center, then our shuttle to the Farmhouse entrance.', facts: [['Per rider', f('shuttle')], ['12 and under', 'Free'], ['Your gear', 'Rides with you']], html: steps('arrive', 'shuttle') }; },
       bike: function () { return { title: 'Bike in', lead: 'About 11 miles from Reed College, mostly on flat paths.', facts: [['Bicycle Pass', 'Free'], ['Parking', 'Watched corral'], ['Your gear', 'Rides a truck']], html: steps('arrive', 'bike') }; },
-      drop: function () { return { title: 'Get dropped off', lead: 'At the Farmhouse entrance, 16581 SE Hagen Rd.', facts: [['Price', 'Free'], ['To the gate', 'You’re there']], map: 'i/tk7/map_farmhouse.webp', mapAlt: 'Map of the Farmhouse entrance', html: steps('arrive', 'drop') }; }
+      drop: function () { return { title: 'Get dropped off', lead: 'At the Farmhouse entrance, 16581 SE Hagen Rd.', facts: [['Price', 'Free'], ['To the gate', 'You’re there']], map: 'i/plan/map-drop.webp', mapAlt: 'Map of the Farmhouse entrance', html: steps('arrive', 'drop') }; }
     }
   };
 
@@ -244,7 +247,7 @@ window.__pkPlanCover = function (K) {
   /* ---------- the page: the shared Cover Page (0023) ---------- */
   var page = null;
   function answers(t) {
-    if (!t) return '<h2 class="cp-h pkp-head">What to plan</h2>' + rows(ORDER.map(function (k) { var x = T(k); return { ph: x.ph, pos: x.pos, t: NAME[k], g: x.g, s: x.sub, to: '#' + k }; }));
+    if (!t) return '<h2 class="cp-h pkp-head">What to plan</h2>' + rows(ORDER.map(function (k) { var x = T(k); return { ph: x.ph.replace(/(-p)?\.webp$/, '-s.webp'), t: NAME[k], g: x.g, s: x.sub, to: '#' + k }; }));
     var L = LIST[t]();
     return '<h2 class="cp-h pkp-head">' + HEAD[t] + '</h2>' + (L.lead ? '<p class="cp-l">' + nd(L.lead) + '</p>' : '') + L.html + window.pkCoverPage.questions(L.questions);
   }
@@ -266,6 +269,9 @@ window.__pkPlanCover = function (K) {
   }
   /* off to another page: remember that the answers were open, so Back comes back to them and not to the photo */
   function leaveTo(to) { if (page && page.where() === 'list') K.at(topic, 'list'); K.go(to); }
+
+  /* the phone was turned: the other cut of the photo */
+  var was = upright(); addEventListener('resize', function () { if (upright() !== was) { was = !was; if (root && root.isConnected && window.__pkPlan2) window.__pkPlan2.refresh(); } });
 
   return {
     draw: function (el, t, c) {
