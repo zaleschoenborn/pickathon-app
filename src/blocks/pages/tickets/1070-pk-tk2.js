@@ -2930,7 +2930,7 @@
         ? '<div class="tk-x" id="tk-x" hidden></div>'
         : '<div class="tk-e3-ph"><img src="' +
           esc(camp) +
-          '" alt="Friends with guitars at their camp under the firs" fetchpriority="high"></div>' +
+          '" alt="Friends with guitars at their camp under the firs" loading="lazy"></div>' +
           '<p class="tk-e3-wl"><button type="button" class="tk-tlink" data-act="x-open">What’s it like? →</button></p>') +
       '</div>' +
       '<div class="tk-e3-buy">' +

@@ -501,13 +501,17 @@
     give: 'Help fund builds that go on to serve neighbors after August.',
   };
   var DAYSTORY = 'Four days on a farm in the hills, every stage within a walk.';
+  /* the phone-size copy of a photo when there is one (0062) */
+  function phonePhoto(src) {
+    return window.__pkPhonePhoto ? window.__pkPhonePhoto(src) : src;
+  }
   function hero(big, img, eb, h, lead, link) {
     if (!big) return '<div class="t7-head"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1></div>';
     return (
       '<div class="t7-hero' +
       (big ? '' : ' sm') +
       '" style="background-image:url(' +
-      img +
+      phonePhoto(img) +
       ');background-position:' +
       (HPOS[img] || '50% 35%') +
       '"><div class="tx"><div class="t7-eb">' +
@@ -1311,7 +1315,7 @@
       var T = DB.t8;
       return (
         '<div class="t7h t8h"><div class="t7h-l"><div class="t7h-ph" style="background-image:url(' +
-        DB.img +
+        phonePhoto(DB.img) +
         ')" role="img" aria-label="Pickathon 2026 on the farm">' +
         homeTitle() +
         '</div><div class="t8-days" role="group" aria-label="Your days">' +
@@ -1339,7 +1343,7 @@
       : '<p class="t7h-pr">' + DB.price + '<br>Tent camping included · Kids free</p>' + DB.soldA + DB.alt;
     return (
       '<div class="t7h"><div class="t7h-l"><div class="t7h-ph" style="background-image:url(' +
-      DB.img +
+      phonePhoto(DB.img) +
       ')" role="img" aria-label="Pickathon 2026 on the farm">' +
       homeTitle() +
       '</div>' +
@@ -4573,7 +4577,7 @@
     }).join('');
     return (
       '<div class="t8-hero" style="background-image:url(' +
-      img +
+      phonePhoto(img) +
       ');background-position:' +
       (T8BG[img] ? T8BG[img][1] + ';background-size:' + T8BG[img][0] + ' auto' : HPOS[img] || '50% 35%') +
       '">' +
