@@ -3143,7 +3143,7 @@
             'MAX routes change; check <a href="https://trimet.org" target="_blank" rel="noopener">trimet.org</a> for 2027 service.',
           ],
         ],
-        ['Hours', 'When it runs', ['Runs until about 2 am, Thursday to Sunday. Exact 2027 hours come with the guide.']],
+        ['Hours', 'When it runs', ['Runs until about 2 am, Thursday to Sunday. Exact 2027 hours come with the guide.', 'The trains stop sooner: the last ones leave Lents about 12:30 am. Be on a shuttle by midnight, or plan on a rideshare.']],
       ],
       map: 'i/tk7/map_farmhouse.webp',
       mapnote: 'The shuttle drops you at the Farmhouse, the front gate.',
