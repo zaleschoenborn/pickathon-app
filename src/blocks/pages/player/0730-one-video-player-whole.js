@@ -9134,7 +9134,10 @@
     '.pkend .rw{position:relative;display:flex;gap:12px;padding:0 16px;scroll-padding-left:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity}.pkend .rw::-webkit-scrollbar{display:none}' +
     '.pkend .cd{position:relative;flex:0 0 42vw;max-width:210px;aspect-ratio:4/5;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--ds-surface-2,#3a3436);color:var(--ds-text);text-align:left;cursor:pointer;scroll-snap-align:start}' +
     '.pkend .cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pkend .cd::before{content:"";position:absolute;inset:32% 0 0;z-index:1;background:linear-gradient(transparent,rgba(10,8,9,.9))}.pkend .cd.now::after{content:"";position:absolute;inset:0;z-index:3;border-radius:14px;box-shadow:inset 0 0 0 2px var(--ds-gold);pointer-events:none}.pkend .cd.was img{filter:brightness(.62) saturate(.7)}' +
-    '.pkend .tx{position:absolute;left:12px;right:10px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:5px}.pkend .tx i{font:800 14px/1.15 var(--ds-font);font-style:normal;color:var(--ds-gold)}.pkend .tx i:empty,.pkend .tx small:empty{display:none}.pkend .tx b{font:400 18px/1.08 var(--ds-font-display);letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}.pkend .tx small{font:500 14px/1.25 var(--ds-font);color:var(--ds-text-2)}';
+    '.pkend .tx{position:absolute;left:12px;right:10px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:5px}.pkend .tx i{font:800 14px/1.15 var(--ds-font);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--ds-gold);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.7)}' +
+    /* the computer card's moving bars (Zale Dec 25 23:09: "the same treatment with the same animation, like a little player"): they move while it plays and stand still on pause */
+    '.pkend .now .tx i::before{content:"";display:inline-block;width:14px;height:11px;margin-right:6px;vertical-align:-1px;background:linear-gradient(currentColor,currentColor) 0 100%/3px 60% no-repeat,linear-gradient(currentColor,currentColor) 5.5px 100%/3px 100% no-repeat,linear-gradient(currentColor,currentColor) 11px 100%/3px 45% no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}.pkend.on .now .tx i::before{animation:pkEndB 1.1s ease-in-out infinite alternate}@keyframes pkEndB{0%{background-size:3px 30%,3px 90%,3px 50%}50%{background-size:3px 90%,3px 40%,3px 100%}100%{background-size:3px 50%,3px 70%,3px 30%}}@media (prefers-reduced-motion:reduce){.pkend.on .now .tx i::before{animation:none}}' +
+    '.pkend .un h3{margin-right:auto}.pkend .ar{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:1.5px solid var(--ds-line-strong);background:none;color:var(--ds-text);cursor:pointer}.pkend .ar:disabled{opacity:.3}.pkend .un .rw{scroll-padding-left:var(--pe,16px)}.pkend .tx i:empty,.pkend .tx small:empty{display:none}.pkend .tx b{font:400 18px/1.08 var(--ds-font-display);letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}.pkend .tx small{font:500 14px/1.25 var(--ds-font);color:var(--ds-text-2)}';
   function peCard(im, po, k, n, sub) {
     var b = phEl('button', 'cd'); b.type = 'button';
     if (im) { var g0 = document.createElement('img'); g0.alt = ''; g0.loading = 'lazy'; g0.src = im; g0.style.objectPosition = po || '50% 35%'; b.appendChild(g0); }
@@ -9148,20 +9151,22 @@
     if (!document.getElementById('pkend-css')) { var st = document.createElement('style'); st.id = 'pkend-css'; st.textContent = PE_CSS; document.head.appendChild(st); }
     if (!E) {
       E = phEl('div', 'pkend');
-      E.innerHTML = '<section class="ps un" hidden><div class="ph"><h3 class="pkp-head">Up next</h3><button type="button" class="sf" aria-pressed="false">Shuffle<i></i></button></div><div class="rw"></div></section><section class="ps yl" hidden><div class="ph"><h3 class="pkp-head"></h3></div><div class="rw"></div></section>';
+      E.innerHTML = '<section class="ps un" hidden><div class="ph"><h3 class="pkp-head">Up next</h3><button type="button" class="sf" aria-pressed="false">Shuffle<i></i></button><button type="button" class="ar" aria-label="Earlier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ar" aria-label="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="rw"></div></section><section class="ps yl" hidden><div class="ph"><h3 class="pkp-head"></h3></div><div class="rw"></div></section>';
       E.querySelector('.sf').onclick = function (e) { e.stopPropagation(); GB.shuf = !GB.shuf; phEndOn(); var x = g.querySelector('.ctl .sf'); if (x) x.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false'); };
-      E.querySelector('.un .rw').addEventListener('scroll', function () { if (this.scrollLeft + this.clientWidth > this.scrollWidth - 500) peMore(this); }, { passive: true });
+      E.querySelector('.un .rw').addEventListener('scroll', function () { if (this.scrollLeft + this.clientWidth > this.scrollWidth - 500) peMore(this); peEnds(E); }, { passive: true });
+      [].forEach.call(E.querySelectorAll('.ar'), function (b, n) { b.onclick = function (e) { e.stopPropagation(); var q = E.querySelector('.un .rw'), c = q.firstChild; q.scrollBy({ left: (n ? 1 : -1) * 2 * ((c ? c.offsetWidth : 160) + 12), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }; });
       nts.appendChild(E);
     }
     var un = E.querySelector('.un'), rw = un.querySelector('.rw'), sig = i + '|' + Q.length + '|' + ((shm && shm.key) || '') + '|' + ((Q[i] || {}).u || (Q[i] || {}).a);
     if (E._s !== sig) {
       E._s = sig; un.hidden = Q.length < 2; rw.textContent = ''; rw._n = 0;
       E._b = Q.length > 2 ? 1 : 0;
-      if (!un.hidden) { peMore(rw); var now = rw.querySelector('.now'); if (now) rw.scrollLeft = Math.max(0, now.offsetLeft - 16); }
+      if (!un.hidden) { peMore(rw); var now = rw.querySelector('.now'); if (now) { var pk = E._b ? Math.round(now.offsetWidth * .34) + 12 : 16; rw.style.setProperty('--pe', pk + 'px'); rw.scrollLeft = Math.max(0, now.offsetLeft - pk); } peEnds(E); }   /* a third of the band before shows, as on the computer */
       phEndLike(g);
     }
     phEndOn();
   }
+  function peEnds(E) { var q = E.querySelector('.un .rw'), b = E.querySelectorAll('.ar'); b[0].disabled = q.scrollLeft < 8; b[1].disabled = q._n >= Q.length && q.scrollLeft + q.clientWidth > q.scrollWidth - 8; }
   /* the list goes round, as playing does: the band before, the one on now, then the rest in order, 14 at a time */
   function peMore(rw) {
     var E = rw.closest('.pkend'), n = Q.length, z = Math.min(n, rw._n + 14);
@@ -9196,7 +9201,7 @@
   function phEndOn(pl) {
     var E = GB.el && GB.el.querySelector('.pkend'); if (!E) return;
     if (pl === undefined) pl = GB.st === 'play' && fr && !PH.paused;
-    var k = E.querySelector('.now .tx i'); if (k) k.textContent = pl ? 'Now playing' : 'Now showing';
+    var k = E.querySelector('.now .tx i'); if (k) k.textContent = 'Now playing'; E.classList.toggle('on', !!pl);
     E.querySelector('.sf').setAttribute('aria-pressed', GB.shuf ? 'true' : 'false');
   }
   /* both play buttons (the card's and the slim row's) always show the same thing */
