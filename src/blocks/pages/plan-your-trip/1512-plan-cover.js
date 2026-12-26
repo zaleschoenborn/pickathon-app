@@ -107,7 +107,7 @@ window.__pkPlanCover = function (K) {
         html: rows([
           { t: 'Adults', s: '18 and up', p: 'Any pass' },
           { t: 'Teens', s: '13 to 17, all four days', p: f('teen') },
-          { b: 'coyote', t: 'Kids', s: '12 and under, with an adult', p: 'Free' },
+          { t: 'Kids', s: '12 and under, with an adult', p: 'Free' },
           { t: 'Patron Pass', s: 'Backstage all weekend, any age', p: f('patron'), u: 'a person' }
         ]),
         questions: [
@@ -141,7 +141,7 @@ window.__pkPlanCover = function (K) {
           { ph: 'i/pk-welcomelot-10.jpg', t: 'Drive and park', s: 'Welcome Lot, free shuttle to the gate', p: f('wpark'), u: 'a car', to: 'drive' },
           { b: 'travel', t: 'MAX and the shuttle', s: 'From Lents Town Center', p: f('shuttle'), u: 'a rider', to: 'shuttle' },
           { b: 'bike', t: 'Bike in', s: 'Reserve a spot in the corral', p: 'Free', to: 'bike' },
-          { b: 'farmhouse', t: 'Get dropped off', s: 'At the Farmhouse entrance', p: 'Free', to: 'drop' }
+          { ph: 'i/hb-farmhouse-1.jpg', t: 'Get dropped off', s: 'At the Farmhouse entrance', p: 'Free', to: 'drop' }
         ]),
         questions: [
           ['What happens to my gear?', p('The gear shuttle picks it up at the Welcome Lot or the Farmhouse entrance. It drops it at the nearest of four Gear Drops along the logging road.')],
