@@ -124,9 +124,9 @@
   // without one sits in the list as a still (its photo in the window, no play ring) with the same pull-down shelf and notes.
   function luIt(x) {
     var im = x.querySelector('img'), an = x.dataset.an, kk = window.__lu27Kick ? window.__lu27Kick(an) : '', sets = x.closest('.ss-lu27') && window.__lu27Sets ? window.__lu27Sets(an) : [], hk = ((x.querySelector('.ss-cx span') || {}).textContent || '').trim();   /* Dec 19 (ds-723): the tile's hook rides on the item as h */
-    if (!x.dataset.u) return { still: true, g: (x.dataset.g || '').split('|')[0], c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
+    if (!x.dataset.u) return { still: true, g: (x.dataset.g || '').split('|')[0], c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', big: im ? im.dataset.b || '' : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
     // Dec 17 00:40 (Zale): a lineup tile is not an episode and not a "Promo": it reads the act's style, the name, and the song when we hold it
-    return { u: x.dataset.u, c: an, k: null, a: an, s: x.dataset.song || '', g: (x.dataset.g || '').split('|')[0], y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
+    return { u: x.dataset.u, c: an, k: null, a: an, s: x.dataset.song || '', g: (x.dataset.g || '').split('|')[0], y: x.dataset.ay || '', th: im ? im.src : '', big: im ? im.dataset.b || '' : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets, h: hk };
   }
     // Dec 19 (ds-675, Zale 10:48-11:10): a filtered summer names its filter in the player's series spot ('Pickathon 2013 · Folk & songwriters')
   window.__luFlt = function (lu) { var sl = lu && lu.querySelector('.ss-sel'); if (!sl) return ''; var dd = lu.querySelector('.ss-dd'); if (dd && dd.hidden) return '';

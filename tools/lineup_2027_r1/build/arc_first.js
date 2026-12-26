@@ -21,7 +21,7 @@ const n = draw(0, false).n, out = { css, fit: fn('fullW') + '\n' + fn('bleed') +
 for (let i = 0; i < n; i++) { const a = draw(i, false), b = draw(i, true); if (a.row !== b.row || a.row !== draw(i, false).row) throw new Error('arc_first: the first row is not the same twice'); out.h.push([a.hero, a.row, b.hero === a.hero ? 0 : b.hero]); }
 /* the one photo each page's first screen waits for, [phone, wider], in lx/index.json: lx_runtime.js asks for it the moment the page is
    tapped, next to the page's own file instead of after it */
-const first = {}, src = (h) => { const w = /<img[^>]*fetchpriority="high"[^>]*? src="([^"]+)"/.exec(h), t = /<source media="\(max-width: 699px\)" srcset="([^"]+)"/.exec(h); return w ? (t ? [t[1], w[1]] : [w[1]]) : 0; };
+const first = {}, src = (h) => { const w = /<img[^>]*fetchpriority="high"[^>]*? src="([^"]+)"/.exec(h), t = /<source media="\(max-width: 699px\)" srcset="([^"]+)"/.exec(h) || /<img[^>]*fetchpriority="high"[^>]* data-p="([^"]+)"/.exec(h); return w ? (t ? [t[1], w[1]] : [w[1]]) : 0; };
 for (const f of fs.readdirSync(path.join(REPO, 'lx'))) if (/^(s27|y\d{4})\.html$/.test(f)) { const m = src(fs.readFileSync(path.join(REPO, 'lx', f), 'utf8')); if (m) first[f.slice(0, -5)] = m; }
 first.arc = out.h.map((h) => src(h[0]));
 const IX = path.join(REPO, 'lx/index.json'), ix = JSON.parse(fs.readFileSync(IX, 'utf8')); ix.first = first; fs.writeFileSync(IX, JSON.stringify(ix));

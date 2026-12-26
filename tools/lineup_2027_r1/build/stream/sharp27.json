@@ -1,0 +1,330 @@
+{
+"cover:builttospill": {
+"p": "tools/lineup_2027_r1/img/3ca20ad9cb61.webp",
+"pf": "0.572,0.408",
+"src": "tools/lineup_2027_r1/img/09b379ef29e7.webp"
+},
+"cover:hudsonfreeman": {
+"p": "tools/lineup_2027_r1/img/2db958258e3e.webp",
+"pf": "0.487,0.391",
+"src": "tools/lineup_2027_r1/img/ca22360137bf.webp"
+},
+"cover:marcosvalle": {
+"p": "tools/lineup_2027_r1/img/46cf3e27e3b8.webp",
+"pf": "0.369,0.154",
+"src": "tools/lineup_2027_r1/img/c007125b8e24.webp"
+},
+"cover:piss": {
+"p": "tools/lineup_2027_r1/img/78389241c70e.webp",
+"pf": "0.362,0.199"
+},
+"cover:steveearle": {
+"p": "tools/lineup_2027_r1/img/acbddab7caae.webp",
+"pf": "0.357,0.179",
+"src": "tools/lineup_2027_r1/img/a22070d324cf.webp"
+},
+"cover:thewomacksisters": {
+"p": "tools/lineup_2027_r1/img/1c6cd775f8c6.webp",
+"src": "tools/lineup_2027_r1/img/4918d7d462d1.webp"
+},
+"tile:acidking": {
+"big": "tools/lineup_2027_r1/img/efa9dd762135.webp",
+"src": "tools/lineup_2027_r1/img/14ae5863d6f6.webp"
+},
+"tile:acsapphire": {
+"big": "tools/lineup_2027_r1/img/5304f9762948.webp",
+"src": "tools/lineup_2027_r1/img/c9251246982f.webp"
+},
+"tile:aleladiane": {
+"big": "tools/lineup_2027_r1/img/525e25b55135.webp",
+"src": "tools/lineup_2027_r1/img/b6e8a2a09351.webp"
+},
+"tile:automatic": {
+"big": "tools/lineup_2027_r1/img/c30bba36b2f8.webp",
+"src": "tools/lineup_2027_r1/img/983763420b7d.webp"
+},
+"tile:barnahoward": {
+"big": "tools/lineup_2027_r1/img/6a3c80ec6fbd.webp",
+"src": "tools/lineup_2027_r1/img/9a5b7abd5f01.webp"
+},
+"tile:benchapman": {
+"big": "tools/lineup_2027_r1/img/222d979a77e4.webp",
+"src": "tools/lineup_2027_r1/img/15963fc049f2.webp"
+},
+"tile:boygolden": {
+"big": "tools/lineup_2027_r1/img/74fa64f5020e.webp",
+"src": "tools/lineup_2027_r1/img/95adcb23cac2.webp"
+},
+"tile:briscoe": {
+"big": "tools/lineup_2027_r1/img/f8b5c9d8543d.webp",
+"src": "tools/lineup_2027_r1/img/22a4f9431ba2.webp"
+},
+"tile:buddywynkoop": {
+"big": "tools/lineup_2027_r1/img/dddd75f68cef.webp",
+"src": "tools/lineup_2027_r1/img/03cc4ea58eee.webp"
+},
+"tile:builttospill": {
+"big": "tools/lineup_2027_r1/img/c5976854ab48.webp",
+"src": "tools/lineup_2027_r1/img/b4b2c079e92a.webp"
+},
+"tile:channingwilson": {
+"big": "tools/lineup_2027_r1/img/ecc83028204b.webp",
+"src": "tools/lineup_2027_r1/img/90f75e8b9646.webp"
+},
+"tile:clintonfearon": {
+"big": "tools/lineup_2027_r1/img/afd18bdf22dd.webp",
+"src": "tools/lineup_2027_r1/img/ae860ac76812.webp"
+},
+"tile:cosmictonesresearchtrio": {
+"big": "tools/lineup_2027_r1/img/45f05d0ee753.webp",
+"src": "tools/lineup_2027_r1/img/2e61efbe9012.webp"
+},
+"tile:dkharrell": {
+"big": "tools/lineup_2027_r1/img/91ba5cfc2268.webp",
+"src": "tools/lineup_2027_r1/img/99881984bf73.webp"
+},
+"tile:dug": {
+"big": "tools/lineup_2027_r1/img/d8e354bcf79e.webp",
+"src": "tools/lineup_2027_r1/img/0fb4b2a730da.webp"
+},
+"tile:dylanearl": {
+"big": "tools/lineup_2027_r1/img/fbad3d313dd9.webp",
+"src": "tools/lineup_2027_r1/img/aad033fdcb68.webp"
+},
+"tile:elkhat": {
+"big": "tools/lineup_2027_r1/img/243c8966d11f.webp",
+"src": "tools/lineup_2027_r1/img/f68a065da37a.webp"
+},
+"tile:estherrose": {
+"big": "tools/lineup_2027_r1/img/afb19b7227da.webp",
+"src": "tools/lineup_2027_r1/img/946183c44e87.webp"
+},
+"tile:fabianodonascimento": {
+"big": "tools/lineup_2027_r1/img/94b09ab700fc.webp",
+"src": "tools/lineup_2027_r1/img/b3b49e8cc616.webp"
+},
+"tile:familycompany": {
+"big": "tools/lineup_2027_r1/img/ba9062226fb8.webp",
+"src": "tools/lineup_2027_r1/img/74f6ff7c29d4.webp"
+},
+"tile:florry": {
+"big": "tools/lineup_2027_r1/img/e53a313fcc8f.webp",
+"src": "tools/lineup_2027_r1/img/881a60a937ce.webp"
+},
+"tile:folkbitchtrio": {
+"big": "tools/lineup_2027_r1/img/6486e2ced285.webp",
+"src": "tools/lineup_2027_r1/img/239f68d3d2b7.webp"
+},
+"tile:fortyfeettall": {
+"big": "tools/lineup_2027_r1/img/a5f5c7e900a7.webp",
+"src": "tools/lineup_2027_r1/img/d20da0e69d7a.webp"
+},
+"tile:friendship": {
+"big": "tools/lineup_2027_r1/img/5a2369c766d2.webp",
+"src": "tools/lineup_2027_r1/img/c152f3fabf23.webp"
+},
+"tile:hannahfrances": {
+"big": "tools/lineup_2027_r1/img/3226538ada29.webp",
+"src": "tools/lineup_2027_r1/img/84beac08cceb.webp"
+},
+"tile:hannahhill": {
+"big": "tools/lineup_2027_r1/img/854ac61188a3.webp",
+"src": "tools/lineup_2027_r1/img/8df019506cc5.webp"
+},
+"tile:hannahjuanita": {
+"big": "tools/lineup_2027_r1/img/bcfd7c64203a.webp",
+"src": "tools/lineup_2027_r1/img/098303ab3df4.webp"
+},
+"tile:hogslopstringband": {
+"big": "tools/lineup_2027_r1/img/19e1c64ade8a.webp",
+"src": "tools/lineup_2027_r1/img/52174da27aa0.webp"
+},
+"tile:hudsonfreeman": {
+"big": "tools/lineup_2027_r1/img/007fdaaa802c.webp",
+"src": "tools/lineup_2027_r1/img/e399763ec295.webp"
+},
+"tile:kendalllujan": {
+"big": "tools/lineup_2027_r1/img/024a9506a731.webp",
+"src": "tools/lineup_2027_r1/img/1e65d68727e2.webp"
+},
+"tile:kenpomeroy": {
+"big": "tools/lineup_2027_r1/img/da884b93754b.webp",
+"src": "tools/lineup_2027_r1/img/498a195ab2d3.webp"
+},
+"tile:leroyfromthenorth": {
+"big": "tools/lineup_2027_r1/img/f49617cf1c24.webp",
+"src": "tools/lineup_2027_r1/img/e08a59e7d84a.webp"
+},
+"tile:lynnacorinne": {
+"big": "tools/lineup_2027_r1/img/d916284c050d.webp",
+"src": "tools/lineup_2027_r1/img/6147b620b24c.webp"
+},
+"tile:lyricsborn": {
+"big": "tools/lineup_2027_r1/img/95be62ea423f.webp",
+"src": "tools/lineup_2027_r1/img/6a71b80b97cc.webp"
+},
+"tile:marktegio": {
+"big": "tools/lineup_2027_r1/img/312aca57a3f8.webp",
+"src": "tools/lineup_2027_r1/img/618cf18f8077.webp"
+},
+"tile:maryhalvorson": {
+"big": "tools/lineup_2027_r1/img/518721b1cf8b.webp",
+"src": "tools/lineup_2027_r1/img/007869b69433.webp"
+},
+"tile:meatbodies": {
+"big": "tools/lineup_2027_r1/img/84f6729ceea0.webp",
+"src": "tools/lineup_2027_r1/img/a87b22ccfc4b.webp"
+},
+"tile:mercury": {
+"big": "tools/lineup_2027_r1/img/bcf216b59d8c.webp",
+"src": "tools/lineup_2027_r1/img/1f7f0f7b4672.webp"
+},
+"tile:meridianbrothers": {
+"big": "tools/lineup_2027_r1/img/b06e703b8413.webp",
+"src": "tools/lineup_2027_r1/img/c0cd3ba8d62b.webp"
+},
+"tile:mexicaninstituteofsound": {
+"big": "tools/lineup_2027_r1/img/2237ec4f0df5.webp",
+"src": "tools/lineup_2027_r1/img/70a004366ba6.webp"
+},
+"tile:nathanbowles": {
+"big": "tools/lineup_2027_r1/img/b2d9f3cac4c8.webp",
+"src": "tools/lineup_2027_r1/img/1fb63c60d2d9.webp"
+},
+"tile:okzatozkat": {
+"big": "tools/lineup_2027_r1/img/d92b64b20d45.webp",
+"src": "tools/lineup_2027_r1/img/c92154f37b72.webp"
+},
+"tile:oracogan": {
+"big": "tools/lineup_2027_r1/img/47f2e81fe49c.webp",
+"src": "tools/lineup_2027_r1/img/1bcc1e40cf7e.webp"
+},
+"tile:orquestrapacificotropical": {
+"big": "tools/lineup_2027_r1/img/ba0761f349e8.webp",
+"src": "tools/lineup_2027_r1/img/aa48081b1c75.webp"
+},
+"tile:piss": {
+"big": "tools/lineup_2027_r1/img/42f9cd25c372.webp",
+"src": "tools/lineup_2027_r1/img/cf1824af11fa.webp"
+},
+"tile:portlandsongwritersguildaikacollins": {
+"big": "tools/lineup_2027_r1/img/5ac1f0116b35.webp",
+"src": "tools/lineup_2027_r1/img/e773ab53c951.webp"
+},
+"tile:portlandsongwritersguildfriendmaker": {
+"big": "tools/lineup_2027_r1/img/6f791b330478.webp",
+"src": "tools/lineup_2027_r1/img/b8c205cc1339.webp"
+},
+"tile:portlandsongwritersguildleomoon": {
+"big": "tools/lineup_2027_r1/img/8ef119c83113.webp",
+"src": "tools/lineup_2027_r1/img/a90e2acc3084.webp"
+},
+"tile:portlandsongwritersguildlinoy": {
+"big": "tools/lineup_2027_r1/img/4dd0e579d85a.webp",
+"src": "tools/lineup_2027_r1/img/3c85677c012e.webp"
+},
+"tile:portlandsongwritersguildronniecarrier": {
+"big": "tools/lineup_2027_r1/img/8402c14808e2.webp",
+"src": "tools/lineup_2027_r1/img/87063b1803b0.webp"
+},
+"tile:portlandsongwritersguildvandanaprabhakar": {
+"big": "tools/lineup_2027_r1/img/3114e401c887.webp",
+"src": "tools/lineup_2027_r1/img/1138fad2fd8b.webp"
+},
+"tile:portlandsongwritersguildzachmarkezich": {
+"big": "tools/lineup_2027_r1/img/b45524bb7ca2.webp",
+"src": "tools/lineup_2027_r1/img/e9dcf45ebb8d.webp"
+},
+"tile:presidio": {
+"big": "tools/lineup_2027_r1/img/ccf0f49db272.webp",
+"src": "tools/lineup_2027_r1/img/da731cfd6ab8.webp"
+},
+"tile:prewn": {
+"big": "tools/lineup_2027_r1/img/7e7a400030ce.webp",
+"src": "tools/lineup_2027_r1/img/4a31ef9bd0a1.webp"
+},
+"tile:quasi": {
+"big": "tools/lineup_2027_r1/img/2c01302f3e09.webp",
+"src": "tools/lineup_2027_r1/img/905e35154231.webp"
+},
+"tile:rosegerber": {
+"big": "tools/lineup_2027_r1/img/34e10245cd0c.webp",
+"src": "tools/lineup_2027_r1/img/a346b170c138.webp"
+},
+"tile:rumbotumba": {
+"big": "tools/lineup_2027_r1/img/a512f330ddc1.webp",
+"src": "tools/lineup_2027_r1/img/3735867d8066.webp"
+},
+"tile:samgelband": {
+"big": "tools/lineup_2027_r1/img/98dfbb641361.webp",
+"src": "tools/lineup_2027_r1/img/8291a68e367d.webp"
+},
+"tile:saroc": {
+"big": "tools/lineup_2027_r1/img/d64ecde3c448.webp",
+"src": "tools/lineup_2027_r1/img/624c42317fb5.webp"
+},
+"tile:setting": {
+"big": "tools/lineup_2027_r1/img/c4b0b5a1cf5d.webp",
+"src": "tools/lineup_2027_r1/img/49b496f7e042.webp"
+},
+"tile:sgtpapers": {
+"big": "tools/lineup_2027_r1/img/52509d15cfec.webp",
+"src": "tools/lineup_2027_r1/img/21470cbe26b7.webp"
+},
+"tile:shakeygraves": {
+"big": "tools/lineup_2027_r1/img/3fac6dd869c9.webp",
+"src": "tools/lineup_2027_r1/img/6afb6ac4bbda.webp"
+},
+"tile:steveearle": {
+"big": "tools/lineup_2027_r1/img/40f1382bd473.webp",
+"src": "tools/lineup_2027_r1/img/6aab1ecb24ce.webp"
+},
+"tile:taylorkingmanandtheelectricskeleton": {
+"big": "tools/lineup_2027_r1/img/99b42635a365.webp",
+"src": "tools/lineup_2027_r1/img/f71591361036.webp"
+},
+"tile:terrorcactus": {
+"big": "tools/lineup_2027_r1/img/f05665ec3478.webp",
+"src": "tools/lineup_2027_r1/img/2189963c675f.webp"
+},
+"tile:thealtons": {
+"big": "tools/lineup_2027_r1/img/30f985a9bf29.webp",
+"src": "tools/lineup_2027_r1/img/8f21203ba12c.webp"
+},
+"tile:thebrotherscomatose": {
+"big": "tools/lineup_2027_r1/img/579cd2e76c90.webp",
+"src": "tools/lineup_2027_r1/img/d88a99fe00fa.webp"
+},
+"tile:theesinseers": {
+"big": "tools/lineup_2027_r1/img/bfdaae9f454a.webp",
+"src": "tools/lineup_2027_r1/img/a70304b2edd0.webp"
+},
+"tile:theonlies": {
+"big": "tools/lineup_2027_r1/img/b47d988ce924.webp",
+"src": "tools/lineup_2027_r1/img/90cc48942542.webp"
+},
+"tile:thesouthhillexperiment": {
+"big": "tools/lineup_2027_r1/img/e2e6b690119c.webp",
+"src": "tools/lineup_2027_r1/img/98572a75dcb1.webp"
+},
+"tile:thetakes": {
+"big": "tools/lineup_2027_r1/img/e264b575866a.webp",
+"src": "tools/lineup_2027_r1/img/2293956ecac7.webp"
+},
+"tile:thetravelinmccourys": {
+"big": "tools/lineup_2027_r1/img/682c0e97dd73.webp",
+"src": "tools/lineup_2027_r1/img/a8314a8bba95.webp"
+},
+"tile:thewomacksisters": {
+"big": "tools/lineup_2027_r1/img/a4b5ed1708d9.webp",
+"src": "tools/lineup_2027_r1/img/04c17caea0eb.webp"
+},
+"tile:vistahouse": {
+"big": "tools/lineup_2027_r1/img/4d79626dbba8.webp",
+"src": "tools/lineup_2027_r1/img/982652ffd880.webp"
+},
+"tile:widowspeak": {
+"big": "tools/lineup_2027_r1/img/9a7ae88f8bed.webp",
+"src": "tools/lineup_2027_r1/img/1ca71f84f4d5.webp"
+}
+}
