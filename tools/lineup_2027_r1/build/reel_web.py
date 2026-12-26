@@ -2,7 +2,7 @@
 usage: reel_web.py <masters dir> <out dir> [VID ...]"""
 import subprocess as S,sys,os
 from concurrent.futures import ThreadPoolExecutor
-SRC,OUT=sys.argv[1:3]; IN={'VID-007893':.75}   # start later: Goth Babe's head is out of frame before this
+SRC,OUT=sys.argv[1:3]; IN={}
 def one(a):
     v,k=a; s=f'{SRC}/reel_{v}{k}.mp4'; o=f'{OUT}/reel_{v}{k}'; w=720 if k else 1280
     for crf in range(25,37,2):

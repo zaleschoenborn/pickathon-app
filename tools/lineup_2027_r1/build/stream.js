@@ -25,7 +25,7 @@ var SHPV = { 'Woods Stage': { v: 'VID-001604', u: 'Y5TuoDz3fLPo', c: 'Goth Babe 
 /* The four series with no clip open on a still of the tile's act. The tile's own picture is 480 to 640 px, too soft for a full screen, so this is the sharp one, keyed by the episode: a new tile act falls back to its own picture. */
 /* Dec 25 (Zale 15:17: "everything on the Watch page should have that kind of preview"): the films with a page clip, by video. build/reel_clips.py writes this
    line from the files in previews/; reel_<VID>.mp4 is wide, reel_<VID>-tall.mp4 upright, each with its own first frame as .webp */
-var RC = {"0w5Y-ivIp8c":"VID-000965","1257585512":"VID-007904","1257596946":"VID-007955","1257603975":"VID-007996","1257608397":"VID-008029","1257610062":"VID-008056","238163851":"VID-005088","252658534":"VID-005025","266935637":"VID-004954","365095784":"VID-003905","845154760":"VID-001730"};
+var RC = {"0w5Y-ivIp8c":"VID-000965","1257583035":"VID-007893","1257585512":"VID-007904","1257596946":"VID-007955","1257603975":"VID-007996","1257608397":"VID-008029","1257610062":"VID-008056","238163851":"VID-005088","252658534":"VID-005025","266935637":"VID-004954","365095784":"VID-003905","845154760":"VID-001730"};
 var RCV = {}; for (var rk in RC) RCV[RC[rk]] = 1;
 function rcOf(u) { return RC[String(u || '').split('/')[0].slice(1)] || ''; }
 function rcTall() { return innerWidth / innerHeight < .72; }
@@ -535,7 +535,9 @@ function glClipOff(g, fade) {
   if (!fade) { off(); return; } v.style.transition = 'opacity .9s ease'; v.style.opacity = '0'; v._off = setTimeout(off, 920);
 }
 function glNear(g) { var L = g._L; setTimeout(function () { if (g.isConnected && g._L === L) { var q = L[(g._n + 1) % L.length]; if (!q.im) { q.im = new Image(); q.im.src = q.src; } } }, 1500); }   /* the next picture is ready before it is asked for */
-function glImg(q) { var im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.objectPosition = q.po; im.src = q.src; return im; }
+function glImg(q) { var im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.objectPosition = q.po; glAr(im); im.src = q.src; return im; }
+/* the picture's own shape, never narrower than 2:3 nor wider than 4:5 */
+function glAr(im) { var f = function () { if (im.naturalWidth) im.style.setProperty('--ar', Math.max(.667, Math.min(.8, im.naturalWidth / im.naturalHeight)).toFixed(3)); }; im.addEventListener('load', f); f(); }
 function glPut(g, im) { g.insertBefore(im, g.querySelector('.sx-glv') || g.querySelector('.sx-glfd')); }
 function glSet(g, k, w) { g._n = k; g._L[k].w(); [].forEach.call(g.querySelectorAll('.gl-dots i'), function (e, j) { e.classList.toggle('on', j === k); }); glNear(g); }
 function glTick(g) {
@@ -544,7 +546,7 @@ function glTick(g) {
     if (!g.isConnected) { clearInterval(g._rt); return; }
     if (g._cl && Date.now() - g._cl < 14000) return;   /* the opening clip plays through first */
     if (g._dr || document.hidden || window.__lxHeroHold || g.getBoundingClientRect().top < -30 || document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)')) return;
-    var L = g._L, k = (g._n + 1) % L.length, im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.cssText = 'opacity:0;transition:opacity .9s ease'; im.style.objectPosition = L[k].po;
+    var L = g._L, k = (g._n + 1) % L.length, im = document.createElement('img'); im.className = 'sx-glp'; im.alt = ''; im.style.cssText = 'opacity:0;transition:opacity .9s ease'; im.style.objectPosition = L[k].po; glAr(im);
     im.onload = function () { if (!g.isConnected || g._dr || g._L !== L) return; var old = [].slice.call(g.querySelectorAll('img.sx-glp')); glPut(g, im);
       var v = g.querySelector('.sx-glv'); if (v && !v.hidden) { im.style.transition = 'none'; im.style.opacity = '1'; glClipOff(g, 1); } else { void im.offsetWidth; im.style.opacity = '1'; }
       glSet(g, k); if (L[k].clip) setTimeout(function () { glClip(g); }, 950); setTimeout(function () { old.forEach(function (o) { if (o.parentNode) o.remove(); }); }, 950); };
@@ -593,7 +595,7 @@ function glSlide(g, i, n, src, po, clip) { var e = E[i], rv = clip || NOPV || SL
 function glReel(g, L, o) {
   if (o) L = L.filter(function (q) { return q.i !== o.i && fold(band(E[q.i])) !== fold(band(E[o.i])); }).slice(0, 7);
   var S = L.map(function (q) { return glSlide(g, q.i, q.x.episode, iurl(q.im), q.po); }); if (o) S.unshift(glSlide(g, o.i, o.n, o.src, o.po, o.clip)); if (!S.length) return;
-  var im0 = g.querySelector('img.sx-glp'); if (!im0) { im0 = glImg(S[0]); glPut(g, im0); } if (im0.getAttribute('src') !== S[0].src) im0.src = S[0].src; im0.style.objectPosition = S[0].po;
+  var im0 = g.querySelector('img.sx-glp'); if (!im0) { im0 = glImg(S[0]); glPut(g, im0); } glAr(im0); if (im0.getAttribute('src') !== S[0].src) im0.src = S[0].src; im0.style.objectPosition = S[0].po;
   glSpin(g, S);
 }
 function chSync() {
@@ -869,6 +871,9 @@ function glCss() {
   out.push('.sx-gl{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}',
     '.sx-gl>img.sx-glp,.sx-gl>video.sx-glv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
     '.sx-gl>video[hidden]{display:none}',
+    /* Dec 25 (Zale 19:23: "Do not zoom in ... You need to zoom out"): on an upright phone the picture is as wide as the screen and only as tall as its own shape allows
+       (4:5 for a wide photo or film, its whole self for a tall one), and it melts into the page above the words. Filling the whole screen showed under a third of a wide shot */
+    '@media (max-width:899px) and (orientation:portrait){.sx-gl{background:#1C1718}.sx-gl>img.sx-glp,.sx-gl>video.sx-glv{inset:0 0 auto 0;height:auto;aspect-ratio:var(--ar,.8);-webkit-mask-image:linear-gradient(#000 74%,rgba(0,0,0,.55) 88%,transparent);mask-image:linear-gradient(#000 74%,rgba(0,0,0,.55) 88%,transparent)}}',
     '.sx-gl .sx-glsc{position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}',
     '.sx-gl .sx-glfd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%);pointer-events:none}',
     '.sx-gl .ds-gcard{padding:14px 14px 10px;transition:opacity .25s,transform .25s}',
