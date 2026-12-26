@@ -2444,7 +2444,7 @@
       veh2: 'Your car stays at your South or Willow Camp site, so you skip the Welcome Lot and need no parking pass.',
       shuttle: 'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse.',
       bike: 'It’s about 11 miles on the Springwater Corridor. A free Bicycle Pass holds your spot in a corral at the front. Group rides leave from Portland.',
-      drop: 'Your driver can drop you at the Farmhouse entrance but can’t park or wait. Never on Hagen Road.',
+      drop: 'Your driver can drop you at the Farmhouse entrance, 16581 SE Hagen Rd, but can’t park or wait. Never get out on the road itself.',
     },
     settle: {
       tent: 'Camp spots are first come, first served. Camphost Station trucks carry your gear into the woods.',
@@ -3167,7 +3167,7 @@
       t: 'Drop-off at the Farmhouse',
       cta: 'Choose drop-off',
       img: 'farmmap/h/welcomelot1.webp',
-      lead: '16581 SE Hagen Rd, at the north end of the South Lot: the hub for buses, rideshare and the gear shuttle. About 25 minutes from Portland.',
+      lead: '16581 SE Hagen Rd, at the Farmhouse entrance: the hub for buses, rideshare and the gear shuttle. About 25 minutes from Portland.',
       secs: [
         [
           'No waiting',
@@ -4242,6 +4242,7 @@
     document.documentElement.classList.toggle('pk-tkframe', !!(TKF.home || TKF.page));
     /* the tab bar may hide with the frame, which changes the room; refit once it has */
     if (was !== document.documentElement.classList.contains('pk-tkframe')) setTimeout(hm8FitSoon, 80);
+    if (was && !document.documentElement.classList.contains('pk-tkframe') && window.__pkHomeRefit) setTimeout(window.__pkHomeRefit, 0);
     /* Dec 24: and when the frame comes on, the panel settles flush at the top (Home's pin), so Continue is on screen */
     if (!was && document.documentElement.classList.contains('pk-tkframe'))
       setTimeout(function () {
@@ -5229,8 +5230,9 @@
       /* the app's own frame (the box around header, page and tabs) never scrolls; a scrollIntoView can slide it (Dec 11) */
       for (var a = n.parentElement; a && a !== document.body && a !== H; a = a.parentElement) if (a.scrollTop > 0) a.scrollTop = 0;
     }
-    H.style.setProperty('--pk-navh', h + 'px');
-    H.classList.toggle('pk-navb', h > 0);
+    /* only when it changed: this runs on every frame of a scroll (Dec 25, site_qa-79) */
+    if (H.style.getPropertyValue('--pk-navh') !== h + 'px') H.style.setProperty('--pk-navh', h + 'px');
+    if (H.classList.contains('pk-navb') !== h > 0) H.classList.toggle('pk-navb', h > 0);
   }
   var navT = 0;
   function navSoon() {

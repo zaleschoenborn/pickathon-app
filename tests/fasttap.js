@@ -8,7 +8,7 @@ const IP = require('./lib/inpage'), F = require('./lib/fonts');
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const OUT = arg('out', path.join(__dirname, 'out', 'fasttap')), CPU = +arg('cpu', 4);
 let seed = 5; const rnd = n => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) % n;
-const tabs = p => p.evaluate(() => { const n = [...document.querySelectorAll('nav')].filter(x => x.checkVisibility() && x.getBoundingClientRect().top > innerHeight * .7)[0]; if (!n) return []; return [...n.querySelectorAll('button,a')].filter(b => b.checkVisibility()).map(b => { const r = b.getBoundingClientRect(); return { t: (b.innerText || b.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' '), x: r.x + r.width / 2, y: r.y + r.height / 2 }; }).filter(b => b.t); });
+const tabs = p => p.evaluate(() => { const n = [...document.querySelectorAll('nav')].filter(x => x.checkVisibility() && x.getBoundingClientRect().top > innerHeight * .7 && x.getBoundingClientRect().top < innerHeight)[0]; if (!n) return []; return [...n.querySelectorAll('button,a')].filter(b => b.checkVisibility()).map(b => { const r = b.getBoundingClientRect(); return { t: (b.innerText || b.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' '), x: r.x + r.width / 2, y: r.y + r.height / 2 }; }).filter(b => b.t); });
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const B = arg('base', '') || (await require('./lib/serve')(path.join(__dirname, '..')))[1];
   const b = await pw.chromium.launch().catch(() => pw.chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })); const bad = []; let n = 0;
