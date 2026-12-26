@@ -39,6 +39,8 @@ def main():
     open(os.path.join(ROOT, 'data.rt.json'), 'w', encoding='utf-8').write(out)
     out2 = json.dumps(later, ensure_ascii=False, separators=(',', ':'))
     open(os.path.join(ROOT, 'data.rt2.json'), 'w', encoding='utf-8').write(out2)
+    # Dec 26: a visit that starts on Shows needs only the Showdown listings, so they also ship alone (18 KB, not 1 MB). Same rows as in data.rt2.json.
+    open(os.path.join(ROOT, 'data.shows.json'), 'w', encoding='utf-8').write(json.dumps({'showdown': later.get('showdown') or {}}, ensure_ascii=False, separators=(',', ':')))
     print('data.rt.json', len(out), 'bytes; data.rt2.json', len(out2), 'bytes', sorted(later), '; dropped', len(gone), 'of', len(DROP), 'listed keys', [k for k in DROP if k not in gone] or '')
 def load_all(root=ROOT):
     """What visitors end up with: data.rt.json plus data.rt2.json. Build checks read through this."""

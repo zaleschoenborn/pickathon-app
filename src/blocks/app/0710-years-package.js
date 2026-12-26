@@ -986,13 +986,16 @@ class Component extends DCLogic {
       var hash = location.hash || '',
         drawnByLx = /^#\/(lineup|\d{4}|watch|series\/[a-z0-9_-]+|artist\/[a-z0-9_-]+)$/.test(hash),
         firstFileIsEnough = !/^#\/?[^\/?#]/.test(hash) || /^#\/(neighborhoods|tickets)$/.test(hash) || /^#\/(plan|about-us|get-involved|partners|build)(\/|$)/.test(hash) || drawnByLx,
+        startsOnShows = /^#\/presents(\/|$)/.test(hash), // draws from data.rt.json and its own small file
         lxReady = drawnByLx ? whenLxIsHere() : null;
       var core = getData('data.rt.json' /*PK_DATA*/),
-        more = firstFileIsEnough ? null : getData('data.rt2.json');
-      Promise.all([core, more, lxReady])
+        more = firstFileIsEnough || startsOnShows ? null : getData('data.rt2.json'),
+        shows = startsOnShows ? getData('data.shows.json') : null;
+      Promise.all([core, more, shows, lxReady])
         .then(function (r) {
           var d = r[0];
           if (!d || typeof d !== 'object') throw new Error('data empty');
+          if (r[2]) d = Object.assign({}, d, r[2]);
           if (r[1]) d = pkMore(d, r[1]);
           else {
             var LZ = d._later || { stories: 'a', videos: 'a', archCT: 'a' };
