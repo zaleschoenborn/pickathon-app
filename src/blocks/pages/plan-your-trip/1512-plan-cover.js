@@ -33,10 +33,10 @@ window.__pkPlanCover = function (K) {
     var X = {
       '': {
         ph: 'i/pk-welcomelot-13.jpg', pos: '36% 40%', alt: 'Kids in sun hats and flower garlands arriving at the front gate',
-        t: 'Plan your trip',
+        t: 'Your trip',
         g: m === 'has' ? 'You’re in' : m === 'order' ? 'You’ve started an order' : f('p3') ? 'From ' + f('p3') + ' with camping' : 'Aug 5 to 8, 2027',
         x: m === 'none' ? 'Four days on a forest farm, Aug 5 to 8, 2027. Kids 12 and under come free.' : g.line + '.',
-        b: m === 'has' ? 'Open My Pickathon' : m === 'order' ? 'Finish your order' : 'See passes'
+        b: 'See what to plan'
       },
       days: {
         ph: 'i/plan-days.jpg', pos: '63% 40%', alt: 'A singer in the middle of a packed crowd at night at Cherry Hill',
@@ -71,40 +71,13 @@ window.__pkPlanCover = function (K) {
   var NAME = { days: 'Days', people: 'People', stay: 'Sleep', travel: 'Travel', extras: 'Extras', basics: 'Basics' };
   var ALL = [''].concat(ORDER);
 
-  function pageHTML() {
-    return '<div class="pl-cov" data-n="' + ORDER.length + '"><div class="pl-cov-phs">' +
-      ALL.map(function (t) { var x = T(t); return '<div class="pl-cov-ph" role="img" data-ph="' + t + '" data-s="' + x.ph + '" aria-label="' + esc(x.alt) + '" style="background-position:' + x.pos + '"></div>'; }).join('') +
-      '</div><div class="pl-cov-sh" aria-hidden="true"></div><div class="pl-cov-in"><div class="pl-cov-txs">' +
-      /* every topic's words share one place, so the block keeps the tallest one's height and nothing jumps */
-      ALL.map(function (t) { var x = T(t); return '<div class="pl-cov-tx" data-tx="' + t + '"><div class="pl-d pl-cov-t" role="heading" aria-level="1">' + esc(x.t) + '</div><p class="pl-cov-g">' + esc(x.g) + '</p><p class="pl-cov-x">' + esc(x.x) + '</p></div>'; }).join('') +
-      '</div><div class="pl-cov-gl"><div class="pl-cov-st" role="group" aria-label="Topics">' +
-      ORDER.map(function (t) { return '<span role="button" tabindex="0" class="pl-cov-b" data-tp="' + t + '">' + svg(IC[t]) + '<span>' + NAME[t] + '</span></span>'; }).join('') +
-      '</div><span role="button" tabindex="0" class="pl-cov-go"></span></div></div></div>';
+  var HEAD = { days: 'Passes', people: 'Who needs a pass', stay: '4 ways to stay', travel: '4 ways here', extras: 'Add to your pass', basics: 'Good to know' };
+  /* ---------- the answers under each cover (they were a pop-up until Dec 26) ---------- */
+  function badge(b) { return IC[b] ? svg(IC[b]) : '<img src="ic/' + b + '.svg" alt="">'; }
+  var nd = function (x) { return String(x == null ? '' : x).replace(/(\d)-Day/g, '$1\u2011Day'); };
+  function rows(a) { /* ph photo, b badge when there is no photo, t name, s line, p price, u after the price, to where it goes */
+    return window.pkCoverPage.rows(a.filter(Boolean).map(function (o) { return { ph: o.ph, pos: o.pos, icon: o.b && !o.ph ? badge(o.b) : '', g: nd(o.p ? o.p + (o.u ? ' ' + o.u : '') : o.g || ''), t: nd(o.t), s: nd(o.s), to: o.to }; }));
   }
-  function $(s) { return root && root.querySelector(s); }
-  function each(s, fn) { if (root) [].forEach.call(root.querySelectorAll(s), fn); }
-  function load(t) { var im = $('[data-ph="' + t + '"]'); if (im && !im.style.backgroundImage) im.style.backgroundImage = 'url("' + im.getAttribute('data-s') + '")'; return im; }
-  /* a background, not an <img>: the sitewide crop list (focus.js) would move these photos, which are cut for the words on them */
-  function near(t) { var i = ALL.indexOf(t); if (i > 0) load(ALL[i - 1]); if (i < ALL.length - 1) load(ALL[i + 1]); }
-  function paint(t) {
-    topic = t; load(t);
-    each('.pl-cov-ph', function (e) { e.classList.toggle('on', e.getAttribute('data-ph') === t); e.setAttribute('aria-hidden', e.getAttribute('data-ph') !== t); });
-    each('.pl-cov-tx', function (e) { e.classList.toggle('on', e.getAttribute('data-tx') === t); });
-    each('.pl-cov-b', function (e) { e.setAttribute('aria-pressed', e.getAttribute('data-tp') === t); });
-    var g = $('.pl-cov-go'); if (g) g.textContent = T(t).b;
-    setTimeout(function () { if (root && topic === t) near(t); }, 500);
-  }
-  /* a topic is a view of this page, not a step: the address changes in place and Back leaves the page */
-  function show(t) { if (t === topic) return; paint(t); K.at(t, ''); }
-
-  /* ---------- the pop-up's lists ---------- */
-  function badge(b) { return '<span class="pl-r-b">' + (IC[b] ? svg(IC[b]) : '<img src="ic/' + b + '.svg" alt="">') + '</span>'; }
-  function R(o) { /* b badge, t title, s line, p price, u under the price, to where it goes, a its answer (opens in place) */
-    var tag = o.to || o.a ? 'button' : 'div', body = (o.b ? badge(o.b) : '') + '<span class="pl-r-m"><b>' + esc(o.t) + '</b>' + (o.s ? '<span>' + esc(o.s) + '</span>' : '') + '</span>' +
-      (o.p ? '<span class="pl-r-p' + (/^[$+]|^from/.test(o.p) ? '' : ' w') + '">' + esc(o.p) + (o.u ? '<small>' + esc(o.u) + '</small>' : '') + '</span>' : '');
-    return '<' + tag + (tag === 'button' ? ' type="button"' : '') + ' class="pl-r"' + (o.to ? ' data-to="' + o.to + '"' : '') + '>' + body + (o.to ? '<i class="pl-r-go" aria-hidden="true"></i>' : '') + '</' + tag + '>';
-  }
-  function rows(a) { return '<div class="pl2 pl-rs">' + a.filter(Boolean).map(R).join('') + '</div>'; }
   function p(s) { return '<p>' + s.replace(/(\d)-Day/g, '$1\u2011Day') + '</p>'; }
   function camp(id) { var v = K.veh(id); return v && v.sold ? { p: 'Sold out' } : { p: v && v.label ? v.label : f(id === 'southcamp' ? 'scar' : 'wcar'), u: 'a car' }; }
   function steps(page, c) {
@@ -149,10 +122,10 @@ window.__pkPlanCover = function (K) {
       return {
         lead: 'Tent camping is included with a 3-Day or 4-Day Pass.',
         html: rows([
-          { b: 'lushcamp', t: 'Tent in the woods', s: 'Lush Camp and Wild Camp', p: 'Included', to: 'tent' },
-          { b: 'willowcamp', t: 'Willow Camp', s: 'Car, van or RV, with room to spread out', p: w.p, u: w.u, to: 'willow' },
-          { b: 'southcamp', t: 'South Camp', s: 'Car, van or RV, steps from the gate', p: s.p, u: s.u, to: 'south' },
-          { b: 'bed', t: 'Hotels nearby', s: 'Sleep in a bed and come in each day', to: 'hotels' }
+          { ph: 'i/pk-lushcamp-05.jpg', t: 'Tent in the woods', s: 'Lush Camp and Wild Camp', p: 'Included', to: 'tent' },
+          { ph: 'i/r3b-hood-willowcamp-1.jpg', t: 'Willow Camp', s: 'Car, van or RV, with room to spread out', p: w.p, u: w.u, to: 'willow' },
+          { ph: 'i/r3b-hood-southcamp-1.jpg', t: 'South Camp', s: 'Car, van or RV, steps from the gate', p: s.p, u: s.u, to: 'south' },
+          { b: 'bed', t: 'Hotels nearby', s: 'Sleep in a bed and come in each day', g: 'Book your own', to: 'hotels' }
         ]),
         questions: [
           ['Is there a quiet place?', p('Quiet Camp is a small corner of Lush Camp for families. It’s a festival, so bring earplugs if you sleep lightly.')],
@@ -165,7 +138,7 @@ window.__pkPlanCover = function (K) {
       return {
         lead: 'We’ll post the 2027 parking address before you come.',
         html: rows([
-          { b: 'welcomelot', t: 'Drive and park', s: 'Welcome Lot, free shuttle to the gate', p: f('wpark'), u: 'a car', to: 'drive' },
+          { ph: 'i/pk-welcomelot-10.jpg', t: 'Drive and park', s: 'Welcome Lot, free shuttle to the gate', p: f('wpark'), u: 'a car', to: 'drive' },
           { b: 'travel', t: 'MAX and the shuttle', s: 'From Lents Town Center', p: f('shuttle'), u: 'a rider', to: 'shuttle' },
           { b: 'bike', t: 'Bike in', s: 'Reserve a spot in the corral', p: 'Free', to: 'bike' },
           { b: 'farmhouse', t: 'Get dropped off', s: 'At the Farmhouse entrance', p: 'Free', to: 'drop' }
@@ -182,7 +155,7 @@ window.__pkPlanCover = function (K) {
       return {
         lead: 'Add them with your pass, or later. Curation dinners sell out first.',
         html: rows([
-          { b: 'curation', t: 'Curation', s: 'A chef’s meal, then an artist plays', p: f('cfri'), u: 'a seat' },
+          { ph: 'i/hr27-curation-madison-mcferrin-2023.jpg', pos: '78% 50%', t: 'Curation', s: 'A chef’s meal, then an artist plays', p: f('cfri'), u: 'a seat' },
           { t: 'Souvenir plate', s: 'Use it all weekend, then keep it', p: f('plate') },
           { t: 'Souvenir cup', s: 'Use it all weekend, then keep it', p: f('cup') },
           { t: 'Fund the Tools', s: 'Tools for the student build program', p: f('tools') },
@@ -246,88 +219,58 @@ window.__pkPlanCover = function (K) {
   }
   /* off to another page: the sheet comes down first, and its address stays in this history entry, so Back opens it again */
   function out(to) { busy = true; try { window.pkInfoSheet.gone(); } finally { busy = false; } sheet = ''; K.go(to); }
-  function closed() { if (busy) return; sheet = ''; K.at(topic, ''); }
+  function closed() { if (busy) return; sheet = ''; K.at(topic, page && page.where() === 'list' ? 'list' : ''); }
   function put(o, t, c) { busy = true; try { o.onClose = closed; window.pkInfoSheet.open(o); } finally { busy = false; } sheet = c; K.at(t, c, true); wire(t); }
-  function list(t, back) {
-    var L = LIST[t]();
-    put(Object.assign({ title: T(t).t, lead: L.lead.replace(/(\d)-Day/g, '$1\u2011Day'), html: L.html, questions: L.questions, here: K.held(), focus: back }, leave(t)), t, 'list');
-  }
+  /* one place is the only pop-up here: the shared card, its photo on top, an X (Zale, Dec 26: never a card from a card) */
   function place(t, c) {
-    var P = PLACE[t] && PLACE[t][c]; if (!P) { list(t); return; }
+    var P = PLACE[t] && PLACE[t][c]; if (!P || !window.pkInfoSheet) return;
     var o = P(); o.facts = (o.facts || []).filter(function (x) { return x[1]; });
     if (o.more) o.after = '<div class="pl2"><button type="button" class="pl-far" data-to="@hood:' + o.more[0] + '">See ' + esc(o.more[1]) + ' on the Farm<i class="pl-r-go" aria-hidden="true"></i></button></div>';
-    put(Object.assign(o, { here: K.held(), back: function () { list(t, '[data-to="' + c + '"]'); } }, leave(t, o)), t, c);
+    put(Object.assign(o, { here: K.held(), big: true }, leave(t, o)), t, c);
   }
-  function openAt(t, c) { if (!window.pkInfoSheet) return; if (c === 'list' || !(PLACE[t] && PLACE[t][c])) list(t); else place(t, c); }
   function wire(t) {
     var el = document.querySelector('.ds-info'); if (!el) return;
     el._plT = t; if (el._pl) return; el._pl = 1;
-    el.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-to]'); if (!b) return;
-      var to = b.getAttribute('data-to');
-      if (to.charAt(0) === '@') out(to.slice(1)); else place(el._plT, to);
-    });
-  }
-  function act() {
-    if (topic) { list(topic); return; }
-    var m = mode();
-    if (m === 'has') K.go('route:mine'); else if (m === 'order') K.go(K.tix('plan')); else { paint('days'); list('days'); }
+    el.addEventListener('click', function (e) { var b = e.target.closest('[data-to]'); if (!b) return; var to = b.getAttribute('data-to'); if (to.charAt(0) === '@') out(to.slice(1)); else place(el._plT, to); });
   }
 
-  /* ---------- touch: swipe the photo, tap the strip ---------- */
-  function press(el, fn) {
-    el.addEventListener('click', fn);
-    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); } });
+  /* ---------- the page: the shared Cover Page (0023) ---------- */
+  var page = null;
+  function answers(t) {
+    if (!t) return '<h2 class="cp-h pkp-head">What to plan</h2>' + rows(ORDER.map(function (k) { var x = T(k); return { ph: x.ph, pos: x.pos, t: NAME[k], g: x.g, s: x.sub, to: '#' + k }; }));
+    var L = LIST[t]();
+    return '<h2 class="cp-h pkp-head">' + HEAD[t] + '</h2>' + (L.lead ? '<p class="cp-l">' + nd(L.lead) + '</p>' : '') + L.html + window.pkCoverPage.questions(L.questions);
   }
-  function hook() {
-    each('.pl-cov-b', function (b) { press(b, function () { show(b.getAttribute('data-tp')); }); });
-    press($('.pl-cov-go'), act);
-    var C = $('.pl-cov'), x0 = 0, y0 = 0, on = 0, dx = 0, cur = null, nxt = null, to = '', W = 0;
-    function clear() { [cur, nxt].forEach(function (i) { if (i) { i.classList.remove('drag', 'go'); i.style.transform = ''; } }); cur = nxt = null; }
-    C.addEventListener('touchstart', function (e) {
-      on = 0; if (e.touches.length !== 1 || cur) return;
-      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; W = C.clientWidth;
-      if (x0 < 24 || x0 > W - 24) return; /* the phone's own back swipe lives at the edge */
-      on = 1; dx = 0;
-    }, { passive: true });
-    C.addEventListener('touchmove', function (e) {
-      if (!on) return;
-      dx = e.touches[0].clientX - x0; var dy = e.touches[0].clientY - y0;
-      if (on === 1) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { on = 0; return; } if (Math.abs(dx) < 10) return; on = 2; }
-      if (e.cancelable) e.preventDefault();
-      var i = ALL.indexOf(topic) + (dx < 0 ? 1 : -1), t = ALL[i];
-      if (nxt && t !== to) { nxt.classList.remove('drag'); nxt.style.transform = ''; nxt = null; }
-      to = t; cur = $('.pl-cov-ph.on'); cur.classList.add('drag');
-      if (t === undefined) { cur.style.transform = 'translate3d(' + dx * .22 + 'px,0,0)'; return; }
-      nxt = load(t); nxt.classList.add('drag');
-      cur.style.transform = 'translate3d(' + dx + 'px,0,0)'; nxt.style.transform = 'translate3d(' + (dx + (dx < 0 ? W : -W)) + 'px,0,0)';
-    }, { passive: false });
-    function end() {
-      if (on !== 2) { on = 0; return; } on = 0;
-      var ok = to !== undefined && Math.abs(dx) > Math.min(70, W * .2), t = to, d = dx;
-      [cur, nxt].forEach(function (i) { if (i) i.classList.add('go'); });
-      if (cur) cur.style.transform = ok ? 'translate3d(' + (d < 0 ? -W : W) + 'px,0,0)' : 'translate3d(0,0,0)';
-      if (nxt) nxt.style.transform = ok ? 'translate3d(0,0,0)' : 'translate3d(' + (d < 0 ? W : -W) + 'px,0,0)';
-      setTimeout(function () { if (ok) show(t); clear(); }, 230);
-    }
-    C.addEventListener('touchend', end); C.addEventListener('touchcancel', end);
-    C.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-      var t = ORDER[ORDER.indexOf(topic) + d]; if (!t) return; e.preventDefault(); show(t); var b = $('[data-tp="' + t + '"]'); if (b) b.focus();
+  function askOf(t) {
+    if (t) return gold(t);
+    var m = mode(); return m === 'has' ? ['Open My Pickathon', 'route:mine'] : m === 'order' ? ['Finish your order', K.tix('plan')] : ['Pick your days', K.tix('days')];
+  }
+  function build(el, t, c) {
+    page = window.pkCoverPage(el, {
+      topics: ALL.map(function (k) { var x = T(k), a = askOf(k); return { k: k, name: k ? NAME[k] : x.t, icon: svg(IC[k || 'basics']), ph: x.ph, pos: x.pos, alt: x.alt, gold: nd(x.g), text: nd(x.x), see: x.b, ask: [nd(a[0]), function () { leaveTo(a[1]); }], body: answers(k) }; }),
+      hide: [''], first: t, at: c === 'list' ? 'list' : 'cover',
+      onTopic: function (k) { topic = k; K.at(k, ''); }
+    });
+    topic = t;
+    el.firstChild.addEventListener('click', function (e) {
+      var b = e.target.closest('.cp-r[data-to]'); if (!b) return; var to = b.getAttribute('data-to');
+      if (to.charAt(0) === '@') leaveTo(to.slice(1)); else if (to.charAt(0) === '#') { page.toTop(); topic = to.slice(1); page.show(topic); K.at(topic, ''); } else place(topic, to);
     });
   }
+  /* off to another page: remember that the answers were open, so Back comes back to them and not to the photo */
+  function leaveTo(to) { if (page && page.where() === 'list') K.at(topic, 'list'); K.go(to); }
 
   return {
     draw: function (el, t, c) {
       if (ALL.indexOf(t) < 0) { t = ''; c = ''; }
-      var k = JSON.stringify(ALL.map(T)); /* prices or the order changed: draw the words again */
-      if (el !== root || k !== drawn || !el.querySelector('.pl-cov')) { root = el; drawn = k; el.innerHTML = pageHTML(); hook(); paint(t); }
-      else if (t !== topic) paint(t);
-      if (!t || !c || c === sheet) return;
-      if (K.held()) { openAt(t, c); return; }
-      /* a link or a round Back came here: put the topic under the sheet first, and open once the address has settled */
+      var k = JSON.stringify(ALL.map(function (x) { return [T(x), askOf(x), x && LIST[x]().html]; })); /* prices or the order changed: draw the words again */
+      if (el !== root || k !== drawn || !el.querySelector('.cp')) { var keep = el === root && page && topic === t && page.where() === 'list'; root = el; drawn = k; build(el, t, keep ? 'list' : c); }
+      else if (t !== topic) { topic = t; page.toTop(); page.show(t); if (c === 'list') page.toList(); }
+      if (!t || !c || c === 'list' || c === sheet) return;
+      if (K.held()) { place(t, c); return; }
+      /* a link or a round Back came here: put the topic under the card first, and open once the address has settled */
       sheet = c; K.at(t, '');
-      setTimeout(function () { if (root && document.contains(root) && topic === t && !document.querySelector('.ds-info.in')) openAt(t, c); }, 60);
+      setTimeout(function () { if (root && document.contains(root) && topic === t && !document.querySelector('.ds-info.in')) place(t, c); }, 60);
     }
   };
 };

@@ -8,6 +8,7 @@
      facts: [['Where', 'Lush Camp'], ...],               up to three, plain text
      photo: 'i/x.jpg', photoAlt: '', map: 'i/y.webp', mapAlt: '',
      questions: [['Where do tents go?', '<p>html</p>'], ...], openFirst: true,
+     big: true,                                          a first-level card (one place, or a form) that leads with its photo, nearly full screen, with an X
      html: '...',                                        anything else, for example a form (after the photo)
      back: function () {},                                a second level (one place from a list): the X becomes a back arrow in the same spot, and Back runs
                                                          this instead of closing. It calls open() again with the list. Two levels at most. This level grows on scroll
@@ -26,7 +27,7 @@
   function pic(src, alt, c) { return src ? '<img class="' + c + '" src="' + esc(src) + '" alt="' + esc(alt) + '" decoding="async">' : ''; }
   function body(o) {
     /* one place (the second level): nearly the whole screen, its photo edge to edge at the top with the name on it (Zale, Dec 26 01:05), then the words, the facts and the whole map */
-    var big = o.back && o.photo;
+    var big = (o.back || o.big) && o.photo;
     return (big ? '<div class="ds-info-hero">' + pic(o.photo, o.photoAlt, 'ds-info-photo') + '<h2 class="ds-info-title pkp-head" aria-hidden="true">' + esc(o.title) + '</h2></div>' : '') + (o.lead ? '<p class="ds-info-lead">' + esc(o.lead) + '</p>' : '') +
       (o.facts && o.facts.length ? '<div class="ds-info-facts">' + o.facts.slice(0, 3).map(function (f) { return '<div><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>' : '') +
       ((big ? o.map : o.photo || o.map) ? '<div class="ds-info-pics' + (!big && o.photo && o.map ? '' : ' one') + '">' + (big ? '' : pic(o.photo, o.photoAlt, 'ds-info-photo')) + pic(o.map, o.mapAlt, 'ds-info-map') + '</div>' : '') + (o.html || '') +
@@ -68,7 +69,7 @@
     try { s.querySelector('.ds-info-x').focus({ preventScroll: true }); } catch (e) {}
   }
   function foot(o) { sheet.querySelector('.ds-info-go').textContent = o.button || 'Done'; sheet._go = o.onButton || null; sheet._back = o.back || null; sheet._shut = o.onClose || null;
-    var x = sheet.querySelector('.ds-info-x'); x.classList.toggle('bk', !!o.back); sheet.classList.toggle('two', !!o.back); sheet.classList.toggle('hero', !!(o.back && o.photo)); sheet.classList.remove('past'); x.setAttribute('aria-label', o.back ? 'Back' : 'Close'); if (!o.back) sheet.classList.remove('tall'); }
+    var x = sheet.querySelector('.ds-info-x'); x.classList.toggle('bk', !!o.back); sheet.classList.toggle('two', !!o.back); sheet.classList.toggle('hero', !!((o.back || o.big) && o.photo)); sheet.classList.remove('past'); x.setAttribute('aria-label', o.back ? 'Back' : 'Close'); if (!o.back) sheet.classList.remove('tall'); }
   /* that Back was ours alone: a page's own pop-up underneath, or the router, must not act on it too */
   window.addEventListener('popstate', function (e) { if (!sheet) return;
     if (!e.state) { gone(); return; }   /* a new address (a link to another page), not a Back: the router needs it */

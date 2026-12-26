@@ -54,19 +54,6 @@
       E = S.eras || {},
       M = S.more || {},
       J = S.join || {};
-    o +=
-      '<section class="ab-hero"><img src="' +
-      esc(H.im) +
-      '" alt="' +
-      esc(H.alt) +
-      '" style="object-position:' +
-      focusOf(H.im) +
-      '" fetchpriority="high" decoding="async">' +
-      '<div class="ab-hx"><h1 class="ab-d ab-h1">' +
-      esc(H.t) +
-      '</h1><p class="ab-lede">' +
-      esc(H.x) +
-      '</p></div></section>';
     o += '<div class="ab-in">';
     o +=
       '<section class="ab-sec"><h2 class="ab-d ab-h2">' +
@@ -186,20 +173,6 @@
           })
           .join('') +
         '</ul></section>';
-    o +=
-      '<section class="ab-join"><h2 class="ab-d ab-h2">' +
-      esc(J.h) +
-      '</h2><p class="ab-jx">' +
-      esc(J.x) +
-      '</p>' +
-      (J.b
-        ? '<button type="button" class="pk-cta pri pl-btn ab-btn ab-go" data-ab-go="' +
-          esc(J.b[1]) +
-          '">' +
-          esc(J.b[0]) +
-          '</button>'
-        : '') +
-      '</section>';
     return o + '</div>';
   }
   var ERA_CH = ['before', 'home', 'again', 'last']; // Dec 2 (Zale: one job per page): each era card opens Our story at that chapter, so the history is told once
@@ -253,6 +226,9 @@
   function story() {
     return (site().data || {}).aboutStory || window.__pkAboutStory || null;
   }
+  /* a heart in a hand-cut house: the farm, and the people who build it */
+  var ICON =
+    '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 20 6l15 13M9 16v18h22V16"/><path d="M20 29.500l-5.200-5a3.100 3.100 0 0 1 4.400-4.400l.8.8.8-.8a3.100 3.100 0 0 1 4.400 4.400z"/></svg>';
   var root = null,
     lastKey = '';
   function sync() {
@@ -267,7 +243,31 @@
     if (el !== root || !el.firstChild || k !== lastKey) {
       root = el;
       lastKey = k;
-      el.innerHTML = html(S);
+      /* Dec 26 (Zale 02:26): the shared Cover Page (start/0023), like Plan your trip and Join us */
+      var H = S.hero || {},
+        J = S.join || {};
+      window.pkCoverPage(el, {
+        topics: [
+          {
+            k: 'about',
+            name: H.n || 'About',
+            icon: ICON,
+            ph: H.im,
+            pos: focusOf(H.im),
+            alt: H.alt,
+            gold: H.t,
+            text: H.x,
+            see: H.b || 'See our story',
+            ask: [
+              (J.b || [])[0] || 'Join us',
+              function () {
+                go((J.b || [])[1] || 'page:community');
+              },
+            ],
+            body: html(S),
+          },
+        ],
+      });
       [].forEach.call(el.querySelectorAll('p,li'), function (e) {
         e.classList.add('pk-krtk');
       });

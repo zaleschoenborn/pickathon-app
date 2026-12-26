@@ -9,7 +9,7 @@ window.__pkAboutStory = {
     x: 'It started in 1999 as a benefit for KBOO community radio, run by volunteers. People still build it.',
   },
   stands: {
-    h: 'What Pickathon stands for',
+    h: 'What we stand for',
     _src: "Zale, Nov 24 15:30: About holds only what no other page covers. Experiences live on Home and The Farm, discovery on Home and the Lineup, press quotes on Home. The three commitments are Zale's Nov 23 direction (a community festival; sustainable for everyone; good for artists, mutual benefit). Facts: KBOO 1999 (Festival History 9), dishes 2011 and Treeline 2017 to the veterans village (Festival History 8), more than once (Festival History), Will Oldham quote (Press source of truth, SPIN 2025). Words are drafts for Copy Review.",
     r: [
       {
@@ -19,7 +19,7 @@ window.__pkAboutStory = {
         im: 'i/hb-cherryhill-1.jpg',
         alt: 'The Cherry Hill neighborhood, built by students',
         go: 'page:community',
-        b: 'Get involved',
+        b: 'Join us',
       },
       {
         k: 'Sustainable',
@@ -92,6 +92,6 @@ window.__pkAboutStory = {
   join: {
     h: 'Be part of it',
     x: 'Work a shift, build a neighborhood, or bring your business.',
-    b: ['Get involved', 'page:community'],
+    b: ['Join us', 'page:community'],
   },
 };
