@@ -21,7 +21,7 @@ const state = p => p.evaluate(`(()=>{const S=${S};const s=S()[0];const e=(window
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const srv = arg('base', '') ? [null, arg('base')] : await require('./lib/serve')(path.join(__dirname, '..'));
-  const B = srv[1]; const b = await pw.chromium.launch(); const rows = [];
+  const B = srv[1]; const b = await pw.chromium.launch().catch(() => pw.chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })); const rows = [];
   for (const mode of arg('modes', 'app').split(',')) for (const [r, q, scr] of PAGES) { if (ONLY && !new RegExp(ONLY).test(r)) continue;
     for (const kind of ['short', 'update', 'killed']) {
       const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });

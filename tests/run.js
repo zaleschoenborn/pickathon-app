@@ -4,6 +4,7 @@
 //   --base=URL         test a served site instead of this checkout (default: serve the repo folder)
 //   --sizes=390x844,1440x900   --modes=tab,app   --only=regex (target ids)   --workers=2
 //   --prev=keys.json   mark issues not in a previous run as NEW (used by the morning task)
+//   --no-touch         skip the Farm touch check (tests/farm_touch.js, ~6 min; part of a plain run and --quick)
 //   --shots=ref|fail|none  ref (default) = reference screens for Design Studio + failures
 //   --speed=path/speed.json  fold in a separate speed run   --no-speed  skip the speed checks
 //   (a plain run, and --quick, also run the speed checks afterwards: tests/speed.js)
@@ -154,6 +155,8 @@ async function merge(dirs) { // combine parts run separately (e.g. sizes split a
   const q = combos.slice();
   await Promise.all(Array.from({ length: Math.min(WORKERS, q.length) }, async () => { while (q.length) { const [s, m] = q.shift(); log('start ' + s + ' ' + m); await runCombo(browser, base, targets, s, m, sink); log('done ' + s + ' ' + m); } }));
   if (!arg('no-rotate') && !ONLY && !arg('sizes') && !arg('no-speed')) { log('rotation check' + (QUICK ? ' (quick)' : '')); const { execFile } = require('child_process'); try { await new Promise((res, rej) => { const ch = execFile(process.execPath, [path.join(__dirname, 'rotate.js'), '--base=' + base, '--out=' + path.join(OUT, 'rotate')].concat(QUICK ? ['--quick'] : []), (e) => (e ? rej(e) : res())); ch.stdout && ch.stdout.pipe(process.stdout); ch.stderr && ch.stderr.pipe(process.stderr); }); const rr = JSON.parse(fs.readFileSync(path.join(OUT, 'rotate', 'results.json'), 'utf8')); rr.issues.forEach((i) => sink.issues.push(i)); sink.checked += rr.checked; } catch (e) { log('rotation check failed: ' + String(e.message).slice(0, 100)); } }
+  if (!arg('no-touch') && !ONLY && !arg('sizes') && ENGINE === 'chromium') { log('Farm touch check'); await new Promise((res) => { const ch = require('child_process').execFile(process.execPath, [path.join(__dirname, 'farm_touch.js'), '--base=' + base, '--out=' + path.join(OUT, 'farm_touch')], () => res()); ch.stdout && ch.stdout.pipe(process.stdout); ch.stderr && ch.stderr.pipe(process.stderr); }); /* Zale Dec 25 11:11: a handle that does not answer a pull must be found here */
+    try { const f = JSON.parse(fs.readFileSync(path.join(OUT, 'farm_touch', 'results.json'), 'utf8')); sink.checked += f.n; f.bad.forEach((m) => sink.issues.push({ id: 'hoods', kind: 'page', size: m.slice(0, 3) === '360' ? '360x740' : '390x844', mode: 'app', c: 'touch', m: m.slice(4).replace(/ \(.*\)$/, ''), s: '', shot: '' })); } catch (e) { log('Farm touch check failed to run: ' + String(e.message).slice(0, 100)); sink.issues.push({ id: 'hoods', kind: 'page', size: '390x844', mode: 'app', c: 'touch', m: 'the Farm touch check did not finish', s: '', shot: '' }); } }
   let speed = arg('speed') && fs.existsSync(arg('speed')) ? JSON.parse(fs.readFileSync(arg('speed'), 'utf8')) : null;
   if (!speed && !arg('no-speed') && !ONLY && !arg('sizes')) { log('speed checks' + (QUICK ? ' (quick: phone only)' : '')); process.argv.push('--out=' + OUT); speed = await require('./speed').run(browser, base, { targets, quick: QUICK }); }
   await browser.close(); if (server) server.close();

@@ -13,7 +13,14 @@ bash tests/sweep.sh a; bash tests/sweep.sh b; bash tests/sweep.sh c; bash tests/
                                    # with the last published sweep and published to qa-shots
 ```
 
-It serves this checkout on a local port, so it tests exactly what gh-pages will publish (the live github.io address is blocked from cloud sessions; a fresh gh-pages clone is the same files). Needs only Playwright (pre-installed in Claude sessions at /opt/npm-tools).
+The kit lives on `main`, the source branch (since Dec 25; gh-pages holds only the finished site and has no tests). Build the site first, once after cloning and after every change:
+
+```
+npm install esbuild@0.25.12 --prefix /tmp; pip install tinycss2
+python3 tools/places_r1/build.py && python3 tools/site_src.py build
+```
+
+It serves this checkout on a local port, so it tests exactly what the build publishes. Needs only Playwright (pre-installed in Claude sessions at /opt/npm-tools).
 
 Results land in `tests/out/<run>/` (not committed):
 - `issues.md`: one line per distinct problem (check, pages, sizes, what's wrong, screenshot). Paste the top of it into `photo-catalog/site_issues.md`.
@@ -21,6 +28,18 @@ Results land in `tests/out/<run>/` (not committed):
 - `shots/fail/<size>-<mode>/<page>.jpg` for each failure, `shots/ref/...` reference screens.
 
 Options: `--sizes=390x844,1440x900`, `--modes=tab|app|tab,app`, `--only=<regex on page ids>` (e.g. `--only='^act:'`), `--workers=4`, `--shots=ref|fail|none`, `--base=http://…` (test a served copy), `--prev=<old keys.json>` (mark NEW problems), `--merge=dirA,dirB` (join parts run separately, e.g. sizes split across sessions).
+
+## Touch, player and tickets checks (Dec 25)
+
+```
+node tests/farm_touch.js       # Farm cards answer a pull; guides open, with the player small too (6 min; also part of run.js)
+node tests/player.js           # real films with sound: every action after every other one, then fast tapping (45 min; --quick 12 min; --src=vimeo|youtube, --mash=30)
+node tests/gestures.js         # pulls, swipes, turns on the player (--quick 5 min)
+node tests/tickets_return.js   # an unfinished order opens on the step left; Back walks the steps
+node tests/smooth.js            # frames while scrolling, dragging and tapping, 12 pages, slow phone; run alone (10 min)
+node tests/fasttap.js          # switching pages fast; run alone, freezes are timed
+node tests/resume.js           # leaving the app and coming back (fails until Zale picks the time limit)
+```
 
 ## Screenshots for Design Studio
 
@@ -106,4 +125,4 @@ When Zale reports a bug, add an entry to `tests/rules.js` (id, why with date, an
 
 ## Morning run
 
-A scheduled task ("Site QA morning sweep", 4:41 am PT daily) clones gh-pages fresh, runs `tests/sweep.sh a`, `b` and `finish`, writes the result to `photo-catalog/site_issues.md`, and messages Zale only when something NEW breaks. `issues.md` ends with a short "Fixed since the last run" list.
+The scheduled task "Site QA morning sweep" (4:41 am PT) has been switched off since Dec 8. Its saved instructions still clone gh-pages; before it is turned on again they must clone `main` and build it first (see Run it).

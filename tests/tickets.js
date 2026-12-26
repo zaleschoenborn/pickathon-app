@@ -14,10 +14,10 @@ const log = (s) => { const l = new Date().toTimeString().slice(0, 8) + ' tickets
 const DEV = [['phone app', 390, 844, 'app'], ['phone tab', 390, 844, 'tab'], ['tablet tab', 820, 1180, 'tab'], ['desktop tab', 1440, 900, 'tab']];
 const D = ['dthu', 'dfri', 'dsat', 'dsun']; const COMBOS = []; for (let m = 1; m < 16; m++) COMBOS.push(D.filter((_, i) => m & (1 << i)));
 const c2 = (n) => Math.round(n * 100) / 100;
-(async () => { let s, base = arg('base'); if (!base) [s, base] = await serve(path.resolve(__dirname, '..')); const b = await pw.chromium.launch(); const bad = []; let n = 0, feed = '';
+(async () => { let s, base = arg('base'); if (!base) [s, base] = await serve(path.resolve(__dirname, '..')); const b = await pw.chromium.launch().catch(() => pw.chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })); const bad = []; let n = 0, feed = '';
   for (const [name, w, h, mode] of arg('quick') ? DEV.slice(0, 1) : DEV) {
     const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 1000, hasTouch: w < 1000, serviceWorkers: 'block' }); await c.addInitScript({ content: '(' + IP.initScript + ')("' + mode + '")' }); await FONTS.route(c); const sent = [];
-    await c.route(/pickathon\.com|stripe|paypal|squareup/i, (r) => { const q = r.request(); if (q.method() !== 'GET' || q.isNavigationRequest()) { sent.push(q.method() + ' ' + q.url() + ' ' + (q.postData() || '').slice(0, 300)); return r.abort(); } return r.continue(); });
+    await c.route(/pickathon\.com|railway\.app|stripe|paypal|squareup/i, (r) => { const q = r.request(); if (q.method() !== 'GET' || q.isNavigationRequest()) { sent.push(q.method() + ' ' + q.url() + ' ' + (q.postData() || '').slice(0, 300)); return r.abort(); } return r.continue(); });
     const p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(String(e.message).slice(0, 140)));
     const load = async () => { await p.goto(base, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(3500); await p.evaluate(IP.hook); await p.evaluate(() => { const x = [...document.querySelectorAll('[aria-label="Cookie choices"] button')].find((e) => /decline/i.test(e.textContent)); if (x) x.click(); }); };
     const open = async () => { await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); try { sessionStorage.setItem('pk27g', '1'); } catch (e) {} }); await load(); await p.evaluate(() => { window.__pkTk2.clear(); window.__app.reset('home'); window.__app.go('tickets'); }); await p.waitForTimeout(1300); };
