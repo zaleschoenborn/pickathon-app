@@ -1,0 +1,6 @@
+/* Ink for the words on a past summer's paper page (html.pk-ypp). On its own because it is switched off everywhere else: it reads ":not([class]) *", and with that
+   rule live every class change on <html>, on any page, made the phone restyle all 1,600 elements (90 to 200 ms on a mid-range phone). 0470 turns it on. Dec 26 */
+html.pk-yg.pk-ypp body #root#root#root#root#root#root#root#root#root#root#root#root#root#root main :is(.pk-pyl,.pk-lh-h,.pk-lgd li b,.pk-lgd li span,.pk-lgd-tot b,.pk-clsnote,.pk-shd,.pk-ev-h,.pk-sxy-t,.pk-sxy-ab,section.pk-pf>div:not([class]) *,section.pk-pf>p:not([class]) span:not(.pkp-mono),article>section:not([class]) h2,article>section:not([class]) blockquote,article>section:not([class]) summary,article>section:not([class]) details,article>section:not([class]) p) {
+  color: var(--yi) !important;
+  -webkit-text-fill-color: var(--yi) !important;
+}

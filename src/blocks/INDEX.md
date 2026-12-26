@@ -140,6 +140,7 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 | `styles/0410-pk-lnb-css.css` | first screen | Desktop header: the Lineup button's gold underline look. |
 | `styles/0430-pk-tn-css.css` | first screen | Then and now: one dot per music band, class on the chosen date (year_page.md, story card graphic). |
 | `styles/0480-pk-r3d-css.css` | first screen | Round 3, design batch B (Nov 12). |
+| `styles/0481-pk-ypp-ink.css` | first screen | Ink for the words on a past summer's paper page (html.pk-ypp). |
 | `styles/0500-pk-r3c-css.css` | first screen | pk-r3c (Round 3 batch C, Nov 12): Share, the status line, and the year wall (B8). |
 | `styles/0520-pk-cy-css.css` | first screen | Home "Live inside a temporary city of wonder" on every screen: the picked neighborhood's photo beside a strip of the real farm map (home_flow.md section 3; Zale, Nov 9: "I wanna see the new map come o |
 | `styles/0540-pk-yp-css.css` | first screen | year page poster hero (year_page.md "Poster hero") |
