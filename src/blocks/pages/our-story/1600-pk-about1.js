@@ -26,7 +26,7 @@
   function years() { var o = []; for (var y = 2026; y >= 1999; y--) if (y !== 2020 && y !== 2021) o.push(y); return o; }
   var BODY = {
     story: function (S) {
-      return head(S.eras.h) + rows(S.eras.r.map(function (k) { var e = D.eras[k]; return { icon: '<img src="i/yb/y' + e.badge + '.webp" alt="">', g: e.y, t: e.t, s: e.s, to: 'era:' + k }; })) +
+      return head(S.eras.h) + '<div class="pg-about-eras">' + rows(S.eras.r.map(function (k) { var e = D.eras[k]; return { icon: '<img src="i/yb/y' + e.badge + '.webp" alt="">', g: e.y, t: e.t, s: e.s, to: 'era:' + k }; })) + '</div>' + far(S.eras.go) +
         head(S.began.h, S.began.x) + rows(S.began.r) + far(S.began.go) +
         head(S.art.h, S.art.x) + '<div class="pg-about-wall">' + years().map(function (y) { return '<button type="button" data-to="route:past:y=' + y + '" aria-label="Pickathon ' + y + '">' + img('i/yb/y' + String(y).slice(2) + '.webp', '') + '<span aria-hidden="true">' + y + '</span></button>'; }).join('') + '</div>' +
         head(S.stands.h) + rows(S.stands.r);
@@ -34,7 +34,7 @@
     contact: function (S) { return head(S.h) + rows(S.r); },
     press: function (S) {
       return head(S.facts.h, S.facts.x) + facts(S.facts.r) +
-        head(S.quotes.h) + '<div class="pg-about-quotes">' + S.quotes.r.map(function (q) { return '<a href="' + esc(q[2]) + '" target="_blank" rel="noopener"><span><q>' + esc(q[0]) + '</q><small>' + esc(q[1]) + '</small></span><i class="cp-ra" aria-hidden="true"></i></a>'; }).join('') + '</div>' +
+        head(S.quotes.h) + '<div class="pg-about-quotes">' + S.quotes.r.map(function (q) { return '<a href="' + esc(q[2]) + '" target="_blank" rel="noopener"><span><q>' + esc(q[0]) + '</q><small>' + esc(q[1]) + ' ↗<em class="pg-about-vh"> (opens in a new tab)</em></small></span></a>'; }).join('') + '</div>' +
         head(S.awards.h) + rows(S.awards.r) +
         head(S.ideas.h) + rows(S.ideas.r) +
         head(S.photos.h, S.photos.x) + '<div class="pg-about-photos">' + S.photos.r.map(function (p) { return '<figure>' + img(p[0], p[1] + ', Pickathon ' + S.photos.y) + '<figcaption>' + esc(p[1]) + ', ' + S.photos.y + '<small>Photo: ' + esc(p[2]) + '</small></figcaption></figure>'; }).join('') + '</div>';
@@ -78,7 +78,12 @@
       window.pkInfoSheet.open({
         title: e.t, photo: e.ph, photoAlt: e.alt, big: !!e.ph, here: held,
         html: '<div class="ab1 pg-about-card">' + (e.art ? img(e.art[0], e.art[1]) : '') + facts(e.facts) + '<p>' + esc(e.x) + '</p>' + e.go.map(far).join('') + '</div>',
-        onClose: function () { if (busy) return; sheet = ''; at(topic, page && page.where() === 'list' ? 'list' : ''); }
+        onClose: function () {
+          if (busy) return; sheet = '';
+          if (!history.state) return; /* a typed address, not a Back: the router needs it as it is */
+          at(topic, page && page.where() === 'list' ? 'list' : '');
+          setTimeout(function () { var b = root && root.querySelector('[data-to="era:' + k + '"]'); if (b && !sheet) b.focus({ preventScroll: true }); }, 0);
+        }
       });
     } finally { busy = false; }
     sheet = k; at('story', k, true);
@@ -92,12 +97,16 @@
   }
 
   /* ---------- the page ---------- */
-  function show(t) { topic = t; page.toTop(); page.show(t); at(t, ''); }
+  function title() { setTimeout(function () { if (window.__pkRetitle) window.__pkRetitle(); }, 0); }
+  function show(t) { /* a row that leads to another topic lands on its answers */
+    topic = t; page.show(t); at(t, ''); page.toList(); title();
+    var h = root.querySelector('.cp-body h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
   function build(el, t, c) {
     page = window.pkCoverPage(el, {
-      topics: ORDER.map(function (k) { var S = D[k]; return { k: k, name: S.name, icon: ICON[k], ph: S.ph, pos: S.pos, alt: S.alt, gold: S.gold, text: S.text, see: S.see, ask: [S.ask[0], function () { go(S.ask[1]); }], body: BODY[k](S) }; }),
+      topics: ORDER.map(function (k) { var S = D[k], P = innerWidth >= 1024 && S.wide || S, up = innerWidth < 600 && innerHeight > innerWidth; return { k: k, name: S.name, icon: ICON[k], ph: up ? S.tall : P.ph, pos: up ? '50% 50%' : P.pos, alt: P.alt, gold: S.gold, text: S.text, see: S.see, ask: [S.ask[0], function () { go(S.ask[1]); }], body: BODY[k](S) }; }),
       first: t, at: c ? 'list' : 'cover',
-      onTopic: function (k) { topic = k; at(k, ''); }
+      onTopic: function (k) { topic = k; at(k, ''); title(); }
     });
     topic = t;
     el.firstChild.addEventListener('click', function (e) { var b = e.target.closest('[data-to]'); if (b && el.contains(b)) go(b.getAttribute('data-to')); });
@@ -112,7 +121,10 @@
     if (el !== root || !el.querySelector('.cp')) { root = el; build(el, t, c); }
     else if (t !== topic) { topic = t; page.toTop(); page.show(t); if (c) page.toList(); }
     if (!c || c === 'list' || c === sheet) return;
-    if (history.state && history.state.dsInfo) { era(c); return; }
+    if (history.state && history.state.dsInfo) { /* Back to an open card: the router puts the focus on the page's title, so bring it into the card */
+      era(c); setTimeout(function () { var x = document.querySelector('.ds-info.in .ds-info-x'); if (x && !x.closest('.ds-info').contains(document.activeElement)) x.focus({ preventScroll: true }); }, 150);
+      return;
+    }
     /* a shared link to a card: put the page under it first, and open once the address has settled */
     sheet = c; at(t, 'list');
     setTimeout(function () { sheet = ''; if (root && document.contains(root) && topic === t && !document.querySelector('.ds-info.in')) era(c); }, 60);
