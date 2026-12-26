@@ -183,7 +183,7 @@ window.__pkPlanCover = function (K) {
         html: rows([
           { b: 'woods', t: 'What’s a day like?', s: 'Stages, food and woods, on one map', to: '@route:hoods' },
           { b: 'pack', t: 'What to pack', s: 'A bottle, layers and a low chair', to: '@step:pack' },
-          { b: 'people', t: 'Can I work for my pass?', s: 'Volunteer, trade work or sell at the Market', to: '@page:volunteer' }
+          { b: 'people', t: 'Can I work for my pass?', s: 'Volunteer, trade work or sell at the Market', to: '@hash:#/get-involved?want=work' }
         ]),
         questions: [
           ['Is there food?', p('All weekend, from restaurants and kitchens. Some cook only for Pickathon. Water is free.')],
@@ -212,7 +212,7 @@ window.__pkPlanCover = function (K) {
       drive: function () { return { title: 'Drive and park', lead: 'The Welcome Lot has weekend and day parking. We’ll post the address before you come.', facts: [['Weekend', f('wpark')], ['One day', f('pthu') ? 'from ' + f('pthu') : ''], ['To the gate', 'A mile']], photo: 'i/pk-welcomelot-10.jpg', photoAlt: 'People boarding the yellow shuttle bus at the Welcome Lot', html: steps('arrive', 'drive') }; },
       shuttle: function () { return { title: 'MAX and the shuttle', lead: 'Ride the MAX Green Line to Lents Town Center, then our shuttle to the Farmhouse entrance.', facts: [['Per rider', f('shuttle')], ['12 and under', 'Free'], ['Your gear', 'Rides with you']], html: steps('arrive', 'shuttle') }; },
       bike: function () { return { title: 'Bike in', lead: 'About 11 miles from Reed College, mostly on flat paths.', facts: [['Bicycle Pass', 'Free'], ['Parking', 'Watched corral'], ['Your gear', 'Rides a truck']], html: steps('arrive', 'bike') }; },
-      drop: function () { return { title: 'Get dropped off', lead: 'At the Farmhouse entrance, 16581 SE Hagen Rd.', facts: [['Price', 'Free'], ['To the gate', 'You’re there']], map: 'i/tk7/map_farmhouse.webp', mapAlt: 'Map of the Farmhouse entrance', html: steps('arrive', 'drop') }; }
+      drop: function () { return { title: 'Get dropped off', lead: 'At the Farmhouse entrance, 16581 SE Hagen Rd.', facts: [['Price', 'Free'], ['To the gate', 'You’re there']], map: 'i/plan/map-drop.webp', mapAlt: 'Map of the Farmhouse entrance', html: steps('arrive', 'drop') }; }
     }
   };
 
