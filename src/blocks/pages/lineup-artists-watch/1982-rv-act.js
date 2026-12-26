@@ -24,7 +24,6 @@
       AL0 = d.actAlias || {};
     if (AL0[key]) key = AL0[key];
     try {
-      window.__pkYGa = yr;
     } catch (e) {}
     var a0 =
         archAll().filter(function (x) {

@@ -87,7 +87,6 @@ Small features that adjust the page after each render (fit text, crossfades, ban
 |---|---|---|
 | `touchups/0080-pk-tfw-js.js` | first screen | Year-tour photos: wide copies (i/tfw) on desktop, narrow (i/tf) elsewhere. |
 | `touchups/0300-pk-cn-js.js` | first screen | Creative Neighborhoods links (#pk-nh-cn [data-go]) open their page inside the app. |
-| `touchups/0470-pk-yg-js.js` | first screen | Year pages: picks readable text and button colors from each year's palette (contrast check). |
 | `touchups/0610-pk-sch-js.js` | first screen | F2: the Schedule day/kind bar sticks just under whatever top chrome is showing (header, ticket bar), measured, never hand-set |
 | `touchups/0740-thumb-bars-detect.js` | first screen | Finds black bars in video thumbnails and zooms the picture just enough to hide them. |
 | `touchups/0750-yt-thumb-fallback.js` | first screen | A missing large YouTube thumbnail falls back to the smaller one; window.PKFULL tells full sets from single songs. |
@@ -101,7 +100,6 @@ Small features that adjust the page after each render (fit text, crossfades, ban
 | `touchups/1020-pk-kg.js` | first screen | pk-kg |
 | `touchups/1030-pk-hr-js.js` | first screen | js |
 | `touchups/1380-pk-ovl-js.js` | first screen | Marks the page while a full-screen panel is open, so the page behind it stops scrolling. |
-| `touchups/1470-pk-act-play.js` | first screen | Nov 10: the big photo on an artist page is a small reel: the photo, then a still from each of the act's clips with where it was filmed (neighborhood seal), the year and the song. |
 | `touchups/1560-pk-g1-js.js` | first screen | Gate 1 fixes (Nov 12 2026): small DOM touch-ups the templates can't express. |
 | `touchups/1580-pk-y1-js.js` | first screen | Years package (Nov 12 2026): DOM touch-ups the templates can't express. |
 | `touchups/1670-pk-xfade.js` | first screen | Zale, Nov 19. |
@@ -127,7 +125,7 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 | `styles/0160-pk-bk2.css` | first screen | pk-bk2 |
 | `styles/0170-root.css` | first screen | The base look of the whole site: colors, type, header, tabs, cards and most page sections (the original stylesheet). |
 | `styles/0180-pk-yhero.css` | first screen | Second base layer: links, tap behavior, year heroes and many page sections; later fixes build on it. |
-| `styles/0240-pk-btns.css` | first screen | Round 3.5 (Design #7): year-page tab labels are ink on paper ("MUSIC" was cream on cream); the chosen tab keeps its gold underline |
+| `styles/0240-pk-btns.css` | first screen | Round 3.5 (Design #1-2): the artist play circle is centered on the IMAGE (its own wrapper), not the photo + name block; button styling unchanged |
 | `styles/0250-pk-noPill.css` | first screen | Nov 8 (Zale): the gold "Watch from Pickathon" pill is retired sitewide; videos carry a round play ring instead |
 | `styles/0260-pk-nh.css` | first screen | Nov 8 2026, design_studio-21 / home_flow.md: Home as one flow (hero with the season, three swipe rows, one quote, facts, closing) |
 | `styles/0270-pk-btn-nov14.css` | first screen | Speed (Design: Home for Site Build, Dec 6): each selector list below was one :is(...) rule; split so the browser can skip non-matching elements by class. |
@@ -142,11 +140,8 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 | `styles/0400-pk-tm-lineup.css` | first screen | artist pages in the Time Machine (Nov 13): ring on the hero, year headings, Years here. |
 | `styles/0410-pk-lnb-css.css` | first screen | Desktop header: the Lineup button's gold underline look. |
 | `styles/0430-pk-tn-css.css` | first screen | Then and now: one dot per music band, class on the chosen date (year_page.md, story card graphic). |
-| `styles/0480-pk-r3d-css.css` | first screen | Round 3, design batch B (Nov 12). |
-| `styles/0481-pk-ypp-ink.css` | first screen | Ink for the words on a past summer's paper page (html.pk-ypp). |
 | `styles/0500-pk-r3c-css.css` | first screen | pk-r3c (Round 3 batch C, Nov 12): Share, the status line, and the year wall (B8). |
 | `styles/0520-pk-cy-css.css` | first screen | Home "Live inside a temporary city of wonder" on every screen: the picked neighborhood's photo beside a strip of the real farm map (home_flow.md section 3; Zale, Nov 9: "I wanna see the new map come o |
-| `styles/0540-pk-yp-css.css` | first screen | year page poster hero (year_page.md "Poster hero") |
 | `styles/0550-pk-ayl-css.css` | first screen | the year's look on the artist page |
 | `styles/0560-pk-qafix-css.css` | first screen | QA fix Nov 13: shared pk-cta buttons are 50px tall on phone and tablet (below 1200px). |
 | `styles/0580-pk-asb-css.css` | first screen | design_studio-23 (1): Plan your trip page headings in Pickathon 2014 |
@@ -200,7 +195,6 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 | `styles/1530-pk-way-css.css` | first screen | the way-finder row (flow/wayfinder/plan.md). |
 | `styles/1550-pk-g1-css.css` | first screen | ==== Gate 1 fixes (Nov 12 2026). |
 | `styles/1570-pk-y1-css.css` | first screen | Years package (Nov 12 2026). |
-| `styles/1640-pk-sl-poster.css` | first screen | Year poster: dims the other classes when one class is picked. |
 | `styles/1660-pk-xfade-css.css` | first screen | pk-xfade |
 | `styles/1680-pk-pv-top.css` | first screen | Hides the preview controls once the page scrolls; fades the edges of Home's card rows on phones. |
 | `styles/1740-pk-brw-css.css` | first screen | Nov 29 (Zale, design_home): phone and tablet BROWSER header and menu. |
@@ -214,8 +208,6 @@ One folder per page group in src/pages.json: code and styles that load only when
 |---|---|---|
 | `pages/neighborhoods/0350-pk-hm-js.js` | with hood | Neighborhood page: the small farm map with this neighborhood lit (pan, zoom, labels). |
 | `pages/share-and-links/0420-pk-tm-js.js` | with explore | Full-page shell for year, artist, Lineup and Watch pages below 900 px: the round back arrow and the page's own top styles. |
-| `pages/past-summers/0450-pk-yg-css.css` | with years | each year's own dark ground on its year page and its artist pages (Zale, Nov 9 08:10: option B "year ground color"). |
-| `pages/past-summers/0460-pk-yart-css.css` | with years | year pages built from each year's own artwork (Zale, Nov 15): photo is the cover, the year's art frames it; generated by tools, 7 years |
 | `pages/share-and-links/0510-pk-r3c-js.js` | with explore | Round 3 batch C (Nov 12 2026). |
 | `pages/neighborhoods/0530-pk-cy-js.js` | with hood | Neighborhood page: map positions of each neighborhood and the "where it is" panel. |
 | `pages/player/0730-one-video-player-whole.js` | with player | One video player for the whole site (its own group since Dec 9; app/0729 stands in until it loads): every clip (links, cards, radio, year films, the farm map) opens here, embedded, over the page. |

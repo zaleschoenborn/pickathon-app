@@ -8414,7 +8414,6 @@ class Component extends DCLogic {
         window.__pkYB = d.yearBrand || {};
         window.__pkYL = d.yearLogo || {};
         window.__pkYR = d.yearRatings || {};
-        window.__pkYGa = '';
       } catch (e) {} /* year art globals other blocks read on every page */
       /* act: moved to 19NN-rv-act.js, runs at the last guard */
       if (R === 'act')
