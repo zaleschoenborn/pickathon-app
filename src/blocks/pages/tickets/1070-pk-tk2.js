@@ -1434,7 +1434,7 @@
   }
   function fineLine() {
     return (
-      '<b>All sales final.</b> Send a pass to a friend any time from My Pickathon. ' +
+      '<b>All sales final.</b> Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off. ' +
       (T.show.plans ? 'Orders over ' + money(T.planMin) + ' can be paid monthly. ' : '') +
       'Every price includes the ' +
       FEE * 100 +
@@ -3959,7 +3959,7 @@
     h +=
       '</div><aside class="tk-order" aria-label="Your order"><div class="tk-paper tk-osheet"><p class="tk-d tk-d-card">Your order</p><hr class="tk-rule2" style="margin:8px 0 4px"><ul class="tk-olines" id="tk-lines"></ul>' +
       '<p class="tk-otot" id="tk-otot" hidden><span>Total</span><b class="tk-num" id="tk-ototv"></b></p><p class="tk-oplan" id="tk-oplan" hidden></p>' +
-      '<button type="button" class="tk-pill tk-pill-gold" id="tk-ogo" data-act="go" hidden></button><p class="tk-fine" id="tk-ofine" hidden><b>All sales final.</b> Send a pass to a friend any time from My Pickathon.</p></div></aside></div>';
+      '<button type="button" class="tk-pill tk-pill-gold" id="tk-ogo" data-act="go" hidden></button><p class="tk-fine" id="tk-ofine" hidden><b>All sales final.</b> Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.</p></div></aside></div>';
     h += '</div>';
     h +=
       '<div class="tk-bar" id="tk-bar" hidden role="region" aria-label="Order total"><button type="button" class="tk-bar-sum" id="tk-barsum" data-act="sheet" aria-haspopup="dialog"><span id="tk-bart"></span><small><span id="tk-barfee"></span>' +
@@ -4754,7 +4754,7 @@
         money(t.total) +
         '</b></p>' +
         (hasPlan(t) ? '<p class="tk-oplan">Or pay over time: ' + planLine(t.total) + '.</p>' : '') +
-        '<p class="tk-fine"><b>All sales final.</b> Send a pass to a friend any time from My Pickathon.</p></div>' +
+        '<p class="tk-fine"><b>All sales final.</b> Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.</p></div>' +
         '<button type="button" class="tk-pill ' +
         go.c +
         ' tk-sheet-go" data-sheetgo>' +

@@ -74,6 +74,8 @@
             paymentMethodId: c.paymentMethodId || null,
             subscribe: !!request.subscribe,
             plan: !!request.plan,
+            termsAcceptedAt: request.termsAcceptedAt || null,
+            paymentPlanTermsAcceptedAt: request.paymentPlanTermsAcceptedAt || null,
           };
           return call('POST', url, body).then(function (r) {
             if (r._status === 402 && r.actionRequired) {
@@ -269,6 +271,11 @@
               if (h && !/Nothing/.test(h.textContent)) h.hidden = !any;
             });
             express.on('click', function (e) {
+              // Dec 26: no wallet sheet until the terms boxes are ticked
+              if (window.__pkCheckout && !window.__pkCheckout.agreed()) {
+                if (e.reject) e.reject();
+                return;
+              }
               e.resolve({ billingAddressRequired: true, emailRequired: true });
             });
             express.on('confirm', function (e) {

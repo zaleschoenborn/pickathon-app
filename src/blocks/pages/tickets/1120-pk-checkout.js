@@ -16,7 +16,7 @@
                 lines: [{ name: '3-Day Pass', quantity: 2, price: 92000 }], fee: 5125, total: 107625 }          optional, in cents; when present the page prints these, not its own
    get(id)               -> order      after a reload or a sleeping phone; status 'held' | 'expired' | 'completed' | 'gone'
    recover(id)           -> order      the hold ended: a new order made from the old one (recoveredOrderId = id), with a fresh expiresAt
-   complete(id, request) -> result     pay
+   complete(id, request) -> result     pay (request also carries termsAcceptedAt and paymentPlanTermsAcceptedAt, ISO times; the plan one is null when paying in full)
      request  { buyer: { email, first, last, address }, paymentMethodId: null, plan: false, code: '', subscribe: false }   paymentMethodId comes from Stripe (elements.submit, then createPaymentMethod);
               first, last and address { line1, line2, city, state, postal_code, country } come from Stripe's Address Element (#pk-stripe-address)
      result   on a wallet whose address is incomplete: { ok: false, address: true }; a sold-out pass while holding: start() resolves { soldOut: true }
@@ -172,10 +172,126 @@ if (!window.pkOrders)
   var esc = K.esc,
     ic = K.ic;
   var TERMS =
-    'All sales are final. Your passes are tied to the event dates and cannot be refunded. If an event date changes or Pickathon cancels, we will email you with your options. Passes can be transferred to a friend from My Pickathon.';
+    'All sales are final. Your passes are tied to the event dates and cannot be refunded. If an event date changes or Pickathon cancels, we will email you with your options. Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.';
   var PLANTERMS =
-    'A Pickathon Payment Plan splits your total into a first payment today and monthly payments after that, charged to the card you enter here. Your passes are issued when the plan is complete. Missed payments can cancel the order.' +
-    (K.lastBy && K.lastBy() ? ' Every payment is made' + K.lastBy().replace(', finishing', '') + '.' : '');
+    'A Pickathon Payment Plan splits your total into a first payment today and monthly payments after that, charged to the card you enter here. Your passes are issued when the plan is complete. Missed payments can cancel the order, and payments already made aren’t refunded, except where the law requires it.';
+  /* Dec 26 (Zale: buyers must agree to the terms before they pay). Two required boxes, never ticked for the buyer and never kept
+     between visits: the ticket terms (every order, free ones too) and, on Pay over time, the payment plan. S.ok holds the time each was
+     ticked; pay sends both to the ticket system. The words "ticket terms" open the full text in a sheet: X, Escape, a tap outside and Back
+     close it, and "I agree" there ticks the box. The ticket system's own terms are shown when it sends them (terms, planTerms). */
+  var FULLTERMS = 'https://pickathon.com/terms/';
+  function needs() {
+    var m = [];
+    if (O.hasPlan && S.plan === '1' && !S.ok.plan) m.push('plan');
+    if (!S.ok.terms) m.push('terms');
+    return m;
+  }
+  function planWords() {
+    var p = planSched();
+    return p
+      ? ': <b>' + p.first + ' today</b>, then ' + p.rows.length + ' monthly payment' + (p.rows.length > 1 ? 's' : '') + ' charged to the same card.'
+      : ': the first payment today, the rest charged monthly to the same card.';
+  }
+  function agreeBox(k) {
+    var plan = k === 'plan';
+    return (
+      '<div class="co-agree" id="co-ag-' +
+      k +
+      '"' +
+      (plan && S.plan !== '1' ? ' hidden' : '') +
+      '><label class="co-ag"><input type="checkbox" id="co-ok-' +
+      k +
+      '" name="ok-' +
+      k +
+      '" required aria-required="true" aria-describedby="co-age-' +
+      k +
+      '"' +
+      (S.ok[k] ? ' checked' : '') +
+      '><span>I agree to the <button type="button" class="tk-tlink" data-a="read-' +
+      k +
+      '" aria-haspopup="dialog">' +
+      (plan ? 'payment plan' : 'ticket terms') +
+      '</button>' +
+      (plan
+        ? '<span id="co-planw">' + planWords() + '</span><small>Missed payments can cancel the order, and payments already made aren’t refunded.</small>'
+        : '. <b>All sales are final.</b>') +
+      '</span></label><p class="co-ag-e" id="co-age-' +
+      k +
+      '" role="alert" hidden></p></div>'
+    );
+  }
+  function setOk(k, on) {
+    S.ok[k] = on ? new Date().toISOString() : '';
+    var i = $('#co-ok-' + k);
+    if (i) {
+      i.checked = !!on;
+      i.setAttribute('aria-invalid', 'false');
+    }
+    if (on) agreeErr(k, false);
+  }
+  function agreeErr(k, on) {
+    var d = $('#co-ag-' + k),
+      e = $('#co-age-' + k),
+      i = $('#co-ok-' + k);
+    if (!d) return;
+    d.classList.toggle('is-err', on);
+    e.hidden = !on;
+    e.textContent = on ? (k === 'plan' ? 'Tick this box to pay over time.' : O.free ? 'Tick the box to get your passes.' : 'Tick the box to pay.') : '';
+    i.setAttribute('aria-invalid', on ? 'true' : 'false');
+  }
+  /* true when every box is ticked; otherwise marks each one missing and takes the buyer to the first */
+  function agreed(quiet) {
+    if (!S || !root) return false;
+    var m = needs();
+    ['plan', 'terms'].forEach(function (k) {
+      agreeErr(k, m.indexOf(k) > -1);
+    });
+    if (m.length && !quiet) {
+      try {
+        $('#co-ag-' + m[0]).scrollIntoView({ block: 'center' });
+        $('#co-ok-' + m[0]).focus({ preventScroll: true });
+      } catch (e) {}
+    }
+    return !m.length;
+  }
+  var reading = false;
+  function readTerms(k) {
+    var plan = k === 'plan',
+      own = plan ? S.planTerms : S.terms,
+      t = plan ? 'Payment plan' : 'Ticket terms',
+      p = plan ? planSched() : null,
+      h =
+        '<div class="tk-sheet-top"><h2 class="tk-d tk-d-card" tabindex="-1" data-focus>' +
+        t +
+        '</h2><button type="button" class="tk-sheet-x" data-close aria-label="Close">' +
+        ic('x') +
+        '</button></div><div class="co-read">';
+    if (p)
+      h +=
+        '<p><b>' + p.first + '</b> today, then ' +
+        p.rows
+          .map(function (r) {
+            return '<b>' + r.amt + '</b> on ' + r.d;
+          })
+          .join(', ') +
+        '.</p>';
+    h += String(own || (plan ? PLANTERMS : TERMS))
+      .split(/\n\s*\n/)
+      .map(function (x) {
+        return '<p>' + esc(x.trim()).replace(/\n/g, '<br>') + '</p>';
+      })
+      .join('');
+    if (!plan && !own) h += '<p><a href="' + FULLTERMS + '" target="_blank" rel="noopener">Read the full terms on pickathon.com</a></p>';
+    h +=
+      '</div><button type="button" class="tk-pill tk-pill-cream tk-sheet-go" data-close' +
+      (S.ok[k] ? '>Done' : ' data-agree>I agree') +
+      '</button>';
+    var sh = K.sheet(h, t);
+    reading = true;
+    sh.addEventListener('click', function (e) {
+      if (S && e.target.closest && e.target.closest('[data-agree]')) setOk(k, true);
+    });
+  }
   function app() {
     return window.comp || window.__pkApp || null;
   }
@@ -349,11 +465,11 @@ if (!window.pkOrders)
             '</div>'
           );
         })() +
-        'The first payment is today on the card below; the rest come out of the same card on the 21st of each month, with an email reminder before each. Pay off the rest early any time.</div>';
+        'The first payment is today on the card below; the rest come out of the same card on the 21st of each month, with an email reminder before each. Pay off the rest early any time.</div>' +
+        agreeBox('plan');
+    h += agreeBox('terms');
     h +=
-      '<section aria-labelledby="co-h-p"' +
-      (O.hasPlan ? ' style="margin-top:22px"' : '') +
-      '><h2 class="tk-d tk-d-label co-h2" id="co-h-p">' +
+      '<section aria-labelledby="co-h-p" style="margin-top:22px"><h2 class="tk-d tk-d-label co-h2" id="co-h-p">' +
       (O.free ? 'Nothing to pay' : 'Fastest: Apple Pay or Google Pay') +
       '</h2>';
     h +=
@@ -403,15 +519,7 @@ if (!window.pkOrders)
         '><span><b>Stripe card field</b>Card number, expiry and security code.<br>Loaded from Stripe. Card details never touch pickathon.com.<br>Stripe shows its own errors inside this field.</span></div></section>';
     h += '<button class="tk-pill tk-pill-gold co-pay" type="submit" id="co-pay"></button>';
     h +=
-      '<p class="tk-fine"><b>All sales final.</b> Send a pass to a friend any time from My Pickathon. By paying you agree to the <button type="button" class="tk-tlink" data-a="terms" aria-expanded="false" aria-controls="co-terms">ticket terms</button><span id="co-planterms-l"' +
-      (O.hasPlan && S.plan === '1' ? '' : ' hidden') +
-      '> and the payment plan terms</span>.</p>';
-    h +=
-      '<div class="co-terms" id="co-terms" hidden><p>' +
-      esc(TERMS) +
-      '</p>' +
-      (O.hasPlan ? '<p style="margin-top:8px">' + esc(PLANTERMS) + '</p>' : '') +
-      '</div>';
+      '<p class="tk-fine">Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.</p>';
     h += '</form></div>';
     return h;
   }
@@ -584,6 +692,9 @@ if (!window.pkOrders)
       holdFailed();
       return;
     }
+    if (r.terms) S.terms = r.terms;
+    if (r.planTerms) S.planTerms = r.planTerms;
+    var was = O.totalS;
     S.orderId = r.id;
     S.exp = Date.parse(r.expiresAt);
     S.failed = false;
@@ -610,6 +721,12 @@ if (!window.pkOrders)
         K.guard(root);
       }
       $('#co-pay').textContent = payLabel();
+      var pw = $('#co-planw');
+      if (pw && O.totalS !== was) {
+        // the ticket system's total is not the one the buyer agreed to: say the new amount and ask again
+        pw.innerHTML = planWords();
+        setOk('plan', false);
+      }
     }
     keep();
     tick();
@@ -675,6 +792,15 @@ if (!window.pkOrders)
       $('#co-' + r[0]).setAttribute('aria-invalid', ok ? 'false' : 'true');
       if (!ok) bad.push(r);
     });
+    if (!agreed(bad.length > 0)) {
+      if (!bad.length) {
+        $('#co-errsum').hidden = true;
+        return false;
+      }
+      needs().forEach(function (k) {
+        bad.push(['ok-' + k, k === 'plan' ? 'Agree to the payment plan' : 'Agree to the ticket terms']);
+      });
+    }
     var e = $('#co-errsum');
     e.hidden = !bad.length;
     if (bad.length) {
@@ -822,6 +948,8 @@ if (!window.pkOrders)
       plan: S.plan === '1' && !!O.hasPlan,
       code: String(($('#co-code') || {}).value || '').trim(),
       subscribe: !!S.v.subscribe,
+      termsAcceptedAt: S.ok.terms,
+      paymentPlanTermsAcceptedAt: O.hasPlan && S.plan === '1' ? S.ok.plan : null,
     };
     var pr;
     try {
@@ -917,6 +1045,15 @@ if (!window.pkOrders)
     }
   }
   function onPop() {
+    if (reading && document.querySelector('.tk-scrim .co-read')) {
+      // Back while reading the terms closes them, not Checkout
+      reading = false;
+      K.closeSheet();
+      try {
+        history.pushState({ pk: (history.state && history.state.pk) || 1, co: 1 }, '');
+      } catch (e) {}
+      return;
+    }
     close(true, true);
   }
   function onKey(e) {
@@ -945,6 +1082,7 @@ if (!window.pkOrders)
       return;
     }
     if (a === 'testwallet') {
+      if (!agreed()) return;
       var em = $('#co-email');
       if (em && !em.value) em.value = 'you@example.com';
       var fm = root.querySelector('form');
@@ -981,11 +1119,9 @@ if (!window.pkOrders)
         : 'Preview: the ticket system checks codes when checkout goes live. Your total updates here if it applies.';
       return;
     }
-    if (a === 'terms') {
-      var tm = $('#co-terms'),
-        o = tm.hidden;
-      tm.hidden = !o;
-      b.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if (a === 'read-terms' || a === 'read-plan') {
+      e.preventDefault(); // inside the box's label: reading never ticks it
+      readTerms(a.slice(5));
       return;
     }
     if (a === 'mine' || a === 'trip') {
@@ -1006,11 +1142,15 @@ if (!window.pkOrders)
       keep();
       return;
     }
+    if (/^ok-/.test(e.target.name)) {
+      setOk(e.target.name.slice(3), e.target.checked);
+      return;
+    }
     if (e.target.name === 'plan') {
       S.plan = e.target.value;
       keep();
       $('#co-pay').textContent = payLabel();
-      var l = $('#co-planterms-l');
+      var l = $('#co-ag-plan');
       if (l) l.hidden = S.plan !== '1';
       var sc = $('#co-sched');
       if (sc) sc.hidden = S.plan !== '1';
@@ -1051,6 +1191,7 @@ if (!window.pkOrders)
       failed: false,
       orderId: '',
       exp: 0,
+      ok: { terms: '', plan: '' },
     };
     root = document.createElement('div');
     root.id = 'pk-co';
@@ -1121,6 +1262,9 @@ if (!window.pkOrders)
     tick();
   });
   window.__pkCheckout = {
+    agreed: function () {
+      return agreed();
+    }, // the wallet buttons ask before they open Apple Pay or Google Pay
     open: function (order) {
       open(order, false);
     },

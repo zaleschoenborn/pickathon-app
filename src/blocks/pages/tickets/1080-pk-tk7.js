@@ -2734,7 +2734,7 @@
       '</button><p class="t7-fine">' +
       (U.door === 'trip'
         ? 'Prices include the 5% fee and can change between sale rounds.'
-        : 'All sales final. Send a pass to a friend any time from My Pickathon.') +
+        : 'All sales final. Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.') +
       '</p></div>' +
       (buy
         ? '<button type="button" class="t7-link t7-wkl" data-a="wknd" style="display:block;width:100%;margin-top:14px;text-align:left">Your weekend: what to pack, getting there and home <span aria-hidden="true">›</span></button>'
@@ -3633,7 +3633,7 @@
             ['Who needs a pass?', ['Everyone 13 and up. Kids 12 and under come free with you.', 'Every order needs at least one adult.']],
             ['What do teens get?', ['Teens 13 to 17 get the weekend at the teen price, ' + M('teen') + ', half the 4-Day. There is no teen price on day or 2-Day tickets.']],
             ['Is it good for kids?', ['Kids are welcome, and 12 and under come free. Coyote is the family home base, with kids camp, games and a stage of their own.']],
-            ['Can I send a pass to someone?', ['Yes, any time from My Pickathon. The pass moves once your friend accepts it by email, and until then you can take it back. All sales are final.']],
+            ['Can I send a pass to someone?', ['Yes, from My Pickathon. On a payment plan, you can send it once it’s paid off. The pass moves once your friend accepts it by email, and until then you can take it back. All sales are final.']],
           ],
           stay: [
             ['Do I have to camp?', ['No. Pick Stay nearby, sleep in a bed and come in each day.']],
@@ -3661,7 +3661,7 @@
           ].concat(plan8 ? [['Can I pay in installments?', ['Yes, while the payment plan is offered: ' + plan8 + '.']]] : []).concat([
 
             ['Do I print anything?', ['No. Your passes are in My Pickathon. Bring ID in August.']],
-            ['Can I get a refund?', ['All sales are final. If plans change, send a pass to a friend from My Pickathon.']],
+            ['Can I get a refund?', ['All sales are final. If plans change, send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.']],
             ['Is it accessible?', ['ADA campsites, ADA parking and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome. Email info@pickathon.com two weeks ahead for anything else.']],
           ]),
         },
@@ -4782,7 +4782,7 @@
       (w === 'sale' ? 'Card, Apple Pay or Google Pay.' + (o.hasPlan && o.plan ? ' Or pay over time: <b>' + esc(o.plan) + '</b>.' : '') + ' ' : '') +
       (U.door === 'trip'
         ? 'Prices include the 5% fee and can change between sale rounds.'
-        : 'All sales final. Send a pass to a friend any time from My Pickathon.') +
+        : 'All sales final. Send a pass to a friend from My Pickathon. On a payment plan, you can send it once it’s paid off.') +
       '</p>'
     );
   }
