@@ -3592,6 +3592,21 @@ html.pkgl-on #pkgl#pkgl#pkgl .pkgl-card .pkgl-emb>button.pkgl-at{border-color:va
 html.pkgl-on #pkgl#pkgl#pkgl .pkgl-card .pkgl-emb>button.pkgl-at .pkgl-em{background:var(--ds-gold)!important}
 html:not(.pkgl-front) #pkgl#pkgl .pkgl-cap{top:auto!important;right:auto!important;width:auto!important;max-width:256px;text-align:left;font-size:15px!important;white-space:normal!important;pointer-events:none}
 
-/* Dec 26: the Welcome Lot and the Farmhouse: one line and the way to Plan your trip */
-#pkgl .pkgl-arr p{margin:0;padding:18px 20px 16px;font:400 16px/1.45 var(--ds-font);color:var(--ds-text)}
-#pkgl .pkgl-arr button{min-height:50px;margin:0 20px 28px;padding:0 24px;border:1.5px solid rgba(242,237,227,.5);border-radius:6px;background:none;color:var(--ds-text);font:700 15px/1.1 var(--ds-font);cursor:pointer}
+/* Dec 26: the Farm's fact lists (arriving, staying, practices, mission, the bar), style A (Zale 09:21): the schedule's row above does the work; only what a price, an icon, a partner's name, notes and buttons need is here */
+#pkgl .pkgl-frow{box-sizing:border-box;cursor:default}
+#pkgl .pkgl-frow .pkgl-rt em,#pkgl .pkgl-frow .pkgl-rt u{display:block;text-decoration:none;font:700 15px/1.25 var(--ds-font);font-style:normal;color:var(--ds-gold)}
+#pkgl .pkgl-frow .pkgl-rt a{display:inline-block;margin:-10px 0;padding:10px 0;color:var(--ds-gold);text-decoration:underline;text-underline-offset:3px}
+#pkgl .pkgl-frow .pkgl-fat{position:absolute;left:9px;bottom:8px;z-index:1;font:600 14px/1 var(--ds-font);font-style:normal;color:var(--ds-text)}
+#pkgl .pkgl-fti{display:grid;place-items:center;background:var(--ds-bg-raised);color:var(--ds-gold)}
+#pkgl .pkgl-fti::after{display:none}
+#pkgl .pkgl-fti svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#pkgl .pkgl-ln{padding:14px 20px;border-top:1px solid rgba(242,237,227,.1)}
+#pkgl .pkgl-ln strong{display:block;font:700 18px/1.15 var(--ds-font);color:var(--ds-text)}
+#pkgl .pkgl-ln small{display:block;margin-top:5px;font:500 15px/1.4 var(--ds-font);color:var(--ds-text-2)}
+#pkgl .pkgl-lnn{margin:0;padding:16px 20px 4px;border-top:1px solid rgba(242,237,227,.1);font:400 15px/1.45 var(--ds-font);color:var(--ds-text-2)}
+#pkgl .pkgl-l0{margin-top:-10px;padding-top:0;border-top:0}
+#pkgl .pkgl-btns{display:flex;gap:10px;padding:14px 20px 28px}
+#pkgl .pkgl-btns button{flex:1;min-height:50px;border:1.5px solid rgba(242,237,227,.5);border-radius:6px;background:none;color:var(--ds-text);font:700 15px/1.1 var(--ds-font);cursor:pointer}
+#pkgl .pkgl-btns .g{border-color:var(--ds-gold);background:var(--ds-gold);color:var(--ds-text-on-gold)}
+/* a practice's name is longer than a neighborhood's: on a computer's square tile it takes two lines */
+@media (min-width:900px){html.pkgl-on #pkgl#pkgl .pkgl-emb button[data-glk^="pr-"]:not(#pkz)::after{white-space:normal;text-align:center;line-height:1.1}}
