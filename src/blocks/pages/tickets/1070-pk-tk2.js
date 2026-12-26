@@ -2080,7 +2080,7 @@
         southcamp: [
           [
             'Van Camp by the Gate',
-            'Car, van and RV camping in the South Lot, with the shuttle and ticketing right there.',
+            'Car, van and RV camping by the Farmhouse entrance, with the shuttle and ticketing right there.',
           ],
         ],
       },
@@ -2327,7 +2327,7 @@
         wildcamp: 'Big trees and a hillside of tents: camp deep in the forest, a short walk from the stages.',
         lushcamp: 'Giant ferns and leafy shade: wake up under a green canopy.',
         willowcamp: 'Car, van and RV camping: sleep in your rig and walk in to the music.',
-        southcamp: 'Car, van and RV camping in the South Lot, with the shuttle and ticketing close by.',
+        southcamp: 'Car, van and RV camping by the Farmhouse entrance, with the shuttle and ticketing close by.',
       },
     },
     XPLH = {
@@ -3915,7 +3915,7 @@
         per('shuttle', 'a rider')
       ) +
       opt('tk-go', 'bike', '<span class="tk-opt-e"></span>', 'Bike', 'Staffed bike parking at the farm.', 'Free') +
-      opt('tk-go', 'drop', emblem('southcamp'), 'Dropped off', 'Rideshare or a friend, at the South Lot.', 'Free') +
+      opt('tk-go', 'drop', emblem('southcamp'), 'Dropped off', 'Rideshare or a friend, at the Farmhouse entrance.', 'Free') +
       opt(
         'tk-go',
         'later',

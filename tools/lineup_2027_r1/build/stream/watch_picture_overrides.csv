@@ -182,3 +182,243 @@ VID-004415,Wand,catalog photo of the session listing (photo_catalog-123..125),to
 VID-004403,Overcoats,catalog photo of the session listing (photo_catalog-123..125),tools/lineup_2027_r1/posters/wp_cat_PHO-0007749.jpg,PHO-0007749,50% 40%,56% 27%,,photo_catalog,2026-12-10, | tall crop from faces
 VID-004351,Karl Blau,catalog photo of the session listing (photo_catalog-123..125),tools/lineup_2027_r1/posters/wp_cat_PHO-0007583.jpg,PHO-0007583,50% 40%,50% 40%,,photo_catalog,2026-12-10,
 VID-001261,Chef John Gorham,catalog photo of the session listing (photo_catalog-123..125),tools/lineup_2027_r1/posters/wp_cat_PHO-0004082.jpg,PHO-0004082,50% 40%,37% 18%,,photo_catalog,2026-12-10,"portrait, not the session | tall crop from faces"
+VID-004993,Steve Gunn,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0005045.jpg,PHO-0005045,82% 40%,82% 40%,5616x3744,photo_picks.py,2026-12-25,B same place
+VID-000310,Dr. Dog,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0054676.jpg,PHO-0054676,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,A same set
+VID-000705,Marco Benevento,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056011.jpg,PHO-0056011,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,B same place
+VID-007834,Caleb Klauder & Reeb Willms,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003070.jpg,PHO-0003070,0% 40%,0% 40%,5760x3840,photo_picks.py,2026-12-25,A same set
+VID-002084,Mercury,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0048579.jpg,PHO-0048579,68% 40%,68% 40%,4000x3000,photo_picks.py,2026-12-25,B same place
+VID-005900,Sam Cohen,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001466.jpg,PHO-0001466,86% 40%,86% 40%,1920x1282,photo_picks.py,2026-12-25,B same place
+VID-005973,Edna Vazquez,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001396.jpg,PHO-0001396,54% 40%,54% 40%,1920x1278,photo_picks.py,2026-12-25,B same place
+VID-005026,Sunflower Bean,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0004917.jpg,PHO-0004917,5% 40%,5% 40%,4608x3456,photo_picks.py,2026-12-25,B same place
+VID-004398,Colter Wall,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0007162.jpg,PHO-0007162,16% 40%,16% 40%,6000x4000,photo_picks.py,2026-12-25,B same place
+VID-007817,Giant³ Sand,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002113.jpg,PHO-0002113,80% 40%,80% 40%,6016x4016,photo_picks.py,2026-12-25,B same place
+VID-007818,Grandparents,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001761.jpg,PHO-0001761,7% 40%,7% 40%,6016x4016,photo_picks.py,2026-12-25,B same place
+VID-005020,My Bubba,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055581.jpg,PHO-0055581,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,A same set
+VID-004476,Broken Social Scene,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0007056.jpg,PHO-0007056,20% 40%,20% 40%,4000x2669,photo_picks.py,2026-12-25,B same place
+VID-007918,Thee Sinseers,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0022149.jpg,PHO-0022149,100% 40%,100% 40%,4200x2363,photo_picks.py,2026-12-25,A same set
+VID-002129,El Khat,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0047393.jpg,PHO-0047393,3% 40%,3% 40%,4200x2789,photo_picks.py,2026-12-25,B same place
+VID-005012,Cat Hoch,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0004897.jpg,PHO-0004897,100% 40%,100% 40%,6016x4016,photo_picks.py,2026-12-25,B same place
+VID-001483,The Marías,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0012635.jpg,PHO-0012635,99% 40%,99% 40%,6720x4480,photo_picks.py,2026-12-25,B same place
+VID-007890,Frank Fairfield,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0014062.jpg,PHO-0014062,50% 30%,50% 30%,2794x4200,photo_picks.py,2026-12-25,A same set
+VID-000315,Frank Fairfield,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000188.jpg,PHO-0000188,1% 40%,1% 40%,1200x800,photo_picks.py,2026-12-25,C same year
+VID-000319,Fruit Bats,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000218.jpg,PHO-0000218,0% 40%,0% 40%,3000x2000,photo_picks.py,2026-12-25,C same year
+VID-000329,Langhorne Slim,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000185.jpg,PHO-0000185,100% 40%,100% 40%,4368x2912,photo_picks.py,2026-12-25,C same year
+VID-000330,Langhorne Slim,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000185.jpg,PHO-0000185,100% 40%,100% 40%,4368x2912,photo_picks.py,2026-12-25,C same year
+VID-000331,Langhorne Slim,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000185.jpg,PHO-0000185,100% 40%,100% 40%,4368x2912,photo_picks.py,2026-12-25,C same year
+VID-000367,Woody Pines,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0054714.jpg,PHO-0054714,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000368,Woody Pines,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0054714.jpg,PHO-0054714,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000369,Woody Pines,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0054714.jpg,PHO-0054714,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000370,Woody Pines,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0054714.jpg,PHO-0054714,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000371,Woody Pines,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0054714.jpg,PHO-0054714,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-002726,Fruit Bats,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000218.jpg,PHO-0000218,0% 40%,0% 40%,3000x2000,photo_picks.py,2026-12-25,C same year
+VID-003508,Frank Fairfield,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000188.jpg,PHO-0000188,1% 40%,1% 40%,1200x800,photo_picks.py,2026-12-25,C same year
+VID-000426,Fruit Bats,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055793.jpg,PHO-0055793,39% 40%,39% 40%,2400x1600,photo_picks.py,2026-12-25,C same year
+VID-000427,Fruit Bats,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055793.jpg,PHO-0055793,39% 40%,39% 40%,2400x1600,photo_picks.py,2026-12-25,C same year
+VID-000428,Fruit Bats,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055793.jpg,PHO-0055793,39% 40%,39% 40%,2400x1600,photo_picks.py,2026-12-25,C same year
+VID-000429,Fruit Bats,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055793.jpg,PHO-0055793,39% 40%,39% 40%,2400x1600,photo_picks.py,2026-12-25,C same year
+VID-000441,LC Ulmer,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055767.jpg,PHO-0055767,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000442,LC Ulmer,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055767.jpg,PHO-0055767,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000459,Pine Leaf Boys,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000243.jpg,PHO-0000243,0% 40%,0% 40%,2400x1594,photo_picks.py,2026-12-25,C same year
+VID-000460,Pine Leaf Boys,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000243.jpg,PHO-0000243,0% 40%,0% 40%,2400x1594,photo_picks.py,2026-12-25,C same year
+VID-002728,Pokey LaFarge,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055790.jpg,PHO-0055790,39% 40%,39% 40%,2400x1600,photo_picks.py,2026-12-25,C same year
+VID-000514,Cajun Country Revival,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000264.jpg,PHO-0000264,0% 40%,0% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000515,Cajun Country Revival,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000264.jpg,PHO-0000264,0% 40%,0% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000602,The Cave Singers,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000266.jpg,PHO-0000266,50% 40%,50% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000605,The Mynabirds,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000262.jpg,PHO-0000262,100% 40%,100% 40%,2000x1325,photo_picks.py,2026-12-25,C same year
+VID-000547,"Kitty, Daisy & Lewis",Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055905.jpg,PHO-0055905,100% 40%,100% 40%,2000x1329,photo_picks.py,2026-12-25,C same year
+VID-000548,"Kitty, Daisy & Lewis",Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055905.jpg,PHO-0055905,100% 40%,100% 40%,2000x1329,photo_picks.py,2026-12-25,C same year
+VID-000551,Lake Street Dive,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000267.jpg,PHO-0000267,0% 40%,0% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000552,Lake Street Dive,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000267.jpg,PHO-0000267,0% 40%,0% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000553,Lake Street Dive,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000267.jpg,PHO-0000267,0% 40%,0% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000554,Lake Street Dive,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000267.jpg,PHO-0000267,0% 40%,0% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000557,Langhorne Slim,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055852.jpg,PHO-0055852,100% 40%,100% 40%,2000x1600,photo_picks.py,2026-12-25,C same year
+VID-000558,Langhorne Slim,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055852.jpg,PHO-0055852,100% 40%,100% 40%,2000x1600,photo_picks.py,2026-12-25,C same year
+VID-000598,The Cactus Blossoms,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055800.jpg,PHO-0055800,14% 40%,14% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000599,The Cactus Blossoms,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055800.jpg,PHO-0055800,14% 40%,14% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000600,The Cactus Blossoms,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055800.jpg,PHO-0055800,14% 40%,14% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000615,The Wood Brothers,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000288.jpg,PHO-0000288,41% 40%,41% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000616,The Wood Brothers,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000288.jpg,PHO-0000288,41% 40%,41% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000617,The Wood Brothers,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000288.jpg,PHO-0000288,41% 40%,41% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000641,Andrew Bird,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056295.jpg,PHO-0056295,100% 40%,100% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-003378,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056198.jpg,PHO-0056198,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000703,Lightning Dust,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056084.jpg,PHO-0056084,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-006695,Breathe Owl Breathe,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056291.jpg,PHO-0056291,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000710,Old Light,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056058.jpg,PHO-0056058,29% 40%,29% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-000711,Old Light,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056058.jpg,PHO-0056058,29% 40%,29% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-006738,Marco Benevento,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056011.jpg,PHO-0056011,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000688,King Tuff,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000320.jpg,PHO-0000320,44% 40%,44% 40%,2000x1325,photo_picks.py,2026-12-25,C same year
+VID-000689,King Tuff,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000320.jpg,PHO-0000320,44% 40%,44% 40%,2000x1325,photo_picks.py,2026-12-25,C same year
+VID-000734,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056198.jpg,PHO-0056198,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000692,Lake Street Dive,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056192.jpg,PHO-0056192,0% 40%,0% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000735,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056198.jpg,PHO-0056198,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000693,Lake Street Dive,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056192.jpg,PHO-0056192,0% 40%,0% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000694,Lake Street Dive,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056192.jpg,PHO-0056192,0% 40%,0% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000695,Lake Street Dive,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056192.jpg,PHO-0056192,0% 40%,0% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000774,Ty Segall,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056251.jpg,PHO-0056251,0% 40%,0% 40%,2000x1331,photo_picks.py,2026-12-25,C same year
+VID-000775,Ty Segall,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056251.jpg,PHO-0056251,0% 40%,0% 40%,2000x1331,photo_picks.py,2026-12-25,C same year
+VID-000776,Ty Segall,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056251.jpg,PHO-0056251,0% 40%,0% 40%,2000x1331,photo_picks.py,2026-12-25,C same year
+VID-000706,Marco Benevento,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056011.jpg,PHO-0056011,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000777,Ty Segall,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056251.jpg,PHO-0056251,0% 40%,0% 40%,2000x1331,photo_picks.py,2026-12-25,C same year
+VID-000707,Marco Benevento,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056011.jpg,PHO-0056011,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000708,Marco Benevento,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056011.jpg,PHO-0056011,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000713,Old Light,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056058.jpg,PHO-0056058,29% 40%,29% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-000714,Old Light,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056058.jpg,PHO-0056058,29% 40%,29% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-000715,Old Light,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056058.jpg,PHO-0056058,29% 40%,29% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-000737,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056198.jpg,PHO-0056198,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000738,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056198.jpg,PHO-0056198,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000739,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056198.jpg,PHO-0056198,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000740,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056198.jpg,PHO-0056198,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-000761,The Devil Makes Three,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056261.jpg,PHO-0056261,3% 40%,3% 40%,2000x1331,photo_picks.py,2026-12-25,C same year
+VID-000762,The Devil Makes Three,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056261.jpg,PHO-0056261,3% 40%,3% 40%,2000x1331,photo_picks.py,2026-12-25,C same year
+VID-002549,Breathe Owl Breathe,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0056291.jpg,PHO-0056291,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-006284,Possessed By Paul James,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000489.jpg,PHO-0000489,65% 40%,65% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000802,Bobby Patterson,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000355.jpg,PHO-0000355,35% 40%,35% 40%,5616x3744,photo_picks.py,2026-12-25,C same year
+VID-000799,Bobby Patterson,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000355.jpg,PHO-0000355,35% 40%,35% 40%,5616x3744,photo_picks.py,2026-12-25,C same year
+VID-000805,Brownout,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001355.jpg,PHO-0001355,50% 30%,50% 30%,1429x2000,photo_picks.py,2026-12-25,C same year
+VID-000800,Bobby Patterson,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000355.jpg,PHO-0000355,35% 40%,35% 40%,5616x3744,photo_picks.py,2026-12-25,C same year
+VID-000806,Brownout,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001355.jpg,PHO-0001355,50% 30%,50% 30%,1429x2000,photo_picks.py,2026-12-25,C same year
+VID-000807,Brownout,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001355.jpg,PHO-0001355,50% 30%,50% 30%,1429x2000,photo_picks.py,2026-12-25,C same year
+VID-000823,EDJ,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000720.jpg,PHO-0000720,83% 40%,83% 40%,2000x1380,photo_picks.py,2026-12-25,C same year
+VID-000824,EDJ,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000720.jpg,PHO-0000720,83% 40%,83% 40%,2000x1380,photo_picks.py,2026-12-25,C same year
+VID-000815,Della Mae,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000480.jpg,PHO-0000480,0% 40%,0% 40%,2000x1331,photo_picks.py,2026-12-25,C same year
+VID-000834,Hiss Golden Messenger,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001325.jpg,PHO-0001325,71% 40%,71% 40%,1824x1213,photo_picks.py,2026-12-25,C same year
+VID-000816,Della Mae,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000480.jpg,PHO-0000480,0% 40%,0% 40%,2000x1331,photo_picks.py,2026-12-25,C same year
+VID-000835,Hiss Golden Messenger,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001325.jpg,PHO-0001325,71% 40%,71% 40%,1824x1213,photo_picks.py,2026-12-25,C same year
+VID-006413,Hiss Golden Messenger,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001325.jpg,PHO-0001325,71% 40%,71% 40%,1824x1213,photo_picks.py,2026-12-25,C same year
+VID-000820,Diarrhea Planet,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000420.jpg,PHO-0000420,80% 40%,80% 40%,5616x3744,photo_picks.py,2026-12-25,C same year
+VID-000821,Diarrhea Planet,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000420.jpg,PHO-0000420,80% 40%,80% 40%,5616x3744,photo_picks.py,2026-12-25,C same year
+VID-000829,Gregory Alan Isakov,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000427.jpg,PHO-0000427,44% 40%,44% 40%,1545x1024,photo_picks.py,2026-12-25,C same year
+VID-000846,Jolie Holland,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000375.jpg,PHO-0000375,0% 40%,0% 40%,5616x3744,photo_picks.py,2026-12-25,C same year
+VID-000830,Gregory Alan Isakov,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000427.jpg,PHO-0000427,44% 40%,44% 40%,1545x1024,photo_picks.py,2026-12-25,C same year
+VID-000847,Jolie Holland,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000375.jpg,PHO-0000375,0% 40%,0% 40%,5616x3744,photo_picks.py,2026-12-25,C same year
+VID-000831,Gregory Alan Isakov,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000427.jpg,PHO-0000427,44% 40%,44% 40%,1545x1024,photo_picks.py,2026-12-25,C same year
+VID-000860,Mac DeMarco,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0050149.jpg,PHO-0050149,56% 40%,56% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000861,Mac DeMarco,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0050149.jpg,PHO-0050149,56% 40%,56% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000862,Mac DeMarco,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0050149.jpg,PHO-0050149,56% 40%,56% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000863,Mac DeMarco,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0050149.jpg,PHO-0050149,56% 40%,56% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000852,Leroy Thomas the Zydeco Roadrunners,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000326.jpg,PHO-0000326,14% 40%,14% 40%,3888x2592,photo_picks.py,2026-12-25,C same year
+VID-000882,Quilt,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000328.jpg,PHO-0000328,100% 40%,100% 40%,3888x2592,photo_picks.py,2026-12-25,C same year
+VID-000853,Leroy Thomas the Zydeco Roadrunners,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000326.jpg,PHO-0000326,14% 40%,14% 40%,3888x2592,photo_picks.py,2026-12-25,C same year
+VID-000883,Quilt,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000328.jpg,PHO-0000328,100% 40%,100% 40%,3888x2592,photo_picks.py,2026-12-25,C same year
+VID-000854,Leroy Thomas the Zydeco Roadrunners,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000326.jpg,PHO-0000326,14% 40%,14% 40%,3888x2592,photo_picks.py,2026-12-25,C same year
+VID-000884,Quilt,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000328.jpg,PHO-0000328,100% 40%,100% 40%,3888x2592,photo_picks.py,2026-12-25,C same year
+VID-000855,Leroy Thomas the Zydeco Roadrunners,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000326.jpg,PHO-0000326,14% 40%,14% 40%,3888x2592,photo_picks.py,2026-12-25,C same year
+VID-000887,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000866,Mandolin Orange,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001330.jpg,PHO-0001330,93% 40%,93% 40%,4200x2804,photo_picks.py,2026-12-25,C same year
+VID-000888,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000867,Mandolin Orange,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001330.jpg,PHO-0001330,93% 40%,93% 40%,4200x2804,photo_picks.py,2026-12-25,C same year
+VID-000889,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000890,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000893,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000891,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000894,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000895,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000896,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000897,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000898,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000910,The Barr Brothers,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001353.jpg,PHO-0001353,50% 30%,50% 30%,2000x2000,photo_picks.py,2026-12-25,C same year
+VID-000899,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000900,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000901,Shakey Graves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000498.jpg,PHO-0000498,86% 40%,86% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000916,The Donkeys,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000960.jpg,PHO-0000960,0% 40%,0% 40%,960x640,photo_picks.py,2026-12-25,C same year
+VID-000926,Those Darlins,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000333.jpg,PHO-0000333,0% 40%,0% 40%,5089x3393,photo_picks.py,2026-12-25,C same year
+VID-000927,Those Darlins,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000333.jpg,PHO-0000333,0% 40%,0% 40%,5089x3393,photo_picks.py,2026-12-25,C same year
+VID-000934,Unknown Mortal Orchestra,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0050385.jpg,PHO-0050385,50% 30%,50% 30%,640x960,photo_picks.py,2026-12-25,C same year
+VID-000921,The Men,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000519.jpg,PHO-0000519,39% 40%,39% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000922,The Men,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000519.jpg,PHO-0000519,39% 40%,39% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-000940,Valerie June,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000353.jpg,PHO-0000353,100% 40%,100% 40%,3000x2000,photo_picks.py,2026-12-25,C same year
+VID-000941,Valerie June,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000353.jpg,PHO-0000353,100% 40%,100% 40%,3000x2000,photo_picks.py,2026-12-25,C same year
+VID-000929,Those Darlins,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000333.jpg,PHO-0000333,0% 40%,0% 40%,5089x3393,photo_picks.py,2026-12-25,C same year
+VID-000930,Those Darlins,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000333.jpg,PHO-0000333,0% 40%,0% 40%,5089x3393,photo_picks.py,2026-12-25,C same year
+VID-000951,Woods,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001205.jpg,PHO-0001205,50% 40%,50% 40%,4200x2803,photo_picks.py,2026-12-25,C same year
+VID-000931,Those Darlins,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000333.jpg,PHO-0000333,0% 40%,0% 40%,5089x3393,photo_picks.py,2026-12-25,C same year
+VID-000943,Valerie June,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000353.jpg,PHO-0000353,100% 40%,100% 40%,3000x2000,photo_picks.py,2026-12-25,C same year
+VID-000944,Valerie June,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0000353.jpg,PHO-0000353,100% 40%,100% 40%,3000x2000,photo_picks.py,2026-12-25,C same year
+VID-002671,Grandparents,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001761.jpg,PHO-0001761,7% 40%,7% 40%,6016x4016,photo_picks.py,2026-12-25,C same year
+VID-001090,William Tyler,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001665.jpg,PHO-0001665,50% 40%,50% 40%,3600x2396,photo_picks.py,2026-12-25,C same year
+VID-002673,Heartless Bastards,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002270.jpg,PHO-0002270,7% 40%,7% 40%,3600x2400,photo_picks.py,2026-12-25,C same year
+VID-002674,Joan Shelley,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001870.jpg,PHO-0001870,46% 40%,46% 40%,2880x1920,photo_picks.py,2026-12-25,C same year
+VID-002563,Kamasi Washington,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002165.jpg,PHO-0002165,0% 40%,0% 40%,3360x2240,photo_picks.py,2026-12-25,C same year
+VID-002675,Heartless Bastards,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002270.jpg,PHO-0002270,7% 40%,7% 40%,3600x2400,photo_picks.py,2026-12-25,C same year
+VID-005887,Liz Vice,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001777.jpg,PHO-0001777,39% 40%,39% 40%,1920x1278,photo_picks.py,2026-12-25,C same year
+VID-002637,JD McPherson,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002292.jpg,PHO-0002292,65% 40%,65% 40%,3000x2002,photo_picks.py,2026-12-25,C same year
+VID-002678,The Easy Leaves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0049578.jpg,PHO-0049578,0% 40%,0% 40%,6016x4016,photo_picks.py,2026-12-25,C same year
+VID-002679,Grandparents,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001761.jpg,PHO-0001761,7% 40%,7% 40%,6016x4016,photo_picks.py,2026-12-25,A same set
+VID-005986,Giant³ Sand,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001622.jpg,PHO-0001622,0% 40%,0% 40%,3600x2438,photo_picks.py,2026-12-25,C same year
+VID-002682,The Easy Leaves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0049578.jpg,PHO-0049578,0% 40%,0% 40%,6016x4016,photo_picks.py,2026-12-25,C same year
+VID-005921,The Easy Leaves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0049578.jpg,PHO-0049578,0% 40%,0% 40%,6016x4016,photo_picks.py,2026-12-25,C same year
+VID-002642,Happyness,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001565.jpg,PHO-0001565,100% 40%,100% 40%,1600x1067,photo_picks.py,2026-12-25,C same year
+VID-006246,Grandparents,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001761.jpg,PHO-0001761,7% 40%,7% 40%,6016x4016,photo_picks.py,2026-12-25,C same year
+VID-002683,Heartless Bastards,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002270.jpg,PHO-0002270,7% 40%,7% 40%,3600x2400,photo_picks.py,2026-12-25,C same year
+VID-006247,Summer Cannibals,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001470.jpg,PHO-0001470,89% 40%,89% 40%,6016x4016,photo_picks.py,2026-12-25,C same year
+VID-005965,The Easy Leaves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0049578.jpg,PHO-0049578,0% 40%,0% 40%,6016x4016,photo_picks.py,2026-12-25,C same year
+VID-002684,Grandparents,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001761.jpg,PHO-0001761,7% 40%,7% 40%,6016x4016,photo_picks.py,2026-12-25,C same year
+VID-006229,Rodrigo Amarante,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001460.jpg,PHO-0001460,52% 40%,52% 40%,2784x1856,photo_picks.py,2026-12-25,C same year
+VID-006230,Edna Vazquez,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001396.jpg,PHO-0001396,54% 40%,54% 40%,1920x1278,photo_picks.py,2026-12-25,C same year
+VID-006132,Edna Vazquez,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001396.jpg,PHO-0001396,54% 40%,54% 40%,1920x1278,photo_picks.py,2026-12-25,C same year
+VID-006133,Giant³ Sand,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001622.jpg,PHO-0001622,0% 40%,0% 40%,3600x2438,photo_picks.py,2026-12-25,C same year
+VID-002738,Ty Segall,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001953.jpg,PHO-0001953,52% 40%,52% 40%,4200x2795,photo_picks.py,2026-12-25,C same year
+VID-002742,Vetiver,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001942.jpg,PHO-0001942,0% 40%,0% 40%,3360x2240,photo_picks.py,2026-12-25,C same year
+VID-002743,JD McPherson,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002292.jpg,PHO-0002292,65% 40%,65% 40%,3000x2002,photo_picks.py,2026-12-25,C same year
+VID-002745,Vetiver,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001942.jpg,PHO-0001942,0% 40%,0% 40%,3360x2240,photo_picks.py,2026-12-25,C same year
+VID-002748,The Easy Leaves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0049578.jpg,PHO-0049578,0% 40%,0% 40%,6016x4016,photo_picks.py,2026-12-25,C same year
+VID-002706,Summer Cannibals,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001470.jpg,PHO-0001470,89% 40%,89% 40%,6016x4016,photo_picks.py,2026-12-25,A same set
+VID-002707,Summer Cannibals,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001470.jpg,PHO-0001470,89% 40%,89% 40%,6016x4016,photo_picks.py,2026-12-25,A same set
+VID-002751,Happyness,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001565.jpg,PHO-0001565,100% 40%,100% 40%,1600x1067,photo_picks.py,2026-12-25,C same year
+VID-002708,Summer Cannibals,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001470.jpg,PHO-0001470,89% 40%,89% 40%,6016x4016,photo_picks.py,2026-12-25,A same set
+VID-002752,JD McPherson,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002292.jpg,PHO-0002292,65% 40%,65% 40%,3000x2002,photo_picks.py,2026-12-25,C same year
+VID-002753,The Easy Leaves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0049578.jpg,PHO-0049578,0% 40%,0% 40%,6016x4016,photo_picks.py,2026-12-25,C same year
+VID-002754,Ty Segall,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001953.jpg,PHO-0001953,52% 40%,52% 40%,4200x2795,photo_picks.py,2026-12-25,C same year
+VID-002714,A Giant Dog,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001597.jpg,PHO-0001597,50% 40%,50% 40%,3600x2396,photo_picks.py,2026-12-25,C same year
+VID-002715,A Giant Dog,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001597.jpg,PHO-0001597,50% 40%,50% 40%,3600x2396,photo_picks.py,2026-12-25,C same year
+VID-002723,A Giant Dog,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0001597.jpg,PHO-0001597,50% 40%,50% 40%,3600x2396,photo_picks.py,2026-12-25,C same year
+VID-005696,My Bubba,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003113.jpg,PHO-0003113,100% 40%,100% 40%,1920x1080,photo_picks.py,2026-12-25,C same year
+VID-001126,Daniel Norgren,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003249.jpg,PHO-0003249,0% 40%,0% 40%,1618x1080,photo_picks.py,2026-12-25,C same year
+VID-002490,Futurebirds,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003159.jpg,PHO-0003159,100% 40%,100% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-005726,The Easy Leaves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003085.jpg,PHO-0003085,39% 40%,39% 40%,5760x3840,photo_picks.py,2026-12-25,C same year
+VID-001137,Futurebirds,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003159.jpg,PHO-0003159,100% 40%,100% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-005434,The Easy Leaves,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003085.jpg,PHO-0003085,39% 40%,39% 40%,5760x3840,photo_picks.py,2026-12-25,C same year
+VID-005460,Golden Rules,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002743.jpg,PHO-0002743,48% 40%,48% 40%,1620x1080,photo_picks.py,2026-12-25,C same year
+VID-005483,Town Mountain,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002891.jpg,PHO-0002891,89% 40%,89% 40%,3000x2000,photo_picks.py,2026-12-25,C same year
+VID-005677,Kacy & Clayton,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002887.jpg,PHO-0002887,20% 40%,20% 40%,1620x1080,photo_picks.py,2026-12-25,C same year
+VID-005847,Mount Moriah,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003264.jpg,PHO-0003264,0% 40%,0% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-005678,Futurebirds,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003159.jpg,PHO-0003159,100% 40%,100% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-005586,The Oh Hellos,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003279.jpg,PHO-0003279,5% 40%,5% 40%,1618x1080,photo_picks.py,2026-12-25,C same year
+VID-005848,Tennyson,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003115.jpg,PHO-0003115,9% 40%,9% 40%,3072x2048,photo_picks.py,2026-12-25,C same year
+VID-005672,Open Mike Eagle,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003215.jpg,PHO-0003215,56% 40%,56% 40%,3000x1996,photo_picks.py,2026-12-25,C same year
+VID-005679,Foghorn Stringband,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003182.jpg,PHO-0003182,50% 40%,50% 40%,3000x1996,photo_picks.py,2026-12-25,C same year
+VID-005680,Ezra Furman,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003094.jpg,PHO-0003094,76% 40%,76% 40%,5760x3840,photo_picks.py,2026-12-25,C same year
+VID-005850,Dan Deacon,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0002871.jpg,PHO-0002871,74% 40%,74% 40%,1620x1080,photo_picks.py,2026-12-25,C same year
+VID-005930,Fruit Bats,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003100.jpg,PHO-0003100,100% 40%,100% 40%,5760x3840,photo_picks.py,2026-12-25,C same year
+VID-005851,Ezra Furman,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003094.jpg,PHO-0003094,76% 40%,76% 40%,5760x3840,photo_picks.py,2026-12-25,C same year
+VID-005852,Fruit Bats,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0003100.jpg,PHO-0003100,100% 40%,100% 40%,5760x3840,photo_picks.py,2026-12-25,C same year
+VID-005047,Kaia Kater,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0004566.jpg,PHO-0004566,50% 30%,50% 30%,2000x3000,photo_picks.py,2026-12-25,C same year
+VID-004938,The Desert Kind,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0005142.jpg,PHO-0005142,29% 40%,29% 40%,4000x2670,photo_picks.py,2026-12-25,C same year
+VID-004930,Susto,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0005164.jpg,PHO-0005164,29% 40%,29% 40%,1920x1281,photo_picks.py,2026-12-25,C same year
+VID-004902,Deer Tick,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0005232.jpg,PHO-0005232,52% 40%,52% 40%,3000x2000,photo_picks.py,2026-12-25,C same year
+VID-002662,Aldous Harding,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0004954.jpg,PHO-0004954,50% 30%,50% 30%,2600x2825,photo_picks.py,2026-12-25,C same year
+VID-004922,My Bubba,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0055581.jpg,PHO-0055581,50% 30%,50% 30%,x,photo_picks.py,2026-12-25,C same year
+VID-002663,Aldous Harding,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0004954.jpg,PHO-0004954,50% 30%,50% 30%,2600x2825,photo_picks.py,2026-12-25,C same year
+VID-005305,Dori Freeman,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0004959.jpg,PHO-0004959,31% 40%,31% 40%,4577x3870,photo_picks.py,2026-12-25,C same year
+VID-004477,John Craigie,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0007519.jpg,PHO-0007519,100% 40%,100% 40%,2048x1365,photo_picks.py,2026-12-25,C same year
+VID-004352,Broken Social Scene,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0005921.jpg,PHO-0005921,0% 40%,0% 40%,3600x2400,photo_picks.py,2026-12-25,C same year
+VID-004322,Karl Blau,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0007583.jpg,PHO-0007583,3% 40%,3% 40%,6000x4000,photo_picks.py,2026-12-25,C same year
+VID-004463,Zephaniah Ohora,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0008294.jpg,PHO-0008294,11% 40%,11% 40%,2000x1333,photo_picks.py,2026-12-25,C same year
+VID-004314,Sera Cahoone,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0007929.jpg,PHO-0007929,100% 40%,100% 40%,4928x3264,photo_picks.py,2026-12-25,C same year
+VID-001713,Tobacco City,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0016624.jpg,PHO-0016624,50% 30%,50% 30%,2800x4200,photo_picks.py,2026-12-25,C same year
+VID-003595,Margo Cilker,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0013729.jpg,PHO-0013729,50% 30%,50% 30%,2800x4200,photo_picks.py,2026-12-25,C same year
+VID-003561,Operator Music Band,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0016326.jpg,PHO-0016326,54% 40%,54% 40%,1400x933,photo_picks.py,2026-12-25,C same year
+VID-003592,Emma Jean Thackray,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0013104.jpg,PHO-0013104,0% 40%,0% 40%,8368x5584,photo_picks.py,2026-12-25,C same year
+VID-003593,Automatic,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0013445.jpg,PHO-0013445,50% 30%,50% 30%,1101x1652,photo_picks.py,2026-12-25,C same year
+VID-007919,Thee Sinseers,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0022149.jpg,PHO-0022149,100% 40%,100% 40%,4200x2363,photo_picks.py,2026-12-25,A same set
+VID-007920,Thee Sinseers,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0022149.jpg,PHO-0022149,100% 40%,100% 40%,4200x2363,photo_picks.py,2026-12-25,A same set
+VID-002038,Dehd,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0017605.jpg,PHO-0017605,50% 30%,50% 30%,4200x4200,photo_picks.py,2026-12-25,C same year
+VID-007954,Will Paquin,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0029035.jpg,PHO-0029035,50% 30%,50% 30%,3733x5600,photo_picks.py,2026-12-25,C same year
+VID-007945,Logan Halstead,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0032401.jpg,PHO-0032401,50% 30%,50% 30%,2800x4200,photo_picks.py,2026-12-25,C same year
+VID-008010,Greg Freeman,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0024403.jpg,PHO-0024403,50% 40%,50% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-008011,Greg Freeman,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0024403.jpg,PHO-0024403,50% 40%,50% 40%,4200x2800,photo_picks.py,2026-12-25,C same year
+VID-007924,Adi Oasis,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0024138.jpg,PHO-0024138,50% 30%,50% 30%,4200x4200,photo_picks.py,2026-12-25,C same year
+VID-007933,Fust,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0024040.jpg,PHO-0024040,48% 40%,48% 40%,4200x2363,photo_picks.py,2026-12-25,C same year
+VID-007925,Adi Oasis,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0024138.jpg,PHO-0024138,50% 30%,50% 30%,4200x4200,photo_picks.py,2026-12-25,C same year
+VID-008213,Fust,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0024040.jpg,PHO-0024040,48% 40%,48% 40%,4200x2363,photo_picks.py,2026-12-25,C same year
+VID-008013,Mitchum Yacoub,Photo Catalog rank,tools/lineup_2027_r1/img/pho/PHO-0032696.jpg,PHO-0032696,0% 40%,0% 40%,4200x2800,photo_picks.py,2026-12-25,C same year

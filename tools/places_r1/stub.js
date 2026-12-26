@@ -7,8 +7,10 @@
   var B = String(window.__pkBuild || '').replace(/^.*-/, ''), V = B ? '?v=' + B : '', J = 'pages/places.js' + V, C = 'pages/places.css' + V, st = 0, warm = 0;
   /* the page never pinch-zooms (Zale, Nov 20); this stays on from the first screen, as before */
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
-  function hint(rel, href, as) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (as) l.as = as; document.head.appendChild(l); }
-  function prefetch(kind) { if (warm) return; warm = 1; hint(kind, C, 'style'); hint(kind, J, 'script'); }
+  function hint(rel, href, as, hi) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (as) l.as = as; if (hi) l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); }
+  /* the farm map is the first thing the page shows: it starts with the code, not after it (Dec 25). The name must match mapSrc() in places.js */
+  var mapOn = 0; function map() { if (mapOn) return; mapOn = 1; hint('preload', 'farmmap/' + ((window.innerWidth || 999) < 600 ? 'map6.webp?v=10' : 'map5.webp?v=10'), 'image', 1); }
+  function prefetch(kind) { if (kind === 'preload') map(); if (warm) return; warm = 1; hint(kind, C, 'style'); hint(kind, J, 'script'); }
   function end() { st = 2; document.body.classList.remove('pkpl-ld'); }
   function load() {
     if (st) return; st = 1;
