@@ -86,6 +86,8 @@ def main():
     subprocess.check_call([sys.executable, 'tools/site_src.py', 'build'], cwd=ROOT, stdout=subprocess.DEVNULL)
     if git('status', '--porcelain', '--untracked-files=no').strip(): sys.exit('the build changed source files (git status shows them): commit those, then release again')
     subprocess.check_call([sys.executable, 'tools/site_src.py', 'check'], cwd=ROOT)
+    for t in ('check_home_css.py', 'check_css_balance.py', 'ds_lint.py'):   # any of these failing stops the release
+        if subprocess.call([sys.executable, 'tools/' + t], cwd=ROOT): sys.exit('stopped by tools/' + t)
     files = tree('HEAD')
     made = ['index.html'] + ['pages/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'pages'))) if f.endswith(('.js', '.css'))]
     for p in made: files[p] = ('100644', git('hash-object', '-w', '--', p).decode().strip())

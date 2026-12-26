@@ -32,7 +32,7 @@ html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-m
 }
 
 html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-mnu:focus-visible {
-  outline: 2px solid #F2CF62;
+  outline: 2px solid var(--ds-gold);
   outline-offset: -2px;
 }
 
@@ -90,7 +90,7 @@ html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-m
 /* the app banner: sits above the page at the very top, folds away on scroll */
 
 #pk-howsc .hw-x:focus-visible {
-  outline: 2px solid #F2CF62;
+  outline: 2px solid var(--ds-gold);
   outline-offset: -2px;
 }
 /* the menu sheet in a phone or tablet browser: four main pages on top (Nov 29, restored Dec 9) */
@@ -137,6 +137,6 @@ html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-m
   line-height: 1;
 }
 .pl-sheet .pk-mmain button:focus-visible {
-  outline: 2px solid #F2CF62;
+  outline: 2px solid var(--ds-gold);
   outline-offset: -2px;
 }

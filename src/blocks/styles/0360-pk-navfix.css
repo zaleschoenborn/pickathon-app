@@ -18,7 +18,7 @@
 }
 
 #root#root#root#root#root#root button[aria-label="Back"]:has(+ button[aria-label="Pickathon home"]):focus-visible {
-  outline: 2px solid #F2CF62 !important;
+  outline: 2px solid var(--ds-gold) !important;
   outline-offset: -2px;
 }
 

@@ -2512,7 +2512,7 @@ html.t7-sh #tk7 .t7-exit {
   margin: -4px 0 10px;
   padding: 0 4px;
   font: 600 15px "Bricolage Grotesque";
-  color: var(--mut,#CFC7B8);
+  color: var(--mut,var(--ds-text-2));
 }
 
 #tk7 .t7-sw.t7-sw-q .k {

@@ -8,7 +8,7 @@
 
 #root main[aria-label$="why"] .pk-bkb.pri {
   background: rgba(214,181,74,.18) !important;
-  color: #F2CF62 !important;
+  color: var(--ds-gold) !important;
   border: 2px solid var(--ds-gold) !important;
   border-radius: 6px !important;
 }

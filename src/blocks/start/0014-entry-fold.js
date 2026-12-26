@@ -645,7 +645,7 @@
     '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-r1{padding:0 46px!important}' +
     '#pkgl .pkgl-card .pkgl-embw{display:none!important}' +
     '#pkgl.ds-whole .pkgl-ph .pkgl-sl{position:relative;overflow:hidden}' +
-    '#pkgl.ds-whole .pkgl-ph .pkgl-sl::before{content:"";position:absolute;inset:-40px;background:var(--ds-bg) center/cover no-repeat;filter:blur(30px) brightness(.72) saturate(1.15);z-index:0}' +
+    '#pkgl.ds-whole .pkgl-ph .pkgl-sl::before{content:"";position:absolute;inset:-40px;background:var(--pkgl-pic) center/cover no-repeat;filter:blur(30px) brightness(.72) saturate(1.15);z-index:0}' +
     '#pkgl.ds-whole .pkgl-ph .pkgl-sl img.pkgl-im{position:relative;z-index:1;object-fit:contain!important;object-position:50% 36%!important}' +
     '#pkgl .pkgl-list[data-dsh]::before{content:attr(data-dsh);display:block;padding:24px 20px 6px;font:400 26px/1.05 "Pickathon 2014",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3}' +
     'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 88px)!important;min-height:520px}' +   /* review C3: the schedule heading and the first day line peek under the card */
@@ -729,7 +729,7 @@
        width in the upper hero, over a dimmed, blurred copy of itself */
     var whole = false;   /* Zale 23:22: shown whole looked terrible; photos fill the full height. No zoom is solved by picking pulled-back photos, not by shrinking them */
     dsCls(g, 'ds-whole', whole);
-    if (whole) [].forEach.call(g.querySelectorAll('.pkgl-ph .pkgl-sl'), function (sl) { var im = sl.querySelector('img.pkgl-im'); var u = im && (im.currentSrc || im.src); if (u && sl._u !== u) { sl._u = u; sl.style.setProperty('--ds-bg', 'url("' + u + '")'); } });
+    if (whole) [].forEach.call(g.querySelectorAll('.pkgl-ph .pkgl-sl'), function (sl) { var im = sl.querySelector('img.pkgl-im'); var u = im && (im.currentSrc || im.src); if (u && sl._u !== u) { sl._u = u; sl.style.setProperty('--pkgl-pic', 'url("' + u + '")'); } });
     var lst = g.querySelector('.pkgl-list'), pr2 = C.querySelector('.pkgl-emb [aria-pressed="true"]'), gd = ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim();
     /* the list header says what the list is; an empty list (no schedule for this guide or place) shows nothing, never "Nothing on ... yet" */
     if (lst) { var gw = gl ? '' : dsGw(gnm) + ' ', hh = (pr2 ? dsPlace(pr2.getAttribute('aria-label')) + ' ' + gw : (gl ? gl[0] : gnm) + ' ') + 'schedule'; if (gl) hh = (pr2 ? dsPlace(pr2.getAttribute('aria-label')) + ' ' : '') + gl[0];
