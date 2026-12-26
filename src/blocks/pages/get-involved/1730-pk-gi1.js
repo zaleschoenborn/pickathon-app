@@ -44,10 +44,16 @@
     unsure: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
   };
   /* a name is a picture in i/getinvolved. Phones load a small copy: the examples (gi-) and builds (bp-) have one ending in -p; Home's artists and the Market crowd have theirs here */
+  /* the builds' small copies are named in full: the publish step only sends out pictures whose names are written in the code */
+  var SMALL = {
+    'i/build/bp-before-lucky.webp': 'i/build/bp-before-lucky-p.webp', 'i/build/bp-after-lucky.webp': 'i/build/bp-after-lucky-p.webp',
+    'i/build/bp-before-treeline.webp': 'i/build/bp-before-treeline-p.webp', 'i/build/bp-after-treeline2.webp': 'i/build/bp-after-treeline2-p.webp',
+  };
   function src(k) {
     var f = k.indexOf('/') >= 0 ? k : 'i/getinvolved/' + k + '.webp';
     if (!phone()) return f;
-    return f.replace(/(\/(?:gi|bp)-[^/]+)\.webp$/, '$1-p.webp').replace(/^i\/up-(\w+)\.jpg$/, 'i/getinvolved/gi-act-$1-p.webp').replace('i/bcard-market.jpg', 'i/getinvolved/gi-crowd-p.webp');
+    if (SMALL[f]) return SMALL[f];
+    return f.replace(/(\/gi-[^/]+)\.webp$/, '$1-p.webp').replace(/^i\/up-(\w+)\.jpg$/, 'i/getinvolved/gi-act-$1-p.webp').replace('i/bcard-market.jpg', 'i/getinvolved/gi-crowd-p.webp');
   }
   function img(k, pos, alt) { return '<img src="' + esc(src(k)) + '" alt="' + esc(alt || '') + '" style="object-position:' + esc(pos || '50% 50%') + '" loading="lazy" decoding="async">'; }
   function phone() { return Math.min(screen.width, screen.height) < 600; }
