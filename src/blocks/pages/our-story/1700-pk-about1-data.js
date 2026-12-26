@@ -5,7 +5,7 @@
 window.__pkAboutStory = {
   story: {
     name: 'Our story', ph: 'i/pk-woods-12.jpg', pos: '74% 40%', tall: 'i/about/cover-story-p.webp', alt: 'A crowd in the Woods passing an upright bass overhead',
-    gold: 'Built by its community', text: 'Pickathon is a music festival on a farm near Portland, Oregon, since 1999.',
+    gold: 'Built by its community', text: 'Pickathon is a music festival just outside Portland, Oregon, since 1999.',
     see: 'See our story', ask: ['Join us', 'route:getinv'],
     eras: { h: 'Four eras', r: ['before', 'home', 'again', 'last'], go: ['Hear it on the podcast', 'page:pickathon-podcast-guide'] },
     began: {
@@ -14,7 +14,7 @@ window.__pkAboutStory = {
       r: [
         { g: '2016', t: 'Leaning studs', s: 'Students built the stage, and the wide steps to sit on.', ph: 'i/farm27/pho-0002974.webp', pos: '64% 20%', to: 'route:past:y=2016' },
         { g: '2017', t: 'Roof trusses', s: 'After the festival they became sleeping pods for a veterans village.', ph: 'i/farm27/pho-0004695.webp', pos: '50% 26%', to: 'route:past:y=2017' },
-        { g: '2022', t: 'A whole neighborhood', s: 'Portland State students build Cherry Hill, and still do.', ph: 'i/pk-yr2022-4.jpg', pos: '50% 50%', to: 'hood:cherryhill' },
+        { g: '2022', t: 'A whole neighborhood', s: 'Portland State students built Cherry Hill, and they still do.', ph: 'i/pk-yr2022-4.jpg', pos: '50% 50%', to: 'hood:cherryhill' },
       ],
       go: ['See the neighborhoods today', 'route:hoods'],
     },
@@ -45,7 +45,7 @@ window.__pkAboutStory = {
     name: 'Press', ph: 'i/p574.jpg', pos: '44% 50%', tall: 'i/about/cover-press-p.webp', alt: 'A band on the Paddock Stage at night in green light',
     gold: 'Write about Pickathon', text: 'Facts, quotes and photos, and how to get a press pass.',
     see: 'See the facts', ask: ['Ask for a press pass', 'mail:press@pickathon.com?subject=Press%20pass%2C%20Pickathon%202027&body=Outlet%3A%0AWhat%20you%20are%20writing%3A%0ADays%20you%20would%20like%20to%20come%3A%0A'],
-    facts: { h: 'The short version', r: [['1999', 'First Pickathon'], ['2006', 'On Pendarvis Farm since'], ['Aug 5–8', 'Pickathon 2027']], x: 'Pickathon is a four-day music festival on Pendarvis Farm in Happy Valley, Oregon, 12 miles from Portland. It began in 1999 as a one-day benefit for KBOO community radio. Architects, builders and students design its stages and neighborhoods, and many builds get a second life after the festival.' },
+    facts: { h: 'The short version', r: [['1999', 'First Pickathon'], ['2006', 'On Pendarvis Farm since'], ['Aug 5–8', 'Pickathon 2027']], x: 'Pickathon is a four-day music festival on Pendarvis Farm in Happy Valley, Oregon, just outside Portland. It began in 1999 as a one-day benefit for KBOO community radio. Architects, builders and students design its stages and neighborhoods, and many builds get a second life after the festival.' },
     quotes: {
       h: 'What they’ve said',
       r: [
