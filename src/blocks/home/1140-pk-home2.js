@@ -5349,6 +5349,10 @@ window.pkClimbRank = function (C, dd) {
       }
       return;
     } /* speed (Dec 6): keep the built Home when you leave it */
+    /* speed (Dec 25): a visit that starts on another page passes through Home for one draw, before the address is read; drawing it there
+       downloaded 500 to 700 KB of Home's photos nobody saw. Wait until the app has opened the page in the address (_pkBooted). */
+    var ap = app();
+    if (ap && !ap._pkBooted && /^#\/?[^\/?#]/.test(location.hash || '')) return;
     D = data();
     if (!D) return;
     /* Zale Dec 7 22:55: the late data (videos, archive table) arrives as a new data object after Home's first draw; the band row rebuilds from it (it stayed at 3 cards on the live site). drawBand skips when the row's list did not change. */

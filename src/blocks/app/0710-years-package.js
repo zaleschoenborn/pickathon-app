@@ -1041,7 +1041,10 @@ class Component extends DCLogic {
       self.setState(upd);
       try {
         window.__pkApp = self;
-        if (window.pkRoute && !window.pkRoute.boot(self, d)) window.pkRoute.sync(self);
+        if (window.pkRoute && !window.pkRoute.boot(self, d)) {
+          window.pkRoute.sync(self);
+          if (location.hash) window.__render(); // an address that names no page shows Home, which waited for this (1140 drawHome)
+        }
       } catch (e) {} // C1: a link or a reload lands on its page
     }
   }
