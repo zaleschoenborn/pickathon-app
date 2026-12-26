@@ -79,8 +79,7 @@
         else self.go('build');
       },
       cta: function () {
-        if (window.pkBuildStart) window.pkBuildStart('', { stage: 'stage', gathering: 'gather' }[B0.kind] || '');
-        else self.go('build');
+        self.go('build', { door: 'need', pick: { stage: 'stage', gathering: 'gather' }[B0.kind] || '' });
       },
       crumb: '\u2039 All builds \u00b7 ' + (B0.name || B0.title || ''),
     };

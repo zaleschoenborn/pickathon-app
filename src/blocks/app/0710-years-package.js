@@ -8651,7 +8651,6 @@ class Component extends DCLogic {
 
     if (R === 'presents') RVX('presents', { TODAY: TODAY, d: d, out: out, self: self, st: st });
     if (R === 'press') RVX('press', { nav: nav, out: out, phone: phone, secNav: secNav });
-    if (R === 'build') RVX('build', { d: d, openH: openH, openP: openP, out: out, phone: phone, self: self, st: st });
     if (R === 'account') RVX('account', { SEA: SEA, out: out, self: self, st: st, stars: stars });
     if (R === 'stories')
       RVX('stories', { chip: chip, d: d, out: out, sCard: sCard, self: self, st: st, stories: stories });

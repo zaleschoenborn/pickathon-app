@@ -94,6 +94,7 @@
       return (
         '#/tickets/' + encodeURIComponent(e.step) + (e.trip ? '?trip=1' : '')
       ); /* each ticket step is its own address (Dec 5) */
+    if (r === 'build' && e.door) return '#/build?door=need' + (e.pick ? '&pick=' + encodeURIComponent(e.pick) : '');
     if (r === 'getinv' && e.want) return '#/get-involved?want=' + encodeURIComponent(e.want);
     if (r === 'partners' && e.fit)
       return '#/partners?for=' + encodeURIComponent(e.fit) + (e.love ? '&love=' + e.love : ''); /* the page built from a brand's picks (Dec 25), a link that can be sent */
@@ -267,6 +268,17 @@
     if (k === 'get-involved') {
       var gw = /[?&]want=([a-z]+)/.exec(h);
       return { r: 'getinv', x: gw ? { want: gw[1] } : {} };
+    }
+    if (k === 'build') {
+      /* Build with us (Dec 25): older links keep working. need = the form, ready to fill; the ways to help open Get involved; a sponsor goes to the brand page. */
+      var bd = (/[?&]door=([a-z]+)/.exec(h) || [])[1] || '',
+        bh = (/[?&]how=([a-z,]+)/.exec(h) || [])[1] || '',
+        bp = (/[?&]pick=([a-z]+)/.exec(h) || [])[1] || '';
+      if (bd === 'need') return { r: 'build', x: { door: 'need', pick: bp } };
+      if (bd === 'sponsor' || bh === 'sponsor') return { r: 'partners', x: {} };
+      if (bd === 'give' || bd === 'back' || bh === 'donate') return { r: 'getinv', x: { want: 'give' } };
+      if (bd || bh) return { r: 'getinv', x: { want: 'help' } };
+      return { r: 'build', x: {} };
     }
     if (k === 'partners') {
       var pf = /[?&]for=([a-z]+)/.exec(h),
