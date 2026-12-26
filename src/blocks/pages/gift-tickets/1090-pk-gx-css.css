@@ -21,7 +21,7 @@ html.gx-open body {
   align-items: flex-end;
   justify-content: center;
   font-family: "Bricolage Grotesque",system-ui,sans-serif;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .gx-sheet {
@@ -69,7 +69,7 @@ html.gx-open body {
   line-height: 1.05;
   margin: 0;
   outline: none;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .gx-x {
@@ -79,7 +79,7 @@ html.gx-open body {
   border: 0;
   border-radius: 6px;
   background: rgba(255,255,255,.08);
-  color: #F2EDE3;
+  color: var(--ds-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,7 +108,7 @@ html.gx-open body {
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: #F2CF62;
+  color: var(--ds-gold);
   margin: 0 0 6px;
 }
 
@@ -124,7 +124,7 @@ html.gx-open body {
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #F2EDE3;
+  color: var(--ds-text);
   margin: 0 0 8px;
   padding: 0;
 }
@@ -165,7 +165,7 @@ html.gx-open body {
   border-radius: 6px;
   border: 1.5px solid #8A8184;
   background: transparent;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
@@ -209,7 +209,7 @@ html.gx-open body {
   border-radius: 6px;
   border: 1.5px solid #6F6669;
   background: #1F1B1D;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: inherit;
   font-size: 16px;
   padding: 10px 12px;
@@ -228,7 +228,7 @@ html.gx-open body {
 
 .gx-f input:focus,
 .gx-f textarea:focus {
-  outline: 2px solid #F2CF62;
+  outline: 2px solid var(--ds-gold);
   outline-offset: 1px;
 }
 
@@ -272,13 +272,13 @@ html.gx-open body {
 }
 
 .gx-chips input:checked+span {
-  background: #F2EDE3;
-  color: #2B2628;
-  border-color: #F2EDE3;
+  background: var(--ds-text);
+  color: var(--ds-text-on-gold);
+  border-color: var(--ds-text);
 }
 
 .gx-chips input:focus-visible+span {
-  outline: 2px solid #F2CF62;
+  outline: 2px solid var(--ds-gold);
   outline-offset: 2px;
 }
 
@@ -296,7 +296,7 @@ html.gx-open body {
   width: 22px;
   height: 22px;
   flex: none;
-  accent-color: #F2CF62;
+  accent-color: var(--ds-gold);
 }
 
 .gx-err {
@@ -329,9 +329,9 @@ html.gx-open body {
   min-height: 50px;
   padding: 0 16px;
   border-radius: 6px;
-  border: 1.5px solid #F2CF62;
-  background: #F2CF62;
-  color: #2B2628;
+  border: 1.5px solid var(--ds-gold);
+  background: var(--ds-gold);
+  color: var(--ds-text-on-gold);
   font-family: "Bricolage Grotesque",system-ui,sans-serif;
   font-weight: 800;
   font-size: 14px;
@@ -344,8 +344,8 @@ html.gx-open body {
 
 .gx-btn-o {
   background: transparent;
-  color: #F2EDE3;
-  border-color: #F2EDE3;
+  color: var(--ds-text);
+  border-color: var(--ds-text);
 }
 
 .gx-fine {
@@ -363,7 +363,7 @@ html.gx-open body {
 /* the postcard */
 
 .gx-pc {
-  background: #F2EDE3;
+  background: var(--ds-text);
   border-radius: 6px;
   padding: 9px;
   box-shadow: 0 14px 40px rgba(0,0,0,.45);
@@ -434,7 +434,7 @@ html.gx-open body {
 }
 
 .gx-back {
-  color: #2B2628;
+  color: var(--ds-text-on-gold);
   padding: 16px 12px 12px;
   min-height: 420px;
   display: flex;
@@ -494,7 +494,7 @@ html.gx-open body {
 
 .gx-tix {
   margin-top: auto;
-  border-top: 2px dotted #2B2628;
+  border-top: 2px dotted var(--ds-bg);
   padding-top: 12px;
 }
 
@@ -522,7 +522,7 @@ html.gx-open body {
   max-height: 100svh;
   border-radius: 0;
   padding: 18px 18px calc(24px + env(safe-area-inset-bottom,0px));
-  background: #2B2628;
+  background: var(--ds-bg);
 }
 
 @media (min-width:700px) {
@@ -564,7 +564,7 @@ html.gx-open body {
   font-size: 38px;
   margin: 0;
   outline: none;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .gx-pass {
@@ -572,8 +572,8 @@ html.gx-open body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  background: #F2EDE3;
-  color: #2B2628;
+  background: var(--ds-text);
+  color: var(--ds-text-on-gold);
   border-radius: 6px;
   padding: 12px 14px;
 }

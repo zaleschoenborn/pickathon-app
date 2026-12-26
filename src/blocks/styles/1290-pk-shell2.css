@@ -19,7 +19,7 @@
 
 #root main:not([aria-label$="year"]) button:is([style*="background: #F2B33D"],.ds-pb-gold):not(.pk-cta):not(.pk-bkb):not([aria-pressed]) {
   background: rgba(214,181,74,.18) !important;
-  color: #F2CF62 !important;
+  color: var(--ds-gold) !important;
   border: 2px solid var(--ds-gold) !important;
 }
 
@@ -58,7 +58,7 @@
 #root main a:is([style*="border: 1px solid #F2B33D"],.ds-pb-chipgold),
 #root main button:is([style*="border: 1px solid #F2B33D"],.ds-pb-chipgold):not([aria-pressed]) {
   background: rgba(214,181,74,.12) !important;
-  color: #F2CF62 !important;
+  color: var(--ds-gold) !important;
   border: 1.5px solid var(--ds-gold) !important;
 }
 

@@ -142,8 +142,17 @@ def split_css(code, scope):
     return '\n'.join(keep), '\n'.join(move)
 
 
+_COLORS = {}
+
+
 def rule_id(head, ser):
-    """Short stable name of one style rule (its @media head plus its exact text): Home's keep list (src/home_css_keep.json) is made of these."""
+    """Short stable name of one style rule (its @media head plus its text): Home's keep list (src/home_css_keep.json) is made of these.
+    var(--ds-gold) and #F2CF62 give the same name, so tools/ds_colors.py can share a color without Home losing the rule (Dec 25: it did)."""
+    if not _COLORS:
+        t = re.sub(r'/\*.*?\*/', '', rd(BLOCKS.index()['0005-ds-tokens.css']), flags=re.S); t = t[t.index(':root'):]
+        _COLORS.update(re.findall(r'(--ds-[\w-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;', t[:t.index('}')])); _COLORS[''] = ''
+    ser = re.sub(r'var\((--ds-[\w-]+)\)', lambda m: _COLORS.get(m.group(1), m.group(0)), ser)
+    ser = re.sub(r'#[0-9a-fA-F]{6}\b', lambda m: m.group(0).lower(), ser)
     return hashlib.sha1((head + '|' + ser).encode()).hexdigest()[:10]
 
 

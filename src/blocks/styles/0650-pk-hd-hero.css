@@ -82,7 +82,7 @@
   font-size: var(--t-lead,19px);
   font-weight: 700;
   line-height: 1.25;
-  color: #F2CF62;
+  color: var(--ds-gold);
 }
 
 #root .pk-hd-w {

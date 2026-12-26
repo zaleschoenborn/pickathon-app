@@ -139,7 +139,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
   border: 0 !important;
   border-radius: 22px !important;
   background: transparent !important;
-  color: #F2CF62;
+  color: var(--ds-gold);
   cursor: default;
   box-shadow: none;
   display: grid;
@@ -157,7 +157,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
 }
 
 #root#root .pk-cy-nv button:focus-visible {
-  outline: 2px solid #F2CF62;
+  outline: 2px solid var(--ds-gold);
   outline-offset: -4px;
 }
 
@@ -241,7 +241,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
 }
 
 #root .pk-cy-f:focus-visible {
-  outline: 3px solid #F2CF62;
+  outline: 3px solid var(--ds-gold);
   outline-offset: 3px;
 }
 
@@ -280,7 +280,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
 }
 
 #root#root#root#root#root .pk-cy-s:focus-visible {
-  outline: 2px solid #F2CF62;
+  outline: 2px solid var(--ds-gold);
   outline-offset: -2px;
 }
 
@@ -309,7 +309,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
 #root .pk-cy-s.on i {
   --iz: 42px;
   filter: none;
-  box-shadow: 0 0 0 3px #F2CF62,0 0 0 6px rgba(31,28,29,.55),0 0 30px 14px rgba(242,207,98,.8);
+  box-shadow: 0 0 0 3px var(--ds-gold),0 0 0 6px rgba(31,28,29,.55),0 0 30px 14px rgba(242,207,98,.8);
 }
 
 #root .pk-cy.own .pk-cy-s:not(.on) b {
@@ -427,7 +427,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
 
 #root#root .pk-cy-s.on b {
   opacity: 1;
-  background: #F2CF62;
+  background: var(--ds-gold);
   color: #1F1C1D;
   pointer-events: auto;
   font-size: 12px;
@@ -474,7 +474,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
   cursor: pointer;
   background: transparent;
   border: 2px solid var(--ds-gold);
-  color: #F2CF62;
+  color: var(--ds-gold);
   font: 800 13px "Bricolage Grotesque",sans-serif;
   letter-spacing: 1.2px;
   text-transform: uppercase;
