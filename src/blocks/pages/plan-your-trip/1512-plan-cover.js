@@ -269,6 +269,7 @@ window.__pkPlanCover = function (K) {
 
   return {
     draw: function (el, t, c) {
+      if (!window.pkCoverPage) return; /* the shared page (0023) is still loading; the loader draws again when it is here */
       if (ALL.indexOf(t) < 0) { t = ''; c = ''; }
       var k = JSON.stringify(ALL.map(function (x) { return [T(x), askOf(x), x && LIST[x]().html]; })); /* prices or the order changed: draw the words again */
       if (el !== root || k !== drawn || !el.querySelector('.cp')) { var keep = el === root && page && topic === t && page.where() === 'list'; root = el; drawn = k; build(el, t, keep ? 'list' : c); }
