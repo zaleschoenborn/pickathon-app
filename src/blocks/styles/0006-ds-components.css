@@ -199,14 +199,23 @@
   opacity: 0; transform: translateY(28px); transition: transform 220ms ease-out, opacity 180ms ease-out, max-height 260ms ease-out;
 }
 .ds-info.in { opacity: 1; transform: none; }
-/* the second level (one place) keeps the first one's size */
-.ds-info.two { min-height: min(var(--ih, 0px), 84vh, 720px); min-height: min(var(--ih, 0px), 84svh, 720px); }
-.ds-info.two:not(.tall) { max-height: min(var(--ih, 720px), 84vh, 720px); max-height: min(var(--ih, 720px), 84svh, 720px); }
-html .ds-info.two .ds-info-pics.one:not(.lead) { height: auto; }
+/* the second level without a photo keeps the first one's size */
+.ds-info.two:not(.hero) { min-height: min(var(--ih, 0px), 84vh, 720px); min-height: min(var(--ih, 0px), 84svh, 720px); }
+html .ds-info.two .ds-info-pics.one { height: auto; }
 html .ds-info.two .ds-info-map { height: auto; }
-@media (min-width: 1024px) { .ds-info.two:not(.tall) { max-height: none; } }
-html .ds-info .ds-info-pics.lead { height: auto; margin: 0 0 14px; }
-html .ds-info .lead .ds-info-photo { height: auto; aspect-ratio: 3/2; border-radius: 14px; }
+/* one place with a photo: nearly the whole screen, the photo edge to edge at the top with the name on it (Zale, Dec 26 01:05) */
+.ds-info.hero, .ds-info.hero.tall { --full: calc(100dvh - 2 * var(--ig) - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px)); height: var(--full); max-height: var(--full); animation: dsInfoGrow 260ms ease-out; }
+@keyframes dsInfoGrow { from { height: var(--ih, var(--full)); } }
+.ds-info.hero .ds-info-head { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding-bottom: 14px; pointer-events: none; transition: background 160ms; }
+.ds-info.hero .ds-info-x { pointer-events: auto; background: rgba(30,26,28,.86); }
+.ds-info.hero .ds-info-head .ds-info-title { opacity: 0; transition: opacity 160ms; }
+.ds-info.hero.past .ds-info-head { background: var(--ds-bg-deep); box-shadow: 0 1px 0 rgba(242,237,227,.14); }
+.ds-info.hero.past .ds-info-head .ds-info-title { opacity: 1; }
+.ds-info.hero .ds-info-body { padding-top: 0; }
+.ds-info-hero { position: relative; margin: 0 -20px 14px; height: 46vh; height: 46svh; }
+html .ds-info .ds-info-hero .ds-info-photo { width: 100%; height: 100%; border-radius: 0; }
+.ds-info-hero::after { content: ""; position: absolute; inset: 50% 0 -1px; background: linear-gradient(transparent, var(--ds-bg-deep) 97%); }
+html .ds-info .ds-info-hero .ds-info-title { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 4px; font-size: 34px; }
 /* the second level (one place): it grows to nearly the full screen as you scroll; only the middle moves */
 .ds-info.tall { max-height: calc(100vh - 40px); max-height: calc(100dvh - 2 * var(--ig) - env(safe-area-inset-bottom, 0px) - max(20px, env(safe-area-inset-top, 0px))); }
 .ds-info-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 16px 20px 12px 16px; }
@@ -243,10 +252,12 @@ html .ds-info .lead .ds-info-photo { height: auto; aspect-ratio: 3/2; border-rad
   .ds-info.tall { max-height: none; }
   .ds-info-head { padding: 20px 24px 14px 20px; }
   .ds-info-body { padding: 4px 24px 24px; }
+  .ds-info.hero, .ds-info.hero.tall { height: auto; max-height: none; animation: none; }
+  .ds-info-hero { margin: 0 -24px 16px; height: 340px; }
   .ds-info-pics { height: 150px; }
 }
 @media (max-height: 500px) and (max-width: 1023px) { .ds-info { max-height: calc(100vh - 16px); } }
-@media (prefers-reduced-motion: reduce) { .ds-info, .ds-info-dim { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ds-info, .ds-info-dim { transition: none; } .ds-info.hero, .ds-info.hero.tall { animation: none; } }
 
 /* Row: a line in a list (add-ons, settings, schedule). Whole row is the tap target. */
 .ds-row {
