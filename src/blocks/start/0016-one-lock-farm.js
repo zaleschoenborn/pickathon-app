@@ -226,16 +226,19 @@
   }
   document.addEventListener('touchstart', function (e) {
     if (!W || !W.C.isConnected || !H.classList.contains('pkgl-on') || !phone() || e.touches.length > 1 || Date.now() < (W.busy || 0)) return;
-    var t = e.target; if (!t.closest || !(t === W.sc || t.closest('#pkgl .s1c') || t.closest('#pkgl .pkgl-hero') || t.closest('#pkgl .pkgl-ph'))) return;   /* W.sc itself: the drawer's peeking edge, its title and handle */
+    var t = e.target; if (!t.closest || !(t === W.sc || onEdge(e) || t.closest('#pkgl .s1c') || t.closest('#pkgl .pkgl-hero') || t.closest('#pkgl .pkgl-ph'))) return;   /* W.sc itself: the drawer's peeking edge, its title and handle */
     var p = e.touches[0]; D = { t: t, x: p.clientX, y: p.clientY };
     t.addEventListener('touchmove', mv, { passive: false }); t.addEventListener('touchend', up); t.addEventListener('touchcancel', up);   /* on the thing touched, so a redraw can't lose the pull */
   }, { capture: true, passive: true });
+  /* at rest the title lies over the list's first row, so a finger on the title lands on that row: inside the list and at or below the title's top still means the title */
+  function onEdge(e) { var y = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY; return !!(W && W.f && W.sc.scrollTop <= 1 && e.target.closest && e.target.closest('#pkgl .pkgl-list') && y >= W.f.cap.getBoundingClientRect().top); }
   /* a tap on the drawer's peeking edge opens it, like the closed drawer on every page (User Testing Dec 26: the title did nothing). On a guide it first opens the neighborhood it names */
   document.addEventListener('click', function (e) {
-    if (!W || !W.f || !phone() || e.target !== W.sc || !H.classList.contains('pkgl-full') || W.sc.scrollTop > 1 || e.clientY < W.f.cap.getBoundingClientRect().top) return;
+    if (!W || !W.f || !phone() || !(e.target === W.sc || onEdge(e)) || !H.classList.contains('pkgl-full') || W.sc.scrollTop > 1 || e.clientY < W.f.cap.getBoundingClientRect().top) return;
+    e.stopPropagation(); e.preventDefault();   /* never opens the hidden row under the title */
     var m = S().mode; if (m === 'xp' && G().pick) G().pick(); else if (m !== 'place') return;
     setTimeout(function () { if (!W || !W.f) return; dress(); window.__s1LockMove(W.f); W.sc.scrollTo({ top: Math.ceil(W.f.y2) + 1, behavior: RM.matches ? 'auto' : 'smooth' }); }, 60);   /* once its days are drawn, so it stops on the first one */
-  });
+  }, true);
   /* leaving the map, or a new guide or place: never left at the smallest height by accident */
   setInterval(function () { if (W && !H.classList.contains('pkgl-on')) W.seen = false; if (H.classList.contains('s1small') && !H.classList.contains('pkgl-half')) H.classList.remove('s1small'); if (W && phone() && H.classList.contains('pkgl-on') && H.classList.contains('pkgl-half') && !H.classList.contains('s1small') && S().mode !== 'front') { small(true); dress(); } }, 300);
 })();
