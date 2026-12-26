@@ -7859,13 +7859,13 @@
        4:5 photo clean, then under it the series where they were filmed, the band, their song in quotes, the summer */
     try {
       var ylc = root.querySelectorAll('.shelf.yl a.card');
-      if (ylc.length) {
+      if ([].some.call(ylc, function (c) { return !c.querySelector('.ggt'); })) {
         if (!WEP) WEP = fetch('lx/watch_eps.json').then(function (r) { return r.json(); }).catch(function () { return null; });
         WEP.then(function (W) {
           var AI = {};
           if (W && W.ar) W.ar.forEach(function (a, k) { var nk = String(a[0] || '').toLowerCase(); if (!(nk in AI)) AI[nk] = k; });
           [].forEach.call(ylc, function (c) {
-            if (c.classList.contains('v45')) return;
+            if (c.classList.contains('v45') || c.querySelector('.ggt')) return;   /* Dec 25 22:42 (Zale): the band and year showed twice; the words stay on the photo, as on the computer */
             var an = c.getAttribute('data-an') || '', ay = c.getAttribute('data-ay') || '', ser = '', song = '';
             var ai = AI[an.toLowerCase()];
             if (W && ai != null) {
@@ -8884,6 +8884,7 @@
         if (window.__pkLiner) window.__pkLiner(a, lh).then(function (ok) {
           if (ok === 'wait') return setTimeout(function () { if (lh._a === a) { lh._a = ''; gbPaint(); } }, 800);
           /* one sheet: the notes sit straight on the sheet, not in a second card inside it */
+          try { phEndLike(g); } catch (x) {}
           try { var st = document.createElement('style'); st.textContent = '.phone,.screen,.ap2,.ap2f{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin-top:0!important}'; lh.shadowRoot.appendChild(st); } catch (x) {}
         });
       } catch (x) {}
@@ -8891,7 +8892,7 @@
     /* a repaint of the same band on the same card (the notes arriving late, a tick) keeps where the visitor scrolled */
     var pk0 = ((Q[i] || {}).u || '') + '|' + ((shm && shm.key) || '') + '|' + Q.length;
     if (GB.pk !== pk0) { GB.pk = pk0; g.querySelector('.sc').scrollTop = 0; }
-    gbSer(g); nbSoon();
+    gbSer(g); phEnd(g); nbSoon();
     g.classList.toggle('ds-hasbk', !S1 && !!(PH.dcStk && PH.dcStk.length));
   }
   /* Zale 01:21-01:45 and 03:24 (R032 one pattern): on the phone a series (Watch, a stage series, an artist series like
@@ -9124,11 +9125,86 @@
       document.head.appendChild(sb); }
     if (!document.getElementById('ds-gser')) { var st = document.createElement('style'); st.id = 'ds-gser'; st.textContent = gbSerCss('html body .pk-gbc .sc:not(#pkz):not(#pky) '); document.head.appendChild(st); }
   }
+  /* THE END OF A BAND'S PAGE ON THE PHONE (Zale Dec 25 22:42: "this is not how we built the coming up, right now playing ... and if you like").
+     The same two rows as the computer card (Zale Dec 23 01:08): Up next, with Now playing first and the band before it a nudge back, then
+     If you like. One 4:5 card for both, words on the photo once, rows running to both screen edges. */
+  var PE_CSS = '.pkend{display:block;margin:28px 0 0;color:var(--ds-text)}.pkend .ps{padding:26px 0 0;border-top:1px solid var(--ds-line);margin:0 0 30px}.pkend .ps[hidden]{display:none}' +
+    '.pkend .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 16px;margin:0 0 10px}.pkend .ph h3{margin:0;font:400 22px/1.1 var(--ds-font-display);letter-spacing:.02em;text-transform:uppercase;color:var(--ds-text);overflow-wrap:anywhere}' +
+    '.pkend .sf{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--ds-text);font:600 15px/1 var(--ds-font);cursor:pointer}.pkend .sf i{position:relative;width:44px;height:26px;border-radius:13px;background:var(--ds-line-strong)}.pkend .sf i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ds-text);transition:transform .2s}.pkend .sf[aria-pressed=true] i{background:var(--ds-gold)}.pkend .sf[aria-pressed=true] i::after{transform:translateX(18px)}' +
+    '.pkend .rw{position:relative;display:flex;gap:12px;padding:0 16px;scroll-padding-left:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity}.pkend .rw::-webkit-scrollbar{display:none}' +
+    '.pkend .cd{position:relative;flex:0 0 42vw;max-width:210px;aspect-ratio:4/5;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--ds-surface-2,#3a3436);color:var(--ds-text);text-align:left;cursor:pointer;scroll-snap-align:start}' +
+    '.pkend .cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pkend .cd::before{content:"";position:absolute;inset:32% 0 0;z-index:1;background:linear-gradient(transparent,rgba(10,8,9,.9))}.pkend .cd.now::after{content:"";position:absolute;inset:0;z-index:3;border-radius:14px;box-shadow:inset 0 0 0 2px var(--ds-gold);pointer-events:none}.pkend .cd.was img{filter:brightness(.62) saturate(.7)}' +
+    '.pkend .tx{position:absolute;left:12px;right:10px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:5px}.pkend .tx i{font:800 14px/1.15 var(--ds-font);font-style:normal;color:var(--ds-gold)}.pkend .tx i:empty,.pkend .tx small:empty{display:none}.pkend .tx b{font:400 18px/1.08 var(--ds-font-display);letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}.pkend .tx small{font:500 14px/1.25 var(--ds-font);color:var(--ds-text-2)}';
+  function peCard(im, po, k, n, sub) {
+    var b = phEl('button', 'cd'); b.type = 'button';
+    if (im) { var g0 = document.createElement('img'); g0.alt = ''; g0.loading = 'lazy'; g0.src = im; g0.style.objectPosition = po || '50% 35%'; b.appendChild(g0); }
+    var t = phEl('span', 'tx'); t.appendChild(phEl('i', '', k)); t.appendChild(phEl('b', 'pkp-head', n)); t.appendChild(phEl('small', '', sub)); b.appendChild(t);
+    return b;
+  }
+  function phEnd(g) {
+    var nts = g.querySelector('.nts'); if (!nts) return;
+    var E = nts.querySelector('.pkend');
+    if (dskMQ()) { if (E) E.remove(); return; }
+    if (!document.getElementById('pkend-css')) { var st = document.createElement('style'); st.id = 'pkend-css'; st.textContent = PE_CSS; document.head.appendChild(st); }
+    if (!E) {
+      E = phEl('div', 'pkend');
+      E.innerHTML = '<section class="ps un" hidden><div class="ph"><h3 class="pkp-head">Up next</h3><button type="button" class="sf" aria-pressed="false">Shuffle<i></i></button></div><div class="rw"></div></section><section class="ps yl" hidden><div class="ph"><h3 class="pkp-head"></h3></div><div class="rw"></div></section>';
+      E.querySelector('.sf').onclick = function (e) { e.stopPropagation(); GB.shuf = !GB.shuf; phEndOn(); var x = g.querySelector('.ctl .sf'); if (x) x.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false'); };
+      E.querySelector('.un .rw').addEventListener('scroll', function () { if (this.scrollLeft + this.clientWidth > this.scrollWidth - 500) peMore(this); }, { passive: true });
+      nts.appendChild(E);
+    }
+    var un = E.querySelector('.un'), rw = un.querySelector('.rw'), sig = i + '|' + Q.length + '|' + ((shm && shm.key) || '') + '|' + ((Q[i] || {}).u || (Q[i] || {}).a);
+    if (E._s !== sig) {
+      E._s = sig; un.hidden = Q.length < 2; rw.textContent = ''; rw._n = 0;
+      E._b = Q.length > 2 ? 1 : 0;
+      if (!un.hidden) { peMore(rw); var now = rw.querySelector('.now'); if (now) rw.scrollLeft = Math.max(0, now.offsetLeft - 16); }
+      phEndLike(g);
+    }
+    phEndOn();
+  }
+  /* the list goes round, as playing does: the band before, the one on now, then the rest in order, 14 at a time */
+  function peMore(rw) {
+    var E = rw.closest('.pkend'), n = Q.length, z = Math.min(n, rw._n + 14);
+    for (; rw._n < z; rw._n++) (function (j) {
+      var t = Q[j] || {}, m0 = meta(t), so = String(m0.song || t.s || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)/i.test(so)) so = '';
+      var b = peCard(gbPhotos(t)[0], t.po, '', t.a || m0.a || '', t.kick || (so ? gbSong(so.replace(/^["\u201c]|["\u201d]$/g, '')) : t.y ? 'Pickathon ' + t.y : ''));
+      if (j === i) { b.classList.add('now'); b.setAttribute('aria-current', 'true'); } else if (E._b && j === (i - 1 + n) % n) b.classList.add('was');
+      b.onclick = function (e) {
+        e.stopPropagation(); var sc = g0().querySelector('.sc');
+        if (j !== i) { i = j; gbPaint(); GB.wt = 0; GB.loaded = -1; gbPlayGo(); }
+        if (sc) sc.scrollTop = 0;
+      };
+      rw.appendChild(b);
+    })((i - E._b + rw._n + n) % n);
+    function g0() { return GB.el || document; }
+  }
+  /* If you like: read from the band's notes once they arrive, drawn in the same card; the notes' own row steps aside */
+  function phEndLike(g) {
+    var E = g.querySelector('.pkend'), L = g.querySelector('.gbn'), R = L && L.shadowRoot; if (!E || dskMQ()) return;
+    var y = E.querySelector('.yl'), src0 = R && R.querySelector('section.shelf.yl'), C = src0 ? src0.querySelectorAll('.card[data-art]') : [], rw = y.querySelector('.rw');
+    y.hidden = !C.length; rw.textContent = ''; if (!C.length) return;
+    src0.style.setProperty('display', 'none', 'important');
+    y.querySelector('h3').textContent = 'If you like ' + (L._a || '');
+    [].forEach.call(C, function (c) {
+      var im = c.querySelector('img'), ay = c.getAttribute('data-ay') || '';
+      var b = peCard(im && im.getAttribute('src'), im && im.style.objectPosition, ay ? 'Pickathon ' + ay : '', c.getAttribute('data-an') || '', '');
+      b.onclick = function (e) { e.stopPropagation(); if (window.__pkArtistPlay) { phFrom(); window.__pkArtistPlay(c.getAttribute('data-art'), ay, '', ''); } };
+      rw.appendChild(b);
+    });
+    rw.scrollLeft = 0;
+  }
+  function phEndOn(pl) {
+    var E = GB.el && GB.el.querySelector('.pkend'); if (!E) return;
+    if (pl === undefined) pl = GB.st === 'play' && fr && !PH.paused;
+    var k = E.querySelector('.now .tx i'); if (k) k.textContent = pl ? 'Now playing' : 'Now showing';
+    E.querySelector('.sf').setAttribute('aria-pressed', GB.shuf ? 'true' : 'false');
+  }
   /* both play buttons (the card's and the slim row's) always show the same thing */
   function gbIcons(pl) {
     var g = GB.el;
     if (!g) return;
     g.querySelectorAll('.ctl .pp,.gsl .pp').forEach(function (b) { b.innerHTML = pl ? GBI.pz : GBI.pl; b.setAttribute('aria-label', pl ? 'Pause' : 'Play'); });
+    phEndOn(pl);
   }
   /* Dec 20 13:26 (Zale): reading deep in the notes, play and pause never move the page; only near the top does the card glide to the video */
   function gbDeep() { var sc = GB.el && GB.el.querySelector('.sc'); return !!(sc && sc.scrollTop > 60); }
