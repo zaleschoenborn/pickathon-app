@@ -57,8 +57,8 @@
   var LATE1 = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   function lateSrc(u) { return glPhone() && !GL.sched ? ' src="' + LATE1 + '" data-late="' + esc(u) + '"' : ' src="' + esc(u) + '"'; }
   function wakeOld() { $$('#pkpl img[data-late]').forEach(function (im) { im.src = im.getAttribute('data-late'); im.removeAttribute('data-late'); }); }
-  /* the farm map: a phone gets a copy sized for its screen (map5s, 1560 px wide, half the weight); the detail tiles take over sooner when it zooms in */
-  function mapSrc() { return !PAL27 ? 'map2.webp?v=3' : (window.innerWidth || 999) < 600 ? 'map5s.webp?v=10' : 'map5.webp?v=10'; }
+  /* the farm map: a phone gets a copy sized for its screen (map6 = map5 at 1560 px wide, half the weight; a plain digit so sw.js saves it for offline); the detail tiles take over sooner when it zooms in */
+  function mapSrc() { return !PAL27 ? 'map2.webp?v=3' : (window.innerWidth || 999) < 600 ? 'map6.webp?v=10' : 'map5.webp?v=10'; }
   function px9(u) { return (PF9 && PF9[u]) || u; }
   function esc(s) { if (PF9 && typeof s === 'string' && PF9[s]) s = PF9[s]; return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(s, r) { return (r || document).querySelector(s); }
