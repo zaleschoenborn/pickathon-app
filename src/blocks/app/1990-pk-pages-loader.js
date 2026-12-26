@@ -9,8 +9,10 @@
   'use strict';
   var G = window.__pkPagesG;
   if (!G) return;
-  var B = String(window.__pkBuild || '').replace(/^.*-/, ''),
-    V = B ? '?v=' + B : '',
+  /* the build number comes from the same tag 0006-early-files.js reads, so both ask for the very same address (window.__pkBuild is not set
+     in a browser without service workers, and each file then came down twice) */
+  var B = document.querySelector('meta[name="pk-build"]'),
+    V = B ? '?v=' + B.content : '',
     st = {},
     lit = {} /* groups loaded as their small "Home only" style file (pages.json "lite"), Dec 10 */,
     upg = {} /* ...and the full style file arriving after it: 1 loading, 2 here */,
