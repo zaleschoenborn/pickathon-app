@@ -35,3 +35,7 @@
 /src/.lastbuild.json
 /src/.mincache.json
 /_site/
+
+/lx/artist/
+
+__pycache__/

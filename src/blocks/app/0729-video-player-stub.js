@@ -23,17 +23,71 @@
     waiting.push(f);
     fetchPlayer();
   }
-  /* start fetching on the first touch, so a tap on a video usually finds the player already here */
+  /* start fetching on the first tap or key press, so a tap on a video usually finds the player already here. A finger that turns out to be
+     scrolling waits until the page is still again: loading the player held the first swipe up by a quarter second on a slow phone
+     (Dec 25, site_qa-79). A video request itself never waits (later() above). */
   try {
-    ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
-      window.addEventListener(
-        ev,
-        function f() {
-          window.removeEventListener(ev, f, true);
-          fetchPlayer();
+    var armed = true,
+      x0 = 0,
+      y0 = 0,
+      scrolling = false,
+      rest = 0,
+      opt = { capture: true, passive: true };
+    var start = function () {
+      if (!armed) return;
+      armed = false;
+      clearTimeout(rest);
+      EV.forEach(function (q) {
+        window.removeEventListener(q[0], q[1], true);
+      });
+      fetchPlayer();
+    };
+    var whenStill = function () {
+      clearTimeout(rest);
+      rest = setTimeout(start, 600);
+    };
+    var EV = [
+      ['keydown', start],
+      [
+        'pointerdown',
+        function (e) {
+          if (e.pointerType === 'mouse') start();
         },
-        { capture: true, passive: true }
-      );
+      ],
+      [
+        'touchstart',
+        function (e) {
+          var t = e.touches[0];
+          clearTimeout(rest);
+          scrolling = false;
+          x0 = t.clientX;
+          y0 = t.clientY;
+        },
+      ],
+      [
+        'touchmove',
+        function (e) {
+          var t = e.touches[0];
+          if (Math.abs(t.clientX - x0) > 8 || Math.abs(t.clientY - y0) > 8) scrolling = true;
+        },
+      ],
+      [
+        'touchend',
+        function () {
+          if (scrolling) whenStill();
+          else start();
+        },
+      ],
+      ['touchcancel', whenStill],
+      [
+        'scroll',
+        function () {
+          if (rest) whenStill();
+        },
+      ],
+    ];
+    EV.forEach(function (q) {
+      window.addEventListener(q[0], q[1], opt);
     });
   } catch (x) {}
 

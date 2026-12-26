@@ -1041,7 +1041,10 @@ class Component extends DCLogic {
       self.setState(upd);
       try {
         window.__pkApp = self;
-        if (window.pkRoute && !window.pkRoute.boot(self, d)) window.pkRoute.sync(self);
+        if (window.pkRoute && !window.pkRoute.boot(self, d)) {
+          window.pkRoute.sync(self);
+          if (location.hash) window.__render(); // an address that names no page shows Home, which waited for this (1140 drawHome)
+        }
       } catch (e) {} // C1: a link or a reload lands on its page
     }
   }
@@ -2554,38 +2557,6 @@ class Component extends DCLogic {
       } catch (e) {}
     }, 60);
   }
-  loadPool() {
-    var self = this;
-    if (self._ssPoolTry) return;
-    self._ssPoolTry = 1;
-    try {
-      fetch('https://zaleschoenborn.github.io/pickathon-photos/pool.json')
-        .then(function (r) {
-          return r.json();
-        })
-        .then(function (j) {
-          var B = [
-            '',
-            'https://zaleschoenborn.github.io/pickathon-photos/',
-            'https://zaleschoenborn.github.io/pickathon-photos-2/',
-          ];
-          self._ssPool = (j.items || []).map(function (x, i) {
-            return {
-              k: 'bp' + i,
-              u: B[x[0]] + x[1],
-              y: x[2],
-              h: x[3],
-              by: x[4] || '',
-              night: !!x[5],
-              band: x[6] || '',
-            };
-          });
-          self._ssOrd = null;
-          self.setState({ ssPoolN: self._ssPool.length });
-        })
-        .catch(function () {});
-    } catch (e) {}
-  }
   ssOpen(F) {
     try {
       var tm = document.querySelector('meta[name=theme-color]');
@@ -2596,7 +2567,6 @@ class Component extends DCLogic {
     } catch (e) {}
     var self = this,
       SSP = ['ssindex-b6158b1d.json']; /*SS_PACKS*/
-    self.loadPool();
     try {
       document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
@@ -4862,7 +4832,7 @@ class Component extends DCLogic {
     })();
     out.ss = (function () {
       var ssUiOn = !!st.ssUi || !!st.ssPause || !!st.ssMusic || !!st.ssFO;
-      var L = ((d && d.screensaver) || []).concat(self._ssPool || []),
+      var L = ((d && d.screensaver) || []),
         M = self._ssd || {};
       if (!self._ssOrd || self._ssOrd.length !== L.length) {
         var o = L.map(function (x, i) {

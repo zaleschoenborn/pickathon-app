@@ -5,8 +5,10 @@
     lastDoc = 0,
     t = 0,
     TOP = 80;
+  /* write the class only when it changes: adding a class that is already there still counts as a change to every script that watches
+     <html>, and here that happened on every frame of a scroll (Dec 25, site_qa-79) */
   function show() {
-    root.classList.remove('pk-scrolling');
+    if (root.classList.contains('pk-scrolling')) root.classList.remove('pk-scrolling');
   }
   function onScroll(e) {
     if (!window.matchMedia || !window.matchMedia('(max-width:1199px)').matches) return;
@@ -24,7 +26,7 @@
       return;
     }
     if (d > 6) {
-      root.classList.add('pk-scrolling');
+      if (!root.classList.contains('pk-scrolling')) root.classList.add('pk-scrolling');
       clearTimeout(t);
       t = setTimeout(show, 900);
     }
