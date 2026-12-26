@@ -849,90 +849,7 @@
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 56px"><button type="button" class="ds-iconbtn pk-cta pri pk-money ds-pb-gold" onClick="{{goTickets}}" style="min-height: 50px; padding: 0 24px; border-radius: 999px; border: 0; background: #F2B33D; color: #12160F; font: inherit; font-weight: 800; cursor: pointer">{{tixCta}}</button><button type="button" class="pk-cta sec" onClick="{{goPress}}">Press kit</button></div>
 </section>
 </sc-if>
-<sc-if value="{{r.presents}}" hint-placeholder-val="{{false}}">
-<div class="pp">
-<section class="pp-hero pp-par" style="background-image: url({{pp.hero}})" aria-labelledby="pp-h1">
-<div class="pp-shade"></div>
-<div class="pp-in pp-hero-in">
-<p class="pp-eyebrow">Pickathon Presents</p>
-<h1 id="pp-h1" class="pp-h1">Pickathon isn’t once a year. It’s all year.</h1>
-<p class="pp-lede">The discovery doesn’t stop when the weekend does.</p>
-<div class="pp-ctas"><button type="button" onClick="{{pp.toCal}}" class="pk-cta pri pp-cta">See upcoming shows</button></div>
-</div>
-</section>
-
-<section id="pp-cal" class="pp-in pp-cal" aria-labelledby="pp-cal-h">
-<div class="pp-cal-head"><div><p class="pp-kicker">On the calendar</p><h2 id="pp-cal-h" class="pp-h2">Upcoming shows</h2></div>
-<div role="group" aria-label="Show filter" class="pp-chips"><sc-for list="{{pp.chips}}" as="c" hint-placeholder-count="2"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" class="pp-chip">{{c.label}}</button></sc-for></div></div>
-<sc-if value="{{pp.hasPicks}}" hint-placeholder-val="{{true}}"><div class="pp-picks" role="list" aria-label="Our picks"><sc-for list="{{pp.picks}}" as="c" hint-placeholder-count="4"><article class="pp-card" role="listitem"><div class="pp-card-img"><img src="{{c.img}}" alt="Show poster for {{c.t}}" loading="lazy" decoding="async"></div><div class="pp-card-b"><p class="pp-card-k">Pickathon Presents</p><h3 class="pp-card-n">{{c.t}}</h3><p class="pp-card-m">{{c.when}}</p><a class="pk-cta pri pp-cta" href="{{c.u}}" target="_blank" rel="noopener" aria-label="Tickets for {{c.t}} (opens TicketWeb)">Tickets</a></div></article></sc-for></div></sc-if><sc-if value="{{pp.has}}" hint-placeholder-val="{{true}}"><h3 class="pp-sub">Every show</h3><ol class="pp-list"><sc-for list="{{pp.events}}" as="e" hint-placeholder-count="5"><li class="pp-ev">
-<div class="pp-date pkp-mono" aria-hidden="true"><span class="pp-date-m">{{e.mon}}</span><span class="pp-date-d">{{e.day}}</span><span class="pp-date-w">{{e.dow}}</span></div>
-<div class="pp-ev-t"><sc-if value="{{e.pp}}" hint-placeholder-val="{{true}}"><span class="pp-badge">Pickathon Presents</span></sc-if><span class="pp-ev-n">{{e.t}}</span><span class="pp-ev-m">{{e.when}} · {{e.v}}</span></div>
-<a class="pp-tix" href="{{e.u}}" target="_blank" rel="noopener" aria-label="Tickets for {{e.t}} (opens TicketWeb)">Tickets ↗</a>
-</li></sc-for></ol><sc-if value="{{pp.more}}" hint-placeholder-val="{{true}}"><div class="pp-ctas"><button type="button" onClick="{{pp.showMore}}" class="pk-cta sec pp-cta">Show more shows</button></div></sc-if></sc-if>
-<sc-if value="{{pp.none}}" hint-placeholder-val="{{false}}"><p class="pp-empty">New shows are on the way. Check the full Showdown calendar for the latest.</p></sc-if>
-<p class="pp-cal-foot"><a href="https://www.showdownpdx.com/" target="_blank" rel="noopener">See the full Showdown calendar ↗</a><span>{{pp.updated}}</span></p>
-</section>
-
-<section class="pp-band pp-par" style="background-image: url({{pp.img.hat}})">
-<div class="pp-shade pp-shade-heavy"></div>
-<div class="pp-in pp-band-in">
-<img class="pp-sd-over" src="{{pp.img.sdskull}}" alt="">
-<p class="pp-kicker">Every week at the Showdown</p>
-<h2 class="pp-h2">Shine those boots</h2>
-<ul class="pp-wk"><sc-for list="{{pp.weekly}}" as="w" hint-placeholder-count="4"><li class="pp-wk-r"><span class="pp-wk-d">{{w.day}}</span><span class="pp-wk-b"><span class="pp-wk-n">{{w.name}}</span><span class="pp-wk-t">{{w.line}}</span></span><sc-if value="{{w.u}}" hint-placeholder-val="{{true}}"><a class="pp-wk-x" href="{{w.u}}" target="_blank" rel="noopener" aria-label="Tickets for {{w.name}}, {{w.next}} (opens TicketWeb)">{{w.next}} ↗</a></sc-if></li></sc-for></ul>
-<p class="pp-band-note">Throw on your pearl snaps and dust off your cowboy hat. We have some dancing to do.</p>
-<div class="pp-ctas"><a href="https://www.showdownpdx.com/" target="_blank" rel="noopener" class="pk-cta sec pp-cta">Showdown calendar ↗</a></div>
-</div>
-</section>
-
-<section class="pp-dark">
-<div class="pp-in pp-split pp-rev">
-<div class="pp-split-img"><img src="{{pp.img.trio}}" alt="A trio singing on the Showdown Saloon stage under red and purple light"></div>
-<div class="pp-split-t">
-<p class="pp-kicker">Our home base</p>
-<h2 class="pp-h2 pp-sd-h"><img class="pp-sd-logo" src="{{pp.img.sdword}}" alt="The Showdown Saloon"></h2>
-<p>Our year-round honky tonk and cultural incubator in Southeast Portland. A big dance floor, a stage made for country, Americana and bluegrass, and a room full of people who came to dance (and maybe drink a little whiskey).</p>
-<p class="pp-addr">1195 SE Powell Blvd, Portland, OR 97202 · 21+</p>
-<div class="pp-links"><a href="https://www.showdownpdx.com/" target="_blank" rel="noopener">Showdown calendar ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Showdown+Saloon+1195+SE+Powell+Blvd+Portland+OR" target="_blank" rel="noopener">Directions ↗</a></div>
-</div>
-</div>
-</section>
-
-<section class="pp-in pp-split">
-<div class="pp-split-img pp-tall"><img src="{{pp.img.solo}}" alt="A singer playing acoustic guitar in cowboy boots on the Showdown stage, surrounded by red flowers and a lantern"></div>
-<div class="pp-split-t">
-<p class="pp-kicker">Year-round</p>
-<h2 class="pp-h2">We saw them when</h2>
-<p>Pickathon Presents brings the community together around artists who have been part of Pickathon’s story, and artists we think you should know next.</p>
-<p>Now you don’t have to wait until August to discover new music, hang out with your campsite clan or dance the night away.</p>
-<p class="pp-strong">Shows all year. All over Portland.</p>
-</div>
-</section>
-
-<section class="pp-blur pp-par" style="background-image: url({{pp.img.crowd}})">
-<div class="pp-shade"></div>
-<div class="pp-in pp-split pp-glass">
-<div class="pp-split-t">
-<p class="pp-kicker">Beyond the Showdown</p>
-<h2 class="pp-h2">Shows across Portland</h2>
-<p>Pickathon Presents also brings artists to stages across town. Follow along so you never miss a show.</p>
-<div class="pp-links"><a href="https://www.instagram.com/pickathonpresents/" target="_blank" rel="noopener">@pickathonpresents ↗</a></div>
-</div>
-</div>
-</section>
-
-<section class="pp-in pp-mosaic pp-duo" aria-label="Photos from the Showdown">
-<img src="{{pp.img.piano}}" alt="An upright piano beside the stage in red light">
-<img src="{{pp.img.horn}}" alt="A singer with guitar and a trumpet player on stage">
-</section>
-
-<section class="pp-in pp-final">
-<h2 class="pp-h2">Indie, punk or world more your thing?</h2>
-<p>Keep an eye out. Pickathon Presents is bringing all kinds of music to the Northwest, all year long.</p>
-<div class="pp-ctas pp-center"><a href="https://www.instagram.com/pickathonpresents/" target="_blank" rel="noopener" class="pp-btn pp-btn-gold">Follow @pickathonpresents ↗</a></div>
-</section>
-</div>
-</sc-if>
+<sc-if value="{{r.presents}}" hint-placeholder-val="{{false}}"><div id="pp1" class="pp1" data-pk-own="1"></div></sc-if>
 <sc-if value="{{r.press}}" hint-placeholder-val="{{false}}">
 <section style="{{wrapTop}}">
 <h1 style="{{h1Page}}">Press</h1>
@@ -1352,7 +1269,7 @@
 <style id="pk-y1-css">/*@src blocks/1570-pk-y1-css.css*/</style>
 <script id="pk-y1-js">/*@src blocks/1580-pk-y1-js.js*/</script>
 <style id="pk-about1-css">/*@src blocks/1590-pk-about1-css.css*/</style>
-<script id="pk-about1">/*@src blocks/1600-pk-about1.js*/</script>
+<script id="pk-about1">/*@src blocks/1600-pk-about1.js*/</script><script id="pk-shows-cover">/*@src blocks/1998-shows-cover.js*/</script>
 
 <style id="pk3-ctl">
 
