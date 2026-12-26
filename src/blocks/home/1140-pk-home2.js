@@ -261,11 +261,14 @@ window.pkClimbRank = function (C, dd) {
       } catch (x) {}
     };
     try {
-      if (window.__pkPagesLoad) {
-        window.__pkPagesLoad('tickets', mountDays);
-        window.__pkPagesLoad('acct');
-      }
+      if (window.__pkPagesLoad) window.__pkPagesLoad('tickets', mountDays);
     } catch (x) {}
+    /* the account code (saved orders) is a second, separate piece of work: it waits for the next quiet moment (Dec 25) */
+    whenStill(function () {
+      try {
+        if (window.__pkPagesLoad) window.__pkPagesLoad('acct');
+      } catch (x) {}
+    });
     try {
       if (window.__pkTk2) window.__pkTk2.refresh();
     } catch (x) {}
@@ -275,6 +278,26 @@ window.pkClimbRank = function (C, dd) {
       } catch (x) {}
     }, 0);
     mountDays();
+  }
+  /* Dec 25 (site_qa-79, Home scrolled choppy on slow phones): runs f once the page has been still for half a second: no scroll, no finger down.
+     The ticket section used to be built on the first scroll event, under the visitor's finger. */
+  var stillAt = 0,
+    fingers = 0;
+  ['scroll', 'touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function (t) {
+    document.addEventListener(
+      t,
+      function (e) {
+        stillAt = Date.now();
+        if (e.touches) fingers = e.touches.length;
+      },
+      { capture: true, passive: true }
+    );
+  });
+  function whenStill(f) {
+    var left = 500 - (Date.now() - stillAt);
+    if (fingers || left > 0) return void setTimeout(whenStill, Math.max(left, 200), f);
+    if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 1500 });
+    else setTimeout(f, 50);
   }
   function lazyTk(el) {
     var m = el.querySelector('[data-tk2-lazy]');
@@ -306,7 +329,8 @@ window.pkClimbRank = function (C, dd) {
     var near = function () {
       if (!m.isConnected) return;
       var t = m.getBoundingClientRect().top;
-      if (t < window.innerHeight + 1500) go();
+      /* one screen ahead at the latest, even mid-scroll; earlier than that it waits for a still moment (below) */
+      if (t < window.innerHeight * 2) go();
     };
     document.addEventListener('scroll', near, true);
     /* Dec 19 (design_studio-756): the press band sits right above Tickets now, so the ticket panel showed empty for a moment while
@@ -314,8 +338,17 @@ window.pkClimbRank = function (C, dd) {
        draw the moment it comes near; mounting still waits for the observer above. */
     var warm = function () {
       document.removeEventListener('scroll', warm, true);
+      /* once the code is here, build the section in the first still moment, before the visitor gets near it */
       try {
-        if (window.__pkPagesLoad) window.__pkPagesLoad('tickets');
+        if (window.__pkPagesLoad)
+          window.__pkPagesLoad('tickets', function () {
+            /* never while the first screen is still loading */
+            afterLoad(function () {
+              setTimeout(whenStill, 2500, function () {
+                if (m.isConnected) go();
+              });
+            });
+          });
       } catch (x) {}
     };
     document.addEventListener('scroll', warm, true);
@@ -526,8 +559,30 @@ window.pkClimbRank = function (C, dd) {
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           go(true);
+          arrive();
         });
       });
+    /* Dec 25: as a visitor's first tap, Get tickets never got there. The tap builds the ticket section, and that redraw cancels the slide.
+       So watch the slide: stopped short, it starts again, until the panel is in place or the visitor touches the page. */
+    function arrive() {
+      var end = Date.now() + 7000,
+        last = -1,
+        there = 0;
+      (function look() {
+        if (moved || Date.now() > end || !/^(#\/?(tickets\/?)?)?$/.test(location.hash || '')) return;
+        var a = aim();
+        if (a) {
+          var now = Math.round(a.p.scrollTop),
+            most = a.p.scrollHeight - a.p.clientHeight,
+            left = Math.min(a.y, most) - now;
+          there = Math.abs(left) < 8 ? there + 1 : 0;
+          if (there > 5) return; /* in place, and it stayed there through any late redraw */
+          if (!there && Math.abs(now - last) < 2) go(Math.abs(left) > 200);
+          last = now;
+        }
+        setTimeout(look, 150);
+      })();
+    }
     /* Dec 19 (user_testing-27): a shared #/tickets link landed short, on the hero (desktop) or 190px into panel 2 (phone), because the
        photos and reels above load after the first aim and push the panel down. Keep re-aiming while the page settles, until the
        visitor scrolls, taps or types. */
@@ -5097,7 +5152,12 @@ window.pkClimbRank = function (C, dd) {
     /* Dec 24: while the ticket frame holds the screen the tab bar is away, so the scroller is taller. Refitting the two photo
        panels to that taller room pushed the ticket panel 120px down the moment it locked (seen on live 5834: Get tickets landed
        with the press band on top and Continue off the screen). The panels keep the size they had; nobody is looking at them. */
-    if (document.documentElement.classList.contains('pk-tkframe')) return;
+    if (document.documentElement.classList.contains('pk-tkframe')) {
+      /* turned or resized while the ticket panel holds the screen: fit once it lets go (1080 calls __pkHomeRefit) */
+      if (sizes.at && sizes.at !== screenSize()) pnOwed = true;
+      return;
+    }
+    pnOwed = false;
     var desk = window.innerWidth >= 1200;
     [
       /* Dec 23 (Zale 15:49, laptops): on a short laptop window the cards stop at 460 tall, so the words sit under the faces, not across
@@ -5152,8 +5212,38 @@ window.pkClimbRank = function (C, dd) {
       wordsIO.observe(e);
     });
   }
+  /* the sizes vars() works out, kept from last time. A redraw wipes them off #pkh2; putting them all back in one go, before anything is
+     measured, leaves nothing to change below, so the page is laid out once instead of once per size (Dec 25, site_qa-79) */
+  var SIZES = ['--bth5', '--bth3', '--bth6', '--cc5h', '--cc3h', '--scr', '--tl', '--ckh'],
+    sizes = {},
+    pnOwed = false;
+  function screenSize() {
+    return window.innerWidth + 'x' + window.innerHeight;
+  }
+  window.__pkHomeRefit = function () {
+    if (pnOwed && root && root.isConnected) vars();
+  };
+  function setSize(k, v) {
+    if (root.style.getPropertyValue(k) !== v) root.style.setProperty(k, v);
+  }
+  function putBack() {
+    if (sizes.at !== screenSize()) return;
+    SIZES.forEach(function (k) {
+      if (sizes[k] && !root.style.getPropertyValue(k)) root.style.setProperty(k, sizes[k]);
+    });
+    if (sizes.ck) root.classList.add('h2-ck');
+    if (!root.classList.contains('h2-simple')) root.classList.add('h2-simple');
+  }
+  function keepSizes() {
+    if (pnOwed) return; /* the card heights are still the old screen's */
+    sizes = { at: screenSize(), ck: root.classList.contains('h2-ck') };
+    SIZES.forEach(function (k) {
+      sizes[k] = root.style.getPropertyValue(k);
+    });
+  }
   function vars() {
     if (!root) return;
+    putBack();
     /* Home's top row (1146): while it is on screen the app's floating Search and Tickets buttons stay away; scrolled off, they return */
     var tr = root.querySelector('.pg-home-toprow');
     if (tr && !tr._io && window.IntersectionObserver) {
@@ -5194,7 +5284,7 @@ window.pkClimbRank = function (C, dd) {
       var bh = root.querySelector('.h2-bt-s' + k + (k === '3' ? ':not(.h2-bt-s6)' : ''));
       var hh = bh && bh.getClientRects().length && bh.offsetHeight > 4 ? bh.offsetHeight : 0;
       v += '|' + hh;
-      root.style.setProperty('--bth' + k, hh + 'px');
+      setSize('--bth' + k, hh + 'px');
     });
     pnFit(scr);
     if (root._v !== v || !root.style.getPropertyValue('--scr')) {
@@ -5203,6 +5293,7 @@ window.pkClimbRank = function (C, dd) {
       root.style.setProperty('--tl', tl + 'px');
       root.style.setProperty('--ckh', ckh + 'px');
     }
+    keepSizes();
     var wideTab =
       !desk &&
       window.innerWidth >= 1000 &&
@@ -5488,6 +5579,14 @@ window.pkClimbRank = function (C, dd) {
       XPF || ''; /* the place opens inside the chosen experience (Back to Music at Pickathon), design_home-34 */
     go('hood', { h: k });
   }
+  function onRing(b, e) {
+    var card = b.closest('.h2-cc'),
+      ring = card && card.querySelector('.h2-ring'),
+      r = ring && ring.getBoundingClientRect();
+    if (!r || !r.width || !e.clientX) return false; /* a key press on the words has no point: it opens the archive, as its label says */
+    var pad = 6;
+    return e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad;
+  }
   function onClick(e) {
     var b = e.target.closest ? e.target.closest('button,[data-h2]') : null;
     if (!b) return;
@@ -5554,7 +5653,8 @@ window.pkClimbRank = function (C, dd) {
       var sl = $('.h2-s5', root),
         ba = sl && sl._L && sl._L[+b.getAttribute('data-i')];
       if (!ba) return;
-      if (a === 'barch' || !ba.vu) {
+      /* the play ring sits over the card's words, which open the archive; a tap on the ring itself plays (Zale Dec 25 20:07) */
+      if ((a === 'barch' && !onRing(b, e)) || !ba.vu) {
         toArchive(ba.n);
         return;
       }
