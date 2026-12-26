@@ -7823,7 +7823,7 @@
       '.ap2-hero,.shelf:not(.yl),.shelf.yl .sub,.shelf.yl .seeall,.ap2-next,.ap2:not(.ap2f) .ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
       /* Dec 16 (Zale): If you like sits at the foot like Follow: a quiet label, then a row of 4:5 tiles */
       '.shelf.yl{margin:8px 16px 48px!important;padding:24px 0 0!important;border-top:1px solid #3A3436}.shelf.yl .sh-h{padding:0!important;margin:0 0 12px!important}.shelf.yl .kick{display:none!important}.shelf.yl h2{margin:0!important;font:700 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#A39C90!important}.shelf.yl .swipe{padding:0!important;gap:10px!important}.shelf.yl .swipe>.card.tt{width:132px!important;height:165px!important}.shelf.yl .card .cwhen{font:700 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.08em!important}.shelf.yl .card .cname{font-size:15px!important;line-height:1.1!important}' +
-      '.shelf.yl .swipe{gap:14px!important}.shelf.yl a.card.v45:not(#pkz){flex:0 0 160px!important;width:160px!important;height:auto!important;aspect-ratio:auto!important;background:none!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;display:flex!important;flex-direction:column;justify-content:flex-start}' +'.shelf.yl a.card.v45 .cbody,.shelf.yl a.card.v45 .cstar{display:none!important}.shelf.yl a.card.v45::before,.shelf.yl a.card.v45::after{display:none!important}' +'.shelf.yl a.card.v45 .ph{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#15110F}.shelf.yl a.card.v45 .ph img:not(#pkz){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}' +'.shelf.yl a.card.v45 .rg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px solid rgba(242,237,227,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F2EDE3;background:rgba(0,0,0,.25)}' +'.shelf.yl a.card.v45 .ut{display:block;padding:10px 2px 0;text-align:left}.shelf.yl a.card.v45 .ut i{display:block;margin-bottom:6px;font:800 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#E9C75A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +'.shelf.yl a.card.v45 .ut b{display:block;font:400 17px/1.05 "Pickathon 2014",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}.shelf.yl a.card.v45 .ut em{display:block;margin-top:4px;font:500 14px/1.3 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;color:#E8E2D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shelf.yl a.card.v45 .ut small{display:block;margin-top:3px;font:700 12px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#B9B3A6}' +
+      '.shelf.yl .swipe{gap:14px!important;align-items:flex-start!important}@media (max-width:899px){.shelf.yl{margin-left:0!important;margin-right:0!important;border-top:0!important}.shelf.yl .sh-h{padding:0 16px!important}.shelf.yl .swipe{padding:0 16px!important;scroll-padding-left:16px}.shelf.yl h2{color:#B9B3A6!important}}' +
       '.ap2{padding-top:4px!important}' +
       ':host(.pk-lnm) .ap2f-act{display:none!important}' +
       ':host(.pk-lnk) .ap2f-hook.pk-hk em{font-style:normal;color:#F2CF62}:host(.pk-lnk) .ap2f-story.pk-cl>p~p{display:none!important}:host(.pk-lnk) .pk-rm{display:inline-block;margin:2px 0 6px;padding:0;border:0;background:none;color:#F2CF62;font:700 15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}:host(.pk-lnk) .ap2-top{padding-top:0!important;margin-top:0!important}:host(.pk-lnk) .ap2f{padding-top:8px!important}:host(.pk-lnk) .ap2f-hook.pk-hk{display:block!important;margin:0 0 12px!important;font:400 22px/1.12 "Pickathon 2014",sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:#F2EDE3!important}' +
@@ -7877,26 +7877,16 @@
               });
               if (best) { ser = ((W.sh[best.e[3]] || {}).t || '').replace(/\s+(Sessions|Series)$/i, ''); if (/^[\s_\-]*$/.test(ser)) ser = ''; song = best.e[1] && !/^pt\.? ?\d+$/i.test(best.e[1]) ? best.e[1] : ''; if (!ay) ay = String(best.e[2] || ''); }
             }
-            /* Dec 21 15:30 (Zale: the If you like tiles showed black boxes): a card that already carries its photo frame keeps it; only
-               a bare photo gets a frame, so no tile ever shows an empty one */
-            var img = c.querySelector(':scope > img'), ph0 = c.querySelector(':scope > .ph'), ph = ph0 || document.createElement('span');
-            ph.className = 'ph';
-            if (img && !ph0) ph.appendChild(img);
-            [].forEach.call(c.querySelectorAll(':scope > .ph'), function (x) { if (x !== ph && !x.querySelector('img')) x.remove(); });
-            if (!ph.querySelector('.rg')) ph.insertAdjacentHTML('beforeend', '<span class="rg" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>');
-            if (!ph0) c.insertBefore(ph, c.firstChild);
-            var ut = document.createElement('span'), e2 = function (t, cl, x) { var z = document.createElement(t); if (cl) z.className = cl; z.textContent = x; return z; };
-            ut.className = 'ut';
-            ut.appendChild(e2('i', '', ser || (ay ? 'Pickathon ' + ay : '')));
-            ut.appendChild(e2('b', '', an));
-            ut.appendChild(e2('em', '', song ? '\u201c' + song + '\u201d' : '\u00a0'));
-            if (ser && ay) ut.appendChild(e2('small', '', 'Pickathon ' + ay));
-            c.appendChild(ut);
-            c.classList.add('v45');
+            /* Dec 25 22:41 (Zale: "all messed up"): the feed had renamed the words on its photo, so ours were added under them and every name
+               showed twice. The tile is now drawn whole by the shared part (start/0022), from the photo and the facts, nothing kept from the feed's. */
+            var img = c.querySelector('img');
+            window.pkVideoTile.into(root);
+            window.pkVideoTile.fill(c, { cls: 'v45', img: img ? img.getAttribute('src') : '', po: img ? img.style.objectPosition : '', top: ser || (ay ? 'Pickathon ' + ay : ''), name: an, sub: song ? '\u201c' + song + '\u201d' : '', meta: ser && ay ? 'Pickathon ' + ay : '' });
           });
         });
       }
     } catch (e) {}
+    try { if (GB.el && GB.el.contains(host)) gbNext(GB.el); } catch (e) {}   /* the notes are drawn: Up next goes in above If you like */
     if (!document.querySelector('link[href="lx/fonts.css"]')) {
       var l = document.createElement('link');
       l.rel = 'stylesheet';
@@ -7939,7 +7929,7 @@
         return;
       }
       /* Dec 16 (Zale): "If you like" at the foot of the notes: tapping an act plays that act's series */
-      var yc = t.closest('.shelf.yl .card[data-art]');
+      var yc = t.closest('.shelf.yl [data-art]');
       if (yc && window.__pkArtistPlay) {
         e.preventDefault();
         e.stopPropagation();
@@ -8891,7 +8881,7 @@
     /* a repaint of the same band on the same card (the notes arriving late, a tick) keeps where the visitor scrolled */
     var pk0 = ((Q[i] || {}).u || '') + '|' + ((shm && shm.key) || '') + '|' + Q.length;
     if (GB.pk !== pk0) { GB.pk = pk0; g.querySelector('.sc').scrollTop = 0; }
-    gbSer(g); nbSoon();
+    gbSer(g); gbNext(g); nbSoon();
     g.classList.toggle('ds-hasbk', !S1 && !!(PH.dcStk && PH.dcStk.length));
   }
   /* Zale 01:21-01:45 and 03:24 (R032 one pattern): on the phone a series (Watch, a stage series, an artist series like
@@ -8982,6 +8972,29 @@
     var top = sc.scrollTop + w.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8;
     try { sc.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } catch (x) { sc.scrollTop = top; }
     return true;
+  }
+  /* Up next on the phone (Zale Dec 25 22:41: "no next up"): one row that slides, just above If you like: what comes after this one in the
+     list that is playing, up to its end. The queue button still opens the whole list. The computer card has its own (sdQ). */
+  function gbNext(g) {
+    var L = g.querySelector('.gbn'), R = L && L.shadowRoot; if (!R || !S1 || dskMQ() || !window.pkVideoTile) return;
+    var old = R.querySelector('.ds-vrow'), sig = i + '|' + Q.length + '|' + ((Q[i] || {}).u || (Q[i] || {}).a || '') + '|' + !!GB.shuf, yl = R.querySelector('section.shelf.yl'), end = R.querySelector('.screen');
+    if (old && old._s === sig && old.isConnected) { if (yl && old.nextSibling !== yl) yl.parentNode.insertBefore(old, yl); return; }
+    if (old) old.remove();
+    if (Q.length < 2 || !end) return;
+    var j = i + 1, ser = !!(shm && /^ser:/.test(shm.key || '')), art = !!(shm && shm.artist);
+    function some() {
+      var T = [];
+      for (var z = Math.min(Q.length, j + 12); j < z; j++) (function (n) {
+        var t = Q[n] || {}, E = meta(t), sg = String(E.song || t.s || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)|@|\bstage\b\s*$/i.test(sg)) sg = '';   /* a stage name is not a song */
+        T.push({ img: gbPhotos(t)[0] || '', po: t.po, top: ser ? 'Episode ' + (n + 1) : art && t.y ? 'Pickathon ' + t.y : (n + 1) + ' of ' + Q.length, name: t.a || E.a || '', sub: sg ? '\u201c' + sg + '\u201d' : (t.g || ''),
+          on: function () { i = n; gbPaint(); GB.wt = 0; GB.loaded = -1; gbPlayGo(); var sc = GB.el && GB.el.querySelector('.sc'); if (sc) sc.scrollTop = 0; } });
+      })(j);
+      return T;
+    }
+    var T0 = some(); if (!T0.length) return;
+    window.pkVideoTile.into(R);
+    var w = window.pkVideoTile.row('Up next', T0, { more: some }); w._s = sig;
+    if (yl) yl.parentNode.insertBefore(w, yl); else end.appendChild(w);
   }
   function gbSer(g) {
     var sc = g.querySelector('.sc'); if (!sc) return;
