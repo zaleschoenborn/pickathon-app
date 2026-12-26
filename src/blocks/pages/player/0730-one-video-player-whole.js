@@ -9131,16 +9131,8 @@
   var PE_CSS = '.pkend{display:block;margin:28px 0 0;color:var(--ds-text)}.pkend .ps{padding:26px 0 0;border-top:1px solid var(--ds-line);margin:0 0 30px}.pkend .ps[hidden]{display:none}' +
     '.pkend .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 16px;margin:0 0 10px}.pkend .ph h3{margin:0;font:400 22px/1.1 var(--ds-font-display);letter-spacing:.02em;text-transform:uppercase;color:var(--ds-text);overflow-wrap:anywhere}' +
     '.pkend .sf{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--ds-text);font:600 15px/1 var(--ds-font);cursor:pointer}.pkend .sf i{position:relative;width:44px;height:26px;border-radius:13px;background:var(--ds-line-strong)}.pkend .sf i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ds-text);transition:transform .2s}.pkend .sf[aria-pressed=true] i{background:var(--ds-gold)}.pkend .sf[aria-pressed=true] i::after{transform:translateX(18px)}' +
-    '.pkend .rw{position:relative;display:flex;gap:12px;padding:0 16px;scroll-padding-left:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity}.pkend .rw::-webkit-scrollbar{display:none}' +
-    '.pkend .cd{position:relative;flex:0 0 42vw;max-width:210px;aspect-ratio:4/5;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--ds-surface-2,#3a3436);color:var(--ds-text);text-align:left;cursor:pointer;scroll-snap-align:start}' +
-    '.pkend .cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pkend .cd::before{content:"";position:absolute;inset:32% 0 0;z-index:1;background:linear-gradient(transparent,rgba(10,8,9,.9))}.pkend .cd.now::after{content:"";position:absolute;inset:0;z-index:3;border-radius:14px;box-shadow:inset 0 0 0 2px var(--ds-gold);pointer-events:none}.pkend .cd.was img{filter:brightness(.62) saturate(.7)}' +
-    '.pkend .tx{position:absolute;left:12px;right:10px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:5px}.pkend .tx i{font:800 14px/1.15 var(--ds-font);font-style:normal;color:var(--ds-gold)}.pkend .tx i:empty,.pkend .tx small:empty{display:none}.pkend .tx b{font:400 18px/1.08 var(--ds-font-display);letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}.pkend .tx small{font:500 14px/1.25 var(--ds-font);color:var(--ds-text-2)}';
-  function peCard(im, po, k, n, sub) {
-    var b = phEl('button', 'cd'); b.type = 'button';
-    if (im) { var g0 = document.createElement('img'); g0.alt = ''; g0.loading = 'lazy'; g0.src = im; g0.style.objectPosition = po || '50% 35%'; b.appendChild(g0); }
-    var t = phEl('span', 'tx'); t.appendChild(phEl('i', '', k)); t.appendChild(phEl('b', 'pkp-head', n)); t.appendChild(phEl('small', '', sub)); b.appendChild(t);
-    return b;
-  }
+    '.pkend .rw{position:relative;display:flex;gap:12px;padding:0 16px;scroll-padding-left:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity}.pkend .rw::-webkit-scrollbar{display:none}';
+  function peCard(im, po, k, n, sub) { return window.pkVideoCard({ img: im, po: po, top: k, name: n, sub: sub }); }   /* the shared card, start/0022 */
   function phEnd(g) {
     var nts = g.querySelector('.nts'); if (!nts) return;
     var E = nts.querySelector('.pkend');
@@ -9166,7 +9158,7 @@
   function peMore(rw) {
     var E = rw.closest('.pkend'), n = Q.length, z = Math.min(n, rw._n + 14);
     for (; rw._n < z; rw._n++) (function (j) {
-      var t = Q[j] || {}, m0 = meta(t), so = String(m0.song || t.s || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)/i.test(so)) so = '';
+      var t = Q[j] || {}, m0 = meta(t), so = String(m0.song || t.s || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)|@|\bstage\s*$/i.test(so)) so = '';   /* a stage name is not a song */
       var b = peCard(gbPhotos(t)[0], t.po, '', t.a || m0.a || '', t.kick || (so ? gbSong(so.replace(/^["\u201c]|["\u201d]$/g, '')) : t.y ? 'Pickathon ' + t.y : ''));
       if (j === i) { b.classList.add('now'); b.setAttribute('aria-current', 'true'); } else if (E._b && j === (i - 1 + n) % n) b.classList.add('was');
       b.onclick = function (e) {
