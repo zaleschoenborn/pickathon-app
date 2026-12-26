@@ -2343,7 +2343,7 @@
     if (glSpot(e)) { var Q = SPOTX[k]; if (!Q) return null; return { h: S('', Q.r.map(function (z) { return glRow(z); }).join('') + (Q.n ? '<p class="pkgl-lnn">' + esc(Q.n) + '</p>' : '') + glBtns(Q.a, Q.b)), n: 0, w: [e === 'Arrive' ? 'Arriving here' : 'Staying here', '', ''] }; }
     return null;
   }
-  var PRLIT = { shade: ['woods', 'grove', 'windmill', 'lucky', 'galaxy'], power: ['galaxy'], second: ['windmill', 'paddock'], ride: ['farmhouse', 'welcomelot'] };
+  var PRLIT = { shade: ['woods', 'grove', 'windmill', 'lucky', 'galaxy'], power: ['galaxy'], second: ['windmill', 'paddock'], ride: ['farmhouse'] };
   var PRTX = {
     single: { t: 'Bring less, throw away less', r: [{ svg: PRIC.single, t: 'One steel cup, all weekend', l: 'Every bar pours into it. Buy one, or bring one from another year.', add: 'cup' }, { svg: PRIC.second, t: 'Real dishes', l: 'Buy a dish token once, use it at every kitchen, take the dish home.' }, { ic: 'tent', t: 'Pack the same way', l: 'Leave home anything made to be thrown away.' }], n: 'Reusable cups since 2010, reusable dishes since 2011. We recycle and compost what\u2019s left.' },
     water: { t: 'Free water, all weekend', r: [{ svg: PRIC.water, t: 'Fill up at any station', l: 'Bring your cup or a bottle. It\u2019s city water, and it\u2019s on the map.' }] },
