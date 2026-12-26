@@ -57,7 +57,7 @@ window.__pkGetInvolved = {
       ['Sell at the farm', 'Food, drinks or craft.', 'url:https://pickathon.com/subscribe/'],
     ],
     more: [
-      ['Read the build stories', 'hash:#/built/'],
+      ['See every build on the Farm', 'farm:art'],
       ['Live near the farm?', 'page:neighbors'],
       ['Questions? Write to us', 'page:contact-pickathon'],
     ],
@@ -74,7 +74,7 @@ window.__pkGetInvolved = {
       {
         /* why Pickathon matters comes first: a brand that doesn't know this doesn't see the point (Zale, Dec 25). Lines and years are Home's own. */
         h: 'Before they were big',
-        x: 'Most years, somebody on our small stages is about to be known everywhere. The people here hear them first.',
+        x: 'Most years, somebody on our small stages is about to get a lot bigger. This crowd hears them first.',
         acts: [
           ['i/up-tylerchilders.jpg', '50% 30%', '2019', 'Tyler Childers', 'Small rooms in 2019. Now multi-night runs at Bridgestone Arena.'],
           ['i/up-billystrings.jpg', '50% 30%', '2015', 'Billy Strings', 'Half a duo with no label. Ten years later, three nights in an arena.'],
@@ -103,6 +103,62 @@ window.__pkGetInvolved = {
       },
     ],
     all: 'Brands at the farm',
+  },
+  /* Build with us (Zale, Dec 25): short, for someone deciding to hire us. The builds themselves live on the Farm (Art and Mission guides) and in the shelf above. */
+  build: {
+    kick: 'Creative Neighborhoods',
+    h: ['We build places', 'people love'],
+    hook: 'Hire us to design and build yours. It opens at Pickathon, then it’s yours for good.',
+    go: 'Start',
+    im: 'i/build/bp-hero.webp',
+    pos: '47% 50%',
+    alt: 'Two people stand in a glowing timber passage at night',
+    steps: {
+      h: 'Three steps, one build',
+      rows: [
+        ['First', 'We design it with you', 'Architects and builders start with your site and the people who’ll use it.'],
+        ['August 5–8', 'It opens at Pickathon', 'Thousands of people use it for four days, and you see how it works.'],
+        ['Then', 'It moves to your place', 'We install it for good, as it stood or reworked to fit. We aim to come in at least 10% under the open-market price.'],
+      ],
+    },
+    pairs: {
+      h: 'Built here, living there',
+      rows: [
+        {
+          a: ['i/build/bp-before-lucky.webp', '56% 50%', 'People sitting under purple-roofed timber shelters at Pickathon', 'Pickathon · 2026'],
+          b: ['i/build/bp-after-lucky.webp', '20% 50%', 'The same purple-roofed shelters under tall firs', 'Parrott Creek · 2026'],
+          t: 'From Lucky to Parrott Creek',
+          x: 'Shade and seating for a festival, now outdoor space at a child and family services campus in Oregon City.',
+        },
+        {
+          a: ['i/build/bp-before-treeline.webp', '50% 40%', 'The Treeline Stage, a tower of timber trusses, above a crowd at dusk', 'Pickathon · 2017'],
+          b: ['i/build/bp-after-treeline2.webp', '12% 60%', 'Small timber sleeping pods in a row', 'Clackamas County'],
+          t: 'From a stage to a village',
+          x: 'The Treeline Stage’s trusses became sleeping pods at the Clackamas County Veterans Village, which opened in 2018.',
+        },
+      ],
+      more: 'See every build on the Farm',
+    },
+    crew: {
+      h: 'Who builds with us',
+      rows: [
+        ['Architects', ['Scott Edwards Architecture', 'Holst Architecture', 'WORKS Architecture', 'Waechter Architecture']],
+        ['Builders', ['Andersen Construction', 'Bremik Construction', 'Tomcat Design and Build']],
+        ['Schools and materials', ['Portland State University', 'Hampton Lumber']],
+      ],
+      x: 'Portland State’s Treeline Stage won AIA Portland awards in 2015 and 2017.',
+    },
+    who: {
+      h: 'Who it’s for',
+      rows: [
+        /* title, line, the pick the form carries (the same words Get involved uses) */
+        ['A business', 'A patio, a stage or a gathering place you already need.', 'A business'],
+        ['A school, city or agency', 'A place the public will use for years.', 'A school or agency'],
+        ['A nonprofit', 'Something your people need. Still raising the money? Talk to us now.', 'A nonprofit or group'],
+      ],
+      foot: 'Want to help build instead? Get involved',
+    },
+    picks: { stage: 'A stage', gather: 'A gathering place' },
   },
   worlds: [
     ['music', 'Music'],
