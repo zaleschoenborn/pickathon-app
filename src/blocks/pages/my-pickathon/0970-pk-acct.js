@@ -86,10 +86,10 @@
   /* design_studio-144 and design_home-48 (Zale Dec 6, buttons.md): ACTIONS are round pills in sentence case, weight 700; choices stay square.
      Errors use the sitewide error box (#352F31 fill, 1.5px error border and icon, cream words). Nothing under 14px. Last in the file so it wins. */
   css.textContent +=
-    '#pk-acct .ac-sm,#pk-acct .tx-a .ac-sm,.pk-mine .ac-sm,#pk-past .pp-ch button.pp-e,#pk-acct .ac-pri,.pk-mb,#pk-past .pp-b,#pk-sheet .pri,#pk-sheet .sh.yr .pri,#pk-stars2 .ms-inb{border-radius:var(--ds-r-chip);min-height:48px;text-transform:none;letter-spacing:0;font-weight:700;font-size:16px}' +
+    '#pk-acct .ac-sm,#pk-acct .tx-a .ac-sm,.pk-mine .ac-sm,#pk-past .pp-ch button.pp-e,#pk-acct .ac-pri,.pk-mb,#pk-past .pp-b,#pk-sheet .pri,#pk-sheet .sh.yr .pri,#pk-stars2 .ms-inb{border-radius:999px;min-height:48px;text-transform:none;letter-spacing:0;font-weight:700;font-size:16px}' +
     '#pk-acct .tx .tx-a .ac-sm{padding:0 14px;font-size:16px;letter-spacing:0}#pk-acct .ac-line .ac-sm{min-height:44px;padding:0 18px}' +
         /* 0270-pk-btn-nov14.css forces square uppercase .pk-cta with a 13x #root chain plus an id inside :not(); this outranks it only inside My Pickathon until design_studio retires 0270 */
-    '#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-mine .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-acct .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-stars2 .pk-cta{border-radius:var(--ds-r-chip)!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important;font-size:16px!important}' +
+    '#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-mine .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-acct .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pk-cta,#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-stars2 .pk-cta{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important;font-size:16px!important}' +
     '#pk-sheet .er{position:relative;margin:10px 0 0;padding:12px 14px 12px 44px;border:1.5px solid var(--ds-error,#E58A6E);border-radius:var(--ds-r-box);background:var(--ds-bg-raised,#352F31);color:var(--ds-text,#F2EDE3);font-size:16px;line-height:1.4}' +
     '#pk-sheet .er::before{content:"!";position:absolute;left:14px;top:12px;width:20px;height:20px;display:grid;place-items:center;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--ds-error,#E58A6E);color:var(--ds-error,#E58A6E);font-size:14px;font-weight:800;line-height:1}' +
     '#pk-acct .ac-card.late{position:relative;padding-left:44px;border:1.5px solid var(--ds-error,#E58A6E);background:var(--ds-bg-raised,#352F31)}#pk-acct .ac-card.late .ac-note{color:var(--ds-text,#F2EDE3);font-size:16px}' +
@@ -103,7 +103,7 @@
     '#pk-sheet .gx-r span{display:flex;flex-direction:column;gap:3px;min-width:0}#pk-sheet .gx-r b{font-size:20px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase}#pk-sheet .gx-r small{font-size:14px;color:var(--ds-text-2)}' +
     '#pk-sheet label.gx-r:has(input:checked){background:var(--ds-gold);border-color:var(--ds-gold);color:var(--ds-text-on-gold)}#pk-sheet .gx-r:has(input:checked) small{color:var(--ds-text-on-gold)}#pk-sheet label.gx-r.no{border-style:dashed;cursor:default}#pk-sheet .gx-r.no b,#pk-sheet .gx-r.no small{color:var(--ds-text-3)}' +
     '/* the shared date strip (design_studio-257): the sitewide selected-fill rule (3 #root, !important) would paint it gold; keep the strip own look */ #root#root#root#root .pk-mine .ds-day,#root#root#root#root .pk-mine .ds-day[aria-pressed]{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:rgba(242,237,227,.5)!important;min-height:58px}#root#root#root#root .pk-mine .ds-day[aria-pressed="true"]{color:var(--ds-text)!important}#root#root#root#root .pk-mine .ds-day[aria-pressed="true"] .ds-day-wk{color:var(--ds-gold)!important}' +
-    '/* one text-link style (design_studio-262, Zale Dec 15): links that go somewhere are cream with an arrow; gold only for the one action, as a button */ #root#root#root#root #pk-acct .ac-q .ac-go{flex:none;min-height:48px;padding:0 20px;border:0!important;border-radius:var(--ds-r-chip)!important;background:var(--ds-gold)!important;color:var(--ds-text-on-gold)!important;font:inherit;font-size:16px!important;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer}' +
+    '/* one text-link style (design_studio-262, Zale Dec 15): links that go somewhere are cream with an arrow; gold only for the one action, as a button */ #root#root#root#root #pk-acct .ac-q .ac-go{flex:none;min-height:48px;padding:0 20px;border:0!important;border-radius:999px;background:var(--ds-gold)!important;color:var(--ds-text-on-gold)!important;font:inherit;font-size:16px!important;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer}' +
     '#pk-acct .wk{margin:28px 0 8px;max-width:660px}#pk-acct .wk-l{margin:4px 0 14px;color:var(--ds-text-2)}#pk-acct .wk-b{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--ds-line)}#pk-acct .wk-i{flex:none;width:96px;height:96px;object-fit:cover;border-radius:var(--ds-r-media);background:var(--ds-bg-deep)}#pk-acct .wk-t{min-width:0}#pk-acct .wk-t h3{margin:0 0 6px;font-size:var(--ds-fs-card);line-height:1.15;font-weight:800}#pk-acct .wk-t ul{margin:0;padding:0;list-style:none}#pk-acct .wk-t li{margin:0 0 6px;color:var(--ds-text-2);line-height:1.45}@media(min-width:1200px){#pk-acct .wk-i{width:120px;height:120px}}' +
     '#pk-acct .tx-end{display:block}#pk-acct .tx-end .tx-gt{padding:0}#pk-acct .tx-gin .pk-mk{font-size:14px!important}@media(min-width:601px){#pk-acct .tx-gin .pk-mk{font-size:15px!important}}@media(min-width:1200px){#pk-acct .tx-gin .pk-mk{font-size:16px!important}}';
   document.head.appendChild(css);
@@ -1121,8 +1121,8 @@
     var el = document.getElementById('pk-acct');
     if (el) {
       var h = acctHtml();
-      if (el.__h !== h || el.innerHTML === '') {
-        el.__h = h;
+      if (el.__pkHtml !== h || el.innerHTML === '') {
+        el.__pkHtml = h;
         el.innerHTML = h;
       }
     }
@@ -1137,21 +1137,21 @@
       if (el.nextSibling !== sx) el.parentNode.insertBefore(sx, el.nextSibling); /* Dec 6: tickets first, always */
       sx.className = '';
       var h3 = starsHtml();
-      if (sx.__h !== h3) {
-        sx.__h = h3;
+      if (sx.__pkHtml !== h3) {
+        sx.__pkHtml = h3;
         sx.innerHTML = h3;
       }
     }
     var pe = document.getElementById('pk-past');
     if (pe) {
       var h2 = pastHtml();
-      if (pe.__h !== h2 || (h2 && pe.innerHTML === '')) {
-        pe.__h = h2;
+      if (pe.__pkHtml !== h2 || (h2 && pe.innerHTML === '')) {
+        pe.__pkHtml = h2;
         pe.innerHTML = h2;
       }
     }
     if (window.__pkFriend) window.__pkFriend.paint();
-    if (window.__pkBingo) window.__pkBingo.paint(!!ME);
+    if (window.__pkBingo) window.__pkBingo.paint(!!ME, !!(ME && ME.order));
     if (window.__pkStage) window.__pkStage.paint(!!(ME && ME.order));
     sizeBtns();
     fillCards();
@@ -1233,7 +1233,7 @@
         '</h2><p>' +
         S.sel.length +
         ' of 5 chosen. ' +
-        (S.sel.length >= 5 ? 'Untick one to swap.' : 'Tick the ones that go on your card.') +
+        (S.sel.length >= 5 ? 'Uncheck one to swap.' : 'Pick the ones that go on your card.') +
         '</p><div class="pk" role="group" aria-label="Your stars">' +
         opts
           .map(function (z) {
@@ -1437,7 +1437,9 @@
         esc(g5.f || 'they') +
         ' sent it to. We’ll email you a link to sign in, or to make your account if you’re new. No password.</p><form data-sh="acc" novalidate><input type="email" name="e" autocomplete="email" inputmode="email" aria-label="Email" value="' +
         esc(S.email || g5.em || '') +
-        '">' +
+        '"><label class="ck"><input type="checkbox" name="ok" required' +
+        (S.okT ? ' checked' : '') +
+        '><span>I agree to the <a href="https://pickathon.com/terms/" target="_blank" rel="noopener">ticket terms</a>. <b>All sales are final.</b></span></label>' +
         (S.err ? '<p class="er" role="alert">' + esc(S.err) + '</p>' : '') +
         '<button class="pri" type="submit">Accept</button></form>';
     }
@@ -1755,11 +1757,20 @@
       var ae = (fm.querySelector('input').value || '').trim();
       S.email = ae;
       S.err = '';
+      if (fm.elements.ok && fm.elements.ok.checked) S.okT = S.okT || new Date().toISOString();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(ae)) {
         S.err = 'That doesn’t look like a full email address.';
         drawSheet(true);
         return;
       }
+      /* everyone who gets a ticket agrees to the terms first, never ticked for them (Zale, Dec 25); termsAcceptedAt goes with the real accept call */
+      S.okT = fm.elements.ok.checked ? S.okT || new Date().toISOString() : '';
+      if (!S.okT) {
+        S.err = 'Check the box to get your ticket.';
+        drawSheet(true);
+        return;
+      }
+      GIN.termsAcceptedAt = S.okT;
       GIN.st = 'ok';
       closeSheet();
       paint();
@@ -1895,7 +1906,7 @@
         if (xr) xr.re = 1;
       });
       paint();
-    } else if (k === 'accept') openSheet('accept', { email: '' });
+    } else if (k === 'accept') openSheet('accept', { email: '', okT: '' });
     else if (k === 'joinstar') {
       var gj = unpack(hq('gift')) || unpack(hq('join')) || {};
       starList((gj.k || []).map(fat));
@@ -2039,6 +2050,14 @@
     none: null,
   };
   window.__pkAcct = {
+    /* how many passes the fan could give now, and the sheet that gives one; read by the weekend five (0966) */
+    giveable: function () {
+      return giftable().length;
+    },
+    give: function () {
+      var i = giftable()[0];
+      if (i !== undefined) openSheet('give', { mode: 'give', i: i, sel: [i], chg: '', f: { pk: true } });
+    },
     sample: function (k) {
       if (k === 'out') {
         ME = null;

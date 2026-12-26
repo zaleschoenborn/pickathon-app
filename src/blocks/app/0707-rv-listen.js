@@ -57,7 +57,7 @@
             ? 'Pick ' + (5 - n) + ' more to make your ' + k + ' top five card.'
             : n === 5
               ? 'That is five. Make your card.'
-              : 'You starred ' + n + '. Tick the five that go on your card (' + PK.length + ' of 5).',
+              : 'You starred ' + n + '. Pick the five that go on your card (' + PK.length + ' of 5).',
       hdL: '\u2605 ' + (n === 0 ? 'Pick my top 5' : n < 5 ? 'My top 5 \u00b7 ' + n + ' of 5' : 'Make my top 5 card'),
       lab: n === 0 ? 'Top five' : n < 5 ? n + ' of 5' : n === 5 || PK.length >= 5 ? 'Make card' : 'Pick five',
       cls2: 'pk-tly' + (phone ? '' : ' w') + (n >= 5 ? ' go' : n === 0 ? ' z' : ''),

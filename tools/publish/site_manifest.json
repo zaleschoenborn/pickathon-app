@@ -3,6 +3,7 @@
  "limit": 19800,
  "roots": [
   "index.html",
+  "bingo/index.html",
   "sw.js",
   "manifest.json",
   "version.json",

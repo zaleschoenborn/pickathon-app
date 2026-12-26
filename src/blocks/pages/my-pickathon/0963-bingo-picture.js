@@ -1,0 +1,153 @@
+/* bingo-picture: the lineup bingo card as a picture to post (Zale, Dec 26 2026). Every square is lettered the same way, no photos; the address to play is printed large, because a picture on Instagram can't carry a link. */
+(function () {
+  var W = 1080,
+    CREAM = '#F2EDE3',
+    GOLD = '#F2CF62',
+    BACK = '#482538',
+    /* one scheme for every square (Zale, Dec 26: no photos): cream with plum letters. Gold is only ever YOU and, on lineup day, a right guess; a wrong one sinks into the plum. */
+    PLUM = '#5A2540',
+    TILE = [CREAM, PLUM],
+    RIGHT = [GOLD, PLUM],
+    WRONG = ['#5E3A4D', '#D3C0CA'];
+  function load(src) {
+    return new Promise(function (ok) {
+      var i = new Image();
+      i.onload = function () {
+        ok(i);
+      };
+      i.onerror = function () {
+        ok(null);
+      };
+      i.src = src;
+    });
+  }
+  function box(g, x, y, w, h, r) {
+    g.beginPath();
+    if (g.roundRect) g.roundRect(x, y, w, h, r);
+    else g.rect(x, y, w, h);
+  }
+  /* the poster letters hold plain A to Z and numbers; any other name keeps the site's text face, so an accent is never lost */
+  function plain(n) {
+    return /^[A-Za-z0-9 .,'’!?&-]+$/.test(n);
+  }
+  /* break a name into lines that fit, as large as they can be */
+  function fit(g, n, w, max, lines, min, face) {
+    for (var px = max; px >= min; px -= 2) {
+      g.font = face ? px + 'px ' + face : '800 ' + px + 'px "Bricolage Grotesque", sans-serif';
+      var L = [''];
+      n.split(' ').forEach(function (t) {
+        var j = (L[L.length - 1] + ' ' + t).trim();
+        if (L[L.length - 1] && g.measureText(j).width > w) L.push(t);
+        else L[L.length - 1] = j;
+      });
+      if (
+        L.length <= lines &&
+        !L.some(function (t) {
+          return g.measureText(t).width > w;
+        })
+      )
+        break;
+    }
+    return { px: Math.max(px, min), L: L };
+  }
+  /* o: {names: 8 guesses, me, with: first names for the center square, prize: say what there is to win, won: names that were right (lineup day) or null, shape: 'story' | 'post'} */
+  function draw(o) {
+    var post = o.shape === 'post',
+      H = post ? 1350 : 1920,
+      c = document.createElement('canvas'),
+      g = c.getContext('2d'),
+      L = o.names.slice(0, 4).concat(null, o.names.slice(4, 8)),
+      won = o.won,
+      F = document.fonts;
+    c.width = W;
+    c.height = H;
+    return Promise.all([
+      load('logo27-gold.png'),
+      load('logo27-bat-only.png'),
+      F && F.load ? F.load('120px "Pickathon 2014"').catch(function () {}) : 0,
+      F && F.load ? F.load('800 44px "Bricolage Grotesque"').catch(function () {}) : 0,
+    ]).then(function (r) {
+      var logo = r[0],
+        bat = r[1],
+        S = post ? 264 : 300,
+        G = 12,
+        X = (W - S * 3 - G * 2) / 2,
+        Y = post ? 290 : 524;
+      g.fillStyle = BACK;
+      g.fillRect(0, 0, W, H);
+      g.textAlign = 'center';
+      if (logo) {
+        var lh = post ? 100 : 124,
+          lw = (logo.width * lh) / logo.height;
+        g.drawImage(logo, (W - lw) / 2, post ? 26 : 214, lw, lh);
+      }
+      g.fillStyle = GOLD;
+      g.font = (post ? 80 : 92) + 'px "Pickathon 2014"';
+      g.fillText(won ? (o.bingo ? 'BINGO!' : won.length + ' OF 8') : 'MY 2027 GUESSES', W / 2, post ? 210 : 432);
+      g.fillStyle = CREAM;
+      g.font = '700 ' + (post ? 30 : 33) + 'px "Bricolage Grotesque", sans-serif';
+      g.fillText('Music festival near Portland, Oregon · Aug 5–8', W / 2, post ? 262 : 488);
+      L.forEach(function (n, i) {
+        var x = X + (i % 3) * (S + G),
+          y = Y + Math.floor(i / 3) * (S + G),
+          hit = won && won.indexOf(n) >= 0,
+          miss = won && n !== null && !hit;
+        g.save();
+        box(g, x, y, S, S, 20);
+        g.clip();
+        if (n === null) {
+          g.fillStyle = GOLD;
+          g.fillRect(x, y, S, S);
+          var who = [o.me, o.with].filter(Boolean).map(function (t) {
+              return t.toUpperCase();
+            }),
+            words = who.length ? who : ['YOU'],
+            bw = S * (who.length > 1 ? 0.46 : 0.6),
+            bh = bat ? (bat.height * bw) / bat.width : 0,
+            f2 = who.length && !plain(who.join('')) ? '' : '"Pickathon 2014"',
+            big = Math.min.apply(
+              null,
+              words.map(function (w, k) {
+                return fit(g, (k ? '+ ' : '') + w, S - 44, 54, 1, 20, f2).px;
+              })
+            );
+          if (bat) g.drawImage(bat, x + (S - bw) / 2, y + S * 0.07, bw, bh);
+          g.fillStyle = RIGHT[1];
+          g.font = f2 ? big + 'px ' + f2 : '800 ' + big + 'px "Bricolage Grotesque", sans-serif';
+          words.forEach(function (w, k) {
+            g.fillText((k ? '+ ' : '') + w, x + S / 2, y + S * 0.92 - (words.length - 1 - k) * big * 1.1, S - 28);
+          });
+          g.restore();
+          return;
+        }
+        var look = hit ? RIGHT : miss ? WRONG : TILE,
+          face = plain(n) ? '"Pickathon 2014"' : '',
+          t = fit(g, n.toUpperCase(), S - 36, 72, 4, 22, face),
+          lead = 1.12;
+        g.fillStyle = look[0];
+        g.fillRect(x, y, S, S);
+        g.fillStyle = look[1];
+        g.font = face ? t.px + 'px ' + face : '800 ' + t.px + 'px "Bricolage Grotesque", sans-serif';
+        t.L.forEach(function (w, k) {
+          g.fillText(w, x + S / 2, y + S / 2 + t.px * 0.35 + (k - (t.L.length - 1) / 2) * t.px * lead, S - 24);
+        });
+        g.restore();
+      });
+      /* under the board: whose guesses, what there is to win, and where to play */
+      var b = Y + S * 3 + G * 2,
+        T = function (t, px, dy, col, w) {
+          g.fillStyle = col;
+          g.font = (w || 800) + ' ' + px + 'px "Bricolage Grotesque", sans-serif';
+          g.fillText(t, W / 2, b + dy, W - 80);
+        },
+        k = post ? 0.86 : 1;
+      T(won ? 'How did you do?' : 'Who’s on yours?', 46 * k, 66 * k, CREAM);
+      if (!won && o.prize) T('Play to win two 4-day passes', 36 * k, 120 * k, CREAM, 700);
+      var at = o.address || 'pickathon.com/bingo';
+      T(at, Math.min(62, (62 * 34) / at.length) * k, (!won && o.prize ? 192 : 142) * k, GOLD);
+      if (!won && o.prize) T('No purchase necessary. US, 18 and over. Rules on the page.', 25, 236 * k, CREAM, 500);
+      return c;
+    });
+  }
+  window.__pkBingoPicture = { draw: draw, plain: plain, plum: PLUM, wrong: WRONG };
+})();

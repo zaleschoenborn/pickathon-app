@@ -302,7 +302,7 @@
       });
     })(),
     pickNote:
-      'Some years have more than five stars. Tick the five that go on each card (up to five a year). The all-time card uses these picks too.',
+      'Some years have more than five stars. Pick the five that go on each card (up to five a year). The all-time card uses these picks too.',
     hasPick: (function () {
       var c = {};
       (st.pstars || []).forEach(function (z) {
