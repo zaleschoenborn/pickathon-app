@@ -6416,6 +6416,7 @@
     cut();
     if (over() > 0) {
       H.classList.add('t8-tight'); /* short phones: a smaller headline on one line buys the last of the room */
+      if (h1 && h1.scrollWidth > h1.clientWidth + 1) H.classList.remove('t8-tight'); /* very large text: one line would run off the edge, so it keeps two */
       cut();
     }
   }
