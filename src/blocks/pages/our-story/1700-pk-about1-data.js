@@ -65,7 +65,7 @@ window.__pkAboutStory = {
       h: 'Story ideas',
       r: [
         { g: 'Played here early', t: 'Before they were big', s: 'Billy Strings came in 2015 as half of a duo with no label. The Marías came in 2019 with two EPs.', to: 'route:lineup:arch=disc' },
-        { g: 'Architecture', t: 'Stages you walk through', s: 'Architects, builders and students design the neighborhoods. Many builds get a second life.', to: 'route:build' },
+        { g: 'Architecture', t: 'Stages you walk through', s: 'Architects, builders and students design the neighborhoods.', to: 'route:build' },
         { g: 'Reuse', t: 'Real dishes, every meal', s: 'Reusable cups since 2010, real dishes since 2011, and a 2020 Clearwater Award.', to: 'page:commitment-to-sustainability' },
         { g: 'Film', t: 'Filmed on the farm', s: 'Sets and sessions from past summers.', to: 'route:lineup:arch=all' },
       ],
@@ -114,7 +114,7 @@ window.__pkAboutStory = {
     },
     again: {
       y: '2020–2023', t: 'Starting over', s: 'Two summers off, then back in 2022 as neighborhoods.', badge: '22',
-      ph: 'i/pk-yr2022-4.jpg', alt: 'A crowd in front of the red Cherry Hill stage in 2022',
+      ph: 'i/pk-yr2022-5.jpg', alt: 'People on the grass at Pickathon 2022',
       facts: [['2020', 'Canceled by COVID'], ['2021', 'No festival at the farm'], ['2022', 'Back, in a new layout']],
       x: 'The festival returned in 2022 laid out as neighborhoods. Each area was designed and built by its own team, such as Portland State students at Cherry Hill and the Branch Crew in the Woods. After the 2023 festival, we had the idea for Creative Neighborhoods.',
       go: [['Summer 2022', 'route:past:y=2022'], ['Cherry Hill on the Farm', 'hood:cherryhill']],
