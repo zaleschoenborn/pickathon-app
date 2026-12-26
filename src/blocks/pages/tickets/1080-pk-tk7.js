@@ -2444,7 +2444,7 @@
       veh2: 'Your car stays at your South or Willow Camp site, so you skip the Welcome Lot and need no parking pass.',
       shuttle: 'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse.',
       bike: 'It’s about 11 miles on the Springwater Corridor. A free Bicycle Pass holds your spot in a corral at the front. Group rides leave from Portland.',
-      drop: 'Your driver can drop you at the Farmhouse entrance but can’t park or wait. Never on Hagen Road.',
+      drop: 'Your driver can drop you at the Farmhouse entrance, 16581 SE Hagen Rd, but can’t park or wait. Never get out on the road itself.',
     },
     settle: {
       tent: 'Camp spots are first come, first served. Camphost Station trucks carry your gear into the woods.',
@@ -3167,7 +3167,7 @@
       t: 'Drop-off at the Farmhouse',
       cta: 'Choose drop-off',
       img: 'farmmap/h/welcomelot1.webp',
-      lead: '16581 SE Hagen Rd, at the north end of the South Lot: the hub for buses, rideshare and the gear shuttle. About 25 minutes from Portland.',
+      lead: '16581 SE Hagen Rd, at the Farmhouse entrance: the hub for buses, rideshare and the gear shuttle. About 25 minutes from Portland.',
       secs: [
         [
           'No waiting',

@@ -2458,7 +2458,7 @@ window.pkClimbRank = function (C, dd) {
       wildcamp: 'Big trees and a hillside of tents: camp deep in the forest, a short walk from the stages.',
       lushcamp: 'Giant ferns and leafy shade: wake up under a green canopy.',
       willowcamp: 'Car, van and RV camping: sleep in your rig and walk in to the music.',
-      southcamp: 'Car, van and RV camping in the South Lot, with the shuttle and ticketing close by.',
+      southcamp: 'Car, van and RV camping by the Farmhouse entrance, with the shuttle and ticketing close by.',
     },
   };
   var XPH = {
