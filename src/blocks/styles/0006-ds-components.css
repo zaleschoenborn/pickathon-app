@@ -188,31 +188,29 @@
    start/0019; no page writes its own. Phone: a bottom sheet, 85% of the screen at most. Computer (1024+): a side sheet, 480px, from the right.
    X top left; one gold button at the foot. It explains something the visitor just tapped: never a page's main list (that is the Drawer on
    Lineup, summers, Watch and the Farm), never music or video (the player). Replaces .ds-sheet (Dec 13), which no page used; do not bring it back. */
-.ds-info-dim { position: fixed; inset: 0; z-index: 2147483000; background: rgba(10,8,7,.62); opacity: 0; transition: opacity 220ms ease-out; }
+.ds-info-dim { position: fixed; inset: 0; z-index: 2147483000; background: rgba(10,8,7,.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity 200ms ease-out; }
 .ds-info-dim.in { opacity: 1; }
+/* a card on the page, not a shelf out of it: a gap all round, no handle (Zale, Dec 26 00:41) */
 .ds-info {
-  position: fixed; z-index: 2147483001; left: 0; right: 0; bottom: 0; box-sizing: border-box;
-  display: flex; flex-direction: column; max-height: min(85vh, 720px); max-height: min(85svh, 720px);
+  --ig: 10px; position: fixed; z-index: 2147483001; left: var(--ig); right: var(--ig); bottom: calc(var(--ig) + env(safe-area-inset-bottom, 0px)); box-sizing: border-box;
+  display: flex; flex-direction: column; max-height: min(84vh, 720px); max-height: min(84svh, 720px); overflow: hidden;
   background: var(--ds-bg-deep); color: var(--ds-text); font-family: var(--ds-font);
-  border-radius: 18px 18px 0 0; box-shadow: 0 -18px 40px rgba(0,0,0,.55);
-  transform: translateY(100%); transition: transform 220ms ease-out, max-height 260ms ease-out;
+  border-radius: 24px; box-shadow: 0 0 0 1px rgba(242,237,227,.14), 0 24px 60px rgba(0,0,0,.6);
+  opacity: 0; transform: translateY(28px); transition: transform 220ms ease-out, opacity 180ms ease-out, max-height 260ms ease-out;
 }
-.ds-info.in { transform: none; }
+.ds-info.in { opacity: 1; transform: none; }
 /* the second level (one place): it grows to nearly the full screen as you scroll; only the middle moves */
-.ds-info.tall { max-height: calc(100vh - 28px); max-height: calc(100dvh - max(28px, env(safe-area-inset-top, 0px) + 12px)); }
-@media (min-width:1024px) { .ds-info.tall { max-height: none; } }
-.ds-info-grab { flex: none; width: 100%; height: 19px; touch-action: none; }
-.ds-info-grab::before { content: ""; display: block; width: 40px; height: 5px; margin: 10px auto 0; border-radius: 3px; background: rgba(242,237,227,.3); }
-.ds-info-head { flex: none; display: flex; align-items: center; padding: 6px 16px 10px 20px; touch-action: none; }
-.ds-info .ds-info-x { position: relative; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(242,237,227,.3); border-radius: 50%; background: transparent; cursor: pointer; }
+.ds-info.tall { max-height: calc(100vh - 40px); max-height: calc(100dvh - 2 * var(--ig) - env(safe-area-inset-bottom, 0px) - max(20px, env(safe-area-inset-top, 0px))); }
+.ds-info-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 16px 20px 12px 16px; }
+.ds-info .ds-info-x { position: relative; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(242,237,227,.12); cursor: pointer; }
 .ds-info-x::before, .ds-info-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; border-radius: 1px; background: var(--ds-text); transform: translate(-50%,-50%) rotate(45deg); }
 .ds-info-x::after { transform: translate(-50%,-50%) rotate(-45deg); }
 .ds-info .ds-info-x.bk::before { width: 11px; height: 11px; border-radius: 0; background: none; border: solid var(--ds-text); border-width: 0 0 2px 2px; transform: translate(-35%,-50%) rotate(45deg); }
 .ds-info-x.bk::after { display: none; }
 .ds-info-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 4px 20px 20px; }
 .ds-info-body::-webkit-scrollbar { display: none; }
-.ds-info .ds-info-title { margin: 0; font: 400 30px/.95 var(--ds-font-display); letter-spacing: .02em; text-transform: uppercase; color: var(--ds-text); }
-.ds-info .ds-info-lead { margin: 8px 0 0; font: 400 15px/1.45 var(--ds-font); color: rgba(242,237,227,.88); }
+.ds-info .ds-info-title { flex: 1 1 auto; min-width: 0; margin: 0; outline: 0; overflow-wrap: anywhere; font: 400 26px/1 var(--ds-font-display); letter-spacing: .02em; text-transform: uppercase; color: var(--ds-text); }
+.ds-info .ds-info-lead { margin: 0; font: 400 15px/1.45 var(--ds-font); color: rgba(242,237,227,.88); }
 .ds-info-facts { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 14px; }
 .ds-info-facts > div { padding: 10px 10px 11px; border: 1px solid rgba(242,237,227,.14); border-radius: 10px; }
 .ds-info-facts span { display: block; font-size: 14px; font-weight: 700; color: rgba(242,237,227,.66); }
@@ -229,13 +227,13 @@
 .ds-info-q.open .ds-info-qh i::after { display: none; }
 .ds-info-qa { display: none; padding: 0 2px 14px; font-size: 15px; line-height: 1.5; color: rgba(242,237,227,.82); }
 .ds-info-q.open .ds-info-qa { display: block; }
-.ds-info-foot { flex: none; padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(242,237,227,.14); background: var(--ds-bg-media); }
-.ds-info .ds-info-go { display: block; width: 100%; height: 52px; border: 0; border-radius: 6px; background: var(--ds-gold); color: var(--ds-text-on-gold); font: 800 16px/1 var(--ds-font); cursor: pointer; }
+.ds-info-foot { flex: none; padding: 12px 16px 16px; border-top: 1px solid rgba(242,237,227,.14); }
+.ds-info .ds-info-go { display: block; width: 100%; height: 52px; border: 0; border-radius: 26px; background: var(--ds-gold); color: var(--ds-text-on-gold); font: 800 16px/1 var(--ds-font); cursor: pointer; }
 .ds-info button:focus-visible { outline: 2px solid var(--ds-text); outline-offset: 2px; }
 @media (min-width: 1024px) {
-  .ds-info { left: auto; top: 0; width: 480px; max-height: none; border-radius: 0; box-shadow: -20px 0 50px rgba(0,0,0,.55); transform: translateX(100%); }
-  .ds-info-grab { display: none; }
-  .ds-info-head { padding: 18px 20px 10px 24px; }
+  .ds-info { --ig: 16px; left: auto; top: var(--ig); width: 480px; max-height: none; transform: translateX(28px); }
+  .ds-info.tall { max-height: none; }
+  .ds-info-head { padding: 20px 24px 14px 20px; }
   .ds-info-body { padding: 4px 24px 24px; }
   .ds-info-pics { height: 150px; }
 }

@@ -17,13 +17,15 @@
      here: true,                                         this history entry is already the sheet's own (Back came to it): add no second one
      button: 'Done', onButton: function () {}            the button closes it; onButton runs first, and returning false keeps the sheet open (a form with a mistake)
    });  pkInfoSheet.close();  pkInfoSheet.gone();  takes it down without touching history, for a link in it that opens another page
-   X, the button, the dimmed page, Escape, Back and (on a phone) a pull down all close it, and focus returns to what was tapped. */
+   X, the button, the dimmed page, Escape, Back and (on a phone) a pull down all close it, and focus returns to what was tapped. 
+   A CARD, NOT A SHELF (Zale, Dec 26 00:41: "it looks like a shelf you wanna pull down"): it floats with a gap all round, has no handle, and
+   its X and title share one line. Only the Drawer has a handle. The pull down still works for a thumb that tries it, but nothing asks for it. */
 (function () {
   var sheet = null, dim = null, from = null, pushed = false, H = document.documentElement;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pic(src, alt, c) { return src ? '<img class="' + c + '" src="' + esc(src) + '" alt="' + esc(alt) + '" decoding="async">' : ''; }
   function body(o) {
-    return '<h2 class="ds-info-title" tabindex="-1">' + esc(o.title) + '</h2>' + (o.lead ? '<p class="ds-info-lead">' + esc(o.lead) + '</p>' : '') +
+    return (o.lead ? '<p class="ds-info-lead">' + esc(o.lead) + '</p>' : '') +
       (o.facts && o.facts.length ? '<div class="ds-info-facts">' + o.facts.slice(0, 3).map(function (f) { return '<div><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>' : '') +
       (o.photo || o.map ? '<div class="ds-info-pics' + (o.photo && o.map ? '' : ' one') + '">' + pic(o.photo, o.photoAlt, 'ds-info-photo') + pic(o.map, o.mapAlt, 'ds-info-map') + '</div>' : '') + (o.html || '') +
       (o.questions && o.questions.length ? '<div class="ds-info-qs">' + o.questions.map(function (q, i) {
@@ -39,13 +41,13 @@
   function close() { if (!sheet) return; if (pushed && history.state && history.state.dsInfo) history.back(); else gone(); }
   function open(o) {
     /* never a sheet from a sheet: the new one takes the old one's place, and one Back still returns to the page */
-    if (sheet) { var b = sheet.querySelector('.ds-info-body'); b.innerHTML = body(o); b.scrollTop = 0; sheet.setAttribute('aria-label', o.title); foot(o);
-      var to = o.focus && b.querySelector(o.focus); if (to) to.scrollIntoView({ block: 'nearest' }); (to || b.querySelector('.ds-info-title')).focus({ preventScroll: true }); return; }
+    if (sheet) { var b = sheet.querySelector('.ds-info-body'); b.innerHTML = body(o); b.scrollTop = 0; sheet.setAttribute('aria-label', o.title); sheet.querySelector('.ds-info-title').textContent = o.title; foot(o);
+      var to = o.focus && b.querySelector(o.focus); if (to) to.scrollIntoView({ block: 'nearest' }); (to || sheet.querySelector('.ds-info-title')).focus({ preventScroll: true }); return; }
     from = document.activeElement;
     dim = document.createElement('div'); dim.className = 'ds-info-dim'; dim.addEventListener('click', close);
     sheet = document.createElement('div'); sheet.className = 'ds-info';
     sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', o.title);
-    sheet.innerHTML = '<div class="ds-info-grab" aria-hidden="true"></div><div class="ds-info-head"><button type="button" class="ds-info-x" aria-label="Close"></button></div><div class="ds-info-body">' + body(o) + '</div><div class="ds-info-foot"><button type="button" class="ds-info-go"></button></div>';
+    sheet.innerHTML = '<div class="ds-info-head"><button type="button" class="ds-info-x" aria-label="Close"></button><h2 class="ds-info-title" tabindex="-1">' + esc(o.title) + '</h2></div><div class="ds-info-body">' + body(o) + '</div><div class="ds-info-foot"><button type="button" class="ds-info-go"></button></div>';
     document.body.appendChild(dim); document.body.appendChild(sheet); foot(o); H.classList.add('ds-info-on');
     sheet.addEventListener('click', function (e) {
       var t = e.target.closest('.ds-info-x,.ds-info-go,.ds-info-qh'); if (!t) return;
@@ -57,7 +59,7 @@
     sheet.querySelector('.ds-info-body').addEventListener('scroll', function () { if (sheet && sheet._back && this.scrollTop > 8) sheet.classList.add('tall'); }, { passive: true });
     if (o.here && history.state && history.state.dsInfo) pushed = true;
     else try { history.pushState(Object.assign({}, history.state, { dsInfo: 1 }), '', location.href); pushed = true; } catch (e) {}
-    if (window.__pkSheetDrag && innerWidth < 1024) window.__pkSheetDrag(sheet, { grips: [sheet.querySelector('.ds-info-grab'), sheet.querySelector('.ds-info-head')], body: sheet.querySelector('.ds-info-body'), stops: [function () {}, 'close'], at: function () { return sheet ? 0 : -1; }, open: function () {}, close: close, skip: function (e) { return !!(e.target.closest && e.target.closest('button,input,a')); } });
+    if (window.__pkSheetDrag && innerWidth < 1024) window.__pkSheetDrag(sheet, { grips: [sheet.querySelector('.ds-info-head')], body: sheet.querySelector('.ds-info-body'), stops: [function () {}, 'close'], at: function () { return sheet ? 0 : -1; }, open: function () {}, close: close, skip: function (e) { return !!(e.target.closest && e.target.closest('button,input,a')); } });
     var s = sheet, d = dim; s.getBoundingClientRect(); s.classList.add('in'); d.classList.add('in');
     try { s.querySelector('.ds-info-x').focus({ preventScroll: true }); } catch (e) {}
   }
