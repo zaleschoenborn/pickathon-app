@@ -1121,8 +1121,8 @@
     var el = document.getElementById('pk-acct');
     if (el) {
       var h = acctHtml();
-      if (el.__h !== h || el.innerHTML === '') {
-        el.__h = h;
+      if (el.__pkHtml !== h || el.innerHTML === '') {
+        el.__pkHtml = h;
         el.innerHTML = h;
       }
     }
@@ -1137,16 +1137,16 @@
       if (el.nextSibling !== sx) el.parentNode.insertBefore(sx, el.nextSibling); /* Dec 6: tickets first, always */
       sx.className = '';
       var h3 = starsHtml();
-      if (sx.__h !== h3) {
-        sx.__h = h3;
+      if (sx.__pkHtml !== h3) {
+        sx.__pkHtml = h3;
         sx.innerHTML = h3;
       }
     }
     var pe = document.getElementById('pk-past');
     if (pe) {
       var h2 = pastHtml();
-      if (pe.__h !== h2 || (h2 && pe.innerHTML === '')) {
-        pe.__h = h2;
+      if (pe.__pkHtml !== h2 || (h2 && pe.innerHTML === '')) {
+        pe.__pkHtml = h2;
         pe.innerHTML = h2;
       }
     }

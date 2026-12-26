@@ -698,7 +698,7 @@
     '.pk5-o .bb{display:flex;gap:10px;margin-top:14px}.pk5-b{flex:1;min-height:48px;border-radius:var(--ds-r-chip);font:800 15px "Bricolage Grotesque",sans-serif;cursor:pointer;padding:0 14px;white-space:nowrap}.pk5-v .pk5-b{flex:1 1 auto;padding:0 10px}.pk5-b.y{background:transparent;color:#F2CF62;border:2px solid var(--ds-gold)}.pk5-b.n{background:transparent;color:#F5EFE2;border:2px solid #5a5254}' +
     '.pk5-t{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9000;max-width:440px;margin:0 auto;background:#15110F;color:#F5EFE2;border-radius:var(--ds-r-box);padding:12px 14px;font:600 15px "Bricolage Grotesque",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}@media (min-width:1025px){.pk5-t{bottom:24px}}' +
     '.pk5-nm{display:flex;align-items:center;gap:10px;color:#F2EDE3;font:700 15px "Bricolage Grotesque",sans-serif}.pk5-nm input{width:130px;height:44px;padding:0 10px;border-radius:8px;border:2px solid #6A6163;background:transparent;color:#F2EDE3;font:inherit;font-size:16px}' +
-    '.pk5-v{position:fixed;inset:0;z-index:9500;background:rgba(10,8,8,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}.pk5-v img{flex:0 1 auto;min-height:0;max-height:calc(100vh - 120px);max-width:100%;border-radius:var(--ds-r-media);box-shadow:0 10px 40px rgba(0,0,0,.6)}.pk5-x{min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ds-text);font:700 15px "Bricolage Grotesque",sans-serif;cursor:pointer}.pk5-tip{margin:0;max-width:420px;text-align:center;font:500 14px/1.4 "Bricolage Grotesque",sans-serif;color:var(--ds-text-2)}.pk5-sh{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--ds-bg-raised)}.pk5-sh button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ds-text);font:700 15px "Bricolage Grotesque",sans-serif;cursor:pointer}.pk5-sh button[aria-pressed=true]{background:var(--ds-gold);color:var(--ds-text-on-gold)}.pk5-v .bb{display:flex;gap:10px;width:100%;max-width:420px}';
+    '.pk5-v{position:fixed;inset:0;z-index:9500;background:rgba(10,8,8,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}.pk5-v img{flex:0 1 auto;min-height:0;max-height:calc(100vh - 120px);max-width:100%;border-radius:var(--ds-r-media);box-shadow:0 10px 40px rgba(0,0,0,.6)}.pk5-x{min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ds-text);font:700 15px "Bricolage Grotesque",sans-serif;cursor:pointer}.pk5-tip{margin:0;max-width:420px;text-align:center;font:500 14px/1.4 "Bricolage Grotesque",sans-serif;color:var(--ds-text-2)}.pk5-sh{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--ds-bg-raised)}.pk5-sh button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ds-text);font:700 15px "Bricolage Grotesque",sans-serif;cursor:pointer}.pk5-sh button[aria-pressed=true]{background:var(--ds-gold);color:var(--ds-text-on-gold)}.pk5-v .bb{flex-wrap:wrap;display:flex;gap:10px;width:100%;max-width:420px}';
   function css1() {
     if (document.getElementById('pk5-css')) return;
     var s = document.createElement('style');
@@ -950,17 +950,22 @@
         (o.shapes ? '' : '<label class="pk5-nm">First name on the link <input maxlength="24" autocomplete="given-name" placeholder="Optional" value="' + esc(window.__pkFriend.myName()) + '"></label>') +
         '<div class="bb">' +
         (canShare ? '<button type="button" class="pk5-b y" data-p5="sh">Post the picture</button>' : '<a class="pk5-b y" style="display:grid;place-items:center;text-decoration:none" href="' + u + '" download="' + nm + '">Save picture</a>') +
-        (navigator.share ? '<button type="button" class="pk5-b n" data-p5="ln">Text the link</button>' : canCopy ? '<button type="button" class="pk5-b n" data-p5="ci">Copy picture</button>' : '') +
+        (navigator.share ? '<button type="button" class="pk5-b n" data-p5="ln">' + (o.to ? 'Text ' + esc(o.to) : 'Text the link') + '</button>' : canCopy ? '<button type="button" class="pk5-b n" data-p5="ci">Copy picture</button>' : '') +
         (navigator.share ? '' : '<button type="button" class="pk5-b n" data-p5="cp">Copy link</button>') +
         (many ? '<button type="button" class="pk5-b n" data-p5="sw">Swap</button>' : '') +
         '</div><p class="pk5-tip" role="status">' +
-        (canShare ? 'Your link is copied when you post. In a story, add a Link sticker and paste it.' : 'Paste the link in a post or a message and it shows its own picture.') +
+        (canShare ? 'We copy your link when you post. In a story, add a Link sticker over the web address and paste.' : 'Paste the link in a post or a message. It opens this card.') +
         '</p><button type="button" class="pk5-x" data-p5="x">Close</button>';
-      var tip = v.querySelector('.pk5-tip');
+      var tip = v.querySelector('.pk5-tip'),
+        from = document.activeElement,
+        shut = function () {
+          v.remove();
+          if (from && from.isConnected) from.focus({ preventScroll: true });
+        };
       v.addEventListener('click', function (e) {
         var b = e.target.closest('[data-p5]'),
           k = b && b.dataset.p5;
-        if (k === 'x' || e.target === v) return v.remove();
+        if (k === 'x' || e.target === v) return shut();
         if (k === 'sw') {
           v.remove();
           return swap();
@@ -998,13 +1003,13 @@
             }
           );
         /* a link on its own: Messages, WhatsApp and the rest show its picture and it can be tapped */
-        if (k === 'ln') return navigator.share({ title: o.title || 'My Pickathon', url: link() }).catch(function () {});
+        if (k === 'ln') return navigator.share({ title: o.title || 'My Pickathon', text: o.say || undefined, url: link() }).catch(function () {});
         /* the picture goes alone, because iPhones can drop a picture sent together with words; the link waits on the clipboard for a story's Link sticker */
         if (k === 'sh') {
           if (navigator.clipboard && navigator.clipboard.writeText)
             navigator.clipboard.writeText(link()).then(
               function () {
-                tip.textContent = 'Link copied. In a story, add a Link sticker and paste it.';
+                tip.textContent = 'Link copied. In a story, add a Link sticker over the web address and paste.';
               },
               function () {
                 tip.textContent = 'In a story, add a Link sticker with pickathon.com/bingo.';
@@ -1015,7 +1020,7 @@
       });
       document.addEventListener('keydown', function k(e) {
         if (e.key === 'Escape') {
-          v.remove();
+          shut();
           document.removeEventListener('keydown', k);
         }
       });

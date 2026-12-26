@@ -138,15 +138,17 @@
       K.cover(!!R) +
       '<div class="bi-in"><div class="bi-t"><div class="bi-h" role="heading" aria-level="1">' +
       own +
-      ' lineup bingo</div><p class="bi-s">' +
-      (R ? (q.who ? esc(q.who) : 'They') + ' called ' + R.n + ' of 8.' : 'Eight guesses for Pickathon 2027. The real lineup isn’t out yet.' + (K.prize() ? ' <b>' + (q.wt ? 'If ' + (q.who ? esc(q.who) : 'this card') + ' wins, ' + esc(q.wt) + '’s coming.' : 'Two 4-day passes to win.') + '</b>' : '')) +
+      ' guesses.' + (R ? '' : ' What are yours?') + '</div><p class="bi-s">' +
+      (R ? (q.who ? esc(q.who) : 'They') + ' called ' + R.n + ' of 8.' : 'Pickathon is four days of music and camping on a forest farm near Portland, Oregon, August 5 to 8. The 2027 lineup isn’t out yet.' + (K.prize() ? '' : '')) +
       '</p></div>' +
-      K.board(c, { view: true, R: R, me: K.first(q.who), wt: q.wt }) +
       '<div class="bi-a"><button type="button" class="bi-b" data-ff="mine">' +
-      (R ? 'See my score' : K.prize() ? 'Play for two 4-day passes' : 'Make my card') +
+      (R ? 'See my score' : 'Make my card') +
       '</button>' +
+      (R || !K.prize() ? '' : '<p class="bi-m"><b>' + (q.wt ? 'If ' + (q.who ? esc(q.who) : 'this card') + ' wins, ' + esc(q.wt) + '’s coming.</b> Two 4-day passes, free to play.' : 'Win two 4-day passes.</b> Free to play.') + '</p>') +
+      '</div>' +
+      K.board(c, { view: true, R: R, me: K.first(q.who), wt: q.wt }) +
       (K.empty() ? '<p class="bi-m">Is this your card? <button type="button" class="bi-l" data-ff="own">Open it here →</button></p>' : '') +
-      '</div><div class="bi-tk"><b>New to Pickathon?</b><p>Four days of music and camping on a forest farm near Portland, August 5 to 8.</p><button type="button" class="bi-b o" data-ff="home">Take a look</button></div><p class="bi-m"><button type="button" class="bi-l" data-ff="tix">Early Bird passes are on sale →</button></p></div>'
+      '<div class="bi-tk"><b>New to Pickathon?</b><p>See who played here before they were big.</p><button type="button" class="bi-b o" data-ff="home">Take a look</button></div><p class="bi-m"><button type="button" class="bi-l" data-ff="tix">Early Bird passes are on sale →</button></p></div>'
     );
   }
   function html(q) {
@@ -228,14 +230,19 @@
   var RAW = {},
     SHOW = null; /* preview only: show this friend without a link */
   function grab() {
-    var h = '';
-    try {
-      h = decodeURIComponent(location.hash || '');
-    } catch (e) {}
+    /* split first, decode after, so a "&" inside a band's name survives */
+    var h = String(location.hash || ''),
+      un = function (s) {
+        try {
+          return decodeURIComponent(s);
+        } catch (e) {
+          return '';
+        }
+      };
     if (!/^#(top3|yrs)=/.test(h)) return;
     var bg = h.match(/&bg=([^&]+)/),
       sets = h.match(/&st=([\d.]+)/);
-    RAW = { bg: bg ? bg[1].split('|') : [], sets: sets ? sets[1].split('.') : [], wt: (h.match(/&wt=([^&]+)/) || [])[1] || '' };
+    RAW = { bg: bg ? un(bg[1]).split('|') : [], sets: sets ? un(sets[1]).split('.') : [], wt: un((h.match(/&wt=([^&]+)/) || [])[1] || '') };
   }
   grab();
   function now() {
@@ -256,8 +263,8 @@
       on = !!q,
       h = on ? html(q) : '';
     document.documentElement.classList.toggle('pk-friend', on);
-    if (box.__h !== h || (h && !box.firstChild)) {
-      box.__h = h;
+    if (box.__pkHtml !== h || (h && !box.firstChild)) {
+      box.__pkHtml = h;
       box.innerHTML = h;
     }
     if (on) photos(box);
@@ -358,7 +365,7 @@
         'bingo/?c=' +
         names
           .map(function (t) {
-            return encodeURIComponent(safe(t).replace(/~/g, ' ')).replace(/%20/g, '+');
+            return encodeURIComponent(String(t).replace(/[|~]/g, ' ')).replace(/%20/g, '+');
           })
           .join('~') +
         (n ? '&w=' + encodeURIComponent(n) : '') +

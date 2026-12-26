@@ -26,7 +26,7 @@
     w = q.get('w') || '',
     e = encodeURIComponent,
     to = '../#/mine';
-  if (c.length) to = '../#top3=' + e(c[0].replace(/[|;]/g, ' ')) + '%7C2027&bg=' + e(c.map(function (t) { return t.replace(/\|/g, ' '); }).join('|')) + (w ? '&who=' + e(w) : '') + (q.get('f') ? '&wt=' + e(q.get('f')) : '');
+  if (c.length) to = '../#top3=Bingo%7C2027&bg=' + e(c.map(function (t) { return t.replace(/\|/g, ' '); }).join('|')) + (w ? '&who=' + e(w) : '') + (q.get('f') ? '&wt=' + e(q.get('f')) : '');
   document.getElementById('go').href = to;
   location.replace(to);
 })();

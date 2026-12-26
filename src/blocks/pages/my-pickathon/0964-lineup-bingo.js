@@ -12,14 +12,15 @@
     ':is(#pk-bingo,#pk-friend) .bi-in{position:relative;z-index:1;display:grid;gap:14px;padding-top:52px}:is(#pk-bingo,#pk-friend) .bi-g,:is(#pk-bingo,#pk-friend) .bi-a,:is(#pk-bingo,#pk-friend) .bi-tk{width:100%;max-width:520px;box-sizing:border-box}' +
     R4 + '.bi-h{margin:0;color:var(--ds-text);text-transform:uppercase;font-family:var(--ds-font-display)!important;font-weight:400;font-size:38px;line-height:1.05;letter-spacing:.02em;text-shadow:0 2px 14px rgba(20,17,15,.8)}:is(#pk-bingo,#pk-friend) .bi-s{margin:6px 0 0;font-size:17px;line-height:1.35;color:var(--ds-text);text-shadow:0 1px 8px rgba(20,17,15,.9)}' +
     ':is(#pk-bingo,#pk-friend) .bi-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
-    R4 + '.bi-c{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:0;height:auto;aspect-ratio:1;margin:0;padding:8px;border-radius:var(--ds-r-media);border:0;background:var(--ds-class-spare)!important;color:var(--ds-text)!important;font:inherit;font-weight:800;font-size:16px;line-height:1.12;letter-spacing:0;text-transform:none;text-align:center;overflow-wrap:anywhere;cursor:pointer}' +
+    R4 + '.bi-c{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:0;height:auto;aspect-ratio:1;margin:0;padding:6px 4px;border-radius:var(--ds-r-media);border:0;background:var(--ds-class-spare)!important;color:var(--ds-text)!important;font:inherit;font-weight:800;font-size:16px;line-height:1.12;letter-spacing:0;text-transform:none;text-align:center;overflow-wrap:anywhere;cursor:pointer}' +
     R4 + '.bi-c.p{align-items:flex-end;padding-bottom:10px}:is(#pk-bingo,#pk-friend) .bi-c i{position:absolute;inset:0;background-size:cover}:is(#pk-bingo,#pk-friend) .bi-c i:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,17,15,.92))}:is(#pk-bingo,#pk-friend) .bi-c span{position:relative}' +
     R4 + '.bi-c.n0{background:#F2EDE3!important;color:#6A2E4C!important}' + R4 + '.bi-c.n1{background:var(--ds-class-spare)!important}' + R4 + '.bi-c.n2{background:#241A20!important;color:var(--ds-gold)!important}' + R4 + '.bi-c.n3{background:#C9A227!important;color:#241A20!important}' + R4 + '.bi-c.po{font-family:var(--ds-font-display)!important;font-weight:400;font-size:19px;text-transform:uppercase}' + R4 + '.bi-c.po span{font-family:var(--ds-font-display)!important}' + R4 + '.bi-c.sm{font-size:15px}' + R4 + '.bi-c.po.sm{font-size:14px;letter-spacing:-.01em}' +
-    R4 + '.bi-c.f span{display:block;max-width:100%;overflow:hidden;font-family:var(--ds-font-display)!important;font-size:14px;line-height:1.1;white-space:nowrap}' + R4 + '.bi-c.e{background:rgba(31,27,28,.86)!important;border:2px dashed var(--ds-line-strong);font-size:28px;font-weight:500;color:var(--ds-text-2)!important}' +
+    R4 + '.bi-c.f span{display:block;max-width:100%;overflow:hidden;font-family:var(--ds-font-display)!important;font-size:14px;line-height:1.1;white-space:nowrap}' + R4 + '.bi-c.f span.ln{font-family:inherit!important;font-weight:800;font-size:14px;letter-spacing:-.03em;text-transform:none}' + R4 + '.bi-c.e{background:rgba(31,27,28,.86)!important;border:2px dashed var(--ds-line-strong);font-size:28px;font-weight:500;color:var(--ds-text-2)!important}' +
     R4 + '.bi-c.f{flex-direction:column;gap:2px;cursor:default;background:var(--ds-gold)!important;color:var(--ds-text-on-gold)!important;font-family:var(--ds-font-display)!important;font-weight:400;text-transform:uppercase}:is(#pk-bingo,#pk-friend) .bi-c.f img{display:block;width:62%;height:auto}' +
-    R4 + '.bi-c.hit{box-shadow:inset 0 0 0 4px var(--ds-gold)}:is(#pk-bingo,#pk-friend) .bi-c.hit i{inset:4px;border-radius:calc(var(--ds-r-media) - 4px);overflow:hidden}:is(#pk-bingo,#pk-friend) .bi-c.miss i{filter:grayscale(1) brightness(.6)}' + R4 + '.bi-c.miss{color:var(--ds-text-2)!important}' +
+    R4 + '.bi-c.hit{box-shadow:inset 0 0 0 4px var(--ds-gold)}:is(#pk-bingo,#pk-friend) .bi-c.hit i{inset:4px;border-radius:calc(var(--ds-r-media) - 4px);overflow:hidden}:is(#pk-bingo,#pk-friend) .bi-c.miss i{filter:grayscale(1) brightness(.6)}' +  +
+    R4 + '.bi-c.miss{background:var(--ds-bg-raised)!important;color:var(--ds-text-2)!important}' +
     R4 + '.bi-c.sel{outline:3px solid var(--ds-gold);outline-offset:2px}:is(#pk-bingo,#pk-friend) .bi-c[disabled]{cursor:default;opacity:1}' +
-    ':is(#pk-bingo,#pk-friend) form{display:grid;gap:10px;margin:0}:is(#pk-bingo,#pk-friend) .bi-r{display:flex;gap:8px}:is(#pk-bingo,#pk-friend) label{display:grid;gap:4px;font-size:15px;font-weight:700;color:var(--ds-text)}:is(#pk-bingo,#pk-friend) input:not([type=checkbox]){flex:1;width:100%;min-width:0;height:52px;box-sizing:border-box;padding:0 14px;border-radius:var(--ds-r-chip);border:2px solid var(--ds-line-strong);background:var(--ds-bg-deep);color:var(--ds-text);font:inherit;font-size:17px}:is(#pk-bingo,#pk-friend) label.bi-ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.4}:is(#pk-bingo,#pk-friend) .bi-ck input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ds-gold)}' +
+    ':is(#pk-bingo,#pk-friend) form{display:grid;gap:10px;margin:0}:is(#pk-bingo,#pk-friend) .bi-r{display:flex;gap:8px}:is(#pk-bingo,#pk-friend) label{display:grid;gap:4px;font-size:15px;font-weight:700;color:var(--ds-text)}:is(#pk-bingo,#pk-friend) input:not([type=checkbox]){flex:1;width:100%;min-width:0;height:52px;box-sizing:border-box;padding:0 14px;border-radius:var(--ds-r-chip);border:2px solid var(--ds-line-strong);background:var(--ds-bg-deep);color:var(--ds-text);font:inherit;font-size:17px}:is(#pk-bingo,#pk-friend) label.bi-ck{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:8px;box-sizing:border-box;font-weight:400;line-height:1.4}:is(#pk-bingo,#pk-friend) .bi-ck input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ds-gold)}' +
     ':is(#pk-bingo,#pk-friend) .bi-who{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#pk-bingo,#pk-friend) .bi-ru{font-size:15px;line-height:1.45;color:var(--ds-text-2)}:is(#pk-bingo,#pk-friend) .bi-ru summary{display:flex;align-items:center;min-height:44px;font-weight:800;color:var(--ds-text);cursor:pointer}:is(#pk-bingo,#pk-friend) .bi-ru p{margin:0;font-size:15px}:is(#pk-bingo,#pk-friend) .bi-id{display:flex;flex-wrap:wrap;gap:8px}' + R4 + '.bi-id button{width:auto;min-height:44px;margin:0;padding:0 14px;border-radius:var(--ds-r-chip);border:1px solid var(--ds-line-strong);background:var(--ds-bg-deep);color:var(--ds-text);font:inherit;font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;cursor:pointer}' +
     R4 + '.bi-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:0 24px;border-radius:999px;border:2px solid var(--ds-gold);background:var(--ds-gold);color:var(--ds-text-on-gold);box-shadow:none;font:inherit;font-size:16px;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer}' + R4 + '.bi-l{width:auto;min-height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--ds-text);font:inherit;font-size:16px;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer}' + R4 + '.bi-r .bi-b{flex:none;width:auto}' + R4 + '.bi-b.o{border-color:var(--ds-cream-edge);background:transparent;color:var(--ds-text)}' +
     ':is(#pk-bingo,#pk-friend) .bi-a{display:grid;gap:10px}:is(#pk-bingo,#pk-friend) .bi-m{margin:0;font-size:15px;line-height:1.4;color:var(--ds-text-2)}:is(#pk-bingo,#pk-friend) .bi-m.er{color:var(--ds-text);font-weight:800}:is(#pk-bingo,#pk-friend) .bi-m b{color:var(--ds-text)}' +
@@ -31,21 +32,34 @@
       return '&#' + c.charCodeAt(0) + ';';
     });
   }
+  /* a name down to its letters, in any alphabet: no accents, no "the", no "and" or "&" */
   function norm(s) {
-    return String(s || '')
+    return words(s).join('');
+  }
+  function words(s) {
+    var L = String(s || '')
       .toLowerCase()
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/&/g, 'and')
-      .replace(/^the\s+/, '')
-      .replace(/[^a-z0-9]/g, '');
+      .replace(/[\u0300-\u036f'’.]/g, '')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim()
+      .split(' ')
+      .filter(Boolean);
+    var K = L.filter(function (w, i) {
+      return w !== 'and' && !(w === 'the' && i === 0);
+    });
+    return K.length ? K : L;
   }
   /* people type these: a letter or two wrong still counts, more only in a longer name, never in a very short one */
   function same(a, b) {
-    a = norm(a);
-    b = norm(b);
+    var A = words(a),
+      Z = words(b);
+    a = A.join('');
+    b = Z.join('');
     if (!a || !b) return false;
     if (a === b) return true;
+    /* the start of a long name is enough: King Gizzard */
+    if (A.length > 1 && Z.length > A.length + 1 && b.indexOf(a) === 0) return true;
     var n = Math.min(a.length, b.length),
       most = n < 6 ? 0 : n < 10 ? 1 : 2;
     if (Math.abs(a.length - b.length) > most) return false;
@@ -66,7 +80,7 @@
     return !!(window.__pkMode && window.__pkMode.bingoPrize);
   }
   function first(v) {
-    return String(v || '').replace(/[^\p{L}\p{N} .'’-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
+    return String(v || '').replace(/[^\p{L}\p{N} .'’-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12);
   }
   function load() {
     if (TEST && TEST.card) return TEST.card;
@@ -206,7 +220,7 @@
       if (i === 4) {
         h +=
           '<div class="bi-c f"><img src="logo27-bat-only.png" alt="">' +
-          (q.me || q.wt ? [q.me, q.wt].filter(Boolean).map(function (t, k) { return '<span>' + (k ? '+ ' : '') + esc(t) + '</span>'; }).join('') : 'You') +
+          (q.me || q.wt ? [q.me, q.wt].filter(Boolean).map(function (t, k) { return '<span' + (t.length > 7 ? ' class="ln"' : '') + '>' + (k ? '+ ' : '') + esc(t) + '</span>'; }).join('') : 'You') +
           '</div>';
         return;
       }
@@ -216,7 +230,7 @@
       h +=
         '<' + tag + ' class="bi-c' +
         (t ? '' : ' e') +
-        (p ? ' p' : t && P ? ' n' + P.which[i] + (P.plain(t) && longest(t) < 10 ? ' po' : '') + (longest(t) > 7 ? ' sm' : '') : '') +
+        (p ? ' p' + (P.plain(t) && longest(t) < 10 ? ' po' : '') + (longest(t) > 7 ? ' sm' : '') : t && P ? ' n' + P.which[i] + (P.plain(t) && longest(t) < 10 ? ' po' : '') + (longest(t) > 7 ? ' sm' : '') : '') +
         (R ? (hit ? ' hit' : ' miss') : '') +
         (q.edit === i ? ' sel' : '') +
         '"' +
@@ -232,9 +246,9 @@
   /* two first names for the center square: the prize is two passes, so the second is who they'd bring. Both optional. */
   function names(o) {
     return (
-      '<form data-bi-f="who" class="bi-who"><label>Your first name<input name="m" maxlength="14" autocomplete="given-name" placeholder="Optional" value="' +
+      '<form data-bi-f="who" class="bi-who"><label>Your first name<input name="m" maxlength="12" autocomplete="given-name" placeholder="Optional" value="' +
       esc(first(saved('pk-myname'))) +
-      '"></label><label>' + (prize() ? 'If I win, I’m bringing' : 'Playing with') + '<input name="w" maxlength="14" autocomplete="off" placeholder="A friend’s name" value="' +
+      '"></label><label>' + (prize() ? 'If I win, I’m bringing' : 'Playing with') + '<input name="w" maxlength="12" autocomplete="off" placeholder="A friend’s name" value="' +
       esc(o.wt) +
       '"></label></form>'
     );
@@ -276,10 +290,12 @@
       h +=
         '<form data-bi-f="band"><div class="bi-r"><input name="b" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-label="Band name" placeholder="Any band you like" value="' +
         esc(o.c[EDIT]) +
-        '"><button type="submit" class="bi-b">Add</button></div><p class="bi-m">' + (EDIT >= 0 && !o.c[EDIT] ? 'Type any band, or start with one who played here:' : 'Played here before:') + '</p><div class="bi-id">' +
+        '"><button type="submit" class="bi-b">' + (o.c[EDIT] ? 'Save' : 'Add') + '</button></div><p class="bi-m">' + (EDIT >= 0 && !o.c[EDIT] ? 'Type any band, or start with one who played here:' : 'Played here before:') + '</p><div class="bi-id">' +
         chips(o.c[EDIT], o) +
         '</div></form>' +
-        er;
+        er +
+        '<button type="button" class="bi-l" data-bi="stop">' + (n === 8 ? 'Keep it as it was' : 'Stop for now') + '</button>';
+    else if (o.lock && n < 8) h += '<button type="button" class="bi-b" data-bi="add">Fill the empty square</button><p class="bi-m">You’re still entered with your last full card until you save this one.</p>';
     else if (n < 8)
       h += '<button type="button" class="bi-b" data-bi="add">' + (n ? 'Add another band' : 'Pick my first band') + '</button><p class="bi-m">' + (n ? 8 - n + (n === 7 ? ' square' : ' squares') + ' to go. ' : '') + 'Type any band. No sign-up to play.</p>';
     else if (MAIL)
@@ -294,12 +310,12 @@
         (DRAFT.n ? ' checked' : '') +
         '><span>Send me Pickathon news and ticket dates</span></label>' +
         er +
-        '<button type="submit" class="bi-b">Enter my card</button><p class="bi-m">One card a person. Change it any time until the lineup is out. Test only: nothing is sent yet.</p></form>' + (prize() ? RULES : '');
+        '<button type="submit" class="bi-b">Enter my card</button><p class="bi-m">One card a person. Change it any time until the lineup is out. Test only: nothing is sent yet.</p></form><button type="button" class="bi-l" data-bi="back">← Back to my card</button>' + (prize() ? RULES : '');
     else if (o.lock) h += '<button type="button" class="bi-b" data-bi="done">Save my changes</button><p class="bi-m">Tap a square to change it.</p>';
     else
       h +=
         names(o) +
-        '<button type="button" class="bi-b" data-bi="lock">' + (prize() ? 'Enter to win' : 'Enter my card') + '</button>' + share + '<p class="bi-m">Entering takes an email, so we can send your score. Sharing doesn’t.</p>';
+        '<button type="button" class="bi-b" data-bi="lock">' + (prize() ? 'Enter to win' : 'Enter my card') + '</button>' + share + '<p class="bi-m">' + (prize() ? '<b>Three in a row puts you in the drawing.</b> ' : '') + 'Entering takes an email, so we can send your score. Sharing doesn’t.</p>';
     h += '</div>';
     if (!TIX && EDIT < 0 && !MAIL && !(o.lock && o.chg))
       h +=
@@ -320,19 +336,26 @@
     var box = document.getElementById('pk-bingo');
     if (!box) return;
     var h = on() ? html(ME) : '';
-    if (box.__h === h && (!h || box.firstChild)) return;
-    box.__h = h;
+    if (box.__pkHtml === h && (!h || box.firstChild)) return;
+    box.__pkHtml = h;
     box.innerHTML = h;
   }
   function field(name) {
     var f = document.querySelector('#pk-bingo [name=' + name + ']');
     if (f) f.focus({ preventScroll: true });
     if (f && f.form) f.form.scrollIntoView({ block: 'nearest' });
+    /* once the phone's keyboard is up, bring the box back into what is left of the screen */
+    if (f && window.visualViewport)
+      setTimeout(function () {
+        var r = f.getBoundingClientRect(),
+          V = window.visualViewport;
+        if (document.activeElement === f && (r.bottom > V.offsetTop + V.height - 60 || r.top < V.offsetTop + 60)) f.scrollIntoView({ block: 'center' });
+      }, 350);
   }
   function put(v) {
     var o = load();
     v = String(v || '').replace(/\s+/g, ' ').trim();
-    if ((o.lock && !o.chg) || EDIT < 0 || (v && !norm(v))) return;
+    if ((o.lock && !o.chg) || EDIT < 0 || (v && !norm(v) && ((ERR = 'Type a band’s name.'), paint(), field('b'), true))) return;
     ERR = v && o.c.some(function (t, i) {
       return i !== EDIT && t && norm(t) === norm(v);
     }) ? 'That band is already on your card.' : '';
@@ -344,6 +367,10 @@
     }
     paint();
     if (EDIT >= 0) field('b');
+    else {
+      var go = document.querySelector('#pk-bingo .bi-a>.bi-b');
+      if (go) go.focus({ preventScroll: true });
+    }
   }
   function lock(em, news) {
     var o = load();
@@ -374,6 +401,20 @@
     }
     if (o.lock && !o.chg) return;
     ERR = '';
+    if (k === 'stop' || k === 'back') {
+      EDIT = -1;
+      MAIL = false;
+      return paint();
+    }
+    /* a name typed but not added yet is kept when they move to another square */
+    if (/^\d$/.test(k) && EDIT >= 0 && +k !== EDIT) {
+      var half = document.querySelector('#pk-bingo [name=b]'),
+        v = half && half.value.trim();
+      if (v && norm(v) && !o.c.some(function (t, i) { return i !== EDIT && t && norm(t) === norm(v); })) {
+        o.c[EDIT] = v.slice(0, 40);
+        save(o);
+      }
+    }
     if (k === 'done') return o.c.filter(Boolean).length === 8 && lock(o.em, o.news);
     if (k === 'lock') {
       if (o.c.filter(Boolean).length !== 8) return;
@@ -405,6 +446,8 @@
         sq.innerHTML = d.querySelector('.bi-c.f').innerHTML; /* only the center changes, so typing is never interrupted */
       }
     } else DRAFT = { e: f.elements.e.value, n: f.elements.news.checked, ok: !!(f.elements.ok && f.elements.ok.checked) };
+    /* the page is already showing this, so the next redraw leaves the box they are typing in alone */
+    if (f.dataset.biF !== 'band') document.getElementById('pk-bingo').__pkHtml = html(ME);
   });
   document.addEventListener('submit', function (e) {
     var f = e.target.closest && e.target.closest('#pk-bingo form');

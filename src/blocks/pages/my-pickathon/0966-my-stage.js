@@ -313,7 +313,7 @@
         return window.__pkBingoPicture.draw({ names: L, won: won, bingo: !!LU && B.score(B.card().c, LU).bingo, shape: shape, me: B.first(F.myName()), with: B.card().wt, prize: B.prize() });
       };
       return pic('story').then(function (c) {
-        V.view(c, 'mix', [], { shapes: pic, title: 'My Pickathon lineup guesses', link: go, file: 'bingo', text: B.lineup() ? 'I called ' + common(L, B.lineup()).length + ' of 8 in Pickathon lineup bingo. How did you do?' : 'My guesses for the 2027 Pickathon lineup. Who’s on yours?', alt: 'My lineup bingo card: ' + L.join(', ') });
+        V.view(c, 'mix', [], { shapes: pic, title: 'My Pickathon lineup guesses', to: B.card().wt, say: B.card().wt ? 'If I win, you’re coming with me. Make your card:' : 'My 2027 Pickathon guesses. What are yours?', link: go, file: 'bingo', text: B.lineup() ? 'I called ' + common(L, B.lineup()).length + ' of 8 in Pickathon lineup bingo. How did you do?' : 'My guesses for the 2027 Pickathon lineup. Who’s on yours?', alt: 'My lineup bingo card: ' + L.join(', ') });
       });
     }
     if (s === 'past') {
@@ -362,8 +362,8 @@
   function put(id, h) {
     var el = document.getElementById(id);
     if (!el) return null;
-    if (el.__h !== h || (h && !el.firstChild)) {
-      el.__h = h;
+    if (el.__pkHtml !== h || (h && !el.firstChild)) {
+      el.__pkHtml = h;
       el.innerHTML = h;
     }
     return el;
