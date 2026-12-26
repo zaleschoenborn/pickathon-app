@@ -9,6 +9,7 @@
      same file next to the first one (Watch's 228 KB came down two to four times at once; Site QA -22, Dec 24) */
   var ONWAY = {};
   function fetchText(u) {
+    if (!/^(localhost$|127\.)/.test(location.hostname)) u = u.replace(/\.html$/, '');   /* Dec 26 (Site Build): the live host answers x.html with a redirect to x, one wasted round trip; block 0006 asks for the same address early */
     if (!ONWAY[u]) { ONWAY[u] = fetch(u, { priority: 'high' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }); var done = function () { setTimeout(function () { delete ONWAY[u]; }, 0); }; ONWAY[u].then(done, done); }
     return ONWAY[u];
   }
