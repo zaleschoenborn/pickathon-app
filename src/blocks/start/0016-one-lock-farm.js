@@ -50,6 +50,11 @@
     'html.s1.pkgl-half #pkgl#pkgl .s1c' + X + '::after{display:block!important;content:""!important;position:absolute!important;left:14px!important;right:14px!important;top:auto!important;bottom:calc(var(--s1bn,0)*72px)!important;width:auto!important;height:1px!important;margin:0!important;border-radius:0!important;background:rgba(242,237,227,.16)!important;opacity:var(--s1bn,0)!important}' +
     'html.s1.pkgl-half #pkgl#pkgl .s1c .pkgl-r1' + X + '{position:relative!important;top:0!important}' +   /* the title keeps its exact place in the panel at every height */
     'html.s1small #pkgl#pkgl .s1c' + X + '{height:calc(70px + var(--s1bn,0)*72px)!important}' + 'html.s1small #pkgl#pkgl .s1c>*' + X + ':not(.pkgl-r1){visibility:hidden!important}' +
+    /* A PLACE PULLS LIKE EVERY OTHER PAGE (Zale Dec 26 03:09): over its photos the panel stays where it is and the drawer grows its own top out of its one
+       handle (0015): title first, then the days. .cv is on only then; the map keeps its low bar and its button */
+    P + '.s1op.s1pin' + X + '{position:sticky!important;top:0!important}' +
+    P + '.s1b:not(.s1nr) .s1fd' + X + '{margin-top:0!important}' + P + '.s1b.cv:not(.ds-stuck) .s1fd' + X + '{visibility:visible;pointer-events:none;transform:translate3d(0,var(--s1gx),0)}' +
+    P + '.s1lu.cv>.s1cap' + X + '[data-n]::after{color:rgba(201,194,181,calc(1 - 2*var(--cv,0)))}' +
     '#pkgl .pkgl-ph.s1on:not(#z#z#z){visibility:visible!important;transition:none!important}' +
   '}';
   /* the computer (Zale Dec 22 18:38, computer_3_dec22_draft1.png): the same panel in the column at the left, the map beside it. One height,
@@ -124,7 +129,7 @@
     return (W.top = Math.max(500 - bn * 76, innerHeight - v('--s1tab') - v('--s1bar') - (H.classList.contains('pkgl-front') ? 0 : 58 - bn * 36)) - 10 - (W.C.offsetHeight - (half ? bn * 72 : 0))); };
   function rowBtn(k) { var b = document.createElement('button'); b.type = 'button'; b.className = 's1rb ' + k; b.setAttribute('aria-label', k === 'sh' ? 'Share' : 'Choose a neighborhood and a guide'); b.innerHTML = k === 'sh' ? SH : FL; b.onclick = function (e) { e.stopPropagation(); if (k === 'fl') { if (window.__s1Pick) window.__s1Pick(); return; } var q = W && W.C.querySelector('.s1k .sh'); if (q) q.click(); }; return b; }
   function dress() {   /* our small line and our copy of the title; run again whenever the Farm redraws its card */
-    if (!W) return; var C = W.C, s = S(), gt = C.querySelector('.ds-gt'), r1 = row(C); if (!gt || !r1) return;
+    if (!W) return; var C = W.C, s = S(); W.md = s.mode; var gt = C.querySelector('.ds-gt'), r1 = row(C); if (!gt || !r1) return;
     var esc9 = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };   /* Dec 24: the gold line says what the page's own kicker says (the opening card: "Summer camp for your soul") */
     var k = C.querySelector('.s1k');
     if (!k) { k = document.createElement('div'); k.className = 's1k'; k.innerHTML = '<button type="button" class="sh" aria-label="Share">' + SH + '</button><p>' + esc9((C.querySelector('.ds-gk') || {}).textContent || 'The Farm \u00b7 2027') + '<span></span></p><button type="button" class="fl" aria-label="Choose a neighborhood and a guide">' + FL + '</button>';
@@ -179,7 +184,7 @@
       new MutationObserver(function () { if (!W || W.lu !== lu) return; keep(); }).observe(lu, { childList: true });
       new MutationObserver(function () { if (window.__dsFarm) window.__dsFarm(); dress(); }).observe(C, { childList: true });   /* a redraw is dressed before it is ever painted */
       keep(); dress();
-      W.f = window.__s1Lock(hero, C, B, lu, { any: 1, T: row(C), sc: sc, nr: true, cap: cap, sp: function () { return phone() && B.querySelector('.s1fd button') ? '16px' : ''; }, still: function () { return !H.classList.contains('pkgl-full') || S().mode !== 'place'; } });
+      W.f = window.__s1Lock(hero, C, B, lu, { any: 1, T: row(C), sc: sc, nr: true, cap: cap, grow: function () { return W.md === 'place' && phone() && H.classList.contains('pkgl-full') && !H.classList.contains('pkgl-front'); }, row: function () { return !!B.querySelector('.s1fd button'); }, sp: function () { return phone() && B.querySelector('.s1fd button') ? '16px' : ''; }, still: function () { return !H.classList.contains('pkgl-full') || S().mode !== 'place'; } });
       keep();
     }
     dress(); if (W.f) { W.f = window.__s1Lock(hero, C, W.B, W.lu, { T: row(C) }) || W.f; }

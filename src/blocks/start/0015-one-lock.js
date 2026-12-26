@@ -107,14 +107,22 @@
     '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z#z){visibility:visible;transform:translate3d(0,var(--s1gx),0)}' +
     '.s1b.cv:not(.ds-stuck) .lub1:not(#z#z#z#z),.s1b.cv:not(.ds-stuck) .ds-wch:not(#z#z#z#z){visibility:visible!important;transform:translate3d(0,var(--s1gx),0)}' +   /* seen as it rises, not usable until it locks */
     '.s1b.cv:not(.ds-stuck) .lub2:not(#z#z#z)::before,.s1b.cv:not(.ds-stuck) .ds-wr1:not(#z#z#z)::before{display:block;top:-5px}' +
-    '.s1lu.cv.s1gr>.s1cap:not(#z#z)::before{visibility:hidden}.s1lu.cv.s1gr:not(#z)::before{border-radius:0;box-shadow:none}' +   /* one handle: it has moved up with the edge */
-    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cv,0))*.92)) brightness(calc(.52 + var(--cv,0)*.48));opacity:calc(var(--cv,0)*5)}'   /* at rest the peek is the handle on a clean strip: a third of one photo read as a broken picture (fresh eyes, Dec 23) */ +
+    '.s1lu.cv.s1gr>.s1cap:not(#z#z)::before{visibility:hidden}.s1lu.cv.s1gr:not(#z)::before{border-radius:0;box-shadow:none}.s1lu.cv.s1gr>.s1cap:not(#z#z#z#z#z){box-shadow:none}' +   /* one handle: it has moved up with the edge */
+    '.s1lu.cv:not(.cv1)>*:not(.s1b):not(.s1cap):not(.s1sp):not(#z){filter:grayscale(calc((1 - var(--cvk,0))*.92)) brightness(calc(.52 + var(--cvk,0)*.48));opacity:calc(var(--cvk,0)*5)}'   /* at rest the peek is the handle on a clean strip: a third of one photo read as a broken picture (fresh eyes, Dec 23) */ +
     '.s1n0 .lub-n{display:none!important}' +
     '.s1b .lub-dd:not(#z#z){top:calc(100% - var(--s1rl,0px) + 6px)!important;left:0!important;right:0!important;width:auto!important;pointer-events:auto}' +
     '}';
   var L = [];
+  try { window.CSS.registerProperty({ name: '--cvk', syntax: '<number>', inherits: false, initialValue: '0' }); } catch (x) {}   /* stays on the row it is set on */
   function scr() { return document.getElementById('pk-scroll-phone'); }
   function col(e) { while (e) { var c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; e = e.parentElement || (e.getRootNode && e.getRootNode().host); } return '#2B2628'; }
+  /* a place on the Farm has the growing drawer too, but only over its photos (X.grow says when). Its panel then stays on the photo and the drawer covers it */
+  function grow(f) {
+    if (!f.X.grow) return; var on = !!f.X.grow(); if (f.gw === on) return;
+    f.gw = on; f.pin = on ? 1 : 0; f.o0 = f.nr = f.oy = f.cz = f.g4 = null; f.op.classList.toggle('s1pin', on);
+    [f.B, f.lu].forEach(function (e) { e.classList.toggle('cv', on); e.style.setProperty('--s1tn', 'var(--s1bg)'); }); f.B.style.setProperty('--s1bg', f.lu.style.getPropertyValue('--s1bg')); f.lu.classList.remove('s1gr', 'cv1');
+    if (on) { f.C.style.translate = ''; [].forEach.call(f.op.children, function (k) { if (k !== f.C) k.style.transform = ''; }); }
+  }
   function add(op, C, B, lu, X) {
     var f = op._s1l; X = X || {};
     if (!f) {
@@ -142,6 +150,7 @@
   }
   /* the title says what is picked; one size, whatever the page, that fits between Back and the ticket */
   function words(f) {
+    grow(f);
     var B = f.B, C = f.C, nm = B.querySelector('.lub-nm'), t = C.querySelector('.ds-gt'), s = B.querySelector('.lub-ser,.ds-wser'), x = nm ? (nm.textContent || '').trim() : t ? t.textContent : '';
     if (nm) { x = x.replace(/^(\d{4}) (lineup|schedule)$/i, '$1 music $2'); if (f.h) x = x.replace(/^(\d{4}) (?:music )?(?:lineup|schedule)$/i, 'Pickathon $1'); }
     if (f.h && x && f.hx !== x) {
@@ -161,8 +170,8 @@
       if (document.fonts && document.fonts.status !== 'loaded') f.tx = '';
     }
     /* one season and nothing to choose: the panel is its title (Zale 16:26, series with and without seasons) */
-    var ch = B.querySelector('.ds-wch'), nr = f.X.nr || (!!ch && ch.querySelectorAll('.sx-chip').length < 2);
-    if (f.nr !== nr) { f.nr = nr; B.classList.toggle('s1nr', nr); [C, f.lu].forEach(function (e) { e.style.setProperty('--s1rw', nr ? '0px' : (GAP + ROW) + 'px'); }); }
+    var ch = B.querySelector('.ds-wch'), nr = f.X.nr ? !(f.gw && f.X.row && f.X.row()) : (!!ch && ch.querySelectorAll('.sx-chip').length < 2);
+    if (f.nr !== nr) { f.nr = nr; B.classList.toggle('s1nr', nr); [C, f.lu].forEach(function (e) { e.style.setProperty('--s1rw', nr || (f.gw && e === C) ? '0px' : (GAP + ROW) + 'px'); }); }
     /* nothing filtered: no number on the filter button (it counted 'Music' itself as a pick) */
     var fb = B.querySelector('.lub-f'), ft = B.querySelector('.lub-t'); if (fb && ft) fb.classList.toggle('s1n0', /^(all music|music|everything)$/i.test((ft.textContent || '').trim()));
     var sc = f.lu.classList.contains('sch'), n = (C.textContent || '').match(/(\d+)\s+(acts?|sets?|episodes?|films?|videos?|classes|dinners?|vendors?)\b/i), c2 = B.querySelector('.lub-c'), m = c2 && /of (\d+)/.exec(c2.textContent || '');
@@ -185,41 +194,43 @@
   setInterval(function () { if (document.hidden) return; L.forEach(function (f) { if (f.h && f.op.isConnected && f.op.offsetHeight) lit(f); }); mark(resting()); }, 500);
   var S = window.__s1LkS = { any: false, ns: false, pm: 0 };
   function move(f) {
-    if (!f.op.isConnected || !f.op.offsetHeight || !f.T) return;
+    if (!f.op.isConnected || !f.op.offsetHeight || !f.T) return; if (f.X.grow && f.gw !== !!f.X.grow()) words(f);
     var O = f.X.any && f.sc && innerWidth >= 900 ? f.sc.getBoundingClientRect().top : 0, or = f.op.getBoundingClientRect(), br = f.B.getBoundingClientRect(), vt = f.pin ? place(f) : or.top, y = Math.max(0, Math.round(O - vt));   /* O: on a computer the Farm's column starts lower than the window */
     /* the panel's bottom edge is where the bar's own row ends: locked when the bar has reached its place */
     var P = parseFloat(getComputedStyle(f.B).top) || 0, hl = HL - (f.nr ? GAP + ROW : 0), b0 = vt + or.height - O - (hl + GAP), on = y > 0 && b0 <= P + 0.5, h0 = f.C.offsetHeight, y1 = or.height - GAP - h0 - P, y2 = or.height - hl - GAP - P;
-    f.y = y; f.y1 = y1; f.y2 = y2;
+    f.y = y; f.y1 = y1; f.y2 = y2; f.see = or.right > 1 && or.left < innerWidth - 1;
+    var tb = !f.pin && f.oy !== y ? f.T.getBoundingClientRect().bottom + 2 : 0;   /* every place is read before anything is written: a read after a write makes the phone lay the page out again */
     if (f.oy !== y) {
       f.oy = y;
       if (!f.pin) [].forEach.call(f.op.children, function (k) { if (k !== f.C) k.style.transform = y ? 'translate3d(0,' + Math.min(y, y2 + 400) + 'px,0)' : ''; });
-      if (f.h) { if (!f.pin) f.C.style.translate = y ? '0 ' + Math.min(y, y2 + 400) + 'px' : ''; var cz = Math.round(Math.max(0, Math.min(1, y / Math.max(60, y2 * .2))) * 100) / 100; if (f.cz !== cz) { f.cz = cz; f.lu.style.setProperty('--cv', cz); f.lu.classList.toggle('cv1', cz === 1); } }
+      if (f.h || f.gw) { if (!f.pin) f.C.style.translate = y ? '0 ' + Math.min(y, y2 + 400) + 'px' : ''; var cz = Math.round(Math.max(0, Math.min(1, y / Math.max(60, y2 * .2))) * 100) / 100, kn9 = f.lu.children.length; if (f.cz !== cz || (f.kn !== kn9 && cz < 1)) { f.cz = cz; f.kn = kn9;
+        /* the fade goes to the pieces that use it. On the list itself every act in it (1,100 elements) was restyled on every frame of the pull (Dec 26) */
+        [].forEach.call(f.lu.children, function (k) { k.style.setProperty(k === f.B || k === f.cap ? '--cv' : '--cvk', cz); }); f.lu.classList.toggle('cv1', cz === 1); } }
       var a = Math.max(0, Math.min(1, y / Math.max(1, y1 * .7)));
       [].forEach.call(f.op.children, function (k) { if (k !== f.C && k !== f.dim && !/ss-ph|sx-glp|ss-fd/.test(k.className) && k.tagName !== 'IMG' && k.tagName !== 'VIDEO') k.style.opacity = y ? String(Math.max(0, 1 - a * 1.4)) : ''; });
       f.dim.style.opacity = String(y <= y1 ? (.3 * Math.max(0, y / Math.max(1, y1))).toFixed(3) : Math.min(1, .3 + .7 * (y - y1) / Math.max(1, y2 - y1)).toFixed(3));
-      /* words tuck behind the title: each is cut exactly at the title row's lower edge */
-      var tb = f.T.getBoundingClientRect().bottom + 2;
-      [].forEach.call(f.C.children, function (k) { if (k === f.T) return; var c = y > y1 ? Math.max(0, tb - k.getBoundingClientRect().top) : 0, v = c > 0 ? 'inset(' + Math.min(c, 400).toFixed(1) + 'px -20px -20px -20px)' : ''; if (k.style.clipPath !== v) { k.style.clipPath = v; k.style.webkitClipPath = v; } });
+      /* words tuck behind the title: each is cut exactly at the title row's lower edge. A pinned panel does not move, so nothing tucks */
+      if (!f.pin) [].map.call(f.C.children, function (k) { return k === f.T || y <= y1 ? 0 : Math.max(0, tb - k.getBoundingClientRect().top); }).forEach(function (c, i) { var k = f.C.children[i], v = c > 0 ? 'inset(' + Math.min(c, 400).toFixed(1) + 'px -20px -20px -20px)' : ''; if (k !== f.T && k.style.clipPath !== v) { k.style.clipPath = v; k.style.webkitClipPath = v; } });
     }
-    if (f.h) { var g4 = on ? 1 : Math.round(Math.max(0, Math.min(1, y / Math.max(1, y2))) * 1000) / 1000; if (f.gh !== hl) { f.gh = hl; f.B.style.setProperty('--s1gh', hl + 'px'); } if (f.g4 !== g4) { f.g4 = g4; f.B.style.setProperty('--s1g', g4); f.lu.classList.toggle('s1gr', g4 > 0); } }
+    if (f.h || f.gw) { var g4 = on ? 1 : Math.round(Math.max(0, Math.min(1, y / Math.max(1, y2))) * 1000) / 1000; if (f.gh !== hl) { f.gh = hl; f.B.style.setProperty('--s1gh', hl + 'px'); } if (f.g4 !== g4) { f.g4 = g4; f.B.style.setProperty('--s1g', g4); f.lu.classList.toggle('s1gr', g4 > 0); } }
     if (f.on !== on) { f.on = on; f.B.classList.toggle('ds-stuck', on); f.C.classList.toggle('s1off', on); }
   }
   /* where a pinned cover would be if it scrolled with the page: its parent's place plus its own offset in the parent (measured once per width, with the pin off for that one read) */
   function place(f) {
-    var pr = f.op.parentNode && f.op.parentNode.getBoundingClientRect ? f.op.parentNode : f.op.getRootNode().host, w = f.op.clientWidth;
-    if (f.o0 == null || f.ow !== w) { f.ow = w; f.op.classList.remove('s1pin'); f.o0 = f.op.getBoundingClientRect().top - pr.getBoundingClientRect().top; f.op.classList.add('s1pin'); }
-    return pr.getBoundingClientRect().top + f.o0;
+    var pr = f.op.parentNode && f.op.parentNode.getBoundingClientRect ? f.op.parentNode : f.op.getRootNode().host, w = f.op.clientWidth, st = pr === f.sc ? pr.scrollTop : 0;   /* the Farm's page is its own scroller */
+    if (f.o0 == null || f.ow !== w) { f.ow = w; f.op.classList.remove('s1pin'); f.o0 = f.op.getBoundingClientRect().top - pr.getBoundingClientRect().top + st; f.op.classList.add('s1pin'); }
+    return pr.getBoundingClientRect().top + f.o0 - st;
   }
   function mark(od) { if (S.od !== od) { S.od = od; document.documentElement.classList.toggle('s1od', od); } }
   /* a page without a shelf must never keep the bar's see-through dress: off as the address changes, back on by the page that has a cover */
-  function resting() { return innerWidth < 900 && L.some(function (f) { if (!f.h || f.y > 1 || !f.op.isConnected || !f.op.offsetHeight) return false; var b = f.op.getBoundingClientRect(); return b.right > 1 && b.left < innerWidth - 1; }); }
+  function resting() { return innerWidth < 900 && L.some(function (f) { return f.h && f.y <= 1 && f.see && f.op.isConnected && f.op.offsetHeight; }); }
   window.addEventListener('hashchange', function () { mark(false); [60, 200, 450].forEach(function (t) { setTimeout(function () { mark(resting()); }, t); }); });
   function pass() {
-    var any = false, ns = false, pm = 0;
+    var any = false, ns = false, pm = 0, any0 = false;
     L = L.filter(function (f) { return f.op.isConnected; });
-    L.forEach(function (f) { if (!f.op.offsetHeight) return; move(f); if (f.on) any = true;  if (f.y > f.y1 - 70) ns = true; pm = Math.max(pm, f.on ? 1 : Math.min(1, f.y / Math.max(1, f.y1))); });
+    L.filter(function (f) { return f.op.offsetHeight; }).forEach(function (f) { move(f); if (f.h && f.y <= 1 && f.see) any0 = true; if (f.on) any = true;  if (f.y > f.y1 - 70) ns = true; pm = Math.max(pm, f.on ? 1 : Math.min(1, f.y / Math.max(1, f.y1))); });
     S.any = any; S.ns = ns; S.pm = pm;
-    mark(resting());   /* the shelf rests at its edge: the player bar is its bottom row (0016 dresses it) */
+    mark(innerWidth < 900 && any0);   /* the shelf rests at its edge: the player bar is its bottom row (0016 dresses it) */
   }
   window.__s1LockPass = pass;
   window.__s1Lock = add;
