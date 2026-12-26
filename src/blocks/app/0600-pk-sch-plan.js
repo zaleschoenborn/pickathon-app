@@ -1,7 +1,14 @@
 /* Schedule stars (Zale, Nov 13; stars.md): saved per schedule year on the device; the plan keeps every starred set and picks a set that doesn't clash for each starred act */ window.__pkSK =
   function () {
-    return 'pk-site-mine-' + (window.__pkSY || '2026');
+    return 'pk-site-mine-' + window.__pkFY();
   };
+/* Dec 15 (user_testing-11): while the schedule shown is last year's stand-in (__pkMode.standin), its stars belong to the coming
+   festival, which is where the Lineup grid and every star button save them (pk-site-mine-2027, pk-sstars-2027). */
+window.__pkFY = function () {
+  var y = String(window.__pkSY || '2026'),
+    m = window.__pkMode || {};
+  return m.standin && String(m.standin) === y ? String(+y + 1) : y;
+};
 window.__pkPlan = function (d, stars) {
   var T = function (x) {
       return x.s && x.e;
@@ -11,6 +18,20 @@ window.__pkPlan = function (d, stars) {
     },
     S = (d && d.sets) || [];
   stars = stars || {};
+  /* starred sets live in pk-sstars-<year> (one entry per SET id); count them as starred here too */
+  try {
+    var ss = JSON.parse(localStorage.getItem('pk-sstars-' + window.__pkFY()) || 'null');
+    if (ss && typeof ss === 'object') {
+      var m2 = {};
+      Object.keys(stars).forEach(function (k) {
+        m2[k] = stars[k];
+      });
+      Object.keys(ss).forEach(function (k) {
+        if (ss[k]) m2[k] = true;
+      });
+      stars = m2;
+    }
+  } catch (e) {}
   var exp = S.filter(function (x) {
       return stars[x.id] && T(x);
     }),

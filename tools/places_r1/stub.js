@@ -36,4 +36,21 @@
     }, 1000);
   });
   window.__pkPlacesLoad = load;
+  /* Dec 23 (design_home-299): open the Farm on a named guide. Keys: music, djs, art, family, food, craft, wellness, mission, sustainability.
+     Call it, then go to the Farm the way you already do; an unknown key opens the Farm's own front card. Already on the Farm: it switches at once. */
+  window.__pkFarmGuide = function (key) {
+    var k = String(key || '').toLowerCase(), L = { music: 'Music', djs: 'DJs', art: 'Architecture', family: 'Family', food: 'Food', craft: 'Craft', wellness: 'Wellness', mission: 'Mission', sustainability: 'Sustainability' }[k];
+    if (!L) return false;
+    if (window.__pkGlass && window.__pkGlass.xp && document.documentElement.classList.contains('pkgl-on')) { window.__pkGlass.xp(L); return true; }
+    try { sessionStorage.setItem('pkfarm.guide', k); } catch (e) { return false; }
+    return true;
+  };
+  /* Dec 23 (design_home-289): the farm map as a layer over the page that is showing, the named places lit; X or Escape closes, no address change.
+     names = place names as the copy says them (["Lush Camp", "Wild Camp"]). The map code loads on first use. */
+  window.__pkMapLayer = function (names) {
+    var run = function () { return !!(window.__pkPlaces && window.__pkPlaces.layer && window.__pkPlaces.layer(names)); };
+    if (window.__pkPlaces) return run();
+    var n = 0, t = setInterval(function () { if (window.__pkPlaces || ++n > 80) { clearInterval(t); run(); } }, 100);
+    load(); return true;
+  };
 })();

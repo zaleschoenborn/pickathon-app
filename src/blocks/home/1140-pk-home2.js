@@ -242,6 +242,10 @@ window.pkClimbRank = function (C, dd) {
   function doTix(t) {
     if (!t) return;
     if (t.act === 'remind') remindSheet();
+    /* Dec 13 (Zale, phone browser): Get tickets opens the locked ticket steps, not Home's ticket section: the step they reached,
+       or Days for a new order */
+    else if (document.documentElement.classList.contains('pk-brw') && window.innerWidth < 768)
+      location.hash = (window.__pkTkSt && window.__pkTkSt.href) || '#/tickets/days';
     else if (!toStep3()) go(t.go);
   }
   /* Zale Nov 28: Home and Tickets are one page; every Get tickets lands on step 3 (the day picker). */
@@ -276,26 +280,8 @@ window.pkClimbRank = function (C, dd) {
     var m = el.querySelector('[data-tk2-lazy]');
     if (!m) return;
     var started = false;
-    try {
-      var o = 0;
-      try {
-        o = JSON.parse(window.localStorage.getItem('pk27order') || 'null');
-      } catch (x) {}
-      if (o && o.at) {
-        mountTk();
-        if (!window.__pkWbScrolled) {
-          window.__pkWbScrolled = 1;
-          setTimeout(function () {
-            var rd = false;
-            try {
-              rd = !!(window.__pkTk2 && window.__pkTk2.order && window.__pkTk2.order().ready);
-            } catch (x) {}
-            if (rd) toStep3();
-          }, 500);
-        }
-        return;
-      }
-    } catch (x) {} /* only a ready order (the one Welcome back shows) opens at step 3 (testing review r2) */ /* a started order: Welcome back is ready at once */
+    /* Dec 11 (Zale): with an order the app opens at the top of Home and doesn't move (it used to scroll to step 3 half a second
+       after launch, then re-aim twice). Step 3 mounts as you come near, like any visitor; the Tickets tab takes you there. */
     if (!('IntersectionObserver' in window)) {
       mountTk();
       return;
@@ -323,38 +309,268 @@ window.pkClimbRank = function (C, dd) {
       if (t < window.innerHeight + 1500) go();
     };
     document.addEventListener('scroll', near, true);
+    /* Dec 19 (design_studio-756): the press band sits right above Tickets now, so the ticket panel showed empty for a moment while
+       its code arrived. Fetch the Tickets code as soon as the visitor starts down the page (or once Home is idle), so the panel can
+       draw the moment it comes near; mounting still waits for the observer above. */
+    var warm = function () {
+      document.removeEventListener('scroll', warm, true);
+      try {
+        if (window.__pkPagesLoad) window.__pkPagesLoad('tickets');
+      } catch (x) {}
+    };
+    document.addEventListener('scroll', warm, true);
+    setTimeout(warm, 2500);
   }
   window.__pkToStep3 = function () {
     toStep3();
   };
+  function inScroller(el) {
+    var p = el.parentElement;
+    while (p && p !== document.body && p !== document.documentElement) {
+      var oy = getComputedStyle(p).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight + 1) break;
+      p = p.parentElement;
+    }
+    var se = document.scrollingElement || document.documentElement;
+    return !p || p === document.body || p === document.documentElement ? se : p;
+  }
+  /* Dec 11 (Zale): the Tickets tab lands in ONE move, on the day tiles with Next right above the checkout bar (phone), or on the
+     section under the header (wider screens). It scrolls only the page's own scroller, never the app frame (iPhone slid the
+     header off and the tabs under the bar). One quiet correction if the page was still drawing; never once they touch it. */
+  if (window.__pkLandHash == null) window.__pkLandHash = location.hash || '';
+  /* Dec 23 (Zale Dec 21 17:15 pick): Back from a Summer camp guide returns to Home where you were, on the same slide. The spot is kept
+     when the slide is tapped and put back once, when Back lands on Home again. */
+  function homeKeepSpot(btn) {
+    try {
+      var sc = document.querySelector('#pk-scroll-phone') || document.scrollingElement,
+        row = btn.closest('[data-h2="xcards"]');
+      var spot = { y: sc.scrollTop, i: btn.getAttribute('data-i') };
+      var back = function () {
+        window.removeEventListener('popstate', back);
+        if (!/^#?\/?$/.test(location.hash || '')) return;
+        var tries = 0;
+        (function put() {
+          var s2 = document.querySelector('#pk-scroll-phone') || document.scrollingElement,
+            r2 = document.querySelector('.h2-s3 [data-h2="xcards"]');
+          if (r2 && s2 && s2.scrollHeight > spot.y + s2.clientHeight - 2) {
+            s2.scrollTop = spot.y;
+            var b2 = [].slice.call(r2.querySelectorAll('button[data-h2="xcard"][data-i="' + spot.i + '"]')).filter(function (e) {
+                return !e.closest('.h2-cc-cl');
+              })[0],
+              c2 = b2 && (b2.closest('article') || b2);
+            if (c2) {
+              var rr = r2.getBoundingClientRect(),
+                cr = c2.getBoundingClientRect();
+              r2.scrollLeft = Math.max(0, Math.round(r2.scrollLeft + cr.left - rr.left - (rr.width - cr.width) / 2)); /* the same slide, centered as the row rests */
+            }
+            if (++tries < 6) setTimeout(put, 120); /* hold it through Home's redraws */
+          } else if (++tries < 40) setTimeout(put, 100);
+        })();
+      };
+      window.addEventListener('popstate', back);
+    } catch (e) {}
+  }
+  /* Dec 23 (Zale 13:18): the locked ticket panel stays put when it redraws. Picking a day redraws the whole page; the sections above the
+     panel come back a different height, so the panel slid down and Continue left the screen (phone browser). While the ticket frame is
+     locked (html.pk-tkframe), every redraw re-pins the panel's top to the header's bottom edge for about a second, unless the visitor
+     is scrolling. Called by the ticket code (1080) after each draw. */
+  (function () {
+    var until = 0,
+      raf = 0,
+      off = false,
+      H = document.documentElement;
+    function scroller(el) {
+      for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        var oy = getComputedStyle(p).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight + 1) return p;
+      }
+      return document.scrollingElement || H;
+    }
+    function pinNow() {
+      var tk = document.querySelector('#tk7.t7-hm');
+      if (!tk || !tk.offsetHeight) return;
+      var p = scroller(tk),
+        se = document.scrollingElement || H,
+        hd = document.querySelector('#root header'),
+        hb = hd && getComputedStyle(hd).visibility !== 'hidden' ? Math.max(0, hd.getBoundingClientRect().bottom) : 0, /* Home's top row hides the site header on phones */
+        top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hb),
+        y = Math.max(0, Math.round(p.scrollTop + tk.getBoundingClientRect().top - top));
+      if (Math.abs(p.scrollTop - y) > 1) p.scrollTop = y;
+    }
+    function tick() {
+      raf = 0;
+      if (off || Date.now() > until || !H.classList.contains('pk-tkframe')) return;
+      pinNow();
+      raf = requestAnimationFrame(tick);
+    }
+    window.__pkTkPin = function () {
+      if (!H.classList.contains('pk-tkframe')) return;
+      off = false;
+      until = Date.now() + 1200;
+      pinNow();
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    ['touchmove', 'wheel'].forEach(function (ev) {
+      window.addEventListener(
+        ev,
+        function () {
+          off = true;
+        },
+        { passive: true, capture: true }
+      );
+    });
+  })();
   function toStep3() {
+    /* Dec 25 (Zale, get_involved-63, supersedes Dec 20 and 24): an unfinished order opens the step it was left on */
+    if (window.__pkTkHalf && window.__pkTkHalf()) {
+      window.__pkTkIn = 1;
+      if (/^#\/tickets\/?$/.test(location.hash || '')) location.replace('#/tickets/days');
+      else location.hash = '#/tickets/days';
+      return true;
+    }
+    /* Dec 11 (Zale): past the days already? The Tickets tab drops you back into the step you left (People, Sleep, Travel, Extras, Checkout). */
+    try {
+      var o1 = JSON.parse(window.localStorage.getItem('pk27order') || 'null'),
+        far = window.localStorage.getItem('pk27step') || '',
+        S2U = { who: 'who', stay: 'sleep', go: 'travel', extras: 'extras', plan: 'plan' };
+      /* Dec 20 (Zale, supersedes Dec 11): Tickets never drops you mid-order. You land on Come this August with your order showing
+         and a Finish your order bar back to the step you left (1080 draws it when __pkTkEntry is set) */
+      if (o1 && o1.at && o1.pass && o1.pass !== 'none' && S2U[far]) window.__pkTkEntry = 1;
+    } catch (x) {}
     mountTk();
     var e = document.getElementById('h2-h4');
     if (!e || !document.getElementById('pkh2')) return false;
-    var go3 = function (sm) {
-      var t = document.getElementById('h2-h4');
-      if (!t) return;
-      try {
-        t.closest('.h2-bt').scrollIntoView({ behavior: sm ? 'smooth' : 'auto', block: 'start' });
-      } catch (x) {
-        t.scrollIntoView();
-      }
-    };
     var moved = false,
       stop = function () {
         moved = true;
+        window.__pkTkReaim = null;
       };
     ['touchstart', 'wheel', 'keydown'].forEach(function (ev) {
       window.addEventListener(ev, stop, { once: true, passive: true });
     });
-    go3(true);
-    setTimeout(function () {
-      if (!moved) go3(false);
-    }, 700);
-    setTimeout(function () {
-      if (!moved) go3(false);
-    }, 1500);
-    /* never yank a visitor who has started scrolling */ /* re-aim after images and the picker settle (testing review) */ return true;
+    var aim = function () {
+      var t = document.getElementById('h2-h4'),
+        sec = t && (t.closest('.h2-bt') || t),
+        /* Dec 19 (design_studio-653): tablets stack like the phone (768-1199), so they aim at the photo too */
+        ph = window.innerWidth < 1200 && document.querySelector('#tk7.t7-hm .t7h-ph');
+      if (!sec) return null;
+      var p = inScroller(sec),
+        se = document.scrollingElement || document.documentElement,
+        pt = p === se ? 0 : p.getBoundingClientRect().top,
+        y;
+      if (ph && ph.offsetHeight) { /* Dec 21: phones too (design_studio-1026): an unreachable aim clamped at the page end and moved with every redraw */
+        /* Dec 19 (design_studio-653): on tablets the ticket panel is the end of the page and shorter than the screen, so the page
+           couldn't scroll its photo up to the header; let the panel reach one screen tall (inline, the old height rules carry !important) */
+        var s6 = ph.closest('.h2-s6'),
+          hd1 = document.querySelector('#root header'),
+          hh1 = hd1 ? Math.max(0, hd1.getBoundingClientRect().bottom) : 0;
+        if (s6) s6.style.setProperty('min-height', Math.round(window.innerHeight - hh1) + 'px', 'important');
+      }
+      /* Dec 24 (found on live 5834 while fixing Zale's 02:50 report): on phones a tap on Get tickets landed 200px short, on the press
+         band, with Continue off the bottom of the screen. The old phone aim looked for a photo element step one no longer has and
+         fell through to the band above the panel. On phones the aim is the ticket panel itself, filling the screen. */
+      var tkp = window.innerWidth < 768 && (document.querySelector('#tk7.t7-hm') || document.querySelector('#pkh2 .h2-s6-t8'));
+      if (tkp && !tkp.offsetHeight) tkp = document.querySelector('#pkh2 .h2-s6-t8'); /* the panel's own section, before the steps have drawn */
+      if (tkp && tkp.offsetHeight) {
+        var hdp = document.querySelector('#root header'),
+          hbp = hdp && getComputedStyle(hdp).visibility !== 'hidden' ? Math.max(0, hdp.getBoundingClientRect().bottom) : 0;
+        return { p: p, y: Math.max(0, Math.round(p.scrollTop + tkp.getBoundingClientRect().top - Math.max(pt, hbp))) };
+      }
+      if (ph && ph.offsetHeight) {
+        /* phone: the photo (with the section's words on it) starts just under the header; it is sized so the days and the bar fit below */
+        /* Dec 15 (Design Studio -246, fix 6): the header no longer tucks on Home (Dec 14), so the photo lands just under the header */
+        var hd0 = document.querySelector('#root header'),
+          hb0 = hd0 ? Math.max(0, hd0.getBoundingClientRect().bottom) : 0;
+        y = p.scrollTop + ph.getBoundingClientRect().top - Math.max(pt, hb0) - 8;
+      } else {
+        /* Dec 14: the section title sat under the header on desktop; clear the header's real height */
+        var hd = document.querySelector('#root header'),
+          hb = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
+        /* Dec 14 (Zale): Get tickets locks into buying: the header slides away and the section fills the screen */
+        /* Dec 14 11:25 (Zale): Get tickets lands on the same lock point as scrolling (tablet and desktop: framed under the header) */
+        if (window.innerWidth >= 768) window.__pkTkAuto = Date.now() + 1600;
+        y =
+          p === se && window.__pkTkLockOff
+            ? p.scrollTop + window.__pkTkLockOff()
+            : /* Dec 20 (design_studio-862 #6): the two-pane step one sits flush under the header, no strip above the photo */
+              (function () {
+                var t2p = document.querySelector('#tk7.t7-hm .t8-2p'),
+                  s2p = t2p && t2p.closest('section');
+                return s2p
+                  ? p.scrollTop + s2p.getBoundingClientRect().top - pt - hb
+                  : p.scrollTop + sec.getBoundingClientRect().top - pt - (hb > 0 ? hb + 16 : 0);
+              })();
+      }
+      return { p: p, y: Math.max(0, Math.round(y)) };
+    };
+    var go = function (sm) {
+      var a = aim();
+      if (!a) return;
+      if (!sm && Math.abs(a.p.scrollTop - a.y) < 24) return;
+      try {
+        a.p.scrollTo({ top: a.y, behavior: sm ? 'smooth' : 'auto' });
+      } catch (x) {
+        a.p.scrollTop = a.y;
+      }
+    };
+    /* Dec 15 (design_home-166 #5): arriving from another page (a ticket step, Lineup...), land at once: no hero flash and no
+       800ms slide (layout shift 0.34 in the app). The smooth slide stays for a tap on Home itself. */
+    var fromOther = Date.now() - (window.__pkPrevAt || 0) < 1500 && /^\/?[a-z0-9]/i.test(String(window.__pkPrevHash || ''));
+    window.__pkPrevHash = '';
+    if (fromOther) {
+      go(false);
+      requestAnimationFrame(function () {
+        if (!moved) go(false);
+      });
+    } else
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          go(true);
+        });
+      });
+    /* Dec 19 (user_testing-27): a shared #/tickets link landed short, on the hero (desktop) or 190px into panel 2 (phone), because the
+       photos and reels above load after the first aim and push the panel down. Keep re-aiming while the page settles, until the
+       visitor scrolls, taps or types. */
+    [1100, 2000, 3200, 5000].forEach(function (ms) {
+      setTimeout(function () {
+        if (!moved && window.innerWidth >= 768) go(false);
+      }, ms);
+    });
+    /* Dec 21 (design_studio-1026): a redraw while the page settles re-aims in the same frame (called by 1080 after each render) */
+    /* Dec 21 (Zale 15:15, design_studio-1026): on the phone the page kept jumping while it settled: each late redraw restored an old
+       scroll number, the aim then clamped at the page end, and two aims (60 vs 79) disagreed. While the visitor hasn't touched the
+       page, pin one point every frame: the ticket panel's top on the header's bottom edge. */
+    var pinEnd = Date.now() + 7000,
+      pin = function () {
+        if (window.innerWidth >= 768) return false;
+        var tk = document.querySelector('#tk7.t7-hm'),
+          p = tk && inScroller(tk);
+        if (!tk || !p || !tk.offsetHeight) return false;
+        var se = document.scrollingElement || document.documentElement,
+          hd = document.querySelector('#root header'),
+          top = Math.max(p === se ? 0 : p.getBoundingClientRect().top, hd && getComputedStyle(hd).visibility !== 'hidden' ? Math.max(0, hd.getBoundingClientRect().bottom) : 0),
+          y = Math.max(0, Math.round(p.scrollTop + tk.getBoundingClientRect().top - top));
+        if (Math.abs(p.scrollTop - y) > 1) p.scrollTop = y;
+        return true;
+      },
+      loop = function () {
+        if (moved || Date.now() > pinEnd || !/^#\/(tickets)?$|^#\/tickets/.test(location.hash || '#/')) return;
+        pin();
+        requestAnimationFrame(loop);
+      };
+    /* only for a landing (a #/tickets link, or arriving from another page); a tap on Home keeps its smooth slide */
+    var landed = fromOther || (!window.__pkTk3Once && /^#\/tickets/.test(window.__pkLandHash || ''));
+    window.__pkTk3Once = 1;
+    if (landed) requestAnimationFrame(loop);
+    else pinEnd = 0;
+    window.__pkTkReaim = function () {
+      if (moved || Date.now() > pinEnd) {
+        window.__pkTkReaim = null;
+        return;
+      }
+      if (!pin()) go(false);
+    };
+    return true;
   }
 
   /* ---------- Remind me: one field, in place, on every page (sheet from the Tickets kit) ---------- */
@@ -467,6 +683,15 @@ window.pkClimbRank = function (C, dd) {
       drawButtons();
     } catch (x) {}
   });
+  /* Dec 18 (Zale 17:05; design_studio-587/-597, site_build-221): the desktop pill reads window.__pkTix() (0009):
+     "Tickets" / "Finish tickets" in gold, "My Pickathon" in quiet glass, with the tilted ticket glyph; it is never missing or tucked */
+  window.addEventListener('storage', function () {
+    try {
+      drawButtons();
+    } catch (x) {}
+  });
+  var TIXG =
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="transform:rotate(-18deg)"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.4a2.6 2.6 0 0 0 0 5.2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.4a2.6 2.6 0 0 0 0-5.2z"/><path d="M15 6.5v1.6M15 11.2v1.6M15 15.9v1.6" stroke-linecap="round"/></svg>';
   function drawButtons() {
     var t = null;
     try {
@@ -487,7 +712,7 @@ window.pkClimbRank = function (C, dd) {
         ); /* route name matched here, in one place: never any other route */
     if (tl) {
       var hl =
-        offL || !onHome
+        true /* Dec 14 Home rethink (mock): one Get tickets in the hero; the header button and the hero button carry it */ || offL || !onHome
           ? ''
           : '<button type="button" class="pk-tl2' +
             (t.w === 'sale' ? ' is-sale' : '') +
@@ -503,8 +728,32 @@ window.pkClimbRank = function (C, dd) {
       }
       tl.hidden = !hl;
     }
-    var tb = document.getElementById('pk-tb2');
-    if (tb) {
+    var tb = document.getElementById('pk-tb2'),
+      TX = null;
+    try {
+      TX = window.__pkTix ? window.__pkTix() : null;
+    } catch (e) {}
+    if (tb && TX) {
+      var r2 = route(),
+        hide = r2 === 'tickets' || !!document.getElementById('pk-co');
+      tb.classList.add('pk-tb2w');
+      tb.classList.remove('is-tucked');
+      if (hide) tb.setAttribute('data-off', '');
+      else tb.removeAttribute('data-off');
+      var hx = hide
+        ? ''
+        : '<button type="button" class="pk-tb2 pk-tb2x is-' +
+          TX.state +
+          '" data-h2tix="1">' +
+          TIXG +
+          '<span>' +
+          esc(TX.label) +
+          '</span></button>';
+      if (tb._h !== hx) {
+        tb.innerHTML = hx;
+        tb._h = hx;
+      }
+    } else if (tb) {
       tb.classList.add('pk-tb2w');
       if (off) tb.setAttribute('data-off', '');
       else tb.removeAttribute('data-off');
@@ -568,6 +817,7 @@ window.pkClimbRank = function (C, dd) {
     /* speed (Dec 9): phones held upright load a copy of each hero photo cut to the part a phone shows (pf/hero/, about 70% lighter);
        turning the phone sideways swaps back to the full photo (heroFull below) */
     var heroSrc = function (x) {
+      if (window.__pkHeroSrc) return window.__pkHeroSrc(x);
       return heroCrop()
         ? 'pf/hero/' +
             x.i
@@ -590,6 +840,7 @@ window.pkClimbRank = function (C, dd) {
           esc(x.i) +
           '" onerror="this.onerror=null;this.src=this.dataset.full" alt=""' +
           (x.p ? ' style="object-position:' + x.p + '"' : '') +
+          (x.f ? ' data-fp="' + x.f + '"' : '') +
           (k ? ' loading="lazy"' : ' fetchpriority="high" loading="eager"') +
           ' decoding="async">'
         );
@@ -597,10 +848,17 @@ window.pkClimbRank = function (C, dd) {
       '</div><div class="h2-oh-g" aria-hidden="true"></div>' +
       '<img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" decoding="async" aria-hidden="true">' +
       /* Zale, Nov 15: one button on the hero; Photo tour removed from Home */
-      '<div class="h2-oh-in"><h1 class="h2-d h2-oh-h1 pkp-head" id="h2-h1">Your new favorite band is playing. You just haven’t met them yet.</h1>' +
-      '<p class="h2-oh-what">A four-day music festival on a forest farm in Happy Valley, Oregon<span> · </span><b>' +
+      /* Dec 23 (Zale 16:07 and 16:20, design_studio-1166): Home's top row on phones: the logo, then the dates and the place on one line.
+         It rides on the hero and scrolls away with it. Styles are in home-top-row (1146). The dates open Tickets; the place opens Plan
+         your trip. */
+      '<div class="pg-home-toprow" data-h2="toprow"><img class="pg-home-toprow-logo" src="logo27-bat.png" alt="Pickathon 2027" width="700" height="260" decoding="async">' +
+      '<p class="pg-home-toprow-ww"><button type="button" class="pg-home-toprow-when pkp-head" data-h2tix="1">Aug 5\u20138, 2027</button>' +
+      '<button type="button" class="pg-home-toprow-where pkp-head" data-h2="toplan">Happy Valley, Oregon</button></p>' +
+      '</div>' +
+      '<div class="h2-oh-in"><h1 class="h2-d h2-oh-h1 pkp-head" id="h2-h1"><span class="h2-oh-s">Your new favorite band is playing.</span> <span class="h2-oh-s">You just haven’t met them yet.</span></h1>' +
+      '<p class="h2-oh-what">A four-day music festival on a forest farm<span class="pg-home-what-dot">.</span><span class="pg-home-what-more"> in Happy Valley, Oregon<span> · </span><b>' +
       DATES +
-      '</b></p>' +
+      '</b></span></p>' +
       '<div class="h2-oh-cta" data-h2="cta1"></div></div></section>';
     /* Zale Nov 19 00:17: the press line left the hero; it is now its own rotating section after Summer camp (hPress) */ /* Nov 15 review: the press line sits right under the hero, where a first-time visitor sees it; it no longer closes Home */
     var hP = h;
@@ -644,12 +902,12 @@ window.pkClimbRank = function (C, dd) {
     XPF = 'Architecture';
     h +=
       '<div class="h2-bt h2-bt-s3"><p class="h2-btn" aria-hidden="true">2</p><h2 class="h2-bth" id="h2-h3">Summer camp for your soul</h2></div><section class="h2-s h2-s3 h2-xcs" aria-labelledby="h2-h3">' +
-      '<div class="h2-s5head h2-s5head-x"><div><p class="h2-btl">' +
+      '<div class="h2-s5head h2-s5head-x"><div><p class="h2-btl"><span class="h2-lp">' +
       esc(XINTRO[0]) +
-      '</p><p class="h2-xday">' +
-      esc(XINTRO[1]) +
-      '</p><p class="h2-xfacts" data-h2="xfx"></p></div>' +
-      '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="allhoods">Explore the map</button></div></div>' +
+      '</span><span class="h2-ld">' +
+      esc(XINTRO_D) +
+      '</span></p><p class="h2-xfacts" data-h2="xfx"></p></div>' + /* Dec 14 (Zale): the second line (XINTRO[1]) left Home: the Art, Food and Music cards say it, and the photos get the room */
+      '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="allhoods">Explore the Farm</button></div></div>' +
       '<div class="h2-xchips" data-h2="xrow" role="group" aria-label="Experiences">' +
       XPO.map(function (t) {
         return (
@@ -671,7 +929,8 @@ window.pkClimbRank = function (C, dd) {
       CHEV +
       '</button></div>' +
       '<div class="h2-xcd2" data-h2="xcdots" aria-hidden="true"></div>' +
-      '<p class="h2-xcm"><button type="button" class="h2-xcmb" data-h2="allhoods">Find it on the map <span aria-hidden="true">\u2192</span></button><button type="button" class="h2-xcmb" data-h2="xpbuild">Build with us <span aria-hidden="true">\u2192</span></button></p></section>';
+      /* Dec 14 Home rethink: one way on, into the Farm (Build with us lives in the menu and footer) */
+      '<div class="pk-cl-btns h2-two h2-xcm1"><button type="button" class="pk-bkb pri" data-h2="allhoods">Explore the Farm</button></div></section>';
     var hPlace = h;
     h = '';
     /* 4 PRESS (Zale Nov 19 00:17): one big quote at a time, slowly rotating, after Summer camp */
@@ -696,7 +955,57 @@ window.pkClimbRank = function (C, dd) {
         return q ? { q: q.q, o: q.o, y: q.y || '' } : null;
       }).filter(Boolean);
     }
-    var hPress = PQ.length
+    /* Dec 14 (Zale): the press quote moves onto the ticket photo in panel 3 (1080 homeTitle) until a day is picked, so Home is three clean
+       panels. Short quotes only (12 words or fewer), one per visit, no rotating. The old band below stays in the code, switched off. */
+    var PQS = PQ.filter(function (q) {
+      return q.q.split(/\s+/).length <= 12;
+    });
+    /* Dec 19 (Zale 21:30): the press band comes back between Summer camp and Tickets, carrying several recent quotes from outlets that
+       read as credibility, Paste first; not the "greenest festival" line. Copy Review can set the exact list as homePress.band (indexes);
+       until then: Paste 2023, Feist (Austin Chronicle), Uproxx, Andrew Savage of Parquet Courts (Zale 22:01: national media or known musicians). With the band back, the ticket photo carries no
+       quote (one restrained idea, not two quote spots in a row). */
+    /* Dec 19 22:01 (Zale): national media and known musicians only, in this order */
+    var BQO = [/^paste$/i, /^feist\b/i, /^uproxx$/i, /^andrew savage\b/i],
+      BQ = [];
+    if (HP && HP.quotes) {
+      if (HP.band && HP.band.length)
+        BQ = HP.band
+          .map(function (k) {
+            return HP.quotes[k];
+          })
+          .filter(Boolean);
+      else
+        BQ = HP.quotes
+          .filter(function (q) {
+            return q && q.q && BQO.some(function (re) {
+              return re.test(q.o || '');
+            });
+          })
+          .sort(function (a, b) {
+            var ia = BQO.findIndex(function (re) {
+                return re.test(a.o || '');
+              }),
+              ib = BQO.findIndex(function (re) {
+                return re.test(b.o || '');
+              });
+            return ia - ib;
+          });
+      BQ = BQ.map(function (q) {
+        return { q: q.q, o: q.o, y: q.y || '' };
+      });
+      /* Dec 25 (Zale): The New York Times joins the band, second after Paste. The words are checked against the article (Press QTE-000024,
+         "Fill Your Summer Calendar With These 9 Music Festivals", May 24 2026). Goes away by itself once homePress carries a Times quote. */
+      if (
+        BQ.length &&
+        !BQ.some(function (q) {
+          return /new york times/i.test(q.o || '');
+        })
+      )
+        BQ.splice(1, 0, { q: 'Concert stages that are woven into the surrounding landscape.', o: 'The New York Times', y: '2026' });
+    }
+    if (BQ.length) PQ = BQ;
+    else if (!window.__pkHomeQuote && PQS.length) window.__pkHomeQuote = PQS[Math.floor(Math.random() * PQS.length)];
+    var hPress = BQ.length
       ? '<section class="h2-s h2-s7" aria-labelledby="h2-h7"><h2 class="h2-vh" id="h2-h7">What the press says</h2><div class="h2-pq" data-h2="pq">' +
         PQ.map(function (q, i) {
           return (
@@ -738,9 +1047,7 @@ window.pkClimbRank = function (C, dd) {
       DATES.replace(/, \d{4}$/, '') +
       ' \u00b7 Happy Valley, Oregon</p>' +
       '<div class="tk2 tk2-home" data-pk-own="1" data-tk2-lazy="1"></div>' /* becomes #tk2 when step 3 comes near (mountTk), so the ticket code only runs for visitors who get there */ +
-      '<p class="h2-s4q h2-s6q"><button type="button" data-h2="lu27">The ' +
-      YEAR +
-      ' lineup<span aria-hidden="true"> \u2192</span></button><button type="button" data-h2="plan">Plan your trip<span aria-hidden="true"> \u2192</span></button><button type="button" data-h2="xpbuild">Build with us<span aria-hidden="true"> \u2192</span></button></p></section>';
+      '</section>'; /* Dec 14 Home rethink: the page ends on tickets; the lineup, Plan your trip and Build with us links live in the menu */
     /* 2 CONCEPT (Round 3 E1/E2, Zale approved the blend Nov 11): one Discovery at a time, the fact first. The photo and the gold pill play
        the video; the words open the archive at that artist; Another discovery walks the ranking; See all opens the archive. */
     /* 2 CONCEPT (Zale Nov 12 ~08:20): a carousel again, as build 5174, in today's ranking (magnitude_dec). Card: the photo full-bleed with the
@@ -749,7 +1056,7 @@ window.pkClimbRank = function (C, dd) {
     var hBand =
       '<div class="h2-bt h2-bt-s5"><p class="h2-btk">Why Pickathon?</p><p class="h2-btn" aria-hidden="true">1</p><h2 class="h2-bth" id="h2-h5">See bands before they\u2019re big</h2></div><section class="h2-s h2-s5" aria-labelledby="h2-h5">' +
       '<div class="h2-s5head"><div><p class="h2-btl">Few people knew these bands before Pickathon.</p></div>' +
-      '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="alldisc">The 2027 lineup</button><button type="button" class="h2-ib" data-h2="cprev" aria-label="Previous discoveries">' +
+      '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="alldisc">The 2027 lineup</button><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="watchdisc">Watch discoveries</button><button type="button" class="h2-ib" data-h2="cprev" aria-label="Previous discoveries">' +
       CHEV +
       '</button><button type="button" class="h2-ib" data-h2="cnext" aria-label="More discoveries">' +
       CHEV +
@@ -760,8 +1067,10 @@ window.pkClimbRank = function (C, dd) {
       '</button><button type="button" class="h2-arw h2-arr" data-h2="cnext" aria-label="Next discovery">' +
       CHEV +
       '</button></div>' +
-      '<div class="pk-cl-btns h2-two"><button type="button" class="pk-bkb pri pk-cl-ex" data-h2="alldisc">The 2027 lineup</button></div>' +
-      '<p class="h2-pastw"><button type="button" class="h2-pastl" data-h2="pastlu">Every past lineup, then and now \u2192</button></p></section>'; /* Zale, Nov 24 15:15: one link for fans who came before (user_testing-5); opens the Lineup page with its year picker */
+      /* Dec 14 (Zale): two ways on under the row, who's next and who we caught early; the cards already play in Watch's Discoveries,
+         so the small "Every past lineup" link is gone (Watch and the Lineup year picker cover the past) */
+      '<div class="pk-cl-btns h2-two"><button type="button" class="pk-bkb pri pk-cl-ex" data-h2="alldisc">2027 lineup</button>' +
+      '<button type="button" class="pk-bkb sec" data-h2="watchdisc">Watch discoveries</button></div></section>';
     return (
       hP + hBand + hPlace + hPress + h
     ); /* Zale, Nov 12 night: the poster is the proof and follows the stories; neighborhoods lead into the ticket line. Current architecture, not a hard rule (see home_poster_frame_nov12.md) */
@@ -781,11 +1090,14 @@ window.pkClimbRank = function (C, dd) {
         (n.isToday ? 'today' + (n.time ? ', ' + n.time : '') : window.innerWidth >= 1200 ? n.whenL : n.whenC);
       btn = 'Remind me';
     } else if (sale) {
-      line = 'Tickets are running out';
+      /* Dec 20 (Zale): no standing "Tickets are running out" on the hero; the hero's message is written per static build */
+      /* Dec 23 (Zale 14:26): this build's message is one outside voice, so a first-time visitor sees it before scrolling. Paste's own
+         headline, Aug 2023 (press-18, opened and checked); the buy-now line lives on Tickets step one */
+      line = '\u201cThe Best Indie Festival in the Country\u201d \u00b7 Paste';
       btn = 'Get tickets';
     } else line = t.side[0] || '';
     return (
-      (line ? '<p class="h2-oh-sea pk-krtk">' + esc(line) + '</p>' : '') +
+      (line ? '<p class="h2-oh-sea pk-krtk' + (sale ? ' h2-oh-pq' : '') + '">' + esc(line) + '</p>' : '') +
       '<button type="button" class="h2-oh-btn' +
       (sale ? ' is-sale' : '') +
       '" data-h2tix="1">' +
@@ -826,7 +1138,7 @@ window.pkClimbRank = function (C, dd) {
           ? 'You have your passes. Add parking, camping or a friend.'
           : t.w === 'sale'
             ? String(t.side[0] || '').replace(/ prices$/, '') + ' is on.'
-            : /* copy_review-32: the hero already says "Tickets are running out" */ (t.side[0] || 'Tickets open soon') +
+            : (t.side[0] || 'Tickets open soon') +
               (t.side[1] ? ', ' + t.side[1] : '') +
               '.';
     if (c6) c6.innerHTML = ctaHTML(t, false);
@@ -894,6 +1206,7 @@ window.pkClimbRank = function (C, dd) {
         { i: 'i/pk-lucky-04.jpg', p: '85% 50%', by: 'Todd Stern', y: '' },
       ],
       lushcamp: [
+        { i: 'i/pk-lushcamp-r4.jpg', p: '62% 50%', by: 'Bill Purcell', y: '2022' } /* PHO-0013531, Zale 4 (photo_catalog-239) */,
         { i: 'i/r3-home-lushcamp.jpg', p: '64% 50%', by: '', y: '' },
         { i: 'i/r3b-hood-lushcamp-1.jpg', p: '43% 50%', by: 'Norm Eder', y: '' },
         { i: 'i/pk-lushcamp-04.jpg', p: '50% 50%', by: 'Mark Stein', y: '' },
@@ -936,6 +1249,7 @@ window.pkClimbRank = function (C, dd) {
         { i: 'i/r35-refuge-3.jpg', p: '44% 50%', by: 'Andy Meeks', y: '2026' },
       ],
       southcamp: [
+        { i: 'i/pk-southcamp-r4.jpg', p: '45% 50%', by: 'Mark Stein', y: '2023' } /* PHO-0020680, Zale 4 (photo_catalog-249) */,
         { i: 'i/r3b-hood-southcamp-2.jpg', p: '56% 50%', by: 'Rob Kerr', y: '' },
         { i: 'i/r3b-hood-southcamp-1.jpg', p: '66% 50%', by: 'Brooke Hoyer', y: '' },
       ],
@@ -946,6 +1260,7 @@ window.pkClimbRank = function (C, dd) {
         { i: 'i/pk-welcomelot-05.jpg', p: '40% 50%', by: 'Rob Kerr', y: '' },
       ],
       wildcamp: [
+        { i: 'i/pk-wildcamp-r4.jpg', p: '62% 50%', by: 'Mark Stein', y: '2023' } /* PHO-0020580, Zale 4 (photo_catalog-239) */,
         { i: 'i/pk-wildcamp-09.jpg', p: '64% 50%', by: 'Norm Eder', y: '' },
         { i: 'i/r3-hood-wildcamp.jpg', p: '50% 50%', by: '', y: '' },
         { i: 'i/p446.jpg', p: '65% 50%', by: '', y: '2025' },
@@ -1327,7 +1642,7 @@ window.pkClimbRank = function (C, dd) {
   var BL = null,
     BLd = null;
   function bandList() {
-    if (BL && BLd === D) return BL;
+    if (BL && BLd === D && (BL._ep || !discW().length)) return BL;
     var pool = [];
     try {
       pool = window.__pkArchPool ? window.__pkArchPool() : [];
@@ -1502,14 +1817,42 @@ window.pkClimbRank = function (C, dd) {
     );
     if (gz && BL.indexOf(gz) < 0) BL.push(gz);
     if (gz) {
-      gz.vu = 'https://www.youtube.com/watch?v=od1xwGypfYY';
+      gz.vu = 'https://www.youtube.com/watch?v=od1xwGypfYY&t=20s'; /* Dec 13: starts as Geese start playing, past the title card (video_catalog-120) */
       gz.vt = 'Watch from Pickathon 2024';
     }
+    /* Dec 22 (Zale 00:08-00:14, site_build-382, design_studio-1054): each card plays the act's own Discoveries episode, the same video
+       Watch's Discoveries series holds (Lineup & Watch's lx/discoveries_list.json: the act's first Pickathon year, or the nearest later
+       year while still a Discovery). No Home-only picks: this replaces the stage swaps, the INH/STG lists and the Geese and Lake Street
+       Dive overrides above whenever the act has an episode. The card's year is the episode's year. */
+    var EP = {};
+    discW().forEach(function (e) {
+      if (!e.a) return;
+      var o = EP[e.a];
+      if (!o || +e.y < +o.y) EP[e.a] = e;
+    });
+    BL.forEach(function (a) {
+      var e = EP[a.n];
+      if (!e) return;
+      a.vu = e.u;
+      a.y = String(e.y);
+      a.vy = '';
+      a.vt = 'Watch from Pickathon ' + e.y;
+      a.ep = e;
+    });
+    BL._ep = Object.keys(EP).length;
     BLd = D;
     return BL; /* Zale Dec 7 07:20: Home hits hardest and differs from the Archive: Geese play their full 2024 Woods set (VID-002033; 07:25 Zale picked it over the rougher Galaxy Barn film), which matches the card's Woods photo; Watch and the Archive pick something else for Geese. */ /* Zale Dec 2 20:09: Geese always in this row (rank stays the class table's; Home-only include, like Ty Segall and Dr. Dog) */ /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
   }
   /* Who's up next, Nov 13: tall card photos re-exported from the Dropbox originals (2:3, subject-cropped, 1080 and 720 wide; source list in
      Dropbox _claude_work/upnext_nov13/map.json). Acts not listed keep their old photo until a better frame is picked. */
+  /* Dec 20 (Zale 20:59, design_studio-877): Before they were big photos redone from Photo Catalog draft6 (Zale-rated 4-5, 1400px web copies,
+     2:3 crops at Photo Catalog's focus points): Gregory PHO-0000427, Mac PHO-0050149, Khruangbin PHO-0010703, Black Pumas PHO-0006952,
+     Leon Bridges PHO-0001659 (Galaxy Barn close-up), Billy Strings PHO-0001686, Tyler Childers PHO-0010778, Kamasi PHO-0001610,
+     The Marías PHO-0051013. Lake Street Dive keeps its photo (the draft6 pick shows the drums, not the band); Geese held for a stage shot.
+     Dec 24 (Zale 18:53 and 19:20): a wide photo cut to this tall card is too zoomed in, so a tall card gets a tall photo. Khruangbin
+     PHO-0012139 (Woods, the set its film is from) is the tall shot among his draft7 picks. The Marías keeps PHO-0051013: its other pick is
+     the Mt Hood Stage and the card's film is "Superclean" at the Starlight (Zale 21:37: the photo has to match the set). The other acts
+     wait for tall picks from Photo Catalog. */
   var UPT = {
     'Dr. Dog': 'up-drdog',
     'Ty Segall': 'up-tysegall',
@@ -1611,7 +1954,95 @@ window.pkClimbRank = function (C, dd) {
     if (t) return '“' + t + '”';
     return /^Listen/.test(a.vt || '') ? 'Listen' : '';
   }
+  var P8 = null;
+  function pick8(L) {
+    if (L.length <= 8) return L;
+    var names = L.map(function (x) {
+      return x.n;
+    });
+    if (!P8 || P8.some(function (n) {
+      return names.indexOf(n) < 0;
+    })) {
+      var OPN = ['Black Pumas', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'Mac DeMarco', 'Big Thief'],
+        rest = names.slice(),
+        take = function (n) {
+          var j = rest.indexOf(n);
+          if (j >= 0) {
+            rest.splice(j, 1);
+            P8.push(n);
+          }
+        },
+        op = OPN.filter(function (n) {
+          return names.indexOf(n) >= 0;
+        });
+      P8 = [];
+      take('Geese');
+      if (op.length) take(op[Math.floor(Math.random() * op.length)]);
+      while (P8.length < 8 && rest.length) take(rest[Math.floor(Math.random() * rest.length)]);
+    }
+    return L.filter(function (x) {
+      return P8.indexOf(x.n) >= 0;
+    });
+  }
+  /* Dec 18 (design_studio-549): a tap plays the real Watch Discoveries channel, Lineup & Watch's list (lx/discoveries_list.json, also
+     window.__pkDiscList where their page runs), fetched once the row draws so the tap is instant. */
+  /* Dec 19 (design_studio-316, copy_review-207): Home's card lines are Copy Review's 60-character set (copy/disc_lines_60.json, from
+     work/copy_review/gen/lines_disc_60_dec15_draft1.json), so they fit three lines on every card with no "…". Fetched at start; if the
+     row is already drawn when they land, the lines are swapped in place. Acts not in the set keep their card line. */
+  var S60 = {};
+  try {
+    fetch('copy/disc_lines_60.json')
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (j) {
+        if (!j) return;
+        S60 = j;
+        var bx = root && $('.h2-s5', root);
+        if (bx)
+          $$('.h2-cc-bl[data-n]', bx).forEach(function (el) {
+            var t = S60[el.getAttribute('data-n')];
+            if (t && el.textContent !== t) el.textContent = t;
+          });
+      })
+      .catch(function () {});
+  } catch (e) {}
+  var DLJ = null,
+    DLP = null;
+  function discW() {
+    var W = window.__pkDiscList;
+    try {
+      if (typeof W === 'function') W = W();
+    } catch (e) {
+      W = null;
+    }
+    if (!W || !W.length) W = DLJ;
+    return (W || []).filter(function (v) {
+      return v && v.u;
+    });
+  }
+  function discLoad() {
+    if (!DLP)
+      DLP = fetch('lx/discoveries_list.json')
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (j) {
+          if (j && j.length) DLJ = j;
+          if (BL && !BL._ep && DLJ) {
+            BL = null; /* the row drew before the episode list: redraw it with the episodes' videos */
+            var bx = root && $('.h2-s5 [data-h2="cards"]', root);
+            if (bx) bx._k = null;
+            try {
+              drawBand();
+            } catch (e) {}
+          }
+        })
+        .catch(function () {});
+    return DLP;
+  }
   function drawBand() {
+    discLoad(); /* Dec 22: the episode list decides each card's video, so it loads with the page */
     if (!root) return;
     var L = bandList(),
       s = $('.h2-s5', root);
@@ -1675,6 +2106,9 @@ window.pkClimbRank = function (C, dd) {
     })();
     /* Zale, Nov 13: the card sits centered with the neighbors peeking on both sides and the row loops (card 30 peeks left of card 1).
        Two clones at each end; when a swipe settles on a clone, the row jumps silently to the real card. */
+    /* Dec 18 (Zale 12:16-12:22, design_studio-549): Home carries a fresh 8 each visit, picked at random from the full row: Geese stay (Zale Dec 2),
+       one of the opening names is always in, the other six are drawn; the 8 keep the row's ranked order. Picked once per visit. */
+    L = pick8(L);
     var A = sudoku(L.slice(0, NCARD)),
       K = Math.min(4, A.length),
       seq = [];
@@ -1720,7 +2154,7 @@ window.pkClimbRank = function (C, dd) {
           (cl ? ' aria-hidden="true"' : ' role="listitem"') +
           '><button type="button"' +
           ti +
-          ' class="h2-cc-ph" data-h2="bph" data-i="' +
+          ' class="h2-cc-w" data-h2="bph" data-i="' +
           i +
           '" aria-label="' +
           esc(
@@ -1729,6 +2163,7 @@ window.pkClimbRank = function (C, dd) {
               : a.n + ': see the archive'
           ) +
           '">' +
+          '</button><div class="h2-cc-ph" aria-hidden="true">' +
           '<img src="' +
           esc(a.img) +
           '"' +
@@ -1741,7 +2176,7 @@ window.pkClimbRank = function (C, dd) {
           (i < 3 ? 'eager' : 'lazy') +
           '" decoding="async">' +
           (a.vu ? RING : '') +
-          '</button>' +
+          '</div>' +
           '<button type="button"' +
           ti +
           ' class="h2-cc-t" data-h2="barch" data-i="' +
@@ -1751,20 +2186,18 @@ window.pkClimbRank = function (C, dd) {
           '">' +
           '<span class="h2-cc-k">' +
           (function (k) {
+            /* Dec 15 (Design Studio -246, fix 2; card line rulings Dec 14): one label line, class and bare year ("Discovery · 2014"); the genre and the corner year leave the card */
             var pr = String(k).split(/\s*·\s*/);
-            return (
-              '<span class="h2-cc-cls">' +
-              esc(pr[0]) +
-              '</span>' +
-              (pr[1] ? '<span class="h2-cc-gen">' + esc(pr.slice(1).join(' · ')) + '</span>' : '')
-            );
+            return '<span class="h2-cc-cls ds-card-label">' + esc(pr[0]) + ' · ' + esc(a.y) + '</span>';
           })(a.kind) +
           '<span class="h2-cc-y">' +
           esc(a.y) +
           '</span></span><span class="h2-d h2-cc-n pkp-head">' +
           esc(a.n) +
           '</span>' +
-          (a.cl || HB[a.n] || a.line ? '<span class="h2-cc-bl">' + esc(a.cl || HB[a.n] || a.line) + '</span>' : '') +
+          (S60[a.n] || a.cl || HB[a.n] || a.line
+            ? '<span class="h2-cc-bl" data-n="' + esc(a.n) + '">' + esc(S60[a.n] || a.cl || HB[a.n] || a.line) + '</span>'
+            : '') +
           (cap ? '<span class="h2-cc-c">' + esc(cap) + '</span>' : '') +
           '</button>' +
           '<span class="h2-cc-yt" aria-hidden="true">' +
@@ -1779,13 +2212,25 @@ window.pkClimbRank = function (C, dd) {
       if (o) z.vu = o;
     });
     guard(box);
+    requestAnimationFrame(ccFitAll);
+    try {
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(ccFitAll);
+    } catch (x) {}
+    if (!window.__pkCcFit) {
+      window.__pkCcFit = 1;
+      var cft = 0;
+      window.addEventListener('resize', function () {
+        clearTimeout(cft);
+        cft = setTimeout(ccFitAll, 150);
+      });
+    }
     s._L = L;
     box._K = K;
     box._N =
       A.length; /* Zale Dec 7 18:37: four copies each side (was two) so a wide desktop never shows an empty end before the loop wraps */
     /* Zale Nov 21: reason 1's button points forward, to who's next: the 2027 lineup (Remind me first, past summers below it) */
     $$('.h2-two [data-h2="alldisc"], .h2-cc-nav [data-h2="alldisc"]', root).forEach(function (b) {
-      b.textContent = preDrop() ? 'Hear the ' + YEAR + ' lineup first' : 'See the ' + YEAR + ' lineup';
+      b.textContent = preDrop() ? 'Hear the ' + YEAR + ' lineup first' : 'The ' + YEAR + ' lineup'; /* Dec 14: short, so the two buttons sit on one line on a phone */
     });
     loopHome(box);
     if (!box._lp) {
@@ -2025,6 +2470,9 @@ window.pkClimbRank = function (C, dd) {
         { i: 'i/xph-music-curation-4.jpg', p: '55% 40%' },
       ],
       woods: [
+        { i: 'i/xp3-drinks-woods-1.jpg', p: '50% 50%' } /* PHO-0006249 Tim LaBarge 2018, Zale 5 */,
+        { i: 'i/xp3-drinks-woods-2.jpg', p: '50% 50%' } /* PHO-0003914 David Herbertson 2017, Zale 4 */,
+        { i: 'i/xp3-literary-woods-1.jpg', p: '62% 45%' } /* PHO-0024604 Brooke Hoyer 2024, Zale 5 (photo_catalog-249) */,
         { i: 'i/xp-music-woods-6.jpg', p: '48% 50%' },
         { i: 'i/xp-music-woods-2.jpg', p: '48% 50%' },
         { i: 'i/xp-music-woods-3.jpg', p: '50% 50%' },
@@ -2164,6 +2612,9 @@ window.pkClimbRank = function (C, dd) {
     },
     Family: {
       coyote: [
+        { i: 'i/xp3-family-coyote-1.jpg', p: '50% 50%' } /* PHO-0021552 Nikki Neumann 2023, Zale 5 */,
+        { i: 'i/xp3-family-coyote-2.jpg', p: '68% 50%' } /* PHO-0025022 Dylan VanWeelden 2024, Zale 5 */,
+        { i: 'i/xp3-family-coyote-3.jpg', p: '40% 50%' } /* PHO-0045447 Liz Devine 2026, Zale 4 */,
         { i: 'i/xp-family-coyote.jpg', p: '50% 50%' },
         { i: 'i/xp2-family-coyote-1.jpg', p: '30% 50%' },
         { i: 'i/xp2-family-coyote-2.jpg', p: '45% 50%' },
@@ -3232,49 +3683,51 @@ window.pkClimbRank = function (C, dd) {
     /* lines: Copy Review, home_step2_cards_dec01_draft2.csv (design_home-88): most unusual first (Zale Dec 2 19:48); the intro lines carry the day; Architecture and Art are one visitor card, Art (design_neighborhoods-77) */
     [
       'Architecture',
-      '@i/farm27/pho-0044521.webp|50% 55%',
+      '@i/xp6-art.jpg|34% 44%' /* Dec 20 (Zale 20:59, design_studio-877): PHO-0041304 Andy Meeks, Market 2026, Zale 5 */,
       'Art',
-      'Every neighborhood is built by hand, from woven branches to old fishing nets, and many are new each summer.',
+      'Every neighborhood built by hand, from branches to old nets.',
     ],
     [
       'Food',
-      '@i/pk-curation-09.jpg|55% 50%',
+      '@i/xp4-food-curation.jpg|50% 45%' /* PHO-0039569, Zale 5; he liked it over the seated Curation shot (Dec 10 17:12) */,
       'Food',
-      'Lunch from Northwest kitchens at the Market. On Curation nights, a chef and an artist cook by the creek.',
+      'Northwest kitchens and chef-and-artist dinners by the creek.',
     ],
     [
       'Music',
-      '@i/xp-music-woods-3.jpg|50% 55%',
+      '@i/xp6-music.jpg|45% 40%' /* PHO-0014792 Mark Stein, Sampa The Great at the Woods 2022, Zale 5 */,
       'Music',
-      'Afternoon into night: stages in the forest, in old barns, on a meadow facing Mt. Hood. Find your band.',
+      'Stages in the forest, old barns, a meadow facing Mt. Hood.',
     ],
     [
       'Family',
-      "Kids' Music All Weekend",
+      '@i/xp6-family.jpg|27% 26%' /* PHO-0016388 Todd Stern, Coyote 2022, Zale 5 */,
       'Family',
-      'Kids get their own festival at Coyote: a stage, forts in the woods and a Sunday puppet parade.',
+      'Kids get their own festival: a stage, forts, puppet parade.',
     ],
     [
       'Wellness',
-      'Vinyasa Before the Music',
+      '@i/xp8-wellness.jpg|54% 38%' /* Dec 24 (Zale 19:20: tall frames get tall photos): PHO-0033574 Brooke Hoyer, The Refuge 2025, a tall shot from his draft7 picks */,
       'Wellness',
-      'Morning yoga in a barn, a sound bath at the Refuge, a cedar shower before the music starts.',
+      'Barn yoga, a sound bath, a cedar shower before the music.',
     ],
     [
       'DJs',
-      'Dance Under the Lights',
+      '@i/xp6-djs.jpg|73% 68%' /* PHO-0044071 Jaime Delacruz, Windmill 2026, Zale 5 */,
       'DJs',
-      'After the last band, the dancing moves under strings of lights at the Windmill and onto the forest floor.',
+      'Dancing between the bands, and long after the last one.',
     ],
     [
       'Camping',
-      'Earn Your View',
+      '@i/xp8-camping.jpg|57% 48%' /* Dec 24: PHO-0046636 Risa Scott, Lush Camp 2026, a tall shot from his draft7 picks */,
       'Camping',
-      'Unzip the tent under giant ferns or high on the hillside, and the music is a short walk away.',
+      'Tents under giant ferns or up the hill, near the music.',
     ],
   ];
+  /* Dec 15: card lines from Copy Review (copy_review-159, 60 characters or fewer so they fit three lines on every phone; Zale's pick); lead from copy_review-137 */
+  var XINTRO_D = 'Not a field with rented stages. A forest town, built by hand.';
   var XINTRO = [
-    'Not a field with rented stages. A place built by hand in a forest, and you live in it all weekend.',
+    'Not a field with rented stages. A place built by hand in a forest, yours all weekend.',
     'Yoga in a barn in the morning, a new band by noon, dinner by the creek, dancing under lights at night.',
   ];
   function xcN(e) {
@@ -3334,7 +3787,7 @@ window.pkClimbRank = function (C, dd) {
       lab: 'The Farm',
       t: 'See It All',
       y: '',
-      b: 'Every neighborhood and everything to do, on one map of the farm.',
+      b: 'Every neighborhood and everything to do, on one map.', /* copy_review-183 */
       img: 'farmmap/home-map-trails.webp',
       pos: '50% 30%',
     });
@@ -3512,6 +3965,10 @@ window.pkClimbRank = function (C, dd) {
             '</span>'
           : '') +
         (c.b ? '<span class="h2-xb2">' + esc(c.b) + '</span>' : '') +
+        /* Dec 21 (Zale 18:02, design_studio-1040): each slide says where the tap goes */
+        (c.xe || c.k === '__farm'
+          ? '<span class="h2-xgo">' + (c.k === '__farm' ? 'Open the Farm map' : 'See it on the Farm') + ' ' + CHEV + '</span>'
+          : '') +
         '</span></button></article>'
       );
     }).join('');
@@ -3763,16 +4220,58 @@ window.pkClimbRank = function (C, dd) {
     'Leon Bridges|2015': 'VID-001015',
     'Goth Babe|2022': 'VID-001604',
     'Gregory Alan Isakov|2014': 'VID-002524',
-    'Kamasi Washington|2015': 'VID-002602',
+    'Kamasi Washington|2015': 'VID-001010',
     'The Marías|2019': 'VID-001522',
     'Khruangbin|2019': 'VID-001477',
     'Big Thief|2017': 'VID-002441',
-    'Lake Street Dive|2012': 'VID-003374',
     'Black Pumas|2018': 'VID-004434',
     'Mac DeMarco|2014': 'VID-002527',
-    'Geese|2024': 'VID-002033',
+    'Geese|2024': 'VID-001833',
   }; /* Video Catalog -75 (Dec 7 09:45): 14 loops cut from each card's own song, framed to the card photo */
   /* Zale Dec 7 01:19 (video_catalog-68): these two cards play Pickathon's own full sets, opened at the loop's moment, so loop and song match */
+  /* Dec 22 (Zale 00:12): a card's loop plays only if it was cut from the same video the card plays (its Discoveries episode); the others
+     show their photo until Video Catalog cuts a loop from the episode (asked in design_home-347). Source videos per Video Ledger. */
+  var PVSRC = {
+    'Billy Strings': '0w5Y-ivIp8c',
+    'Tyler Childers': 'n0ZVgj7xXs0',
+    Caamp: 'DPgdRL3BrUc',
+    'Leon Bridges': 'FtybLbS8Qho',
+    'Goth Babe': '5TuoDz3fLPo',
+    'Gregory Alan Isakov': 'ZQuwcLswIGs',
+    'Kamasi Washington': 'CQXIBgn-0lM',
+    'The Marías': 'mNn-2v_QwqA',
+    Khruangbin: 'LfQp8XIpL84',
+    'Big Thief': 'jTjc9Z0SzDU',
+    'Black Pumas': '304960454',
+    'Mac DeMarco': 'a6hq2Lmye6Y',
+    Geese: '8cIGCzXH3xQ',
+  };
+  /* Dec 23: Lineup & Watch now point most episodes at the Vimeo copy of the same stage song, so a loop also counts as the episode's
+     when it was cut from that same performance (act, year and song, per the Video Ledger). */
+  var PVSONG = {
+    'Billy Strings': '2015|meet me at the creek|billy strings & don julin',
+    'Tyler Childers': '2019|house fire',
+    'Leon Bridges': '2015|flowers',
+    'Goth Babe': '2022|encinitas',
+    'Gregory Alan Isakov': '2014|saint valentine',
+    'The Marías': '2019|superclean',
+    Khruangbin: '2019|people everywhere (still alive)',
+    'Big Thief': '2017|real love',
+    'Black Pumas': '2018|black moon rising',
+    'Mac DeMarco': '2014|freaking out the neighborhood',
+    'Kamasi Washington': '2015|the magnificent 7',
+    Geese: "2024|tomorrow's crusade",
+    Caamp: '2019|mockingbird song' /* Dec 25: plays the Peach Fuzz loop (same summer) until Video Catalog cuts Mockingbird Song (design_home-408) */,
+  };
+  function pvSame(n, u, ep) {
+    var v = vidOf(u || ''),
+      id = v && (v.yt || v.vm);
+    if (id && PVSRC[n] === id) return true;
+    var k = PVSONG[n];
+    if (!k || !ep || !ep.s) return false;
+    var parts = k.split('|');
+    return String(ep.y) === parts[0] && parts.slice(1).indexOf(String(ep.s).toLowerCase().replace(/[\u2018\u2019]/g, "'").trim()) >= 0;
+  }
   var VU2 = {};
   var PVT = 0,
     PVIO = null,
@@ -3785,122 +4284,230 @@ window.pkClimbRank = function (C, dd) {
     } catch (e) {}
     return true;
   }
+  function pvDrop(v) {
+    var c = v.closest('.h2-cc');
+    if (c) c.classList.remove('h2-cc-live');
+    try {
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
+    } catch (e) {}
+    v.remove();
+  }
+  function pvPlay(v) {
+    try {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
   function pvOff(r) {
-    r.querySelectorAll('video.h2-cc-pv').forEach(function (v) {
-      try {
-        v.pause();
-        v.removeAttribute('src');
-        v.load();
-      } catch (e) {}
-      var c = v.closest('.h2-cc');
-      if (c) c.classList.remove('h2-cc-live');
-      v.remove();
-    });
-    r.querySelectorAll('.h2-cc-mute').forEach(function (b) {
-      b.remove();
-    });
+    r._pvM = -1;
+    r.querySelectorAll('video.h2-cc-pv').forEach(pvDrop);
+  }
+  /* the sound button sits on the label line ("Discovery · 2017"), right edge, so it never covers the name or the then-and-now line */
+  /* Dec 20 (design_studio-821, audit HIT): no control sits over another. The Watch button covers only the photo above the words;
+     the label line (Discovery · year) rides just above the words' button instead of inside its box, and the sound button sits on
+     that line, between the two. Same look; measured per card because the words wrap differently. */
+  function ccFit(c) {
+    var t = c.querySelector('.h2-cc-t'),
+      k = c.querySelector('.h2-cc-k');
+    if (!t || !k) return;
+    t.style.paddingTop = '';
+    k.style.cssText = '';
+    var cb = c.getBoundingClientRect();
+    if (!cb.height) return;
+    var tb = t.getBoundingClientRect(),
+      kb = k.getBoundingClientRect(),
+      gap = parseFloat(getComputedStyle(t).rowGap) || 4;
+    t.style.paddingTop = '0px';
+    k.style.cssText =
+      'position:absolute;left:' + Math.round(kb.left - tb.left) + 'px;right:' + Math.round(tb.right - kb.right) + 'px;bottom:calc(100% + ' + gap + 'px)';
+    var nt = t.getBoundingClientRect().top - cb.top,
+      st = Math.round(nt - 42);
+    c.style.setProperty('--h2-wh', Math.max(0, st - 2) + 'px');
+    var bt = k.getBoundingClientRect().top - cb.top,
+      bb = t.getBoundingClientRect().bottom - cb.top,
+      mid = Math.round((bt + bb) / 2);
+    var rg = c.querySelector('.h2-ring'); /* R035: ring level with the name block, right side (inline, to beat the older top rules) */
+    if (rg) rg.style.setProperty('top', mid - 26 + 'px', 'important');
+    if (rg && !t._pr) {
+      t._pr = 1; /* the words keep clear of the ring (inline: the older padding rules win otherwise); refit once with the new wrap */
+      t.style.setProperty('padding-right', '78px', 'important');
+      return ccFit(c);
+    }
+    var m = c.querySelector('.h2-cc-snd');
+    if (m) m.style.top = mid - 20 + 'px';
+  }
+  function sndPlace(c) {
+    ccFit(c);
+  }
+  function ccFitAll() {
+    $$('.h2-s5 .h2-cc', root).forEach(ccFit);
+  }
+  function hasSound(v) {
+    try {
+      if (v.audioTracks && v.audioTracks.length) return true;
+      if (v.mozHasAudio) return true;
+      if (v.webkitAudioDecodedByteCount > 0) return true;
+    } catch (e) {}
+    return false;
   }
   /* runs f once the page has finished loading (at once if it already has) */
   function afterLoad(f) {
     if (document.readyState === 'complete') f();
     else window.addEventListener('load', f, { once: true });
   }
-  function pvOn(r, i, wait) {
-    /* speed (Dec 9): a preview loop (0.5-0.8 MB) starts downloading only after the page has loaded and once its row is on screen */
-    if (document.readyState !== 'complete') {
-      afterLoad(function () {
-        pvOn(r, i, wait);
-      });
-      return;
-    }
-    r._pvI = i;
-    var rb = r.getBoundingClientRect();
-    if (rb.bottom < 0 || rb.top > (window.innerHeight || 800)) {
-      if (window.IntersectionObserver && !r._pvWait) {
-        r._pvWait = new IntersectionObserver(function (es) {
-          if (!es[0].isIntersecting) return;
-          r._pvWait.disconnect();
-          r._pvWait = null;
-          pvOn(r, r._pvI, wait);
+  /* Dec 25 (Zale 01:16): the clip moves the moment a card reaches the middle, and it never stops looping. The cards on either side load
+     their clip ahead of time; so does the middle card's copy at the far end of the row, so the silent jump there doesn't flash the photo. */
+  function pvSrc(r, i) {
+    var L = (r.closest('.h2-s5') || {})._L || [],
+      c = r.children[i],
+      wi = c && c.querySelector('[data-i]') /* the card's index lives on its Watch button (Dec 21) */,
+      a = wi && L[+wi.getAttribute('data-i')],
+      k = a && a.n + '|' + a.y;
+    return k && PV[k] && pvSame(a.n, a.vu, a.ep) ? 'v/pv/' + PV[k] + '.mp4' : '';
+  }
+  /* each clip is fetched whole and played from memory: the live host ignores requests for part of a file, and Safari makes one at every
+     loop, so there a clip played once and vanished (site_qa-33). Kept for the visit: 8 clips, about 0.7 MB each. */
+  var PVBLOB = {};
+  function pvBlob(src) {
+    if (!PVBLOB[src])
+      PVBLOB[src] = fetch(src)
+        .then(function (x) {
+          if (!x.ok) throw 0;
+          return x.blob();
+        })
+        .then(function (b) {
+          return URL.createObjectURL(b.type.indexOf('video/') === 0 ? b : new Blob([b], { type: 'video/mp4' }));
+        })
+        .catch(function () {
+          delete PVBLOB[src]; /* the card keeps its photo; the next visit to it tries again */
+          return '';
         });
-        r._pvWait.observe(r);
+    return PVBLOB[src];
+  }
+  function pvGet(r, i) {
+    var c = r.children[i],
+      ph = c && c.querySelector('.h2-cc-ph'),
+      v = c && c.querySelector('video.h2-cc-pv'),
+      src = v || !ph ? '' : pvSrc(r, i);
+    if (v || !src) return v || null;
+    var im = ph.querySelector('img');
+    v = document.createElement('video');
+    v.className = 'h2-cc-pv';
+    v.muted = v.defaultMuted = v.loop = v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('muted', '');
+    v.setAttribute('aria-hidden', 'true');
+    v.preload = 'auto';
+    if (im) v.poster = im.currentSrc || im.src; /* the card's own photo stays the picture until the clip is really playing (Zale Dec 7) */
+    v.addEventListener('playing', function () {
+      c.classList.add('h2-cc-live');
+    });
+    v.addEventListener('error', function () {
+      if (v.isConnected) pvDrop(v);
+    });
+    ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
+    pvBlob(src).then(function (u) {
+      if (!v.isConnected) return;
+      if (!u) return pvDrop(v);
+      v.src = u;
+      pvRun(r);
+    });
+    return v;
+  }
+  /* the middle card's copy: the same card at the other end of the looping row */
+  function pvTwin(r, i) {
+    var N = r._N || 0,
+      K = r._K || 0;
+    if (!N) return -1;
+    var t = i < K ? i + N : i >= K + N ? i - N : -1;
+    return r.children[t] ? t : -1;
+  }
+  /* pk-ovl also stays on while a song sits in the small player bar, so look whether something really covers the card */
+  function pvHold(r) {
+    if (!PVON || document.hidden) return true;
+    var c = document.documentElement.classList;
+    if (!c.contains('pk-ovl') && !c.contains('pk-dcblur')) return false;
+    var b = r.getBoundingClientRect(),
+      y = (Math.max(b.top, 0) + Math.min(b.bottom, window.innerHeight)) / 2,
+      e = document.elementFromPoint(window.innerWidth / 2, y);
+    return !(e && r.contains(e));
+  }
+  function pvRun(r) {
+    var m = r._pvM,
+      t = pvTwin(r, m),
+      off = pvHold(r);
+    r.querySelectorAll('video.h2-cc-pv').forEach(function (v) {
+      var k = Array.prototype.indexOf.call(r.children, v.closest('.h2-cc'));
+      if (!off && (k === m || (k === t && !HOV))) {
+        if (v.paused && v.src) pvPlay(v);
+      } else if (!v.paused) v.pause();
+    });
+  }
+  function pvOn(r, i) {
+    r._pvI = i;
+    if (!pvOK()) return;
+    /* speed (Dec 9): nothing downloads until the page has loaded and the row is about to come on screen */
+    if (document.readyState !== 'complete') {
+      if (!r._pvLd) {
+        r._pvLd = 1;
+        afterLoad(function () {
+          pvOn(r, r._pvI);
+        });
       }
       return;
     }
-    clearTimeout(PVT);
-    PVT = setTimeout(
-      function () {
-        var L = (r.closest('.h2-s5') || {})._L || [],
-          c = r.children[i];
-        if (!c || !pvOK()) {
-          pvOff(r);
-          return;
-        }
-        var ph = c.querySelector('.h2-cc-ph'),
-          bi = ph && +ph.getAttribute('data-i'),
-          a = L[bi],
-          pv = a && PV[a.n + '|' + a.y],
-          src = pv ? 'v/pv/' + pv + '.mp4' : '';
-        if (c.querySelector('video.h2-cc-pv')) return;
-        pvOff(r);
-        if (!src || !ph) return;
-        if (!PVIO && window.IntersectionObserver) {
-          PVIO = new IntersectionObserver(
-            function (es) {
-              es.forEach(function (e) {
-                PVON = e.isIntersecting;
-                var v = r.querySelector('video.h2-cc-pv');
-                if (v) {
-                  try {
-                    if (PVON) v.play();
-                    else v.pause();
-                  } catch (x) {}
-                }
-              });
-            },
-            { threshold: 0.35 }
-          );
-          PVIO.observe(r);
-        }
-        var im = ph.querySelector('img'),
-          v = document.createElement('video');
-        v.className = 'h2-cc-pv';
-        v.muted = true;
-        v.defaultMuted = true;
-        v.loop = true;
-        v.playsInline = true;
-        v.setAttribute('playsinline', '');
-        v.setAttribute('muted', '');
-        v.setAttribute('aria-hidden', 'true');
-        v.preload = 'auto';
-        if (im) {
-          v.poster =
-            im.currentSrc ||
-            im.src; /* the card's own photo stays the picture until the loop is really playing (Zale Dec 7 06:33) */
-        }
-        v.src = src;
-        v.addEventListener('playing', function () {
-          c.classList.add('h2-cc-live');
-        });
-        v.addEventListener('error', function () {
-          pvOff(r);
-        });
-        ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
-        var m = document.createElement('span');
-        m.className = 'h2-cc-mute';
-        m.setAttribute('aria-hidden', 'true');
-        m.innerHTML =
-          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
-        ph.appendChild(m);
-        {
-          try {
-            var pp = v.play();
-            if (pp && pp.catch) pp.catch(function () {});
-          } catch (e) {}
-        }
-      },
-      wait == null ? 450 : wait
-    );
+    if (window.IntersectionObserver && !r._pvIO) {
+      PVON = false;
+      r._pvNear = false;
+      r._pvIO = new IntersectionObserver(
+        function (es) {
+          if (!es[es.length - 1].isIntersecting || r._pvNear) return;
+          r._pvNear = true;
+          pvOn(r, r._pvI);
+        },
+        { rootMargin: '60% 0px' }
+      );
+      r._pvIO.observe(r);
+      PVIO = new IntersectionObserver(
+        function (es) {
+          PVON = es[es.length - 1].isIntersecting;
+          pvRun(r);
+        },
+        { threshold: 0.35 }
+      );
+      PVIO.observe(r);
+      setInterval(function () {
+        if (PVON && r.isConnected && !document.hidden) pvRun(r); /* picks the clip up again after a player or panel closes, or the phone stopped it */
+      }, 500);
+      document.addEventListener('visibilitychange', function () {
+        pvRun(r); /* a phone pauses clips when the browser goes to the background: start again on return */
+      });
+    }
+    if (r._pvNear === false) return;
+    if (r._pvM === i && r.children[i].querySelector('video.h2-cc-pv')) return;
+    r._pvM = i;
+    var v = pvGet(r, i),
+      t = pvTwin(r, i),
+      keep = [i, i + 1, i - 1, t];
+    pvRun(r);
+    r.querySelectorAll('video.h2-cc-pv').forEach(function (x) {
+      if (keep.indexOf(Array.prototype.indexOf.call(r.children, x.closest('.h2-cc'))) < 0) pvDrop(x);
+    });
+    /* the neighbors load once this one is moving, so they never slow it down */
+    var next = function () {
+      if (r._pvM !== i) return;
+      pvGet(r, i + 1);
+      pvGet(r, i - 1);
+      var tv = !HOV && t >= 0 && pvGet(r, t);
+      try {
+        if (tv && v) tv.currentTime = v.currentTime;
+      } catch (e) {}
+      pvRun(r);
+    };
+    if (v && v.readyState < 3) v.addEventListener('canplay', next, { once: true });
+    else next();
   }
   /* Zale Dec 7 17:38: on desktop (mouse) the loop follows the pointer, like Watch: hover a card and its loop plays; move off the row and it goes back to the photo. Phones keep the centered card. */
   var HOV = false;
@@ -3914,8 +4521,14 @@ window.pkClimbRank = function (C, dd) {
       if (!c) return;
       var r = c.parentNode,
         i = Array.prototype.indexOf.call(r.children, c);
-      if (c.querySelector('video.h2-cc-pv')) return;
-      pvOn(r, i, 120);
+      if (r._pvM === i) return;
+      clearTimeout(PVT);
+      PVT = setTimeout(function () {
+        r.querySelectorAll('.h2-cc-live').forEach(function (x) {
+          if (x !== c) x.classList.remove('h2-cc-live');
+        });
+        pvOn(r, i);
+      }, 80);
     });
     document.addEventListener('mouseout', function (e) {
       var r = e.target && e.target.closest && e.target.closest('[data-h2="cards"]');
@@ -3953,6 +4566,7 @@ window.pkClimbRank = function (C, dd) {
         if (raf) return;
         raf = requestAnimationFrame(function () {
           raf = 0;
+          if (r.getClientRects().length && (r.scrollLeft > 0 || r._pkSl == null)) r._pkSl = r.scrollLeft;
           if (r.getAttribute('data-h2') === 'hcards') xpLock(r);
           markMid(r);
         });
@@ -4015,11 +4629,15 @@ window.pkClimbRank = function (C, dd) {
         r._start = Math.max(0, L.indexOf(pick));
       }
       k += r._start;
+      if (r._edgeEnd) r._edgeEnd(1);
+      var st0 = r.getAttribute('data-h2') === 'cards' && !r._moved && window.innerWidth >= 1200;
+      if (st0 && !keep) k += 1; /* desktop opens with the opener as the first card on the left (design_studio-631) */
       if (keep) {
         var m = ccMid(r);
         k = m.i;
       }
       jumpTo(r, k);
+      if (st0) startEdge(r, k - 1);
     };
     if (window.requestAnimationFrame)
       requestAnimationFrame(function () {
@@ -4027,11 +4645,67 @@ window.pkClimbRank = function (C, dd) {
       });
     else setTimeout(go, 30);
   }
+  /* Dec 19 (design_studio-631): on desktop the reel loads with its first card fully in at the left edge, no left fade and no ‹ arrow;
+     the fade and the arrow come back the first time the reel moves (arrow, wheel, drag or swipe). The stylesheet's edge rules carry
+     !important, so the start state is set inline and removed on the first move. */
+  function startEdge(r, k0) {
+    var c0 = r.children[k0],
+      w = r.closest('.h2-ccw'),
+      al = w && w.querySelector('.h2-arl');
+    if (!c0) return;
+    r.style.setProperty('-webkit-mask-image', 'linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent 100%)', 'important');
+    r.style.setProperty('mask-image', 'linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent 100%)', 'important');
+    var dx = Math.round(r.getBoundingClientRect().left - c0.getBoundingClientRect().left);
+    if (dx > 0 && dx < 120) {
+      r.style.setProperty('scroll-snap-type', 'none', 'important');
+      r.style.setProperty('scroll-behavior', 'auto', 'important');
+      r.scrollLeft -= dx;
+      r.style.removeProperty('scroll-behavior');
+    }
+    if (al) al.style.setProperty('visibility', 'hidden', 'important');
+    var done = false,
+      end = function (silent) {
+        if (done) return;
+        done = true;
+        if (silent !== 1) r._moved = 1;
+        r._edgeEnd = null;
+        r.style.removeProperty('-webkit-mask-image');
+        r.style.removeProperty('mask-image');
+        r.style.removeProperty('scroll-snap-type');
+        if (al) al.style.removeProperty('visibility');
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) {
+          r.removeEventListener(t, end);
+        });
+        r.removeEventListener('wheel', onWh);
+        if (w) w.removeEventListener('click', onArw, true);
+      },
+      onWh = function (e) {
+        if (Math.abs(e.deltaX || 0) > Math.abs(e.deltaY || 0)) end(); /* a sideways wheel moves the reel; page scrolling doesn't */
+      },
+      onArw = function (e) {
+        if (e.target.closest && e.target.closest('.h2-arl,.h2-arr')) end();
+      };
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) {
+      r.addEventListener(t, end, { passive: true });
+    });
+    r.addEventListener('wheel', onWh, { passive: true });
+    if (w) w.addEventListener('click', onArw, true);
+    r._edgeEnd = end;
+  }
   function loopFix(r) {
     var K = r._K || 0,
       N = r._N || 0;
     if (!K || !N) return;
-    var m = ccMid(r);
+    var m = ccMid(r),
+      tc = r.children[pvTwin(r, m.i)],
+      tv = tc && tc.querySelector('video.h2-cc-pv');
+    if (tv && !tc.classList.contains('h2-cc-live') && !pvHold(r) && (r._pvW = (r._pvW || 0) + 1) < 10) {
+      setTimeout(function () {
+        loopFix(r);
+      }, 60); /* the copy's clip is still starting: jump when it is moving, so the photo never flashes (0.6 s at most) */
+      return;
+    }
+    r._pvW = 0;
     if (m.i < K) jumpTo(r, m.i + N);
     else if (m.i >= K + N) jumpTo(r, m.i - N);
   }
@@ -4219,20 +4893,39 @@ window.pkClimbRank = function (C, dd) {
   }
   /* ---------- 1. the hero: a slow crossfade through data.homeHero (architecture, crowd, performance; best first) ---------- */
   /* the build 5174 gallery (982fdcb, home reel), shuffled once per visit; data.homeHero is no longer used on Home */
+  /* Dec 15 (Zale OK 13:20, photo_catalog-379): Lucky Barn packed replaces the second hammock ; Cherry Hill at night 2023 (PHO-0050760, band under the lit arches) replaces the Clinton Fearon close-up (Zale's pick, 15:2x); sharper 2026 copies of the Grove hammock and Galaxy Barn shots */
   /* Zale, Nov 15: the best 11 hero shots (crowd, performers, place), each with its own phone crop focus */
+  /* Dec 23: Zale's 29 picks (photo_catalog-496). The live list is chosen in the page head (0003-hero-first.js); this copy is only the fallback */
   var REEL = [
-    { i: 'i/r3-hood-windmill.jpg', p: '60% 50%' },
-    { i: 'ss/ss172-dc5d584e.jpg', p: '45% 50%' },
-    { i: 'i/r3-home-hero.jpg', p: '78% 50%' },
-    { i: 'ss/ss304-01b3f087.jpg', p: '45% 50%' },
-    { i: 'ss/ss254-3461ba26.jpg', p: '65% 50%' },
-    { i: 'ss/ss193-2744e4f3.jpg', p: '38% 50%' },
-    { i: 'i/p746.jpg', p: '50% 50%' },
-    { i: 'i/318.jpg', p: '50% 50%' },
-    { i: 'court-fish-night-2025-a.jpg', p: '60% 50%' },
-    { i: 'i/p563.jpg', p: '42% 50%' },
-    { i: 'i/p775.jpg', p: '50% 50%' },
-    { i: 'i/p573.jpg', p: '32% 50%' },
+    { i: 'i/hr06-woods-feufollet-2022.jpg', p: '50% 69%' },
+    { i: 'i/hr01-galaxy-barn-gel-2023.jpg', p: '34% 65%' },
+    { i: 'i/hr02-grove-friendship-2026.jpg', p: '88% 81%' },
+    { i: 'i/hr03-cherry-hill-farm-2023.jpg', p: '53% 49%' },
+    { i: 'i/hr04-galaxy-barn-piss-2026.jpg', p: '42% 35%' },
+    { i: 'i/hr05-courtyard-farm-2024.jpg', p: '49% 55%' },
+    { i: 'i/hr07-courtyard-farm-2026.jpg', p: '49% 53%' },
+    { i: 'i/hr08-cherry-hill-pahua-2024.jpg', p: '38% 62%' },
+    { i: 'i/hr09-market-farm-2022.jpg', p: '21% 45%' },
+    { i: 'i/hr10-woods-they-hate-change-2023.jpg', p: '51% 54%' },
+    { i: 'i/hr11-windmill-wayward-girls-soul-club-2026.jpg', p: '39% 26%' },
+    { i: 'i/hr12-paddock-derya-y-ld-r-m-2025.jpg', p: '53% 59%' },
+    { i: 'i/hr13-market-djs-2026.jpg', p: '31% 28%' },
+    { i: 'i/hr14-paddock-being-dead-2025.jpg', p: '47% 57%' },
+    { i: 'i/hr15-courtyard-djs-2025.jpg', p: '39% 61%' },
+    { i: 'i/hr16-grove-taylor-kingman-and-the-electric-sk.jpg', p: '57% 33%' },
+    { i: 'i/hr17-courtyard-flow-yoga-with-danny-meza-2024.jpg', p: '58% 46%' },
+    { i: 'i/hr18-grove-mikaela-davis-2023.jpg', p: '50% 37%' },
+    { i: 'i/hr19-market-food-2024.jpg', p: '48% 73%' },
+    { i: 'i/hr20-paddock-shakey-graves-2026.jpg', p: '31% 44%', ph: 0 },
+    { i: 'i/hr21-market-food-2025.jpg', p: '45% 42%' },
+    { i: 'i/hr22-paddock-automatic-2026.jpg', p: '49% 58%' },
+    { i: 'i/hr23-market-food-2024.jpg', p: '34% 49%' },
+    { i: 'i/hr24-galaxy-barn-frente-cumbiero-2025.jpg', p: '36% 51%' },
+    { i: 'i/hr25-curation-food-2025.jpg', p: '68% 87%' },
+    { i: 'i/hr26-galaxy-barn-ty-segall-2015.jpg', p: '46% 39%' },
+    { i: 'i/hr27-curation-madison-mcferrin-2023.jpg', p: '65% 56%' },
+    { i: 'i/hr28-galaxy-barn-richard-swift-hex-band-2019.jpg', p: '32% 50%' },
+    { i: 'i/hr29-windmill-sprig-of-that-2023.jpg', p: '34% 56%' },
   ];
   var HSH = null;
   function heroes() {
@@ -4270,6 +4963,7 @@ window.pkClimbRank = function (C, dd) {
       if (!f) return;
       if (I.getAttribute('data-src')) I.setAttribute('data-src', f);
       else if (I.getAttribute('src') !== f) I.src = f;
+      if (I.getAttribute('data-fp')) I.style.objectPosition = I.getAttribute('data-fp');
     });
     window.removeEventListener('resize', heroFull);
   });
@@ -4345,9 +5039,131 @@ window.pkClimbRank = function (C, dd) {
     return vidRec._m[v.yt ? 'yt' + v.yt : 'vm' + v.vm] || null;
   }
 
+  /* Dec 14 (Zale, "panels + gentle settle"): Home is three one-screen panels (before they were big, summer camp, tickets). When the
+     visitor stops scrolling near a panel's top, the page eases it into frame under the header. A flick moves freely (we only act
+     once scrolling has stopped), we never pull against the visitor's own direction, and a panel taller than the screen (Summer camp
+     on short phones keeps its photo floor) only settles at its top, never mid-read. On phones the ticket panel's own settle (with
+     the header tuck) lives in the tickets script; here it is skipped. */
+  var pnDir = 0, pnT = 0, pnAuto = 0, pnY0 = null;
+  function pnScroller() {
+    var mn = document.getElementById('pk-scroll-phone');
+    return mn && mn.scrollHeight > mn.clientHeight + 2 && window.innerWidth < 1200 ? mn : null;
+  }
+  function pnSettle() {
+    if (!root || !root.isConnected || Date.now() < pnAuto || !pnDir) return;
+    var sc = pnScroller(),
+      hd = $('#root header'),
+      anchor = sc ? sc.getBoundingClientRect().top : hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0,
+      vh = (sc ? sc.clientHeight : window.innerHeight - anchor),
+      best = null;
+    ['5', '3', '6'].forEach(function (k) {
+      if (sc && k === '6') return;
+      var bt = root.querySelector('.h2-bt-s' + k + (k === '3' ? ':not(.h2-bt-s6)' : ''));
+      if (k === '6' && !(bt && bt.offsetHeight > 4)) bt = root.querySelector('.h2-s6');
+      if (!bt || !bt.getClientRects().length) return;
+      var off = bt.getBoundingClientRect().top - anchor;
+      /* coming down: a panel whose top is within 45% of a screen either way (the nearest wins); going up: a panel whose top is
+         just above (under a third) */
+      var ok = pnDir > 0 ? off < vh * 0.45 && off > -vh * 0.45 : off < 0 && off > -vh * 0.3;
+      if (ok && Math.abs(off) > 6 && (!best || Math.abs(off) < Math.abs(best))) best = off;
+    });
+    if (best == null) return;
+    pnAuto = Date.now() + 800;
+    try {
+      (sc || window).scrollBy({ top: best, behavior: 'smooth' });
+    } catch (x) {}
+  }
+  function pnScroll() {
+    clearTimeout(pnT);
+    return; /* Dec 18 03:23 (Zale): Home scrolls freely on every size; no settle or lock on laptops either (was: wheel and keys at 1200+) */
+    if (Date.now() < pnAuto) return;
+    pnT = setTimeout(pnSettle, 220);
+  }
+  if (!window.__pkPanels) {
+    window.__pkPanels = 1;
+    window.addEventListener('wheel', function (e) { if (e.deltaY) pnDir = e.deltaY > 0 ? 1 : -1; }, { passive: true, capture: true });
+    window.addEventListener('keydown', function (e) { if (/^(ArrowDown|PageDown| |End)$/.test(e.key)) pnDir = 1; else if (/^(ArrowUp|PageUp|Home)$/.test(e.key)) pnDir = -1; }, true);
+    window.addEventListener('touchstart', function (e) { pnY0 = e.touches && e.touches[0] ? e.touches[0].clientY : null; }, { passive: true, capture: true });
+    window.addEventListener('touchmove', function (e) { if (pnY0 != null && e.touches && e.touches[0]) { var d = pnY0 - e.touches[0].clientY; if (Math.abs(d) > 6) pnDir = d > 0 ? 1 : -1; } }, { passive: true, capture: true });
+    document.addEventListener('scroll', function () { if (/^#?\/?$/.test(location.hash.replace(/^#\/?/, '')) || location.hash === '#/' || !location.hash) pnScroll(); }, { passive: true, capture: true });
+  }
+
   /* one screen per section: the visible screen under the header (and the ticket line) and above the tabs. On load and resize only. */
+  /* Dec 14 (Zale, "photos over text"): in panels 1 and 2 the photo cards take whatever the screen leaves after the heading, the lead line,
+     the buttons and the paddings, so each panel is one screen and the photos are as big as they can be. Measured, not guessed: the parts
+     above and below the cards do not depend on the card height. Floors: 380px for Before they were big, 495px for the Summer camp photo on
+     phones (Nov 22) and 360px on desktop; those panels simply scroll on short screens. Cap 640px so a tall screen does not make poles. */
+  function pnFit(scr) {
+    /* Dec 24: while the ticket frame holds the screen the tab bar is away, so the scroller is taller. Refitting the two photo
+       panels to that taller room pushed the ticket panel 120px down the moment it locked (seen on live 5834: Get tickets landed
+       with the press band on top and Continue off the screen). The panels keep the size they had; nobody is looking at them. */
+    if (document.documentElement.classList.contains('pk-tkframe')) return;
+    var desk = window.innerWidth >= 1200;
+    [
+      /* Dec 23 (Zale 15:49, laptops): on a short laptop window the cards stop at 460 tall, so the words sit under the faces, not across
+         them; the panel then runs a little past one screen, which Home allows (free scroll on every size, Dec 18) */
+      ['5', '.h2-s5', '.h2-cc', 460, 260 /* phones 260: Zale Dec 14 18:06, shrink as needed so each panel fits */],
+      ['3', '.h2-s3', '.h2-xcb2', desk ? 460 : 280, 280 /* Zale Dec 14 18:06: the panel fits the phone; replaces the Nov 22 495px photo floor */],
+    ].forEach(function (q) {
+      var sec = root.querySelector(q[1]),
+        box = sec && sec.querySelector(q[2]);
+      if (!sec || !box || !box.getClientRects().length) return;
+      var bt = parseFloat(root.style.getPropertyValue('--bth' + q[0])) || 0,
+        sr = sec.getBoundingClientRect(),
+        br = box.getBoundingClientRect(),
+        cs = getComputedStyle(sec),
+        low = br.bottom;
+      [].forEach.call(sec.children, function (c) {
+        if (c.getClientRects().length) low = Math.max(low, c.getBoundingClientRect().bottom);
+      });
+      var above = br.top - sr.top,
+        below = low - br.bottom + (parseFloat(cs.paddingBottom) || 0),
+        h = Math.round(scr - bt - above - below);
+      h = Math.max(desk ? q[3] : q[4], Math.min(640, h));
+      if (Math.abs((parseFloat(root.style.getPropertyValue('--cc' + q[0] + 'h')) || 0) - h) > 1) root.style.setProperty('--cc' + q[0] + 'h', h + 'px');
+    });
+  }
+  /* Dec 25: the floating Search and Tickets buttons covered the line under each section heading on phones. They fade while a heading, its
+     line or the press quote passes under them, and come back over the photos (html.pg-home-words, styled in 1146). Removed or hidden
+     blocks report "not there", so the class clears itself when Home goes. */
+  var wordsIO, wordsTop, wordsUnder;
+  function keepOffWords() {
+    var box = document.getElementById('pk-scroll-phone');
+    if (!box || !window.IntersectionObserver) return;
+    var strip = 64, /* the buttons end 52px down */
+      h = box.clientHeight;
+    if (h <= strip) return;
+    if (!wordsIO || wordsTop !== h) {
+      if (wordsIO) wordsIO.disconnect();
+      wordsTop = h;
+      wordsUnder = new Set();
+      wordsIO = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            wordsUnder[e.isIntersecting ? 'add' : 'delete'](e.target);
+          });
+          document.documentElement.classList.toggle('pg-home-words', wordsUnder.size > 0);
+        },
+        { root: box, rootMargin: '0px 0px -' + (h - strip) + 'px 0px' }
+      );
+    }
+    /* observing a block twice does nothing, so new blocks after a redraw are simply added */
+    root.querySelectorAll('.h2-bt, .h2-s5head, .h2-pq, .h2-s6l').forEach(function (e) {
+      wordsIO.observe(e);
+    });
+  }
   function vars() {
     if (!root) return;
+    /* Home's top row (1146): while it is on screen the app's floating Search and Tickets buttons stay away; scrolled off, they return */
+    var tr = root.querySelector('.pg-home-toprow');
+    if (tr && !tr._io && window.IntersectionObserver) {
+      document.documentElement.classList.add('pg-home-toprow-on');
+      tr._io = new IntersectionObserver(function (es) {
+        document.documentElement.classList.toggle('pg-home-toprow-on', es[es.length - 1].isIntersecting);
+      });
+      tr._io.observe(tr);
+    }
+    keepOffWords();
     var desk = window.innerWidth >= 1200,
       scr,
       tl = 0;
@@ -4372,6 +5188,15 @@ window.pkClimbRank = function (C, dd) {
     root.classList.toggle('h2-ck', !!ckh);
     root.classList.add('h2-simple'); /* the cookie strip (first visit): each screen ends above it */
     var v = Math.round(scr) + 'px|' + tl + 'px|' + ckh;
+    /* Dec 14 (Zale): Home is panels: each heading plus its section is one screen. The headings' heights go to CSS (--bth5 .. --bth6)
+       so each section takes the screen minus its own heading (1130). */
+    ['5', '3', '6'].forEach(function (k) {
+      var bh = root.querySelector('.h2-bt-s' + k + (k === '3' ? ':not(.h2-bt-s6)' : ''));
+      var hh = bh && bh.getClientRects().length && bh.offsetHeight > 4 ? bh.offsetHeight : 0;
+      v += '|' + hh;
+      root.style.setProperty('--bth' + k, hh + 'px');
+    });
+    pnFit(scr);
     if (root._v !== v || !root.style.getPropertyValue('--scr')) {
       /* the renderer resets the island's own attributes on every render */ root._v = v;
       root.style.setProperty('--scr', Math.round(scr) + 'px');
@@ -4664,6 +5489,10 @@ window.pkClimbRank = function (C, dd) {
     if (!b) return;
     if (b.hasAttribute('data-h2tix')) {
       e.preventDefault();
+      if (window.__pkTix && b.classList.contains('pk-tb2x')) {
+        location.hash = window.__pkTix().href;
+        return;
+      }
       if (window.__pkTkSt && b.classList.contains('pk-tb2')) {
         location.hash = window.__pkTkSt.href;
         return;
@@ -4699,6 +5528,24 @@ window.pkClimbRank = function (C, dd) {
       toArchive(null);
       return;
     }
+    if (a === 'psnd') {
+      var sc = b.closest('.h2-cc'),
+        sv = sc && sc.querySelector('video.h2-cc-pv');
+      if (sv && hasSound(sv)) {
+        sv.muted = !sv.muted;
+        b.classList.toggle('is-on', !sv.muted);
+        b.setAttribute('aria-label', (sv.muted ? 'Sound on' : 'Sound off') + b.getAttribute('aria-label').replace(/^Sound o(n|ff)/, ''));
+        if (sv.paused) {
+          try {
+            sv.play();
+          } catch (x) {}
+        }
+        return;
+      }
+      var sp = sc && sc.querySelector('.h2-cc-w');
+      if (sp) sp.click();
+      return;
+    }
     if (a === 'barch' || a === 'bph') {
       var sl = $('.h2-s5', root),
         ba = sl && sl._L && sl._L[+b.getAttribute('data-i')];
@@ -4712,23 +5559,39 @@ window.pkClimbRank = function (C, dd) {
           window.__pkOpenMusic(ba.vu);
           return;
         } /* Zale, Dec 7: playing a card plays this row's own mix, starting at that card, not other clips from the same year */
+        /* Dec 14 (Zale): Home drops you into Watch's Discoveries playlist, starting on the act you tapped. The list is Watch's own
+           (window.__pkDiscList, published by Lineup and Watch); no song names, since not every episode has one. Until Watch publishes
+           it, Home's own cards stand in, in Home order. */
         var bi = +b.getAttribute('data-i'),
-          BL = sl._L
-            .slice(bi)
-            .concat(sl._L.slice(0, bi))
-            .filter(function (z) {
-              return z && z.vu && !/open\.spotify\.com/.test(z.vu);
-            });
+          KC = { disc: 'Discovery', leg: 'Legend', dc: 'Deep cut' },
+          W = discW(),
+          BL = [],
+          i0 = -1;
+        if (W.length) {
+          BL = W.map(function (v) {
+            return Object.assign({}, v, { s: '', c: v.a || '' });
+          });
+          BL.forEach(function (v, k) {
+            if (i0 < 0 && v.a === ba.n) i0 = k;
+          });
+          /* the tapped episode plays the card's own song, so the preview and the sound match (Zale Dec 7); the rest is Watch's list as is */
+          if (i0 >= 0 && ba.vu && !/open\.spotify\.com/.test(ba.vu) && BL[i0].u !== ba.vu) BL[i0] = Object.assign({}, BL[i0], { u: ba.vu, y: ba.vy || ba.y, vn: '', si: '' });
+          if (i0 < 0) {
+            /* an act Watch doesn't carry: its Home set plays first, then Watch's list */
+            BL.unshift({ u: ba.vu, a: ba.n, y: ba.vy || ba.y, s: '', c: ba.n, k: KC[ba.ctk] || '', th: ba.img || '', po: ba.p || '50% 40%' });
+            i0 = 0;
+          }
+        } else {
+          var seen = {};
+          sl._L.forEach(function (z, k) {
+            if (!z || !z.vu || /open\.spotify\.com/.test(z.vu) || seen[z.vu]) return;
+            seen[z.vu] = 1;
+            if (k === bi) i0 = BL.length;
+            BL.push({ u: z.vu, a: z.n, y: z.vy || z.y, s: '', c: z.n, k: KC[z.ctk] || '', th: z.img || '', po: z.p || '50% 40%', vn: z.vn || '' });
+          });
+        }
         if (window.__pkRadio && BL.length) {
-          window.__pkRadio(
-            BL.map(function (z) {
-              var cc = clipCap(z);
-              var KC = { disc: 'Discovery', leg: 'Legend', dc: 'Deep cut' };
-              return { u: z.vu, a: z.n, y: z.vy || z.y, s: cc && cc !== 'Listen' ? cc : '', k: KC[z.ctk] || '' };
-            }),
-            'Before they were big',
-            1
-          ); /* design_lineup_watch-13 (Zale approved Dec 8): the shared player shows the class line; class comes from the Archive pool (live class timeline), never stored here */
+          window.__pkRadio(BL, 'Discoveries', true, null, { show: 'Discoveries', y: '', seasons: 1, chan: true }, Math.max(0, i0));
         } else if (window.__pkPlayVid) {
           var cc = clipCap(ba);
           window.__pkPlayVid(ba.vu, ba.n + (cc && cc !== 'Listen' ? ' · ' + cc : '') + ' · Pickathon ' + ba.y);
@@ -4789,6 +5652,10 @@ window.pkClimbRank = function (C, dd) {
       }
       return;
     } /* Zale Nov 12: the photo opens that neighborhood's own page (#/hood/<key>) */
+    if (a === 'toplan') {
+      go('info'); /* the top row's place line: Getting here lives in Plan your trip for now (design_studio-1149) */
+      return;
+    }
     if (a === 'allhoods') {
       /* Zale Nov 22 00:38: from Summer camp, the map opens on the chosen experience (Design Neighborhoods reads window.__pkMapXP, design_home-34) */ window.__pkMapXP =
         b.closest && b.closest('.h2-s3c') && XPF ? XPF : '';
@@ -4806,6 +5673,23 @@ window.pkClimbRank = function (C, dd) {
     }
     if (a === 'xpgo') {
       xpEnter(b.getAttribute('data-xp'));
+      return;
+    }
+    if (a === 'watchdisc') {
+      /* Watch's Discoveries playlist from its first episode; until Watch publishes the list, the Watch page itself */
+      var WD = discW();
+      if (window.__pkRadio && WD.length)
+        window.__pkRadio(
+          WD.map(function (v) {
+            return Object.assign({}, v, { s: '', c: v.a || '' });
+          }),
+          'Discoveries',
+          true,
+          null,
+          { show: 'Discoveries', y: '', seasons: 1, chan: true },
+          0
+        );
+      else toArchive(null);
       return;
     }
     if (a === 'pastlu') {
@@ -4842,11 +5726,45 @@ window.pkClimbRank = function (C, dd) {
         return;
       }
       if (xc.xe) {
-        XPF = xc.xe;
-        window.__pkXPF = xc.xe;
-        window.__pkMapXP = xc.xe;
-        homeOpenHood(xc.k);
-        XPF = '__mix';
+        /* R022 (Zale Dec 20 18:12, design_studio-866; Zale Dec 20 22:43 "none of these guides go to the right spot on the farm"):
+           a Summer camp card opens its own Farm guide (window.__pkGlass.xp with the card's experience key, exactly as written) */
+        var xe = xc.xe;
+        homeKeepSpot(b);
+        /* Dec 24 (design_farm-437): the Farm's own hook opens the guide; the tile hunt below is only the fallback (Camping, or an older Farm) */
+        var xk = xe === 'Architecture' ? 'art' : String(xe).toLowerCase(),
+          xh = false;
+        try {
+          xh = !!(window.__pkFarmGuide && window.__pkFarmGuide(xk));
+        } catch (x) {}
+        if (window.__pkGoFarm) window.__pkGoFarm();
+        else go('hoods');
+        if (xh) return;
+        (function w(n) {
+          /* the Farm's own guide picker button for this experience (data-xp), so it opens exactly as a tap there does */
+          /* Dec 23 (Zale 13:18): the Farm's guide tiles are the glass card's now (button.pkgl-xp, data-glx); the older data-xp
+             buttons still exist but no longer open a guide, so every slide landed on the Farm with nothing picked */
+          var pb = [].slice.call(document.querySelectorAll('button.pkgl-xp[data-glx]')).filter(function (e) {
+            return e.getAttribute('data-glx') === xe && e.offsetParent;
+          })[0];
+          if (!pb && n >= 12 && document.querySelector('button.pkgl-xp[data-glx]') && window.__pkGlass && window.__pkGlass.xp) {
+            /* the Farm is up but has no tile for this experience (Camping): ask the glass card for it directly */
+            try {
+              window.__pkGlass.xp(xe);
+            } catch (x) {}
+            return;
+          }
+          if (pb) {
+            try {
+              pb.click();
+            } catch (x) {}
+          } else if (n < 50) setTimeout(function () {
+            w(n + 1);
+          }, 120);
+          else if (window.__pkGlass && window.__pkGlass.xp)
+            try {
+              window.__pkGlass.xp(xe);
+            } catch (x) {}
+        })(0);
         return;
       }
       homeOpenHood(xc.k);
@@ -4994,10 +5912,38 @@ window.pkClimbRank = function (C, dd) {
   }, 120); /* only while the poster is on screen */
   /* Nov 15 (speed): leaving Home pauses its photos that are still downloading, so the page you opened (the map, Tickets) is not queued
      behind them. Each paused photo keeps its address on itself and gets it back the moment you return to Home. */
+  /* Dec 15 (Zale's smoothness test): Home is hidden while you visit another page, and the browser then resets each card row's
+     sideways scroll to 0, so coming back showed a dimmed edge card (phone) or an empty gap (desktop). Save each row's position on
+     the way out and put it back the moment Home shows again, before you can see it. */
+  function rowsKeep(save) {
+    if (!root) return;
+    [].forEach.call(root.querySelectorAll('[data-h2="cards"],[data-h2="hcards"]'), function (r) {
+      if (save) {
+        if (r.getClientRects().length) r._pkSl = r.scrollLeft;
+        return;
+      }
+      if (r._pkSl == null) return;
+      var x = r._pkSl;
+      var put = function () {
+        if (!r.getClientRects().length || Math.abs(r.scrollLeft - x) < 2) return;
+        var sb = r.style.scrollBehavior;
+        r.style.scrollBehavior = 'auto';
+        r.scrollLeft = x;
+        r.style.scrollBehavior = sb;
+        try { markMid(r); } catch (e) {}
+      };
+      put();
+      requestAnimationFrame(put);
+      setTimeout(put, 80);
+      setTimeout(put, 300);
+    });
+  }
+  window.addEventListener('pk-route-out', function () { rowsKeep(1); });
   function holdPics() {
     try {
       var home = !location.hash.replace(/^#\/?/, '');
       if (home) {
+        rowsKeep(0);
         [].forEach.call(document.querySelectorAll('img[data-pkh-src]'), function (im) {
           var ss = im.getAttribute('data-pkh-ss'),
             s = im.getAttribute('data-pkh-src');
@@ -5009,6 +5955,7 @@ window.pkClimbRank = function (C, dd) {
         return;
       }
       if (!root) return;
+      rowsKeep(1);
       [].forEach.call(root.querySelectorAll('img[src]'), function (im) {
         if (im.complete || im.hasAttribute('data-pkh-src')) return;
         im.setAttribute('data-pkh-src', im.getAttribute('src') || '');
@@ -5033,4 +5980,46 @@ window.pkClimbRank = function (C, dd) {
     remind: remindSheet,
   };
   syncAll();
+  /* Dec 21 (Zale 01:32): when a player or full-screen panel opens over Home (html.pk-ovl, or the player's pk-dcblur), Home's preview
+     clips pause, so nothing (Geese's loop) keeps moving behind what he is watching; they pick up again when it closes */
+  (function () {
+    var held = [];
+    function sync() {
+      var de = document.documentElement,
+        on = de.classList.contains('pk-ovl') || de.classList.contains('pk-dcblur');
+      if (!document.getElementById('pkh2')) return;
+      if (cardsBox && cardsBox.isConnected && cardsBox._pvIO) pvRun(cardsBox); /* Before they were big: pauses under a panel, plays again after */
+      function inPanel(v) {
+        /* the clip the visitor opened lives inside the full-screen panel itself: leave that one playing */
+        for (var e = v.parentElement; e && e !== document.body; e = e.parentElement) {
+          var c = getComputedStyle(e);
+          if (c.position === 'fixed' && parseInt(c.zIndex, 10) >= 100) return true;
+        }
+        return false;
+      }
+      if (on) {
+        document.querySelectorAll('video').forEach(function (v) {
+          if (!v.paused && !v.classList.contains('h2-cc-pv') && !inPanel(v)) {
+            try {
+              v.pause();
+              held.push(v);
+            } catch (x) {}
+          }
+        });
+      } else if (held.length) {
+        held.forEach(function (v) {
+          try {
+            if (v.isConnected) {
+              var pr = v.play();
+              if (pr && pr.catch) pr.catch(function () {});
+            }
+          } catch (x) {}
+        });
+        held = [];
+      }
+    }
+    try {
+      new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    } catch (x) {}
+  })();
 })();

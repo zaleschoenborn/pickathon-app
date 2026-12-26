@@ -67,9 +67,16 @@ def pub(name):
     return n
 
 def list_line(t):
+    """Dec 22 (artist_classification-436): no title, no line."""
     m = re.match(r'^(.*?): on \d+ year-end lists? (?:for (\d{4})|\(all-time or undated lists\)): (.*)$', t.strip())
     if not m: return None
-    rec, lists = m.group(1).strip(), [pub(x) for x in m.group(3).split(';') if x.strip()]
+    rec = m.group(1).strip()
+    raw = [x for x in m.group(3).split(';') if x.strip()]
+    # Dec 22 (artist_classification-436): an all-time, genre or "last N years" list carries no year of its own; it never dates a beat.
+    # A year-end beat names only lists whose own title holds that year ("Best Albums of 2012", "Pazz & Jop 2012").
+    if m.group(2): raw = [x for x in raw if m.group(2) in x and not re.search(r'\b(last|past)\s+\d+\s+years|all[- ]time|greatest|decade|by user score', x, re.I)]
+    if not rec or rec.lower() in ('untitled', 'unknown', 'album', 'record'): return None
+    lists = [pub(x) for x in raw]
     seen = []
     for p_ in lists:
         if p_ and p_ not in seen: seen.append(p_)
@@ -141,7 +148,7 @@ def add_store(by, names):
         lab = (label or '').strip()
         put(a, y, mo, 'album', 'Released ' + alb.strip() + (' on ' + lab if lab and lab.lower() not in ('no label', 'none', '-', 'self-released') else ''), fid)
     # TV, sessions, the big festivals
-    for a, ctx, iy, wac, fid in c.execute("select art_id, context, item_year, wrong_act_check, fact_id from facts where kind='evidence: TV / session / festival'"):
+    for a, ctx, iy, wac, fid in c.execute("select art_id, context, item_year, wrong_act_check, fact_id from facts where kind='evidence: TV / session / festival' and coalesce(alb_id,'') not in (select alb_id from alb where act_match in ('denied','suspect'))"):
         if not iy or 'deny' in (wac or '') or 'suspect' in (wac or ''): continue
         head = (ctx or '').split(' - ')[0].strip()
         mo = None
@@ -152,7 +159,7 @@ def add_store(by, names):
         for key, line in FEST:
             if head == key: put(a, int(iy), mo, 'fest', line, fid)
     # charts, certifications, headline shows and TV from the research notes (unchecked; Zale Dec 2 18:21)
-    for a, iy, txt, wac, fid in c.execute("select art_id, item_year, coalesce(nullif(print_text,''), text, ''), wrong_act_check, fact_id from facts where kind in ('evidence: research: peak moment','evidence: research: latest positive fact','evidence: story pack: since')"):
+    for a, iy, txt, wac, fid in c.execute("select art_id, item_year, coalesce(nullif(print_text,''), text, ''), wrong_act_check, fact_id from facts where kind in ('evidence: research: peak moment','evidence: research: latest positive fact','evidence: story pack: since') and coalesce(alb_id,'') not in (select alb_id from alb where act_match in ('denied','suspect'))"):
         if 'deny' in (wac or '') or 'suspect' in (wac or ''): continue
         for seg in re.split(r';\s+|\s+\|\s+|(?<=[a-z0-9)])\.\s+(?=[A-Z*])', txt or ''):
             t = clean_seg(seg)
@@ -167,7 +174,22 @@ def add_store(by, names):
             kind = 'chart' if re.search(r'billboard|\bno\. ?\d|#\d|chart|riaa|gold|platinum|certified', t, re.I) else ('tv' if re.search(r'tiny desk|tonight show|colbert|fallon|kimmel|letterman|conan|saturday night live|jools|austin city limits', t, re.I) else 'moment')
             put(a, y, mo, kind, t, fid)
 
+YE_TITLE = {}
+def load_titles():
+    """(art_id, list title) -> record title, from year_end_placement facts in the store whose alb_id is blank"""
+    if not DB: return
+    c = sqlite3.connect(DB)
+    for a, ctx, txt in c.execute("select art_id, context, text from facts where kind='year_end_placement' and (alb_id is null or alb_id='') and context is not null and context<>''"):
+        lt = (txt or '').split(' | ')[0].strip().lower()
+        if lt: YE_TITLE[(a, lt)] = ctx.strip().replace('\u2019', "'")
+
+BAD_ALB = set()   # Dec 23 (artist_classification-452): albums the store marks as another act's (denied, suspect); nothing tied to them prints
+
 def main():
+    if DB:
+        c = sqlite3.connect(DB)
+        BAD_ALB.update(r[0] for r in c.execute("select alb_id from alb where act_match in ('denied','suspect') and alb_id is not null and alb_id<>''"))
+    load_titles()
     raw = open(SRC, 'rb').read()
     sha = hashlib.sha256(raw).hexdigest()[:12]
     rows = list(csv.DictReader(open(SRC, encoding='utf-8')))
@@ -175,6 +197,7 @@ def main():
     names = defaultdict(set)
     for r in rows:
         if r.get('printable') != 'yes' or not r.get('art_id'): continue
+        if (r.get('alb_id') or '') in BAD_ALB: continue
         k = KEEP.get(r.get('kind', ''))
         if not k: continue
         y, mo = yr_mon(r)
@@ -182,7 +205,14 @@ def main():
         t = (r.get('print_text') or '').strip() or ((r.get('text') or '').strip() if k not in ('award_row', 'list') else '')
         won = None
         if k == 'award_row': t, won = award_line(t)
-        elif k == 'list': t = list_line(t)
+        elif k == 'list':
+            if t.lower().startswith('a record:'):   # Dec 22 (artist_classification-436): no alb_id: the record's title comes from the store row's context; none, no line
+                ttl = ''
+                for ln in re.split(r';\s*', t.split(': ', 2)[-1] if t.count(': ') >= 2 else ''):
+                    ttl = YE_TITLE.get((r['art_id'], ln.strip().lower()), '')
+                    if ttl: break
+                t = (ttl + t[len('a record'):]) if ttl else ''
+            t = list_line(t) if t else None
         if t:   # scores never print (site rule): drop a score clause, keep the sentence
             t = re.sub(r'[;,]?\s*(?:a\s+)?(?:Metacritic|Pitchfork|AllMusic)(?: score(?: of)?)?\s+\d+(?:\.\d)?(?:/\d+)?(?:\s*\(\d+ reviews\))?', '', t)
             t = re.sub(r'\s+([.;,])', r'\1', t).strip()
@@ -227,7 +257,7 @@ def main():
     for p in out:   # a clause about Pickathon goes (the visit card already says it); a line that is only about Pickathon goes too
         p['text'] = re.sub(r',?\s*[^,.;]*\bPickathon\b[^,.;]*(?=[.;]|$)', '', p['text']).strip(' ,;')
         if p['text'] and not p['text'].endswith(('.', '!', '?')) and p['kind'] in ('after', 'before', 'record', 'turn', 'origin', 'award', 'press'): p['text'] += '.'
-    out = [p for p in out if not re.search(r'[_=]|\b(TODO|tbd|n/a)\b', p['text']) and (len(p['text']) >= 18 or p['kind'] == 'tv') and 'pickathon' not in p['text'].lower()]
+    out = [p for p in out if p['text'].count('(') == p['text'].count(')') and not re.search(r'[_=]|\b(TODO|tbd|n/a)\b', p['text']) and (len(p['text']) >= 18 or p['kind'] == 'tv') and 'pickathon' not in p['text'].lower()]
     out.sort(key=lambda p: (p['art_id'], p['year'], p['month'] or 6, p['rank']))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8', newline='') as f:

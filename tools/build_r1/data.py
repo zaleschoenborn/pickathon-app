@@ -14,7 +14,7 @@ d['buildPage'] = {
     "_edit": "The one card under the hero (Zale, Dec 2): a two-way switch, optional chips, name and email. Posts to join.leads (Apps Script web app 'Build with Pickathon leads', zale@pickathon.com, Dec 6): one row per lead in the Sheet 'Build with Pickathon leads' and a summary email to sponsorship@pickathon.com. Falls back to the old Google Form (buildForm) only if leads is empty.",
     "k": "", "t": "Two ways in.", "proof": "{n} builds from the last {y} festivals went on to a second life in the community.", "proofL": "See where they went",
     "modes": [
-      {"id": "need", "t": "Commission a build", "x": "It debuts here, then goes to work for you.", "door": "Wants something built", "qs": [["kind", "Who are you?", [["biz", "A business"], ["np", "A nonprofit or community group"], ["pub", "A school or public agency"]]], ["fund", "Is there a budget?", [["ready", "Yes, it’s in place"], ["time", "We can raise it over time"], ["help", "We’d need help funding it"]]]], "note": "Tell us what you have in mind", "foot": "{year} proposals due Dec 15"},
+      {"id": "need", "t": "Commission a build", "x": "It debuts here, then goes to work for you.", "door": "Wants something built", "qs": [["kind", "Who are you?", [["biz", "A business"], ["np", "A nonprofit or community group"], ["pub", "A school or public agency"]]], ["fund", "Is there a budget?", [["ready", "Yes, it’s in place"], ["time", "We can raise it over time"], ["help", "We’d need help funding it"]]]], "note": "Tell us what you have in mind", "foot": "Creative Neighborhoods is Pickathon’s nonprofit, a 501(c)(3)."},
       {"id": "part", "t": "Be part of it", "x": "Design, build, give, donate or sponsor.", "door": "Wants to be part of it", "qs": [["how", "How would you like to be involved? Pick any.", [["design", "Design or engineer"], ["build", "Build or make"], ["materials", "Give materials"], ["donate", "Donate to Creative Neighborhoods"], ["sponsor", "Sponsor a neighborhood"], ["crew", "Join a build crew"]], 1]], "note": "Tell us what you’re interested in", "foot": "Creative Neighborhoods is Pickathon’s nonprofit, a 501(c)(3)."}],
     "name": "Name", "email": "Email", "opt": "(optional)",
     "send": "Send", "need2": "Please add your name and email.", "badEmail": "Please check your email address.",
@@ -30,7 +30,7 @@ d['buildPage'] = {
     ["Businesses and private owners", "A patio, a stage, a gathering place you already need. You bring the budget."],
     ["Nonprofits and community groups with a budget", "It works the same way: a place your people will use for years."],
     ["Not sure who pays yet", "Tell us anyway. We can help line up a sponsor or community partner."]]},
-  "due": {"t": "Proposals for {year} are due Dec 15", "cta": "Start a project", "link": "How Creative Neighborhoods works", "page": "community"},
+  "due": {"t": "Final proposals for {year} are open now", "cta": "Start a project", "link": "How Creative Neighborhoods works", "page": "community"},
   "form": {
     "steps": [
       {"id": "kind", "q": "Who are you?", "o": [["biz", "A business or private owner"], ["np", "A nonprofit or community group"], ["pub", "A school or public agency"]]},

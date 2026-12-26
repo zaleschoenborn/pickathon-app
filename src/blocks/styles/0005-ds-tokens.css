@@ -13,10 +13,12 @@
   /* below the ground: page edges, empty frames */
   --ds-bg-media: #15110F;
   /* warm black: photo fades, halos, video wells */
-  --ds-line: #4A4245;
-  /* hairlines and dividers */
-  --ds-edge: #6A6163;
-  /* control borders at rest (chips, rows, icon buttons) */
+  --ds-line: #5A5254;
+  --ds-line-soft: #4F4749; /* faint divider inside a panel or list; softer than --ds-line */
+  --ds-line-strong: #8A8082; /* outline of a tappable row or tab on a panel; stronger than --ds-line */
+  /* the one border color (Ben's Figma, Zale Dec 10): hairlines, dividers */
+  --ds-edge: var(--ds-line);
+  /* same border color for controls at rest; kept as a second name so pages can say which job it does */
   /* text (all pass 4.5:1 on --ds-bg) */
   --ds-text: #F2EDE3;
   /* cream: primary text, icons */
@@ -26,19 +28,24 @@
   /* tertiary: credits, captions */
   --ds-text-on-gold: #2B2628;
   /* accents */
-  --ds-gold: #D6B54A;
-  /* picked fill, where-you-are underline */
-  --ds-gold-bright: #F2CF62;
-  /* Get tickets fill, primary button text */
-  --ds-gold-tint: rgba(214, 181, 74, .18);
+  --ds-gold: #F2CF62;
+  /* the one gold (Ben's Figma, Zale Dec 10): Get tickets fill, picked fill, where-you-are underline, gold text, Legend tag. Solid fill is still only for Get tickets */
+  --ds-gold-tint: rgba(242,207,98,.18);
+  /* class colors (Ben's set, Zale Dec 10; he may overrule after seeing them on a phone) */
+  --ds-class-discovery: #A9D38C;
+  --ds-class-deepcut: #7FD3EA;
+  --ds-class-legend: var(--ds-gold);
+  --ds-class-spare: #86526B;
+  /* plum: only if a page needs a fourth class color */
   --ds-error: #E58A6E;
   /* error icon and border ONLY */
-  --ds-hover: rgba(242, 237, 227, .10);
+  --ds-hover: rgba(242,237,227,.10);
   /* faint cream fill: hover, open, placeholders */
-  --ds-cream-edge: rgba(242, 237, 227, .88);
+  --ds-cream-edge: rgba(242,237,227,.88);
   /* type */
   --ds-font: "Bricolage Grotesque", system-ui, sans-serif;
   --ds-font-display: "Pickathon 2014", "Bricolage Grotesque", Impact, sans-serif;
+  --sans: var(--ds-font); /* Dec 19 (Zale: one shelf standard): pages that ask for "sans" get the house Bricolage, never the system font */
   --ds-fs-label: 14px;
   /* labels, buttons, chips, small print: 14 / 15 / 16 */
   --ds-fs-btn: 15px;
@@ -49,9 +56,10 @@
   /* card body: 19 / 20 / 21 */
   --ds-fs-sub: 20px;
   /* sub line under a section title: 20 / 21 / 24 */
-  --ds-fs-h3: 24px;
-  --ds-fs-h2: 32px;
-  --ds-fs-h1: 44px;
+  --ds-fs-h3: 22px;
+  /* headings use Ben's four steps only: 22 / 28 / 36 / 48 */
+  --ds-fs-h2: 28px;
+  --ds-fs-h1: 36px;
   --ds-lh-body: 1.45;
   --ds-lh-tight: 1.05;
   --ds-track-label: 1px;
@@ -68,14 +76,27 @@
   --ds-gutter: 20px;
   /* page side margin: 20 / 32 / 58 */
   /* shape and size */
-  --ds-r-chip: 4px;
-  /* square: choices and icon tools */
-  --ds-r-box: 6px;
-  /* cards, rows, message boxes */
+  --ds-r-chip: 8px;
+  /* small things: chips, inputs, tags */
+  --ds-r-media: 12px;
+  /* photos, video frames, tiles. Inside a card use calc(var(--ds-r-box) - the card padding), min 8px, so the curves run parallel */
+  --ds-r-box: 16px;
+  /* cards, panels, rows, message boxes */
   --ds-r-sheet: 12px;
+  --ds-r-drawer: 24px; /* the one drawer corner, top on phone, all round at 768+ */
   --ds-r-pill: 999px;
   /* round: actions only */
   --ds-target: 44px;
+  /* GLASS (Dec 19, Zale approved): one material for every floating card, docked bar, series bar and mini player */
+  --ds-glass-bg: rgba(36,31,33,.38);
+  --ds-glass-bg-strong: rgba(36,31,33,.62);
+  --ds-glass-filter: blur(28px) saturate(1.7);
+  --ds-glass-edge: inset 0 .5px 0 rgba(255,255,255,.3), inset 0 0 0 .5px rgba(255,255,255,.1);
+  --ds-glass-lift: 0 18px 40px rgba(0,0,0,.35);
+  --ds-glass-well: rgba(0,0,0,.22);
+  --ds-glass-well-line: rgba(255,255,255,.14);
+  --ds-r-glass: 26px;
+  --ds-fs-caps: 12px; /* letterspaced uppercase kickers and emblem names only (caps read larger); body text stays 14px+ */
   /* minimum tap target */
   --ds-btn-h: 50px;
   /* 50 phone and tablet, 56 desktop */
@@ -107,7 +128,7 @@
     --ds-fs-sub: 21px;
     --ds-gutter: 32px;
     --ds-fs-h2: 36px;
-    --ds-fs-h1: 52px;
+    --ds-fs-h1: 48px;
   }
 }
 
@@ -120,8 +141,8 @@
     --ds-gutter: 58px;
     --ds-btn-h: 56px;
     --ds-fs-h3: 28px;
-    --ds-fs-h2: 44px;
-    --ds-fs-h1: 64px;
+    --ds-fs-h2: 36px;
+    --ds-fs-h1: 48px;
   }
 }
 

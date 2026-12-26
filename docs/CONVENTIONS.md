@@ -42,8 +42,10 @@ this page wins.
 
 ## Branches, commits, deploys
 
-- Work on a branch named `design/<page>-<change>` (page owners) or `site-build/<change>`. Never commit to `gh-pages`
-  directly; Site Build merges and deploys.
+- Start from `main` on a branch named `design/<page>-<change>` (page owners) or `site-build/<change>`. Site Build merges it
+  into `main`. `gh-pages` holds only the finished site, written by `tools/publish/release.py`; never commit to it or branch
+  from it.
+- Never commit `index.html` or the code files in `pages/`: they are built, and `main` ignores them.
 - Commit messages say what changed and why, in plain words, and name the request that asked for it.
 - Every deploy passes the gates in the README, gets the next build number from `tools/stamp_build.py`, and is checked on the
   live site afterwards.

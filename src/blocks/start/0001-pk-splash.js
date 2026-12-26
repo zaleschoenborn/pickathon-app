@@ -30,8 +30,19 @@
   function set(p) {
     if (!done && bar) bar.style.width = Math.max(parseFloat(bar.style.width) || 0, p) + '%';
   }
+  var gated = 0;
   function finish() {
     if (done) return;
+    /* Dec 18 (Zale picked B, design_studio-492 item 4): after a deploy the saved copy is the old build until the version check (0230)
+       reloads onto the new one; that showed the old page for a split second. Hold this screen until the check answers (at most 2.5 s;
+       offline or slow answers count as current). If a newer build is loading, the screen stays up through the reload. */
+    var g = window.__pkVerOk;
+    if (!gated && g && g.then) {
+      gated = 1;
+      var go = function (r) { if (r !== true) finish(); };
+      Promise.race([g, new Promise(function (r) { setTimeout(function () { r(false); }, 2500); })]).then(go, function () { go(false); });
+      return;
+    }
     done = 1;
     if (nf.parentNode) nf.parentNode.removeChild(nf);
     set(100);
@@ -58,6 +69,9 @@
     var chk = function () {
       var f = d.querySelector('footer'),
         top = f ? f.getBoundingClientRect().top : 1e9;
+      /* Dec 17 (user_testing): full-screen pages (the Farm, Lineup, Watch, years, artists, Tickets, My Pickathon) hide the footer, so its
+         box sits at 0 and the wait ran its full 6 s: every shared link except Home sat on this screen ~7 s. A footer with no box is done. */
+      if (f && !f.getClientRects().length) top = 1e9;
       if (top > innerHeight * 0.8 || Date.now() - t1 > 6000) {
         clearInterval(w);
         requestAnimationFrame(finish);

@@ -5,17 +5,17 @@
   display: none;
 }
 
-html.pk-brw body:not(.pkpl-hood) #root#root#root#root#root#root:has(nav[aria-label="App"]) nav[aria-label="App"] {
+html.pk-brw[data-has~="tabs"]:not(pkz) body:not(.pkpl-hood) #root#root#root#root#root#root nav[aria-label="App"] {
   display: none !important;
 }
 
 /* pages without the header (The Farm map) keep their tabs */
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header {
   position: relative;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mnu {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-mnu {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -31,19 +31,19 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-m
   cursor: pointer;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mnu:focus-visible {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-mnu:focus-visible {
   outline: 2px solid #F2CF62;
   outline-offset: -2px;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Search the site"],
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Back"] {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Search the site"],
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Back"] {
   display: none !important;
 }
 
 /* Zale Nov 29: in a browser the browser's own back does Back; the installed app keeps its arrow */
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"] {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Pickathon home"] {
   position: static !important;
   transform: none !important;
   display: flex !important;
@@ -58,47 +58,32 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) heade
   border: 0 !important;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]>img {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Pickathon home"]>img {
   height: 40px !important;
   width: auto !important;
   margin: 0 !important;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]>span.pkp-mono,
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]+span {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Pickathon home"]>span.pkp-mono,
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root header button[aria-label="Pickathon home"]+span {
   display: none !important;
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mast {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-mast {
   display: block;
   white-space: nowrap;
   text-align: left;
-  font: 700 13px/1.2 "Bricolage Grotesque",system-ui,sans-serif !important;
+  font: 700 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif !important;
   letter-spacing: .01em;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mast>span {
+html.pk-brw[data-has~="tabs"]:not(pkz) body #root#root#root#root#root#root .pk-mast>span {
   display: block;
 }
 
 /* Lineup (Zale Nov 29): the year picker takes the dates' place; the logo stays as the way home */
 
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header:has(.pk-lnh-b) .pk-mast {
-  display: none !important;
-}
-
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header .pk-lnh-b {
-  position: static !important;
-  transform: none !important;
-  margin: 0 0 0 6px !important;
-}
-
-@media (max-width:379px) {
-  html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header .pk-lnh-b .pk-lnb-k {
-    display: none !important;
-  }
-}
 
 /* the menu sheet: four main pages on top */
 
@@ -111,7 +96,7 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) heade
 /* the menu sheet in a phone or tablet browser: four main pages on top (Nov 29, restored Dec 9) */
 .pl-sheet .pk-mmain {
   margin: 4px 0 18px;
-  border-top: 1px solid rgba(245, 239, 226, 0.14);
+  border-top: 1px solid rgba(245,239,226,.14);
 }
 .pl-sheet .pk-mmain button {
   display: flex;
@@ -121,16 +106,16 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) heade
   min-height: 64px;
   padding: 10px 4px;
   border: 0;
-  border-bottom: 1px solid rgba(245, 239, 226, 0.14);
+  border-bottom: 1px solid rgba(245,239,226,.14);
   background: transparent;
-  color: #f5efe2;
+  color: #F5EFE2;
   text-align: left;
   font: inherit;
   cursor: pointer;
 }
 .pl-sheet .pk-mmain svg {
   flex: none;
-  color: #d6b54a;
+  color: var(--ds-gold);
 }
 .pl-sheet .pk-mmain button > span:nth-child(2) {
   flex: 1;
@@ -144,14 +129,14 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) heade
   display: block;
   margin-top: 3px;
   font: 500 15px/1.3 'Bricolage Grotesque', system-ui, sans-serif;
-  color: rgba(245, 239, 226, 0.82);
+  color: rgba(245,239,226,.82);
 }
 .pl-sheet .pk-mm-c {
-  color: #d6b54a;
+  color: var(--ds-gold);
   font-size: 24px;
   line-height: 1;
 }
 .pl-sheet .pk-mmain button:focus-visible {
-  outline: 2px solid #f2cf62;
+  outline: 2px solid #F2CF62;
   outline-offset: -2px;
 }

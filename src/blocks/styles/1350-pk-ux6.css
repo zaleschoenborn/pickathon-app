@@ -42,7 +42,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   display: block !important;
   font-size: 30px !important;
   line-height: 1.05 !important;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-yrp .pk-rs.pk-t0:not(:has(.pk-sts)) figcaption>img.pk-tl {

@@ -99,7 +99,8 @@ const A = '<!--FIRST-SCREEN-->',
   const ci = s.indexOf(C1),
     cj = s.indexOf(C2);
   if (ci < 0 || cj < ci) throw new Error('FIRST-CSS markers not found in src/shell.html');
-  const cls = JSON.stringify({ h: crit.html, b: crit.body });
+  /* pk-brw is the phone-BROWSER mode: the headless capture is a browser, but the installed app must not get it baked in (start/0010 adds it for real browsers) */
+  const cls = JSON.stringify({ h: crit.html.replace(/\s*\bpk-brw\b/g, '').trim(), b: crit.body });
   s =
     s.slice(0, ci + C1.length) +
     '<style id="pk-first-css">' + crit.css.replace(/<\/style/gi, '') + '</style>' +

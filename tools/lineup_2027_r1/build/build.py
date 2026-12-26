@@ -1,5 +1,8 @@
 import shutil
 import json, base64, io, os, html, re, csv
+import sys as _sys_wd; _sys_wd.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import withdrawn as _wd; _wd.install()   # Copy's withdrawn subjects show no Copy or research text (copy_review-657)
+import atexit as _ax_wd; _ax_wd.register(_wd.report)
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -19,6 +22,8 @@ if os.path.exists(ROOT + 'ledger/video_status_live.csv'):
         _k = _vidkey(_q.get('video_url'))
         if _k: (_bad if _q.get('status') == 'not usable' else _ok).add(_k)
     _NOTUSE = _bad - _ok
+    if os.path.exists(ROOT + 'stream/not_pickathon_videos_dec23.csv'):   # Dec 23 (ds-1106): not filmed at Pickathon, never on the site
+        _NOTUSE |= {_q['youtube_id'] for _q in csv.DictReader(open(ROOT + 'stream/not_pickathon_videos_dec23.csv', encoding='utf-8-sig')) if _q.get('youtube_id')}
     _n0 = len(d['videos'])
     d['videos'] = [v for v in d['videos'] if str(v.get('vm') or v.get('id') or '') not in _NOTUSE]
     print('ledger: dropped %d site clips the Video Ledger marks not usable' % (_n0 - len(d['videos'])))
@@ -50,7 +55,7 @@ def _n(x):
     if x.startswith('the '): x = x[4:]
     return _re.sub(r'[^a-z0-9]', '', x)
 _CAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cap_colors.json')))  # caption color per year, sampled for 4.5:1 on that year's panel
-_CT = os.environ.get('PK_CLASS_TABLE', ROOT + 'class_table_nov30_v196.csv')  # r96: copy of the live table named by _catalogs/master/CLASS_TABLE_CURRENT.txt (v196, Dropbox server_modified 2026-12-01 04:43Z); refresh from the pointer every build
+_CT = os.environ.get('PK_CLASS_TABLE') or max(__import__('glob').glob(ROOT + 'class_table_*_v*.csv'), key=lambda f: int(re.search(r'_v(\d+)\.csv$', f).group(1)))   # Dec 23: the newest copied class table (copy of the one master/CLASS_TABLE_CURRENT.txt names; v207 now)   # Dec 21: v206, named by master/CLASS_TABLE_CURRENT.txt  # Dec 15 (design_lineup_watch audit): copy of the live table named by _catalogs/master/CLASS_TABLE_CURRENT.txt (v198)  # r96: copy of the live table named by _catalogs/master/CLASS_TABLE_CURRENT.txt (v196, Dropbox server_modified 2026-12-01 04:43Z); refresh from the pointer every build
 _IDX = {(_n(r['act']), r['year']): r for r in csv.DictReader(open(_CT, encoding='utf-8-sig'))}
 _M = {'Discovery': 'disc', 'Legend': 'leg', 'Deep cut': 'deep'}
 _ALIAS = {'shainbrendan': 'shainbrenden',   # one act, ART-001062; Lineup (re #90, Dec 1): Shain Brenden prints, Brendan is a WordPress typo
@@ -120,7 +125,7 @@ for _y, _bill in d['yearBill'].items():
         if not _r or _a.get('c'): continue
         _music = _r.get('lineup', '').strip() == 'Music'  # Artist Classification (Nov 20): classes and magnitudes only for lineup = Music
         # TODAY model: class (= class_today) + legend_flag_today + magnitude_dec. Never class_booking.
-        _k = 'leg' if _r.get('legend_flag_today', '').strip().lower() == 'yes' else _M.get(_r['class'].strip(), 'none')
+        _k = 'leg' if (_r.get('legend_flag_today', '').strip().lower() == 'yes' and _r['class'].strip() != 'Discovery') else _M.get(_r['class'].strip(), 'none')   # Dec 21 (Zale 09:25, and Nov 23 earned first): both flags keeps Discovery
         # BOOKING model: class_booking + legend_flag_booking + at_festival_magnitude_dec. Never class.
         _kb = 'leg' if _r.get('legend_flag_booking', '').strip().lower() == 'yes' else _M.get(_r['class_booking'].strip(), 'none')
         if not _music: _k = _kb = 'none'
@@ -140,7 +145,7 @@ d['yearBill']['2026'] = _top + [a for a in _b26 if a not in _top]
 _LAB = {'Discovery': 'Discovery', 'Legend': 'Legend', 'Deep cut': 'Deep cut'}
 for _r26 in d['yearReel'].get('2026', []):
     _row = _IDX.get((_n(_r26['n']), '2026'))
-    _lab = ('Legend' if _row.get('legend_flag_today','').strip().lower()=='yes' else _LAB.get(_row['class'].strip(), '')) if _row else ''
+    _lab = ('Legend' if (_row.get('legend_flag_today','').strip().lower()=='yes' and _row['class'].strip() != 'Discovery') else _LAB.get(_row['class'].strip(), '')) if _row else ''   # Dec 21: both flags keeps Discovery
     _g = (_r26.get('k') or '').split(' · ')
     _genre = _g[1] if len(_g) > 1 else ''
     _r26['k'] = (_lab + (' · ' + _genre if _genre and _lab else '')) if _lab else ''
@@ -162,14 +167,24 @@ def img(path, w=780, q=74, fmt='JPEG'):
     key = (path, w, fmt)
     if key in _cache:
         return _cache[key]
-    ext = 'png' if fmt == 'PNG' else 'jpg'
+    ext = {'PNG': 'png', 'WEBP': 'webp'}.get(fmt, 'jpg')
+    # Dec 25 (site_qa-29): the year posters and logos have a see-through background; saved as JPEG it came out as black and white blocks.
+    # They are laid on the year's own paper color first (a new name, so no visitor keeps the old copy).
+    _yart = _re.match(r'i/y(\d\d)-(?:poster|logo|circle)\.webp$', str(path)) if fmt == 'JPEG' else None
     _salt = ('|%d' % os.path.getsize(_src(path))) if str(path).startswith('ext/') else ''  # r33: a replaced ext/ file gets a fresh copy
+    if _yart: _salt += '|paper'
     name = 'img/%s.%s' % (hashlib.md5(('%s|%s|%s' % key + _salt).encode()).hexdigest()[:12], ext)
     if not os.path.exists(OUT + name):
         im = Image.open(_src(path))
         if fmt == 'PNG':
             im = im.convert('RGBA'); im.thumbnail((w, w * 3)); im.save(OUT + name, 'PNG', optimize=True)
+        elif fmt == 'WEBP':
+            im = im.convert('RGBA'); im.thumbnail((w, w * 3)); im.save(OUT + name, 'WEBP', quality=90, alpha_quality=95, method=6)
         else:
+            if _yart:
+                _yb = d['yearBrand'].get(('19' if _yart.group(1) == '99' else '20') + _yart.group(1)) or {}
+                im = im.convert('RGBA'); _pc = _yb.get('band') if _yart.group(1) == '12' else _yb.get('paper')   # 2012's art is pale: it sits on that year's brown, as on its badge
+                _bg = Image.new('RGBA', im.size, _pc or '#F2EDE3'); _bg.alpha_composite(im); im = _bg
             im = im.convert('RGB'); im.thumbnail((w, w * 3)); im.save(OUT + name, 'JPEG', quality=q, optimize=True, progressive=True)
     _cache[key] = name
     return name
@@ -214,7 +229,8 @@ for _r in csv.DictReader(open(_CT, encoding='utf-8-sig')):
     _t = [t for t in _t if t in TAGS15]
     if not _t: continue
     for _nm in (_r.get('act'), _r.get('lineup_act')):
-        if _nm: _TG.setdefault(_aslug(_nm), _t)
+        if _nm:   # Dec 11 (Zale: why no "If you like"?): "The Black Lillies" and "Black Lillies" are one act, so file the tags under both
+            _TG.setdefault(_aslug(_nm), _t); _TG.setdefault(_re.sub('^the', '', _aslug(_nm)), _t); _TG.setdefault('the' + _re.sub('^the', '', _aslug(_nm)), _t)
 def tags_of(n):
     return _TG.get(_aslug(n), [])
 def gp_n(n, fb=''):  # primary tag for a name, else the old one-word genre
@@ -383,6 +399,19 @@ def archive_clip(n, y):
         u = CLIPY.get((k, str(yy)))
         if u: return u
     return ''
+
+def _bold_beat(t, kd=''):
+    """Dec 20 (ds-889, master shelf_master_shakey_dec16): key words print bold: a record's title, quoted song titles, chart places."""
+    import re as _r2, html as _h2
+    out = _h2.escape(t or '', quote=False); keys = []
+    m = _r2.match(r"^([A-Z][^,]{1,60}?)(?:,| debuts| reached| reaches| is out| out on| released| RIAA| goes| went| certified)", t or '')
+    if m and len(m.group(1).split()) <= 8 and kd in ('rec', 'rank', 'record', 'album', 'origin', 'chart'): keys.append(m.group(1).strip())
+    keys += _r2.findall(r"[\u201c\"]([^\u201d\"]{2,60})[\u201d\"]", t or '')
+    keys += [x for x in _r2.findall(r"\bNo\. ?\d+\b", t or '')]
+    for k in sorted(set(keys), key=len, reverse=True):
+        ek = _h2.escape(k, quote=False)
+        if ek and ek in out and '<b>' + ek not in out: out = out.replace(ek, '<b>' + ek + '</b>', 1)
+    return out
 
 def year_clip(n, y):
     """r57: that year's song for the act, or nothing (never another year's recording)."""
@@ -950,30 +979,8 @@ barh = ''.join('<div class="br b%d">%s</div>' % (lv, ''.join('<i style="width:%d
 s1 = header('Lineup', 'Aug 5–8, 2027', back=False, chip='2027')
 # r60 (Zale, Nov 22 20:18): 2027 gets the same paper frame on desktop, with no logo yet: plum frame, the year's horizon on top, a gold printed border on the poster card
 P27 = {'paper': '#F2EDE3', 'ink': '#3B2935', 'light': '#E3B5CF', 'warm': '#F2CF62', 'stripe': ['#F2CF62', '#86526B', '#E3B5CF'], 'band': '#86526B'}
-# r80 (Zale, Nov 23 18:24, LOCKED): the 2027 preview page, until the lineup is out. Poster first (no photo hero): text left, the "?" seal
-# lockup and five rows of hidden names right; then "Wait, they played here?": Music Highlights as square cards, endless scroll,
-# magnitude order feathered and reshuffled each visit, a sticky bar (kind of music, Full archive, N of M bands) and one ticket card
-# after the first 24. Once the 2027 lineup is out, 2027 uses the same year template as 1999-2026 and this page retires.
-# Parts: s1_2027.html / .css / .js (cut from the locked mock m16). Card data comes live from ARCH_ALL below.
-_P27A = []
-for _r, (k, n, y, g, p, pos) in enumerate(ARCH_ALL):
-    if _canon(n) in _NONEADD: continue   # Dec 2: acts with no class stay in the Archive's Deep cuts shelf only, never on the 2027 proof wall
-    _ga = [t for t in (gall_n(n, g) or '').split('|') if t]
-    _gp = gp_n(n, g)
-    if _gp in _ga: _ga.remove(_gp); _ga.insert(0, _gp)
-    _cv = archive_clip(n, y); _q = act_queue(n, y)
-    _P27A.append({'r': _r, 'g': _ga or [''], 'img': img(p, 520) if p else '', 'pos': pos or '50% 40%', 'kc': 'k-' + k, 'k': KLAB[k], 'y': str(y), 'n': n,
-                  'a': _aslug(n), 'c': _cv or '', 'q': _q if _q.count(';;') else '',
-                  'l': _ALINES.get('%s|%s|%s' % (k, ''.join(c for c in _ud.normalize('NFD', n.lower()) if c.isalnum() and ord(c) < 128), y), '')})
 year_wall('')  # fills _YW
-# r81 (Zale, Nov 23 18:55): one 'Every lineup has its own page' card in the wall after 48 bands; the year on each card opens that year
-_YRS27 = _YW.split('</button>', 1)[1]  # every year but 2027
-_SHEET = ('<div class="sheet" id="p27-sheet" hidden><div class="sheet-in"><p>What kind of music do you love?</p><button class="on" data-g="">Every kind</button>%s</div></div>'
-          % ''.join('<button data-g="%s">%s</button>' % (E(t), E(t)) for t in TAGS15))
-s1 += (open(ROOT + 's1_2027.html').read().replace('@PICK', pick_html([{'id': 'music', 'label': 'Music', 'kinds': TAGS15, 'all': 'Every kind'}])).replace('@SEAL', img('ext/y27-seal.png', 950, fmt='PNG')).replace('<i id="p27-tot">459</i>', '<i id="p27-tot">%d</i>' % len(_P27A))
-       + '<style>%s</style>' % (open(ROOT + 's1_2027.css').read() + open(ROOT + 'pick.css').read()).replace('url(y27/rays2400.png)', 'url(%s)' % img('ext/y27-rays2400.png', 2400, fmt='PNG')).replace('url(y27/rays.png)', 'url(%s)' % img('ext/y27-rays2400.png', 2400, fmt='PNG'))
-       + '<script>%s</script>' % (open(ROOT + 'pick.js').read() + open(ROOT + 's1_2027.js').read()).replace('__YRS__', _YRS27.replace('`', '')).replace('__ALL__', json.dumps(_P27A, ensure_ascii=False).replace('</', '<\\/')))
-print('2027 preview wall: %d cards, %d with a song, %d with a blurb' % (len(_P27A), sum(1 for x in _P27A if x['c']), sum(1 for x in _P27A if x['l'])))
+# Dec 13 (Zale): the old 2027 preview page (s1_2027.html/.css/.js) is archived (_catalogs/archive/design_lineup_watch/old_lineup_s1_dec13/); the Lineup route shows s27 (season_page.py).
 
 P24 = d['yearBrand']['2024']
 # ---------- SCREEN 3: Geese ----------
@@ -1070,6 +1077,9 @@ def tile(a, y, P, photo):
             '<span class="yt-n" style="font-size:max(var(--lab),%.1fpx)">%s</span>%s</a>') % (_aslug(n), E(n), P['paper'], P['ink'], P['ink2'], P['band'], KLAB[k], fs, '<br>'.join(E(x) for x in lines), foot)
 
 YREEL = {}
+# Dec 21 (design_studio-988): past-summer hero photos swapped because no crop keeps the lead clear of the names. Each is another
+# same-year performance photo of that act from Photo Catalog's web copies (find_media_v1), checked by eye.
+_HSWAP = {(_canon('Wolf Parade'), '2016'): 'ext/hero_swaps/PHO-0003062.jpg'}
 _RF = json.load(open(ROOT + 'reel_focus.json'))
 # r66 (Copy Review copy_review-50, Nov 22): a three-line then -> now line for every Music act-year (473 that had none), from branch copy-review-nov22b data.json actYearLines
 _AYL = {}
@@ -1188,6 +1198,7 @@ def year_page(y):
         o = _n20.get(_canon(a['n'])) or _ov.get(a['n']) or _ovc.get(_canon(a['n'])) or {}
         rp = o.get('i') if (o.get('i') and loc(o['i']) and 'poster' not in o['i']) else ''
         p = rp or ph(a) or ARCHF.get((_canon(a['n']), y), '')
+        if (_canon(a['n']), str(y)) in _HSWAP: p = _HSWAP[(_canon(a['n']), str(y))]   # Dec 21 (design_studio-988): a hero photo that can't be cropped, swapped for another same-year set photo
         _ov20 = (o.get('v') or '') if (o.get('v') or '').split('&')[0] in YURLS.get(y, ()) or _canon(a['n']) in _n20 else ''
         clip = _ov20 or year_clip(a['n'], y)
         if _canon(a['n']) in _seen: continue
@@ -1360,6 +1371,12 @@ def year_page(y):
     return h
 
 YP = {y: year_page(y) for y in YEARS}
+# Dec 11 (Zale 16:18): past summers become seasons (season_page.py); 1999-2005 keep the old page for now
+exec(open(ROOT + 'season_page.py', encoding='utf-8').read())
+for _y in YEARS:
+    if int(_y) >= 2006: YP[_y] = season_page(_y)
+YP['2010'] = _re.sub(r'>T M(odel Ford|ODEL FORD)<', r'>T-M\1<', YP['2010'])   # the hyphen is part of his name (copy_review-666); shown words only, ids and links keep the lineup's spelling
+S27 = lineup27_page('2026')   # Dec 11 19:17: the 2027 Lineup prototype on the stand-in year
 
 # ---------- early-year artist: Greg Brown 2006 ----------
 P06 = d['yearBrand']['2006']
@@ -1399,7 +1416,7 @@ page = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
         '<button data-s="s3">Artist: Geese</button><button data-s="s6">Artist: Greg Brown</button></div>'
         '<div class="phone"><main id="s1" class="screen">%s</main>%s<main id="s3" class="screen" hidden>%s</main><main id="s6" class="screen" hidden>%s</main>%s</div>'
         '<script>%s</script></body></html>') % (FONTS, CSS, ''.join('<option value="y%s">%s</option>' % (y, y) for y in YEARS), s1,
-        ''.join('<main id="y%s" class="screen" hidden>%s</main>' % (y, YP[y].replace('@Y@', y)) for y in YEARS), s3, s6, TABBAR, JS)
+        ''.join('<main id="y%s" class="screen" hidden>%s</main>' % (y, YP[y].replace('@Y@', y)) for y in YEARS) + '<main id="s27" class="screen" hidden>%s</main>' % S27, s3, s6, TABBAR, JS)
 
 # ---------- every artist page, one template (Nov 20 2026) ----------
 import re as _re
@@ -1494,12 +1511,24 @@ _SOC_ICON = {
  'SoundCloud': _SVG % '<path d="M3 16v-3M6 16v-5M9 16V9M12 16V7.5c3.5-1 6.5 1.2 6.5 4.5h1a2 2 0 0 1 0 4z"/>',
  'X': _SVG % '<path d="M4 4l16 16M20 4L4 20"/>',
 }
+try: _SOCJ = json.load(open(os.path.abspath(ROOT + '../../../lx/social.json'), encoding='utf-8'))
+except Exception: _SOCJ = {}
+def _soc_sp(name):
+    """the act's Spotify artist url from the social links master, when the WordPress record has none"""
+    for _pl, _u in _SOCJ.get(_slug(name), []):
+        if _pl == 'spotify' and 'open.spotify.com/artist/' in _u: return _u.split('?')[0]
+    return ''
 def _follow(name, yr, slug=''):
     """r88 (Zale, Nov 24 07:46): Follow and listen: the act's own links (WordPress artist record for now; Artist Classification to fill the
     rest) and a few facts. Shows only what exists."""
     a = _ART_BY_NAME.get(_slug(name)) or {}
     links = []
     if a.get('sp'): links.append(('https://open.spotify.com/artist/' + a['sp'], 'Spotify'))
+    # Dec 21 (design_studio-1039, Zale: one pattern, no exceptions): links the WordPress record lacks come from the social links master
+    # (lx/social.json), so every entry to an act's notes gets the same Listen and Follow
+    for _pl, _u in _SOCJ.get(_slug(name), []):
+        _lb = 'Spotify' if _pl == 'spotify' else _soc_label(_u)
+        if _u.startswith('http') and _lb not in [l for _, l in links] and _u not in (a.get('x') or []): links.append((_u, _lb))
     order = ['Website', 'Instagram', 'Bandcamp', 'YouTube', 'TikTok', 'SoundCloud', 'X', 'Facebook']
     xs = sorted(((u, _soc_label(u)) for u in (a.get('x') or []) if u.startswith('http')), key=lambda t: order.index(t[1]) if t[1] in order else 99)
     seenl = set(l for _, l in links)
@@ -1626,6 +1655,41 @@ def _lrepeat(r, stok):
 # ledger/career_points.csv. Copy Review's liner points join them; one that says the same thing in the same year is dropped.
 # Each point carries a rank so the page keeps the best few in each stretch between visits.
 def _nk(s): return _re.sub(r'[^a-z0-9]', '', (s or '').lower())
+# Dec 15 (Zale approved the final shelf 10:45, design_studio-272/-277): Copy Review writes every word of an act's notes in one table
+# (hook, before/after ledger, story, a bold line per visit, timeline beats). Where an act has a row, the notes are built from it alone.
+_SHC = {}
+_SHLU = None
+import glob as _glob
+_SHA = {}
+for _shf in sorted(_glob.glob(ROOT + 'stream/shelf_copy_*.csv'))[-1:]:   # Dec 25: only Copy's newest file, so a row Copy takes out is gone
+    for _r in csv.DictReader(open(_shf, encoding='utf-8-sig')):
+        if not _r.get('hero_short') or _r.get('tier') == 'after': continue   # tier "after" = timeline lines only (copy_review-671); no page layout from it
+        if _r.get('act'): _SHC[_nk(_r['act'])] = _r
+        for _a in (_r.get('art_id') or '').split(';'):
+            if _a.strip(): _SHA[_a.strip()] = _r
+# Dec 15 (copy_review-190, Project rule 8): join Copy's rows on the ART, through the shared name lookup; the name is only the fallback
+_LKA = {}
+for _r in csv.DictReader(open(ROOT + 'stream/ART_NAME_LOOKUP_v1.csv', encoding='utf-8-sig')):
+    if (_r.get('ambiguous') or '').strip() or not _r.get('art_id'): continue
+    for _k in {_nk(_r.get('name_as_written')), _nk(_r.get('key'))}:
+        if _k: _LKA.setdefault(_k, _r['art_id'].strip())
+# Dec 18 (copy_review-235): Copy's new story fields (story_closed / p2 / p3) ride in stream/shelf_story_*chunk*.csv, one file per chunk, keyed by ART; the newest chunk wins.
+# They replace the older story in the shelf (closed paragraph first, then Read more); the same words ride in lx/tl/<ART>.json as `story`.
+_CHST = {}
+# Dec 19 (copy_review): Copy keeps ONE live story file (work/copy_review/shelf/shelf_story_live_dec19_draft1.csv, via CURRENT.md), staged here as
+# stream/shelf_story_live.csv on every build. When it is present it is the only story source; the old chunk files are a fallback only.
+_STF = [ROOT + 'stream/shelf_story_live.csv'] if os.path.exists(ROOT + 'stream/shelf_story_live.csv') else sorted(_glob.glob(ROOT + 'stream/shelf_story_*chunk*.csv'))
+for _shf in _STF:
+    for _r in csv.DictReader(open(_shf, encoding='utf-8-sig')):
+        _t = '\n'.join(x_.strip() for x_ in (_r.get('story_closed'), _r.get('story_p2'), _r.get('story_p3')) if (x_ or '').strip())
+        if _r.get('art_id') and _t: _CHST[_r['art_id'].strip()] = _t
+def _shc(name, slug=''):
+    for k_ in (_nk(name), _nk(slug), _nk(_re.sub('^the', '', _nk(slug)))):
+        a_ = _LKA.get(k_)
+        if a_ and a_ in _SHA:
+            r_ = _SHA[a_]
+            return dict(r_, story=_CHST[a_]) if a_ in _CHST else r_
+    return _SHC.get(_nk(name))
 _ATL = {}
 _CPF = ROOT + 'ledger/career_points.csv'
 _CPOFF = {'award_won': '-10', 'award_nom': '-10', 'list': '-12', 'after': '-10', 'award': '-10', 'chart': '-12'}
@@ -1847,6 +1911,50 @@ for _o in json.load(open(ROOT + 'cd_tracks.json', encoding='utf-8')) if os.path.
     for _kk in {_slug(_o['a']), _slug(_o['id'].replace('-', ' '))}:
         _CDT.setdefault(_kk, []).append(_o)
 _SETGAPS = []
+# Dec 10 (Zale: the Womack Sisters' Curation set was missing): set tiles read the live master schedule (Lineup's schedule_all_years, the
+# CURRENT.md copy, ext/schedule/), so every set they played shows, a Curation happy hour included; Copy Review's sets line is only the fallback
+# Dec 11 (Photo Catalog -183/-186/-190): one picked photo per set tile, 4:5 crops, keyed act|year|stage; kind=set is from that set,
+# kind=other is the act's best photo from the same summer when no frame of the set exists
+_PCSET = {}
+_PCAY = {}   # Dec 11: Photo Catalog's act-year portraits (not from a stage set), Zale's portraits-only fallback
+def _pcn(x): return _re.sub(r'\b(the|stage)\b', '', (x or '').lower()).replace(' ', '').strip()
+if os.path.exists(ROOT + 'ext/settiles/set_tile_photos_dec11.csv'):
+    for _r in csv.DictReader(open(ROOT + 'ext/settiles/set_tile_photos_dec11.csv', encoding='utf-8')):
+        if os.path.exists(ROOT + 'ext/settiles/%s.jpg' % _r['pho_id']):
+            if _r['kind'].startswith('actyear_'): _PCAY.setdefault((_pcn(_r['act']), _r['year']), 'ext/settiles/%s.jpg' % _r['pho_id']); continue
+            _PCSET[(_pcn(_r['act']), _r['year'], _pcn(_r['stage']))] = ('ext/settiles/%s.jpg' % _r['pho_id'], _r['kind'])
+# Dec 19 (ds-567/571, photo_catalog-413/415): tiles and hero from Photo Catalog's artist_photos (slot=set rank 1 = the tile pick, slot=portrait rank 1 = the hero), web copies named by PHO id
+_AP = {}; _APP = {}; _CROP = {}
+# Dec 25: the web copies in ext/tilepho are not kept with the code. A photo already published keeps its picture through tilepho_names.json
+# (PHO id -> the file in img/, by width), so a build on a computer without the folder picks the same photos instead of older ones.
+_TPN = json.load(open(ROOT + 'tilepho_names.json')) if os.path.exists(ROOT + 'tilepho_names.json') else {}
+def _tph(pho, w):
+    f_ = _TPN.get(pho, {}).get(str(w))
+    if f_ and os.path.exists(OUT + 'img/' + f_): return 'img/' + f_
+    return img('ext/tilepho/%s.jpg' % pho, w) if os.path.exists(ROOT + 'ext/tilepho/%s.jpg' % pho) else ''
+_apf = ROOT + '../../../work_ap/artist_photos_ALL.csv'
+_apf = os.environ.get('PK_ARTIST_PHOTOS', '/mnt/user-data/uploads/All Pickathon Photos--_catalogs/work/photo_catalog/artist_photos/artist_photos_ALL.csv')
+_crf = os.environ.get('PK_PHOTO_CROP', '/mnt/user-data/uploads/All Pickathon Photos--_catalogs/work/photo_catalog/site_scores_dec06/photo_crop_v1_draft1.csv')
+if os.path.exists(_apf):
+    for _r in csv.DictReader(open(_apf, encoding='utf-8-sig')):
+        if not _tph(_r['pho_id'], 520 if _r['slot'] == 'set' else 1000): continue
+        if _r['slot'] == 'set': _AP.setdefault((_r['art_id'], _r['year']), []).append((int(_r['rank'] or 9), _r['pho_id'], _r['place']))
+        elif _r['slot'] == 'portrait': _APP.setdefault(_r['art_id'], []).append((int(_r['rank'] or 9), _r['pho_id']))
+if os.path.exists(_crf):
+    for _r in csv.DictReader(open(_crf, encoding='utf-8-sig')):
+        _CROP.setdefault(_r['pho_id'], {})[_r.get('shape') or ''] = '%s%% %s%%' % (_r.get('focus_x') or '50', _r.get('focus_y') or '35')
+def _crop(pho, want):
+    c_ = _CROP.get(pho) or {}
+    for k_ in ((want, 'tall', 'card') if want == 'tall' else (want, 'wide', 'card')):
+        if k_ in c_: return c_[k_]
+    return '50% 35%'
+_PHO_OF = {}
+_SCHED = {}
+_scf = sorted(_gl.glob(ROOT + 'ext/schedule/schedule_all_years_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
+if _scf:
+    for _r in csv.DictReader(open(_scf[-1], encoding='utf-8-sig')):
+        if (_r.get('status') or '').strip().lower() in ('cancelled', 'canceled', 'duplicate') or (_r.get('duplicate_of') or '').strip(): continue
+        _SCHED.setdefault(str(_r['Year']), []).append(_r)
 _SETPH = json.load(open(ROOT + 'set_photos.json', encoding='utf-8')) if os.path.exists(ROOT + 'set_photos.json') else {}
 def art_page(slug, ap, pid=None):
     global _CURART
@@ -1968,7 +2076,7 @@ def art_page(slug, ap, pid=None):
         if (_kd[0] or _kd[1]) and _kd in _seenv: continue  # r101: the same song and place posted twice (YouTube and Vimeo, or a RAW copy) shows once
         _seenv.add(_kd); _seenv.add(u_.split('&')[0]); _vy.append((u_, sg_, _songs2(sg_)))
     # r102 (Zale, Nov 24 13:23): a full set shows when it is approved (A Concert A Day, or a band-approved mix) or has a start time
-    fulls_all = [v for v in d['videos'] if _slug(v.get('a') or '') in (_slug(name), _ks) and (v.get('f') or v.get('cad') or 'full set' in str(v.get('s', '')).lower()) and _vurl(v) and (v.get('cad') or v.get('t') or 'approved' in str(v.get('sp', '')).lower())]
+    fulls_all = [v for v in d['videos'] if _slug(v.get('a') or '') in (_slug(name), _ks) and (v.get('f') or v.get('cad') or 'full set' in str(v.get('s', '')).lower()) and _vurl(v) and (v.get('cad') or 'approved' in str(v.get('sp', '')).lower())]   # Dec 12 (Zale): a start time no longer clears a full set; A Concert A Day or a band-approved mix only
     _used_ph, _cards = set(), []
     def _card(th, clip, top, sub, cls=''):
         thh = ('<img loading="lazy" src="%s" alt="">' % th) if th else '<span class="wk-n">%s</span>' % _icn
@@ -2257,8 +2365,8 @@ for _nm, _s, _ys in _ARC['names']:
     _ARC['visits'][_s] = _vs
 # Series: shows from the Video Ledger (series_name), most watched first; old place names wait for Festival History's roll-up
 _SER_LU = {'Spoken': 'words', 'Imagine': 'words', 'Laugh': 'comedy', 'Seriously?': 'comedy'}   # Dec 5: Family program held (its videos are mislabeled bands; Video Catalog row)
-_SER_MUSIC = ['A Concert A Day', 'Live and Breathing', 'KEXP at Pickathon', 'Slab Sessions', 'Pumphouse Sessions', 'Edge Sessions', 'On The Farm Sessions',
-              'Luna Sessions', 'Old Growth Sessions', 'Logging Road Sessions', 'Natural Beardy Sessions', 'Curation Series']
+_SER_MUSIC = ['A Concert A Day', 'Live and Breathing', 'Bunny Glade', 'Slab Sessions', 'Pumphouse Sessions', 'Edge Sessions', 'On The Farm Sessions',
+              'Luna Sessions', 'Old Growth Sessions', 'Natural Beardy Sessions', 'Curation Series']
 _VTH = {}; _VW = {}
 for _v in d['videos']:
     _u = _vurl(_v).split('&')[0] if _vurl(_v) else ''
@@ -2267,7 +2375,21 @@ _ser = {}
 _VST = {_q['vid']: _q['status'] for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + 'ledger/video_status_live.csv') else {}   # Dec 5 (Zale: be discerning): the live Video Ledger status (primary / good / unchecked / not usable)
 _VL = {_q['vid']: _q for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + 'ledger/video_status_live.csv') else {}
 _VSW = {_k: _VL[_q['same_as_vid']]['video_url'] for _k, _q in _VL.items() if _q['status'] == 'good' and _q.get('same_as_vid') in _VL and _VL[_q['same_as_vid']]['status'] == 'primary' and _VL[_q['same_as_vid']]['video_url'] and _VL[_q['same_as_vid']]['video_url'] != _q['video_url']}
+_VHF = ROOT + 'stream/vimeo_unlisted_hashes_dec22.csv'   # Dec 22 (Zale 22:14): 288 public Vimeo videos set unlisted; hashes laid over the index
+_VHASH = {_q['vimeo_id']: _q['hash'] for _q in csv.DictReader(open(_VHF, encoding='utf-8-sig'))} if os.path.exists(_VHF) else {}
+def _vfx(u):
+    _m = _re.match(r'https?://(?:www\.)?vimeo\.com/(\d+)/?$', (u or '').strip())
+    return 'https://vimeo.com/%s/%s' % (_m.group(1), _VHASH[_m.group(1)]) if _m and _m.group(1) in _VHASH else u
+for _k in _VSW: _VSW[_k] = _vfx(_VSW[_k])
+_Y2F = ROOT + 'stream/yt_to_vimeo_dec23.csv'
+_Y2V = {_q['yt_vid']: _q for _q in csv.DictReader(open(_Y2F, encoding='utf-8-sig'))} if os.path.exists(_Y2F) else {}
+_NPF = ROOT + 'stream/not_pickathon_videos_dec23.csv'
+_NOTPK = {_q['vid'] for _q in csv.DictReader(open(_NPF, encoding='utf-8-sig'))} if os.path.exists(_NPF) else set()   # Dec 23 (ds-1106): not filmed at Pickathon
 for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='utf-8-sig')):
+    if _r['vid'] in _NOTPK: continue
+    if _r.get('video_url') and _vfx(_r['video_url']) != _r['video_url']: _r['video_url'] = _vfx(_r['video_url']); _r['platform_privacy'] = 'unlisted'
+    _q = _Y2V.get(_r['vid'])
+    if _q and _r.get('platform') == 'YouTube': _r['video_url'] = _q['vimeo_url']; _r['platform'] = 'Vimeo'; _r['platform_privacy'] = _q['vimeo_privacy']   # Dec 23 (Zale 00:30): same video on Vimeo plays from Vimeo
     if _VST.get(_r['vid']) == 'not usable': continue
     _sw = _VSW.get(_r['vid'])   # Dec 6 (video_catalog-49/-50): a YouTube copy whose same-as twin is the primary (Vimeo) copy plays the twin
     if _sw: _r = dict(_r); _r['_thu'] = _r['video_url']; _r['video_url'] = _sw
@@ -2367,7 +2489,681 @@ if STREAM_HOME:
         _keep = _L[46:67] + _L[177:183] + _L[198:264] + _L[267:276]   # the 4:5 card (.ov), the open act, the timeline, the Dec 4 card tune
         return '\n/* the act timeline, from arc.css (round 11) */\n' + '\n'.join(x.replace('#arc ', '#arc .sx-tlv ') for x in _keep if '.ar-yrs' not in x and '.ar-grid' not in x) + '\n'
     _SD, _SS = _stream.build(_ARC, _CT, big=_sbig, has_page=set(ARTISTS), imgfn=_simg)
+    # Dec 21 (Zale 09:15, video_catalog-195): Home's Watch Discoveries list was a frozen 40-row file. It is now written each build
+    # from the Discoveries channel itself: one episode per act, biggest today first (the channel's own 'top' order), every act.
+    try:
+        def _du(u): return 'https://www.youtube.com/watch?v=' + u[1:] if u[:1] == 'Y' else ('https://vimeo.com/' + u[1:] if u[:1] == 'V' else u)
+        def _di(im):
+            if not im: return ''
+            if im[:2] == 'y:': return 'https://i.ytimg.com/vi/' + im[2:] + ('.jpg' if '/' in im else '/maxres2.jpg')
+            return im if '/' in im else 'tools/lineup_2027_r1/img/' + im
+        _dc = next(c for c in _SD['ch'] if c['id'] == 'disc'); _DL = []
+        for _i in _dc['top']:
+            _e = _SD['e'][_i]; _a = _e[1] or (_SD['ar'][_e[8]][0] if _e[8] is not None and _e[8] >= 0 else '')
+            _vn = _SD['sh'][_e[7]]['t'] if _e[7] is not None and _e[7] < len(_SD['sh']) else ''
+            _DL.append({'u': _du(_e[0]), 'c': ' · '.join(x for x in (_a, _e[2], 'Pickathon ' + str(_e[3])) if x), 'k': None, 'a': _a, 's': _e[2] or '',
+                        'y': _e[3], 'th': _di(_e[5]), 'po': _e[6] or '', 'ep': 0, 'vn': '' if _vn == '_' else _vn, 'si': '', 'vid': ''})
+        json.dump(_DL, open(os.path.abspath(ROOT + '../../../lx/discoveries_list.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        print('discoveries_list.json: %d acts' % len(_DL))
+        # Dec 21 (Zale 17:14): Home's band IS the Discoveries series, so a Home tap opens there, not in the song's own series
+        json.dump({'t': _dc['t'], 'sub': _dc.get('sub', ''), 'im': _di(_dc.get('im', '')), 'po': _dc.get('po', ''), 'n': len(_DL)},
+                  open(os.path.abspath(ROOT + '../../../lx/discoveries_series.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception as _x: print('discoveries_list.json not written:', _x)
     _sj = json.dumps(_SD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    # Dec 10 (Zale): the artist player and the "More from <series>" swap read one compact file: every Watch episode with its show and artist,
+    # the shows' lines and season texts, the A Concert A Day full sets, and each act-year's story opening (the year text on the season card).
+    _SERM = {'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Sessions': 'pumphouse', 'On The Farm Sessions': 'on_the_farm', 'Seriously?': 'seriously', 'Spoken': 'spoken',
+             'Old Growth Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn',
+             'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage',
+             'Bunny Glade': 'bunny_glade', 'Luna Sessions': 'luna', 'Curation Series': 'curation', 'Laugh': 'laugh', 'Imagine': 'imagine', 'Paddock': 'paddock', 'Cherry Hill': 'cherry_hill', 'Grove': 'grove', 'Windmill': 'windmill'}   # Dec 19 (ds-590): vector marks
+    def _serico(k_):   # gold vector mark (no black box) when Artwork has one, else the old PNG
+        g_ = 'tools/lineup_2027_r1/img/series_svg/gold/%s.svg' % k_
+        return g_ if os.path.exists(REPO + g_) else 'tools/lineup_2027_r1/img/series/%s-icon.png' % k_
+    _war, _wmap = [], {}
+    def _wa(i):
+        if i is None or i < 0 or i >= len(_SD['ar']): return -1
+        if i not in _wmap: _wmap[i] = len(_war); _war.append([_SD['ar'][i][0], _SD['ar'][i][1]])
+        return _wmap[i]
+    _EN = _SD.get('en') or []
+    _we = [[e_[0], e_[2], e_[3], e_[7], _wa(e_[8]) if isinstance(e_[8], int) else -1, e_[5], e_[6], (e_[9] if len(e_) > 9 and e_[9] != '_' else (_SD.get('arch') or {}).get(e_[0], ''))] for e_ in _SD['e']]
+    for _k_, _r_ in enumerate(_we): _r_.append(_EN[_k_] if _k_ < len(_EN) else 0)   # Dec 18: episode number (ds-540)
+    _drop = set(k_ for k_, r_ in enumerate(_we) if r_[4] >= 0 and _war[r_[4]][0] == 'Robbie Parker' and _SD['sh'][r_[3]]['t'] == 'Woods Stage')   # Dec 19 audit: Robbie Parker is a literary reading (LCT-D008), not a Woods Stage music episode
+    for k_, r_ in enumerate(_we):
+        if r_[1] in ('Fest',): r_[1] = ''   # Dec 19 audit: 'Fest' is a title fragment of 'Fest - On The Farm', not a song
+    _we = [r_ for k_, r_ in enumerate(_we) if k_ not in _drop]
+    print('watch audit: dropped %d non-music episodes' % len(_drop))
+    _we.sort(key=lambda r_: (r_[3], r_[2], r_[-1] or 9999))   # one season order (stable: show, year, n)
+    _wf = []
+    _anm = {}
+    for i_, a_ in enumerate(_SD['ar']): _anm.setdefault(a_[0], i_)
+    for f_ in (_SD.get('fulls') or _SD.get('acad') or []):   # Dec 11: every usable full set (fulls), A Concert A Day as before when absent
+        if f_[1] in _anm: _wf.append([f_[0], _wa(_anm[f_[1]]), f_[2], f_[3], f_[4]] + ([f_[5]] if len(f_) > 5 else []))
+    _wsh = [{'t': s_['t'], 'si': _serico(_SERM[s_['t']]) if s_['t'] in _SERM else '', 'ln': s_.get('ln', ''), 'sea': s_.get('sea') or {}} for s_ in _SD['sh']]
+    # Dec 22 (design_studio-1048): Copy's approved series stories (series_story_dec21_draft1.csv, copied to stream/series_story_live.csv)
+    # ride on each show as st; the player shows them under Read more. Matched on the series name, then minus " Sessions" / " Stage".
+    try:
+        _SST = {}
+        for r_ in csv.DictReader(open(ROOT + 'stream/series_story_live.csv', encoding='utf-8-sig')):
+            if r_.get('series_story') and not r_.get('season'): _SST[r_['series_key'].strip().lower()] = r_['series_story'].strip()
+        def _sst(t):
+            k = t.lower()
+            return _SST.get(k) or _SST.get(k.replace(' sessions', '')) or _SST.get(k.replace(' stage', '')) or _SST.get(k + ' sessions') or _SST.get(k + ' stage') or ''
+        _nst = 0
+        for s_ in _wsh:
+            st_ = _sst(s_['t'])
+            if st_: s_['st'] = st_; _nst += 1
+        print('series stories joined: %d of %d (%s)' % (_nst, len(_SST), ', '.join(sorted(k for k in _SST if not any(_sst(x['t']) == _SST[k] for x in _wsh)))))
+    except Exception as _x: print('series stories not joined:', _x)
+    _wyt = {}
+    for (_ks_, _y_), _r_ in _STORIES.items():
+        _t_ = (_r_.get('story') or '').strip()
+        if _t_: _wyt['%s|%s' % (_ks_, _y_)] = _re.split(r'(?<=[.!?])\s', _t_, 1)[0][:260]
+    _wcov = {r_[0]: r_[1] for r_ in _SD.get('yrs', [])}
+    json.dump({'sh': _wsh, 'ar': _war, 'e': _we, 'f': _wf, 'yt': _wyt, 'cov': _wcov, 'line': {a_[1]: a_[2] for a_ in _SD['ar'] if a_[2]}},
+              open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('watch_eps.json: %d episodes, %d artists, %d full sets' % (len(_we), len(_war), len(_wf)))
+
+    # Dec 10 (Zale, picked "new one-page-per-artist"): each act with Watch video gets ONE page: the photo up top (the existing hero), the liner-notes
+    # line with a card per Pickathon summer, one tile per set or session (the full set inside its year), follow, "If you like", and the 2027 closing line.
+    def wiurl_py(im):
+        if not im: return ''
+        if im[:2] == 'y:': return 'https://i.ytimg.com/vi/' + im[2:] + ('.jpg' if '/' in im[2:] else '/maxres2.jpg')
+        return im if '/' in im else 'tools/lineup_2027_r1/img/' + im
+    _MON_ = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    _TIER_ = ['Clubs', 'Halls', 'Theaters', 'Amphitheaters', 'Arenas']
+    _TIW_ = [2.5, 4.5, 7, 10, 14]
+    def _km_(k):
+        m_ = _re.match(r'^(\d{4})(?:-(\d{2}))?', k or '')
+        return (int(m_.group(1)) * 12 + (int(m_.group(2)) - 1 if m_.group(2) else 6)) if m_ else 0
+    def _dfmt_(dt):
+        m_ = _re.match(r'^(\d{4})(?:-(\d{2}))?', dt or '')
+        return ((_MON_[int(m_.group(2)) - 1] + ' ') if m_ and m_.group(2) else '') + (m_.group(1) if m_ else '')
+    _AWARD_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.2 6.6 19.3l1.2-6L3.3 9.1l6.1-.7z" fill="currentColor"/></svg>'
+
+    _AP2_STORY, _AP2_ORD, _AP2_FSV, _AP2_AUDIT = {}, {}, {}, []
+    _GEN2 = {'stage', 'barn', 'the', 'session', 'sessions', 'pickathon', 'at', 'on', 'of'}
+    def _w2(s): return {w for w in _re.findall(r'[a-z]+', (s or '').lower()) if w not in _GEN2}
+    _SESS = _re.compile(r'Session|KEXP|Series|Live and Breathing|Curation|Seriously|My Pickathon|Imagine', _re.I)
+    def _ap2_story(old):
+        """the artist's story as Copy Review wrote it, split where it reaches Pickathon (the old one-year page's rail): paragraphs before and after"""
+        i_ = old.find('<div class="tl-rail">')
+        if i_ < 0: return None
+        j_ = old.find('<aside', i_); j_ = j_ if j_ > 0 else old.find('</section>', i_)
+        seg = old[i_:j_]; k_ = seg.find('<div class="tl-pk"')
+        my = _re.search(r'<p class="tl-y">Pickathon (\d{4})</p>', seg)
+        bp = lambda t_: [p_ for p_ in _re.findall(r'<p class="body"[^>]*>(.*?)</p>', t_, _re.S) if p_.strip()]
+        return {'y': my.group(1) if my else '', 'pre': bp(seg[:k_]) if k_ >= 0 else [], 'post': bp(seg[k_:]) if k_ >= 0 else bp(seg)}
+    _PAL = {'mountain view': 'Mt Hood Stage', 'fir meadows': 'Mt Hood Stage', 'mountain stage': 'Mt Hood Stage', 'mt. view': 'Mt Hood Stage', 'mt view': 'Mt Hood Stage', 'mt hood stage': 'Mountain View Fir Meadows',
+            'cabaret': 'Starlight Stage', 'workshop barn': 'Lucky Barn', 'lucky barn': 'Workshop Barn', 'treeline': 'Treeline Stage'}
+    def _place_icon(place):
+        _pl = place.lower().strip(); _pl2 = _re.sub(r'\s+stage$', '', _pl)
+        place = place + ' ' + (_PAL.get(_pl) or _PAL.get(_pl2) or next((v_ for k_, v_ in _PAL.items() if k_ in _pl), ''))
+        w = _w2(place)
+        if not w: return ''
+        for s_ in _wsh:
+            if s_['si'] and not _SESS.search(s_['t']) and (_w2(s_['t']) & w): return s_['si']
+        for s_ in _wsh:   # a place that is also a session's home (the Edge, the Pumphouse) wears that session's icon
+            if s_['si'] and (_w2(s_['t']) & w): return s_['si']
+        return ''
+    def _place_name(place):
+        w = _w2(place)
+        for s_ in _wsh:
+            if not _SESS.search(s_['t']) and w and _w2(s_['t']) == w: return s_['t']
+        return place
+    _SS_CACHE = {}
+    def _same_shot(p1, p2):
+        """Dec 18: True when two local images show the same shot (ORB feature match), however each is cropped."""
+        k_ = (p1, p2) if p1 < p2 else (p2, p1)
+        if k_ in _SS_CACHE: return _SS_CACHE[k_]
+        r_ = False
+        try:
+            import cv2
+            fs_ = []
+            for p_ in (p1, p2):
+                if p_ not in _SS_CACHE:
+                    im_ = cv2.imread((REPO + 'tools/lineup_2027_r1/' + p_) if p_.startswith('img/') else (REPO + p_), 0)
+                    if im_ is None: raise ValueError(p_)
+                    sc_ = 480.0 / max(im_.shape)
+                    if sc_ < 1: im_ = cv2.resize(im_, None, fx=sc_, fy=sc_)
+                    _SS_CACHE[p_] = cv2.ORB_create(500).detectAndCompute(im_, None)[1]
+                fs_.append(_SS_CACHE[p_])
+            if fs_[0] is not None and fs_[1] is not None:
+                r_ = sum(1 for m_ in cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True).match(fs_[0], fs_[1]) if m_.distance < 40) >= 45
+        except Exception as e_: print("same_shot err", p1, p2, e_); r_ = False
+        _SS_CACHE[k_] = r_
+        return r_
+    def _ap2_sets(name, slug, y_, yev, yfs, hero_pic):
+        """Dec 10 (Zale): one tile per set or session, never per video. The tile is where and when they played: the stage icon right above the
+        stage name and the day and time. A set with video plays from its first song; its songs play first and a full set rides inside the tile
+        of the set it was (last real stage set of that year), played at the back of that year's queue."""
+        st = _STORIES.get((_slug(name), y_))
+        if not st and (_salt(_slug(name)), y_) in _STORIES_ALT: st = _STORIES_ALT[(_salt(_slug(name)), y_)][1]
+        sets = []
+        def _hm(t):
+            m_ = _re.match(r'^(\d{1,2}):(\d{2})', t or '')
+            if not m_: return ''
+            h_, mi = int(m_.group(1)), m_.group(2)
+            if h_ == 0 and mi == '00': return 'midnight'
+            if h_ == 12 and mi == '00': return 'noon'
+            return '%d%s %s%s' % (h_ % 12 or 12, '' if mi == '00' else ':' + mi, 'am' if h_ < 12 else 'pm', ', late' if h_ < 6 else '')   # after midnight belongs to the night before
+        _nmk = _re.sub(r'^the ', '', name.lower()).strip()
+        _rows = [r_ for r_ in _SCHED.get(y_, []) if r_.get('Act / event') and (
+            r_['Act / event'].strip().lower() in (name.lower(), _nmk) or _re.search(r'(?<![a-z])' + _re.escape(_nmk) + r'(?![a-z])', r_['Act / event'].lower()))]
+        for r_ in sorted(_rows, key=lambda r_: ((r_.get('Date') or ''), (r_.get('Start') or '').zfill(5))):
+            pl = (r_.get('Stage') or '').strip(); tm = _hm(r_.get('Start'))
+            sets.append({'n': _place_name(pl), 'p': pl, 'when': ('%s %s' % (r_.get('Festival day') or '', tm)).strip(), 'ic': _place_icon(pl), 'v': [], 'fs': []})
+        for s0 in ([] if sets else [x.strip() for x in ((st or {}).get('sets') or '').split('·') if x.strip()]):
+            m = _re.match(r'^(\w{3})\w*\s+\w{3}\s+\d+,\s*([^,]+?)(?:,\s*(.+))?$', s0)
+            if not m: continue
+            dd, tm, pl = m.groups(); pl = (pl or '').strip()
+            late = bool(_re.match(r'late night', tm)); tm = _re.sub(r'late night \((.+)\)', r'\1', tm).strip()
+            sets.append({'n': _place_name(pl), 'p': pl, 'when': '%s %s%s' % (dd, tm, ', late' if late else ''), 'ic': _place_icon(pl), 'v': [], 'fs': []})
+        extra = []
+        for e_ in yev:
+            sh = _wsh[e_[3]]['t'] if 0 <= e_[3] < len(_wsh) else ''
+            sh = (e_[7] or '') if sh == '_' else sh   # Dec 23: a session song kept for the archive only still rides as its session
+            if sh and _SESS.search(sh):
+                # a session filmed at a place they also had a scheduled set (the Slab, the Edge) rides on that set's tile
+                hs = next((x for x in sets if x['p'] and (_w2(x['p']) & _w2(sh))), None)
+                if hs:
+                    hs['v'].append(e_)
+                    if not hs['ic']: hs['ic'] = _wsh[e_[3]]['si']
+                    continue
+                g = next((x for x in extra if x['n'] == sh), None)
+                if not g: g = {'n': sh, 'p': sh, 'when': '', 'ic': _wsh[e_[3]]['si'], 'v': [], 'fs': [], 'sess': True}; extra.append(g)
+                g['v'].append(e_); continue
+            w = _w2(sh) | _w2(e_[7]) | _w2(_PAL.get((sh or '').lower(), ''))   # the show's name and that year's own name for the place (Workshop Barn = Lucky Barn 2013)
+            g = next((x for x in sets if w and ((_w2(x['p']) | _w2(_PAL.get(x['p'].lower(), ''))) & w)), None)
+            if g and not g['ic'] and sh: g['ic'] = _wsh[e_[3]]['si']
+            if not g:
+                nm_ = sh or e_[7] or ('Pickathon %s' % y_)
+                g = next((x for x in extra if x['n'] == nm_), None)
+                if not g: g = {'n': nm_, 'p': nm_, 'when': '', 'ic': _wsh[e_[3]]['si'] if sh else _place_icon(nm_), 'v': [], 'fs': []}; extra.append(g)
+            g['v'].append(e_)
+        # a scheduled set with no stage in the schedule takes the stage of the videos that match no set (Tyler 2019 Fri: Mt Hood per Creeker)
+        for x in [x for x in sets if not x['p']]:
+            g = next((g for g in extra if not g.get('sess')), None)
+            if g: x.update({'n': g['n'], 'p': g['p'], 'ic': g['ic']}); x['v'] += g['v']; extra.remove(g)
+        for x in sets:
+            if not x['p']: x['n'] = 'Pickathon %s' % y_
+        allg = sets + [x for x in extra if not x.get('sess')] + [x for x in extra if x.get('sess')]
+        for f_ in yfs:
+            # Dec 11 (Zale): a full set filmed at a known place rides inside that set's tile (Shakey Graves 2013 Starlight); else the last set
+            pw_ = _w2(f_[5]) | _w2(_PAL.get(f_[5].lower(), '')) if len(f_) > 5 and f_[5] else set()
+            host = next((x for x in sets if pw_ and x['p'] and ((_w2(x['p']) | _w2(_PAL.get(x['p'].lower(), ''))) & pw_)), None)
+            if host is None:
+                real = [x for x in sets if x['p']] or [x for x in allg if not x.get('sess')]
+                host = real[-1] if real else (allg[-1] if allg else None)
+            if host is None:
+                host = {'n': 'Pickathon %s' % y_, 'p': '', 'when': 'Full set', 'ic': '', 'v': [], 'fs': []}; allg.append(host)
+            host['fs'].append(f_)
+            _AP2_FSV[f_[0]] = [host['n'], host['ic']]
+        # the year's play order: sets in order, sessions after, full sets last
+        _AP2_ORD['%s|%s' % (slug, y_)] = [e_[0] for g in allg for e_ in g['v']] + [f_[0] for g in allg for f_ in g['fs']]
+        # photos: that set's own photo, a frame of its own video, another photo of them that summer, another summer, their portrait, else a type tile
+        used = set()
+        _vf_ = {wiurl_py(e_[5]) for g_ in allg for e_ in g_['v'] if e_[5]} | {wiurl_py(f_[3]) for g_ in allg for f_ in g_['fs'] if f_[3]}
+        _vk_ = {_re.sub(r'\.[a-z0-9]+$', '', _re.sub(r'^.*/', '', u_)).replace('_520', '') for u_ in _vf_ if u_}
+        # every photo of them already in our archives: the hand-picked reel frames, each year's lineup photo (yearPhotos, with its stage)
+        # and the artist page gallery; same summer first, other summers after
+        pool = {}
+        for (k_, yy), v_ in _RFRAMES.items():
+            if k_ == _slug(name): pool.setdefault(yy, []).extend(v_)
+        for yy, m_ in d['yearPhotos'].items():
+            p_ = m_.get(name) or m_.get(_NAMES.get(slug, ''))
+            if p_ and p_.get('i'): pool.setdefault(yy, []).append((p_['i'], fpos(p_['i']), p_.get('s', ''), ''))
+        _apx = d['actPages'].get(slug) or {}
+        for g_ in (_apx.get('gal') or []):
+            mm = _re.match(r'^(\d{4})(?: \u00b7 (.+))?$', g_.get('st') or '') or _re.search(r'/y(\d{2})', g_.get('i') or '')
+            if not mm: continue
+            yy = mm.group(1) if len(mm.group(1)) == 4 else '20' + mm.group(1)
+            pool.setdefault(yy, []).append((g_['i'], g_.get('pos', '50% 40%'), (mm.group(2) if mm.re.pattern.startswith('^') else '') or '', ''))
+        fr_y = [f_ for f_ in pool.get(y_, []) if os.path.exists(_src(f_[0]))]
+        fr_any = [f_ for yy in sorted(pool, key=lambda yy: abs(int(yy) - int(y_))) if yy != y_ for f_ in pool[yy] if os.path.exists(_src(f_[0]))]
+        def pic(g):
+            c_ = []
+            _art = _LKA.get(_nk(name))
+            for _rk, _ph, _pl in sorted(_AP.get((_art, y_), [])):
+                if _rk == 1 and (not g['p'] or not _pl or (_w2(_pl) & _w2(g['p']))) :
+                    _pu = _tph(_ph, 520); c_.append((_pu, _crop(_ph, 'tall'), 'catalog pick')); _PHO_OF[id(g)] = (_ph, _pu)
+                    break
+            sp = _SETPH.get('%s|%s|%s' % (_slug(name), y_, g['p'].lower())) if g['p'] else None
+            if sp and os.path.exists(ROOT + sp): c_.append((img(sp, 520), '50% 35%', 'set photo'))
+            pc = _PCSET.get((_pcn(name), y_, _pcn(g['n']))) or _PCSET.get((_pcn(name), y_, _pcn(g['p'])))
+            if pc and pc[1] == 'set': c_.append((img(pc[0], 520), '50% 35%', 'set photo'))
+            c_ += [(wiurl_py(e_[5]), e_[6] or '50% 40%', 'frame of its video') for e_ in g['v'] if e_[5]]
+            c_ += [(wiurl_py(f_[3]), f_[4] or '50% 40%', 'frame of its full set') for f_ in g['fs'] if f_[3]]   # Zale Dec 10: a frame from the set's video, full sets included, beats any photo
+            c_ += [(img(f_[0], 520), f_[1], 'same summer, same stage') for f_ in fr_y if f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) and os.path.exists(_src(f_[0]))]
+            # Dec 10 (Zale: the Edge tile showed a Woods photo): a photo tagged to another stage never stands in for this one; only untagged ones may
+            c_ += [(img(f_[0], 520), f_[1], 'same summer, untagged') for f_ in fr_y if not f_[2] and os.path.exists(_src(f_[0]))]
+            # Zale Dec 10: never a photo from another summer; a non-set photo of them from that same summer (a portrait) is fine
+            # Zale Dec 10 (late): backup from the Video Ledger: a spare frame of another song, session or full set from the same summer (unused by its own tile)
+            # Dec 11 08:37 (Zale: portraits only): no frame from another set's video; a tile with no picture of its own set shows a portrait or non-set photo of them from that summer, else a type tile
+            # Zale Dec 10 (late): other-set stage photos are not used; those tiles stay type tiles
+            # Dec 11 17:04 (photo_catalog-204): kind=other now means a NON-stage photo of the act that summer (portrait, backstage, the farm), so it is used
+            if pc and pc[1] != 'set': c_.append((img(pc[0], 520), '50% 30%', 'same summer, portrait or non-stage photo'))
+            _pay = _PCAY.get((_pcn(name), y_))
+            if _pay: c_.append((img(_pay, 520), '50% 30%', 'same summer, act-year portrait'))
+            # never blank (Zale Dec 10): their portrait from Lineup, then the page's own photo, then any photo of them
+            for k_ in ((slug, 'the' + slug, _re.sub('^the', '', slug), _slug(name)) if y_ == '2026' else ()):   # the Lineup portraits are 2026 promo photos
+                pt = 'ext/portraits/%s.jpg' % k_
+                if os.path.exists(ROOT + pt): c_.append((img(pt, 520), '50% 30%', 'Lineup portrait')); break
+            # Dec 10 strategy (Zale): never a same-summer photo from another stage, never the same photo twice on a card; when nothing is left the
+            # tile is the designed type tile in the year's colors (stage icon, name, time), as for the Avett Brothers' 2006 sets
+            for u_, po, sr in c_:
+                # Dec 10 review (tester): a photo that is also a video frame on this card never stands in as a second picture
+                k_ = _re.sub(r'\.[a-z0-9]+$', '', _re.sub(r'^.*/', '', u_ or '')).replace('_520', '')
+                if u_ and k_ not in used and not (k_ in _vk_ and not sr.startswith(('frame', 'spare'))): used.add(k_); return u_, po, sr
+            return None, None, 'type tile'
+        out = ''
+        pics = {}
+        _shots = []
+        for g in sorted(allg, key=lambda g: 0 if (g['v'] or any(f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) for f_ in fr_y)) else 1):
+            pics[id(g)] = pic(g)   # tiles with their own photo or video pick first, so a borrowed photo never takes another set's own
+            # Dec 18 (Zale 12:16, Billy Strings 2015): a video frame and a photo of the same moment are different files, so the file-name check
+            # let both through. Compare the pictures themselves (feature match); the later tile falls to the type tile.
+            _u0 = pics[id(g)][0]
+            if _u0 and not _u0.startswith('http'):
+                if any(_same_shot(_u0, q_) for q_ in _shots): pics[id(g)] = (None, None, 'type tile')
+                else: _shots.append(_u0)
+        for g in allg:
+            nv = len(g['v']) + len(g['fs'])
+            first = (g['v'][0][0] if g['v'] else (g['fs'][0][0] if g['fs'] else ''))
+            u_, po, sr = pics[id(g)]
+            _oth = ''
+            if sr == 'type tile':   # Dec 11 (Zale asked how many holes other-stage photos would fill): count, never shown
+                _pc2 = _PCSET.get((_pcn(name), y_, _pcn(g['n']))) or (_PCSET.get((_pcn(name), y_, _pcn(g['p']))) if g['p'] else None)
+                _oth = 'catalog pick' if _pc2 else ('page photo' if any(f_[2] for f_ in fr_y) else '')
+            _AP2_AUDIT.append([name, slug, y_, g['n'], g['when'], 'yes' if g in sets else 'no', len(g['v']), len(g['fs']), sr, _oth])
+            ic = ('<i class="ap2-ser" style="--m:url(%s)"></i>' % g['ic']) if g['ic'] else '<i class="ap2-ser none"></i>'
+            sub = g['when'] or (E(g['v'][0][1]) if g.get('sess') and g['v'] and g['v'][0][1] else '')
+            em = '<em>%s%s</em>' % (sub, ('<span class="ap2-vc">%s%d video%s</span>' % (' &middot; ' if sub else '', nv, '' if nv == 1 else 's')) if nv else '')
+            tx = '<span class="ap2-tx">%s<b>%s</b>%s</span>' % (ic, E('Set' if _re.match(r'^Pickathon \d{4}$', g['n']) else g['n']), em)
+            th = ('<span class="ap2-th"><img loading="lazy" src="%s" alt="" style="object-position:%s" onerror="this.onerror=null;this.src=this.src.replace(\'maxres2\',\'hqdefault\')"></span>' % (u_, po)) if u_ else ''
+            cls = 'ap2-t' + (' hv' if nv else '') + ('' if u_ else ' ty')
+            if not u_: th = ('<span class="ap2-tya" style="--m:url(%s)" aria-hidden="true"></span>' % g['ic']) if g['ic'] else '<span class="ap2-tya yic" aria-hidden="true"></span>'   # Dec 11 review: a type tile wears its stage mark large (else the year's icon), so it never reads as an empty slot
+            # Dec 19 (ds-590): the tile's own data, so the player reads fields, not page text
+            _song = (g['v'][0][1] if g['v'] and len(g['v'][0]) > 1 and g['v'][0][1] else '')
+            _df = ' data-yr="%s" data-ser="%s" data-ser-name="%s" data-song="%s" data-vid="%s"' % (y_, E(_slug(g['n'])), E(g['n']), E(_song), E(first))
+            if _PHO_OF.get(id(g)) and _PHO_OF[id(g)][1] == u_: _df += ' data-pho="%s"' % _PHO_OF[id(g)][0]   # Dec 19 (ds-567): the PHO id of the tile photo
+            if nv:
+                out += '<button class="%s" type="button" data-aplay="%s" data-ay="%s" data-u="%s" data-sn="%s"%s aria-label="Play %s, %s">%s<i class="ap2-p" aria-hidden="true"></i>%s</button>' % (
+                    cls, slug, y_, E(first), E(g['n']), _df, E(g['n']), E(g['when'] or 'Pickathon %s' % y_), th, tx)
+            else:
+                out += '<div class="%s"%s>%s%s</div>' % (cls, _df, th, tx)
+        return out
+    # Dec 13: the marks and dates of the liner line (the Dec 3 icon set, cream; gold only for a win)
+    _MK_SVG = {
+      'rec': '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="2.1" fill="currentColor"/></svg>',
+      'win': '<svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.8" fill="currentColor"/><path d="M7.2 11.6 5.6 18l4.4-2.2 4.4 2.2-1.6-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+      'nom': '<svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 11.6 5.6 18l4.4-2.2 4.4 2.2-1.6-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+      'rank': '<svg viewBox="0 0 20 20"><path d="M4 16V12M10 16V8M16 16V4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
+      'tv': '<svg viewBox="0 0 20 20"><rect x="2.8" y="4" width="14.4" height="9.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+      'pin': '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>'}
+    def _mk_kind(p_):
+        k_, t_ = (p_[4] if len(p_) > 4 else '') or '', p_[2] or ''
+        if k_ == 'award_won' or _re.search(r'^Won\b|\bwon (the )?(best|album|song|artist|emerging|a grammy)', t_, _re.I): return 'win'
+        if k_ == 'award_nom' or _re.search(r'^Nominated\b|\bnominat|was up for', t_, _re.I): return 'nom'
+        if k_ in ('chart', 'list') or _re.search(r'billboard|\bno\. ?\d|#\d|riaa|\bgold\b|platinum|year-end|best albums|top \d+ albums', t_, _re.I): return 'rank'
+        if k_ == 'tv' or _re.search(r'tiny desk|tonight show|late night|late show|colbert|fallon|conan|kimmel|saturday night live|jools', t_, _re.I): return 'tv'
+        if k_ in ('album', 'record', 'origin') or _re.search(r'^Released |self-released|\balbum\b', t_, _re.I): return 'rec'
+        return 'pin'
+    def _dfmt_md(d_):
+        m_ = _re.match(r'^(\d{4})(?:-(\d{2}))?', d_ or '')
+        if not m_: return E(d_ or '')
+        mo_ = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(m_.group(2)) - 1] if m_.group(2) else ''
+        return ('<small>%s</small>' % mo_ if mo_ else '') + '<b>%s</b>' % m_.group(1)
+    def _ap2_tl(name, slug, yrs, ycards):
+        """Dec 10 (Zale: liner notes on one line): gray before the first Pickathon, green after; thicker at each room step (diamonds at clubs, halls, theaters,
+        amphitheaters, arenas); each summer a card on the line; one award mark; every other moment a plain dated line. No class words."""
+        key = _nk(name); P = list(_ATL.get(key) or _ATL.get(slug) or []); L = _ALN.get(key) or _ALN.get(slug) or []
+        C = _shc(name, slug)
+        if C:   # Copy's beats are the whole timeline: no room steps, no trimming, the story lives above
+            try: _bt = json.loads(C.get('beats') or '[]')
+            except Exception: _bt = []
+            _MO = {m: '%02d' % (i + 1) for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
+            def _bk(d0):
+                m0 = _re.match(r'(?:([A-Za-z]{3})[a-z]*\.? )?(\d{4})', d0 or '')
+                if not m0: return '0000-00'
+                return m0.group(2) + '-' + (_MO.get((m0.group(1) or '').lower()[:3], '06') if m0.group(1) else '06')
+            P = [(b[0], _bk(b[0]), b[1], 1, '') for b in _bt if len(b) >= 2 and b[1]]
+            # Dec 16 (Zale, spine-led shelf): the timeline is the page, so Copy's Before and After are beats on the line too, and the
+            # room steps (Artist Classification's words, never numbers) come back
+            for _d, _t in ((C.get('before_date'), C.get('before')), (C.get('after_date'), C.get('after'))):
+                _d, _t = (_d or '').strip(), (_t or '').strip()
+                # Dec 20 (ds-806): the same fact twice (Hudson Freeman: 'Mom + Pop Music signed him in March 2026' as a beat and as the After)
+                # is one beat: same month and two shared proper words means it is already on the line
+                _cw = lambda x_: set(w_ for w_ in _re.findall(r"[A-Z][\w'&]+", x_ or '')[1:] if len(w_) > 1) | set(w_ for w_ in _re.findall(r"[A-Z][\w'&]+", (x_ or '').split(' ', 1)[0]) if len(w_) > 1)
+                if _t and any(q_[1] == _bk(_d) and len(_cw(_t) & _cw(q_[2])) >= 2 for q_ in P): continue
+                if _t and 'HOLD' not in _t.upper() and not any(_t == q_[2] for q_ in P): P.append((_d, _bk(_d), _t, 1, ''))
+        vk = [y_ + '-08' for y_ in yrs]; first = _km_(vk[0])
+        seg = {}
+        for p_ in P:
+            i_ = 0
+            while i_ < len(vk) and p_[1] >= vk[i_]: i_ += 1
+            seg.setdefault(i_, []).append(p_)
+        keep = []
+        for i_, ps_ in seg.items():
+            cap = 3 if (i_ == 0 or i_ == len(vk)) else 2
+            if C: cap = 99
+            ps2 = sorted(enumerate(ps_), key=lambda t_: ((t_[1][3] or 3), t_[0]))[:cap]
+            keep += [t_[1] for t_ in ps2]
+        won = [p_ for p_ in P if p_[4] == 'award_won']
+        aw = min(won, key=lambda p_: (p_[3] or 3, p_[1])) if won else None
+        if aw is not None and aw not in keep: keep.append(aw)
+        ev = [(_km_(y_ + '-08'), 0, ('v', y_)) for y_ in yrs]
+        ev += [(_km_(p_[1]), 3, ('m', p_)) for p_ in keep]
+        pt = -1
+        for w_ in L:
+            t_ = -1 if w_[3] is None else w_[3]
+            if t_ > pt and t_ >= 0 and any((w2_[3] if w2_[3] is not None else -1) >= t_ for w2_ in L[L.index(w_) + 1:]): ev.append((_km_(w_[0]), 2, ('d', t_)))   # Dec 22 (AC-436): a step only when a later window holds that room again
+            if t_ > pt: pt = t_
+        ev.sort(key=lambda e_: (e_[0], e_[1]))
+        def tier_at(t):
+            s_ = None
+            for w_ in L:
+                if _km_(w_[0]) <= t: s_ = w_
+                else: break
+            return _TIW_[s_[3]] if s_ and s_[3] is not None and s_[3] >= 0 else 2
+        S = {} if C else (_AP2_STORY.get(slug) or {})
+        my = S.get('y') if S.get('y') in yrs else yrs[0]
+        bodyli = lambda p_, k_: '<li class="ap2-b" style="--w:%s;--lc:%s"><p>%s</p></li>' % (tier_at(k_), '#6b655e' if k_ < first else '#4f8a4a', p_)
+        out = ''.join(bodyli(p_, first - 1) for p_ in (S.get('pre') or []))
+        for k_, _o, (kd, v_) in ev:
+            lc = '#6b655e' if k_ < first else '#4f8a4a'
+            st = '--w:%s;--lc:%s' % (tier_at(k_), lc)
+            if kd == 'v' and v_ == my:
+                out += ycards[v_].replace('<li class="ap2-s" style="', '<li class="ap2-s" data-sy="%s" style="%s;' % (v_, st), 1)
+                out += ''.join(bodyli(p_, k_ + 1) for p_ in (S.get('post') or []))
+                continue
+            if kd == 'v': out += ycards[v_].replace('<li class="ap2-s" ', '<li class="ap2-s" data-sy="%s" style="%s;' % (v_, st), 1).replace(';--yp', ';--yp', 1) if False else ycards[v_].replace('<li class="ap2-s" style="', '<li class="ap2-s" data-sy="%s" style="%s;' % (v_, st), 1)
+            elif kd == 'd': out += '<li class="ap2-d rs" style="%s"><i class="ap2-dm" aria-hidden="true"></i><span>%s</span></li>' % (st, _TIER_[v_])   # Dec 20 (ds-806, shelf spec): a 12px dot on the line and a label, no icon pill
+            else:
+                # Dec 13 (Zale, Dec 3 rules): every moment has its mark on the line; awards, lists, charts, national TV and records read large, the rest quiet
+                kd2 = _mk_kind(v_)
+                big = kd2 in ('win', 'nom', 'rank', 'tv', 'rec')
+                if C:
+                    _m0 = _re.match(r'(?:([A-Za-z]{3})[a-z]*\.? )?(\d{4})', v_[0] or '')
+                    _dd = (('<small>%s</small>' % E(_m0.group(1).title()) if _m0.group(1) else '') + '<b>%s</b>' % _m0.group(2)) if _m0 else E(v_[0])
+                    out += '<li class="ap2-m%s" style="%s"><i class="ap2-mk mk-%s" aria-hidden="true">%s</i><span class="ap2-md">%s</span><p>%s</p></li>' % (' big' if big else ' q', st, kd2, _MK_SVG.get(kd2, ''), _dd, _bold_beat(v_[2], kd2))
+                    continue
+                out += '<li class="ap2-m%s" style="%s"><i class="ap2-mk mk-%s" aria-hidden="true">%s</i><span class="ap2-md">%s</span><p>%s</p></li>' % (' big' if big else ' q', st, kd2, _MK_SVG.get(kd2, ''), _dfmt_md(v_[0]), _bold_beat(v_[2], kd2))
+        return out
+    def _ap2_hero(old, slug, name, yrs, n_vid):
+        mo = _re.match(r'<main[^>]*>', old).group(0)
+        pic = _re.search(r'<section class="hero hact[^"]*"[^>]*><img src="([^"]+)" alt="" style="([^"]*)">', old)
+        star = _re.search(r'<button type="button" class="pk-star1 cstar".*?</button>', old, _re.S)
+        sub = _re.search(r'<p class="hero-sub">(.*?)</p>', old, _re.S)
+        h = mo + '<section class="ap2-hero">'
+        _hart = _LKA.get(_nk(name)); _hp = sorted(_APP.get(_hart, []))
+        _pb27 = ''
+        if 'P27BIO' in globals() and _canon(name) in P27BIO:   # a 2027 act: Lineup's bio photo (ext/bio26/<ART>.jpg), else the artist record's bio photo
+            _pb27 = ('ext/bio26/%s.jpg' % _hart) if _hart and os.path.exists(ROOT + 'ext/bio26/%s.jpg' % _hart) else P27BIO[_canon(name)]
+        if _pb27:   # Dec 19 (Zale 15:54, ds-701): a 2027 act opens on its promo/bio photo (Lineup's), not a festival shot
+            h += '<img class="ap2-hp" src="%s" alt="" data-bio="1" style="object-position:%s">' % (img(_pb27, 1000), fpos(_pb27, FOC))
+        elif _hp:   # Dec 19 (ds-571): the best portrait (rank 1 first) with its wide crop; never a tile pick
+            _tp = {v_[0] for v_ in _PHO_OF.values()}
+            _hp = [x_ for x_ in _hp if x_[1] not in _tp] or _hp
+            h += '<img class="ap2-hp" src="%s" alt="" data-pho="%s" style="object-position:%s">' % (_tph(_hp[0][1], 1000), _hp[0][1], _crop(_hp[0][1], 'wide'))
+        elif pic: h += '<img class="ap2-hp" src="%s" alt="" style="%s">' % (pic.group(1), pic.group(2))
+        h += '<div class="ap2-hfade"></div>' + (star.group(0) if star else '')
+        h += '<div class="ap2-htx"><h1>%s</h1><p class="ap2-meta">%d Pickathon%s &middot; %s%s%s</p>' % (
+            E(name), len(yrs), '' if len(yrs) == 1 else 's', yrs[0], ('&ndash;' + yrs[-1]) if len(yrs) > 1 else '', (' &middot; %d video%s' % (n_vid, '' if n_vid == 1 else 's')) if n_vid else '')
+        if sub: h += '<p class="ap2-sub">%s</p>' % sub.group(1)
+        h += '<div class="ap2-acts">'
+        if n_vid:
+            h += ('<button class="ap2-play" type="button" data-aplay="%s" aria-label="Play all %d videos"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
+                  '<span>Play all %d</span></button>') % (slug, n_vid, n_vid)
+        else:
+            _sp = _re.search(r'<a class="hear-b" href="([^"]+)" data-sp="([^"]+)"', old)
+            if _sp: h += '<a class="ap2-play" href="%s" data-sp="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Listen</span></a>' % (_sp.group(1), _sp.group(2))
+        h += '<button class="ap2-share" type="button" data-ashare="%s" aria-label="Share %s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7.5h14V12"/></svg></button>' % (E(name), E(name))
+        h += '<span class="ap2-yis">'
+        for y_ in yrs:
+            ic = 'ext/icons/y%s-icon.png' % y_[2:]
+            if os.path.exists(ROOT + ic): h += '<button type="button" class="ap2-yj" data-ayj="%s" aria-label="Pickathon %s"><img src="%s" alt=""></button>' % (y_, y_, img(ic, 120, fmt='PNG'))
+        h += '</span></div></div></section>'
+        return h
+    def _shelf_top(C, name, slug, yrs, n_vid, old, pills, shr):
+        """Dec 16 (Zale, spine-led shelf; master mock work/design_studio/shelf_mocks_dec16/shelf_master_shakey_dec16_draft1.png):
+        style words, the story closed to its first paragraph with Read more, Watch all + Listen. The hook heads the timeline below."""
+        global _SHLU, _SHSTY
+        if '_SHLU' not in globals() or _SHLU is None:
+            _SHLU = {}
+            for r_ in csv.DictReader(open(_CT, encoding='utf-8-sig')):
+                for n_ in (r_.get('act') or '', r_.get('lineup_act') or ''):
+                    if n_ and r_.get('lineup'): _SHLU.setdefault(_nk(n_), r_['lineup'])
+        if '_SHSTY' not in globals() or _SHSTY is None:
+            _SHSTY = {}
+            try:
+                for r_ in csv.DictReader(open(ROOT + 'stream/style_picker_by_act_year_v1.csv', encoding='utf-8-sig')):
+                    k_ = _nk(r_.get('act') or '')
+                    if k_ and r_.get('styles') and r_.get('year', '') >= _SHSTY.get(k_, ('', ''))[0]: _SHSTY[k_] = (r_.get('year', ''), r_['styles'])
+            except Exception: pass
+        lu = _SHLU.get(_nk(name)) or 'Music'
+        sty = (_SHSTY.get(_nk(name)) or ('', ''))[1]
+        sty = ' &middot; '.join(E(x_.strip()) for x_ in _re.split(r'\s*[;|/]\s*', sty) if x_.strip()) if (sty and lu == 'Music') else E(lu)
+        star = _re.search(r'<button type="button" class="pk-star1 cstar".*?</button>', old, _re.S)
+        t = '<p class="ap2f-k">%s</p>%s' % (sty, star.group(0) if star else '')
+        st = [p_.strip() for p_ in (C.get('story') or '').split('\n') if p_.strip()]
+        if st:
+            t += '<div class="ap2f-story"><p>%s</p>' % E(st[0])
+            if len(st) > 1: t += '<details class="ap2f-more"><summary><span class="o">Read more</span><span class="c">Show less</span></summary>%s</details>' % ''.join('<p>%s</p>' % E(p_) for p_ in st[1:])
+            t += '</div>'
+        t += '<!--sets-->'
+        _spa = (_ART_BY_NAME.get(_slug(name)) or {}).get('sp')
+        sp = _re.search(r'<a class="hear-b" href="([^"]+)" data-sp="([^"]+)"', old) or (_re.match(r'(.*)$', 'https://open.spotify.com/artist/' + _spa) if _spa else None) or (_re.match(r'(.*)$', _soc_sp(name)) if _soc_sp(name) else None)   # Dec 21 (ds-1039): social links master too
+        act = ''
+        if sp and lu == 'Music': act += ('<a class="ap2f-ls" href="%s" data-sp="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor" stroke="none"/></svg><span>Listen</span></a>') % (sp.group(1), sp.group(len(sp.groups())))
+        if act: t += '<div class="ap2f-act">%s</div>' % act
+        # Dec 20 (ds-806, Zale Dec 16): Follow is icons AFTER the timeline; If you like comes last (moved out of the header)
+        return t
+    def _shelf_follow(pills):
+        ic = ''.join(_re.sub(r'<span>.*?</span>', '', p_) for p_ in pills)
+        return ('<section class="ap2f-fol"><p class="ap2-kick">Follow</p><div class="ap2f-soc">%s</div></section>' % ic) if ic.strip() else ''
+    def _watch_pill(slug, n_vid):
+        """Dec 18 (Zale 12:16): the pill says what it is and sits on the act's own strip, at the start of the timeline."""
+        if not n_vid: return ''
+        return ('<button class="ap2f-all" type="button" data-aplay="%s"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Watch all %d video%s</span></button>') % (slug, n_vid, '' if n_vid == 1 else 's')
+    def _fold_tl(tl):
+        """Dec 18 (Zale 12:16): the timeline ran so long that If you like was buried. Show the first Pickathon card and a beat after it
+        (at least four rows), then 'Read the whole story' (closed) holds the rest."""
+        parts = _re.split(r'(?=<li class="ap2-)', tl)
+        parts = [p_ for p_ in parts if p_]
+        fi = next((i_ for i_, p_ in enumerate(parts) if p_.startswith('<li class="ap2-s"')), 0)
+        cut = max(4, fi + 2)
+        if len(parts) <= cut + 1: return '<ol class="ap2-line-l">' + tl + '</ol>'
+        return ('<ol class="ap2-line-l">' + ''.join(parts[:cut]) + '</ol><details class="ap2f-rest"><summary><span class="o">Read the whole story</span><span class="c">Show less</span></summary>'
+                '<ol class="ap2-line-l ap2-line-2">' + ''.join(parts[cut:]) + '</ol></details>')
+    def _ap2_body(slug, old):
+        ev = [e_ for e_ in _we if e_[4] >= 0 and _war[e_[4]][1] == slug]
+        fs = [f_ for f_ in _wf if f_[1] >= 0 and _war[f_[1]][1] == slug]
+        name = _NAMES.get(slug) or (_war[ev[0][4] if ev else fs[0][1]][0] if (ev or fs) else '')
+        if not name or not (ev or fs or _KIN.get(name)): return None
+        yrs = sorted({str(e_[2]) for e_ in ev} | {str(f_[2]) for f_ in fs} | {str(y_) for y_, _ in _KIN.get(name, [])})
+        yrs = [y_ for y_ in yrs if y_.isdigit()]
+        n_vid = len(ev) + len(fs)
+        h2 = _ap2_hero(old, slug, name, yrs, n_vid)
+        _hp = _re.search(r'<section class="hero hact[^"]*"[^>]*><img src="([^"]+)" alt="" style="([^"]*)">', old)
+        hero_pic = (_hp.group(1), _hp.group(2)) if _hp else None
+        _AP2_STORY[slug] = _ap2_story(old)
+        ycards = {}
+        for y_ in yrs:
+            Pb = d['yearBrand'].get(y_, P24)
+            ic = 'ext/icons/y%s-icon.png' % y_[2:]
+            icn = ('<img class="ap2-ic" src="%s" alt="">' % img(ic, 120, fmt='PNG')) if os.path.exists(ROOT + ic) else ''
+            _hf = 'ext/horizons/y%s-horizon.png' % y_[2:]
+            cvh = '<span class="ap2-cv"></span>' if os.path.exists(ROOT + _hf) else ''
+            _hzu = ("url(%s)" % img(_hf, 1600, fmt='PNG')) if cvh else 'none'
+            _dist = lambda a, b: sum((int(a[i:i+2], 16) - int(b[i:i+2], 16)) ** 2 for i in (1, 3, 5)) ** .5
+            # Dec 10 mockup card: the year's dark ink as the card, paper as the words, the strip is that year's horizon art on an accent line
+            _cn = [c_ for c_ in list(Pb.get('stripe', [])) + [Pb.get('warm'), Pb.get('light')] if c_ and len(c_) == 7 and _dist(c_, Pb['ink']) > 70]
+            _wm = max(_cn, key=lambda c_: _dist(c_, Pb['ink'])) if _cn else Pb['paper']
+            go = ('<a class="ap2-yt" href="#" data-go="y%s">Pickathon %s <i aria-hidden="true">&rsaquo;</i></a>' % (y_, y_)) if y_ in YEARS and y_ != '2027' else '<span class="ap2-yt">Pickathon %s</span>' % y_
+            def _lum(h_):
+                h_ = h_.lstrip('#'); h_ = ''.join(c * 2 for c in h_) if len(h_) == 3 else h_
+                v_ = [int(h_[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+                v_ = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v_]
+                return .2126 * v_[0] + .7152 * v_[1] + .0722 * v_[2]
+            def _cr(a_, b_):
+                la, lb = _lum(a_), _lum(b_)
+                return (max(la, lb) + .05) / (min(la, lb) + .05)
+            _txc = Pb['paper'] if _cr(Pb['paper'], Pb['ink']) >= 4.5 else ('#F4EFE6' if _lum(Pb['ink']) < .3 else '#14110F')   # Dec 10 review: AA floor for the year title on the card color
+            _yic = ('url(%s)' % img(ic, 240, fmt='PNG')) if os.path.exists(ROOT + ic) else 'none'
+            # Dec 13 (Zale, year-card template): the year's dark color at one fixed darkness for every year, so contrast never changes
+            import colorsys as _cs
+            _rgb = [int(Pb['ink'].lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+            _hh, _ll, _ss = _cs.rgb_to_hls(*_rgb)
+            _hx = lambda l_: '#%02x%02x%02x' % tuple(int(round(v * 255)) for v in _cs.hls_to_rgb(_hh, l_, min(_ss, .38)))
+            yev = [e_ for e_ in ev if str(e_[2]) == y_]
+            yfs = [f_ for f_ in fs if str(f_[2]) == y_]
+            tl = _ap2_sets(name, slug, y_, yev, yfs, hero_pic)
+            _nt = len(_re.findall(r'class="ap2-t(?: [^"]*)?"', tl or '')); _nv = sum(int(x_) for x_ in _re.findall(r'(\d+) videos?<', tl or ''))
+            _meta = ('<span class="ap2-meta2">%d set%s%s</span>' % (_nt, '' if _nt == 1 else 's', (' &middot; %d video%s' % (_nv, '' if _nv == 1 else 's')) if _nv else '')) if _nt else ''
+            _C = _shc(name, slug)
+            if _C:
+                try: _vl = json.loads(_C.get('visit_lines') or '{}').get(y_, '')
+                except Exception: _vl = ''
+                if _vl:
+                    go = '<b class="ap2-vl">%s</b>' % E(_vl)
+                    _meta = '<span class="ap2-meta2">%s</span>' % (('%d video%s' % (_nv, '' if _nv == 1 else 's')) if _nv else ('%d set%s' % (_nt, '' if _nt == 1 else 's') if _nt else ''))
+            c_ = '<li class="ap2-s" style="--yp:%s;--yi:%s;--bd:%s;--bdN:%s;--bdL:%s;--tx:%s;--wm:%s;--hz:%s;--yic:%s">%s<div class="ap2-c">%s<div class="ap2-h">%s%s</div>' % (Pb['paper'], Pb['ink'], Pb['ink'], _hx(.19), _hx(.26), _txc, _wm, _hzu, _yic, icn, cvh, go, _meta)
+            if tl: c_ += '<div class="ap2-ts">%s</div>' % tl
+            ycards[y_] = c_ + '</div></li>'
+        # Dec 13 (Zale, lineup player): people meet these acts for the first time, so the top of the notes carries their links with readable
+        # handles and where they play (each set a chip that opens the schedule on that day); the bottom Follow block goes
+        _top = ''
+        _fl = _re.search(r'<div class="fol-l">(.*?)</div>', _follow(name, yrs[-1], slug), _re.S)
+        _pills = []
+        if _fl:
+            for _m in _re.finditer(r'<a href="([^"]+)"[^>]*aria-label="([^"]*)"[^>]*>(.*?)</a>', _fl.group(1), _re.S):
+                _u, _lb, _sv = _m.group(1), _m.group(2), _m.group(3)
+                _h = _re.search(r'(?:instagram\.com|tiktok\.com/@|(?:twitter|x)\.com)/@?([A-Za-z0-9_.]+)', _u)
+                _pills.append('<a class="ap2-sc" href="%s" target="_blank" rel="noopener" title="%s" aria-label="%s on %s">%s<span>%s</span></a>' % (_u, E(_lb), E(name), E(_lb), _sv, E('@' + _h.group(1)) if _h else E(_lb)))
+        if True:
+            _shr = '<button class="ap2-sc ap2-shr" type="button" data-ashare="%s" data-an="%s" title="Share" aria-label="Share %s"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>' % (slug, E(name), E(name))   # Dec 13 (Zale): a share button with the links
+            _top += '<div class="ap2-soc">%s%s</div>' % (''.join(_pills[:6]), _shr)
+        # Dec 13 (Zale): "When and where" as on the Farm: day and time, the place's emblem, its name, "See the Friday schedule". Hidden stages
+        # (data.json secretStages: the Edge, the Slab, the Pumphouse) are marked so the 2027 lineup can hold them back; past years show every set.
+        _C = _shc(name, slug)
+        _ly = yrs[-1]; _sets = []
+        _SH = {_slug(x_['n']): x_['h'] for x_ in d.get('stages', [])}
+        _SEC = {_slug(x_['n'].replace('The ', '')) for x_ in d.get('secretStages', [])} | {_slug(x_['id']) for x_ in d.get('secretStages', [])}
+        _DN = {'Wed': 'Wednesday', 'Thu': 'Thursday', 'Fri': 'Friday', 'Sat': 'Saturday', 'Sun': 'Sunday'}
+        for _r in _SCHED.get(_ly, []):
+            if _r.get('Act / event') == name or (slug and _slug(_r.get('Act / event') or '') == slug):
+                _st = (_r.get('Start') or '').strip(); _dy = (_r.get('Festival day') or '').strip(); _sg = (_r.get('Stage') or '').strip()
+                try:
+                    _hh2, _mm2 = [int(x_) for x_ in _st.split(':')]; _t = '%d%s %s' % ((_hh2 - 1) % 12 + 1, (':%02d' % _mm2) if _mm2 else '', 'am' if _hh2 < 12 else 'pm')
+                except Exception: _t = ''
+                _hk = _SH.get(_slug(_sg), ''); _hd = (d.get('hoods') or {}).get(_hk) or {}
+                _em = _hd.get('icw') or ('ic2/%s.png' % _hk if _hk else '')
+                _sec = _slug(_sg) in _SEC
+                # Dec 14 (Zale: the logos were missing on Caamp 2019): series icons are named with underscores (starlight_stage); try that too
+                _ser = 'tools/lineup_2027_r1/img/series/%s-icon.png' % _slug(_sg).replace('woods', 'woods_stage')
+                if not os.path.exists(REPO + _ser):
+                    _s2 = re.sub(r'[^a-z0-9]+', '_', _sg.lower()).strip('_')
+                    _s2 = {'woods': 'woods_stage', 'the_slab': 'slab', 'slab_stage': 'slab', 'the_edge': 'edge', 'the_pumphouse': 'pumphouse', 'mt_hood_stage': 'mountain_stage', 'mt_hood': 'mountain_stage'}.get(_s2, _s2)
+                    _ser = 'tools/lineup_2027_r1/img/series/%s-icon.png' % _s2
+                _sv = _ser.replace('/series/', '/series_svg/').replace('-icon.png', '.svg')
+                if os.path.exists(REPO + _sv): _ser = _sv   # Dec 19: vector mark (currentColor mask)
+                _ic = ('<img class="ap2-pe" src="%s" alt="">' % _em) if _em else ('<i class="ap2-pe ser" style="--m:url(%s)"></i>' % _ser if os.path.exists(REPO + _ser) else '<i class="ap2-pe none"></i>')
+                _row = '<a class="ap2-pr%s" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s</span>%s<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>' % (
+                    ' sec' if _sec else '', E(_dy), E(_st), E(_sg), E((_dy + ' ' + _t).strip()), _ic, E(_hd.get('n') or _sg), E(_DN.get(_dy[:3], _dy)))
+                _sets.append((_dy, _st, _row))
+        _dord = {'Wed': 0, 'Thu': 1, 'Fri': 2, 'Sat': 3, 'Sun': 4}
+        _sets = sorted({x_[2]: x_ for x_ in _sets}.values(), key=lambda x_: (_dord.get(x_[0][:3], 9), x_[1]))
+        if _C:
+            # Dec 15 (Zale approved the final shelf 10:45; design_studio-272): hook, journey strip or one-visit row, Before/After ledger,
+            # Listen (the one gold action) with small social icons, Play all, Copy's story, then the journey. Past artists: no schedule.
+            _top = _shelf_top(_C, name, slug, yrs, n_vid, old, _pills, _shr)
+            if '2027' in yrs and _sets: _top = _top.replace('<!--sets-->', '<div class="ap2-pls"><h3 class="ap2-plk">At Pickathon 2027</h3>%s</div>' % ''.join(x_[2] for x_ in _sets))
+            _hk = (_C.get('hero_short') or '').strip()
+            h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick ap2f-tk">Timeline</p>' + ('<h2 class="ap2f-hook">%s</h2>' % E(_hk) if _hk else '') + _watch_pill(slug, n_vid) + _fold_tl(_ap2_tl(name, slug, yrs, ycards)) + _shelf_follow(_pills) + '</section>'
+        else:
+            if _sets: _top += '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets))
+            h2 += '<section class="ap2">' + ('<div class="ap2-top">%s</div>' % _top if _top else '') + '<p class="ap2-kick">Liner notes</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
+        yl = _re.search(r'<section class="shelf yl">.*?</section>', old, _re.S)
+        if yl:
+            def _yl_card(m):
+                inner = _re.sub(r'<span class="cyr">\d{4}</span>', '', m.group(3))
+                inner = _re.sub(r'<span class="krow">.*?</span></span>', '<span class="cwhen">Pickathon %s</span>' % m.group(2), inner, count=1, flags=_re.S)
+                # Dec 21 (ds-959, one tile per card): the episode tile. Photo 4:5 (cover) with the words on a gradient inside it, star top right,
+                # no play ring and nothing under the photo
+                _im = _re.search(r'<img[^>]*>', inner); _st = _re.search(r'<button[^>]*cstar.*?</button>', inner, _re.S)
+                _nm = _re.search(r'data-an="([^"]*)"', m.group(1))
+                if _im and _nm:
+                    return (m.group(1).replace('class="card ', 'class="card ggr ', 1) + '<span class="ph">' + _im.group(0) +
+                            '<span class="ggt"><span class="cwhen">Pickathon %s</span><span class="cname">%s</span></span></span>' % (m.group(2), _nm.group(1)) +
+                            (_st.group(0) if _st else '') + m.group(4))
+                return m.group(1) + inner + m.group(4)
+            h2 += _re.sub(r'(<a class="card[^>]*data-ay="(\d{4})"[^>]*>)(.*?)(</a>)', _yl_card, yl.group(0), flags=_re.S)
+        h2 += '<a class="ap2-next" href="#" data-go="y2027"><span>Pickathon 2027 &middot; Aug 5&ndash;8, 2027</span><b>See who&rsquo;s coming <i aria-hidden="true">&rsaquo;</i></b></a>'
+        return h2
+    _n2 = 0
+    for _k2 in [k_ for k_ in list(ARTISTS) if k_ in _NAMES]:
+        _old = ARTISTS[_k2]
+        _cut = max(_old.rfind('class="hzn-foot"'), _old.rfind('acrown afoot'))
+        _cut = _old.find('</div>', _cut) + 6 if _cut >= 0 else -1
+        _end = _old.rfind('</main>')
+        _b2 = _ap2_body(_k2, _old) if _cut > 0 and _end > _cut else None
+        if not _b2: continue
+        ARTISTS[_k2] = _b2 + _old[_end:]; _n2 += 1
+    print('one-page-per-artist: %d pages rebuilt' % _n2)
+    # Dec 11 (Zale: videos on the artist's per-year pages must play in the artist's series player, not a single clip): old -yYYYY pages hand their clips to the artist player
+    _wa = {x_[1] for x_ in json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8'))['ar']}
+    _n3 = 0
+    for _k3 in list(ARTISTS):
+        _m3 = _re.match(r'^(.+)y(\d{4})$', _k3)
+        if not _m3 or _m3.group(1) not in _wa or _k3 in _NAMES: continue
+        _new = _re.sub(r'data-clip="([^"]+)"', lambda m_: 'data-clip="%s" data-aplay="%s" data-ay="%s" data-u="%s"' % (m_.group(1), _m3.group(1), _m3.group(2), m_.group(1)), ARTISTS[_k3])
+        if _new != ARTISTS[_k3]: ARTISTS[_k3] = _new; _n3 += 1
+    print('per-year artist pages sent to the artist player: %d' % _n3)
+    # Dec 11 (Zale: 275 pages had no "If you like"): Family, Comedy and Literary acts carry their own lineup's tags, not the Music genres, so their
+    # shelf comes from their own lineup: other acts of that lineup sharing a tag (else any act of it), each with its page photo, other summers first
+    _dd = __import__("collections").defaultdict; _LUP = _dd(set); _LTG = _dd(set); _LYR = _dd(set)
+    for _r in csv.DictReader(open(_CT, encoding='utf-8-sig')):
+        for _nm in {_r.get('act') or '', _r.get('lineup_act') or ''}:
+            if not _nm: continue
+            for _k in {_aslug(_nm), _re.sub('^the', '', _aslug(_nm))}:
+                if _r.get('lineup'): _LUP[_k].add(_r['lineup'])
+                _LTG[_k] |= {t.strip() for t in (_r.get('genre_tags') or '').split('|') if t.strip()}
+                _LYR[_k].add(_r.get('year') or '')
+    def _lk(sl): return sl if sl in _LUP else _re.sub('^the', '', sl)
+    _HP = {}
+    for _k4, _h4 in ARTISTS.items():
+        if _k4 not in _NAMES: continue
+        _m4 = _re.search(r'<img class="ap2-hp" src="([^"]+)"[^>]*style="object-position:([^"]+)"', _h4)
+        if _m4: _HP[_k4] = (_m4.group(1), _m4.group(2))
+    _n4 = 0
+    for _k4 in [k_ for k_ in list(ARTISTS) if k_ in _NAMES]:
+        _h4 = ARTISTS[_k4]
+        if 'class="shelf yl"' in _h4 or '<a class="ap2-next"' not in _h4: continue
+        _lu = sorted(_LUP.get(_lk(_k4), set()) - {'Music'}) or sorted(_LUP.get(_lk(_k4), set()))
+        if not _lu: continue
+        _lu = _lu[0]; _tg = _LTG.get(_lk(_k4), set()); _ys = _LYR.get(_lk(_k4), set())
+        _rng4 = __import__('random').Random(_k4)
+        _pool = [k_ for k_ in _HP if k_ != _k4 and _lu in _LUP.get(_lk(k_), set()) and _NAMES.get(k_)]
+        _pool.sort(key=lambda k_: (0 if (_tg & _LTG.get(_lk(k_), set())) else 1, 0 if (_LYR.get(_lk(k_), set()) - _ys) else 1, _rng4.random()))
+        _pick = _pool[:6]
+        if len(_pick) < 3: continue
+        _cards = ''
+        for k_ in _pick:
+            _y4 = max(y_ for y_ in _LYR.get(_lk(k_), {''}) if y_) if any(_LYR.get(_lk(k_), {''})) else ''
+            # Dec 21 (ds-959, one tile per card): the If you like tile is the episode tile: 4:5 photo (cover), words on a gradient inside
+            # the photo (gold top line, name in display type), star top right, no play ring, nothing under the photo
+            _cards += ('<a class="card tt arch ggr" data-art="%s" data-an="%s" data-ay="%s" href="#"><span class="ph"><img loading="lazy" src="%s" alt="" style="object-position:%s">'
+                       '<span class="ggt"><span class="cwhen">Pickathon %s</span><span class="cname">%s</span></span></span></a>') % (k_, E(_NAMES[k_]), _y4, _HP[k_][0], _HP[k_][1], _y4, E(_NAMES[k_]))
+        _sh = ('<section class="shelf yl"><div class="sh-h"><div><p class="kick">More from the %s lineup</p><h2>IF YOU LIKE %s</h2></div></div><div class="swipe">%s</div></section>'
+               % (E(_lu), E(_NAMES[_k4]).upper(), _cards))
+        ARTISTS[_k4] = _h4.replace('<a class="ap2-next"', _sh + '<a class="ap2-next"', 1); _n4 += 1
+    print('If you like from their own lineup: %d pages' % _n4)
+    _wj = json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8')); _wj['ord'] = _AP2_ORD; _wj['fsv'] = _AP2_FSV; _wj['ef'] = ['data-vid', 'data-song', 'data-yr', 'data-ser', 'data-art', 'data-img', '', '', 'n']   # Dec 19 (ds-590): field names for each episode row; data-ser is the index into sh (its t is data-ser-name)
+    json.dump(_wj, open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('artist play order: %d act-years, %d full sets placed on a set' % (len(_AP2_ORD), len(_AP2_FSV)))
+    with open('/tmp/sbw/artist_set_tiles_audit.csv', 'w', newline='', encoding='utf-8') as _fa:
+        _w = csv.writer(_fa); _w.writerow(['act', 'slug', 'year', 'tile', 'when', 'in_schedule', 'videos', 'full_sets', 'photo_source', 'other_stage_photo_available']); _w.writerows(_AP2_AUDIT)
+    print('set tiles audit: %d tiles' % len(_AP2_AUDIT))
     os.makedirs('/tmp/sbw', exist_ok=True); open('/tmp/sbw/stream_data.json', 'w').write(_sj)   # scratch copy for checks
     _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
                  % (open(ROOT + 'stream.css').read() + _stream_tl_css(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj).replace('/*__ARCTL__*/', _stream_tl_js())))

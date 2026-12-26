@@ -114,10 +114,12 @@
   function t44() {
     document.querySelectorAll('a,button').forEach(function (e) {
       var t = (e.textContent || '').trim();
-      if (/^Mark my years/.test(t)) e.classList.add('pk-g1-t44');
-      else if (e.tagName === 'A' && /^mailto:/.test(e.getAttribute('href') || '')) e.classList.add('pk-g1-mail');
+      /* Farm -405: add a class only when it is missing (an add of a class already there still counts as a redraw) */
+      var ad = function (c) { if (!e.classList.contains(c)) e.classList.add(c); };
+      if (/^Mark my years/.test(t)) ad('pk-g1-t44');
+      else if (e.tagName === 'A' && /^mailto:/.test(e.getAttribute('href') || '')) ad('pk-g1-mail');
       else if (t.length && t.length <= 8 && (e.closest('footer') || e.classList.contains('pk-nh-a')))
-        e.classList.add('pk-g1-w44');
+        ad('pk-g1-w44');
     });
   }
   /* Panel P7: on the Lineup page "2027" + "Another year" become one opener, seal + "2027 ▾", like the year bar on every other page */

@@ -78,10 +78,15 @@ exports.goto = async (t) => {
 
 // Boxes of things a visitor would notice moving (for the shift/flicker check).
 exports.boxes = () => {
+  // Lineup and Watch draw inside shadow roots: look into them too (Dec 24; before this their contents were never checked).
+  const QA = (sel, root) => { const out = [...(root || document).querySelectorAll(sel)]; for (const h of (root || document).querySelectorAll('.lx-host,#lx-host')) if (h.shadowRoot) out.push(...h.shadowRoot.querySelectorAll(sel)); return [...new Set(out)]; };
+  const UP = (e) => e.parentElement || (e.getRootNode && e.getRootNode().host) || null;
+  const HAS = (a, b) => { for (let p = b; p; p = UP(p)) if (p === a) return true; return false; };
+  const AT = (x, y) => { let e = document.elementFromPoint(x, y); while (e && e.shadowRoot) { const n = e.shadowRoot.elementFromPoint(x, y); if (!n || n === e) break; e = n; } return e; };
   const out = {}; let i = 0;
   const anim = new Set(); try { document.getAnimations().forEach((a) => a.effect && a.effect.target && anim.add(a.effect.target)); } catch (e) {}
-  const inAnim = (el) => { for (let p = el; p; p = p.parentElement) { if (anim.has(p)) return true; const cs = getComputedStyle(p); if (cs.position === 'fixed' || cs.position === 'sticky') return true; if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && p.scrollWidth > p.clientWidth) return true; } return false; };
-  for (const el of document.querySelectorAll('h1,h2,h3,p,button,a.pk-cta,img,video')) {
+  const inAnim = (el) => { for (let p = el; p; p = UP(p)) { if (anim.has(p)) return true; const cs = getComputedStyle(p); if (cs.position === 'fixed' || cs.position === 'sticky') return true; if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && p.scrollWidth > p.clientWidth) return true; } return false; };
+  for (const el of QA('h1,h2,h3,p,button,a.pk-cta,img,video')) {
     if (++i > 900) break;
     if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
     const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4 || r.top > innerHeight * 2) continue;
@@ -93,6 +98,11 @@ exports.boxes = () => {
 
 // The main sweep of checks on the current screen state.
 exports.checks = async (o) => {
+  // Lineup and Watch draw inside shadow roots: look into them too (Dec 24; before this their contents were never checked).
+  const QA = (sel, root) => { const out = [...(root || document).querySelectorAll(sel)]; for (const h of (root || document).querySelectorAll('.lx-host,#lx-host')) if (h.shadowRoot) out.push(...h.shadowRoot.querySelectorAll(sel)); return [...new Set(out)]; };
+  const UP = (e) => e.parentElement || (e.getRootNode && e.getRootNode().host) || null;
+  const HAS = (a, b) => { for (let p = b; p; p = UP(p)) if (p === a) return true; return false; };
+  const AT = (x, y) => { let e = document.elementFromPoint(x, y); while (e && e.shadowRoot) { const n = e.shadowRoot.elementFromPoint(x, y); if (!n || n === e) break; e = n; } return e; };
   const vw = document.documentElement.clientWidth, vh = innerHeight, touch = o.touch, phone = vw < 600;
   const iss = []; const add = (c, m, el) => iss.push({ c, m, s: el ? lab(el) : '' });
   function lab(el) {
@@ -102,12 +112,14 @@ exports.checks = async (o) => {
     return el.tagName.toLowerCase() + (cls ? '.' + cls : '') + (tx ? ' "' + tx + '"' : '');
   }
   const vis = (el) => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
-  const clipAnc = (el, scrollOk) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const cs = getComputedStyle(p); const ox = cs.overflowX, oy = cs.overflowY; if (ox !== 'visible' || oy !== 'visible') { if (!scrollOk && /auto|scroll/.test(ox + oy)) return { p, scroll: true }; return { p, scroll: /auto|scroll/.test(ox + oy) }; } if (cs.position === 'fixed') return { p, fixed: true }; } return null; };
+  const clipAnc = (el, scrollOk) => { for (let p = UP(el); p && p !== document.body; p = UP(p)) { const cs = getComputedStyle(p); const ox = cs.overflowX, oy = cs.overflowY; if (ox !== 'visible' || oy !== 'visible') { if (!scrollOk && /auto|scroll/.test(ox + oy)) return { p, scroll: true }; return { p, scroll: /auto|scroll/.test(ox + oy) }; } if (cs.position === 'fixed') return { p, fixed: true }; } return null; };
   // When a full-screen sheet or menu is open, judge only what's in it (the page behind is covered).
-  const cover = [...document.querySelectorAll('[aria-modal=true],[role=dialog],nav[aria-label=More],[role=region][aria-label=Listen] *')].find((e) => { if (!vis(e) || e.closest('[aria-label="Cookie choices"]')) return false; const r = e.getBoundingClientRect(); if (e.closest('[role=region][aria-label=Listen]')) return getComputedStyle(e).position === 'fixed' && r.width * Math.min(r.height, vh) > vw * vh * 0.3; return r.width * Math.min(r.height, vh) > vw * vh * 0.6; });   /* an open Listen sheet covers the page too (QA Nov 14) */
-  const moving = (e) => { try { for (let p = e; p && p !== document.body; p = p.parentElement) if (p.getAnimations().some((a) => a.playState === 'running' && /transform|translate|left|margin/i.test(JSON.stringify(a.effect && a.effect.getKeyframes ? a.effect.getKeyframes() : '')))) return true; } catch (x) {} return false; };
-  const skip = (e) => !!e.closest('[data-pkqa-ignore],[aria-label="Cookie choices"],:has(> label > select[aria-label="Site state"])') || (cover && !cover.contains(e));
-  const all = [...document.body.querySelectorAll('*')].filter((e) => !skip(e) && !/^(SCRIPT|STYLE|NOSCRIPT|BR|svg|path|g|use|defs|circle|rect|line|polygon|polyline|ellipse|text|tspan|clipPath|linearGradient|radialGradient|stop|mask|symbol)$/.test(e.tagName));
+  const cover0 = QA('[aria-modal=true],[role=dialog],nav[aria-label=More],[role=region][aria-label=Listen] *').find((e) => { if (!vis(e) || e.closest('[aria-label="Cookie choices"]')) return false; const r = e.getBoundingClientRect(); if (e.closest('[role=region][aria-label=Listen]')) return getComputedStyle(e).position === 'fixed' && r.width * Math.min(r.height, vh) > vw * vh * 0.3; return r.width * Math.min(r.height, vh) > vw * vh * 0.6; });   /* an open Listen sheet covers the page too (QA Nov 14) */
+  const topLayer = (() => { let e = AT(vw / 2, vh / 2), f = null; for (; e && e !== document.body; e = UP(e)) { const r = e.getBoundingClientRect(); if (getComputedStyle(e).position === 'fixed' && r.width >= vw * 0.9 && r.height >= vh * 0.7 && !e.closest('.lx-host')) f = e; } return f; })();
+  const cover = cover0 || topLayer;
+  const moving = (e) => { try { for (let p = e; p && p !== document.body; p = UP(p)) if (p.getAnimations().some((a) => a.playState === 'running' && /transform|translate|left|margin/i.test(JSON.stringify(a.effect && a.effect.getKeyframes ? a.effect.getKeyframes() : '')))) return true; } catch (x) {} return false; };
+  const skip = (e) => !!e.closest('[data-pkqa-ignore],[aria-label="Cookie choices"],:has(> label > select[aria-label="Site state"])') || (cover && !HAS(cover, e));
+  const all = QA('*').filter((e) => !skip(e) && !/^(SCRIPT|STYLE|NOSCRIPT|BR|svg|path|g|use|defs|circle|rect|line|polygon|polyline|ellipse|text|tspan|clipPath|linearGradient|radialGradient|stop|mask|symbol)$/.test(e.tagName));
 
   // 1. Sideways scroll on the page
   const sw = document.scrollingElement.scrollWidth;
@@ -121,7 +133,7 @@ exports.checks = async (o) => {
     if (r.left >= vw || r.right <= 0) continue; // fully off-screen (hidden drawer / slide)
     if (!vis(el)) continue;
     const a = clipAnc(el, true); if (a) { const pr = a.p.getBoundingClientRect(); if (a.scroll || a.fixed || (pr.left >= -1 && pr.right <= vw + 1)) continue; }
-    const pe = el.parentElement; if (pe) { const q = pe.getBoundingClientRect(); if (q.right > vw + 1 || q.left < -1) continue; }
+    const pe = UP(el); if (pe) { const q = pe.getBoundingClientRect(); if (q.right > vw + 1 || q.left < -1) continue; }
     if (wide++ < 4) add('wide', 'sticks out ' + Math.round(Math.max(r.right - vw, -r.left)) + 'px past the screen edge', el);
   }
 
@@ -145,7 +157,7 @@ exports.checks = async (o) => {
     const rg = document.createRange(); rg.selectNodeContents(el); const tr = rg.getBoundingClientRect();
     if (tr.width > 2 && leaves.length < 1500) { let rr = tr; if (clamp || cs.overflowY !== 'visible') { const t = Math.max(tr.top, r.top), b = Math.min(tr.bottom, r.bottom); rr = { left: tr.left, right: tr.right, width: tr.width, top: t, bottom: Math.max(t, b), height: Math.max(0, b - t) }; } leaves.push({ el, r: rr }); }   // a line-clamped paragraph hides its extra lines; don't count them as overlapping (QA Nov 14)
   }
-  const layerC = new Map(); const layer = (el) => { if (layerC.has(el)) return layerC.get(el); let L = document.body; for (let p = el; p && p !== document.body; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.position === 'fixed' || cs.position === 'sticky' || (cs.position === 'absolute' && cs.zIndex !== 'auto') || p.getAttribute('role') === 'dialog' || p.getAttribute('aria-modal') === 'true') { L = p; break; } } layerC.set(el, L); return L; };
+  const layerC = new Map(); const layer = (el) => { if (layerC.has(el)) return layerC.get(el); let L = document.body; for (let p = el; p && p !== document.body; p = UP(p)) { const cs = getComputedStyle(p); if (cs.position === 'fixed' || cs.position === 'sticky' || (cs.position === 'absolute' && cs.zIndex !== 'auto') || p.getAttribute('role') === 'dialog' || p.getAttribute('aria-modal') === 'true') { L = p; break; } } layerC.set(el, L); return L; };
   leaves.sort((a, b) => a.r.top - b.r.top); let ov = 0;
   for (let i = 0; i < leaves.length && ov < 4; i++) for (let j = i + 1; j < leaves.length; j++) {
     const A = leaves[i], B = leaves[j]; if (B.r.top >= A.r.bottom) break;
@@ -157,16 +169,16 @@ exports.checks = async (o) => {
     if (ar < 60 || ar < sm * 0.25) continue;
     const cx = Math.max(A.r.left, B.r.left) + w / 2, cy = Math.max(A.r.top, B.r.top) + h / 2;
     if (cy < 0 || cy > vh) continue; // only judge what's on screen
-    const top = document.elementFromPoint(cx, cy); if (!top || !(A.el.contains(top) || B.el.contains(top) || top.contains(A.el) || top.contains(B.el))) continue;
+    const top = AT(cx, cy); if (!top || !(A.el.contains(top) || B.el.contains(top) || top.contains(A.el) || top.contains(B.el))) continue;
     ov++; add('overlap', 'text overlaps "' + (B.el.textContent || '').trim().slice(0, 24) + '"', A.el); break;
   }
 
   // 4. Buttons sticking out of their card
-  const tapEls = [...document.querySelectorAll('button,a[href],[role=button],summary,input,select,textarea')].filter((e) => vis(e) && !skip(e));
+  const tapEls = QA('button,a[href],[role=button],summary,input,select,textarea').filter((e) => vis(e) && !skip(e));
   let boc = 0;
   for (const b of tapEls) {
     const r = b.getBoundingClientRect(); if (r.width < 8 || r.height < 8) continue;
-    for (let p = b.parentElement, k = 0; p && k < 6 && p !== document.body; p = p.parentElement, k++) {
+    for (let p = UP(b), k = 0; p && k < 6 && p !== document.body; p = UP(p), k++) {
       const cs = getComputedStyle(p); if (cs.position === 'fixed') break;
       const card = parseFloat(cs.borderTopLeftRadius) > 3 && (/rgba?\((?!0, 0, 0, 0\))/.test(cs.backgroundColor) && !/rgba\([^)]*, 0\)/.test(cs.backgroundColor) || cs.backgroundImage !== 'none');
       if (!card) continue; const pr = p.getBoundingClientRect(); if (pr.width <= r.width + 4) continue;
@@ -189,7 +201,7 @@ exports.checks = async (o) => {
   // 7. Broken images / videos, 8. low-res images
   const nat = {}; const getNat = (u) => nat[u] || (nat[u] = new Promise((res) => { const im = new Image(); im.onload = () => res([im.naturalWidth, im.naturalHeight]); im.onerror = () => res([0, 0]); im.src = u; setTimeout(() => res(null), 4000); }));
   const lowres = []; const minD = touch ? 1.0 : 0.8; // 'much larger than the file': under 1x on phones/tablets (2-3x screens), under 0.8x on computers
-  for (const im of document.querySelectorAll('img')) {
+  for (const im of QA('img')) {
     if (!vis(im)) continue; const r = im.getBoundingClientRect(); if (r.width < 2) continue;
     if (im.complete && im.naturalWidth === 0 && (im.currentSrc || im.src) && im.loading !== 'lazy' && new URL(im.currentSrc || im.src, location.href).origin === location.origin) { add('broken-img', 'image did not load: ' + (im.getAttribute('src') || '').slice(0, 60), im); continue; }
     if (!im.naturalWidth || r.width < 200) continue;
@@ -205,7 +217,7 @@ exports.checks = async (o) => {
     const sc = bs === 'contain' ? Math.min(r.width / n[0], r.height / n[1]) : Math.max(r.width / n[0], r.height / n[1]);
     if (1 / sc < minD) lowres.push([m[1], Math.round(r.width), n[0], 1 / sc, el]);
   }
-  for (const v of document.querySelectorAll('video')) if (v.error || v.networkState === 3) add('broken-video', 'video failed to load', v);
+  for (const v of QA('video')) if (v.error || v.networkState === 3) add('broken-video', 'video failed to load', v);
   for (const [u, w, nw, d, el] of lowres.slice(0, 6)) add('lowres', 'image ' + nw + 'px wide shown at ' + w + 'px (' + d.toFixed(2) + 'x, needs ' + minD + 'x): ' + String(u).replace(/^.*\/\/[^/]+\//, '').slice(-50), el);
 
   // 9. Buttons that break the shared style
@@ -235,7 +247,7 @@ exports.checks = async (o) => {
     for (const b of tapEls) {
       const r = b.getBoundingClientRect(); if (r.width < 1) continue; if (r.width >= 44 && r.height >= 44) continue;
       if (['::after', '::before'].some((ps) => { const c = getComputedStyle(b, ps); return c.content !== 'none' && c.position === 'absolute' && parseFloat(c.width) >= 44 && parseFloat(c.height) >= 44; })) continue; // invisible 44px hit area around a small dot
-      if (b.tagName === 'A' && getComputedStyle(b).display === 'inline' && b.parentElement && (b.parentElement.textContent || '').trim().length > (b.textContent || '').trim().length + 20) continue; // link inside a sentence
+      if (b.tagName === 'A' && getComputedStyle(b).display === 'inline' && UP(b) && (UP(b).textContent || '').trim().length > (b.textContent || '').trim().length + 20) continue; // link inside a sentence
       if (/^(INPUT)$/.test(b.tagName) && /hidden|checkbox|radio/.test(b.type) && b.closest('label')) continue;
       const key = lab(b).replace(/ ".*$/, ''); small[key] = small[key] || [0, b, r]; small[key][0]++;
     }
@@ -243,7 +255,7 @@ exports.checks = async (o) => {
   }
 
   // 12. Form fields under 16px text
-  for (const f of document.querySelectorAll('input,select,textarea')) {
+  for (const f of QA('input,select,textarea')) {
     if (/hidden|checkbox|radio|range|button|submit|color|file/.test(f.type || '')) continue; if (!vis(f)) continue;
     const fs = parseFloat(getComputedStyle(f).fontSize); if (fs < 16) add('field-font', 'form field text is ' + fs + 'px (iPhone zooms in under 16px)', f);
   }

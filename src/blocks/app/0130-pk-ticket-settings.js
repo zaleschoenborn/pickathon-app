@@ -178,6 +178,10 @@ window.pkWithFee = function (base) {
 };
 /* Reads the block. testDay = the "When" date from the staff test bar (a whole day, so a round counts as open on its opening day); season = off | lineup | sched | fest. */
 window.pkTix = function (testDay, season) {
+  /* Dec 11 (Zale): the live site models FULL SCHEDULE but keeps today's price round. A mode can name the price season apart from the page
+     season (block 0002 tixSeason); 'off' = rounds by the date only. */
+  var MS = window.__pkMode || {};
+  if (MS.tixSeason) season = MS.tixSeason;
   var C = window.PK_TICKETS,
     TZ = 'America/Los_Angeles',
     now = Date.now();
@@ -206,7 +210,7 @@ window.pkTix = function (testDay, season) {
       id: r.id,
       name: r.name,
       col: i,
-      plans: !!r.plans,
+      plans: !!r.plans && MS.payPlan !== false /* PAYMENT PLAN flag (block 0002, Zale Dec 13): off = no round offers a plan */,
       season: r.season || '',
       working: !!r.working,
       dated: !!r.opensAt,
@@ -305,6 +309,7 @@ window.pkTix = function (testDay, season) {
     col: show.col,
     open: !!cur,
     plans: !!(cur && cur.plans && PLN >= 2),
+    planOff: MS.payPlan === false,
     prices: C.prices,
     regularCol: (by[C.regularRound] || R[0]).col,
     planMin: C.plans.minOrder,

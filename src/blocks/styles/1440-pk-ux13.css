@@ -46,7 +46,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .pk-rl-c>img {

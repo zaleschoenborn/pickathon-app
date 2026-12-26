@@ -50,4 +50,17 @@ module.exports = [
       return out;
     },
   },
+  {
+    id: 'back-covers-title',
+    why: 'Dec 24: on Schedule the round Back button sat on the S of the page title on phones and tablets',
+    run: () => {
+      if (scrollY > 10) return [];
+      const b = [...document.querySelectorAll('button,a')].find((e) => /^(back|go back)/i.test((e.getAttribute('aria-label') || '').trim()) && e.checkVisibility({ checkOpacity: true })); if (!b) return [];
+      /* a title hidden under something solid (the old Woods page behind the Farm map, Dec 25) is not a title anyone sees */
+      const seen = (h, st) => { const i = st.indexOf(h); if (i < 0) return false; return !st.slice(0, i).some((e) => !b.contains(e) && !e.contains(b) && !e.contains(h) && !h.contains(e) && (/^(IMG|CANVAS|VIDEO|svg)$/i.test(e.tagName) || /^rgb\(|, ?(1|0?\.9\d*)\)$/.test(getComputedStyle(e).backgroundColor))); };
+      const r = b.getBoundingClientRect(); const out = [];
+      for (const h of document.querySelectorAll('h1,h2')) { if (!h.checkVisibility({ checkOpacity: true })) continue; const g = document.createRange(); g.selectNodeContents(h); const t = g.getBoundingClientRect(); if (Math.min(r.right, t.right) - Math.max(r.left, t.left) > 6 && Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top) > 6 && seen(h, document.elementsFromPoint(Math.max(r.left, t.left) + 3, (Math.max(r.top, t.top) + Math.min(r.bottom, t.bottom)) / 2))) out.push({ m: 'the Back button covers the page title', s: h.textContent.trim().slice(0, 30) }); }
+      return out.slice(0, 1);
+    },
+  },
 ];

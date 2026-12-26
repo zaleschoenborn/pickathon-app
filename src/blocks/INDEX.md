@@ -10,10 +10,22 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | File | Loads | What it is |
 |---|---|---|
 | `start/0002-pk-mode.js` | first screen | Site mode (Zale, Dec 8): which static version of the site this file is. |
+| `start/0005-page-marks.js` | first screen | Page marks (Farm for Studio, Dec 25; Zale: "do speed up idea"). |
+| `start/0007-one-shelf.js` | first screen | ONE SHELF (Zale Dec 22 12:58 to 14:08; standard: photo-catalog/design_specs/shelf_standard_dec22_draft1.md). |
 | `start/0003-hero-first.js` | first screen | Home's hero photos, chosen in the page head (Site Build, Dec 9: speed). |
 | `start/0001-pk-splash.js` | first screen | Loading screen (Zale, Dec 7 15:20 and 15:5x: "make this feel like there's something going on"; wordmark with a gold line). |
 | `start/0004-first-taps.js` | first screen | Taps on the instant first screen (Site Build, Dec 9; design_home-38: "Queue the tap and act on it once the app is ready. |
+| `start/0008-fullpage-early.js` | first screen | Farm -405 (Zale's redraw hunt): a class on the page is written only when it changes, so timer passes at rest write nothing |
+| `start/0009-tix-pill.js` | first screen | Dec 18 (Site Build; Zale 16:43-17:05, design_studio-580/-584): ONE ticket control in the header. |
 | `start/0010-browser-banner-mode.js` | first screen | Nov 29 (Zale): a phone or tablet BROWSER (not the installed app) gets a menu button and a top app banner instead of the bottom tabs |
+| `start/0012-app-top-buttons.js` | first screen | Installed phone app top buttons (Zale, Dec 20 00:40, ruling R001 in work/design_studio/rulings_feed.csv; Design: Sitewide Rules owns it). |
+| `start/0013-sheet-motion.js` | first screen | One sheet motion for every pull-up shelf on the phone (Zale, Dec 20 12:07 and 12:11; rulings R009 and R010; owned by Design: Sitewide Rules). |
+| `start/0014-entry-fold.js` | first screen | One entry card that folds (Zale Dec 20 15:30-15:37, R019; owned by Design: Sitewide Rules under R010). |
+| `start/0015-one-lock.js` | first screen | ONE LOCK (Zale Dec 22 12:58 to 16:22: "it's literally every series"; standard: photo-catalog/design_specs/shelf_standard_dec22_draft1.md, sections 2 to 4). |
+| `start/0016-one-lock-farm.js` | first screen | ONE LOCK, the Farm (Zale Dec 22 12:58 to 16:34; standard section 5). |
+| `start/0017-one-lock-computer.js` | first screen | ONE LOCK, COMPUTER (Zale Dec 22 18:38 "Yes" to the four computer pictures; changed Dec 22 21:50: "have it in the bar below already. |
+| `start/0018-cover-template.js` | first screen | COVER TEMPLATE, stage 1 (Zale Dec 23 12:15 to 13:42; checklist work/design_studio/cover_build_checklist_dec23_draft1.md; owned by Design: Sitewide Rules). |
+| `start/0015-home-doors.js` | first screen | Home doors (Zale, Dec 20 18:12-18:20, design_studio; R022): every card on Home looks like the page it opens. |
 | `start/0020-yt-no-hq720-list.js` | first screen | YouTube videos that have no large (hq720) thumbnail: the site asks for the smaller one instead (list made by tools/check_video_thumbs.py). |
 | `start/0029-fms-test-switch.js` | first screen | TEST TICKET SYSTEM SWITCH (Zale, Dec 10 2026: "build it, behind a test switch"). |
 | `start/0030-ticket-feed-map.js` | first screen | Maps the site's pass and option names to the ticket system's product codes and reads the live price feed (window.pkFeed). |
@@ -50,6 +62,7 @@ Home: its code, styles and phone photo list. Home is the only page whose code is
 | `home/0705-pk-phone-photos.js` | first screen | Phone copies of the site's photos (Site Build; made by tools/make_site_phone_copies.py, do not edit by hand). |
 | `home/1130-pk-home2-css.css` | first screen | Home round 2 and the Tickets button (Nov 11 2026). |
 | `home/1140-pk-home2.js` | first screen | QA M1 (Nov 11): Home's poster opens on 2019 (founder spec, home_flow.md screen 2) and "Another year" walks the years by discovery strength, not at random: a Discovery climber before any other, then th |
+| `home/1146-home-top-row.css` | first screen | Home's top row on phones: the 2027 logo, then one line with the dates and the place (design_home; Zale Dec 23 16:07 and 16:20, design_studio-1166 format A). |
 | `home/1750-pk-brw-js.js` | first screen | Nov 29 (Zale, design_home): the app banner for phone and tablet browsers. |
 | `home/1770-pk-hgt-js.js` | first screen | Phone and tablet browsers: sizes Home's first photo to the screen under the app banner. |
 
@@ -121,7 +134,6 @@ Sitewide styles in load order: design tokens first, then the base look, then dat
 | `styles/0340-pk-hm-css.css` | first screen | Neighborhood page: "Where it is" map (Zale, Nov 9 08:30: a way to move between neighborhoods from the map on each neighborhood page). |
 | `styles/0360-pk-navfix.css` | first screen | Zale, Nov 9 08:30: the floating Listen note was dark on dark; the phone back button sat in a crude box against the logo |
 | `styles/0370-pk-sx-css.css` | first screen | Every set an act played, every year, from the master schedule (Zale, Nov 9 08:03) |
-| `styles/0380-pk-tm-css.css` | first screen | The Time Machine chip: "You're in 2024 · Back to 2027", wearing the year (time_machine.md) |
 | `styles/0400-pk-tm-lineup.css` | first screen | artist pages in the Time Machine (Nov 13): ring on the hero, year headings, Years here. |
 | `styles/0410-pk-lnb-css.css` | first screen | Desktop header: the Lineup button's gold underline look. |
 | `styles/0430-pk-tn-css.css` | first screen | Then and now: one dot per music band, class on the chosen date (year_page.md, story card graphic). |
@@ -194,58 +206,61 @@ One folder per page group in src/pages.json: code and styles that load only when
 
 | File | Loads | What it is |
 |---|---|---|
-| `pages/hood/0350-pk-hm-js.js` | with hood | Neighborhood page: the small farm map with this neighborhood lit (pan, zoom, labels). |
-| `pages/explore/0420-pk-tm-js.js` | with explore | Time machine bar on year, artist and neighborhood pages: which year you are looking at and the way back to today. |
-| `pages/years/0450-pk-yg-css.css` | with years | each year's own dark ground on its year page and its artist pages (Zale, Nov 9 08:10: option B "year ground color"). |
-| `pages/years/0460-pk-yart-css.css` | with years | year pages built from each year's own artwork (Zale, Nov 15): photo is the cover, the year's art frames it; generated by tools, 7 years |
-| `pages/explore/0510-pk-r3c-js.js` | with explore | Round 3 batch C (Nov 12 2026). |
-| `pages/hood/0530-pk-cy-js.js` | with hood | Neighborhood page: map positions of each neighborhood and the "where it is" panel. |
+| `pages/neighborhoods/0350-pk-hm-js.js` | with hood | Neighborhood page: the small farm map with this neighborhood lit (pan, zoom, labels). |
+| `pages/share-and-links/0420-pk-tm-js.js` | with explore | Full-page shell for year, artist, Lineup and Watch pages below 900 px: the round back arrow and the page's own top styles. |
+| `pages/past-summers/0450-pk-yg-css.css` | with years | each year's own dark ground on its year page and its artist pages (Zale, Nov 9 08:10: option B "year ground color"). |
+| `pages/past-summers/0460-pk-yart-css.css` | with years | year pages built from each year's own artwork (Zale, Nov 15): photo is the cover, the year's art frames it; generated by tools, 7 years |
+| `pages/share-and-links/0510-pk-r3c-js.js` | with explore | Round 3 batch C (Nov 12 2026). |
+| `pages/neighborhoods/0530-pk-cy-js.js` | with hood | Neighborhood page: map positions of each neighborhood and the "where it is" panel. |
 | `pages/player/0730-one-video-player-whole.js` | with player | One video player for the whole site (its own group since Dec 9; app/0729 stands in until it loads): every clip (links, cards, radio, year films, the farm map) opens here, embedded, over the page. |
-| `pages/acct/0950-pk-five.js` | with acct | the share offer at the fifth star on a past year, and the year share card (Design My Pickathon, Nov 24; spec header_bottom_bar_stars_nov24_draft1.md sections 5 and 5b; Zale "Build as drawn" 20:30). |
-| `pages/acct/0960-pk-sg.js` | with acct | Schedule grid r2 (Design My Pickathon, Nov 24; Zale "Build as drawn"). |
-| `pages/acct/0970-pk-acct.js` | with acct | My Pickathon account (sample data only until the FMS account service is live) and Past Pickathons (stars and years saved in this browser). |
-| `pages/tickets/1050-pk-tk2-css.css` | with tickets | Tickets, round 2 design (Nov 11 2026). |
+| `pages/player/0731-place-view.js` | with player | The place view (Design: Lineup and Watch, Dec 14 2026; Zale's journey spec, design_specs/journey_view_dec14_draft1.md, mocks draft 3-4). |
+| `pages/my-pickathon/0950-pk-five.js` | with acct | the share offer at the fifth star on a past year, and the year share card (Design My Pickathon, Nov 24; spec header_bottom_bar_stars_nov24_draft1.md sections 5 and 5b; Zale "Build as drawn" 20:30). |
+| `pages/my-pickathon/0960-pk-sg.js` | with acct | Schedule grid r2 (Design My Pickathon, Nov 24; Zale "Build as drawn"). |
+| `pages/my-pickathon/0962-friend-page.js` | with acct | friend-page: what a friend sees when they open a shared link: a five (#top3=), a bingo card (&bg=), a weekend (&st= set ids) or years (#yrs=). |
+| `pages/my-pickathon/0964-lineup-bingo.js` | with acct | lineup-bingo: guess the 2027 lineup on a 3 by 3 card with a free center (Zale, Dec 25 2026). |
+| `pages/my-pickathon/0966-my-stage.js` | with acct | my-stage: what leads My Pickathon through the year, one stage at a time (Zale, Dec 25 2026): bingo, then the 2027 five, then the weekend five, and past summers. |
+| `pages/my-pickathon/0970-pk-acct.js` | with acct | My Pickathon account (sample data only until the FMS account service is live) and Past Pickathons (stars and years saved in this browser). |
+| `pages/tickets/1050-pk-tk2-css.css` | with tickets | Tickets: the pay page, thank-you page and a few shared pieces (Site Build, Dec 11 2026). |
 | `pages/tickets/1060-pk-tk7-css.css` | with tickets | the ticket flow as six steps (Days, Who, Stay, Getting there, Extras, Your plan). |
 | `pages/tickets/1065-pk-tk-days-css.css` | with tickets | the Days step as tiles (Design Home, Dec 9 2026; rebuilt from Zale's Dec 8 approval: square 4px tiles, bold 2px cream outline on picked, only the looked-at tile cream, info panel always open, live pri |
+| `pages/tickets/1066-pk-tk-hbar-css.css` | with tickets | Dec 10 (Zale): Home's checkout bar, phone and app, from the start. |
+| `pages/tickets/1067-pk-tk-steps-css.css` | with tickets | Dec 15 (Zale 17:51-18:04): ticket steps in the shared design language. |
+| `pages/tickets/1068-pk-tk8-css.css` | with tickets | 1068: the ticket steps, rebuilt on ONE system (design_home, Dec 18 2026; Zale "Yes, build it" Dec 17 23:20; desktop OK Dec 18 00:00; design_studio-507 pass). |
 | `pages/tickets/1070-pk-tk2.js` | with tickets | Tickets, round 2 design (Nov 11 2026). |
 | `pages/tickets/1080-pk-tk7.js` | with tickets | the ticket flow as six steps (Design Home, Dec 4 2026, Zale's mocks f13). |
-| `pages/gifts/1090-pk-gx-css.css` | with gifts | Pickathon gifts and transfers (Nov 15). |
-| `pages/acct/1100-pk-gx.js` | with acct | Pickathon gifts and transfers (Zale, Nov 15 2026). |
+| `pages/gift-tickets/1090-pk-gx-css.css` | with gifts | Pickathon gifts and transfers (Nov 15). |
+| `pages/my-pickathon/1100-pk-gx.js` | with acct | Pickathon gifts and transfers (Zale, Nov 15 2026). |
 | `pages/tickets/1110-pk-co-css.css` | with tickets | Checkout, round 2 design (Nov 11 2026). |
 | `pages/tickets/1115-pk-orders-fms.js` | with tickets | CHECKOUT ON THE TEST TICKET SYSTEM (Site Build, Dec 10 2026). |
 | `pages/tickets/1120-pk-checkout.js` | with tickets | Checkout, round 2 design (Nov 11 2026). |
-| `pages/plan-style/1500-pk-plan2-css.css` | with plan-style | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
-| `pages/plan/1510-pk-plan2.js` | with plan | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
-| `pages/explore/1540-pk-way.js` | with explore | the way-finder (Nov 19 design plan, question 6; plan: flow/wayfinder/plan.md). |
-| `pages/about/1590-pk-about1-css.css` | with about | the About story page, draft 4 (Nov 24 2026). |
-| `pages/about/1600-pk-about1.js` | with about | the About story page, draft 4 (Nov 24 2026; shape approved by Zale Nov 24). |
-| `pages/build/1610-pk-build1-css.css` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
-| `pages/build/1620-pk-build1.js` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
-| `pages/about/1700-pk-about1-data.js` | with about | About us story page: its words and photos (data; the page is 1600-pk-about1.js). |
-| `pages/getinv/1710-pk-gi1-css.css` | with getinv | the Get involved door, build 2 (Dec 6 2026: question first). |
-| `pages/getinv/1720-pk-gi1-data.js` | with getinv | Get involved page: its words and choices (data; the page is 1730-pk-gi1.js). |
-| `pages/getinv/1730-pk-gi1.js` | with getinv | the Get involved door, build 2 (Dec 6 2026). |
-| `pages/plan/1980-rv-info.js` | with plan | rv-info: the values the Plan your trip (info) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/music/1981-rv-lineup.js` | with music | rv-lineup: the values the Lineup template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/music/1981-rv-lineup-arch.js` | with music | rv-lineupArch: the values the Lineup archive cards template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
-| `pages/music/1982-rv-act.js` | with music | rv-act: the values the Past artist (act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
-| `pages/music/1982-rv-artist.js` | with music | rv-artist: the values the Artist (2027 lineup act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/music/1983-rv-past.js` | with music | rv-past: the values the Year pages (Pickathon YYYY) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/music/1984-rv-watch.js` | with music | rv-watch: the values the Watch template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/acct/1985-rv-schedule.js` | with acct | rv-schedule: the values the Schedule template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/acct/1986-rv-mine.js` | with acct | rv-mine: the values the My Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/tickets/1987-rv-tickets.js` | with tickets | rv-tickets: the values the Tickets template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/hood/1988-rv-hood.js` | with hood | rv-hood: the values the Neighborhood page template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
-| `pages/build/1989-rv-build.js` | with build | rv-build: the values the Build with Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/build/1989-rv-buildstory.js` | with build | rv-buildstory: the values the Build stories template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/acct/1986-rv-mine-sched.js` | with acct | rv-mineSched: the values the My Pickathon in schedule season template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/acct/1986-rv-mine-relive.js` | with acct | rv-mineRelive: the values the My Pickathon relive template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/acct/1986-rv-account.js` | with acct | rv-account: the values the Account template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/hood/1992-rv-hoods.js` | with hood | rv-hoods: the values the The Farm (hoods) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/more/1991-rv-search.js` | with more | rv-search: the values the Search template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/more/1993-rv-presents.js` | with more | rv-presents: the values the Pickathon Presents template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/more/1994-rv-press.js` | with more | rv-press: the values the Press template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/more/1995-rv-stories.js` | with more | rv-stories: the values the Stories list template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/more/1995-rv-story.js` | with more | rv-story: the values the One story template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/more/1996-rv-page.js` | with more | rv-page: the values the Info page (page) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/more/1997-rv-about.js` | with more | rv-about: the values the About (old) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/plan-your-trip/1500-pk-plan2-css.css` | with plan-style | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
+| `pages/plan-your-trip/1510-pk-plan2.js` | with plan | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
+| `pages/share-and-links/1540-pk-way.js` | with explore | the way-finder (Nov 19 design plan, question 6; plan: flow/wayfinder/plan.md). |
+| `pages/our-story/1590-pk-about1-css.css` | with about | the About story page, draft 4 (Nov 24 2026). |
+| `pages/our-story/1600-pk-about1.js` | with about | the About story page, draft 4 (Nov 24 2026; shape approved by Zale Nov 24). |
+| `pages/build-with-us/1610-pk-build1-css.css` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
+| `pages/build-with-us/1620-pk-build1.js` | with build | Build with Pickathon, round 1 (Nov 13 2026). |
+| `pages/our-story/1700-pk-about1-data.js` | with about | About us story page: its words and photos (data; the page is 1600-pk-about1.js). |
+| `pages/get-involved/1710-pk-gi1-css.css` | with getinv | Get involved, Brands at the farm and their sheets, build 3 (Dec 25 2026). |
+| `pages/get-involved/1720-pk-gi1-data.js` | with getinv | Get involved and Brands at the farm: the words, choices and examples (data; the pages are 1730-pk-gi1.js). |
+| `pages/get-involved/1730-pk-gi1.js` | with getinv | Get involved and Brands at the farm, build 3 (Dec 25 2026). |
+| `pages/plan-your-trip/1980-rv-info.js` | with plan | rv-info: the values the Plan your trip (info) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/lineup-artists-watch/1982-rv-act.js` | with music | rv-act: the values the Past artist (act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
+| `pages/lineup-artists-watch/1982-rv-artist.js` | with music | rv-artist: the values the Artist (2027 lineup act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/lineup-artists-watch/1983-rv-past.js` | with music | rv-past: the values the Year pages (Pickathon YYYY) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/lineup-artists-watch/1984-rv-watch.js` | with music | rv-watch: the values the Watch template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/my-pickathon/1985-rv-schedule.js` | with acct | rv-schedule: the values the Schedule template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/my-pickathon/1986-rv-mine.js` | with acct | rv-mine: the values the My Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/neighborhoods/1988-rv-hood.js` | with hood | rv-hood: the values the Neighborhood page template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
+| `pages/build-with-us/1989-rv-build.js` | with build | rv-build: the values the Build with Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/build-with-us/1989-rv-buildstory.js` | with build | rv-buildstory: the values the Build stories template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/my-pickathon/1986-rv-mine-sched.js` | with acct | rv-mineSched: the values the My Pickathon in schedule season template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/my-pickathon/1986-rv-account.js` | with acct | rv-account: the values the Account template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/neighborhoods/1992-rv-hoods.js` | with hood | rv-hoods: the values the The Farm (hoods) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/search-press-stories/1991-rv-search.js` | with more | rv-search: the values the Search template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/search-press-stories/1993-rv-presents.js` | with more | rv-presents: the values the Pickathon Presents template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/search-press-stories/1994-rv-press.js` | with more | rv-press: the values the Press template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/search-press-stories/1995-rv-stories.js` | with more | rv-stories: the values the Stories list template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/search-press-stories/1995-rv-story.js` | with more | rv-story: the values the One story template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/search-press-stories/1996-rv-page.js` | with more | rv-page: the values the Info page (page) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
+| `pages/search-press-stories/1997-rv-about.js` | with more | rv-about: the values the About (old) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |

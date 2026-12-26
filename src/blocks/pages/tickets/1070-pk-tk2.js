@@ -80,6 +80,8 @@
     wed: false,
     sleep: 'tent',
     go: 'later',
+    modes: [] /* Dec 10 (Zale): one order can mix ways in (a car parks, friends ride the shuttle); go stays the first of them */,
+    ride: 0 /* shuttle riders; 0 = everyone 13 and up */,
     car: 1,
     big: false,
     dp: false,
@@ -462,11 +464,10 @@
     return (
       money(d0 / 100) +
       ' today, then ' +
-      (p1 === pl
-        ? k + ' monthly payments of ' + money(p1 / 100)
-        : k === 2
-          ? 'monthly payments of ' + money(p1 / 100) + ' and ' + money(pl / 100)
-          : k - 1 + ' monthly payments of ' + money(p1 / 100) + ' and one of ' + money(pl / 100)) +
+      k +
+      ' monthly payments of ' +
+      money(p1 / 100) +
+      (p1 === pl ? '' : ' (the last is ' + money(pl / 100) + ')') +
       lastBy()
     );
   }
@@ -475,7 +476,7 @@
       m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(lp || '');
     if (!m) return '';
     return (
-      ', the last by ' +
+      ', finishing by ' +
       [
         'January',
         'February',
@@ -539,6 +540,11 @@
   }
   function gok(g) {
     return !!gkey(g) && g.adult > 0;
+  }
+  /* Dec 21 (Zale): teens with day-ticket adults get the Teen 4-Day when it costs less than their day tickets. That teen pass rides as
+     its own group with no adult on it; it is only valid next to a group that has an adult (checked in totals) */
+  function tgok(g) {
+    return !!gkey(g) && !g.adult && g.teen > 0 && kind(g.pass) === 'wk';
   }
   /* ---------- gifts (Zale, Nov 15): any pass in the order can go to someone else, with a photo postcard (gx.js) ---------- */
   var GIFTN = { teen: 'Teen 4-Day Pass', patron: 'Patron Pass' },
@@ -679,13 +685,22 @@
     ['sleep', 'go'].forEach(function (f) {
       if (OK[f].indexOf(s[f]) >= 0) o[f] = s[f];
     });
+    /* modes: every way in this order uses. An older caller that sets go alone to a new mode replaces the list; 'later' clears it */
+    var MM = ['drive', 'shuttle', 'bike', 'drop'];
+    o.modes = (Array.isArray(s.modes) ? s.modes : []).filter(function (m, i, a) {
+      return MM.indexOf(m) >= 0 && a.indexOf(m) === i;
+    });
+    if (o.go === 'later') o.modes = [];
+    else if (o.modes.indexOf(o.go) < 0) o.modes = [o.go];
+    if (o.modes.length && o.modes.indexOf(o.go) < 0) o.go = o.modes[0];
+    o.ride = int(s.ride, 0, 40, 0);
     o.car = int(s.car, 1, 12, 1);
     o.sites = int(s.sites, 1, 6, 1);
     o.big = !!s.big;
     o.more = [];
     (Array.isArray(s.more) ? s.more : []).forEach(function (x) {
       var c = cleanG(x);
-      if (gok(c) && o.more.length < 6) o.more.push(c);
+      if ((gok(c) || tgok(c)) && o.more.length < 6) o.more.push(c);
     });
     o.x = {};
     var X = s.x || {};
@@ -708,7 +723,7 @@
     var R = { pat: 5, p4: 4, p3: 3, d2: 2, d1: 1 },
       all = (s.pass && s.pass !== 'none' && gkey(s) ? [s] : []).concat(
         (s.more || []).filter(function (g) {
-          return gkey(g);
+          return gkey(g) && g.adult > 0;
         })
       );
     return all.reduce(function (a, g) {
@@ -738,7 +753,7 @@
       groups(s)
         .concat(gkey(s) ? [s] : [])
         .some(function (g) {
-          return kind(g.pass) === 'wk' || g.pass === 'pat';
+          return (kind(g.pass) === 'wk' || g.pass === 'pat');
         })
     );
   }
@@ -863,7 +878,7 @@
         kd = kind(g.pass),
         nA = g.adult;
       if (kd === 'pat') add('patron', nA, 'Patron Pass, any age, Wed to Sun', nA * P('patron'));
-      else add(k, nA, kd === 'day' ? N[k] + ', 13 and up' : N[k] + ', adult', nA * P(k));
+      else if (nA > 0) add(k, nA, kd === 'day' ? N[k] + ', 13 and up' : N[k] + ', adult', nA * P(k));
       if (kd === 'wk' && g.teen) add('teen', g.teen, 'Teen 4-Day, half price', g.teen * P('teen')); // Zale, Nov 12: the teen ticket is half the 4-Day (T4D), Thu–Sun on any weekend order; Wednesday is an add-on
       if (kd !== 'pat' && g.kid) add('child', g.kid, 'Kid, 12 and under, free', 0);
       if (g.pass === 'p4' && g.wed && nA + g.teen > 0)
@@ -874,11 +889,11 @@
       cam =
         none ||
         G.some(function (g) {
-          return kind(g.pass) === 'wk' || g.pass === 'pat';
+          return (kind(g.pass) === 'wk' || g.pass === 'pat');
         }),
       veh = cam && VEH.test(s.sleep); // camping lines only with a finished weekend or Patron pass (or Add-ons only)
     if (some && cam) {
-      if (s.sleep === 'tent' && G.length) add('tent', 0, 'Tent in the woods', 0);
+      if (s.sleep === 'tent' && G.length) add('tent', 0, 'Tent camping', 0);
       else if (veh) {
         add(s.sleep, s.sites, SLEEPN[s.sleep] + ' site', s.sites * P(s.sleep));
         if (s.pwr && PWR[s.sleep])
@@ -890,7 +905,11 @@
           );
       }
     }
-    if (some && s.go === 'drive' && !veh)
+    var M = s.modes || (s.go && s.go !== 'later' ? [s.go] : []),
+      has = function (m) {
+        return M.indexOf(m) >= 0;
+      };
+    if (some && has('drive') && !veh)
       parkIds(s).forEach(function (pk) {
         if (pk) add(pk, s.car, parkName(pk), s.car * P(pk));
       });
@@ -899,8 +918,9 @@
       : G.reduce(function (a, g) {
           return a + g.adult + g.teen;
         }, 0);
-    if (some && s.go === 'shuttle' && !veh && riders > 0) add('shuttle', riders, 'Shuttle Pass', riders * P('shuttle'));
-    if (G.length && s.go === 'bike' && !veh) add('bike', 0, 'Bike parking', 0);
+    if (s.ride > 0) riders = Math.min(riders, s.ride);
+    if (some && has('shuttle') && !veh && riders > 0) add('shuttle', riders, 'Shuttle Pass', riders * P('shuttle'));
+    if (G.length && has('bike') && !veh) add('bike', 0, 'Bike parking', 0);
     XID.forEach(function (id) {
       var q = (s.x || {})[id] || 0;
       if (q && xok(id, s)) add(id, q, XN[id], q * P(id));
@@ -927,6 +947,10 @@
     var ready =
       L.length > 0 &&
       curOk &&
+      (s.pass === 'none' ||
+        G.some(function (g) {
+          return g.adult > 0;
+        })) &&
       (G.length > 0 ||
         (s.pass === 'none' &&
           L.some(function (l) {
@@ -938,7 +962,7 @@
       fee: fee,
       total: total,
       ready: ready,
-      unadded: s.go === 'later' && !vehicle(s) && G.length > 0,
+      unadded: !(s.modes || []).length && !vehicle(s) && G.length > 0,
     };
   }
   function gshort(g) {
@@ -970,14 +994,15 @@
     }
     if (!vehicle(s)) {
       var b = pbase(s);
-      if (s.go === 'drive')
+      var MS = s.modes || [];
+      if (MS.indexOf('drive') >= 0)
         a.push(
           (s.pass !== 'none' && b && b.pass === 'd2' && s.dp ? 'Sat + Sun parking' : parkShort(parkId(s))) +
             ' × ' +
             s.car
         );
-      if (s.go === 'shuttle') a.push('shuttle');
-      if (s.go === 'bike') a.push('bike');
+      if (MS.indexOf('shuttle') >= 0) a.push('shuttle');
+      if (MS.indexOf('bike') >= 0) a.push('bike');
     }
     var m = 0,
       x = 0;
@@ -1224,6 +1249,11 @@
       lines: t.lines.map(function (l) {
         return { label: (l.q ? l.q + ' × ' : '') + l.n, price: money(l.amt) };
       }),
+      /* Dec 10 (Zale walk): the same fee-in prices the steps show, so the pay page never shows a second set of numbers */
+      linesIn: t.lines.map(function (l) {
+        var u = l.q ? l.amt / l.q : l.amt;
+        return { label: (l.q ? l.q + ' × ' : '') + l.n, price: money(Math.round((l.q || 1) * WF(u) * 100) / 100) };
+      }),
       unadded: t.unadded,
       feeRate: FEE,
       feeS: money(t.fee),
@@ -1232,6 +1262,9 @@
       sub: t.sub,
       hasPlan: hasPlan(t),
       plan: hasPlan(t) ? planLine(t.total) : '',
+      /* the payment plan is offered in this round (before anything is picked): step one says so beside the prices */
+      planOffer: !!(T.plans && window.PK_PAY_LATER !== false),
+      planMinS: money(T.planMin),
       strip: strip(S),
       dates: dates(S),
       summary: short(S),
@@ -2966,7 +2999,7 @@
         '</button></div></details>'
       );
     };
-    var camp = [li('Tent in the woods', 'Included')],
+    var camp = [li('Tent camping', 'Included')],
       c = fromP(['wcar', 'scar']),
       v = fromP(['wvan', 'svan']),
       r = fromP(['wrv', 'srv']);
@@ -3094,6 +3127,8 @@
     var keep = {
       sleep: S.sleep,
       go: S.go,
+      modes: S.modes,
+      ride: S.ride,
       x: S.x,
       car: S.car,
       sites: S.sites,
@@ -3787,7 +3822,7 @@
         'tk-sleep',
         'tent',
         hoodImg('lushcamp', 'tickets.sleep.tent'),
-        'Tent in the woods',
+        'Tent camping',
         'Lush Camp or Wild Camp. Walk in, pick your spot.',
         'Included'
       ) +
@@ -4186,9 +4221,12 @@
       i.checked = i.value === v;
     });
   }
-  function update() {
-    if (!root || !root.firstChild || !document.getElementById('tk-main')) return;
+  /* Sold-out cleanup (Site Build, Dec 11): anything in the order that has sold out since it was picked comes out, and the order is saved.
+     It only reads the price feed and the order record, never the page, so it runs whether or not the old #tk2 form is drawn
+     (the six-step flow, Home and set()/clear() all depend on it). Returns true when it took something out. */
+  function prune() {
     S = clean(S);
+    var was = JSON.stringify(S);
     if (S.pass && S.pass !== 'd1' && S.pass !== 'none' && sold(S.pass === 'pat' ? 'patron' : S.pass)) S.pass = null;
     if (S.day && sold(S.day)) S.day = null;
     if (VEH.test(S.sleep) && off(S.sleep)) S.sleep = 'tent';
@@ -4199,6 +4237,14 @@
     if (S.teen && sold('teen')) S.teen = 0; // audit Nov 13: a sold-out Teen 4-Day could still be added
     if (S.wed && sold('early')) S.wed = false;
     if (S.go === 'shuttle' && sold('shuttle')) S.go = 'later';
+    return JSON.stringify(S) !== was;
+  }
+  function update() {
+    var cut = prune();
+    if (!root || !root.firstChild || !document.getElementById('tk-main')) {
+      if (cut) save(); // no form drawn: save only when something sold out, so two open tabs never trade saves back and forth
+      return;
+    }
     save();
     var w = when(),
       cam = camping(S),
@@ -5180,7 +5226,7 @@
     var p = gPlan();
     if (!p || !p.k) return false;
     var a = GS.adult,
-      keep = { sleep: S.sleep, go: S.go, x: S.x, car: S.car, sites: S.sites, pwr: S.pwr, big: S.big, dp: S.dp };
+      keep = { sleep: S.sleep, go: S.go, modes: S.modes, ride: S.ride, x: S.x, car: S.car, sites: S.sites, pwr: S.pwr, big: S.big, dp: S.dp };
     S.more = (GS.keep || []).slice();
     if (p.k === 'days') {
       var ds = p.days.slice(),
@@ -5341,7 +5387,7 @@
   function gApplySplit() {
     var G = gSplit();
     if (!G) return false;
-    var keep = { sleep: S.sleep, go: S.go, x: S.x, car: S.car, sites: S.sites, pwr: S.pwr, big: S.big, dp: S.dp },
+    var keep = { sleep: S.sleep, go: S.go, modes: S.modes, ride: S.ride, x: S.x, car: S.car, sites: S.sites, pwr: S.pwr, big: S.big, dp: S.dp },
       f = G[0];
     S.more = G.slice(1).map(cleanG);
     S.pass = f.pass;
@@ -5844,7 +5890,7 @@
                 'sleep',
                 'tent',
                 S.sleep === 'tent' && !vOpen,
-                'Tent in the woods',
+                'Tent camping',
                 'Included with weekend passes',
                 'Included'
               )
@@ -6406,7 +6452,7 @@
   try {
     var hcs = document.createElement('style');
     hcs.textContent =
-      "#pk-tkret{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:950;display:flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;background:#D6B54A;color:#2B2628;font:800 15px 'Bricolage Grotesque',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}#root header .tk-hcart{min-height:36px;height:36px;padding:0 12px;border-radius:18px;background:#F2CF62;color:#2B2628;font:800 14px 'Bricolage Grotesque',system-ui,sans-serif;white-space:nowrap;letter-spacing:0;text-transform:none} @media(min-width:1000px){#root header .tk-hcart{display:none}} @media(max-width:999px){html.tk-hdst #root header button[aria-label=\"Pickathon home\"]>span{display:none!important}}";
+      "#pk-tkret{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:950;display:flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;background:var(--ds-gold);color:#2B2628;font:800 15px 'Bricolage Grotesque',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}#root header .tk-hcart{min-height:36px;height:36px;padding:0 12px;border-radius:18px;background:var(--ds-gold);color:#2B2628;font:800 14px 'Bricolage Grotesque',system-ui,sans-serif;white-space:nowrap;letter-spacing:0;text-transform:none} @media(min-width:1000px){#root header .tk-hcart{display:none}} @media(max-width:999px){html.tk-hdst #root header button[aria-label=\"Pickathon home\"]>span{display:none!important}}";
     document.head.appendChild(hcs);
   } catch (x) {} /* header ticket status pill: global, since the tickets CSS loads lazily */
   function ordTick() {

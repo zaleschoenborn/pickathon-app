@@ -1,7 +1,7 @@
 /* The base look of the whole site: colors, type, header, tabs, cards and most page sections (the original stylesheet). */
 
 :root {
-  --bg: #2B2628;
+  --bg: var(--ds-bg);
   color-scheme: dark;
 }
 
@@ -10,7 +10,7 @@ body {
   margin: 0;
   height: 100%;
   background: var(--bg);
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root {
@@ -130,7 +130,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   font-weight: 800 !important;
   letter-spacing: .12em !important;
   text-transform: uppercase !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
 }
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-lead {
@@ -148,7 +148,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   padding: 0;
   border: 0;
   background: transparent;
-  color: #F2CF62;
+  color: var(--ds-gold);
   font: inherit;
   font-weight: 700;
   text-decoration: underline;
@@ -172,13 +172,13 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   font-weight: 800;
   font-size: clamp(24px,3vw,32px);
   line-height: 1.1;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-sub {
   margin: 8px 0 0 !important;
   max-width: 640px;
-  font-size: 15.5px !important;
+  font-size: 16px !important;
   line-height: 1.5 !important;
   color: #B9B3A6 !important;
 }
@@ -189,7 +189,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   z-index: 3;
   margin: 14px 0 12px;
   padding: 10px 0;
-  background: #2B2628;
+  background: var(--ds-bg);
   box-shadow: 0 10px 12px -10px rgba(0,0,0,.55);
 }
 
@@ -238,7 +238,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-dt {
   margin: 0 !important;
   max-width: 560px;
-  font-size: 15.5px !important;
+  font-size: 16px !important;
   line-height: 1.5 !important;
   color: #DCD6C9 !important;
 }
@@ -258,9 +258,9 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   height: auto !important;
   padding: 0 14px !important;
   border-radius: 4px !important;
-  border: 2px solid #6A6163 !important;
+  border: 2px solid var(--ds-line) !important;
   background: transparent !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   font: inherit !important;
   font-size: 14px !important;
   font-weight: 700 !important;
@@ -275,9 +275,9 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-days>button[aria-pressed=true],
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-kinds>button[aria-pressed=true],
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-mode>button[aria-pressed=true] {
-  background: #D6B54A !important;
-  border-color: #D6B54A !important;
-  color: #2B2628 !important;
+  background: var(--ds-gold) !important;
+  border-color: var(--ds-gold) !important;
+  color: var(--ds-bg) !important;
 }
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-mode {
@@ -304,7 +304,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   border-radius: 6px;
   border: 2px solid rgba(242,237,227,.88);
   background: rgba(18,22,15,.26);
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: inherit;
   font-size: 13px;
   font-weight: 800;
@@ -323,9 +323,9 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   min-height: 50px !important;
   padding: 0 22px !important;
   border-radius: 6px !important;
-  border: 2px solid #D6B54A !important;
-  background: rgba(214,181,74,.18) !important;
-  color: #F2CF62 !important;
+  border: 2px solid var(--ds-gold) !important;
+  background: rgba(242,207,98,.18) !important;
+  color: var(--ds-gold) !important;
   font-size: 14px !important;
   font-weight: 800 !important;
   letter-spacing: .06em !important;
@@ -339,7 +339,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   border-radius: 6px !important;
   border: 2px solid rgba(242,237,227,.88) !important;
   background: rgba(18,22,15,.26) !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   font-size: 13px !important;
   font-weight: 800 !important;
   letter-spacing: .06em !important;
@@ -386,13 +386,13 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* F1 genre picker (Zale, Nov 11 18:25: "more than the height of a phone"): header and Show stay put, chips are the site's selector pills in sentence case with a quiet count, so Kind + Genre fit one phone screen; the middle scrolls only on a phone turned sideways */
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-fdlg :is(.pk-fc,.pk-fshow,.pk-fx,.pk-fclr):focus-visible {
-  outline: 3px solid #D6B54A !important;
+  outline: 3px solid var(--ds-gold) !important;
   outline-offset: 2px !important;
 }
 
 @media (hover:hover) {
   html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-fdlg .pk-fc:not([aria-pressed="true"]):not([aria-disabled="true"]):hover {
-    border-color: #F2EDE3 !important;
+    border-color: var(--ds-text) !important;
   }
 }
 
@@ -421,7 +421,7 @@ html:root:root:root:root:root:root body main button.pk-ilink {
   padding: 0 !important;
   border: 0 !important;
   background: transparent !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
   border-radius: 0 !important;
   font: inherit !important;
   font-weight: 700 !important;
@@ -537,11 +537,6 @@ html:root:root:root .pkp footer {
 
 /* pk-minsize */
 
-html:root:root:root .pk-ln,
-html:root:root:root .pk-bkb,
-html:root:root:root .pk-bkb.pri {
-  font-size: 13px !important;
-}
 
 html:root:root:root .pkp-mono {
   font-size: 12px !important;
@@ -1136,14 +1131,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
     text-shadow: 0 1px 8px rgba(0,0,0,.65);
   }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] button[style*="F2B33D"] {
-    background: rgba(214,181,74,.18) !important;
-    border: 2px solid #D6B54A !important;
-    color: #F2CF62 !important;
+    background: rgba(242,207,98,.18) !important;
+    border: 2px solid var(--ds-gold) !important;
+    color: var(--ds-gold) !important;
   }
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] button[style*="1.5px solid #F2EDE3"] {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] button[style*="1.5px solid var(--ds-text)"] {
     background: rgba(18,22,15,.26) !important;
     border: 2px solid rgba(242,237,227,.88) !important;
-    color: #F2EDE3 !important;
+    color: var(--ds-text) !important;
   }
 }
 
@@ -1175,7 +1170,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
     gap: 8px 10px !important;
   }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] h1~div>button {
-    font-size: 12.5px !important;
+    font-size: 13px !important;
     letter-spacing: .05em !important;
   }
 }
@@ -1304,4 +1299,13 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   html:root:root:root .pk-nb .pk-one-i {
     position: relative !important;
   }
+}
+/* the Schedule title sits beside the round Back button, never under it (Zale Dec 24 23:01, Site QA -19) */
+html.pk-apptop:not(.ds-base) #root .pk-schh1 {
+  display: flex;
+  align-items: center;
+  min-height: 44px !important;
+  margin-top: -12px !important;
+  padding: 0 100px 0 54px !important;
+  box-sizing: border-box;
 }

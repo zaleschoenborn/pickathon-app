@@ -73,7 +73,7 @@
 }
 
 #tk7 .t7-dpanel small {
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--mut);
@@ -113,7 +113,7 @@
 }
 
 #tk7 .t7-prow small {
-  font: 800 12px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--mut);
@@ -125,7 +125,7 @@
 }
 
 #tk7 .t7-prow span {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--mut);
 }
 
@@ -136,13 +136,13 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7.t7-hm {
-  --g: #D6B54A;
-  --g2: #F2CF62;
-  --c: #F2EDE3;
-  --ink: #2B2628;
-  --soft: #7d7375;
-  --line: #6A6163;
-  --mut: #d6cfc4;
+  --g: var(--ds-gold);
+  --g2: var(--ds-gold);
+  --c: var(--ds-text);
+  --ink: var(--ds-text-on-gold);
+  --soft: var(--ds-line);
+  --line: var(--ds-line);
+  --mut: var(--ds-text-2);
   --card: rgba(21,17,15,.22);
   color: var(--c);
   font-family: "Bricolage Grotesque",system-ui,sans-serif;
@@ -228,7 +228,7 @@ html.tk7h-on #pkh2 .tk2-home {
 
 #tk7.t7-hm .t7-card small {
   grid-column: 1/-1;
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--mut);
@@ -427,7 +427,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7 .t7-tp>small {
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--mut);
@@ -549,7 +549,7 @@ html.tk7h-on #pkh2 .tk2-home {
   padding: 0 6px;
   border: 2px solid transparent;
   border-radius: 999px;
-  font: 700 13.5px "Bricolage Grotesque";
+  font: 700 14px "Bricolage Grotesque";
   color: var(--mut);
   opacity: .7;
   white-space: nowrap;
@@ -585,7 +585,7 @@ html.tk7h-on #pkh2 .tk2-home {
   bottom: 0;
   margin: 0 !important;
   padding: 10px 16px calc(12px + env(safe-area-inset-bottom,0px)) !important;
-  background: #2B2628 !important;
+  background: var(--ds-bg) !important;
   border-top: 1px solid var(--rule);
   z-index: 60;
   display: block;
@@ -667,11 +667,11 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-tile2 {
-  border: 2px solid #F2EDE3;
+  border: 2px solid var(--ds-text);
   border-radius: 6px;
   background: transparent;
   min-height: 132px;
-  color: #F2EDE3;
+  color: var(--ds-text);
   align-items: center;
 }
 
@@ -706,14 +706,14 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-tile2 .ft {
-  font: 600 13px/1.2 "Bricolage Grotesque";
+  font: 600 14px/1.2 "Bricolage Grotesque";
   color: inherit;
   opacity: .85;
 }
 
 #tk7#tk7#tk7 .t7-tile2.lk {
-  background: #F2EDE3;
-  color: #2B2628;
+  background: var(--ds-text);
+  color: var(--ds-text-on-gold);
 }
 
 #tk7#tk7#tk7 .t7-tile2.sold {
@@ -752,7 +752,7 @@ html.tk7h-on #pkh2 .tk2-home {
   margin: 10px auto 0;
   background: none;
   border: 0;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: 600 15px "Bricolage Grotesque";
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -770,25 +770,25 @@ html.tk7h-on #pkh2 .tk2-home {
 
 #tk7#tk7#tk7 .t7-tp>small {
   display: block;
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 
 #tk7#tk7#tk7 .t7-tp>h3 {
   font: 400 28px/1.05 "Pickathon 2014";
   text-transform: uppercase;
   margin: 4px 0 12px;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #tk7#tk7#tk7 .t7-tp p {
-  color: #d9d3c8;
+  color: var(--ds-text-2);
 }
 
 #tk7#tk7#tk7 .t7-tp .t7-more {
-  color: #D6B54A;
+  color: var(--ds-gold);
   font-weight: 700;
   background: none;
   border: 0;
@@ -847,8 +847,8 @@ html.tk7h-on #pkh2 .tk2-home {
 /* bottom checkout bar, as the prototype: round back arrow, order box, gold Next */
 
 #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar {
-  background: #2B2628;
-  border-top: 1px solid #5a5254;
+  background: var(--ds-bg);
+  border-top: 1px solid var(--ds-line);
 }
 
 #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .r {
@@ -866,9 +866,9 @@ html.tk7h-on #pkh2 .tk2-home {
   min-height: 50px;
   padding: 0 !important;
   border-radius: 25px !important;
-  border: 2px solid #777 !important;
+  border: 2px solid var(--ds-line) !important;
   background: none !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   font-size: 20px !important;
   display: grid !important;
   place-items: center;
@@ -878,7 +878,7 @@ html.tk7h-on #pkh2 .tk2-home {
   flex: 1 1 0;
   min-width: 0;
   min-height: 50px;
-  border: 2px solid #777;
+  border: 2px solid var(--ds-line);
   border-radius: 6px;
   padding: 5px 12px;
   background: none;
@@ -897,17 +897,17 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-ord small {
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: #F2EDE3;
+  color: var(--ds-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-ord b {
-  color: #D6B54A;
+  color: var(--ds-gold);
   font-size: 20px;
   white-space: nowrap;
 }
@@ -919,8 +919,8 @@ html.tk7h-on #pkh2 .tk2-home {
   height: 50px;
   min-height: 50px;
   border-radius: 25px !important;
-  background: #D6B54A !important;
-  color: #2B2628 !important;
+  background: var(--ds-gold) !important;
+  color: var(--ds-text-on-gold) !important;
   border: 0 !important;
   font-weight: 800 !important;
   font-size: 17px !important;
@@ -983,13 +983,13 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-sp.dn>button {
-  color: #F2EDE3;
+  color: var(--ds-text);
   cursor: pointer;
 }
 
 #tk7#tk7#tk7 .t7-sp.now>span {
-  border-color: #D6B54A;
-  color: #D6B54A;
+  border-color: var(--ds-gold);
+  color: var(--ds-gold);
 }
 
 @media (max-width:900px) {
@@ -998,7 +998,7 @@ html.tk7h-on #pkh2 .tk2-home {
   }
   #tk7#tk7#tk7 .t7-sp>button,
   #tk7#tk7#tk7 .t7-sp>span {
-    font-size: 13px;
+    font-size: 14px;
     padding: 7px 0;
   }
 }
@@ -1038,34 +1038,34 @@ html.tk7h-on #pkh2 .tk2-home {
 @media (max-width:900px) {
   #tk7#tk7#tk7 .t7-sp>button,
   #tk7#tk7#tk7 .t7-sp>span {
-    font-size: 13.5px !important;
+    font-size: 14px !important;
   }
 }
 
 #tk7#tk7#tk7 .t7-sleepline {
   margin: 10px 0 0;
   font-size: 15px;
-  color: #d9d3c8;
+  color: var(--ds-text-2);
 }
 
 #tk7#tk7#tk7 .t7-sleepline b {
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 
 #tk7#tk7#tk7 .t7-fcfs {
   margin-top: 14px;
   padding: 10px 12px;
-  border-left: 3px solid #D6B54A;
-  background: rgba(214,181,74,.08);
+  border-left: 3px solid var(--ds-gold);
+  background: rgba(242,207,98,.08);
   font-size: 15px;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #tk7#tk7#tk7 .t7-tl {
   position: sticky;
   top: var(--t7-pin,0px);
   z-index: 5;
-  background: #2B2628;
+  background: var(--ds-bg);
   padding: 10px 0 6px;
   margin-top: 0;
 }
@@ -1092,7 +1092,7 @@ html.tk7h-on #pkh2 .tk2-home {
   }
   #tk7#tk7#tk7 .t7-sp>button,
   #tk7#tk7#tk7 .t7-sp>span {
-    font-size: 13px !important;
+    font-size: 14px !important;
     padding: 7px 6px;
   }
   #tk7#tk7#tk7 .t7-pls {
@@ -1222,7 +1222,7 @@ html.tk7h-on #pkh2 .tk2-home {
   padding: 10px 16px;
   border-radius: 8px;
   border: 2px solid var(--g);
-  background: rgba(214, 181, 74, 0.12);
+  background: rgba(242,207,98, 0.12);
   color: var(--c);
   font: 700 15px/1.35 'Bricolage Grotesque';
   text-align: left;
@@ -1259,33 +1259,33 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 #tk7#tk7#tk7 .t7-tile2.lk {
   background: transparent;
-  color: #f2ede3;
-  outline: 3px solid #d6b54a;
+  color: var(--ds-text);
+  outline: 3px solid var(--ds-gold);
   outline-offset: 3px;
 }
 #tk7#tk7#tk7 .t7-tile2.lk .t7-tk,
 #tk7#tk7#tk7 .t7-tile2.lk .nm,
 #tk7#tk7#tk7 .t7-tile2.lk .ft {
-  color: #f2ede3;
+  color: var(--ds-text);
 }
 #tk7#tk7#tk7 .t7-tile2.lk .t7-st button {
-  border-color: #f2ede3;
-  color: #f2ede3;
+  border-color: var(--ds-text);
+  color: var(--ds-text);
 }
 #tk7#tk7#tk7 .t7-tile2.on,
 #tk7#tk7#tk7 .t7-tile2.on.lk {
-  background: #f2ede3;
-  border-color: #f2ede3;
-  color: #2b2628;
+  background: var(--ds-text);
+  border-color: var(--ds-text);
+  color: var(--ds-text-on-gold);
 }
 #tk7#tk7#tk7 .t7-tile2.on .t7-tk,
 #tk7#tk7#tk7 .t7-tile2.on .nm,
 #tk7#tk7#tk7 .t7-tile2.on .ft {
-  color: #2b2628;
+  color: var(--ds-text-on-gold);
 }
 #tk7#tk7#tk7 .t7-tile2.on .t7-st button {
-  border-color: #2b2628;
-  color: #2b2628;
+  border-color: var(--ds-bg);
+  color: var(--ds-text-on-gold);
 }
 #tk7 .t7-gold .t7-pass {
   margin: 10px 0 0;
@@ -1418,12 +1418,12 @@ html.tk7h-on #pkh2 .tk2-home {
   border-style: dashed;
 }
 #tk7 .t7-camp.sold .hd em {
-  color: #e07a5f;
+  color: var(--ds-error);
 }
 #tk7 .t7-camp.sold b,
 #tk7 .t7-camp.sold span,
 #tk7 .t7-camp.sold small {
-  color: #8f8a82;
+  color: var(--ds-text-3);
 }
 #tk7 .t7-camp small {
   color: var(--c);
@@ -1532,7 +1532,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 #tk7 .t7-tp .t7-lab {
   margin: 18px 0 8px;
-  font: 800 13px 'Bricolage Grotesque';
+  font: 800 14px 'Bricolage Grotesque';
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mut);
@@ -1641,7 +1641,7 @@ html.tk7h-on #pkh2 .tk2-home {
   font: 800 14px 'Bricolage Grotesque';
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #e07a5f;
+  color: var(--ds-error);
 }
 #tk7#tk7 .t7-camp.sold {
   border-style: dashed;
@@ -1654,11 +1654,27 @@ html.tk7h-on #pkh2 .tk2-home {
 #tk7#tk7 .t7-camp.sold b,
 #tk7#tk7 .t7-camp.sold .wh,
 #tk7#tk7 .t7-camp.sold .pw {
-  color: #8f8a82;
+  color: var(--ds-text-3);
 }
 #tk7#tk7 .t7-camp .t7-st button {
   width: 40px;
   height: 40px;
+}
+/* Dec 11: the − and + steppers are 32px (40px for camping), under the 44px touch rule, and the tiles are too narrow to grow them without changing the look.
+   Keep the look and widen the part you can press: an invisible 44px square around each button. */
+#tk7#tk7#tk7 .t7-tile2 .t7-st button,
+#tk7#tk7 .t7-camp .t7-st button {
+  position: relative;
+}
+#tk7#tk7#tk7 .t7-tile2 .t7-st button::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+#tk7#tk7 .t7-camp .t7-st button::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
 }
 #tk7 .t7-tp .t7-fcfs {
   margin-top: 12px;
@@ -1754,15 +1770,15 @@ html.tk7h-on #pkh2 .tk2-home {
   cursor: pointer;
 }
 #tk7#tk7#tk7 .t7-tile2 .t7-vsw button.on {
-  background: #2b2628;
-  color: #f2ede3;
+  background: var(--ds-bg);
+  color: var(--ds-text);
 }
 #tk7#tk7#tk7 .t7-tile2:not(.on):not(.lk) .t7-vsw {
   border-color: rgba(242, 237, 227, 0.4);
 }
 #tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .t7-vsw button.on {
-  background: #f2ede3;
-  color: #2b2628;
+  background: var(--ds-text);
+  color: var(--ds-text-on-gold);
 }
 #tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw button {
   width: auto !important;
@@ -1773,21 +1789,21 @@ html.tk7h-on #pkh2 .tk2-home {
   border: 0 !important;
   border-radius: 999px !important;
   background: transparent !important;
-  color: #2b2628 !important;
+  color: var(--ds-text-on-gold) !important;
   font-family: inherit !important;
   font-size: 14px !important;
   font-weight: 700 !important;
 }
 #tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw button.on {
-  background: #2b2628 !important;
-  color: #f2ede3 !important;
+  background: var(--ds-bg) !important;
+  color: var(--ds-text) !important;
 }
 #tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .ct .t7-vsw button {
-  color: #f2ede3 !important;
+  color: var(--ds-text) !important;
 }
 #tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .ct .t7-vsw button.on {
-  background: #f2ede3 !important;
-  color: #2b2628 !important;
+  background: var(--ds-text) !important;
+  color: var(--ds-text-on-gold) !important;
 }
 @media (max-width: 600px) {
   #tk7#tk7#tk7#tk7 .t7-tile2 .t7-vsw {
@@ -1800,7 +1816,7 @@ html.tk7h-on #pkh2 .tk2-home {
     width: 100% !important;
     min-height: 44px;
     min-width: 0;
-    border-radius: 11px !important;
+    border-radius: 10px !important;
   }
 }
 #tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw button {
@@ -1821,7 +1837,7 @@ html.tk7h-on #pkh2 .tk2-home {
     margin: 12px 0 0;
     padding: 6px;
     border-radius: 12px;
-    background: #f2ede3;
+    background: var(--ds-text);
   }
   #tk7 .t7-vbar::before {
     content: '';
@@ -1831,7 +1847,7 @@ html.tk7h-on #pkh2 .tk2-home {
     margin-left: -10px;
     border: 10px solid transparent;
     border-top: 0;
-    border-bottom-color: #f2ede3;
+    border-bottom-color: var(--ds-text);
   }
   #tk7 .t7-vbar .t7-vsw {
     display: flex;
@@ -1843,15 +1859,15 @@ html.tk7h-on #pkh2 .tk2-home {
     border: 0;
     border-radius: 8px;
     background: transparent;
-    color: #2b2628;
+    color: var(--ds-text-on-gold);
     font-family: inherit;
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
   }
   #tk7#tk7#tk7 .t7-vbar .t7-vsw button.on {
-    background: #2b2628;
-    color: #f2ede3;
+    background: var(--ds-bg);
+    color: var(--ds-text);
   }
 }
 #tk7#tk7#tk7 .t7-vbar .t7-vsw button {
@@ -1900,14 +1916,14 @@ html.tk7h-on #pkh2 .tk2-home {
   margin: 0;
   font-family: 'Pickathon 2014', 'Work Sans', sans-serif;
   font-weight: 400;
-  font-size: 34px;
+  font-size: var(--ds-fs-h1);
   line-height: 1.02;
-  color: #f2ede3;
+  color: var(--ds-text);
 }
 .t7-sheet .t7-pv .lead2 {
   margin: 16px 0 0;
   font: 500 17px/1.5 'Bricolage Grotesque';
-  color: #f2ede3;
+  color: var(--ds-text);
 }
 .t7-sheet .pv-facts {
   list-style: none;
@@ -1920,7 +1936,7 @@ html.tk7h-on #pkh2 .tk2-home {
   position: relative;
   padding-left: 22px;
   font: 600 15px/1.4 'Bricolage Grotesque';
-  color: #d6cfc4;
+  color: var(--ds-text-2);
 }
 .t7-sheet .pv-facts li::before {
   content: '';
@@ -1930,7 +1946,7 @@ html.tk7h-on #pkh2 .tk2-home {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #d6b54a;
+  background: var(--ds-gold);
 }
 .t7-sheet .pv-map {
   margin: 16px 0 0;
@@ -1943,20 +1959,20 @@ html.tk7h-on #pkh2 .tk2-home {
 .t7-sheet .pv-map small {
   display: block;
   margin-top: 6px;
-  font: 500 13px 'Bricolage Grotesque';
-  color: #a9a19a;
+  font: 500 14px 'Bricolage Grotesque';
+  color: var(--ds-text-3);
 }
 .t7-sheet .t7-pv-back {
   width: 100%;
   min-height: 50px;
   border-radius: 999px !important;
-  border: 2px solid #f2ede3 !important;
-  color: #f2ede3;
+  border: 2px solid var(--ds-text) !important;
+  color: var(--ds-text);
   font: 800 16px 'Bricolage Grotesque' !important;
 }
 .t7-sheet .x0 {
   background: rgba(21, 17, 15, 0.6) !important;
-  border-color: #f2ede3 !important;
+  border-color: var(--ds-text) !important;
   top: 18px;
 }
 /* order popup: same type, slimmer counters */
@@ -1996,10 +2012,10 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 .t7-sheet .pv-sec h3 {
   margin: 0 0 10px;
-  font: 800 13px 'Bricolage Grotesque';
+  font: 800 14px 'Bricolage Grotesque';
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #f2cf62;
+  color: var(--ds-gold);
 }
 .t7-sheet .pv-map img {
   max-width: 320px;
@@ -2018,28 +2034,28 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 #tk7#tk7 .t7-camp .vs {
   margin: 4px 0 0;
-  font: 600 13px 'Bricolage Grotesque';
+  font: 600 14px 'Bricolage Grotesque';
   color: var(--mut);
 }
 .t7-sheet .pv-you {
   margin: 16px 0 0;
   padding: 12px 14px;
-  border-left: 3px solid #d6b54a;
-  background: rgba(214, 181, 74, 0.1);
+  border-left: 3px solid var(--ds-gold);
+  background: rgba(242,207,98, 0.1);
   border-radius: 0 8px 8px 0;
 }
 .t7-sheet .pv-you b {
   display: block;
-  font: 800 12px 'Bricolage Grotesque';
+  font: 800 14px 'Bricolage Grotesque';
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #f2cf62;
+  color: var(--ds-gold);
   margin-bottom: 4px;
 }
 .t7-sheet .pv-you p {
   margin: 4px 0 0;
   font: 600 15px/1.4 'Bricolage Grotesque';
-  color: #f2ede3;
+  color: var(--ds-text);
 }
 #tk7 .t7-sp.off {
   opacity: 0.4;
@@ -2052,7 +2068,7 @@ html.tk7h-on #pkh2 .tk2-home {
   text-decoration: line-through;
 }
 #tk7 .t7-sp.off small {
-  font: 600 10px 'Bricolage Grotesque';
+  font: 600 14px 'Bricolage Grotesque';
   margin-top: 2px;
 }
 #tk7#tk7 .t7-gold .t7-nudge {
@@ -2072,7 +2088,125 @@ html.tk7h-on #pkh2 .tk2-home {
   margin: 20px 0 4px;
   min-height: 44px;
   font: 800 16px 'Bricolage Grotesque';
-  color: #f2cf62;
+  color: var(--ds-gold);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+/* Dec 10: the sitewide ".pkq.pkq main h1 {34px !important}" (0180) beats the Tickets page heading; Tickets headings follow the heading steps (22/28/36/48). Scoped to Tickets until Zale rules on the sitewide h1. */
+@media (max-width:1199px) {
+  #tk7#tk7#tk7#tk7 .t7-hero h1,
+  #tk7#tk7#tk7#tk7 .t7-head h1 {
+    font-size: var(--ds-fs-h1) !important;
+  }
+}
+/* Dec 10: step tabs at the 14px floor: keep the row from stretching the picked pill when "Day tickets" wraps */
+#tk7#tk7#tk7 .t7-pls { align-items: center; }
+#tk7#tk7#tk7 .t7-sp.off small { line-height: 1.1; }
+/* Dec 10: at 14px the six step tabs are wider than a 360 phone and pushed the whole page wider; tighten their side padding on small phones */
+@media (max-width:400px) {
+  #tk7#tk7#tk7 .t7-sp>button,
+  #tk7#tk7#tk7 .t7-sp>span {
+    padding: 7px 3px;
+  }
+  #tk7#tk7#tk7 .t7-pls { gap: 0; }
+}
+/* Dec 10 (Zale): on desktop the photo was a short strip, so the title sat on faces. The hero is now about 2 to 1, so a 3:2 photo
+   keeps most of its height and the subject sits above the title */
+@media (min-width: 1000px) {
+  #tk7#tk7#tk7 .t7-lc .t7-hero {
+    aspect-ratio: 2 / 1;
+    min-height: 360px;
+    max-height: 520px;
+  }
+  #tk7#tk7#tk7 .t7-page.t7-tws .t7-lc .t7-hero h1 {
+    font-size: 46px;
+  }
+}
+/* Dec 10: Checkout step: what is still open, and an answer under the pay button */
+#tk7 .t7-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ds-gold,#F2CF62);
+  border-radius: 10px;
+  color: #f5efe2;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#tk7 .t7-open .t7-link {
+  flex: none;
+  min-height: 44px;
+  color: var(--ds-gold,#F2CF62);
+}
+#tk7 .t7-pay {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #f5efe2;
+  text-align: center;
+}
+#tk7 .t7-pay-x {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #352f31;
+  border: 1.5px solid #e58a6e;
+  color: #f2ede3;
+  font-size: 16px;
+  text-align: left;
+}
+#tk7 .t7-pay-x::before {
+  content: '!';
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border-radius: 50%;
+  border: 1.5px solid #e58a6e;
+  color: #e58a6e;
+  font-weight: 800;
+  font-size: 13px;
+  vertical-align: -3px;
+}
+#tk7 .t7-pay .t7-link {
+  display: inline;
+  min-height: 0;
+  color: var(--ds-gold,#F2CF62);
+  text-decoration: underline;
+}
+/* Dec 10 (Zale): the Checkout step is the order and the pay button, on every screen size */
+@media (min-width: 1000px) {
+  #tk7#tk7 .t7-cq .t7-obox {
+    display: block;
+    max-width: 560px;
+  }
+}
+#tk7 .t7-payways {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: rgba(245, 239, 226, 0.85);
+  text-align: center;
+}
+/* Dec 10 audit (sitewide rules 1 and 2): the phone step row is 14px labels and 44px tap targets */
+@media (max-width: 900px) {
+  #tk7#tk7#tk7 .t7-sp > button,
+  #tk7#tk7#tk7 .t7-sp > span {
+    font-size: 14px !important;
+    min-height: 44px;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.01em;
+  }
+}
+@media (min-width: 901px) {
+  #tk7#tk7#tk7 .t7-sp > button,
+  #tk7#tk7#tk7 .t7-sp > span {
+    min-height: 44px;
+  }
 }

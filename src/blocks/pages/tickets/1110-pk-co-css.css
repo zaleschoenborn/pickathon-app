@@ -638,7 +638,7 @@
 #pk-co .co-recv.co-recv-dark {
   background: #2B2628;
   color: #F2EDE3;
-  border: 1.5px solid #6A6163;
+  border: 1.5px solid var(--ds-line);
   outline: 0;
   border-radius: 10px;
   padding: 18px 18px 16px;
@@ -657,4 +657,111 @@
 #pk-co .co-recv-dark li.fee span {
   color: #CFC7B8 !important;
   opacity: 1 !important;
+}
+
+/* Dec 10 (Zale's walk): the pay and thank-you pages use the same action voice as the ticket steps (buttons.md Dec 6):
+   round pills, sentence case, 700, no tracking */
+#pk-co .tk-pill {
+  border-radius: 999px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  padding: 0 20px !important;
+}
+@media (min-width: 768px) {
+  #pk-co .tk-pill {
+    font-size: 17px !important;
+  }
+}
+
+/* Dec 10 audit: the decline message is the sitewide error box (control_states 7, design_studio-126/-129):
+   #352F31 fill, 1.5px error-red border and icon, cream words, no tint, no side bar */
+#pk-co .co-alert {
+  background: #352f31 !important;
+  border: 1.5px solid #e58a6e !important;
+  border-left-width: 1.5px !important;
+  color: #f2ede3 !important;
+  padding: 12px 14px 12px 44px !important;
+  position: relative;
+  font-size: 16px;
+}
+#pk-co .co-alert::before {
+  content: '!';
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid #e58a6e;
+  color: #e58a6e;
+  font-weight: 800;
+  font-size: 13px;
+}
+/* the hold-ended and sold-out sheets sit outside #pk-co: same round sentence-case buttons */
+:where(html[data-has~="co"]) body:not(#pkz) .tk-sheet .tk-pill {
+  border-radius: 999px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+}
+
+/* Dec 20 (Zale: Review step, then the pay page as the last step in the same look) */
+#pk-co .co-pay.tk-pill-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+@media (min-width: 1024px) {
+  #pk-co .co-main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(480px, 46%);
+    gap: 0;
+    align-items: start;
+  }
+  #pk-co .co-order {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    position: sticky;
+    top: var(--hdr);
+    height: calc(100vh - var(--hdr));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 56px;
+    background: linear-gradient(180deg, rgba(21, 17, 15, 0.35), rgba(21, 17, 15, 0.92)), var(--co-ph, none) center / cover;
+  }
+  #pk-co .co-order > * {
+    max-width: 440px;
+  }
+  #pk-co .co-errsum,
+  #pk-co .co-form {
+    grid-column: 2;
+    max-width: 600px;
+    padding: 40px 56px 56px;
+  }
+}
+
+/* Dec 20 (Zale): the plan shows its dates, the 21st of each month to July 21 */
+#pk-co .co-sched-t {
+  display: grid;
+  gap: 2px;
+  margin: 10px 0 12px;
+}
+#pk-co .co-sched-r {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+#pk-co .co-sched-r.is-now b {
+  color: var(--gold);
 }

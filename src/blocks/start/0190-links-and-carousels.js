@@ -56,12 +56,12 @@
     o.setAttribute('role', 'dialog');
     o.setAttribute('aria-label', 'Choose your music player');
     o.style.cssText =
-      'position:fixed;inset:0;z-index:2147483000;background:rgba(10,12,8,.6);display:flex;align-items:flex-end;justify-content:center';
+      'position:fixed;inset:0;z-index:2147483000;background:rgba(18,14,16,.62);display:flex;align-items:flex-end;justify-content:center';
     var b = document.createElement('div');
     b.style.cssText =
-      'width:min(460px,100%);box-sizing:border-box;padding:22px 18px calc(20px + env(safe-area-inset-bottom,0px));background:#1A2017;border:1px solid #2A3126;border-radius:18px 18px 0 0;color:#F2EDE3;font-family:inherit';
+      'width:min(460px,100%);box-sizing:border-box;padding:28px 20px calc(20px + env(safe-area-inset-bottom,0px));background:#352F31;border:1px solid #5A5254;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -14px 36px rgba(0,0,0,.65);color:#F2EDE3;font-family:inherit';
     b.innerHTML =
-      '<p style="margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#D6B54A">Listen</p><p style="margin:0 0 14px;font-size:22px;font-weight:800;line-height:1.15">What do you listen on?</p>';
+      '<div aria-hidden="true" style="position:absolute;top:10px;left:50%;width:56px;height:5px;margin-left:-28px;border-radius:3px;background:#8A8082"></div><p style="margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62">Listen</p><p style="margin:0 0 14px;font-size:22px;font-weight:800;line-height:1.15">What do you listen on?</p>';
     var cl = function () {
       if (o.parentNode) o.parentNode.removeChild(o);
     };
@@ -71,7 +71,7 @@
     xb.setAttribute('aria-label', 'Close');
     xb.textContent = '\u2715';
     xb.style.cssText =
-      'position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid #727D6B;background:transparent;color:#F2EDE3;font:inherit;font-size:15px;cursor:pointer';
+      'position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border-radius:999px;border:0;background:transparent;color:#CFC7B8;font:inherit;font-size:18px;cursor:pointer';
     xb.onclick = cl;
     b.appendChild(xb);
     o.addEventListener('click', function (e) {
@@ -89,7 +89,7 @@
       bt.textContent = p[1];
       bt.className = 'pk-svb pk-sv-' + p[0];
       bt.style.cssText =
-        'display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin:0 0 8px;padding:0 16px;border-radius:999px;border:1.5px solid #D6B54A;background:transparent;color:#F2EDE3;font:inherit;font-size:15px;font-weight:700;cursor:pointer';
+        'display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin:0 0 8px;padding:0 16px;border-radius:999px;border:1.5px solid #F2CF62;background:transparent;color:#F2EDE3;font:inherit;font-size:15px;font-weight:700;cursor:pointer';
       bt.onclick = function () {
         cl();
         try {
@@ -253,7 +253,8 @@
       st = 0,
       moved = false,
       stopTap = false,
-      tdn = 0;
+      tdn = 0,
+      lastScrollT = null;   /* Dec 22: this was read below but never declared, so a tap right after a scroll threw an error instead of being checked */
     var lastY = new WeakMap();
     window.addEventListener(
       'scroll',
@@ -272,6 +273,7 @@
         )
           return;
         lastScroll = Date.now();
+        lastScrollT = t;
         if (st) moved = true;
       },
       { capture: true, passive: true }
@@ -284,7 +286,7 @@
         sy = t.clientY;
         st = Date.now();
         moved = false;
-        stopTap = Date.now() - lastScroll < 260;
+        stopTap = Date.now() - lastScroll < 260 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target)));
         tdn = Date.now();
       },
       { capture: true, passive: true }
@@ -314,13 +316,16 @@
         /* R3.5: only real play controls; the year page's 'Who played 2013' section matched "Play" and swallowed every tap in the lineup */ if (
           pv &&
           !bad &&
-          (Date.now() - lastScroll < 450 || Date.now() - tdn < 45)
+          (Date.now() - lastScroll < 450 && (!lastScrollT || lastScrollT === document.scrollingElement || (lastScrollT.contains && lastScrollT.contains(e.target))) || Date.now() - tdn < 20)   /* Dec 21 15:13 (Zale: "I clicked play, but it didn't go"): only a scroll of the surface under the finger doubts a play tap; a strip scrolling by itself elsewhere no longer swallows it */
         )
           bad = true;
         st = 0;
         moved = false;
         stopTap = false;
         if (!bad) return;
+        /* Zale Dec 22 00:40 ("nothing I did stopped it"): the open player's own controls never scroll, so a tap on them is never a
+           scroll that ended on a button. Pause, sound, next, close and the bar always get their tap. */
+        if (e.target && e.target.closest && e.target.closest('.pk-vo .ds-vc,.pk-vo .pk-gbm,.pk-vo .gsl,.pk-vo .gdk,.pk-vo .ctl,.pk-vo .gc,.pk-vo .gplay,.pk-vo .pk-vo-snd,.pk-vo .pk-bar,.pk-dkb')) return;
         var el = e.target && e.target.closest ? e.target.closest('input,select,textarea,label') : null;
         if (el) return;
         e.preventDefault();

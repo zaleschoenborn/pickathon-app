@@ -1,28 +1,57 @@
-# How to rebuild the Lineup 2027 standalone page
+# How the Lineup, past summers, artist pages and Watch are built
 
-Owner: Design: Lineup, Artist, Archive and Watch (design_lineup_artist). Output goes to `tools/lineup_2027_r1/` (`index.html` and `img/`). Everything the build needs is in this folder or in the repo root (`data.json`, `i/`, `m/`).
+Owner: Design: Lineup and Watch. Everything here is a build script or its input. Nothing in this folder is loaded by the site.
+
+## One command
 
 ```
-rm -rf tools/lineup_2027_r1/img
-python3 tools/lineup_2027_r1/build/build.py        # ~1 minute, writes index.html + img/ (Pillow only)
-python3 tools/lineup_2027_r1/build/check.py        # must print "0 failure(s)" (needs Playwright)
+bash tools/lineup_2027_r1/build/build_all.sh
 ```
 
-Environment overrides (all optional): `PK_APP` (a checkout holding data.json and i/, default the repo root), `PK_OUT` (output folder), `PK_CLASS_TABLE` (class table csv).
+It runs these steps in order. Each script says at its top what it reads and writes.
 
-## What is in this folder
-- `build.py`: the generator. Reads `data.json` and the class table, writes the page. Notes inside the file say where each rule came from.
-- `style.css`, `app.js`: inlined into the page.
-- `ext/`: art the repo does not carry (per-year horizon art cut from the brand kits in `ext/seam/`, extra artist photos). `ext_photos.json` maps those photos to acts.
-- `fonts/`: the display font the page inlines.
-- `class_table_v159.csv`: copy of the live class table (Dropbox `_catalogs/master/class_table_nov19_v159.csv`, saved Nov 20 2026 07:20Z). **Class labels come only from the live table** (pointer `_catalogs/master/CLASS_TABLE_CURRENT.txt`). Before every rebuild, copy the file the pointer names over this one, or set `PK_CLASS_TABLE`.
-- `lineup_115b.json`: copy of the live Lineup By Year (draft 115b, sheet "Lineup By Year (research)"). **Who is on each year comes from this file** (Zale, Nov 21): the build matches every lineup act to the site's rows, adds the ones the site lacked (every lineup: Music, Family, DJs, Literary, Wellness, Food, Craft, Curation, Comedy) and drops site rows Lineup doesn't have. When Lineup posts a new draft, re-copy it. `roster_log.json` lists what was added, dropped, held for a Lineup ruling, and spelled differently.
-- `design_audit.py`: measures the hard rules (text floor, tap targets, contrast, scroll bars, rounded corners, overflow) at 390, 820 and 1280.
-- `check.py`: the checks (images, overflow, horizons, the 2026 reel and its clips, artist pages with clips).
-- `../art/logos_nov20/`: Artwork's final year logos (y07, y11, y12, y13, y17, y22, y24 new, y25). The build uses them when `i/` does not have them yet. Site Build copies them into `i/` at merge; after that this folder can go.
+| Step | Script | What it makes |
+|---|---|---|
+| 1 | `build.py` | Every page as one big working file (`tools/lineup_2027_r1/index.html`) and the Watch data. Uses `season_page.py` (past summers) and `stream.py` (Watch). |
+| 2 | `series_build_data.py` | The design-build series for Watch. |
+| 3 | `port.py` | Splits the working file into what the site loads: `lx/s27.html` (2027 Lineup), `lx/y<year>.html` (past summers), `lx/a/<artist>.html` (artist pages, working files), `lx/lx.js`, `lx/lx.css`, `lx/index.json`. |
+| 4 | `place27.py` | 2027 promo pages and `lx/place27.json`. |
+| 5 | `tl_feed.py --all` | One timeline per artist, `lx/tl/<ART>.json` (working files). Uses `ledger/career_points.csv` from `career_points.py`. |
+| 6 | `tools/site_src.py build` | Site Build's tool: `index.html` and `pages/*.js` from `src/`. |
+| 7 | `vhash_fix.py` | Unlisted Vimeo links get their private hash. |
+| 8 | `pack_artists.py` | Packs the artist pages and timelines into letter bundles and checks them. |
 
-## What the build does that is worth knowing
-- Year pages: each year with a photo hero gets its own shallow horizon from that year's kit colors (2022 to 2026 hand-cut art; 2006 to 2019 rotating hills, sun, pines and scallops; 2024 keeps its mustard hills). 1999 to 2005 have no photo hero, so no horizon.
-- 2026 reel: ten clip frames in the planned order. Tapping a segment switches the frame; the play ring opens an embedded Vimeo overlay with the clip's hash and start time. Artist pages of those acts get a "Videos · Pickathon 2026" shelf with the same overlay. Reel data lives at the top of `build.py` (hashes from Video Catalog).
-- This is a standalone page, not the live app. Site Build ports it into the PWA using `data.json` as the source; the live app already has its own player (`window.__pkVideo`).
-- The Site QA kit (`tests/run.js`) tests the live app, not this page, so use `check.py` here and run the kit after the port.
+## What the site loads
+
+- `lx/artists/<letter>.json`: every artist page whose slug starts with that letter, `{slug: html}`. Digits share `0.json`.
+- `lx/timelines/<letter>.json`: every timeline, keyed by the artist's page slug.
+- `lx/artist_hooks.json`: the one line under each artist's name.
+- The browser reads all three through one small file, `src/blocks/lineup/0728-artist-bundles.js`:
+  `pkArtist.page(slug)`, `pkArtist.timeline(slug)`, `pkArtist.hook(slug)`. No screen fetches these files itself.
+- `lx/a/farm-*.html` are the Farm chat's own listing pages (`tools/places_r1/make_listing_pages.py`). They stay one file each.
+
+Why bundles: the site may publish at most 19,800 files. One file per artist used about 2,300 of them; the bundles use 55.
+
+## Working files (not published, not committed)
+
+- `_work/a/` and `_work/tl/`: the single artist pages and timelines from the last build. Open one to read a page on its own.
+- Source pictures (`ext/`, and `tools/lineup_2027_r1/posters`, `stills`, `art`) live in Dropbox `_catalogs/archive/site_code/dec23/files/`.
+  The build needs them in place to make new picture sizes; the site only ships the pictures a page names.
+
+## Inputs from other chats (read, never edited here)
+
+- Class table and class path: copies of the files named by `_catalogs/master/CLASS_TABLE_CURRENT.txt` and `CLASS_PATH_CURRENT.txt` (Artist Classification).
+- Research store export and then-and-now extract (Artist Classification); stories and captions (Copy Review).
+- Video index, posters and embed checks in `stream/` (Video Catalog).
+- `data.json` (Site Build).
+
+## Checks before a ship
+
+- `python3 pack_artists.py --check`: every page and timeline reads back out of the bundles unchanged.
+- `python3 tools/publish/build_site.py --dry`: the published file count.
+- `node tests/run.js --quick`: Site QA's kit.
+
+## History
+
+The dated notes inside the scripts say which ruling each rule came from (Zale's words, the mail id). Planned, not done yet:
+move them to a CHANGELOG.md so the code keeps short comments about what it does.

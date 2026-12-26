@@ -121,10 +121,20 @@ if (!window.pkOrders)
     try {
       m = JSON.parse(localStorage.getItem('pk27mine') || '[]');
     } catch (e) {}
-    var t = [];
+    var t = [],
+      g = 0; /* design_home-44 (Dec 12): one You across the order, then Guest 1, 2...; kids listed (free, linked to an adult); add-ons say whose order */
     m.forEach(function (x) {
+      var kid = /^kid\b/i.test(x.name),
+        teen = /, teen$/i.test(x.name) || /^teen\b/i.test(x.name) /* design_my_pickathon-75: teens keep their kind */,
+        person = kid || /, (adult|teen|13 and up)$/i.test(x.name) || /^(patron|teen)\b/i.test(x.name);
       for (var i = 0; i < (x.qty || 1); i++)
-        t.push([x.name.replace(/, (adult|teen)$/i, ''), i ? 'Guest ' + i : 'You', 'ready', 1]);
+        t.push([
+          x.name.replace(/, (adult|teen|13 and up)$/i, ''),
+          kid ? '' : person ? (g++ ? 'Guest ' + (g - 1) : 'You') : 'On your order',
+          'ready',
+          1,
+          kid ? 'kid' : teen ? 'teen' : person ? '' : 'add',
+        ]);
     });
     return t.length ? { tickets: t, plan: null } : null;
   };
@@ -165,7 +175,7 @@ if (!window.pkOrders)
     'All sales are final. Your passes are tied to the event dates and cannot be refunded. If an event date changes or Pickathon cancels, we will email you with your options. Passes can be transferred to a friend from My Pickathon.';
   var PLANTERMS =
     'A Pickathon Payment Plan splits your total into a first payment today and monthly payments after that, charged to the card you enter here. Your passes are issued when the plan is complete. Missed payments can cancel the order.' +
-    (K.lastBy && K.lastBy() ? ' Every payment is made' + K.lastBy().replace(', the last', '') + '.' : '');
+    (K.lastBy && K.lastBy() ? ' Every payment is made' + K.lastBy().replace(', finishing', '') + '.' : '');
   function app() {
     return window.comp || window.__pkApp || null;
   }
@@ -203,6 +213,8 @@ if (!window.pkOrders)
   function norm(o) {
     // the old builder (festival season, ?old=tickets) hands over { lines: [{ q, n, t }], fee, total }
     o = Object.assign({}, o || {});
+    if (o.linesIn && o.linesIn.length) o.lines = o.linesIn; // fee-in prices, same as the steps
+    o.feeIn = !!(o.linesIn && o.linesIn.length);
     o.lines = (o.lines || []).map(function (l) {
       return { label: l.label || l.q + ' × ' + l.n, price: l.price || l.t || '' };
     });
@@ -218,15 +230,22 @@ if (!window.pkOrders)
     return (
       O.lines
         .map(function (l) {
-          return '<li><span>' + esc(l.label) + '</span><span class="tk-num">' + esc(l.price) + '</span></li>';
+          var pr = /^\$0(\.00)?$/.test(String(l.price)) ? (/tent|camp/i.test(l.label) ? 'Included' : 'Free') : l.price;
+          return '<li><span>' + esc(l.label) + '</span><span class="tk-num">' + esc(pr) + '</span></li>';
         })
         .join('') +
       (O.unadded ? '<li class="fee"><span>Parking or shuttle: not added</span><span></span></li>' : '') +
-      '<li class="fee"><span>Fee, ' +
-      O.feeRate * 100 +
-      '%</span><span class="tk-num">' +
-      esc(O.feeS) +
-      '</span></li>'
+      (O.feeIn
+        ? '<li class="fee"><span>Prices include the ' +
+          O.feeRate * 100 +
+          '% fee, ' +
+          esc(O.feeS) +
+          '</span><span></span></li>'
+        : '<li class="fee"><span>Fee, ' +
+          O.feeRate * 100 +
+          '%</span><span class="tk-num">' +
+          esc(O.feeS) +
+          '</span></li>')
     );
   }
   function field(id, label, small, ac, type, msg, wide) {
@@ -314,7 +333,23 @@ if (!window.pkOrders)
       h +=
         '<div class="co-sched" id="co-sched"' +
         (S.plan === '1' ? '' : ' hidden') +
-        '><b>Your payment dates</b>The ticket system lists each date and amount here before you pay. The first payment is today, on the card you enter below.</div>';
+        '><b>Your payments</b>' +
+        (function () {
+          var ps = planSched();
+          if (!ps) return '';
+          return (
+            '<div class="co-sched-t" role="table" aria-label="Your payments"><div class="co-sched-r is-now" role="row"><span role="cell">Today</span><b role="cell">' +
+            ps.first +
+            '</b></div>' +
+            ps.rows
+              .map(function (r) {
+                return '<div class="co-sched-r" role="row"><span role="cell">' + r.d + '</span><b role="cell">' + r.amt + '</b></div>';
+              })
+              .join('') +
+            '</div>'
+          );
+        })() +
+        'The first payment is today on the card below; the rest come out of the same card on the 21st of each month, with an email reminder before each. Pay off the rest early any time.</div>';
     h +=
       '<section aria-labelledby="co-h-p"' +
       (O.hasPlan ? ' style="margin-top:22px"' : '') +
@@ -350,7 +385,7 @@ if (!window.pkOrders)
     if (!O.free)
       h +=
         '<section aria-labelledby="co-h-a" style="margin-top:22px"><h2 class="tk-d tk-d-label co-h2" id="co-h-a">Billing address <i>As your bank has it</i></h2>' +
-        '<div class="co-alert" id="co-walletaddr" hidden role="alert" tabindex="-1" style="margin-bottom:12px"><b>Your wallet didn\u2019t share a full billing address.</b>Nothing was charged. Finish it here, then pay by card or try your wallet again.</div>' +
+        '<div class="co-alert" id="co-walletaddr" hidden role="alert" tabindex="-1" style="margin-bottom:12px"><b>Your wallet didn\u2019t share a full billing address.</b>Nothing was charged. Finish it below, then tap Pay: your wallet stays your payment.</div>' +
         (window.pkTestMode
           ? '<div class="co-tf"><input aria-label="Full name" value="Pat Picker"><input aria-label="Street address" value="16581 SE Hagen Rd"><span class="co-tf3"><input aria-label="City" value="Happy Valley"><input aria-label="State" value="OR"><input aria-label="ZIP" value="97086"></span></div>'
           : '') +
@@ -421,6 +456,49 @@ if (!window.pkOrders)
       '<div class="co-done-n"><button type="button" class="tk-pill tk-pill-cream" data-a="trip">Plan your trip</button><button type="button" class="tk-pill" data-a="mine">My passes</button><button type="button" class="tk-pill" data-a="mine">Send a pass to a friend</button></div></div>';
     return h;
   }
+  /* Dec 20 (Zale): the plan pays the first part today and the rest on the 21st of each month, the last on July 21. Order before the
+     21st and that month's 21st counts as a month ahead; the last chance to split is June 21 (today + July 21). Same count as the site's
+     plan line (0130 PLN), so the dates and the line always agree. */
+  function planSched() {
+    var P = (window.PK_TICKETS || {}).plans || {},
+      lp = String(P.lastPayment || '').split('-').map(Number);
+    var td = String((window.__pkMode || {}).today || '') || new Date().toISOString().slice(0, 10),
+      a = td.slice(0, 10).split('-').map(Number);
+    if (lp.length < 3 || a.length < 3) return null;
+    var n = P.payments || Math.max(1, (lp[0] - a[0]) * 12 + (lp[1] - a[1]) - (a[2] > lp[2] ? 1 : 0) + 1),
+      ln = /then (\d+) monthly/.exec(String(O.plan || ''));
+    if (ln) n = +ln[1] + 1; /* the order's own plan line wins, so the dates match what Tickets already said */
+    if (n < 2) return null;
+    var c =
+      typeof O.totalNum === 'number' ? Math.round(O.totalNum * 100) : Math.round(parseFloat(String(O.totalS).replace(/[^0-9.]/g, '')) * 100);
+    if (!(c > 0)) return null;
+    var d0 = Math.ceil(c / (n * 100)) * 100,
+      rest = c - d0,
+      k = n - 1,
+      p1 = Math.ceil(rest / k),
+      pl = rest - p1 * (k - 1),
+      MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      rows = [],
+      y = lp[0],
+      m = lp[1];
+    for (var i = k; i >= 1; i--) {
+      rows.unshift({ d: MN[m - 1] + ' ' + lp[2], amt: i === k ? pl : p1 });
+      m--;
+      if (m < 1) {
+        m = 12;
+        y--;
+      }
+    }
+    var $f = function (x) {
+      return '$' + (x / 100).toFixed(2).replace(/\.00$/, '');
+    };
+    return {
+      first: $f(d0),
+      rows: rows.map(function (r) {
+        return { d: r.d, amt: $f(r.amt) };
+      }),
+    };
+  }
   function payLabel() {
     return S.busy
       ? O.free
@@ -429,7 +507,9 @@ if (!window.pkOrders)
       : O.free
         ? 'Confirm my passes'
         : S.plan === '1' && O.hasPlan
-          ? 'Start my payment plan'
+          ? planSched()
+            ? 'Pay ' + planSched().first + ' today'
+            : 'Start my payment plan'
           : 'Pay ' + O.totalS;
   }
   function title(t) {
@@ -438,6 +518,12 @@ if (!window.pkOrders)
     } catch (e) {}
   }
   function render() {
+    /* Dec 20 (Zale): the pay page keeps the Review photo; You're in gets its own celebration photo */
+    try {
+      var im2 = window.__pkTkImg || {},
+        ph2 = S.stage === 'done' ? im2.done || im2.ckout : im2.ckout;
+      if (ph2) root.style.setProperty('--co-ph', 'url("' + new URL(ph2, document.baseURI).href + '")');
+    } catch (x) {}
     root.innerHTML = S.stage === 'done' ? doneHTML() : payHTML();
     K.guard(root);
     if (S.stage === 'done') {
@@ -446,7 +532,7 @@ if (!window.pkOrders)
     }
     title('Checkout · Pickathon 2027');
     $('#co-pay').textContent = payLabel();
-    if (window.pkStripe) window.pkStripe.mount(root); // ?fms=test: Stripe's real fields (1115-pk-orders-fms.js)
+    if (window.pkStripe && typeof window.pkStripe.mount === 'function') window.pkStripe.mount(root); // ?fms=test: Stripe's real fields (1115-pk-orders-fms.js)
     saidLate = false;
     tick();
   }
@@ -611,12 +697,48 @@ if (!window.pkOrders)
     } else title('Checkout · Pickathon 2027');
     return !bad.length;
   }
-  function declined() {
+  /* Dec 21 (Zale: "bang on the errors in the credit card"): each failure says what happened and what to do, in plain words.
+     A decline names the bank's reason (Stripe's own sentence, e.g. "Your card has insufficient funds."). A lost connection never
+     says "nothing was charged": the page asks the ticket system whether the order went through before it says anything. */
+  var DECL = {
+    h: 'That payment did not go through. Nothing was charged.',
+    b: 'Your passes are still held. Try another card or a wallet.',
+  };
+  function why(e) {
+    var m = String(e || '')
+      .replace(/^The card was declined:\s*/i, '')
+      .replace(/\s*Use a different payment method to complete this purchase\.?/i, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    // system wording the buyer can't act on gets the plain message alone (seen on the test FMS, Dec 21)
+    if (!m || /^(http|server|state|Failed to fetch|NetworkError|Load failed|Invalid payment data|Payment was not completed)/i.test(m) || m.length > 160)
+      return '';
+    return m;
+  }
+  function declined(r) {
+    r = r || {};
     S.busy = false;
     var p = $('#co-pay');
     p.removeAttribute('aria-busy');
     p.textContent = payLabel();
-    var d = $('#co-declined');
+    p.disabled = false;
+    var d = $('#co-declined'),
+      w = why(r.error),
+      h = DECL.h,
+      b = (w ? w + ' ' : '') + DECL.b;
+    if (r.auth) {
+      h = 'Your bank didn\u2019t confirm this payment. Nothing was charged.';
+      b = 'Your passes are still held. Try again and finish your bank\u2019s check, or use another card.';
+    } else if (r.invalid) {
+      h = 'Check your details. Nothing was charged.';
+      b = (w || 'Something in the form needs a fix.') + ' Your passes are still held.';
+    } else if (r.unsure) {
+      h = 'We couldn\u2019t confirm your payment.';
+      b =
+        'The connection dropped before the ticket office answered. Don\u2019t pay again yet: check your email or My Pickathon in a few minutes. <button type="button" class="tk-pill tk-pill-sm" data-a="paycheck" style="margin-top:8px">Check again</button>';
+      p.disabled = true;
+    }
+    d.innerHTML = '<b>' + h + '</b>' + (r.unsure ? b : K.esc ? K.esc(b) : b);
     d.hidden = false;
     title('Payment not taken · Checkout');
     try {
@@ -656,7 +778,7 @@ if (!window.pkOrders)
         // test mode: the passes land in My Pickathon on this device
         var mine = JSON.parse(localStorage.getItem('pk27mine') || '[]');
         (O.items || []).forEach(function (it) {
-          if (it.qty && it.unit !== 0 && !/^(cup|plate|coozie|tools|student)$/.test(it.id))
+          if (it.qty && (it.unit !== 0 || it.id === 'child') && !/^(cup|plate|coozie|tools|student)$/.test(it.id))
             mine.push({ name: it.name, qty: it.qty, test: true });
         });
         localStorage.setItem('pk27mine', JSON.stringify(mine));
@@ -689,6 +811,7 @@ if (!window.pkOrders)
       return;
     }
     S.busy = true;
+    S.checked = false;
     var p = $('#co-pay');
     p.setAttribute('aria-busy', 'true');
     p.textContent = payLabel();
@@ -712,10 +835,46 @@ if (!window.pkOrders)
         if (r && r.ok) done(r.orderNumber);
         else if (r && r.incomplete) ready(); // Stripe shows what to fix inside its own fields
         else if (r && r.address) walletAddr();
-        else declined();
+        else if (r && r.expired) {
+          ready();
+          expired();
+        } else if (r && r.soldOut) {
+          ready();
+          holdFailed(true);
+        } else declined(r);
       },
       function () {
-        if (S && root) declined();
+        if (S && root) payCheck();
+      }
+    );
+  }
+  /* the call failed (network, server): ask the ticket system what happened to this order before saying anything */
+  function payCheck() {
+    if (!S || !root) return;
+    var g;
+    try {
+      g = window.pkOrders.get(S.orderId);
+    } catch (e) {
+      g = Promise.reject(e);
+    }
+    Promise.resolve(g).then(
+      function (r) {
+        if (!S || !root) return;
+        if (r && r.status === 'completed') done(r.orderNumber || '');
+        else if (r && r.status === 'held' && S.checked)
+          // second look, still not paid: the first try did not go through
+          declined({ error: 'The ticket office didn\u2019t finish your order.' });
+        else if (r && r.status === 'held') {
+          S.checked = true;
+          declined({ unsure: true });
+        }
+        else if (r && r.status === 'expired') {
+          ready();
+          expired();
+        } else declined({ unsure: true });
+      },
+      function () {
+        if (S && root) declined({ unsure: true });
       }
     );
   }
@@ -795,6 +954,12 @@ if (!window.pkOrders)
       }
       return;
     } // test mode: a wallet pays at once
+    if (a === 'paycheck') {
+      var pc = $('#co-declined');
+      if (pc) pc.hidden = true;
+      payCheck();
+      return;
+    }
     if (a === 'retry') {
       startHold('', false);
       return;
@@ -891,6 +1056,11 @@ if (!window.pkOrders)
     root.id = 'pk-co';
     root.className = 'tk2';
     root.setAttribute('aria-label', 'Checkout');
+    /* Dec 20 (Zale): on laptops the pay page is the last step of the ticket path: the Review step's photo on the left behind the order */
+    try {
+      var ph = (window.__pkTkImg || {}).ckout;
+      if (ph) root.style.setProperty('--co-ph', 'url("' + new URL(ph, document.baseURI).href + '")');
+    } catch (x) {}
     document.body.appendChild(root);
     var r = document.getElementById('root');
     if (r) {
@@ -927,7 +1097,8 @@ if (!window.pkOrders)
       Promise.resolve(g).then(
         function (r) {
           if (!S || !root) return;
-          if (r && (r.status === 'held' || r.status === 'expired') && r.expiresAt) setHold(r, false);
+          if (r && r.status === 'completed') done(r.orderNumber || '');
+          else if (r && (r.status === 'held' || r.status === 'expired') && r.expiresAt) setHold(r, false);
           else startHold('', false);
         },
         function () {

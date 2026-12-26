@@ -204,6 +204,7 @@ class Component extends DCLogic {
           if (!s0) return;
           var top = self.state.stack[self.state.stack.length - 1];
           if (!top || top.r !== 'hood' || document.querySelector('[aria-label="Farm slideshow"]')) return;
+          if (s0.el && s0.el.closest && s0.el.closest('.pkpv, #pkpl .pkpl-gcov')) return; /* Dec 17 20:39 (Zale, design_farm): a swipe on the place card or a guide photo stays in that place; never the next neighborhood */
           var t = e.changedTouches[0],
             dx = t.clientX - s0.x,
             dy = t.clientY - s0.y;
@@ -521,11 +522,6 @@ class Component extends DCLogic {
         function (e) {
           var s = self.state || {};
           if (e.key === 'Escape') {
-            if (s.pyOpen || s.lyOpen) {
-              self.setState({ pyOpen: false, lyOpen: false });
-              e.preventDefault();
-              return;
-            }
             if (s.pfSheet) {
               self.setState({ pfSheet: false });
               e.preventDefault();
@@ -1157,6 +1153,7 @@ class Component extends DCLogic {
           passes: 'days',
           who: 'who',
           travel: 'travel',
+          sleep: 'sleep' /* Dec 20 (design_home): the Sleep step's own address; without it an entry from another page landed on Days */,
           camping: 'travel',
           parking: 'travel',
           extras: 'extras',
@@ -1177,6 +1174,7 @@ class Component extends DCLogic {
       !(extra && extra.step) &&
       (!extra || this._routing || !Object.keys(extra).length) &&
       !window.__pkTixKeep &&
+      !(window.__pkTkHalf && window.__pkTkHalf()) /* Dec 25: an unfinished order opens its own step, not Home */ &&
       (this.state.season || 'off') !== 'fest'
     ) {
       /* a named step (#/tickets/who) is a real page (Dec 5) */
@@ -1185,7 +1183,7 @@ class Component extends DCLogic {
         ord0 = window.localStorage.getItem('pk27order') || '';
       } catch (e) {}
       r = 'home';
-      window.__pkWantStep3 = Date.now(); /* a started order is picked up by step 3's Welcome back */
+      window.__pkWantStep3 = window.__pkTixAt = Date.now(); /* a started order is picked up by step 3's Welcome back */
     }
 
     if (r === 'why' || r === 'home' || r === 'map') this._seed = 0;
@@ -1261,7 +1259,7 @@ class Component extends DCLogic {
       delete entry.arch;
       if (this.state.luArch) entry.arch = /^(disc|leg|deep)$/.test(this.state.luYear || '') ? this.state.luYear : 'all';
     }
-    if (r === 'act') entry._tm = this.state.tmY || '';
+    if (r === 'act' && !entry.noTm) entry._tm = this.state.tmY || '';   /* Dec 17 (user_testing): a #/artist/x link carried the last year page's year into the address */
     if (replace) stack[stack.length - 1] = entry;
     else stack.push(entry);
     var upd = { stack: stack, menu: false };
@@ -1332,9 +1330,45 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   announce() {
+    /* Dec 15 (user_testing-9 note 7): the tab title follows the heading you can see. Hidden copies (Home's ticket panel) were
+       read first, and a ticket step draws its own heading after this runs; look again once the step has drawn. */
+    if (!window.__pkVisH1) {
+      window.__pkVisH1 = function () {
+        var L = document.querySelectorAll('#root h1, main h1');
+        for (var i = 0; i < L.length; i++) {
+          try {
+            if (L[i].checkVisibility ? L[i].checkVisibility() : L[i].offsetParent) return L[i];
+          } catch (e) {}
+        }
+        return L[0] || null;
+      };
+      window.__pkRetitle = function () {
+        try {
+          var h = window.__pkVisH1(),
+            t = h ? (h.textContent || '').trim() : '',
+            n = (t ? t.slice(0, 60) + ' · ' : '') + 'Pickathon';
+          /* Dec 17 (user_testing): Lineup, year, artist and Watch screens draw inside a shadow root with no h1 the app can see,
+             so their tab and share-sheet title said only "Pickathon". Name them from the route. */
+          var S = window.__pkSt, e = S && S.stack && S.stack[S.stack.length - 1];
+          if (e && e.r === 'act' && e.n) n = e.n + ' at Pickathon';   /* no year: a link can carry a year the act didn't play */
+          else if (e && e.r === 'past' && e.y) n = 'Pickathon ' + e.y;
+          else if (e && e.r === 'lineup') n = (e.arch ? 'Archive' : 'The 2027 lineup') + ' · Pickathon';
+          else if (e && e.r === 'watch') n = 'Watch · Pickathon';
+          if (e && (e.r === 'act' || e.r === 'past') && window.__lxKey && window.__lxReady) {
+            var rd = window.__lxReady();
+            if (!window.__lxKey(e.r, e, S) && (e.r === 'past' ? rd !== -1 : rd === 1)) n = 'Not found · Pickathon';
+          }
+          if (document.title !== n) document.title = n;
+        } catch (e) {}
+      };
+      addEventListener('hashchange', function () {
+        setTimeout(window.__pkRetitle, 700);
+      });
+    }
+    setTimeout(window.__pkRetitle, 700);
     setTimeout(function () {
       try {
-        var h = document.querySelector('#root h1, main h1');
+        var h = window.__pkVisH1 ? window.__pkVisH1() : document.querySelector('#root h1, main h1');
         var t = h ? (h.textContent || '').trim() : '';
         document.title = (t ? t.slice(0, 60) + ' · ' : '') + 'Pickathon';
         if (h) {
@@ -1406,13 +1440,13 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   reset(r) {
-    if (r === 'tickets' && !window.__pkTixKeep && (this.state.season || 'off') !== 'fest') {
+    if (r === 'tickets' && !window.__pkTixKeep && !(window.__pkTkHalf && window.__pkTkHalf()) && (this.state.season || 'off') !== 'fest') {
       var ord1 = '';
       try {
         ord1 = window.localStorage.getItem('pk27order') || '';
       } catch (e) {}
       r = 'home';
-      window.__pkWantStep3 = Date.now();
+      window.__pkWantStep3 = window.__pkTixAt = Date.now();
     } /* Home + Tickets merge (Nov 28): the Tickets tab lands on Home step 3 until an order is started */
     try {
       window.__pkApp = this;
@@ -1779,7 +1813,7 @@ class Component extends DCLogic {
           }
           y += th + 50;
         } else y += 10;
-        rows((spec.list || []).slice(0, 5), 90, y, '#F2EDE3', '#9FCB8A', 'rgba(242,237,227,0.16)', 92, 96, W - 330);
+        rows((spec.list || []).slice(0, 5), 90, y, '#F2EDE3', '#A9D38C', 'rgba(242,237,227,0.16)', 92, 96, W - 330);
         g.fillStyle = '#F2B33D';
         g.font = F(800, 58);
         g.fillText(spec.hook || 'What are yours?', 90, CTAY);
@@ -1908,7 +1942,7 @@ class Component extends DCLogic {
           L.forEach(function (it, ix) {
             var base = [110, 88, 80, 72, 72][ix],
               r = lines2(it[0], W - 290, base, 56);
-            g.fillStyle = '#9FCB8A';
+            g.fillStyle = '#A9D38C';
             g.font = F(800, 44);
             g.fillText('#' + (ix + 1), 90, y + r[0] * 0.8);
             g.fillStyle = '#F2EDE3';
@@ -2038,7 +2072,7 @@ class Component extends DCLogic {
                     })()
                   : r[1][0];
             if (spec.numbered) {
-              g.fillStyle = '#9FCB8A';
+              g.fillStyle = '#A9D38C';
               g.font = F(700, 34);
               g.fillText(String(ix + 1).padStart(2, '0'), 90, y + ix * step);
             }
@@ -2901,7 +2935,7 @@ class Component extends DCLogic {
     } catch (e) {}
     // design_studio-24 (Nov 8): the old Home, Why and Watch menu stay reachable at ?old=home, ?old=why, ?old=watch (restore point pre-merge-2026-11-08)
     var OLDQ = (typeof location !== 'undefined' && (location.search.match(/[?&]old=([a-z0-9,]+)/) || [])[1]) || '',
-      OLD = { places: /\bplaces\b/.test(OLDQ), tickets: /\btickets\b/.test(OLDQ), plan: /\bplan\b/.test(OLDQ) };
+      OLD = { places: /\bplaces\b/.test(OLDQ), plan: /\bplan\b/.test(OLDQ) };
     if (R === 'why') {
       R = 'home';
       if (self._nhJ !== cur) {
@@ -3212,11 +3246,10 @@ class Component extends DCLogic {
       return (
         mm(d0 / 100) +
         ' today, then ' +
-        (p1 === pl
-          ? k + ' monthly payments of ' + mm(p1 / 100)
-          : k === 2
-            ? 'monthly payments of ' + mm(p1 / 100) + ' and ' + mm(pl / 100)
-            : k - 1 + ' monthly payments of ' + mm(p1 / 100) + ' and one of ' + mm(pl / 100))
+        k +
+        ' monthly payments of ' +
+        mm(p1 / 100) +
+        (p1 === pl ? '' : ' (the last is ' + mm(pl / 100) + ')') /* Dec 11: same wording as the ticket steps and pay page (design_home-45) */
       );
     };
     // 2027 price tiers from 2027_Pickathon_Ticket_Prices.xlsx. Columns: Holiday, Early Bird, Line up, Fan, Summer, Discovery, Festival.
@@ -3228,6 +3261,7 @@ class Component extends DCLogic {
         mm = function (n) {
           return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         };
+      if (TIX.planOff) return 'Not this year. Every order is paid in full at checkout.'; /* PAYMENT PLAN flag off */
       return (
         (TIX.plans
           ? 'Yes. '
@@ -3297,7 +3331,7 @@ class Component extends DCLogic {
         label: 'Add ' + N.whenS + ' to my calendar →',
       };
     })();
-    var TIX2 = R === 'tickets' && !OLD.tickets && SEA !== 'fest' && !st.tixList;
+    var TIX2 = R === 'tickets'; /* Dec 12 (Zale): the six-step flow is the only Tickets page, festival season included; the old builder (r.tix1, 1987-rv-tickets.js, ?old=tickets, the full price list) is retired */
     var PLAN2 = R === 'info' && !OLD.plan && SEA !== 'fest'; // Plan your trip round 2 (script pk-plan2 draws it; tools/plan_r2). The old page stays at ?old=plan and in festival season.   // Tickets round 2 (script pk-tk2 draws it). The old builder stays at ?old=tickets, in festival season, and for the full price list.
     var PR27 = TIX.prices; // prices live in the one settings block (pk-ticket-settings)
     var PCOL = TIX.col;
@@ -4027,6 +4061,23 @@ class Component extends DCLogic {
         };
       })(),
       lxKey: LXK,
+      /* Dec 17 (user_testing, Zale): a year or artist that doesn't exist says so; only a real load failure asks to try again */
+      lxMsg: (function () {
+        var rdy = window.__lxReady ? window.__lxReady() : 0,
+          miss = !LXK && ((R === 'past' && rdy !== -1) || (R === 'act' && rdy === 1));
+        if (!miss)
+          return { h: 'Couldn’t load this page', p: 'Check your connection and try again.', b: 'Try again', go: function () { try { location.reload(); } catch (e) {} } };
+        var y = String((cur && cur.y) || ''),
+          watch = function () { try { if (window.__pkGo) window.__pkGo('watch', {}); } catch (e) {} };
+        if (R === 'past')
+          return {
+            h: y ? 'No Pickathon in ' + y : 'No Pickathon that year',
+            p: y === '2020' || y === '2021' ? 'The festival took 2020 and 2021 off. Every other summer since 1999 is here.' : 'Pickathon began in 1999. Every summer since is here.',
+            b: 'See every summer',
+            go: watch,
+          };
+        return { h: 'We can’t find that artist', p: 'No one by that name is on a Pickathon lineup yet.', b: 'See every summer', go: watch };
+      })(),
       lxRetry: function () {
         try {
           location.reload();
@@ -4060,7 +4111,6 @@ class Component extends DCLogic {
       r: {
         pl: (R === 'hoods' || R === 'hood') && !(R === 'hood' && st.tmY && +st.tmY < 2026),
         tix2: TIX2,
-        tix1: R === 'tickets' && !TIX2,
         home2: H2,
         homeOld: R === 'home' && !H2,
         home: R === 'home',
@@ -4080,6 +4130,7 @@ class Component extends DCLogic {
         page: R === 'page',
         search: R === 'search',
         watch: R === 'watch',
+        watchOld: false,   /* Dec 15 02:13 (Zale): the old year-picker Watch block under the Watch home is folded into the Summer posters */
         partners: R === 'partners',
         account: R === 'account',
         build: R === 'build',
@@ -4453,7 +4504,7 @@ class Component extends DCLogic {
         'min-height: 44px; padding: 0 ' +
         (VWd < 1280 ? '8px' : VWd < 1440 ? '12px' : '18px') +
         '; border: 0; border-top: 3px solid transparent; border-bottom: 3px solid ' +
-        (on ? '#D6B54A' : 'transparent') +
+        (on ? '#F2CF62' : 'transparent') +
         '; border-radius: 0; background: transparent; color: #1E2A1B; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; opacity: ' +
         (on ? '1' : '0.86')
       );
@@ -4514,12 +4565,12 @@ class Component extends DCLogic {
     };
     var inArchD =
       (R === 'lineup' && !!st.luArch) ||
-      R === 'past' ||
       R === 'artist' ||
-      R === 'act'; /* Zale Nov 29: past years and artists live in the Archive */
+      R === 'act'; /* Zale Nov 29: artists live in the Archive (Watch). Dec 13 (Zale): year pages live under Lineup */
     out.deskNav = deskItems.map(function (n) {
       var on =
         (R === n[0] && !(n[0] === 'lineup' && st.luArch)) ||
+        (n[0] === 'lineup' && R === 'past') ||
         (n[0] === 'hoods' && R === 'hood') ||
         (n[0] === 'archive' && inArchD) ||
         (n[0] === 'stories' && R === 'story') ||
@@ -4644,8 +4695,8 @@ class Component extends DCLogic {
         done: !!st.fnlDone,
         val: v,
         inv: err || (v && kind && !valid) ? 'true' : 'false',
-        border: err ? '#C2703A' : v && kind && valid ? '#9FCB8A' : '#4A5544',
-        helpColor: err ? '#F0B66A' : v && kind && valid ? '#9FCB8A' : '#8E887C',
+        border: err ? '#C2703A' : v && kind && valid ? '#A9D38C' : '#4A5544',
+        helpColor: err ? '#F0B66A' : v && kind && valid ? '#A9D38C' : '#8E887C',
         help: help,
         cta: kind === 'phone' && SMSON ? 'Text me' : 'Sign up',
         doneMsg:
@@ -5061,7 +5112,7 @@ class Component extends DCLogic {
         musicOpen: !!st.ssMusic,
         musicOpenA: st.ssMusic ? 'true' : 'false',
         musicLabel: st.lbSrc ? 'Music on' : 'Music',
-        musicBg: st.lbSrc ? '#D6B54A' : '#F2EDE3',
+        musicBg: st.lbSrc ? '#F2CF62' : '#F2EDE3',
         musicToggle: function (e) {
           if (e && e.stopPropagation) e.stopPropagation();
           self.setState({ ssMusic: !self.state.ssMusic, ssFO: false });
@@ -5304,9 +5355,8 @@ class Component extends DCLogic {
     })();
     var inArch =
       (R === 'lineup' && !!st.luArch) ||
-      R === 'past' ||
       R === 'artist' ||
-      R === 'act'; /* Zale Nov 29: every past year and artist lives in the Archive */
+      R === 'act'; /* Zale Nov 29: every artist lives in the Archive (Watch). Dec 13 (Zale): year pages live under Lineup */
     var openArch = (window.__pkOpenArch = function () {
       self.setState({ menu: false, luArch: true, luYear: 'all', lineup: 'music', archLead: null });
       self.go('lineup', { keepArch: true, arch: 'all' });
@@ -5318,6 +5368,7 @@ class Component extends DCLogic {
           ? !!st.menu
           : !st.menu &&
             ((R === k && !(k === 'lineup' && inArch)) ||
+              (k === 'lineup' && R === 'past') ||
               (k === 'archive' && inArch) ||
               (k === 'home' && (R === 'hood' || R === 'hoods') && SEA === 'fest') ||
               (k === 'hoods' && R === 'hood') ||
@@ -5367,6 +5418,13 @@ class Component extends DCLogic {
           if (cur) self._tabMem[cur] = { stack: (self.state.stack || []).slice(), top: mn ? mn.scrollTop : 0 };
           var mm = self._tabMem[k];
           if (mm && mm.stack && mm.stack.length) {
+            /* a remembered page also needs its own year and archive flags back, or Lineup reopens as Watch (site_qa-36, Dec 25) */
+            var mt = mm.stack[mm.stack.length - 1];
+            if (mt.r === 'lineup') {
+              self.state.luArch = !!mt.arch;
+              self.state.luYear = mt.arch || '';
+            }
+            if (mt.r === 'past' && mt.y) self.state.pastY = mt.y;
             self.setState({ stack: mm.stack, menu: false });
             self.announce();
             setTimeout(function () {
@@ -5375,12 +5433,6 @@ class Component extends DCLogic {
             }, 60);
           } else self.reset(k);
         },
-        style:
-          'min-height: 52px; min-width: 0; padding: 0 2px; border: 0; border-radius: 0; margin-top: -4px; padding-top: 4px; background: ' +
-          (on ? 'linear-gradient(#D6B54A,#D6B54A) top center / 26px 3px no-repeat' : 'transparent') +
-          '; font: inherit; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: ' +
-          (on ? '#F2EDE3' : '#9C9788') +
-          '',
       };
     });
     var curT = st.stack[st.stack.length - 1];
@@ -6638,7 +6690,7 @@ class Component extends DCLogic {
         cad: !!v.cad,
         vn: v.vn || '',
         hasVn: !!v.vn,
-        vnC: v.k === 1 ? '#9FCB8A' : '#D6B54A',
+        vnC: v.k === 1 ? '#A9D38C' : '#F2CF62',
         label: 'Watch ' + (v.a || '') + (v.s ? ', ' + vSong(v.s) : '') + ' on YouTube',
       };
     };
@@ -7055,6 +7107,7 @@ class Component extends DCLogic {
           (on ? ' from' : ' to') +
           ' My Pickathon',
         btn: SEA === 'sched' || SEA === 'fest' ? starB(on, small) : 'display: none',
+        btnCls: (SEA === 'sched' || SEA === 'fest') && !on && !small ? 'ds-pb-line' : '', /* Dec 12: class hook beside the inline #727D6B outline (design_studio-188) */
         toggle: function () {
           self.toggle(s.id);
         },
@@ -7329,33 +7382,6 @@ class Component extends DCLogic {
       return m ? NM[m[0].toLowerCase()] : 'Website';
     };
 
-    if (R === 'lineup')
-      RVX('lineup', {
-        SEA: SEA,
-        TAGOF: TAGOF,
-        aStar: aStar,
-        byArtist: byArtist,
-        chip: chip,
-        d: d,
-        dayN: dayN,
-        hereOf: hereOf,
-        kindOf: kindOf,
-        luName: luName,
-        noSched: noSched,
-        openA: openA,
-        out: out,
-        phone: phone,
-        self: self,
-        setsOf: setsOf,
-        st: st,
-        stage: stage,
-        svc: svc,
-        svcN: svcN,
-        tagsFor: tagsFor,
-        tagsOf: tagsOf,
-        topSongs: topSongs,
-        whenOf: whenOf,
-      });
     if (R === 'artist')
       RVX('artist', {
         SEA: SEA,
@@ -7868,7 +7894,7 @@ class Component extends DCLogic {
         var u = P[sv] || '',
           lo = st.lsOpen || '';
         var opt = function (label, on, fn) {
-          return { label: label, on: on, mark: on ? '✓' : '', color: on ? '#D6B54A' : '#F2EDE3', pick: fn };
+          return { label: label, on: on, mark: on ? '✓' : '', color: on ? '#F2CF62' : '#F2EDE3', pick: fn };
         };
         var tg = function (k) {
           return function () {
@@ -7980,7 +8006,6 @@ class Component extends DCLogic {
           }, 2000);
         }
       })();
-      /* lineupArch: moved to 19NN-rv-lineupArch.js, runs at the last guard */
       var archAll = function () {
         var PKV = function (vm) {
           return !!(vm && vm.u && /from Pickathon|Pickathon documentary/i.test(vm.t || ''));
@@ -8282,7 +8307,7 @@ class Component extends DCLogic {
           gl: G.gl,
           n: a.n,
           kind: a.kind,
-          kc: a.dc ? '#7FD3E6' : a.leg ? '#D6B54A' : '#9FCB8A',
+          kc: a.dc ? '#7FD3EA' : a.leg ? '#F2CF62' : '#A9D38C',
           t: a.line,
           img: im,
           hasImg: !!im,
@@ -8361,7 +8386,6 @@ class Component extends DCLogic {
           })(),
         };
       };
-      /* lineupArch: moved to 19NN-rv-lineupArch.js, runs at the last guard */
       try {
         window.__pkYB = d.yearBrand || {};
         window.__pkYL = d.yearLogo || {};
@@ -8382,28 +8406,6 @@ class Component extends DCLogic {
           self: self,
           st: st,
           vYT: vYT,
-        });
-      if (R === 'lineup')
-        RVX('lineupArch', {
-          FY1: FY1,
-          R: R,
-          SEA: SEA,
-          VMTH: VMTH,
-          YTTH: YTTH,
-          archAll: archAll,
-          d: d,
-          goPastY: goPastY,
-          hyOf: hyOf,
-          isDiscA: isDiscA,
-          nav: nav,
-          nmKg: nmKg,
-          openA: openA,
-          openYear: openYear,
-          out: out,
-          phone: phone,
-          self: self,
-          shufS: shufS,
-          st: st,
         });
       /* var yrProof = ... moved to 19NN-rv-past.js */
       if (R === 'hoods')
@@ -8439,7 +8441,7 @@ class Component extends DCLogic {
           var hk = hoodIdOf(s);
           return {
             tag: isNow ? 'NOW' : t12(s.s),
-            tagC: isNow ? '#FF6B4A' : '#D6B54A',
+            tagC: isNow ? '#FF6B4A' : '#F2CF62',
             a: (d.artists[s.a] || {}).n || '',
             w: ((stage[s.st] || {}).n || '') + (isNow ? ' · until ' + t12(s.e) : ''),
             go: function () {
@@ -8715,31 +8717,6 @@ class Component extends DCLogic {
         self: self,
         st: st,
       });
-    if (R === 'tickets')
-      RVX('tickets', {
-        PR27: PR27,
-        RH: RH,
-        SEA: SEA,
-        TIX: TIX,
-        d: d,
-        fe27: fe27,
-        inHoliday: inHoliday,
-        m27: m27,
-        nav: nav,
-        openP: openP,
-        out: out,
-        phone: phone,
-        planFaq: planFaq,
-        planLine: planLine,
-        pr27: pr27,
-        pr27f: pr27f,
-        saleBefore: saleBefore,
-        saleOpen: saleOpen,
-        self: self,
-        shufS: shufS,
-        st: st,
-        tierName: tierName,
-      });
     if (R === 'mine')
       RVX('mine', {
         SEA: SEA,
@@ -8891,18 +8868,7 @@ class Component extends DCLogic {
           }),
       };
     })();
-    if (d && R === 'mine' && out.mine)
-      RVX('mineRelive', { d: d, out: out, phone: phone, self: self, st: st, vInYear: vInYear, vRange: vRange });
     try {
-      var PYo = R === 'past' && !!st.pyOpen,
-        LYo = R === 'lineup' && !!st.lyOpen;
-      out.yp = {
-        open: PYo || LYo,
-        close: function () {
-          self.setState({ pyOpen: false, lyOpen: false });
-        },
-        chips: PYo ? (out.past && out.past.chips) || [] : (out.ly && out.ly.chips) || [],
-      };
       if (out.past && out.past.curLab != null) {
         var hl = String(out.past.curLab);
         out.past.hdTitle = /^\d{4}$/.test(hl) ? 'Pickathon ' + hl : hl;
@@ -8910,9 +8876,7 @@ class Component extends DCLogic {
         out.past.hdLogo = plg;
         out.past.hdHasLogo = !!plg;
       }
-    } catch (e) {
-      out.yp = { open: false, close: function () {}, chips: [] };
-    }
+    } catch (e) {}
     return out;
   }
 }

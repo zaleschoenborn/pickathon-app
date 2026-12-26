@@ -7,6 +7,7 @@
       for (var i = 0; i < q.length && !on; i++) {
         var e = q[i];
         if (e.closest('.pk-lsn')) continue;
+        if (e.closest('.pk-vo-dock')) continue; /* the small player bar is not a full-screen panel (design_home-410) */
         var c = getComputedStyle(e);
         if (c.position !== 'fixed') continue;
         var z = parseInt(c.zIndex, 10);
