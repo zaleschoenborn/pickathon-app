@@ -143,7 +143,8 @@
         k = post ? 0.86 : 1;
       T(won ? 'How did you do?' : 'Who’s on yours?', 46 * k, 66 * k, CREAM);
       if (!won && o.prize) T('Play to win two 4-day passes', 36 * k, 120 * k, CREAM, 700);
-      T(o.address || 'pickathon.com/bingo', 62 * k, (!won && o.prize ? 192 : 142) * k, GOLD);
+      var at = o.address || 'pickathon.com/bingo';
+      T(at, Math.min(62, (62 * 34) / at.length) * k, (!won && o.prize ? 192 : 142) * k, GOLD);
       if (!won && o.prize) T('No purchase necessary. US, 18 and over. Rules on the page.', 25, 236 * k, CREAM, 500);
       return c;
     });

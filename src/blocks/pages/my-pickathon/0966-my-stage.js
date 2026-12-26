@@ -57,7 +57,7 @@
     var m = /[?&]mine=(\w+)/.exec(location.search || '');
     if (!m) return;
     var s = m[1];
-    if (window.__pkMode) window.__pkMode.bingoPrize = true; /* the prize shows in the preview only, until the lawyer has read the rules */
+    if (window.__pkMode) window.__pkMode.bingoPrize = window.__pkMode.bingoEntry = true; /* the prize shows in the preview only, until the lawyer has read the rules */
     P = {
       step: STEPS.some(function (x) {
         return x[0] === s;
@@ -271,7 +271,7 @@
       C,
       line = '',
       body = '';
-    if (q.bg.length && B.card().lock && B.lineup() && (s === 'bingo' || s === 'lineup')) {
+    if (q.bg.length && guesses().length === 8 && B.lineup() && (s === 'bingo' || s === 'lineup')) {
       var hits = function (L) {
         return common(L, B.lineup()).length;
       };
@@ -335,7 +335,7 @@
       var LU = B.lineup(),
         won = LU ? common(L, LU) : null; /* lineup day: the picture shows which guesses were right */
       var pic = function (shape) {
-        return window.__pkBingoPicture.draw({ names: L, won: won, bingo: !!LU && B.score(B.card().c, LU).bingo, shape: shape, me: B.first(F.myName()), with: B.card().wt, prize: B.prize() });
+        return window.__pkBingoPicture.draw({ names: L, won: won, bingo: !!LU && B.score(B.card().c, LU).bingo, shape: shape, me: B.first(F.myName()), with: B.card().wt, prize: B.prize(), address: B.address() });
       };
       return pic('story').then(function (c) {
         V.view(c, 'mix', [], { shapes: pic, title: 'My Pickathon lineup guesses', to: B.card().wt, say: B.card().wt ? 'If I win, you’re coming with me. Make your card:' : 'My 2027 Pickathon guesses. What are yours?', link: go, file: 'bingo', text: B.lineup() ? 'I called ' + common(L, B.lineup()).length + ' of 8 in Pickathon lineup bingo. How did you do?' : 'My guesses for the 2027 Pickathon lineup. Who’s on yours?', alt: 'My lineup bingo card: ' + L.join(', ') });

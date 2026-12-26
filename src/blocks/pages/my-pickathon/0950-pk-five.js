@@ -958,17 +958,32 @@
         '</p><button type="button" class="pk5-x" data-p5="x">Close</button>';
       var tip = v.querySelector('.pk5-tip'),
         from = document.activeElement,
-        shut = function () {
+        pushed = false,
+        gone = function () {
+          window.removeEventListener('popstate', onpop);
           v.remove();
           if (from && from.isConnected) from.focus({ preventScroll: true });
+        },
+        /* the phone's Back takes this view down and nothing else, the way the Info Sheet does (0019) */
+        onpop = function () {
+          if (!v.isConnected || !(history.state && history.state.pkShare)) gone();
+        },
+        shut = function () {
+          if (pushed && v.isConnected && history.state && history.state.pkShare) history.back();
+          else gone();
         };
+      try {
+        history.pushState(Object.assign({}, history.state, { pkShare: 1 }), '', location.href);
+        pushed = true;
+      } catch (e) {}
+      window.addEventListener('popstate', onpop);
       v.addEventListener('click', function (e) {
         var b = e.target.closest('[data-p5]'),
           k = b && b.dataset.p5;
         if (k === 'x' || e.target === v) return shut();
         if (k === 'sw') {
-          v.remove();
-          return swap();
+          shut();
+          return setTimeout(swap, 80); /* after Back has settled */
         }
         if ((k === 'story' || k === 'post') && k !== shape) {
           shape = k;

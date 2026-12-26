@@ -84,6 +84,10 @@
     } catch (e) {}
     return T.cur ? T.cur.name + ' passes are on sale' : 'See 2027 passes';
   }
+  /* entering waits until the ticket system can store a card (platform-31); until then the card is simply played, shared and scored on this phone. The preview shows the whole thing. */
+  function entry() {
+    return !!(window.__pkMode && window.__pkMode.bingoEntry);
+  }
   function prize() {
     return !!(window.__pkMode && window.__pkMode.bingoPrize);
   }
@@ -277,7 +281,7 @@
   function html(me) {
     var o = load(),
       n = o.c.filter(Boolean).length,
-      LU = o.lock ? lineup() : null,
+      LU = n === 8 ? lineup() : null, /* lineup day scores any full card */
       R = LU ? score(o.c, LU) : null;
     var h =
       cover(R ? 'lanterns' : 'crowd') +
@@ -292,11 +296,11 @@
           ? prize() ? 'Good luck' + (o.wt ? ' to you and ' + esc(o.wt) : '') + '. Now see who else can call it.' : 'Your card is entered. Now see who else can call it.'
           : 'Guess 8 bands for 2027 before the lineup is out.' + (prize() ? ' <b>Win two 4-day passes.</b>' : '')) +
       '</p></div>' +
-      board(o.c, { lock: o.lock && !o.chg, R: R, edit: EDIT, me: first(saved('pk-myname')), wt: o.wt });
+      board(o.c, { lock: (o.lock && !o.chg) || !!R, R: R, edit: EDIT, me: first(saved('pk-myname')), wt: o.wt });
     h += '<div class="bi-a">';
     var er = ERR ? '<p class="bi-m er" role="alert">' + esc(ERR) + '</p>' : '';
-    var share = '<button type="button" class="bi-b' + (o.lock ? '' : ' o') + '" data-bi="share">Share my card</button>';
-    if (o.lock && !o.chg)
+    var share = '<button type="button" class="bi-b' + (o.lock || R || !entry() ? '' : ' o') + '" data-bi="share">Share my card</button>';
+    if ((o.lock && !o.chg) || R)
       h +=
         share +
         (R
@@ -333,7 +337,7 @@
     else
       h +=
         names(o) +
-        '<button type="button" class="bi-b" data-bi="lock">' + (prize() ? 'Enter to win' : 'Enter my card') + '</button>' + share + '<p class="bi-m">' + (prize() ? '<b>Three in a row puts you in the drawing.</b> ' : '') + 'Entering takes an email, so we can send your score. Sharing doesn’t.</p>';
+        (!entry() ? share + '<p class="bi-m">Saved on this device. Come back when the lineup is out and we’ll score it.</p>' : '<button type="button" class="bi-b" data-bi="lock">' + (prize() ? 'Enter to win' : 'Enter my card') + '</button>' + share + '<p class="bi-m">' + (prize() ? '<b>Three in a row puts you in the drawing.</b> ' : '') + 'Entering takes an email, so we can send your score. Sharing doesn’t.</p>');
     h += '</div>';
     if (!TIX && EDIT < 0 && !MAIL && !(o.lock && o.chg))
       h +=
@@ -373,7 +377,7 @@
   function put(v) {
     var o = load();
     v = String(v || '').replace(/\s+/g, ' ').trim();
-    if ((o.lock && !o.chg) || EDIT < 0 || (v && !norm(v) && ((ERR = 'Type a band’s name.'), paint(), field('b'), true))) return;
+    if ((o.lock && !o.chg) || EDIT < 0 || (lineup() && o.c.filter(Boolean).length === 8) || (v && !norm(v) && ((ERR = 'Type a band’s name.'), paint(), field('b'), true))) return;
     ERR = v && o.c.some(function (t, i) {
       return i !== EDIT && t && norm(t) === norm(v);
     }) ? 'That band is already on your card.' : '';
@@ -518,6 +522,11 @@
     norm: norm,
     same: same,
     prize: prize,
+    /* where the card can be played: the festival's own address once the site is on it, otherwise wherever this copy is, so a picture never prints an address that doesn't open */
+    address: function () {
+      var own = /(^|\.)pickathon\.com$/.test(location.hostname) || entry();
+      return own ? 'pickathon.com/bingo' : location.host + location.pathname.replace(/[^/]*$/, '') + 'bingo';
+    },
     passes: passes,
     first: first,
   };
