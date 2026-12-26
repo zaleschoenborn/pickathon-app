@@ -2275,6 +2275,10 @@ window.pkClimbRank = function (C, dd) {
     guard(box);
     requestAnimationFrame(ccFitAll);
     try {
+      /* the words wrap again when a card changes width */
+      if (window.ResizeObserver) { var cro = new ResizeObserver(function (E) { E.forEach(function (x) { var w = Math.round(x.contentRect.width); if (w && x.target._cw !== w) { x.target._cw = w; ccFit(x.target); } }); }); $$('.h2-cc', box).forEach(function (c) { cro.observe(c); }); if (box._cro) box._cro.disconnect(); box._cro = cro; }
+    } catch (x) {}
+    try {
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(ccFitAll);
     } catch (x) {}
     if (!window.__pkCcFit) {
@@ -4385,42 +4389,27 @@ window.pkClimbRank = function (C, dd) {
       'position:absolute;left:' + Math.round(kb.left - tb.left) + 'px;right:' + Math.round(tb.right - kb.right) + 'px;bottom:calc(100% + ' + gap + 'px)';
     var nt = t.getBoundingClientRect().top - cb.top,
       st = Math.round(nt - 42);
-    c.style.setProperty('--h2-wh', Math.max(0, st - 2) + 'px');
-    var bt = k.getBoundingClientRect().top - cb.top,
-      bb = t.getBoundingClientRect().bottom - cb.top,
-      mid = Math.round((bt + bb) / 2);
+    /* Dec 25 (Zale 20:44, "the play button is in the wrong spot"): these were pixels from the card's TOP, measured once while the card was still short;
+       when the card grew they stayed, and the ring drifted up onto the band. All three now hang from the card's BOTTOM, where the words are,
+       and the ring is level with the name itself. */
+    c.style.setProperty('--h2-wh', 'calc(100% - ' + Math.round(cb.height - Math.max(0, st - 2)) + 'px)');
+    var nb = (c.querySelector('.h2-cc-n') || t).getBoundingClientRect(),
+      up = Math.round(cb.bottom - (nb.top + nb.bottom) / 2);
     var rg = c.querySelector('.h2-ring'); /* R035: ring level with the name block, right side (inline, to beat the older top rules) */
-    if (rg) rg.style.setProperty('top', mid - 26 + 'px', 'important');
+    if (rg) { rg.style.setProperty('top', 'auto', 'important'); rg.style.setProperty('bottom', up - 26 + 'px', 'important'); }
     if (rg && !t._pr) {
       t._pr = 1; /* the words keep clear of the ring (inline: the older padding rules win otherwise); refit once with the new wrap */
       t.style.setProperty('padding-right', '78px', 'important');
       return ccFit(c);
     }
     var m = c.querySelector('.h2-cc-snd');
-    if (m) m.style.top = mid - 20 + 'px';
+    if (m) { m.style.top = 'auto'; m.style.bottom = up - 20 + 'px'; }
   }
   function sndPlace(c) {
     ccFit(c);
   }
-  /* Dec 25 (Zale's screenshot, 20:41): the ring floated halfway up the card. The cards change height without a window resize (the mini player
-     opening or closing), so each card is watched and refitted in the same frame its height changes. */
-  var ccRO;
   function ccFitAll() {
-    if (!ccRO && window.ResizeObserver)
-      ccRO = new ResizeObserver(function (es) {
-        es.forEach(function (e) {
-          var h = Math.round(e.contentRect.height),
-            w = Math.round(e.contentRect.width);
-          if (!h || (e.target._fh === h && e.target._fw === w)) return;
-          e.target._fh = h;
-          e.target._fw = w;
-          ccFit(e.target);
-        });
-      });
-    $$('.h2-s5 .h2-cc', root).forEach(function (c) {
-      ccFit(c);
-      if (ccRO) ccRO.observe(c);
-    });
+    $$('.h2-s5 .h2-cc', root).forEach(ccFit);
   }
   function hasSound(v) {
     try {
